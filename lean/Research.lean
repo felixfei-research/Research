@@ -1,7 +1,3 @@
-import Research.BornConservation
-import Research.Circuit
-import Research.Constants
-import Research.EncodedInput
 import Research.HF
 import Research.HFActualCoefficientDrop
 import Research.HFActualGround
@@ -38,7 +34,6 @@ import Research.HFCutoff
 import Research.HFDetunedGap
 import Research.HFDetunedResponse
 import Research.HFDiamagnetic
-import Research.HFDifferentiation
 import Research.HFDilation
 import Research.HFDilationVariational
 import Research.HFDomainDilation
@@ -82,13 +77,11 @@ import Research.HFPhysicalMinimum
 import Research.HFPhysicalTrial
 import Research.HFProductResponse
 import Research.HFProtectedDilation
-import Research.HFRationalFamily
 import Research.HFRationalKinetic
 import Research.HFRationalResonance
 import Research.HFRealComponents
 import Research.HFReferenceInteraction
 import Research.HFResonance
-import Research.HFResponseIdentification
 import Research.HFScaledPaperGeometry
 import Research.HFSecondOrderCore
 import Research.HFSlaterDomain
@@ -107,7 +100,6 @@ import Research.HFTranslation
 import Research.HFTrialGeometry
 import Research.HFTrialResponse
 import Research.HFTrimerBalance
-import Research.HFTwoElectronContinuity
 import Research.HFTwoElectronForms
 import Research.HFTwoElectronOperator
 import Research.HFUnboundedCoulomb
@@ -115,13 +107,3 @@ import Research.HFVariationalCoefficient
 import Research.HFVirtualSpace
 import Research.HFWedgeDomain
 import Research.HFZeroGradient
-import Research.HaarBornLaw
-import Research.HaarBornMeasure
-import Research.HaarChoiCore
-import Research.InstrumentTree
-import Research.KrausAlgebra
-import Research.PrefixControl
-import Research.QuantumChannel
-import Research.QuantumPrefix
-import Research.ScheduleSelection
-import Research.TemporalCore

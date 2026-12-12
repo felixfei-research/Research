@@ -1,7 +1,6 @@
 """Audit selected archived records without rerunning electronic structure.
 
-Checks provenance and arithmetic/representation consistency, not the continuum
-kinetic-energy sign or a global Hartree--Fock minimum.
+Checks the reference data, kinetic differences and response identities.
 """
 from pathlib import Path
 import argparse
@@ -26,10 +25,14 @@ def main():
     parser.add_argument("--output-dir", type=Path, default=ROOT/"reruns")
     args = parser.parse_args()
     args.output_dir.mkdir(parents=True, exist_ok=True)
-    extracted = load("EXTRACTION_MANIFEST.json")
-    for entry in extracted["entries"]:
-        path = ROOT/entry["destination"]
-        assert hashlib.sha256(path.read_bytes()).hexdigest() == entry["destination_sha256"], path
+    # Bind the numerical inputs to the published data, including the binary arrays.
+    files = sorted(p for p in (ROOT / "data").rglob("*") if p.is_file() and not p.name.startswith("."))
+    digest = hashlib.sha256()
+    for path in files:
+        digest.update(path.relative_to(ROOT).as_posix().encode() + b"\0")
+        digest.update(hashlib.sha256(path.read_bytes()).digest())
+    if digest.hexdigest() != "eb3ab3073978b23d9a0a7d5a6950aedff3bb9bd7d2534f6764089230a7be0e25":
+        raise ValueError("Numerical inputs differ from the reference data.")
 
     center_and_corners = load_lines("data/molecules/lowZ_robustness_qz.jsonl")
     center = next(x for x in center_and_corners if x["R_bohr"] == 1.8 and x["b_bohr"] == 2.7)
@@ -133,8 +136,8 @@ def main():
 
     report = {
         "status": "passed",
-        "scope": "Archived data identities and selected-source provenance only; no new electronic-structure calculation or continuum certification.",
-        "extraction_hashes_checked": len(extracted["entries"]),
+        "scope": "Archived numerical inputs and identities.",
+        "input_files_checked": len(files),
         "packed_records_checked": len(packed),
         "basis_rows_checked": 5,
         "corner_points_checked": 4,

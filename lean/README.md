@@ -1,24 +1,12 @@
-# Lean verification
+# Coulomb counterexample
 
-The main entry is `Research.HFFullCounterexample.exists_full_coulomb_counterexample` in [HFFullCounterexample.lean](Research/HFFullCounterexample.lean). It states the continuum Coulomb existence theorem with a fixed rational nuclear shape, all sufficiently large integer charge multipliers, an isolated exact singlet ground state, and a unique global HF occupied plane over complex spin orbitals.
+[HFFullCounterexample.lean](Research/HFFullCounterexample.lean) proves `exists_full_coulomb_counterexample`. [StatementAudit.lean](StatementAudit.lean) displays the continuum hypotheses and conclusion.
 
-## Run
-
-Install [Elan](https://github.com/leanprover/elan), Git, and Python 3. From this directory in a fresh checkout:
+With Elan, Git and Python 3 installed, run
 
 ```sh
 lake exe cache get
 python3 verify.py
 ```
 
-[lean-toolchain](lean-toolchain) selects Lean 4.24.0. [lake-manifest.json](lake-manifest.json) pins Mathlib to [f897ebcf72cd16f89ab4577d0c826cd14afaafc7](https://github.com/leanprover-community/mathlib4/commit/f897ebcf72cd16f89ab4577d0c826cd14afaafc7) and fixes its dependency revisions.
-
-The driver builds the project, inventories its theorems, audits transitive axioms, checks the final statement, and writes `verification_report.json`. It replaces files in `logs/`, so use a fresh checkout to preserve the supplied records. Successful checks allow only `propext`, `Classical.choice`, and `Quot.sound`.
-
-## Inspect the certificate
-
-- [StatementAudit.lean](StatementAudit.lean) exposes the endpoint and physical definitions.
-- [Recorded statement audit](logs/statement_audit.log) shows the existential theorem and its certificate fields.
-- [Recorded build](logs/lake_build.log) and [axiom audit](logs/axioms.log) preserve the original verification evidence.
-
-The certificate covers the main existence theorem. The auxiliary density analysis, explicit supplementary constants, and finite-basis calculations have the scopes stated in the [paper and supplement](../README.md).
+The [original archive](https://github.com/felixfei-research/hartree-fock-kinetic-energy/tree/v1.0.1/lean) includes all 127 modules and the logs cited in §6.1. This edition retains the modules used by the theorem and its statement checks.

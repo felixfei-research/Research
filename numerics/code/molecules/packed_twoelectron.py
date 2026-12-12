@@ -1,9 +1,7 @@
 """Memory-conscious two-electron singlet calculation with packed AO integrals.
 
 Hamiltonian acts on a symmetric pair-amplitude matrix C by h C + C h^T
-plus its Coulomb exchange contraction. Independent implementation adapted
-from the earlier research archive's packed_solver.py, verified against the
-ordinary PySCF FCI driver at TZ. All residuals are floating-point diagnostics.
+plus its Coulomb exchange contraction. The cc-pVTZ reference uses the PySCF FCI driver. All residuals are floating-point diagnostics.
 """
 import os
 os.environ.setdefault('OMP_NUM_THREADS','2')
