@@ -1,9 +1,8 @@
 # Quantum Pascal
 
-With Elan, Git and Python 3 installed, run `bash verify.sh` here. The script checks the pinned dependencies, builds the proof and reports the axioms of the declarations in [Audit.lean](Audit.lean).
+Run `bash verify.sh` with Elan, Git and Python 3.
 
-- [Original character order](QuantumPascal/Concordance.lean)
-- [Product identity](QuantumPascal/Pfaff.lean) and [descent](QuantumPascal/Descent.lean)
-- [Signed shifts and counterexample](QuantumPascal/SignedProduct.lean)
-
-The main theorem is `QuantumPascal.paper_conjecture_two`. [Original verification logs](https://github.com/felixfei-research/quantum-pascal-conjecture/tree/v1.0.0/lean/logs)
+- [Main theorem](QuantumPascal.lean) and [original character order](QuantumPascal/Concordance.lean)
+- [Product identity](QuantumPascal/Pfaff.lean) and [Euclidean descent](QuantumPascal/Descent.lean)
+- [Counterexample and correction](QuantumPascal/SignedProduct.lean) to [Corollary 4.4](https://arxiv.org/abs/2505.08422v2)
+- [Axiom checks](Audit.lean)
