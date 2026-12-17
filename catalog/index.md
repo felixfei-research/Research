@@ -80,6 +80,7 @@
 
 #### Mathematical physics
 
+- [A uniform charge gap for the spinful filling-one Coulomb lowest Landau level](../physics/mathematical-physics/spinful-filling-one-coulomb-charge-gap/) · December 17, 2026
 - [Three spinless orbitals with prescribed density and paramagnetic current](../physics/mathematical-physics/three-orbital-current-representability/) · December 17, 2026
 - [The equilibrium relaxation threshold in the Hairer–Mattingly heat chain](../physics/mathematical-physics/hairer-mattingly-equilibrium-relaxation/) · December 17, 2026
 - [Lifshitz tails and Poisson edge statistics for the continuum random displacement model](../physics/mathematical-physics/random-displacement-lifshitz-edge/) · December 17, 2026
