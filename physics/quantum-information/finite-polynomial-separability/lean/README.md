@@ -1,17 +1,22 @@
-# Lean verification of the bipartite obstruction
+# Lean verification of the ordinary bipartite classification
 
-The main formal theorem is `ChenDokovic.bipartite_hasNoFiniteSeparableTests24`. For every pair of dimensions `m`, `n` with `2 < (m−1)(n−1)`, no finite conjunction of weak polynomial inequalities in the real and imaginary entries of a complex density matrix characterizes separability. The input promise in Lean is positive semidefiniteness and trace one. Separability is the convex hull of unit product projectors. The proof treats both factor orders, using the physical (2 × 4) and (3 × 3) obstructions and explicit embeddings in larger dimensions.
+`ChenDokovic.hasFiniteSeparableTests_bipartite_iff24` proves that for all positive dimensions \(m,n\), one finite conjunction of weak polynomial inequalities in the real and imaginary entries of a complex density matrix characterizes bipartite separability exactly when \((m-1)(n-1)\le 2\). There are no auxiliary variables. The input promise is positive semidefiniteness and trace one; separability is the convex hull of unit product projectors.
 
-| Result in the paper | Coverage in this project |
+The positive proof includes the Peres–Horodecki sufficiency theorem for \(2\times 2\) and \(2\times 3\), its exact trace-one convex-hull correspondence and finite real tests from characteristic-polynomial coefficients of the negative partial transpose. It handles both factor orders and the one-dimensional cases. The previously verified negative proof remains unchanged.
+
+| Result | Coverage |
 | --- | --- |
-| Bipartite classification, negative dimensions | Proved end to end for the density-matrix promise. |
-| Bipartite classification, positive dimensions | Not part of this project. The (2 × 2) and (2 × 3) Peres–Horodecki sufficiency theorem is not formalized here. |
-| Multipartite obstruction | Not formalized here. |
-| Open sets of missed strictly PPT states near pure product states | Not formalized here. |
-| Homogeneous local-unitary invariant cone formulation | Not separately formalized here. |
-
-The earlier supporting-quartic and parity proofs are retained in [SupportingQuartic.lean](SupportingQuartic.lean).
+| Bipartite classification on the density-matrix promise | Proved end to end, both directions. |
+| Multipartite obstruction and fixed-cut refinement | Not formalized here. |
+| Open sets of missed strictly PPT states near every pure product state | Not formalized here. |
+| Separate trace-hyperplane formulation without a PSD promise and homogeneous local-unitary invariant cone formulation | Not separately formalized here. |
 
 ## Reproduce
 
-Run `bash verify.sh` from a clean copy of this directory with Lean 4.24.0. It verifies the lock, uses the official Mathlib cache for the pinned dependencies, rebuilds the local Lean modules and prints the exact statement and the kernel axiom audit. It requires Git, Python 3 and network access for dependencies. The verified main theorem uses only Lean’s standard `propext`, `Classical.choice`, and `Quot.sound`. See [StatementAudit.lean](StatementAudit.lean) and [the main source](ChenDokovicReplay.lean).
+From a clean copy of this directory, run `bash verify.sh` with Lean 4.24.0. It checks the dependency lock, uses the official Mathlib cache for pinned dependencies, rebuilds the local modules and prints the exact statements and axiom audits. Git, Python 3, and network access for dependencies are required. The verified main theorem uses only Lean's standard `propext`, `Classical.choice`, and `Quot.sound`.
+
+- [Statement and axiom audit](StatementAudit.lean)
+- [Positive and unified finite-test classification](PPTPositiveFiniteTests24.lean)
+- [Exact density and convex-hull correspondence](PPTDensityFullBridge24.lean)
+- [Raw low-dimensional PPT proof](PPTLowDimFull24.lean)
+- [Previously verified negative proof](ChenDokovicReplay.lean)

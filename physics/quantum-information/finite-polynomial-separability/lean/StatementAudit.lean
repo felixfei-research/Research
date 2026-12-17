@@ -1,5 +1,23 @@
 import ChenDokovicReplay
+import PPTPositiveFiniteTests24
+
 set_option pp.universes false
+
 #print ChenDokovic.HasFiniteSeparableTests24
 #check ChenDokovic.bipartite_hasNoFiniteSeparableTests24
+#check ChenDokovic.ppt_two_qubit_separable24
+#check ChenDokovic.ppt_qubit_qutrit_separable24
+#check ChenDokovic.separable_iff_ppt_phys_2xn24
+#check ChenDokovic.hasFiniteSeparableTests_two_qubit24
+#check ChenDokovic.hasFiniteSeparableTests_qubit_qutrit24
+#check ChenDokovic.hasFiniteSeparableTests_fin_one24
+#check ChenDokovic.hasFiniteSeparableTests_bipartite_iff24
+
 #print axioms ChenDokovic.bipartite_hasNoFiniteSeparableTests24
+#print axioms ChenDokovic.ppt_two_qubit_separable24
+#print axioms ChenDokovic.ppt_qubit_qutrit_separable24
+#print axioms ChenDokovic.separable_iff_ppt_phys_2xn24
+#print axioms ChenDokovic.hasFiniteSeparableTests_two_qubit24
+#print axioms ChenDokovic.hasFiniteSeparableTests_qubit_qutrit24
+#print axioms ChenDokovic.hasFiniteSeparableTests_fin_one24
+#print axioms ChenDokovic.hasFiniteSeparableTests_bipartite_iff24
