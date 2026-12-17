@@ -1,0 +1,231 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{linkblue}{RGB}{20,55,100}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue]{hyperref}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\dd}{\,d}
+\DeclareMathOperator{\tr}{tr}
+\setlength{\emergencystretch}{1.5em}
+\title{An additive \texorpdfstring{\(\varepsilon^{2/3}\)}{epsilon to the power 2/3} correction for radial support gaps in the two-electron Coulomb problem}
+\author{Felix Dongting Fei}
+\date{December 17, 2026}
+\hypersetup{pdftitle={An additive epsilon to the power 2/3 correction for radial support gaps in the two-electron Coulomb problem},pdfauthor={Felix Dongting Fei}}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a specified class of smooth radial two-electron Coulomb densities with finitely many genuine support gaps, the remainder after subtracting the classical energy and the exact zero-point term has an additive positive correction of order \(\varepsilon^{2/3}\). Each gap contributes a local jump amplitude and a regular partner density times the same binary variational constant.
+\end{abstract}
+\section{Class and statement}
+Let \(\rho\) be a smooth radial one-body probability density supported on finitely many closed annuli contained in a fixed \(a\leq r\leq b\) with \(a>0\).
+Write \(p=4\pi r^2\rho\) and \(F(r)=\int_a^r p(t)\dd t\).
+On each open radial component \(p\) is positive and smooth.
+Let each interior gap be \((a_j,b_j)\), and suppose the two adjacent component endpoint profiles, with inward coordinate \(u>0\), are exactly positive constants times \(\exp(-c_{j,\pm}/u^{q_{j,\pm}})\) for sufficiently small \(u\), where \(q_{j,\pm}>0\) need not coincide.
+Choose an explicit matched extreme endpoint profile
+\[
+p(a+u)=p(b-u)=C_{\mathrm{out}}\exp(-c_{\mathrm{out}}/u^{q_{\mathrm{out}}})
+\]
+for sufficiently small \(u>0\), with common \(C_{\mathrm{out}},c_{\mathrm{out}},q_{\mathrm{out}}>0\), and otherwise positive smooth.
+This implies exact reflection co-motion in those endpoint collars; arbitrary matched flat \(C^\infty\) profiles are not included.
+Interior gap profiles may have different \(q_{j,\pm}\) and \(c_{j,\pm}\).
+Suppose gap quantiles \(c_j=F(a_j)=F(b_j)\) satisfy: each complementary quantile \(1-c_j\) is inside a positive component (not itself a gap quantile), so \(y_j=F^{-1}(1-c_j)\) is regular and distinct from all gap endpoints and other regular partner radii.
+This excludes overlapping singular charts and dual jump at another gap.
+Distinct gaps need no further alignment.
+Such densities are \(C^\infty\) with \(C^\infty\) square root.
+The domain assumptions ensure no additional low-regularity features.
+
+\begin{theorem}\label{thm:gap}
+For the symmetric spatial or pure spin-\(\tfrac12\) constrained search with kinetic coefficient \(\varepsilon/2\) and both fixed \(\rho\) marginals, let \(C,Z\) be the classical interaction and exact zero-point coefficient \cite{FeiZPE}.
+Put \(h=\varepsilon^{1/4}\),
+\[
+J_j=(a_j+y_j)^{-2}-(b_j+y_j)^{-2}>0,\qquad \mu_j=p(y_j)>0.
+\]
+Then
+\begin{equation}\label{eq:additive}
+F_\varepsilon=C+h^2Z+2K_{\mathrm{jump}}h^{8/3}\sum_j\mu_jJ_j^{1/3}
++o(h^{8/3}).
+\end{equation}
+Here
+\begin{equation}\label{eq:binarygap}
+K_{\mathrm{jump}}
+=\inf_q\int_{\R}\left[
+\frac{(q')^2}{8q(1-q)}
++ |Y|\big(\mathbf 1_{\{Y>0\}}(1-q)+\mathbf 1_{\{Y<0\}}q\big)
+\right]\dd Y >0,
+\end{equation}
+with the infimum over finite-energy binary label profiles.
+\end{theorem}
+The factor two in \eqref{eq:additive} is two ordered charts per gap.
+The normalization is the binary jump constant after linear amplitude rescaling; with \(2|Y|\) in \eqref{eq:binarygap} the constant is \(2^{1/3}K_{\mathrm{jump}}\).
+In particular true gap exclusion obstructs an \(o(\varepsilon^{2/3})\) remainder estimate on this smooth radial class, and gives sharp order \(\Theta(\varepsilon^{2/3})\) if there is any gap.
+There is no universal \(H^1\) \(O(\varepsilon^{2/3})\) bound here, and no conclusion for nonradial or gap-overlap models.
+The gap-free regular annulus \(O(\varepsilon^{3/4})\) case is not contradicted.
+The radial antipodal co-motion is classical \cite{Seidl,CFK}; discontinuities of radial co-motion were already discussed in \cite{SGS}. The formal harmonic expansion \cite{GVS}, the conjectural remainder formulation \cite[Eq.~(1.2)]{CDS}, and the previous fixed-density nodal cell \cite{FeiNodal} do not give this additive jump law. This does not contradict the proved coefficient theorem of \cite{CDS}.
+
+\section{Exact radial model and one-sided scales}
+Quantile \(T(r)=F^{-1}(1-F(r))\) maps optimal radii antitonically, and angles are antipodal.
+Select a monotone representative on plateaus.
+The radial dual has \(u'(r)=-(r+T(r))^{-2}\) a.e., and slack \(U=(r+s)^{-1}-u(r)-u(s)\geq0\); angle slack is separately \(V_A=|r\omega-s\nu|^{-1}-(r+s)^{-1}\geq0\).
+At a gap partner \(y_j\), \(T\) has exactly one jump from \(b_j\) to \(a_j\) and \(u'\) changes there; both limiting contact branches reach this radius.
+At fixed low \(x\) and regular partner \(y=y_j+v\),
+\begin{equation}\label{eq:jump-derivative}
+\partial_vU=-(x+y)^{-2}+(y+T(y))^{-2}.
+\end{equation}
+On the opposite label to the optimal branch its magnitude as \(v\to0\) is at least \(J_j-o(1)\) (monotone in \(x\); actual support has no points in the gap); at \(v=0\) slack is nonnegative.
+Therefore \(U\geq(J_j-o(1))|v|\) on the wrong-label side near \(y_j\), uniformly over physical \(x\) in that label, and local rescaling at the endpoint yields equality to leading order if \(x\) approaches its proper label endpoint.
+Same-label soft curvature comes from approach to the selected endpoint.
+
+As \(v\to0\) on either side, low-side distance from its selected endpoint satisfies \(u(v)\asymp[\log(1/|v|)]^{-1/q}\) by integrating the flat density:
+\[
+\int_0^u e^{-c/t^q}\dd t\asymp u^{q+1}e^{-c/u^q},
+\]
+via the one-dimensional incomplete gamma integral or integration by parts.
+Derivative \(|u'(v)|\asymp1/(|v|L^P)\), \(P=1+1/q\), \(L=1+\log(1/|v|)\).
+Derivatives through fixed order \(\ell\) are bounded by \(C/(|v|^\ell L^P)\), directly by differentiating \(p,T\) identities.
+Thus at contact radial normal eigenvalue \(\lambda\asymp1/(|v|L^P)\); the relative cubic bound is \(|\partial^3U|\leq C\lambda/|v|\) in the same-side relative \(y\)-collar (other derivative components are bounded better), and low graph derivative \(\dd y/\dd x\asymp |v|L^P\).
+Radial zero-point observable \(G\) near \(y_j\) is \(\leq C|v|^{-1/2}L^{-P/2}\) and integrable.
+Components and regular portions are compact, with finitely many pieces.
+At fixed \(j\) let \(\delta_j=(h^4/J_j)^{1/3}\), using exact regular quantile coordinate
+\begin{equation}\label{eq:gap-quantile}
+Y=\frac{F(y)-F(y_j)}{\mu_j\delta_j},
+\end{equation}
+whose physical marginal is \(\mu_j\delta_j\dd Y\) and \(Y\sim v/\delta_j\) locally.
+Choose separate one-sided bridge thresholds \(v_0=\delta_j L_h^c\) with \(L_h=\log(1/h)\) and \(P/3<c<P/2\), possible for all \(P>1\).
+\section{Lower bound: binary limit and exterior calibration}
+Use label according to whether the other radius lies below or above the gap, a complete dichotomy because the gap has no mass, in one ordered chart first.
+Define \(q_h(Y)\) as conditional label with correct branch at \(+Y\) (flip if needed).
+For the exact marginal, radial partner kinetic energy contracts to label Fisher by the fixed-domain conditional norm argument of \cite{FeiNodal}: on compact scaled \(Y\) it is at least
+\[
+\frac{\mu_jh^4}{8\delta_j}[1+o(1)]\int\frac{(q')^2}{q(1-q)},
+\]
+with radial Jacobian contribution only along the common marginal derivative and no penalty to the conditional derivative.
+Wrong-label potential on a compact layer is at least \(\mu_jJ_j\delta_j^2[1+o(1)]\int|Y|\,\mathrm{wrong}\).
+Since \(h^4/\delta_j=J_j\delta_j^2\), divide by \(\mu_jJ_j^{1/3}h^{8/3}\).
+
+To avoid overlap between ordered layers, choose fixed neighborhoods of the two gap endpoints and their regular partners, all disjoint on the radial axis, and a smooth localization in the other coordinate supported in the relevant two endpoint neighborhoods.
+The complement on a given fixed \(y_j\) layer has uniformly positive \(U\) (distance from all graph branches), so mass there is \(\leq Ch^2\) for bounded-energy competitors; normalized by layer mass \(\delta_j\) this tends to zero.
+Gradients of fixed localization create only \(O(h^4)\) IMS correction.
+Conditional norm labels now include a residual third label of mass \(o(1)\) on compact scaled \(Y\); merge residual into either sign at cost \(o(1)\) in wrong-label potential and use Fisher contraction, or normalize the limiting two-label density since reference physical marginal is smooth and fixed.
+Thus binary kinetic is assigned to disjoint both-coordinate charts, and swapping does not reuse radial kinetic or the same radial potential.
+For each chart compact \(Y\) pass to local weak \(H^1\) of \(q\), then \(R\to\infty\); all derivatives and \(J\) limits in a fixed cutoff are uniform as \(h\to0\).
+The summation is finite. Angular kinetic is unused.
+
+For exterior radial calibration, use the standard radial full-normal square on smooth contact, shrinking by relative width \(|d|/|v|\) as near the cusp \(\lambda\) above.
+On a same-side relative neighborhood \(d=y-T(x)\), the vector \(W\) along the full radial normal yields exact radial frequency contact divergence; derivative and contact-to-physical-\(y\) discrepancy is at most \(C\sqrt\lambda|d|/|v|\).
+Reserve \(c\lambda|d|^3/|v|\) by the squared norm shrink.
+Optimizing loss gives pointwise \(Ch^3\lambda^{1/4}/|v|\).
+Integrating over \(|v|\geq v_0\) using the exact regular partner marginal gives
+\[
+O(h^3v_0^{-1/4}L_h^{-P/4})=o(h^{8/3}).
+\]
+At the relative-collar transition or off collar, \(U\geq c|v|L^{-P}\) by local monotone derivative on same side and larger \(J|v|\) on the opposite side; this absorbs omitted \(h^2g\) and transition divergences because
+\(h^2\sqrt\lambda/(|v|L^{-P})\asymp L_h^{(P-3c)/2}\to0\).
+Physical cutoff \(v_0\) leaves omitted radial trace at most
+\[
+Ch^2\sqrt{v_0}\,L_h^{-P/2}
+=h^{8/3}O(L_h^{(c-P)/2})=o(h^{8/3}).
+\]
+The cut uses physical \(y\), so the whole fixed binary layer \(|Y|\leq R\) is unused by exterior \(W\).
+Compact-away collision-free radial portions fit the smooth calibration with \(O(h^3)\).
+Actual potential in the fixed-gap complement absorbs imposed truncated \(f_{\mathrm{rad}}\) as before.
+For secondary radial trace allocation, assign singular trace fully to its regular partner in small \(y_j\) regions and zero at corresponding low endpoints, using smooth complementary allocations elsewhere.
+Charts are pairwise disjoint in physical radii by assumption; no ambient overlap is left unaccounted for by fixed positive \(U\).
+
+The angular split is exact as in \cite{FeiNodal}: uniform weighted spherical normal square at actual radii and angular slack yields \(h^2\int g_A(\mathrm{actual})\dd P-O(h^3)\).
+To compare with graph trace, near each gap chart allocate angular trace on the low member, where \(y=T(x)\) extends continuously with bounded derivative to each distinct endpoint.
+Define smooth Lipschitz pieces separately near endpoints separated by positive gap, with smooth complementary allocation on compact regular regions.
+Locally \(U\geq c|y-T(x)|^2\) for \(x\) near either endpoint and \(y\) near \(y_j\): derivative magnitude grows at least linearly on the same branch since the inverse derivative \(|u'(v)|\) is large; across jump the derivative only increases by \(J\).
+The compact-away radial graph has uniform quadratic slack in distance, with fixed complementary gap where needed.
+Thus expected discrepancy is \(O(h)\), without reuse of radial kinetic.
+A side switched across the gap therefore costs radial \(U\) without invalidating the angular trace.
+Finite additivity of the binary lower bound after angular and exterior calibration yields the claimed lower scale with \(K_{\mathrm{jump}}\).
+
+\section{Upper bound: exact binary core, bridges and phase exterior}
+For each gap use exact \(Y\) scaling \eqref{eq:gap-quantile} to keep uniform reference radial mass \(\mu_j\delta_j\).
+On a symmetric core \(|Y|\leq R\) or smoothly tapered at \(2R\), take a binary test \(q\) with \(q(-Y)=1-q(Y)\), with pure correct labels beyond a fixed smaller radius; approximate any finite binary-energy test by such tests via folding and cutoff.
+Match exact row quantiles separately for two labels: each low endpoint component receives exactly its corresponding contact submass (both equal if cutoff symmetric), and couple by product on each label to high-\(Y\) conditional \(q\) or \(1-q\).
+Thus both marginals are exact.
+Core radial potential divided by \(\mu_jJ_j\delta_j^2\) converges to label \(|Y|\,\mathrm{wrong}\), because all low coordinates with fixed scaled quantiles approach their endpoints and \(U(0)\) residual from endpoint mismatch is \(o(\delta_j)\) by the flat profile:
+for each \(x\) in the truncated contact base \(|v_0|\leq O(\delta_j)\), its own zero at \(v_0\) has same-side derivative integral to zero bounded by \(\delta_j\) times uniform low endpoint distance variation, hence \(o(\delta_j)\); the wrong side adds jump \(J_j\).
+This is uniform on the core support, including exponentially rare innermost values as endpoint deviation decreases.
+Exact \(y\) conditionals give label Fisher, plus cutoff kinetic \(O(1/R)\).
+Low source endpoint-submass Fisher is \(O(\delta_j\operatorname{polylog}(1/\delta_j))\) by \(p'/p\asymp u^{-q-1}\) and flat weights (small \(u\) exponentially suppresses), so its kinetic part is negligible.
+Attach the angular root of \cite{FeiNodal} to the exact radial law.
+
+Bridge from \(|v|\asymp R\delta_j\) to \(v_0\) on each same side via flat overlapping log-dyadic product couplings of exact radial submarginals of the contact subplan.
+Each band of scale \(y\), mass \(O(y)\), has same-side \(U\leq Cy/L^P\) on its support (radial derivative Taylor or \(\partial^2_{yy}\asymp1/(yL^P)\)).
+Integrated potential is \(O(y^2/L^P)\); sum up to \(v_0\) gives \(O(h^{8/3}L_h^{2c-P})=o(h^{8/3})\).
+High marginal Fisher is \(O(1/y)\), with sum \(O(1/(R\delta_j))\), hence kinetic \(O(h^{8/3}/R)\).
+The low contact band's actual endpoint width is \(\asymp L^{-P}\), so low Fisher is \(O(yL^{2P})\) and negligible.
+Pair weights are normalized to partition unity and operate branch by branch, no crossing gap in the bridge and both marginals exact.
+Core/taper transitions are uniformly bounded in scaled quantile; send \(R\to\infty\) after \(h\to0\).
+
+Above \(v_0\) use the earlier exact scalar radial normal phases \cite{FeiNodal} with log-dyadic scale \(y\); the width is \(hb\) with \(b\asymp y^{1/4}L^{P/4}\).
+Relative parameter \(hb/y\asymp L_h^{(P-3c)/4}\) at \(v_0\) tends to zero.
+Use a log-log latent cutoff and flat collar cap in first boundary bands: on band \(j\) above \(v_0\), \(y_j\asymp2^j v_0\), choose \(R_{\mathrm{latent}}^2=D(\log L_h+j+1)\) and cap edge normalized \(\eta_j=c_0/(\log L_h+j+1)\) with flat band weights.
+Relative perturbation \(hb/y\) times polynomial factors in \(\log L_h+j\) is uniformly small: initial power of \(L_h\) is negative for fixed \(c\), dominates log powers, and geometric \(j\)-decay handles further derivative cost.
+Usual weighted score and cubic error per band is \(O(h^3/b)\) times a polynomial in \(\log L_h+j\), and sums to \(o(h^{8/3})\) since \(b(v_0)\asymp h^{1/3}L_h^{(c+P)/4}\).
+Cutoff/cap errors are similarly summable by large \(D\) and small \(c_0\), since leading harmonic mass of first band is \(h^2\sqrt{v_0}L_h^{-P/2}=o(h^{8/3})\), later growing geometrically slower than Gaussian error.
+Radial angular splitting and exact spatial marginal follow from the explicit \(\mathrm{SO}(3)\) kernel \cite{FeiNodal}, with expected smooth angular graph error \(O(h^3)\) from \(\int U=O(h^2)\); local bound \(U\geq c\,(\text{\(y\)-mismatch})^2\) on actual support gives Lipschitz graph angular observable comparison.
+Compact-away phases contribute \(O(h^3)\), as detailed next.
+Symmetrize and, for fermions, choose the spin singlet.
+This gives the additive upper bound with \(K_{\mathrm{jump}}\).
+\section{Explicit compact-away phase estimate}
+After removing finitely many gap neighborhoods, decompose compact regular graph part with a finite smooth flat partition.
+At extreme collars keep \(p(a+u)=p(b-u)=C_{\mathrm{out}}\exp(-c_{\mathrm{out}}/u^{q_{\mathrm{out}}})\); there \(T(a+u)=b-u\) exactly by tail equality.
+The two graphs have smooth extensions past the boundary as geometric graphs and uniformly positive normal Hessian, with bounded normal-frame and covariance derivatives.
+Artificial partition edges within regular positive-density regions may be chosen flat \(\exp(-1/u)\) in a smooth edge coordinate, and cutoff products assigned a common base factor then pulled across each co-motion map, preserving common boundary scale.
+Hence on every such oriented regular piece either ordinary bounded jet estimates hold (no edge), or ambient base density \(p_i\) satisfies
+\[
+|D^\ell\log p_i|\leq C_\ell u^{-q-\ell}\quad(\ell\leq4),
+\qquad p_i\leq C\exp(-c/u^q)
+\]
+in boundary coordinate \(u\), for some fixed \(q>0\).
+If an artificial edge coincides with a real edge, use the larger exponent (or choose partitions constant in the real endpoint collars).
+Both coordinate maps are smooth diffeomorphisms with smooth extensions here, so \(u\) is comparable and its fixed jets controlled.
+
+Use an exact one-dimensional marginal phase as in \cite{FeiNodal} with shared mobility \(\sigma\asymp\min(1,(u/d_h)^{q+1})\), smooth positive for \(u>0\) and equal to one outside a fixed multiple of \(d_h\), \(d_h=(c_*/\log(1/h))^{1/q}\) near each edge.
+Use latent Gaussian cutoff \(R_z\asymp\sqrt{A\log(1/h)}\).
+Endpoint logarithmic derivative yields \(d_i=q_i^{-1}(q_iB_i)'=O(\sigma u^{-q-1})\); in local spatial radius \(cu\), its \(j\)-th jets cost \(O(\sigma u^{-q-1-j})\).
+Relative phase time \(h\sigma/u^{q+1}\leq Chd_h^{-q-1}=o(1)\), even with latent polynomials.
+In base \(x\) and physical normal \(v=h\sigma z\), ODE Taylor gives
+\[
+|E|\leq Ch^2\sigma^2u^{-q-1},\qquad |D_vE|\leq Ch\sigma u^{-q-1},
+\qquad |D_v^2E|\leq Cu^{-q-1},
+\]
+with latent polynomials and base derivatives gaining \(u^{-1}\).
+This follows by spatial rescaling by \(u\) and time by \(\sigma/u^{q+1}\); normalized base field has factor \(u^q\) so unscaled acceleration carries \(\sigma^2u^{-q-1}\).
+Velocity fields are complete because positional speed \(O(\sigma|z|)\) vanishes at least linearly at zero edge; the phase preserves each exact submarginal.
+As in the phase estimates of \cite{FeiNodal}, \(\operatorname{id}+E\) extends by zero at the support edge (\(E\to0\)), has uniformly small Lipschitz derivative, and gives the exact score map.
+Root-score error from base log-density, mixed tube geometry and Jacobian is controlled by \(\operatorname{poly}(z)u^{-q-1}\), while leading score is \(O(1/(h\sigma))\) times Gaussian score.
+Scaled kinetic error is
+\[
+Ch\int\frac{p}{\sigma u^{q+1}}+Ch^2\int\frac{p}{u^{2q+2}}=O(h),
+\]
+uniformly by the flat \(p\) and \(\sigma\) inverse at most polynomial in \(u\).
+Potential cubic and linear remainder are also \(O(h)\) scaled from the same weight.
+Cap omission cost is \(\leq C\int_{u\leq Cd_h}p(1+\sigma^{-2})=O(h)\) by small \(c_*\), and Gaussian cutoff error is \(O(h)\) by large \(A\), so the regular piece contributes \(h^2\) times its harmonic coefficient plus \(O(h^3)\), negligible relative to \(h^{8/3}\).
+All branches and marginals mix exactly as in the main proof.
+This supplies the weighted phase estimate outside all interior gap charts.
+
+\begin{thebibliography}{9}
+\bibitem{Seidl} M. Seidl. Strong-interaction limit of density-functional theory. \emph{Phys. Rev. A}, 60 (1999), 4387--4395. \url{https://doi.org/10.1103/PhysRevA.60.4387}.
+\bibitem{CFK} C. Cotar, G. Friesecke and C. Klüppelberg. Density functional theory and optimal transportation with Coulomb cost. \url{https://arxiv.org/abs/1104.0603}.
+\bibitem{SGS} M. Seidl, P. Gori-Giorgi and A. Savin. Strictly correlated electrons in density-functional theory: A general formulation with applications to spherical densities. \emph{Phys. Rev. A}, 75 (2007), 042511. \url{https://doi.org/10.1103/PhysRevA.75.042511}.
+\bibitem{CDS} M. Colombo, S. Di Marino and F. Stra. First order expansion in the semiclassical limit of the Levy--Lieb functional. \emph{Arch. Ration. Mech. Anal.}, 249 (2025), 69. \url{https://doi.org/10.1007/s00205-025-02143-7}.
+\bibitem{GVS} P. Gori-Giorgi, G. Vignale and M. Seidl. Electronic zero-point oscillations in the strong-interaction limit of density functional theory. \emph{J. Chem. Theory Comput.}, 5 (2009), 743--753. \url{https://doi.org/10.1021/ct8005248}.
+\bibitem{FeiZPE} Felix Dongting Fei. Exact zero-point coefficient for the three-dimensional Coulomb Levy--Lieb functional. Version 2, 2026. \url{https://doi.org/10.5281/zenodo.25314241}.
+\bibitem{FeiNodal} Felix Dongting Fei. The next coefficient for a smooth nodal three-dimensional Coulomb density. Version 3, 2026, with earlier matching-order version linked therein. \href{https://github.com/felixfei-research/Research/tree/f778863720a0fd521a9c33126356c04ef250e17e/physics/mathematical-physics/coulomb-zero-point-nodal-remainder-counterexample}{Version-pinned nodal manuscript}; \href{https://github.com/felixfei-research/Research/tree/6a03acdecc78e037f9f935652bf82789b0f3beba/physics/mathematical-physics/coulomb-zero-point-nodal-remainder-counterexample}{version 2, matching estimates}.
+\end{thebibliography}
+\end{document}

@@ -54,3 +54,4 @@ Public research and supporting materials, organized by discipline.
 - [Exact zero-point coefficient for the three-dimensional Coulomb Levy–Lieb functional](physics/mathematical-physics/coulomb-levy-lieb-zero-point-coefficient/) · December 17, 2026 · [DOI, typeset v2](https://doi.org/10.5281/zenodo.25314241)
 - [Quantitative remainder on genuinely non-Monge three-electron Coulomb data](physics/mathematical-physics/non-monge-coulomb-quantitative-remainder/) · December 17, 2026
 - [The next coefficient for a smooth nodal three-dimensional Coulomb density](physics/mathematical-physics/coulomb-zero-point-nodal-remainder-counterexample/) · December 17, 2026 · version 3
+- [An additive ε^(2/3) correction for radial support gaps in the two-electron Coulomb problem](physics/mathematical-physics/coulomb-radial-support-gap-correction/) · December 17, 2026
