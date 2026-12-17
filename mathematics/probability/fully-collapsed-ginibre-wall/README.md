@@ -1,0 +1,7 @@
+# Free Energy and Marked Microscopic Limits at a Fully Collapsed Ginibre Wall
+
+**Felix Dongting Fei · 17 December 2026**
+
+For the fixed half-plane wall $a\ge\sqrt2$ in the complex Ginibre ensemble, this paper finds the $N\log N$ and $N$ log-probability corrections, the microscopic two-coordinate bulk kernel, and the marked tangential Airy law, including the critical wall. Earlier work of [Armstrong–Serfaty–Zeitouni](https://courant.nyu.edu/~serfaty/obstacle12.pdf) and [Byun](https://arxiv.org/abs/2612.26139v1) established the equilibrium and leading-rate context. No moving-wall, mixed-phase, or joint two-edge result is claimed.
+
+[Paper (PDF)](proof.pdf) · [LaTeX](proof.tex) · [Proof in Markdown](proof.md) · [BibTeX](citation.bib)
