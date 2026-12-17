@@ -30,6 +30,7 @@
 
 #### Probability and stochastic analysis
 
+- [Sharp moment blowup for the critical stochastic wave equation](../mathematics/probability/critical-stochastic-wave-moment-blowup/) · December 17, 2026
 - [Joint bulk limits and folding for polynomials of Wigner matrices](../mathematics/probability/joint-bulk-wigner-polynomial-folding/) · December 17, 2026
 - [Failure of the heavy-traffic process limit for a fixed symmetric queue](../mathematics/probability/zwart-problem-2-fixed-annular-counterexample/) · December 17, 2026
 - [The heavy-traffic process limit for symmetric queues with finite service variance](../mathematics/probability/zwart-symmetric-queues-heavy-traffic-problem-1/) · December 17, 2026

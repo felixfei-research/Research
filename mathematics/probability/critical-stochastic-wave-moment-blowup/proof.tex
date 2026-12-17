@@ -1,0 +1,118 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb}
+\addtolength{\textheight}{0.6in}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Sharp moment blowup for the critical stochastic wave equation},pdfauthor={Felix Dongting Fei}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\title[Critical stochastic wave moments]{Sharp moment blowup for the critical stochastic wave equation}
+\author{Felix Dongting Fei}
+\date{December 17, 2026}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+We prove the missing superthreshold assertion in the critical stochastic-wave moment conjecture of Balan, Le Chen and Xia Chen. For three-dimensional time-independent spatial white noise, the \(L^p\) norms of the truncated Wick chaos tend to infinity after the conjectured time for every real \(p>2\). The subthreshold bound and the second-moment threshold are due to the original authors. The proof uses Gaussian exponential duality and positive deterministic wave iterates, with no assertion at the equality time.
+\end{abstract}
+\maketitle
+
+\section{Statement and antecedents}
+Let \(W\) be real isonormal white noise on \(L^2(\mathbb R^3)\), fixed in time, and fix \(\theta>0\). Use Assumption C of Balan, Le Chen and Xia Chen \cite{bcc}, with wave operator \(\partial_t^2-\Delta\), unit initial displacement and zero initial velocity. Let
+\[
+ u_N(t,x)=1+\sum_{n=1}^N\theta^{n/2}I_n(f_n(\cdot,x;t))
+\]
+be their truncated Skorohod chaos; \(f_n\) is the iterated wave kernel (their (2.2)), symmetrized for the multiple integral \(I_n\). For the variational constant and time in their (1.7) and (1.12) set
+\begin{align*}
+ \mathcal M
+   &=\sup_{\substack{g\in H^1(\mathbb R^3)\\ \|g\|_2=1}}
+     \bigl(\|g\|_4^2-\tfrac12\|\nabla g\|_2^2\bigr),\\
+ T_p(\theta)&=\frac{\sqrt2}{\theta(p-1)\sqrt{\mathcal M}}.
+\end{align*}
+
+\begin{theorem}
+For each real \(p\ge2\) and each \(x\in\mathbb R^3\), the \(L^p\) norms of \(u_N(t,x)\) are uniformly bounded in \(N\) when \(0\le t<T_p(\theta)\), and
+\[
+ \liminf_{N\to\infty}\|u_N(t,x)\|_{L^p}=\infty
+ \qquad\text{when }t>T_p(\theta).
+\]
+\end{theorem}
+
+This is the pair of strict regimes in \cite[Remark~1.10, (1.18)]{bcc}. Their Theorems~1.7 and 5.1(iii) already give the subthreshold bound and the superthreshold \(p=2\) case. For \(p>2\), norm monotonicity also gives divergence for \(t>T_2(\theta)\). The missing region is \(T_p(\theta)<t\le T_2(\theta)\). The interpolation theorem of Chen and Eisenberg \cite[Thm.~1.6(2-i),(2-ii)]{ce} specializes to the same lower-time \(L^p\) existence threshold (their Example~2.3 and (2.4), with \(\nu=2\)); its superthreshold result is the divergence of the \(L^2\) chaos series for \(t>T_2\), not the missing higher-moment region. Neither limit at \(t=T_p(\theta)\) nor existence of a superthreshold solution is asserted here.
+
+\section{A positive deterministic dual test}
+Choose any nonnegative \(h\in C_c^\infty(\mathbb R^3)\) and write \(V=\sqrt\theta\,h\). For \(Z_h=\exp(W(h)-\|h\|_2^2/2)\), the Gaussian moment formula gives
+\[
+ \|Z_h\|_{L^{p/(p-1)}}=\exp\bigl(\|h\|_2^2/[2(p-1)]\bigr).
+\]
+The exponential-vector identity is
+\(\E[I_n(f_n)Z_h]=\langle f_n,h^{\otimes n}\rangle\).
+Indeed the \(n\)-th chaos term of \(Z_h\) is \(I_n(h^{\otimes n})/n!\), and the \(n!\) from the Wiener isometry cancels its denominator. This calculation applies directly to finite truncations.
+
+In dimension three the deterministic free wave operator \(S_s\) for initial velocity is convolution with surface measure on the sphere of radius \(s\) divided by \(4\pi s\), a positive measure of mass \(s\). Let \(U_V\) be the bounded-on-compact-times mild solution of
+\[
+ \partial_t^2 U_V=\Delta U_V+VU_V,\qquad
+ U_V(0,\cdot)=1,\quad \partial_t U_V(0,\cdot)=0.
+\]
+Its iterates are \(1+\sum_{n\ge1}\mathcal K_V^n1\), where
+\((\mathcal K_V f)(t)=\int_0^t S_{t-s}(V f(s))\,ds\).
+Contracting each noise coordinate of \(f_n\) against \(h\) in the source's time-ordered kernels gives exactly
+\(\theta^{n/2}\langle f_n,h^{\otimes n}\rangle=(\mathcal K_V^n1)(t,x)\).
+This also follows by iterating this displayed mild map. The terms are nonnegative and bounded by \(\|V\|_\infty^n t^{2n}/(2n)!\), by induction using the mass of \(S_s\). Hence \(\E[u_N(t,x)Z_h]\uparrow U_V(t,x)\), and H\"older's inequality gives
+\begin{equation}
+ \liminf_N\|u_N(t,x)\|_{L^p}\ \ge\
+ e^{-\|h\|_2^2/[2(p-1)]}\,U_V(t,x).
+ \label{eq:dual}
+\end{equation}
+Each use fixes \(h\) before taking the liminf.
+
+\section{Deterministic growth from a Rayleigh quotient}
+Let \(g\in C_c^\infty(\mathbb R^3)\) be nonnegative with \(\|g\|_2=1\), take \(H=\Delta+V\) on \(H^2\), and suppose \(0<\lambda<\langle g,Hg\rangle\). The spectral measure of \(g\) has positive mass on \([\lambda,\|V\|_\infty]\), since \(H\le\|V\|_\infty\). For the wave \(w(T)\) with zero displacement and initial velocity \(g\), the spectral multiplier at \(a\in\mathbb R\) is
+\[
+ \frac{\sinh(T\sqrt a)}{\sqrt a}\ (a>0),\qquad
+ T\ (a=0),\qquad
+ \frac{\sin(T\sqrt{-a})}{\sqrt{-a}}\ (a<0).
+\]
+The spectral solution agrees with the \(L^2\) Duhamel solution by uniqueness for bounded \(V\) and \(\|S_s\|_{2\to2}\le s\). Its positive wave-kernel series \(S_s g+\sum_{n\ge1}\mathcal K_V^n(S_\cdot g)(s)\) also converges uniformly for bounded times and gives a continuous version. The positive spectral interval gives a lower bound \(c\sinh(T\sqrt\lambda)\), while the contribution from \(a<0\) is bounded below by \(-T\). Consequently \(\langle g,w(T)\rangle\ge c\sinh(T\sqrt\lambda)-T\).
+
+For \(s\le T\), \(S_sg\le T\|g\|_\infty\). Comparing term by term with the positive series for \(U_V\) yields \(w(s,y)\le T\|g\|_\infty U_V(s,y)\). Integrating against \(g\ge0\) and using its compact support, for each large \(T\) we may choose \(y_T\in\operatorname{supp}g\) and a constant \(c'>0\) independent of \(T\) with
+\begin{equation}
+ U_V(T,y_T)\ge c' T^{-1}e^{T\sqrt\lambda}.
+ \label{eq:growth}
+\end{equation}
+
+\section{The exact threshold}
+Fix \(t>0\) and \(x\). For \(L\to\infty\) put \(h_L(z)=L^2 h(L(z-x)+y_{Lt})\). Then \(\|h_L\|_2^2=L\|h\|_2^2\), and the deterministic wave scaling with the same initial data gives \(U_{\sqrt\theta h_L}(t,x)=U_V(Lt,y_{Lt})\). Equations \eqref{eq:dual} and \eqref{eq:growth} yield
+\[
+ \liminf_N\|u_N(t,x)\|_{L^p}
+ \ge \frac{c'}{Lt}
+       \exp\!\left\{L\left(t\sqrt\lambda-
+                      \frac{\|h\|_2^2}{2(p-1)}\right)\right\}.
+\]
+The bound holds for every sufficiently large fixed \(L\); if the exponent coefficient is positive, sending \(L\to\infty\) forces divergence. No joint cutoff limit is used.
+
+Write \(q=\|\nabla g\|_2^2\) and \(\ell=\|g^2\|_2=\|g\|_4^2\). Both are positive. Let \(h=s g^2/\ell\), so \(\|h\|_2=s\) and \(\langle g,Hg\rangle=\sqrt\theta\,s\ell-q\). For this \(g\), minimization of
+\[
+ \frac{s^2}{2(p-1)\sqrt{\sqrt\theta\,s\ell-q}},
+ \qquad s>\frac{q}{\sqrt\theta\,\ell},
+\]
+gives \(s=4q/(3\sqrt\theta\,\ell)\) and value
+\(8q^{3/2}/(3\sqrt3\,\theta(p-1)\ell^2)\).
+Indeed the derivative of its logarithm is
+\(2/s-\sqrt\theta\,\ell/[2(\sqrt\theta\,s\ell-q)]\), with a unique zero, and the function diverges at both ends. The corresponding Rayleigh quotient is \(q/3>0\).
+
+Under \(g_r(z)=r^{3/2}g(rz)\), the two terms in \(\mathcal M\) are \(r^{3/2}\ell\) and \(r^2q/2\). Maximizing their difference over \(r>0\) gives \(27\ell^4/(32q^3)\) (the maximizing \(\sqrt r\) is \(3\ell/(2q)\)). The supremum defining \(\mathcal M\) is unchanged on nonnegative normalized smooth compactly supported \(g\): replace a Sobolev function by its modulus and approximate in \(H^1\) and thus \(L^4\), preserving nonnegativity with cutoff and mollification. Thus the infimum of the last displayed optimized time over \(g\) equals
+\[
+ \frac{8}{3\sqrt3\,\theta(p-1)}
+       \left(\sup_g\frac{\ell^4}{q^3}\right)^{-1/2}
+ =\frac{\sqrt2}{\theta(p-1)\sqrt{\mathcal M}}.
+\]
+If \(t>T_p(\theta)\), choose \(g\) with optimized time strictly below \(t\) and then \(\lambda<q/3\) sufficiently close to retain strictness. The exponential lower bound proves the result for every real \(p\ge2\), without requiring attainment.
+
+For completeness, the known lower-time direction follows by hypercontractivity on the finite chaos:
+\(\|u_N(\theta,t,x)\|_{L^p}\le\|u_N((p-1)\theta,t,x)\|_{L^2}\).
+The \(n\)-th chaos damping is \((p-1)^{-n/2}\), which cancels the parameter change. Apply \cite[Thm.~1.7(i)]{bcc} at \(T_2((p-1)\theta)=T_p(\theta)\). This proves the two strict regimes.
+
+\begin{thebibliography}{9}
+\bibitem{bcc} R. M. Balan, L. Chen and X. Chen, Exact asymptotics of the stochastic wave equation with time-independent noise, \emph{Ann. Inst. Henri Poincar\'e Probab. Stat.} \textbf{58} (2022), 1590--1620. \href{https://web.math.utk.edu/~xchen3/AIHP1207.pdf#page=5}{Published Remark 1.10}; \href{https://arxiv.org/abs/2007.10203v2}{arXiv:2007.10203v2}.
+\bibitem{ce} L. Chen and N. Eisenberg, Interpolating the stochastic heat and wave equations with time-independent noise: solvability and exact asymptotics, \emph{Stoch. Partial Differ. Equ. Anal. Comput.} \textbf{11} (2023), 1203--1253. \href{https://webhome.auburn.edu/~lzc0090/papers/chen_eisenberg-23-interpolating.pdf}{Author copy}.
+\end{thebibliography}
+\end{document}
