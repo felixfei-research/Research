@@ -8,6 +8,7 @@
 
 ## Probability and stochastic analysis
 
+- [Local equilibration for the one-dimensional FA-1f model at every vacancy density](probability/fa1f-local-equilibrium-all-densities/) · December 17, 2026
 - [Persistence and the Meander of Integrated Random Walks in Stable Domains of Attraction](probability/profeta-simon-discrete-stable-persistence-and-meander/) · December 17, 2026
 - [Persistence of Vicious Accelerating Walkers: the Xu–Schwarz Bound and Cone Exponents](probability/xu-schwarz-vicious-accelerating-walkers/) · December 17, 2026
 - [Exact Strict Persistence of Integrated Random Walks under Finite Variance](probability/integrated-random-walk-finite-variance/) · December 17, 2026
