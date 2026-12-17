@@ -30,6 +30,7 @@
 
 #### Probability and stochastic analysis
 
+- [Persistence and the Meander of Integrated Random Walks in Stable Domains of Attraction](../mathematics/probability/profeta-simon-discrete-stable-persistence-and-meander/) · December 17, 2026
 - [Persistence of Vicious Accelerating Walkers: the Xu–Schwarz Bound and Cone Exponents](../mathematics/probability/xu-schwarz-vicious-accelerating-walkers/) · December 17, 2026
 - [Exact Strict Persistence of Integrated Random Walks under Finite Variance](../mathematics/probability/integrated-random-walk-finite-variance/) · December 17, 2026
 - [Uniform Fixed-Shape Fisher–Hartwig Fusion and Negative-Power Gaussian Multiplicative Chaos for the Spherical Ensemble](../mathematics/probability/spherical-fisher-hartwig-fusion-and-chaos/) · December 17, 2026
