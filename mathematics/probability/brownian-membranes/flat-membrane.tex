@@ -1,91 +1,49 @@
-% Options for packages loaded elsewhere
-\PassOptionsToPackage{unicode}{hyperref}
-\PassOptionsToPackage{hyphens}{url}
-%
-\documentclass[
-]{article}
-\usepackage{amsmath,amssymb}
-\usepackage{iftex}
-\ifPDFTeX
-  \usepackage[T1]{fontenc}
-  \usepackage[utf8]{inputenc}
-  \usepackage{textcomp} % provide euro and other symbols
-\else % if luatex or xetex
-  \usepackage{unicode-math} % this also loads fontspec
-  \defaultfontfeatures{Scale=MatchLowercase}
-  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
-\fi
-\usepackage{lmodern}
-\ifPDFTeX\else
-  % xetex/luatex font selection
-\fi
-% Use upquote if available, for straight quotes in verbatim environments
-\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
-\IfFileExists{microtype.sty}{% use microtype if available
-  \usepackage[]{microtype}
-  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
-}{}
-\makeatletter
-\@ifundefined{KOMAClassName}{% if non-KOMA class
-  \IfFileExists{parskip.sty}{%
-    \usepackage{parskip}
-  }{% else
-    \setlength{\parindent}{0pt}
-    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
-}{% if KOMA class
-  \KOMAoptions{parskip=half}}
-\makeatother
-\usepackage{xcolor}
+\documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
-\setlength{\emergencystretch}{3em} % prevent overfull lines
-\providecommand{\tightlist}{%
-  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
-\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
-\ifLuaTeX
-\usepackage[bidi=basic]{babel}
-\else
-\usepackage[bidi=default]{babel}
-\fi
-\babelprovide[main,import]{american}
-% get rid of language-specific shorthands (see #6817):
-\let\LanguageShortHands\languageshorthands
-\def\languageshorthands#1{}
-\ifLuaTeX
-  \usepackage{selnolig}  % disable illegal ligatures
-\fi
-\usepackage{bookmark}
-\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
-\urlstyle{same}
-\hypersetup{
-  pdftitle={A Flat Brownian Membrane with No Strong Solution: Atar--Budhiraja Problem 1a},
-  pdfauthor={Felix Dongting Fei},
-  pdflang={en-US},
-  hidelinks,
-  pdfcreator={LaTeX via pandoc}}
-
-\title{A Flat Brownian Membrane with No Strong Solution: Atar--Budhiraja
-Problem 1a}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{linkblue}{RGB}{20,55,100}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue]{hyperref}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\dd}{\,d}
+\DeclareMathOperator{\tr}{tr}
+\setlength{\emergencystretch}{1.5em}
+\title{A Flat Brownian Membrane with No Strong Solution: Atar--Budhiraja Problem 1a}
 \author{Felix Dongting Fei}
-\date{December 17, 2026}
-
+\date{December 17, 2026 \quad (typesetting revision)}
+\hypersetup{pdftitle={A Flat Brownian Membrane with No Strong Solution: Atar--Budhiraja Problem 1a},pdfauthor={Felix Dongting Fei}}
 \begin{document}
 \maketitle
+\begin{abstract}
+On a flat two-sided Brownian membrane with smooth bounded coefficients, a purely tangential local-time push coupled to an ordinary drift yields weak uniqueness including the drivers, but no strong solution. We construct arbitrarily many distinct same-noise solutions and show conditional non-atomicity.
+\end{abstract}
 
-\subsection{1. Statement}\label{statement}
+\section{Statement}\label{statement}
 
 Use symmetric semimartingale local time with the Tanaka normalization \[
  |X_t|=|X_0|+\int_0^t\operatorname{sgn}(X_s)dX_s+L_t^0(X),
  \qquad \operatorname{sgn}(0)=0.
 \] Let \(W,B\) be independent standard Brownian motions. Start both
-coordinates at zero and consider \[
+coordinates at zero and consider \begin{equation}\label{eq:membrane}
  X_t=W_t+\int_0^t g(Y_s)\,ds,\qquad
  Y_t=B_t+\int_0^t b(Y_s)\,dL_s^0(X).                         \tag{1}
-\] Take smooth bounded functions with bounded derivatives,
+\end{equation} Take smooth bounded functions with bounded derivatives,
 \(g(y)=y,\ b(y)=1\) on \([-1,1]\). In particular one may take
 \(b\equiv1\) and \(g(y)=y\chi(y)\) with a smooth compactly supported
 cutoff equal to one near \([-1,1]\).
 
-\textbf{Theorem.} For every such choice of \(g,b\):
+\begin{theorem}\label{thm:main}
+For every such choice of \(g,b\):
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
@@ -100,17 +58,18 @@ cutoff equal to one near \([-1,1]\).
   interval is almost surely nonatomic, even when conditioning on the
   entire driving paths. There is no strong solution.
 \end{enumerate}
+\end{theorem}
 
-This gives a negative answer to
+Equation \eqref{eq:membrane} gives a negative answer to
 \href{https://rami.net.technion.ac.il/files/2018/06/skewbm.pdf\#page=4}{Atar
 and Budhiraja, Stochastic Processes and their Applications 125 (2015),
-Eq. (2.2) and Problem 1a, pp.~1913--1914}
+Eq. (2.2) and Problem 1a, pp.~1913--1914} \cite{AB}
 (\href{https://arxiv.org/pdf/1402.5703\#page=4}{preprint}). The membrane
 vector is \((0,b(y))\), with normal component zero and even a constant
 tangential component allowed. The ordinary drift \((g(y),0)\) is
 essential to this example. We do not disprove the authors' weak theorem,
 or claim nonuniqueness for their driftless Eq. (1.1). A consequence for
-smooth nonflat membranes with a flat patch is given in §8.
+smooth nonflat membranes with a flat patch is given in Section~\ref{the-surface-question-with-a-flat-patch}.
 
 The mechanism is a feedback loop. A difference in normal positions
 changes the local times and hence the tangential difference. The latter
@@ -124,8 +83,10 @@ shear. A small fractional moment is strictly increased by that shear
 rules out escape of mass into scales where the asymptotic argument would
 be inapplicable.
 
-\subsection{2. The area-preserving auxiliary
+\section{The area-preserving auxiliary
 dynamics}\label{the-area-preserving-auxiliary-dynamics}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
 
 Let \(\varphi\) be a nonnegative smooth even function supported in
 \([-1,1]\) of integral 1. Put
@@ -156,7 +117,7 @@ starting at zero satisfies \[
                        \ \ge\ |D_0|^a+c_* r^p .               \tag{3}
 \]
 
-\subsection{3. A small-scale limit and its
+\section{A small-scale limit and its
 bracket}\label{a-small-scale-limit-and-its-bracket}
 
 To prove the lemma take any sequence
@@ -254,7 +215,7 @@ removing the stops gives the local martingale identities. The Brownian
 characterization and (5) now prove (6). The filtration can be completed
 and made right-continuous.
 
-\subsection{4. The inverse clock and a strictly increasing fractional
+\section{The inverse clock and a strictly increasing fractional
 moment}\label{the-inverse-clock-and-a-strictly-increasing-fractional-moment}
 
 Consider any limit (6). Use \(S_\ell=\inf\{t:L_t^0>\ell\}\) and write \[
@@ -366,7 +327,7 @@ jump at deterministic \(h\). Consequently
 limit using Fatou for the nonnegative growing-cap payoffs. The result
 contradicts (10). \(\square\)
 
-\subsection{5. From a microscopic seed to a macroscopic
+\section{From a microscopic seed to a macroscopic
 separation}\label{from-a-microscopic-seed-to-a-macroscopic-separation}
 
 Let \(\zeta\downarrow0\) be a seed radius, and set \[
@@ -432,7 +393,7 @@ tends to zero in probability, proving (12). In particular this
 conclusion uses no assumed behavior of an unregularized difference
 process at its diagonal.
 
-\subsection{6. Constructing many solutions in the same
+\section{Constructing many solutions in the same
 filtration}\label{constructing-many-solutions-in-the-same-filtration}
 
 For fixed \(k\ge2\), take independent uniform seeds in \(C_\zeta\),
@@ -528,7 +489,7 @@ positive initial interval implies equality on all shorter ones; letting
 rational endpoints and all pairs to obtain the first assertion of the
 theorem.
 
-\subsection{7. Conditional laws have no
+\section{Conditional laws have no
 atoms}\label{conditional-laws-have-no-atoms}
 
 Theorem 2.1 of Atar--Budhiraja supplies joint weak uniqueness. Here it
@@ -561,7 +522,7 @@ restrictions). In particular a strong solution, which would give a point
 mass conditionally on the drivers, does not exist. This completes the
 proof.
 
-\subsection{8. The surface question with a flat
+\section{The surface question with a flat
 patch}\label{the-surface-question-with-a-flat-patch}
 
 The universal formulation with a smooth interface in
@@ -587,7 +548,9 @@ uniqueness. This consequence uses a genuinely nonflat graph but only a
 flat active patch; it says nothing about requiring nonzero curvature
 throughout that patch or requiring a nonzero normal push.
 
-\subsection{9. Scope and prior work}\label{scope-and-prior-work}
+\end{proof}
+
+\section{Scope and prior work}\label{scope-and-prior-work}
 
 \begin{itemize}
 \tightlist
@@ -607,13 +570,13 @@ throughout that patch or requiring a nonzero normal push.
   S. Takanobu,
   \href{https://content.ems.press/assets/public/full-texts/serials/prims/22/5/3311/online/10.2977-prims-1195177258.pdf\#page=3}{On
   the uniqueness of solutions of stochastic differential equations with
-  singular drifts}, 1986, p.~815, defines the uniqueness in Theorem B by
+  singular drifts} \cite{Tak}, 1986, p.~815, defines the uniqueness in Theorem B by
   laws. The present result concerns pathwise uniqueness and strong
   existence, not a contradiction of weak uniqueness.
 \item
   \href{https://arxiv.org/pdf/2405.06144\#page=5}{R. F. Bass and K.
   Burdzy, Pathwise non-uniqueness for Brownian motion in a quadrant with
-  oblique reflection, Theorem 2.3} already give same-noise nonuniqueness
+  oblique reflection, Theorem 2.3} \cite{BB} already give same-noise nonuniqueness
   and absence of a strong solution for an additive Brownian Skorokhod
   equation in a quadrant in a specified range of oblique reflection
   directions. Here the singular push is purely tangential on a flat,
@@ -629,4 +592,13 @@ throughout that patch or requiring a nonzero normal push.
   common-noise limit.
 \end{itemize}
 
+\begin{thebibliography}{9}
+\bibitem{AB} R. Atar and A. Budhiraja. On the multi-dimensional skew Brownian motion.
+\emph{Stochastic Processes and their Applications}, 125 (2015), 1911--1925.
+\url{https://doi.org/10.1016/j.spa.2014.12.001}.
+\bibitem{BB} R. F. Bass and K. Burdzy. Pathwise non-uniqueness for Brownian motion in a quadrant with oblique reflection.
+\url{https://arxiv.org/abs/2405.06144}.
+\bibitem{Tak} S. Takanobu. On the uniqueness of solutions of stochastic differential equations with singular drifts.
+\url{https://doi.org/10.2977/prims/1195177258}.
+\end{thebibliography}
 \end{document}

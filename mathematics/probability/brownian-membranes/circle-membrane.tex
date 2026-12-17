@@ -1,101 +1,60 @@
-% Options for packages loaded elsewhere
-\PassOptionsToPackage{unicode}{hyperref}
-\PassOptionsToPackage{hyphens}{url}
-%
-\documentclass[
-]{article}
-\usepackage{amsmath,amssymb}
-\usepackage{iftex}
-\ifPDFTeX
-  \usepackage[T1]{fontenc}
-  \usepackage[utf8]{inputenc}
-  \usepackage{textcomp} % provide euro and other symbols
-\else % if luatex or xetex
-  \usepackage{unicode-math} % this also loads fontspec
-  \defaultfontfeatures{Scale=MatchLowercase}
-  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
-\fi
-\usepackage{lmodern}
-\ifPDFTeX\else
-  % xetex/luatex font selection
-\fi
-% Use upquote if available, for straight quotes in verbatim environments
-\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
-\IfFileExists{microtype.sty}{% use microtype if available
-  \usepackage[]{microtype}
-  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
-}{}
-\makeatletter
-\@ifundefined{KOMAClassName}{% if non-KOMA class
-  \IfFileExists{parskip.sty}{%
-    \usepackage{parskip}
-  }{% else
-    \setlength{\parindent}{0pt}
-    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
-}{% if KOMA class
-  \KOMAoptions{parskip=half}}
-\makeatother
-\usepackage{xcolor}
+\documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
-\setlength{\emergencystretch}{3em} % prevent overfull lines
-\providecommand{\tightlist}{%
-  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
-\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
-\ifLuaTeX
-\usepackage[bidi=basic]{babel}
-\else
-\usepackage[bidi=default]{babel}
-\fi
-\babelprovide[main,import]{american}
-% get rid of language-specific shorthands (see #6817):
-\let\LanguageShortHands\languageshorthands
-\def\languageshorthands#1{}
-\ifLuaTeX
-  \usepackage{selnolig}  % disable illegal ligatures
-\fi
-\usepackage{bookmark}
-\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
-\urlstyle{same}
-\hypersetup{
-  pdftitle={A Circular Brownian Membrane with No Strong Solution: Atar--Budhiraja Problem 1b},
-  pdfauthor={Felix Dongting Fei},
-  pdflang={en-US},
-  hidelinks,
-  pdfcreator={LaTeX via pandoc}}
-
-\title{A Circular Brownian Membrane with No Strong Solution:
-Atar--Budhiraja Problem 1b}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{linkblue}{RGB}{20,55,100}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue]{hyperref}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\dd}{\,d}
+\DeclareMathOperator{\tr}{tr}
+\setlength{\emergencystretch}{1.5em}
+\title{A Circular Brownian Membrane with No Strong Solution: Atar--Budhiraja Problem 1b}
 \author{Felix Dongting Fei}
-\date{December 17, 2026}
-
+\date{December 17, 2026 \quad (typesetting revision)}
+\hypersetup{pdftitle={A Circular Brownian Membrane with No Strong Solution: Atar--Budhiraja Problem 1b},pdfauthor={Felix Dongting Fei}}
 \begin{document}
 \maketitle
+\begin{abstract}
+On the unit circle, any nonzero constant tangential push driven by surface local time gives a weakly unique law including the Cartesian driver, but no strong solution. We construct arbitrarily many distinct same-noise solutions and show conditional non-atomicity.
+\end{abstract}
 
-\subsection{1. Statement}\label{statement}
+\section{Statement}\label{statement}
 
 Let \(J(x_1,x_2)=(-x_2,x_1)\), let \(W\) be standard planar Brownian
 motion, and let \(\lambda\) be \textbf{any fixed real number other than
-zero}. Consider \[
+zero}. Consider \begin{equation}\label{eq:membrane}
  X_t=x_*+W_t+\lambda\int_0^t JX_s\,dL_s,\qquad
            |x_*|=1,\qquad L=L^1(|X|).                           \tag{1}
-\] Here \(L^1\) denotes symmetric local time at level 1 in the Tanaka
+\end{equation} Here \(L^1\) denotes symmetric local time at level 1 in the Tanaka
 normalization. This is the surface local time: the signed distance is
 \(|X|-1\) and the radial bracket is \(dt\) in a neighborhood of the
 circle. The coefficient on the circle is smooth, purely tangential and
 nowhere zero. There is no ordinary drift. This is a two-sided membrane,
 not a reflecting domain.
 
-\textbf{Theorem.} The law including the driving path is unique.
+\begin{theorem}\label{thm:main}
+The law including the driving path is unique.
 Nevertheless, for every finite \(k\ge2\) one can realize \(k\) solutions
 adapted to a common filtration with the \textbf{same planar Brownian
 motion} and the \textbf{same starting point}, almost surely pairwise
 different on every positive initial interval. The conditional law of any
 such solution segment given the entire driving path has no atoms. In
 particular there is no strong solution.
+\end{theorem}
 
-This answers the smooth-interface pathwise question in
+Equation \eqref{eq:membrane} answers the smooth-interface pathwise question in
 \href{https://rami.net.technion.ac.il/files/2018/06/skewbm.pdf\#page=4}{Atar--Budhiraja
-(2015), Problem 1b, p.~1914} negatively for a genuinely curved example,
+(2015), Problem 1b, p.~1914} \cite{AB} negatively for a genuinely curved example,
 without the flat patch or the ordinary drift of
 \href{https://github.com/felixfei-research/Research/blob/main/mathematics/probability/brownian-membranes/flat-membrane.md}{the flat-membrane companion}. A local smooth
 flattening gives their Eq. (2.4) up to chart exit. The separation occurs
@@ -112,8 +71,10 @@ moment gain for it and transfer the gain to regularized dynamics
 preserving planar area. These two facts, not a uniqueness assertion for
 the singular limiting pair, are used to construct the coupling.
 
-\subsection{2. Log-polar coordinates and smooth
+\section{Log-polar coordinates and smooth
 approximation}\label{log-polar-coordinates-and-smooth-approximation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
 
 Identify the plane with \(\mathbb C\) for writing angles. Take a smooth
 nonnegative even mollifier \(\varphi\) of integral one supported in
@@ -174,7 +135,7 @@ integrands and increasing integrators to continuous limits on compacts
 suffices. This argument applies to independent random initial points
 tending to \(x_*\) as well.
 
-\subsection{3. Difference equations in the first particle's
+\section{Difference equations in the first particle's
 clock}\label{difference-equations-in-the-first-particles-clock}
 
 Consider two solutions of (2) with a common Cartesian driver. In the
@@ -212,8 +173,8 @@ starting pair with \(w_0=0,\ R(D_0,Z_0)=r\), one has \[
        \mathbb E\min(|D(S_{hr})|^a,K r^p)\ge |D_0|^a+c r^p .    \tag{5}
 \]
 
-\subsection{\texorpdfstring{4. Identification at scales
-\(r^3,r^2\)}{4. Identification at scales r\^{}3,r\^{}2}}\label{identification-at-scales-r3r2}
+\section{\texorpdfstring{Identification at scales
+\(r^3,r^2\)}{Identification at scales r cubed and r squared}}\label{identification-at-scales-r3r2}
 
 Take \(r\downarrow0,\ \epsilon/r^3\to0\) along any sequence. Choose the
 short representative of \(Z_0\) and then a continuous lift. Use the
@@ -324,7 +285,7 @@ the asserted martingales. Subtracting the indicated stochastic integral
 from \(U-u\) gives a continuous local martingale of zero bracket. This
 establishes (8), with the usual augmentation of the filtration.
 
-\subsection{5. A Cauchy shear at inverse local
+\section{A Cauchy shear at inverse local
 time}\label{a-cauchy-shear-at-inverse-local-time}
 
 Take any limit (8), with \(S_\ell=\inf\{t:L_t^0(w)>\ell\}\) and
@@ -440,7 +401,7 @@ identifies \(D(S_{h_jr_j})/r_j^3\) in the unscaled notation with
 inequality by \(r_j^p\); Fatou applied to the nonnegative growing-cap
 payoffs contradicts (12). This proves the lemma.
 
-\subsection{6. Planar area and the adaptive
+\section{Planar area and the adaptive
 clock}\label{planar-area-and-the-adaptive-clock}
 
 By rotation take \(x_*=(1,0)\). Fix any finite number \(k\ge2\) of
@@ -513,7 +474,7 @@ started at zero, tending to zero as \(H\downarrow0\). Applying
 system of regularized particles is used, not a proposed dynamics of
 singular particles started off the diagonal.
 
-\subsection{7. Passing to common-noise
+\section{Passing to common-noise
 solutions}\label{passing-to-common-noise-solutions}
 
 By the marginal convergence in §2 the finite families are jointly tight,
@@ -552,7 +513,9 @@ projecting to a shorter rational one. A strong solution would be a
 measurable function of the Cartesian driving path and could not have
 these conditional distributions. This finishes the proof.
 
-\subsection{8. Scope and attribution}\label{scope-and-attribution}
+\end{proof}
+
+\section{Scope and attribution}\label{scope-and-attribution}
 
 \begin{itemize}
 \tightlist
@@ -574,7 +537,7 @@ these conditional distributions. This finishes the proof.
 \item
   \href{https://arxiv.org/pdf/2405.06144\#page=5}{R. F. Bass and K.
   Burdzy, Pathwise non-uniqueness for Brownian motion in a quadrant with
-  oblique reflection, Theorem 2.3} already give same-noise nonuniqueness
+  oblique reflection, Theorem 2.3} \cite{BB} already give same-noise nonuniqueness
   and absence of a strong solution for an additive Brownian Skorokhod
   equation in a quadrant in a specified range of oblique reflection
   directions. Here the interface is a smooth, two-sided permeable circle
@@ -591,4 +554,11 @@ these conditional distributions. This finishes the proof.
   curvature alone suffices, even at constant tangential strength.
 \end{itemize}
 
+\begin{thebibliography}{9}
+\bibitem{AB} R. Atar and A. Budhiraja. On the multi-dimensional skew Brownian motion.
+\emph{Stochastic Processes and their Applications}, 125 (2015), 1911--1925.
+\url{https://doi.org/10.1016/j.spa.2014.12.001}.
+\bibitem{BB} R. F. Bass and K. Burdzy. Pathwise non-uniqueness for Brownian motion in a quadrant with oblique reflection.
+\url{https://arxiv.org/abs/2405.06144}.
+\end{thebibliography}
 \end{document}
