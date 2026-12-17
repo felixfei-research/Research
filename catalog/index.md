@@ -30,6 +30,7 @@
 
 #### Probability and stochastic analysis
 
+- [Cover-Time Moments of Critical Galton–Watson Trees with Finite Variance](../mathematics/probability/critical-gw-cover-time-moments/) · December 17, 2026
 - [The optimal cost of an online spanning tree in random order](../mathematics/probability/online-spanning-tree-random-order/) · December 17, 2026
 - [Cover times and strictly positive local times on compact real trees](../mathematics/probability/compact-real-tree-cover-local-times/) · December 17, 2026
 - [Sharp angular integrability for the derivative martingale of branching Brownian motion](../mathematics/probability/branching-brownian-angular-integrability/) · December 17, 2026
