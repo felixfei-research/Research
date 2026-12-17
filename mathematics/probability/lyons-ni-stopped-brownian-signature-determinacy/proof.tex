@@ -1,0 +1,62 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,hyperref}
+\title[Determinacy of stopped Brownian signatures]{Expected signatures determine stopped Brownian signature laws}
+\author{Felix Dongting Fei}
+\date{December 17, 2026}
+\hypersetup{pdftitle={Expected signatures determine stopped Brownian signature laws},pdfauthor={Felix Dongting Fei}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\begin{document}
+\begin{abstract}
+The expected Stratonovich signature of Brownian motion at any stopping time with a positive exponential moment determines its law among Borel probability measures on the entire group-like tensor group. In particular, this holds at first exit from any bounded open set, without boundary regularity. A uniform strip estimate for matrix developments and the shuffle identity transport analytic continuation to competing laws without assuming their analytic integrability.
+\end{abstract}
+\maketitle
+
+Lyons and Ni asked whether the stopped Brownian signature law is determined by its expected signature \cite[abstract and Section 1]{LN}. Liu, Lyu and Ni \cite[Conditions (ROC) and Corollary 3.28]{LLN} establish the same reference Brownian stopping-time scope considered here, but only when competitors satisfy their positive-radius and analytic-development conditions (ROC). Their argument uses analyticity on both sides and notes the earlier route through Chevyrev--Lyons, Example 6.20 and Proposition 6.25. We instead transfer $L^2$ analyticity from the reference law through a shuffle-polynomial isometry and identify the continuation sample by sample. This neither asserts an infinite radius of the expected tensor series nor contradicts finite-radius results \cite{BDMN,LiNi}.
+
+Let $E=E(\R^d)$ denote the entire tensor algebra of Chevyrev and Lyons \cite{CL}, with topology given by the seminorms $\sum_{n\ge0}r^n\|g^n\|_\pi$ for positive integers $r$ (projective tensor norms). Let $G$ be its group-like elements with level zero one. An expected signature here is the list of all expected word coordinates, assumed individually integrable. The shuffle identity holds for elements of $G$. The space $E$ is separable Fr\'echet by completeness of each weighted sum and density of finite tensors; $G$ is closed by the shuffle equations, hence Polish. We use the unitary-transform uniqueness theorem of Chevyrev and Lyons \cite[Propositions 4.4 and 6.1]{CL}: expectations of all finite-dimensional unitary developments distinguish Borel probability measures on $G$.
+
+\begin{theorem}
+Let $B$ be Brownian motion in $\R^d$ started at a fixed point, and let $\tau$ be a stopping time with $\E e^{\alpha\tau}<\infty$ for some $\alpha>0$. The law of the Stratonovich signature $S_{0,\tau}$ is the unique Borel probability measure on $G$ with its expected signature. In particular the conclusion holds for first exit from every bounded open set containing the initial point.
+\end{theorem}
+
+\begin{proof}
+Fix a real-linear map $A:\R^d\to\mathfrak u(k)$, put $A_i=A(e_i)$ and $K=\sum_i\|A_i\|_{\rm op}^2$. Write
+\[
+ F_z(g)=\sum_{n\ge0}z^n A^{\otimes n}(g^n),
+\]
+where contraction multiplies matrices in word order. The series defines a jointly measurable function, entire in $z$ for every $g\in G$ and unitary when $z$ is real. For each $z$, $U_t(z)=F_z(S_{0,t})$ is the matrix Stratonovich development $dU=\sum_i zUA_i\circ dB_i$, $U_0=I$. This is the canonical signature-development identity (for complex $z$, apply the real signature-development identity after realifying the matrix representation). The canonical Brownian lift has an entire signature on every compact time interval, and $\tau<\infty$ almost surely.
+
+Every stopped word coordinate belongs to $L^2$. The differential for a nonempty word $w$ ending in $i$ has martingale term $S_{w^-}dB_i$ and drift $\tfrac12 S_{w^{--}}dt$ if its last two indices agree, otherwise zero. Induction and the Burkholder--Davis--Gundy inequality give finite fourth moments of its supremum up to unit time. Brownian scaling yields a bound $C_w(n+1)^{2|w|}$ for the fourth moment up to $n+1$. On $n\le\tau<n+1$ apply Cauchy--Schwarz against the exponential tail of $\tau$ and sum.
+
+For the analytic estimate put $b=\operatorname{Im}z$ and $Z=\|U(z)\|_{\rm HS}^2$. The It\^o drift of $U$ is $\tfrac12\sum_i z^2 UA_i^2$. Skew-adjointness gives
+\[
+ dZ=2\sum_i \operatorname{Re}\!\left(z\operatorname{tr}(U^*UA_i)\right)dB_i
+        +2b^2\sum_i\|UA_i\|_{\rm HS}^2dt .
+\]
+Indeed the trace in the martingale term is imaginary, and
+$\operatorname{tr}(U^*UA_i^2)=-\|UA_i\|_{\rm HS}^2$.
+The quadratic variation rate of $Z$ is at most $4b^2KZ^2$, and the drift rate of $Z^2$ at most $8b^2KZ^2$. Thus $e^{-8b^2Kt}Z_t^2$ is a nonnegative supermartingale. Optional sampling at $\tau\wedge m$, Fatou and Cauchy--Schwarz give
+\[
+ \E\|U_\tau(z)\|_{\rm HS}^2\le k\big(\E e^{8b^2K\tau}\big)^{1/2}.
+\]
+Take $h>0$ with $8Kh^2<\alpha$ (arbitrary $h$ if $K=0$). This bound is uniform throughout $|\operatorname{Im} z|<h$.
+
+Write $\mu$ for the Brownian signature law and $\nu$ for a competitor with the same expected signature. For every disk compactly contained in the strip, the pointwise Cauchy coefficient at order $n$ on a circle of radius $r$ has $L^2(\mu)$ norm at most $Cr^{-n}$, by Jensen's inequality and the uniform bound. Hence its Taylor series converges absolutely in $L^2$ on smaller disks and represents $F_z$ there, since it also agrees pointwise with the entire series. In particular $z\mapsto F_z$ is holomorphic with values in $L^2(\mu)$, entrywise.
+
+The shuffle identity writes the product of any two word polynomials as another word polynomial. Therefore under $\nu$ every word polynomial is in $L^2$, and all their Gram entries agree with those under $\mu$. The closures of the polynomial spans, $H_\mu$ and $H_\nu$, admit a surjective isometry $J:H_\mu\to H_\nu$ sending each polynomial to itself. The Taylor coefficients at zero of $F_z$ are polynomials, so $F_z$ lies in $H_\mu$ near zero. Projecting onto $H_\mu^\perp$ and using the holomorphic identity theorem gives $F_z\in H_\mu$ on the full strip. Thus $V(z)=JF_z$ is holomorphic in $L^2(\nu)$ and has the original polynomial Taylor coefficients at zero.
+
+For clarity, an $L^2(\nu)$-holomorphic function on the strip has an almost surely sample-holomorphic representative. Cover the strip by countably many disks with compact closures inside it, include one centered at zero, and choose measurable representatives for each disk's Taylor coefficients. For any rational radius strictly smaller than that disk's radius, the sum of the $L^1$ norms of the coefficients times the corresponding powers of the radius is finite, by the $L^2$ Cauchy bounds. Outside one null set all these series converge normally on each disk. At each fixed point they represent the $L^2$ value by convergence in $L^2$ and a subsequence. At countably many dense points in each overlap, choose a common null set so that the two representations agree. The scalar identity theorem patches them. At zero all Taylor coefficients simultaneously agree almost surely with those of the pointwise entire $F_z(g)$. The sample identity theorem now gives $V(z)=F_z$ on the strip outside one null set (for this $A$). No analytic integrability of the competitor was assumed.
+
+The constant one is preserved by $J$, so expectations of $F_1$ agree under $\mu$ and $\nu$. Apply unitary-transform uniqueness, varying $k$ and $A$. Finally, for a bounded domain inside a ball of radius $L$, each independent unit Brownian increment of length greater than $2L$ precludes remaining inside. Thus first exit has a geometric integer-time tail and a positive exponential moment.
+\end{proof}
+
+\begin{thebibliography}{10}
+\bibitem{LN} T. Lyons and H. Ni, Expected signature of Brownian motion up to the first exit time from a bounded domain, Ann. Probab. 43 (2015), 2729--2762, \href{https://arxiv.org/abs/1101.5902}{arXiv:1101.5902}.
+\bibitem{LLN} C. Liu, Z. Lyu and H. Ni, The $L^q$-bounds for derivatives of unitary developments of random continuous geometric rough paths, \href{https://arxiv.org/html/2609.06980v2}{arXiv:2609.06980v2}.
+\bibitem{CL} I. Chevyrev and T. Lyons, Characteristic functions of measures on geometric rough paths, Ann. Probab. 44 (2016), 4049--4082, \href{https://doi.org/10.1214/15-AOP1068}{doi:10.1214/15-AOP1068}.
+\bibitem{BDMN} H. Boedihardjo, J. Diehl, M. Mezzarobba and H. Ni, The expected signature of Brownian motion stopped on the boundary of a circle has finite radius of convergence, \href{https://arxiv.org/abs/1905.13034}{arXiv:1905.13034}.
+\bibitem{LiNi} S. Li and H. Ni, Expected signature of stopped Brownian motion on $d$-dimensional $C^{2,\alpha}$-domains has finite radius of convergence everywhere: $2\leq d\leq8$, \href{https://arxiv.org/abs/2011.07917}{arXiv:2011.07917}.
+\end{thebibliography}
+\end{document}
