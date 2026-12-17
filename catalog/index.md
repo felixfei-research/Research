@@ -30,6 +30,7 @@
 
 #### Probability and stochastic analysis
 
+- [Absence of Quenched Absolutely Continuous Spectrum on Near-Critical Poisson Galton–Watson Trees](../mathematics/probability/near-critical-poisson-gw-no-ac-spectrum/) · December 17, 2026
 - [Spatial Averages at the Hardy Threshold for the Stochastic Heat Equation](../mathematics/probability/hardy-critical-stochastic-heat-averages/) · December 17, 2026
 - [Free Energy and Marked Microscopic Limits at a Fully Collapsed Ginibre Wall](../mathematics/probability/fully-collapsed-ginibre-wall/) · December 17, 2026
 - [Cover-Time Moments of Critical Galton–Watson Trees with Finite Variance](../mathematics/probability/critical-gw-cover-time-moments/) · December 17, 2026
