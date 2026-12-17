@@ -19,6 +19,7 @@ Public research and supporting materials, organized by discipline.
 - [Brownian Membranes without Strong Solutions: Atar–Budhiraja Problems 1a and 1b](mathematics/probability/brownian-membranes/) · December 17, 2026 · [Flat-membrane DOI](https://doi.org/10.5281/zenodo.25312893) · [Circular-membrane DOI](https://doi.org/10.5281/zenodo.25312897)
 
 - [BRAVO for Critical Finite-Buffer Renewal Queues](mathematics/probability/finite-buffer-bravo/) · December 17, 2026 · [DOI](https://doi.org/10.5281/zenodo.25312917)
+- [Diffusive invariance principle for the ordinary tagged particle in axis-biased nearest-neighbor exclusion on Z²](mathematics/probability/axis-biased-tagged-exclusion/) · December 17, 2026
 
 - [A Weak Logarithmic Tail and the Cutoff Phase Transition for Continuum Polymers in Lévy Noise](mathematics/probability/levy-polymer-cutoff-transition/) · December 17, 2026 · [DOI](https://doi.org/10.5281/zenodo.25312921)
 
