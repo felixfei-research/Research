@@ -77,6 +77,7 @@
 
 #### Statistical mechanics
 
+- [Algebraic decay of correlations in the two-dimensional XY model with inverse-fourth interactions](../physics/statistical-mechanics/marginal-xy-algebraic-decay/) · December 17, 2026
 - [Exponential clustering and analytic pressure in the one-dimensional repulsive Bose–Hubbard model](../physics/statistical-mechanics/bose-hubbard-chain-all-temperatures/) · December 17, 2026
 - [Low-temperature order and quenched coexistence on the long-range Gaussian Nishimori line](../physics/statistical-mechanics/long-range-gaussian-nishimori-coexistence/) · December 17, 2026
 - [Relative entropy can increase in homogeneous inelastic hard-sphere gases](../physics/statistical-mechanics/granular-hcs-relative-entropy/) · December 17, 2026
