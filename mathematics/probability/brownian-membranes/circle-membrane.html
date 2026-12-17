@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Felix Fei Research" />
+  <meta name="dcterms.date" content="2026-12-17" />
+  <title>A Brownian membrane on the unit circle: no strong solution without any ordinary drift</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">A Brownian membrane on the unit circle: no strong
+solution without any ordinary drift</h1>
+<p class="author">Felix Fei Research</p>
+<p class="date">December 17, 2026</p>
+</header>
+<h2 id="statement">1. Statement</h2>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><msub><mi>x</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><msub><mi>x</mi><mn>2</mn></msub><mo>,</mo><msub><mi>x</mi><mn>1</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">J(x_1,x_2)=(-x_2,x_1)</annotation></semantics></math>,
+let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>
+be standard planar Brownian motion, and let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>
+be <strong>any fixed real number other than zero</strong>. Consider
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>t</mi></msub><mo>=</mo><msub><mi>x</mi><mo>*</mo></msub><mo>+</mo><msub><mi>W</mi><mi>t</mi></msub><mo>+</mo><mi>λ</mi><msubsup><mo>∫</mo><mn>0</mn><mi>t</mi></msubsup><mi>J</mi><msub><mi>X</mi><mi>s</mi></msub><mspace width="0.167em"></mspace><mi>d</mi><msub><mi>L</mi><mi>s</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>x</mi><mo>*</mo></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><mn>1</mn><mo>,</mo><mspace width="2.0em"></mspace><mi>L</mi><mo>=</mo><msup><mi>L</mi><mn>1</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>X</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ X_t=x_*+W_t+\lambda\int_0^t JX_s\,dL_s,\qquad
+           |x_*|=1,\qquad L=L^1(|X|).                           \tag{1}
+</annotation></semantics></math> Here
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>L</mi><mn>1</mn></msup><annotation encoding="application/x-tex">L^1</annotation></semantics></math>
+denotes symmetric local time at level 1 in the Tanaka normalization.
+This is the surface local time: the signed distance is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>X</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">|X|-1</annotation></semantics></math>
+and the radial bracket is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">dt</annotation></semantics></math>
+in a neighborhood of the circle. The coefficient on the circle is
+smooth, purely tangential and nowhere zero. There is no ordinary drift.
+This is a two-sided membrane, not a reflecting domain.</p>
+<p><strong>Theorem.</strong> The law including the driving path is
+unique. Nevertheless, for every finite
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">k\ge2</annotation></semantics></math>
+one can realize
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+solutions adapted to a common filtration with the <strong>same planar
+Brownian motion</strong> and the <strong>same starting point</strong>,
+almost surely pairwise different on every positive initial interval. The
+conditional law of any such solution segment given the entire driving
+path has no atoms. In particular there is no strong solution.</p>
+<p>This answers the smooth-interface pathwise question in <a
+href="https://rami.net.technion.ac.il/files/2018/06/skewbm.pdf#page=4">Atar–Budhiraja
+(2015), Problem 1b, p. 1914</a> negatively for a genuinely curved
+example, without the flat patch or the ordinary drift of <a
+href="flat-membrane.md">the flat-membrane companion</a>. A local smooth
+flattening gives their Eq. (2.4) up to chart exit. The separation occurs
+already before any such exit. The theorem is for the original common
+<strong>Cartesian</strong> driver. Changing to a state-dependent rotated
+noise separately for each solution would change the pathwise
+question.</p>
+<p>The argument is self-contained relative to the companion. In the
+flat-membrane companion the limit on the local-time clock has a
+one-sided stable shear, produced by an ordinary drift difference. Here
+curvature produces a <em>stochastic</em> shear, a symmetric Cauchy
+process on that clock, with different scaling. We prove a strict
+fractional moment gain for it and transfer the gain to regularized
+dynamics preserving planar area. These two facts, not a uniqueness
+assertion for the singular limiting pair, are used to construct the
+coupling.</p>
+<h2 id="log-polar-coordinates-and-smooth-approximation">2. Log-polar
+coordinates and smooth approximation</h2>
+<p>Identify the plane with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ℂ</mi><annotation encoding="application/x-tex">\mathbb C</annotation></semantics></math>
+for writing angles. Take a smooth nonnegative even mollifier
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>φ</mi><annotation encoding="application/x-tex">\varphi</annotation></semantics></math>
+of integral one supported in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-1,1]</annotation></semantics></math>
+and put
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>φ</mi><mi>ϵ</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>ϵ</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi>φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mi>/</mi><mi>ϵ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\varphi_\epsilon(x)=\epsilon^{-1}\varphi(x/\epsilon)</annotation></semantics></math>.
+Use
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>X</mi><mo>=</mo><mi>d</mi><mi>W</mi><mo>+</mo><mi>λ</mi><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>X</mi><mo stretchy="true" form="postfix">|</mo></mrow><mrow><mi>−</mi><mn>2</mn></mrow></msup><mi>J</mi><mi>X</mi><mspace width="0.167em"></mspace><msub><mi>φ</mi><mi>ϵ</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mo>log</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>X</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ dX=dW+\lambda |X|^{-2}JX\,\varphi_\epsilon(\log |X|)\,dt .
+                                                               \tag{2}
+</annotation></semantics></math> The field, extended by zero at the
+origin, is smooth and compactly supported, and has zero divergence since
+the scalar factor is radial. For each fixed continuous driving path the
+map from the starting point to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mi>t</mi></msub><annotation encoding="application/x-tex">X_t</annotation></semantics></math>
+preserves planar area, by subtracting the additive path and applying the
+ordinary Jacobian formula. The flow is global and invertible for each
+fixed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϵ</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\epsilon&gt;0</annotation></semantics></math>.</p>
+<p>For either (1) or (2), started away from zero, the radius has the
+two-dimensional Bessel equation by Itô’s formula: the tangential term
+has no radial part. It never hits zero. This reasoning can first be
+stopped on annuli, then the standard nonhitting and nonexplosion
+properties of planar Brownian radius remove the stopping. In the
+increasing clock
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>t</mi></msubsup><msup><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>X</mi><mi>v</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mrow><mi>−</mi><mn>2</mn></mrow></msup><mi>d</mi><mi>v</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>t</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>u</mi></msubsup><msup><mi>e</mi><mrow><mn>2</mn><msub><mi>w</mi><mi>s</mi></msub></mrow></msup><mi>d</mi><mi>s</mi><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>w</mi><mi>u</mi></msub><mo>=</mo><mo>log</mo><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>X</mi><mrow><mi>t</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">
+ u(t)=\int_0^t |X_v|^{-2}dv,\qquad
+ t(u)=\int_0^u e^{2w_s}ds,\qquad
+ w_u=\log |X_{t(u)}|,
+</annotation></semantics></math> the log radius and the continuous
+angular lift satisfy
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>u</mi></msub><mo>=</mo><msub><mi>w</mi><mn>0</mn></msub><mo>+</mo><msub><mi>A</mi><mi>u</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>θ</mi><mi>u</mi></msub><mo>=</mo><msub><mi>θ</mi><mn>0</mn></msub><mo>+</mo><msub><mi>B</mi><mi>u</mi></msub><mo>+</mo><mi>λ</mi><mrow><mo stretchy="true" form="prefix">{</mo><mtable><mtr><mtd columnalign="left" style="text-align: left"><msubsup><mi>L</mi><mi>u</mi><mn>0</mn></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mtd><mtd columnalign="left" style="text-align: left"><mtext mathvariant="normal">in (1)</mtext><mo>,</mo></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><msubsup><mo>∫</mo><mn>0</mn><mi>u</mi></msubsup><msub><mi>φ</mi><mi>ϵ</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>w</mi><mi>s</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>d</mi><mi>s</mi><mo>,</mo></mtd><mtd columnalign="left" style="text-align: left"><mtext mathvariant="normal">in (2)</mtext><mi>.</mi></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">
+ w_u=w_0+A_u,\qquad
+ \theta_u=\theta_0+B_u+\lambda
+ \begin{cases}
+ L_u^0(w), &amp;\text{in (1)},\\
+ \int_0^u\varphi_\epsilon(w_s)ds, &amp;\text{in (2)} .
+ \end{cases}                                                   \tag{3}
+</annotation></semantics></math> Here
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>,</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">A,B</annotation></semantics></math>
+are independent standard Brownian motions in the changed filtration. In
+fact the log-radius and angle gradients are the radial and tangential
+unit vectors divided by the radius; both functions are locally harmonic.
+This gives the martingale brackets, and the angle gradient pairs with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mi>X</mi></mrow><annotation encoding="application/x-tex">JX</annotation></semantics></math>
+to give 1. The radial local time transforms with derivative 1 at radius
+1 and then by the time change. The clock is unbounded: a finite limiting
+bracket would make the log radius converge to a finite value,
+contradicting finiteness of the clock. Conversely the integral defining
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">t(u)</annotation></semantics></math>
+diverges as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>→</mo><mi>∞</mi></mrow><annotation encoding="application/x-tex">u\to\infty</annotation></semantics></math>
+by Brownian recurrence and infinite occupation of a fixed interval.</p>
+<p>Equation (3) determines the joint law in (1), since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mrow><mi>t</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msub><mo>=</mo><mo>exp</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>w</mi><mi>u</mi></msub><mo>+</mo><mi>i</mi><msub><mi>θ</mi><mi>u</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">X_{t(u)}=\exp(w_u+i\theta_u)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>
+is recovered from (1). It also constructs a weak solution by starting
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>,</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">A,B</annotation></semantics></math>:
+the exponential map gives, in physical time, a continuous martingale
+part with identity bracket density and the stated angular push. In (2),
+as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϵ</mi><mo>↓</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\epsilon\downarrow0</annotation></semantics></math>
+and the initial point tends to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mo>*</mo></msub><annotation encoding="application/x-tex">x_*</annotation></semantics></math>,
+(3) yields convergence in law locally uniformly, including the drivers
+and the increasing clocks of the angular pushes before multiplication by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>.
+Indeed couple with fixed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>,</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">A,B</annotation></semantics></math>;
+the smoothed local times converge on compact intrinsic intervals by
+joint continuity of Brownian local times, the increasing physical clocks
+and their inverses converge locally uniformly, and the drivers follow by
+subtracting the pushes. More explicitly the latter are Stieltjes
+integrals of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mi>J</mi><mi>X</mi></mrow><annotation encoding="application/x-tex">\lambda JX</annotation></semantics></math>
+against the increasing functions
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mrow><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msubsup><msub><mi>φ</mi><mi>ϵ</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>w</mi><mi>s</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>d</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">\int_0^{u(t)}\varphi_\epsilon(w_s)ds</annotation></semantics></math>;
+uniform convergence of integrands and increasing integrators to
+continuous limits on compacts suffices. This argument applies to
+independent random initial points tending to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mo>*</mo></msub><annotation encoding="application/x-tex">x_*</annotation></semantics></math>
+as well.</p>
+<h2 id="difference-equations-in-the-first-particles-clock">3. Difference
+equations in the first particle’s clock</h2>
+<p>Consider two solutions of (2) with a common Cartesian driver. In the
+first particle’s clock write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>,</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">w,\theta</annotation></semantics></math>
+for its log radius and lifted angle,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>+</mo><mi>D</mi><mo>,</mo><mi>θ</mi><mo>+</mo><mi>Z</mi></mrow><annotation encoding="application/x-tex">w+D,\theta+Z</annotation></semantics></math>
+for those of the second. Set
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>D</mi></mrow></msup><mo>cos</mo><mi>Z</mi><mo>−</mo><mn>1</mn><mo>,</mo><mspace width="2.0em"></mspace><mi>Q</mi><mo>=</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>D</mi></mrow></msup><mo>sin</mo><mi>Z</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ P=e^{-D}\cos Z-1,\qquad Q=e^{-D}\sin Z .
+</annotation></semantics></math> Rotating the two orthonormal frames
+relative to each other in (3) gives the following exact equations, with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>,</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">A,B</annotation></semantics></math>
+the first particle’s intrinsic Brownian pair:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>d</mi><mi>w</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>d</mi><mi>A</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>d</mi><mi>D</mi><mo>=</mo><mi>P</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>A</mi><mo>+</mo><mi>Q</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>B</mi><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mi>d</mi><mi>Z</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>−</mi><mi>Q</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>A</mi><mo>+</mo><mi>P</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>B</mi><mo>+</mo><mi>λ</mi><mrow><mo stretchy="true" form="prefix">[</mo><msup><mi>e</mi><mrow><mi>−</mi><mn>2</mn><mi>D</mi></mrow></msup><msub><mi>φ</mi><mi>ϵ</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo>+</mo><mi>D</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mi>φ</mi><mi>ϵ</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mi>d</mi><mi>u</mi><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+ \begin{split}
+ dw&amp;=dA,\qquad dD=P\,dA+Q\,dB,\\
+ dZ&amp;=-Q\,dA+P\,dB+
+      \lambda[e^{-2D}\varphi_\epsilon(w+D)-\varphi_\epsilon(w)]du .
+ \end{split}                                                    \tag{4}
+</annotation></semantics></math> In particular the factor multiplying
+the first mollifier is exactly the bracket density of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>+</mo><mi>D</mi></mrow><annotation encoding="application/x-tex">w+D</annotation></semantics></math>
+in this clock. The Brownian characterization is valid in the joint
+time-changed filtration, including initial seeds, as the original
+Cartesian driver is Brownian there before time change. The smooth
+equations restart at any observed return of the first log radius to
+zero, with fresh
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>,</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">A,B</annotation></semantics></math>
+increments; the absolute angle is absent. Lifts may be reset at such
+times by adding a multiple of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>π</mi></mrow><annotation encoding="application/x-tex">2\pi</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>.
+Local Lipschitz uniqueness of (4) and the two-particle realization
+ensure that the law from each starting pair is well defined for all
+finite intrinsic times.</p>
+<p>Write
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>D</mi><mo>,</mo><mi>Z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>D</mi><mo stretchy="true" form="postfix">|</mo></mrow><mrow><mn>1</mn><mi>/</mi><mn>3</mn></mrow></msup><mo>,</mo><mo>dist</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>Z</mi><mo>,</mo><mn>2</mn><mi>π</mi><mi>ℤ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ R(D,Z)=\max(|D|^{1/3},\operatorname{dist}(Z,2\pi\mathbb Z)^{1/2}).
+</annotation></semantics></math> From a return with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">w_0=0</annotation></semantics></math>,
+let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mo>ℓ</mo></msub><mo>=</mo><mo>inf</mo><mo stretchy="false" form="prefix">{</mo><mi>u</mi><mo>:</mo><msubsup><mi>L</mi><mi>u</mi><mn>0</mn></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>&gt;</mo><mo>ℓ</mo><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">S_\ell=\inf\{u:L_u^0(w)&gt;\ell\}</annotation></semantics></math>.
+Put
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>10</mn><mo>,</mo><mspace width="0.222em"></mspace><mi>p</mi><mo>=</mo><mn>3</mn><mi>a</mi></mrow><annotation encoding="application/x-tex">a=1/10,\ p=3a</annotation></semantics></math>.</p>
+<p><strong>Lemma 1.</strong> There are positive constants
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mo>*</mo></msub><mo>,</mo><msub><mi>δ</mi><mo>*</mo></msub><mo>,</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">r_*,\delta_*,c</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">K&gt;1</annotation></semantics></math>
+such that for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>r</mi><mo>≤</mo><msub><mi>r</mi><mo>*</mo></msub><mo>,</mo><mspace width="0.222em"></mspace><mn>0</mn><mo>&lt;</mo><mi>ϵ</mi><mo>≤</mo><msub><mi>δ</mi><mo>*</mo></msub><msup><mi>r</mi><mn>3</mn></msup><mo>,</mo><mspace width="0.222em"></mspace><mn>1</mn><mi>/</mi><mn>2</mn><mo>≤</mo><mi>h</mi><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0&lt;r\le r_*,\ 0&lt;\epsilon\le\delta_* r^3,\ 1/2\le h\le1</annotation></semantics></math>,
+and every starting pair with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="0.222em"></mspace><mi>R</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>D</mi><mn>0</mn></msub><mo>,</mo><msub><mi>Z</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">w_0=0,\ R(D_0,Z_0)=r</annotation></semantics></math>,
+one has
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><mo>min</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>S</mi><mrow><mi>h</mi><mi>r</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mi>a</mi></msup><mo>,</mo><mi>K</mi><msup><mi>r</mi><mi>p</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>≥</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>D</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">|</mo></mrow><mi>a</mi></msup><mo>+</mo><mi>c</mi><msup><mi>r</mi><mi>p</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+       \mathbb E\min(|D(S_{hr})|^a,K r^p)\ge |D_0|^a+c r^p .    \tag{5}
+</annotation></semantics></math></p>
+<h2 id="identification-at-scales-r3r2">4. Identification at scales
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>r</mi><mn>3</mn></msup><mo>,</mo><msup><mi>r</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">r^3,r^2</annotation></semantics></math></h2>
+<p>Take
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>↓</mo><mn>0</mn><mo>,</mo><mspace width="0.222em"></mspace><mi>ϵ</mi><mi>/</mi><msup><mi>r</mi><mn>3</mn></msup><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">r\downarrow0,\ \epsilon/r^3\to0</annotation></semantics></math>
+along any sequence. Choose the short representative of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Z</mi><mn>0</mn></msub><annotation encoding="application/x-tex">Z_0</annotation></semantics></math>
+and then a continuous lift. Use the scaled variables
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>U</mi><mi>t</mi></msub><mo>=</mo><msup><mi>r</mi><mrow><mi>−</mi><mn>3</mn></mrow></msup><msub><mi>D</mi><mrow><msup><mi>r</mi><mn>2</mn></msup><mi>t</mi></mrow></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>V</mi><mi>t</mi></msub><mo>=</mo><msup><mi>r</mi><mrow><mi>−</mi><mn>2</mn></mrow></msup><msub><mi>Z</mi><mrow><msup><mi>r</mi><mn>2</mn></msup><mi>t</mi></mrow></msub><mo>,</mo><mspace width="2.0em"></mspace><mi>d</mi><mo>=</mo><msup><mi>r</mi><mn>2</mn></msup><mo>,</mo><mspace width="2.0em"></mspace><mi>e</mi><mo>=</mo><mi>ϵ</mi><mi>/</mi><mi>r</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ U_t=r^{-3}D_{r^2t},\qquad V_t=r^{-2}Z_{r^2t},\qquad
+ d=r^2,\qquad e=\epsilon/r .
+</annotation></semantics></math> In this section
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+is scaled intrinsic time; write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>,</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">w,B</annotation></semantics></math>
+anew for the two scaled standard Brownian motions
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mrow><msup><mi>r</mi><mn>2</mn></msup><mi>t</mi></mrow></msub><mi>/</mi><mi>r</mi><mo>,</mo><msub><mi>B</mi><mrow><msup><mi>r</mi><mn>2</mn></msup><mi>t</mi></mrow></msub><mi>/</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">A_{r^2t}/r,B_{r^2t}/r</annotation></semantics></math>.
+With scaled initial values
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>,</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">u,v</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>u</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>,</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>v</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\max(|u|,|v|)=1</annotation></semantics></math>,
+put
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>r</mi></msub><mo>=</mo><mfrac><mrow><msup><mi>e</mi><mrow><mi>−</mi><msup><mi>r</mi><mn>3</mn></msup><mi>U</mi></mrow></msup><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>r</mi><mn>2</mn></msup><mi>V</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mn>1</mn></mrow><msup><mi>r</mi><mn>2</mn></msup></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>Q</mi><mi>r</mi></msub><mo>=</mo><mfrac><mrow><msup><mi>e</mi><mrow><mi>−</mi><msup><mi>r</mi><mn>3</mn></msup><mi>U</mi></mrow></msup><mo>sin</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>r</mi><mn>2</mn></msup><mi>V</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><msup><mi>r</mi><mn>2</mn></msup></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ P_r=\frac{e^{-r^3U}\cos(r^2V)-1}{r^2},
+ \qquad Q_r=\frac{e^{-r^3U}\sin(r^2V)}{r^2}.
+</annotation></semantics></math> The exact equations are
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>d</mi><mi>U</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><msub><mi>P</mi><mi>r</mi></msub><mspace width="0.167em"></mspace><mi>d</mi><mi>w</mi><mo>+</mo><msub><mi>Q</mi><mi>r</mi></msub><mspace width="0.167em"></mspace><mi>d</mi><mi>B</mi><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mi>d</mi><mi>V</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><msub><mi>Q</mi><mi>r</mi></msub><mspace width="0.167em"></mspace><mi>d</mi><mi>w</mi><mo>+</mo><msub><mi>P</mi><mi>r</mi></msub><mspace width="0.167em"></mspace><mi>d</mi><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>λ</mi><msup><mi>r</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mrow><mo stretchy="true" form="prefix">[</mo><msup><mi>e</mi><mrow><mi>−</mi><mn>2</mn><msup><mi>r</mi><mn>3</mn></msup><mi>U</mi></mrow></msup><msub><mi>φ</mi><mi>e</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo>+</mo><mi>d</mi><mi>U</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mi>φ</mi><mi>e</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+ \begin{split}
+ dU&amp;=P_r\,dw+Q_r\,dB,\\
+ dV&amp;=r(-Q_r\,dw+P_r\,dB)+
+       \lambda r^{-1}[e^{-2r^3U}\varphi_e(w+dU)-\varphi_e(w)]\,dt .
+ \end{split}                                                    \tag{6}
+</annotation></semantics></math> In arguments of functions
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>U</mi></mrow><annotation encoding="application/x-tex">dU</annotation></semantics></math>
+means the product
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>⋅</mo><mi>U</mi></mrow><annotation encoding="application/x-tex">d\cdot U</annotation></semantics></math>,
+whereas preceding an equality or inside a stochastic integral it denotes
+a differential. We have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>r</mi></msub><mo>→</mo><mn>0</mn><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>Q</mi><mi>r</mi></msub><mo>→</mo><mi>V</mi></mrow><annotation encoding="application/x-tex">P_r\to0,\ Q_r\to V</annotation></semantics></math>
+uniformly on bounded state sets. Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>e</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>⋅</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>*</mo><msub><mi>φ</mi><mi>e</mi></msub></mrow><annotation encoding="application/x-tex">F_e=|\cdot|*\varphi_e</annotation></semantics></math>.
+In view of the exact bracket
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>d</mi><msub><mrow><mo stretchy="true" form="prefix">[</mo><mi>w</mi><mo>+</mo><mi>d</mi><mo>⋅</mo><mi>U</mi><mo stretchy="true" form="postfix">]</mo></mrow><mi>t</mi></msub></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><msup><mi>e</mi><mrow><mi>−</mi><mn>2</mn><msup><mi>r</mi><mn>3</mn></msup><msub><mi>U</mi><mi>t</mi></msub></mrow></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">
+                   \frac{d[w+d\cdot U]_t}{dt}=e^{-2r^3U_t},
+</annotation></semantics></math> Itô’s formula with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mi>t</mi></msub><mo>=</mo><msub><mi>F</mi><mi>e</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>w</mi><mi>t</mi></msub><mo>+</mo><mi>d</mi><mo>⋅</mo><msub><mi>U</mi><mi>t</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mi>F</mi><mi>e</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>w</mi><mi>t</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">G_t=F_e(w_t+d\cdot U_t)-F_e(w_t)</annotation></semantics></math>
+gives
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>V</mi><mi>t</mi></msub></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>v</mi><mo>+</mo><msub><mi>M</mi><mi>t</mi></msub><mo>+</mo><mi>λ</mi><msup><mi>r</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>G</mi><mi>t</mi></msub><mo>−</mo><msub><mi>G</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>r</mi><msubsup><mo>∫</mo><mn>0</mn><mi>t</mi></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><msub><mi>Q</mi><mi>r</mi></msub><mspace width="0.167em"></mspace><mi>d</mi><mi>w</mi><mo>+</mo><msub><mi>P</mi><mi>r</mi></msub><mspace width="0.167em"></mspace><mi>d</mi><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>λ</mi><mi>r</mi><msubsup><mo>∫</mo><mn>0</mn><mi>t</mi></msubsup><msub><mi>F</mi><mi>e</mi></msub><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo>+</mo><mi>d</mi><mo>⋅</mo><mi>U</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>d</mi><mi>U</mi><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>M</mi><mi>t</mi></msub></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>−</mi><mi>λ</mi><msup><mi>r</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><msubsup><mo>∫</mo><mn>0</mn><mi>t</mi></msubsup><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>F</mi><mi>e</mi></msub><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo>+</mo><mi>d</mi><mo>⋅</mo><mi>U</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mi>F</mi><mi>e</mi></msub><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mi>d</mi><mi>w</mi><mo>,</mo><mspace width="2.0em"></mspace><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>G</mi><mi>t</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mi>d</mi><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>U</mi><mi>t</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+ \begin{split}
+ V_t&amp;=v+M_t+\lambda r^{-1}(G_t-G_0)
+       +r\int_0^t(-Q_r\,dw+P_r\,dB)
+       -\lambda r\int_0^t F_e&#39;(w+d\cdot U)dU,\\
+ M_t&amp;=-\lambda r^{-1}\int_0^t
+                  [F_e&#39;(w+d\cdot U)-F_e&#39;(w)]dw,\qquad
+ |G_t|\le d |U_t|.
+ \end{split}                                                    \tag{7}
+</annotation></semantics></math> The
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>-integral
+in (7) is Itô. This identity avoids approximating the mollified force by
+a derivative at the microscopic scale.</p>
+<p><strong>Limit assertion.</strong> The processes are tight on compact
+time intervals jointly with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>,</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">w,B</annotation></semantics></math>
+and the continuous local-time field of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>.
+Along any subsequential limit (also writing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>,</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">u,v</annotation></semantics></math>
+for limiting starts) the pair
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>,</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">w,B</annotation></semantics></math>
+is standard Brownian relative to the joint filtration and
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>U</mi><mi>t</mi></msub><mo>=</mo><mi>u</mi><mo>+</mo><msubsup><mo>∫</mo><mn>0</mn><mi>t</mi></msubsup><msub><mi>V</mi><mi>s</mi></msub><mspace width="0.167em"></mspace><mi>d</mi><msub><mi>B</mi><mi>s</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>V</mi><mn>0</mn></msub><mo>=</mo><mi>v</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>V</mi><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> a continuous local martingale</mtext></mrow><mo>,</mo><mspace width="1.0em"></mspace><msub><mrow><mo stretchy="true" form="prefix">[</mo><mi>V</mi><mo stretchy="true" form="postfix">]</mo></mrow><mi>t</mi></msub><mo>=</mo><mn>4</mn><msup><mi>λ</mi><mn>2</mn></msup><msubsup><mo>∫</mo><mn>0</mn><mi>t</mi></msubsup><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>U</mi><mi>s</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><msubsup><mi>L</mi><mi>s</mi><mn>0</mn></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><mrow><mo stretchy="true" form="prefix">[</mo><mi>V</mi><mo>,</mo><mi>w</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mi>V</mi><mo>,</mo><mi>B</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ U_t=u+\int_0^t V_s\,dB_s,\qquad V_0=v,\qquad
+ V\text{ a continuous local martingale},\quad
+ [V]_t=4\lambda^2\int_0^t |U_s|\,dL_s^0(w),\quad
+ [V,w]=[V,B]=0 .                                                \tag{8}
+</annotation></semantics></math></p>
+<p>To prove this, stop on reaching
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>U</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>,</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>V</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>A</mi><mn>0</mn></msub><mo>&gt;</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\max(|U|,|V|)=A_0&gt;2</annotation></semantics></math>,
+using
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math>
+for that time. For all large indices
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mi>/</mi><mi>d</mi><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">e/d\le1</annotation></semantics></math>.
+With
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>L</mi><mi>t</mi><mi>z</mi></msubsup><mo>=</mo><msubsup><mi>L</mi><mi>t</mi><mi>z</mi></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">L_t^z=L_t^z(w)</annotation></semantics></math>,
+the occupation formula gives
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mo stretchy="true" form="prefix">[</mo><mi>M</mi><mo stretchy="true" form="postfix">]</mo></mrow><mrow><mi>t</mi><mo>∧</mo><mi>σ</mi></mrow></msub><mo>−</mo><msub><mrow><mo stretchy="true" form="prefix">[</mo><mi>M</mi><mo stretchy="true" form="postfix">]</mo></mrow><mrow><mi>s</mi><mo>∧</mo><mi>σ</mi></mrow></msub><mo>≤</mo><mn>4</mn><msup><mi>λ</mi><mn>2</mn></msup><msubsup><mo>∫</mo><mrow><mi>−</mi><msub><mi>A</mi><mn>0</mn></msub><mo>−</mo><mn>1</mn></mrow><mrow><msub><mi>A</mi><mn>0</mn></msub><mo>+</mo><mn>1</mn></mrow></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><msubsup><mi>L</mi><mi>t</mi><mrow><mi>d</mi><mo>⋅</mo><mi>z</mi></mrow></msubsup><mo>−</mo><msubsup><mi>L</mi><mi>s</mi><mrow><mi>d</mi><mo>⋅</mo><mi>z</mi></mrow></msubsup><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>z</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ [M]_{t\wedge\sigma}-[M]_{s\wedge\sigma}
+   \le4\lambda^2\int_{-A_0-1}^{A_0+1}(L_t^{d\cdot z}-L_s^{d\cdot z})\,dz .
+                                                               \tag{9}
+</annotation></semantics></math> Indeed the integrand in the bracket
+before stopping is bounded by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><msup><mi>λ</mi><mn>2</mn></msup><mi>/</mi><mi>d</mi></mrow><annotation encoding="application/x-tex">4\lambda^2/d</annotation></semantics></math>
+and supported on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>w</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mi>d</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><mn>0</mn></msub><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">|w|\le d(A_0+1)</annotation></semantics></math>.
+Thus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><msub><mrow><mo stretchy="true" form="prefix">[</mo><mi>M</mi><mo stretchy="true" form="postfix">]</mo></mrow><mrow><mi>T</mi><mo>∧</mo><mi>σ</mi></mrow></msub><mo>≤</mo><msub><mi>C</mi><mi>T</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><mn>0</mn></msub><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbb E[M]_{T\wedge\sigma}\le C_T(A_0+1)</annotation></semantics></math>,
+where this expectation is of the quadratic variation, by the Brownian
+heat kernel. The stopped brackets have tight moduli by joint continuity
+of the local times and the martingales are tight by the continuous
+martingale time change. Up to the stop and fixed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+the last three terms of (7) after
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>+</mo><msub><mi>M</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">v+M_t</annotation></semantics></math>
+vanish uniformly in probability and in mean square of the supremum, by
+the bound on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>F</mi><mi>e</mi></msub><mi>′</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">|F_e&#39;|\le1</annotation></semantics></math>,
+bounded coefficients of the stopped
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>,
+and Doob’s inequality. Thus
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>limsup</mo><mi>𝔼</mi><munder><mo>sup</mo><mrow><mi>t</mi><mo>≤</mo><mi>T</mi></mrow></munder><msup><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>V</mi><mrow><mi>t</mi><mo>∧</mo><mi>σ</mi></mrow></msub><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mo>≤</mo><msub><mi>C</mi><mi>T</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><mn>0</mn></msub><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ \limsup \mathbb E\sup_{t\le T}|V_{t\wedge\sigma}|^2\le C_T(A_0+1).
+</annotation></semantics></math> Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>r</mi></msub><mo>,</mo><msub><mi>Q</mi><mi>r</mi></msub></mrow><annotation encoding="application/x-tex">P_r,Q_r</annotation></semantics></math>
+converge uniformly to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mi>V</mi></mrow><annotation encoding="application/x-tex">0,V</annotation></semantics></math>
+on the stopped box, Doob’s inequality applied to (6) gives the same
+limsup bound for the stopped
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>.
+In particular
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>limsup</mo><mi>ℙ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>σ</mi><mo>≤</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><msub><mi>C</mi><mi>T</mi></msub><mi>/</mi><msub><mi>A</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">\limsup\mathbb P(\sigma\le T)\le C_T/A_0</annotation></semantics></math>.
+Tightness of stopped
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>
+follows also from bounded bracket density on this box. This proves the
+required tightness after removal of stops, including that of the joint
+brackets of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>,</mo><mi>M</mi><mo>,</mo><mi>w</mi><mo>,</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">U,M,w,B</annotation></semantics></math>.</p>
+<p>For identification, take a locally uniform almost sure representation
+along a convergent subsequence, including the local-time fields in the
+compact time-level topology. The law of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>,</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">w,B</annotation></semantics></math>
+and the field is fixed along the sequence, hence also in the limit.
+Writing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>
+for the sequence index, the exact bracket is
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mo stretchy="true" form="prefix">[</mo><msup><mi>M</mi><mi>j</mi></msup><mo stretchy="true" form="postfix">]</mo></mrow><mi>t</mi></msub><mo>=</mo><msup><mi>λ</mi><mn>2</mn></msup><msub><mo>∫</mo><mi>ℝ</mi></msub><msubsup><mo>∫</mo><mn>0</mn><mi>t</mi></msubsup><msup><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>F</mi><msub><mi>e</mi><mi>j</mi></msub></msub><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>d</mi><mi>j</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo>+</mo><msubsup><mi>U</mi><mi>s</mi><mi>j</mi></msubsup><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mi>F</mi><msub><mi>e</mi><mi>j</mi></msub></msub><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>d</mi><mi>j</mi></msub><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mn>2</mn></msup><mspace width="0.167em"></mspace><msub><mi>d</mi><mi>s</mi></msub><msubsup><mi>L</mi><mi>s</mi><mrow><mi>j</mi><mo>,</mo><msub><mi>d</mi><mi>j</mi></msub><mo>⋅</mo><mi>z</mi></mrow></msubsup><mspace width="0.167em"></mspace><mi>d</mi><mi>z</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ [M^j]_t=\lambda^2\int_{\mathbb R}\int_0^t
+  [F_{e_j}&#39;(d_j(z+U_s^j))-F_{e_j}&#39;(d_j z)]^2
+                           \,d_s L_s^{j,d_j\cdot z}\,dz .       \tag{10}
+</annotation></semantics></math> The time-level occupation identity
+holds pathwise as an equality of measures, by first taking rectangles,
+so allows the random path integrand. On realized compact times
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>
+can be restricted to a bounded interval since the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>U</mi><mi>j</mi></msup><annotation encoding="application/x-tex">U^j</annotation></semantics></math>
+converge uniformly there. The measures
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>z</mi><mspace width="0.167em"></mspace><msub><mi>d</mi><mi>s</mi></msub><msubsup><mi>L</mi><mi>s</mi><mrow><mi>j</mi><mo>,</mo><msub><mi>d</mi><mi>j</mi></msub><mo>⋅</mo><mi>z</mi></mrow></msubsup></mrow><annotation encoding="application/x-tex">dz\,d_s L_s^{j,d_j\cdot z}</annotation></semantics></math>
+converge weakly to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>z</mi><mspace width="0.167em"></mspace><msub><mi>d</mi><mi>s</mi></msub><msubsup><mi>L</mi><mi>s</mi><mn>0</mn></msubsup></mrow><annotation encoding="application/x-tex">dz\,d_s L_s^0</annotation></semantics></math>
+on these rectangles by uniform convergence of the fields. The integrands
+converge to the squared sign difference uniformly off neighborhoods of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">z=0</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mi>−</mi><msub><mi>U</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">z=-U_s</annotation></semantics></math>.
+These graphs have zero limiting measure by integration in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>
+first. Boundedness then gives the bracket in (8), uniformly on compacts
+by monotonicity and continuity. The cross bracket with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>
+vanishes in the limit by the same bound as (9) with prefactor
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mrow><mo stretchy="true" form="prefix">|</mo><mi>λ</mi><mo stretchy="true" form="postfix">|</mo></mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">2|\lambda|r</annotation></semantics></math>,
+and that with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+is zero already. The cross bracket with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>
+vanishes by the bounded stopped coefficients and the corresponding total
+variation bound for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mi>M</mi><mo>,</mo><mi>w</mi><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[M,w]</annotation></semantics></math>.
+The limiting brackets of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>
+with itself,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>
+are respectively
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><msup><mi>V</mi><mn>2</mn></msup><mi>d</mi><mi>t</mi><mo>,</mo><mo>∫</mo><mi>V</mi><mi>d</mi><mi>t</mi><mo>,</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\int V^2dt,\int Vdt,0</annotation></semantics></math>
+by (6).</p>
+<p>For clarity, the martingale, square and product identities of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>,</mo><mi>M</mi><mo>,</mo><mi>w</mi><mo>,</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">U,M,w,B</annotation></semantics></math>
+pass to the limit by stopping at common bounds on their absolute values
+and diagonal brackets, with a deterministic time cap. Cross brackets of
+the stopped martingales are then bounded by Cauchy–Schwarz. One can
+choose increasing deterministic levels for which stopped paths converge
+almost surely, since the capped first-passage time of the maximum of
+these continuous coordinates as a function of level has only countably
+many discontinuities, and one may apply Fubini. Test against bounded
+continuous functions of the joint past, then remove the stops. The
+Brownian characterization and (7) give the asserted martingales.
+Subtracting the indicated stochastic integral from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>−</mo><mi>u</mi></mrow><annotation encoding="application/x-tex">U-u</annotation></semantics></math>
+gives a continuous local martingale of zero bracket. This establishes
+(8), with the usual augmentation of the filtration.</p>
+<h2 id="a-cauchy-shear-at-inverse-local-time">5. A Cauchy shear at
+inverse local time</h2>
+<p>Take any limit (8), with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mo>ℓ</mo></msub><mo>=</mo><mo>inf</mo><mo stretchy="false" form="prefix">{</mo><mi>t</mi><mo>:</mo><msubsup><mi>L</mi><mi>t</mi><mn>0</mn></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>&gt;</mo><mo>ℓ</mo><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">S_\ell=\inf\{t:L_t^0(w)&gt;\ell\}</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mo>ℓ</mo></msub><mo>=</mo><msub><mi>B</mi><msub><mi>S</mi><mo>ℓ</mo></msub></msub></mrow><annotation encoding="application/x-tex">C_\ell=B_{S_\ell}</annotation></semantics></math>.
+In the filtration at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mo>ℓ</mo></msub><annotation encoding="application/x-tex">S_\ell</annotation></semantics></math>,
+the pair of inverse clock and sampled tangent Brownian motion has
+stationary independent increments. Indeed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo>,</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(w,B)</annotation></semantics></math>
+is a Brownian pair relative to the full filtration of (8), so strong
+Markov at the inverse times gives fresh increments independent of the
+stopped past, and local time restarts at zero. The Laplace exponent of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mrow><mn>2</mn><mi>θ</mi></mrow></msqrt><annotation encoding="application/x-tex">\sqrt{2\theta}</annotation></semantics></math>,
+since
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><msup><mi>e</mi><mrow><mi>−</mi><mi>θ</mi><msub><mi>S</mi><mo>ℓ</mo></msub></mrow></msup><mi>d</mi><mo>ℓ</mo><mo>=</mo><mi>𝔼</mi><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><msup><mi>e</mi><mrow><mi>−</mi><mi>θ</mi><mi>t</mi></mrow></msup><mi>d</mi><msubsup><mi>L</mi><mi>t</mi><mn>0</mn></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><msup><mi>e</mi><mrow><mi>−</mi><mi>θ</mi><mi>t</mi></mrow></msup><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>π</mi><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup><mi>d</mi><mi>t</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ \mathbb E\int_0^\infty e^{-\theta S_\ell}d\ell
+ =\mathbb E\int_0^\infty e^{-\theta t}dL_t^0(w)
+ =\int_0^\infty e^{-\theta t}(2\pi t)^{-1/2}dt .
+</annotation></semantics></math> Thus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+has no drift or fixed jumps, and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mn>1</mn></msub><annotation encoding="application/x-tex">S_1</annotation></semantics></math>
+has all positive moments below
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math>.
+Conditional on the clock alone,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+is standard Brownian by independence from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>,
+so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>
+is the symmetric Cauchy process with characteristic exponent
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">|</mo><mi>ξ</mi><mo stretchy="true" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">|\xi|</annotation></semantics></math>,
+Lévy measure
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>z</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>π</mi><msup><mi>z</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">dz/(\pi z^2)</annotation></semantics></math>
+and no Gaussian part. In particular the Lévy compensator is valid in the
+stopped filtration. This does <strong>not</strong> posit independence
+from the limiting difference processes.</p>
+<p>Put
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>U</mi><mo>ℓ</mo><mo>∘</mo></msubsup><mo>=</mo><msub><mi>U</mi><msub><mi>S</mi><mo>ℓ</mo></msub></msub><mo>,</mo><mspace width="0.222em"></mspace><msubsup><mi>V</mi><mo>ℓ</mo><mo>∘</mo></msubsup><mo>=</mo><msub><mi>V</mi><msub><mi>S</mi><mo>ℓ</mo></msub></msub></mrow><annotation encoding="application/x-tex">U^\circ_\ell=U_{S_\ell},\ V^\circ_\ell=V_{S_\ell}</annotation></semantics></math>.
+By (8),
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>
+is constant on every interval where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>L</mi><mn>0</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">L^0(w)</annotation></semantics></math>
+is constant, by the continuous-martingale time change. Consequently
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>V</mi><mo>∘</mo></msup><annotation encoding="application/x-tex">V^\circ</annotation></semantics></math>
+is a continuous local martingale with
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mo stretchy="true" form="prefix">[</mo><msup><mi>V</mi><mo>∘</mo></msup><mo stretchy="true" form="postfix">]</mo></mrow><mo>ℓ</mo></msub><mo>=</mo><mn>4</mn><msup><mi>λ</mi><mn>2</mn></msup><msubsup><mo>∫</mo><mn>0</mn><mo>ℓ</mo></msubsup><mrow><mo stretchy="true" form="prefix">|</mo><msubsup><mi>U</mi><mi>s</mi><mo>∘</mo></msubsup><mo stretchy="true" form="postfix">|</mo></mrow><mi>d</mi><mi>s</mi><mo>,</mo><mspace width="2.0em"></mspace><msubsup><mi>U</mi><mo>ℓ</mo><mo>∘</mo></msubsup><mo>=</mo><mi>u</mi><mo>+</mo><msubsup><mo>∫</mo><mn>0</mn><mo>ℓ</mo></msubsup><msubsup><mi>V</mi><mrow><mi>s</mi><mo>−</mo></mrow><mo>∘</mo></msubsup><mi>d</mi><msub><mi>C</mi><mi>s</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ [V^\circ]_\ell=4\lambda^2\int_0^\ell |U^\circ_s|ds,\qquad
+ U^\circ_\ell=u+\int_0^\ell V^\circ_{s-}dC_s .                  \tag{11}
+</annotation></semantics></math> For the first statement stop
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>
+at bounds on its absolute value and bracket, apply optional sampling of
+the bounded stopped martingale and square identity, and remove the
+bounds in inverse time. Constancy of the process and bracket on all
+skipped intervals makes this stopping commute with the clock. The
+bracket uses substitution against the local-time measure. To check the
+second assertion, approximate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>V</mi><mo>∘</mo></msup><annotation encoding="application/x-tex">V^\circ</annotation></semantics></math>
+by its left step values along a uniform partition of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>,</mo><mo>ℓ</mo><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,\ell]</annotation></semantics></math>.
+The sums against
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>
+converge in probability to the indicated semimartingale integral. The
+same sums are Itô integrals of step processes against
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+over the corresponding stopping intervals
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>S</mi><msub><mi>s</mi><mi>i</mi></msub></msub><mo>,</mo><msub><mi>S</mi><msub><mi>s</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub></msub><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">(S_{s_i},S_{s_{i+1}}]</annotation></semantics></math>.
+The physical integrand
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>t</mi></msub><mo>=</mo><msubsup><mi>V</mi><msubsup><mi>L</mi><mi>t</mi><mn>0</mn></msubsup><mo>∘</mo></msubsup></mrow><annotation encoding="application/x-tex">V_t=V^\circ_{L_t^0}</annotation></semantics></math>
+throughout, so the step errors are bounded by the uniform modulus of the
+continuous
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>V</mi><mo>∘</mo></msup><annotation encoding="application/x-tex">V^\circ</annotation></semantics></math>
+on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>,</mo><mo>ℓ</mo><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,\ell]</annotation></semantics></math>,
+including the skipped intervals. The squared errors integrated up to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mo>ℓ</mo></msub><mo>&lt;</mo><mi>∞</mi></mrow><annotation encoding="application/x-tex">S_\ell&lt;\infty</annotation></semantics></math>
+tend almost surely to zero, giving convergence in probability of the
+stochastic integrals by localization. This proves (11) first at
+deterministic
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>ℓ</mo><annotation encoding="application/x-tex">\ell</annotation></semantics></math>,
+then as processes by right continuity. Simply replacing a time-changed
+Itô integral by a jump integral without this constancy check would not
+suffice.</p>
+<p>We need a moment bound for the potentially large jumps. Let
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mo>*</mo></msub><mo>=</mo><munder><mo>sup</mo><mrow><mn>0</mn><mo>≤</mo><mi>t</mi><mo>≤</mo><msub><mi>S</mi><mn>1</mn></msub></mrow></munder><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>U</mi><mi>t</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>D</mi><mo>*</mo></msub><mo>=</mo><munder><mo>sup</mo><mrow><mn>0</mn><mo>≤</mo><mi>t</mi><mo>≤</mo><msub><mi>S</mi><mn>1</mn></msub></mrow></munder><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>V</mi><mi>t</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ A_*=\sup_{0\le t\le S_1}|U_t|,\qquad D_*=\sup_{0\le t\le S_1}|V_t|.
+</annotation></semantics></math> The continuous martingale time changes
+in (8) give, with a common random
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mn>0</mn></msub><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">K_0\ge1</annotation></semantics></math>
+having moments of every finite order,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mo>*</mo></msub><mo>≤</mo><mi>C</mi><msub><mi>K</mi><mn>0</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><msubsup><mi>A</mi><mo>*</mo><mrow><mn>3</mn><mi>/</mi><mn>5</mn></mrow></msubsup><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>A</mi><mo>*</mo></msub><mo>≤</mo><mi>C</mi><msub><mi>K</mi><mn>0</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>S</mi><mn>1</mn></msub><msubsup><mi>D</mi><mo>*</mo><mn>2</mn></msubsup><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mn>3</mn><mi>/</mi><mn>5</mn></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ D_*\le C K_0(1+A_*^{3/5}),\qquad
+ A_*\le C K_0(1+(S_1 D_*^2)^{3/5}).
+</annotation></semantics></math> Indeed the brackets through
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mn>1</mn></msub><annotation encoding="application/x-tex">S_1</annotation></semantics></math>
+are bounded respectively by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><msup><mi>λ</mi><mn>2</mn></msup><msub><mi>A</mi><mo>*</mo></msub></mrow><annotation encoding="application/x-tex">4\lambda^2 A_*</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mn>1</mn></msub><msubsup><mi>D</mi><mo>*</mo><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">S_1 D_*^2</annotation></semantics></math>.
+For each time-change Brownian motion, extended if necessary, the
+supremum of its absolute value divided by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><msup><mi>t</mi><mrow><mn>3</mn><mi>/</mi><mn>5</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1+t^{3/5}</annotation></semantics></math>
+has all finite moments by summing the scaled maximum bounds on dyadic
+intervals. Substitution and absorption of a power
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>18</mn><mi>/</mi><mn>25</mn><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">18/25&lt;1</annotation></semantics></math>
+yield
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mo>*</mo></msub><mo>≤</mo><mi>C</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><msub><mi>K</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>C</mi></msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><msubsup><mi>S</mi><mn>1</mn><mrow><mn>15</mn><mi>/</mi><mn>7</mn></mrow></msubsup><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+                  A_*\le C(1+K_0)^C(1+S_1^{15/7}).
+</annotation></semantics></math> No independence is needed. By
+Cauchy–Schwarz and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>a</mi><mo>⋅</mo><mn>15</mn><mi>/</mi><mn>7</mn><mo>&lt;</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">2a\cdot15/7&lt;1/2</annotation></semantics></math>
+this proves
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><msubsup><mi>A</mi><mo>*</mo><mi>a</mi></msubsup><mo>&lt;</mo><mi>∞</mi></mrow><annotation encoding="application/x-tex">\mathbb E A_*^a&lt;\infty</annotation></semantics></math>.</p>
+<p>We claim that for every
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>h</mi><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0&lt;h\le1</annotation></semantics></math>,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><msup><mrow><mo stretchy="true" form="prefix">|</mo><msubsup><mi>U</mi><mi>h</mi><mo>∘</mo></msubsup><mo stretchy="true" form="postfix">|</mo></mrow><mi>a</mi></msup><mo>&gt;</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>u</mi><mo stretchy="true" form="postfix">|</mo></mrow><mi>a</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+                     \mathbb E|U^\circ_h|^a&gt;|u|^a .            \tag{12}
+</annotation></semantics></math> For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>a</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0&lt;a&lt;1</annotation></semantics></math>,
+the symmetric jump integral for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow><mi>a</mi></msup></mrow><annotation encoding="application/x-tex">f(x)=|x|^a</annotation></semantics></math>
+is, for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x\ne0</annotation></semantics></math>,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><mrow><mo stretchy="true" form="prefix">[</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mn>2</mn><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mfrac><mrow><mi>d</mi><mi>z</mi></mrow><msup><mi>z</mi><mn>2</mn></msup></mfrac><mo>=</mo><msub><mi>c</mi><mi>a</mi></msub><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow><mrow><mi>a</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>c</mi><mi>a</mi></msub><mo>=</mo><mn>2</mn><mi>a</mi><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mfrac><mrow><msup><mi>s</mi><mrow><mi>−</mi><mi>a</mi></mrow></msup><mo>−</mo><msup><mi>s</mi><mi>a</mi></msup></mrow><mrow><mn>1</mn><mo>−</mo><msup><mi>s</mi><mn>2</mn></msup></mrow></mfrac><mi>d</mi><mi>s</mi><mo>&gt;</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ \int_0^\infty [f(x+z)+f(x-z)-2f(x)]\frac{dz}{z^2}
+                  = c_a |x|^{a-1},\qquad
+ c_a=2a\int_0^1\frac{s^{-a}-s^a}{1-s^2}ds&gt;0 .                 \tag{13}
+</annotation></semantics></math> To check this scale to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x=1</annotation></semantics></math>,
+integrate by parts, and combine the derivative integrals as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">v</mi></mrow><msub><mo>∫</mo><mi>ℝ</mi></msub><mo>sgn</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>s</mi><mo stretchy="true" form="postfix">|</mo></mrow><mrow><mi>a</mi><mo>−</mo><mn>1</mn></mrow></msup><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">a\,\mathrm{pv}\int_{\mathbb R}\operatorname{sgn}(s)|s|^{a-1}/(s-1)\,ds</annotation></semantics></math>.
+The integral reduces to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>a</mi><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">v</mi></mrow><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><msup><mi>s</mi><mi>a</mi></msup><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>s</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>d</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">2a\,\mathrm{pv}\int_0^\infty s^a/(s^2-1)ds</annotation></semantics></math>;
+substitute
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>↦</mo><mn>1</mn><mi>/</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">s\mapsto1/s</annotation></semantics></math>
+on the part above 1. The boundary terms vanish by the second difference
+at zero and sublinear growth at infinity. The integral of the absolute
+second difference in (13) is finite with the same power bound, locally
+integrable in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>.</p>
+<p>For the smooth test
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>η</mi></msub><mo>=</mo><mi>f</mi><mo>*</mo><msub><mi>φ</mi><mi>η</mi></msub></mrow><annotation encoding="application/x-tex">f_\eta=f*\varphi_\eta</annotation></semantics></math>,
+the integral on the left of (13) is therefore
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>a</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>⋅</mi><mo stretchy="true" form="postfix">|</mo></mrow><mrow><mi>a</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>*</mo><msub><mi>φ</mi><mi>η</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">c_a(|\cdot|^{a-1}*\varphi_\eta)(x)</annotation></semantics></math>
+by Fubini. For the shear in (11) the compensated drift of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>η</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>U</mi><mo>∘</mo></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f_\eta(U^\circ)</annotation></semantics></math>
+is this expression times
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><msup><mi>V</mi><mo>∘</mo></msup><mo stretchy="true" form="postfix">|</mo></mrow><mi>/</mi><mi>π</mi></mrow><annotation encoding="application/x-tex">|V^\circ|/\pi</annotation></semantics></math>
+at the pre-jump state. Indeed pair the positive and negative jumps of
+the Cauchy compensator integrals, canceling the odd truncation term;
+scaling contributes the factor
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">|</mo><msup><mi>V</mi><mo>∘</mo></msup><mo stretchy="true" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">|V^\circ|</annotation></semantics></math>.
+More explicitly the Itô formula first stopped on leaving a bounded box
+has integrable large jumps by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">a&lt;1</annotation></semantics></math>,
+and square-integrable compensated small jumps by bounded derivative and
+bounded pre-jump
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>V</mi><mo>∘</mo></msup><annotation encoding="application/x-tex">V^\circ</annotation></semantics></math>.
+Taking expectations, including the exit jump, then removing the stops
+gives
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><msub><mi>f</mi><mi>η</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msubsup><mi>U</mi><mi>h</mi><mo>∘</mo></msubsup><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mi>f</mi><mi>η</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><msub><mi>c</mi><mi>a</mi></msub><mi>π</mi></mfrac><mi>𝔼</mi><msubsup><mo>∫</mo><mn>0</mn><mi>h</mi></msubsup><mrow><mo stretchy="true" form="prefix">|</mo><msubsup><mi>V</mi><mi>s</mi><mo>∘</mo></msubsup><mo stretchy="true" form="postfix">|</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>⋅</mi><mo stretchy="true" form="postfix">|</mo></mrow><mrow><mi>a</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>*</mo><msub><mi>φ</mi><mi>η</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msubsup><mi>U</mi><mrow><mi>s</mi><mo>−</mo></mrow><mo>∘</mo></msubsup><mo stretchy="true" form="postfix">)</mo></mrow><mi>d</mi><mi>s</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ \mathbb E f_\eta(U^\circ_h)-f_\eta(u)
+  =\frac{c_a}{\pi}\mathbb E\int_0^h
+       |V^\circ_s| (|\cdot|^{a-1}*\varphi_\eta)(U^\circ_{s-})ds .
+</annotation></semantics></math> Use the integrable supremum above on
+the left and monotone convergence for the nonnegative stopped drift.
+Letting
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>↓</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\eta\downarrow0</annotation></semantics></math>,
+uniform approximation on the left and Fatou on the right give strict
+positivity: the limiting integrand is positive whenever
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>V</mi><mi>s</mi><mo>∘</mo></msubsup><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">V^\circ_s\ne0</annotation></semantics></math>,
+with infinite limit there if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>U</mi><mrow><mi>s</mi><mo>−</mo></mrow><mo>∘</mo></msubsup><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">U^\circ_{s-}=0</annotation></semantics></math>.
+The continuous
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>V</mi><mo>∘</mo></msup><annotation encoding="application/x-tex">V^\circ</annotation></semantics></math>
+cannot vanish identically on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>,</mo><mi>h</mi><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,h]</annotation></semantics></math>
+almost surely. If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">v=0</annotation></semantics></math>
+then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>u</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">|u|=1</annotation></semantics></math>,
+and on such an interval (11) would keep
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>U</mi><mo>∘</mo></msup><mo>=</mo><mi>u</mi></mrow><annotation encoding="application/x-tex">U^\circ=u</annotation></semantics></math>
+but give
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>V</mi><mo>∘</mo></msup><annotation encoding="application/x-tex">V^\circ</annotation></semantics></math>
+positive bracket growth, impossible by continuous martingale time
+change. This proves (12).</p>
+<p>To finish Lemma 1 suppose there were violations for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>j</mi></msub><mo>≤</mo><mn>1</mn><mi>/</mi><mi>j</mi><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>ϵ</mi><mi>j</mi></msub><mi>/</mi><msubsup><mi>r</mi><mi>j</mi><mn>3</mn></msubsup><mo>≤</mo><mn>1</mn><mi>/</mi><mi>j</mi><mo>,</mo><mspace width="0.222em"></mspace><mi>K</mi><mo>=</mo><mi>j</mi><mo>,</mo><mspace width="0.222em"></mspace><mi>c</mi><mo>=</mo><mn>1</mn><mi>/</mi><mi>j</mi></mrow><annotation encoding="application/x-tex">r_j\le1/j,\ \epsilon_j/r_j^3\le1/j,\ K=j,\ c=1/j</annotation></semantics></math>.
+Pass to a limit as in §4, with convergent normalized starts and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>j</mi></msub><mo>→</mo><mi>h</mi><mo>∈</mo><mrow><mo stretchy="true" form="prefix">[</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">h_j\to h\in[1/2,1]</annotation></semantics></math>.
+In the locally uniform representation the inverse times at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>h</mi><mi>j</mi></msub><annotation encoding="application/x-tex">h_j</annotation></semantics></math>
+converge almost surely to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mi>h</mi></msub><annotation encoding="application/x-tex">S_h</annotation></semantics></math>
+by convergence of the local times at zero and absence of a jump of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+at the fixed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>.
+Brownian scaling identifies
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>S</mi><mrow><msub><mi>h</mi><mi>j</mi></msub><msub><mi>r</mi><mi>j</mi></msub></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><msubsup><mi>r</mi><mi>j</mi><mn>3</mn></msubsup></mrow><annotation encoding="application/x-tex">D(S_{h_jr_j})/r_j^3</annotation></semantics></math>
+in the unscaled notation with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>U</mi><msubsup><mi>S</mi><msub><mi>h</mi><mi>j</mi></msub><mi>j</mi></msubsup><mi>j</mi></msubsup><annotation encoding="application/x-tex">U^j_{S^j_{h_j}}</annotation></semantics></math>
+in the scaled notation. Divide the violated inequality by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>r</mi><mi>j</mi><mi>p</mi></msubsup><annotation encoding="application/x-tex">r_j^p</annotation></semantics></math>;
+Fatou applied to the nonnegative growing-cap payoffs contradicts (12).
+This proves the lemma.</p>
+<h2 id="planar-area-and-the-adaptive-clock">6. Planar area and the
+adaptive clock</h2>
+<p>By rotation take
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mo>*</mo></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">x_*=(1,0)</annotation></semantics></math>.
+Fix any finite number
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">k\ge2</annotation></semantics></math>
+of solutions of (2), all driven by the same Cartesian Brownian motion.
+Use independent initial seeds (also independent of that motion), uniform
+in planar area on
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">{</mo><mo>exp</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo>+</mo><mi>i</mi><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>:</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>w</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><msup><mi>ζ</mi><mn>3</mn></msup><mo>,</mo><mspace width="0.222em"></mspace><mrow><mo stretchy="true" form="prefix">|</mo><mi>θ</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><msup><mi>ζ</mi><mn>2</mn></msup><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">}</mo><mo>,</mo><mspace width="2.0em"></mspace><mi>m</mi><mo>=</mo><msup><mi>ζ</mi><mn>2</mn></msup><mo>,</mo><mspace width="2.0em"></mspace><mi>ϵ</mi><mo>=</mo><msup><mi>ζ</mi><mn>7</mn></msup><mo>,</mo><mspace width="2.0em"></mspace><mi>ζ</mi><mo>↓</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ \big\{\exp(w+i\theta): |w|\le\zeta^3,\ |\theta|\le\zeta^2\big\},
+ \qquad m=\zeta^2,\qquad \epsilon=\zeta^7,\qquad \zeta\downarrow0 .
+</annotation></semantics></math> The seed area is comparable to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ζ</mi><mn>5</mn></msup><annotation encoding="application/x-tex">\zeta^5</annotation></semantics></math>.
+Fix a pair and work with (4). Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>τ</mi><annotation encoding="application/x-tex">\tau</annotation></semantics></math>
+denote the first time in the first particle’s intrinsic clock when its
+log radius reaches 0. After that time use the inverse Brownian
+local-time clock
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mo>ℓ</mo></msub><annotation encoding="application/x-tex">S_\ell</annotation></semantics></math>
+of the restarted log radius. The observation at local-time level
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>ℓ</mo><annotation encoding="application/x-tex">\ell</annotation></semantics></math>
+is at <strong>physical</strong> time
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mo>ℓ</mo></msub><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mrow><mi>τ</mi><mo>+</mo><msub><mi>S</mi><mo>ℓ</mo></msub></mrow></msubsup><msup><mi>e</mi><mrow><mn>2</mn><msub><mi>w</mi><mi>s</mi></msub></mrow></msup><mi>d</mi><mi>s</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+                T_\ell=\int_0^{\tau+S_\ell}e^{2w_s}ds .
+</annotation></semantics></math> At each deterministic
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>ℓ</mo><annotation encoding="application/x-tex">\ell</annotation></semantics></math>
+this time depends only on the first seed and the Cartesian driving path.
+Conditional on them, the second seed evolves by a map preserving planar
+area at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mo>ℓ</mo></msub><annotation encoding="application/x-tex">T_\ell</annotation></semantics></math>.
+At this time the first point has modulus 1, so the set of second points
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>D</mi><mo>,</mo><mi>Z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>&lt;</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">R(D,Z)&lt;m</annotation></semantics></math>
+has area at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><msup><mi>m</mi><mn>5</mn></msup></mrow><annotation encoding="application/x-tex">C m^5</annotation></semantics></math>,
+by the log-polar Jacobian
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mn>2</mn><mi>w</mi></mrow></msup><annotation encoding="application/x-tex">e^{2w}</annotation></semantics></math>
+and use of circular angular distance. Hence
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℙ</mi><mo stretchy="false" form="prefix">{</mo><mi>R</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>D</mi><mo>,</mo><mi>Z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>&lt;</mo><mi>m</mi><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> at observation </mtext><mspace width="0.333em"></mspace></mrow><mo>ℓ</mo><mo stretchy="false" form="postfix">}</mo><mo>≤</mo><mi>C</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mi>/</mi><mi>ζ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>5</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+  \mathbb P\{R(D,Z)&lt;m\text{ at observation }\ell\}
+                            \le C(m/\zeta)^5.                  \tag{14}
+</annotation></semantics></math> No conditioning on a time selected by
+both particles has been used here.</p>
+<p>Fix
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>ρ</mi><mo>&lt;</mo><msub><mi>r</mi><mo>*</mo></msub></mrow><annotation encoding="application/x-tex">0&lt;\rho&lt;r_*</annotation></semantics></math>
+and a local-time horizon
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">H&gt;0</annotation></semantics></math>.
+Start at observation
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>ℓ</mo><mn>0</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\ell_0=0</annotation></semantics></math>.
+At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mo>ℓ</mo><mi>j</mi></msub><annotation encoding="application/x-tex">\ell_j</annotation></semantics></math>
+stop if the current radius is below
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>,
+at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math>,
+or if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>ℓ</mo><mi>j</mi></msub><mo>≥</mo><mi>H</mi></mrow><annotation encoding="application/x-tex">\ell_j\ge H</annotation></semantics></math>.
+Otherwise, writing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>r</mi><mi>j</mi></msub><annotation encoding="application/x-tex">r_j</annotation></semantics></math>
+for the current radius, advance by the largest
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>q</mi></msup><mi>m</mi><mo>≤</mo><msub><mi>r</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">2^q m\le r_j</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
+a nonnegative integer. This increment lies in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>r</mi><mi>j</mi></msub><mi>/</mi><mn>2</mn><mo>,</mo><msub><mi>r</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[r_j/2,r_j]</annotation></semantics></math>
+and all observations lie on the deterministic grid of multiples of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>.
+These are stopping times in the inverse filtration, by construction
+using the currently observed pair. At each observation the Brownian pair
+of (4) restarts with fresh increments by strong Markov at the return
+time, or by decomposing over deterministic grid levels. The normal and
+angular differences meet the hypotheses of Lemma 1 at each active step
+since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϵ</mi><mi>/</mi><msubsup><mi>r</mi><mi>j</mi><mn>3</mn></msubsup><mo>≤</mo><mi>ζ</mi></mrow><annotation encoding="application/x-tex">\epsilon/r_j^3\le\zeta</annotation></semantics></math>.
+Resetting the angular lift by a multiple of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>π</mi></mrow><annotation encoding="application/x-tex">2\pi</annotation></semantics></math>
+does not change the payoff.</p>
+<p>For all sufficiently small
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ζ</mi><annotation encoding="application/x-tex">\zeta</annotation></semantics></math>,
+the conditional gain in the common bounded payoff
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>min</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>D</mi><mo stretchy="true" form="postfix">|</mo></mrow><mi>a</mi></msup><mo>,</mo><mi>K</mi><msup><mi>ρ</mi><mi>p</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\min(|D|^a,K\rho^p)</annotation></semantics></math>
+at an active step is at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><msubsup><mi>r</mi><mi>j</mi><mi>p</mi></msubsup></mrow><annotation encoding="application/x-tex">c r_j^p</annotation></semantics></math>:
+it starts uncapped and the cap at the end is no smaller than that in
+(5). Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>J</mi><mn>0</mn></msub><annotation encoding="application/x-tex">J_0</annotation></semantics></math>
+for the stopping index. Telescoping over at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mo stretchy="false" form="prefix">⌈</mo><mi>H</mi><mi>/</mi><mi>m</mi><mo stretchy="false" form="postfix">⌉</mo></mrow><annotation encoding="application/x-tex">1+\lceil H/m\rceil</annotation></semantics></math>
+steps gives
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mspace width="0.167em"></mspace><mi>𝔼</mi><munder><mo>∑</mo><mrow><mi>j</mi><mo>&lt;</mo><msub><mi>J</mi><mn>0</mn></msub></mrow></munder><msubsup><mi>r</mi><mi>j</mi><mi>p</mi></msubsup><mo>≤</mo><mi>K</mi><msup><mi>ρ</mi><mi>p</mi></msup><mo>,</mo><mspace width="2.0em"></mspace><mi>𝔼</mi><msub><mo>ℓ</mo><msub><mi>J</mi><mn>0</mn></msub></msub><mo>≤</mo><msup><mi>ρ</mi><mrow><mn>1</mn><mo>−</mo><mi>p</mi></mrow></msup><mi>𝔼</mi><munder><mo>∑</mo><mrow><mi>j</mi><mo>&lt;</mo><msub><mi>J</mi><mn>0</mn></msub></mrow></munder><msubsup><mi>r</mi><mi>j</mi><mi>p</mi></msubsup><mo>≤</mo><mi>C</mi><mi>ρ</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ c\,\mathbb E\sum_{j&lt;J_0}r_j^p\le K\rho^p,\qquad
+ \mathbb E\ell_{J_0}\le\rho^{1-p}\mathbb E\sum_{j&lt;J_0}r_j^p
+                         \le C\rho .                           \tag{15}
+</annotation></semantics></math> Thus the probability of reaching or
+overshooting the clock horizon is at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mi>ρ</mi><mi>/</mi><mi>H</mi></mrow><annotation encoding="application/x-tex">C\rho/H</annotation></semantics></math>.
+The probability of stopping with radius below
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+before it is at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mo stretchy="false" form="prefix">⌈</mo><mi>H</mi><mi>/</mi><mi>m</mi><mo stretchy="false" form="postfix">⌉</mo><mo stretchy="true" form="postfix">)</mo></mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mi>/</mi><mi>ζ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>5</mn></msup><mo>=</mo><mi>o</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">C(1+\lceil H/m\rceil)(m/\zeta)^5=o(1)</annotation></semantics></math>
+by the grid union bound using (14). Otherwise radius at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math>
+has been attained by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>H</mi></msub><annotation encoding="application/x-tex">T_H</annotation></semantics></math>.</p>
+<p>For every fixed physical
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t&gt;0</annotation></semantics></math>,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>lim</mo><mrow><mi>H</mi><mo>↓</mo><mn>0</mn></mrow></munder><munder><mo>limsup</mo><mrow><mi>ζ</mi><mo>↓</mo><mn>0</mn></mrow></munder><mi>ℙ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>T</mi><mi>H</mi></msub><mo>&gt;</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ \lim_{H\downarrow0}\limsup_{\zeta\downarrow0}\mathbb P(T_H&gt;t)=0 .
+</annotation></semantics></math> In fact the initial log radius is at
+most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ζ</mi><mn>3</mn></msup><annotation encoding="application/x-tex">\zeta^3</annotation></semantics></math>
+in absolute value, so the intrinsic Brownian first hit of zero tends to
+time zero in probability. Its physical duration does too by tightness of
+the Brownian maximum on bounded times. After that hit the remaining
+duration has the fixed law of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><msub><mi>S</mi><mi>H</mi></msub></msubsup><mo>exp</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><msub><mi>w</mi><mi>s</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>d</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">\int_0^{S_H}\exp(2w_s)ds</annotation></semantics></math>
+for standard Brownian motion started at zero, tending to zero as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>↓</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">H\downarrow0</annotation></semantics></math>.
+Applying (14)–(15), then sending
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>↓</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\rho\downarrow0</annotation></semantics></math>
+at fixed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>
+and finally
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>↓</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">H\downarrow0</annotation></semantics></math>,
+gives
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>lim</mo><mrow><mi>ρ</mi><mo>↓</mo><mn>0</mn></mrow></munder><munder><mo>limsup</mo><mrow><mi>ζ</mi><mo>↓</mo><mn>0</mn></mrow></munder><mi>ℙ</mi><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><munder><mo>sup</mo><mrow><mn>0</mn><mo>≤</mo><mi>v</mi><mo>≤</mo><mi>t</mi></mrow></munder><mi>R</mi><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mrow><mo stretchy="true" form="prefix">|</mo><msubsup><mi>X</mi><mi>v</mi><mn>2</mn></msubsup><mo stretchy="true" form="postfix">|</mo></mrow><mi>/</mi><mrow><mo stretchy="true" form="prefix">|</mo><msubsup><mi>X</mi><mi>v</mi><mn>1</mn></msubsup><mo stretchy="true" form="postfix">|</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mo>arg</mo><msubsup><mi>X</mi><mi>v</mi><mn>2</mn></msubsup><mo>−</mo><mo>arg</mo><msubsup><mi>X</mi><mi>v</mi><mn>1</mn></msubsup><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mo>&lt;</mo><mi>ρ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ \lim_{\rho\downarrow0}\limsup_{\zeta\downarrow0}
+  \mathbb P\!\left(\sup_{0\le v\le t}
+       R\big(\log(|X^2_v|/|X^1_v|),\arg X^2_v-\arg X^1_v\big)&lt;\rho\right)
+                                   =0 .                        \tag{16}
+</annotation></semantics></math> Here the superscripts label the chosen
+pair. The law of each finite system of regularized particles is used,
+not a proposed dynamics of singular particles started off the
+diagonal.</p>
+<h2 id="passing-to-common-noise-solutions">7. Passing to common-noise
+solutions</h2>
+<p>By the marginal convergence in §2 the finite families are jointly
+tight, including the common driver and all increasing push clocks. Take
+a subsequential limit on continuous infinite paths with the compact-time
+topology. Each marginal with the driver is the weak solution of (1),
+including its local time. In the joint limiting filtration the common
+driver is still Brownian: independence of future increments from bounded
+continuous functions of the joint past passes under joint convergence
+and then extends by a monotone class argument. The almost sure integral
+equations therefore hold simultaneously in this filtration. The local
+times are the same in it, for example by the occupation definition since
+the bracket density of the radius is one.</p>
+<p>All limiting radii are positive on each fixed compact interval almost
+surely. On paths avoiding zero the strict event inside (16) is open,
+since the angular distance is continuous without a choice of lift.
+Intersecting it with avoidance of zero gives an open set in the full
+compact-time path space. By the open-set bound for weak convergence,
+(16) implies zero probability that this pair agrees on the interval.
+Take the finite union over pairs and countable union over positive
+rational endpoints. This proves the simultaneous instantaneous
+separation.</p>
+<p>To deduce diffuseness, disintegrate with respect to the entire
+Cartesian driving path. By the joint weak uniqueness in §2, all
+conditional marginals for any fixed segment
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>,</mo><mi>t</mi><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,t]</annotation></semantics></math>
+are the same kernel, independently of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>.
+For almost every driver its
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-fold
+conditional coupling is supported on pairwise distinct segments. At most
+one segment can equal a prescribed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>
+on this event, so the common marginal gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mi>z</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{z\}</annotation></semantics></math>
+mass at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>k</mi></mrow><annotation encoding="application/x-tex">1/k</annotation></semantics></math>.
+This holds for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>
+at once since the conditional marginal measures agree as measures on the
+path space. Intersecting over
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+and rational endpoints proves absence of atoms; restrictions to longer
+intervals inherit this by projecting to a shorter rational one. A strong
+solution would be a measurable function of the Cartesian driving path
+and could not have these conditional distributions. This finishes the
+proof.</p>
+<h2 id="scope-and-attribution">8. Scope and attribution</h2>
+<ul>
+<li><a href="https://doi.org/10.1016/j.spa.2014.12.001">Atar and
+Budhiraja, On the multi-dimensional skew Brownian motion, 2015</a>,
+published p. 1914, pose the smooth-surface pathwise problem after local
+flattening. The unit circle has no flat part. On a neighborhood of the
+starting point the map to log radius and local angle is a smooth
+invertible flattening. In the <strong>original physical time and
+original Cartesian noise</strong> its Itô equation has smooth
+nonconstant diffusion matrix with rows the log-radius and angle
+gradients and singular vector
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>λ</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,\lambda)</annotation></semantics></math>
+on the flattened interface. The local time of the log radius agrees with
+the circle local time since the radial derivative at 1 is one.
+Restricting the coupled solutions until either leaves the chart shows
+failure there already. One must not conclude that a driftless membrane
+with constant diffusion on a flat hyperplane has thereby been
+disproved.</li>
+<li><a href="https://arxiv.org/pdf/2405.06144#page=5">R. F. Bass and K.
+Burdzy, Pathwise non-uniqueness for Brownian motion in a quadrant with
+oblique reflection, Theorem 2.3</a> already give same-noise
+nonuniqueness and absence of a strong solution for an additive Brownian
+Skorokhod equation in a quadrant in a specified range of oblique
+reflection directions. Here the interface is a smooth, two-sided
+permeable circle with no corner or ordinary drift; the relative Cauchy
+shear uses curvature and a purely tangential push of any nonzero
+constant strength. No general priority for such failures with additive
+Brownian noise is claimed.</li>
+<li>The log-polar Brownian representation and the Cauchy law from
+inverse Brownian local time are classical. The Cauchy process here is a
+<strong>relative shear of two synchronously driven particles</strong>,
+not just the tangential trace of one. The flat-membrane companion uses a
+different limiting shear in a model with ordinary drift. Here curvature
+alone suffices, even at constant tangential strength.</li>
+</ul>
+</body>
+</html>
