@@ -43,6 +43,10 @@ Public research and supporting materials, organized by discipline.
 - [Axis-Aligned Steiner Rearrangement Can Slow Fisher–KPP Propagation](mathematics/partial-differential-equations/steiner-rearrangement-fisher-kpp/) · December 17, 2026 · [DOI](https://doi.org/10.5281/zenodo.25312923)
 - [Simplicity and exact free-surface nodal counts for planar sloshing](mathematics/partial-differential-equations/planar-sloshing-nodal-count/) · December 17, 2026
 
+### Numerical analysis
+
+- [Energy stability and the order of explicit Runge–Kutta methods](mathematics/numerical-analysis/explicit-runge-kutta-energy-stability/) · December 17, 2026
+
 ## Physics and quantum information
 
 - [Isotropic Quantum Steering Thresholds for Projective Measurements and All POVMs](physics/quantum-information/isotropic-steering/) · December 17, 2026 · [DOI](https://doi.org/10.5281/zenodo.25312903)

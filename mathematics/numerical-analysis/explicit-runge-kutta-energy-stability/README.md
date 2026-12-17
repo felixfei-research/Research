@@ -1,0 +1,9 @@
+# Energy stability and the order of explicit Runge–Kutta methods
+
+**Felix Dongting Fei · December 17, 2026**
+
+Ordinary explicit Runge–Kutta methods can have arbitrarily high order and be energy stable for every fixed autonomous semibounded locally Lipschitz field and initial state, with a step threshold that depends on both. Order four is sharp under a uniform state-Lipschitz step restriction, and also for the unrestricted pointwise nonautonomous class. The nonautonomous obstruction uses one jointly C¹ field and one initial state; its arbitrarily small failing steps do not refute pointwise stability for autonomous equations.
+
+[PDF](proof.pdf) · [LaTeX](proof.tex) · [Text](proof.md) · [BibTeX](citation.bib) · [Exact arithmetic check](verify-rk4.py)
+
+Run the arithmetic check with Python 3: `python3 verify-rk4.py`. It checks the ten-stage tableau’s rational identities, order conditions and stability constants, not the analytic proofs.
