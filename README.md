@@ -26,7 +26,7 @@ Public research and supporting materials, organized by discipline.
 
 ### Approximation theory and pluripotential theory
 
-- [Baran Metric Classification and Piazzon’s Convex-Body Questions](mathematics/approximation-and-potential-theory/baran-jordan-classification/) · December 17, 2026 · [DOI](https://doi.org/10.5281/zenodo.25312899)
+- [Baran Metric Classification and Piazzon’s Convex-Body Questions](mathematics/approximation-and-potential-theory/baran-jordan-classification/) · December 17, 2026 · [DOI](https://doi.org/10.5281/zenodo.25314680)
 
 ### Geometry
 

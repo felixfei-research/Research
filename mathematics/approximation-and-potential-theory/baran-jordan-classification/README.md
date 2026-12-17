@@ -9,6 +9,6 @@ The Baran metric of a full-dimensional compact convex body is quadratic exactly 
 
 ## Zenodo
 
-- [Classification of Convex Baran Bodies by Euclidean Jordan Algebras](https://doi.org/10.5281/zenodo.25312899) (includes the companion PDF)
+- [Classification of Convex Baran Bodies by Euclidean Jordan Algebras](https://doi.org/10.5281/zenodo.25314680) (includes the companion PDF)
 
-The GitHub PDFs are native AMS typesetting revisions with unchanged mathematics. Compile either source twice with `pdflatex`. The shared version DOI currently identifies the original two-PDF deposit.
+The GitHub PDFs are native AMS typesetting revisions with unchanged mathematics. Compile either source twice with `pdflatex`. The shared DOI identifies v2 of the two-PDF deposit; the [original v1](https://doi.org/10.5281/zenodo.25312899) remains unchanged.
