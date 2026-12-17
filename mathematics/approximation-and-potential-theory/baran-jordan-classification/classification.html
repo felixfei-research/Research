@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Felix Fei Research" />
+  <meta name="dcterms.date" content="2026-12-17" />
+  <title>Classification of convex Baran bodies by Euclidean Jordan algebras</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Classification of convex Baran bodies by Euclidean
+Jordan algebras</h1>
+<p class="author">Felix Fei Research</p>
+<p class="date">December 17, 2026</p>
+</header>
+<h2 id="the-theorem">1. The theorem</h2>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>⊂</mo><msup><mi>ℝ</mi><mi>d</mi></msup><mo>,</mo><mspace width="0.222em"></mspace><mi>d</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">K\subset\mathbb R^d,\ d\ge2</annotation></semantics></math>,
+be an arbitrary compact convex body with nonempty interior
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>.
+Use total degree, the ordinary complexification
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ℂ</mi><mi>d</mi></msup><annotation encoding="application/x-tex">\mathbb C^d</annotation></semantics></math>,
+the Siciak–Zaharjuta extremal function
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mi>K</mi></msub><annotation encoding="application/x-tex">V_K</annotation></semantics></math>
+with unit logarithmic growth normalization, and
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>;</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mo>lim</mo><mrow><mi>t</mi><mo>↓</mo><mn>0</mn></mrow></munder><msub><mi>V</mi><mi>K</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mi>i</mi><mi>t</mi><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>t</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ \delta(x;v)=\lim_{t\downarrow0} V_K(x+itv)/t.
+</annotation></semantics></math> On the same body, a
+<strong>measurement</strong> means any finite list of nonzero affine
+functions
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>l</mi><mi>i</mi></msub><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">l_i\ge0</annotation></semantics></math>
+on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><msub><mi>l</mi><mi>i</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\sum l_i=1</annotation></semantics></math>.
+Use all such measurements, with no restriction on the effects. Define
+the maximum classical Fisher form
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ℱ</mi><mi>x</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mo>sup</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>l</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></munder><munder><mo>∑</mo><mi>i</mi></munder><mfrac><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>D</mi><msub><mi>l</mi><mi>i</mi></msub><mspace width="0.167em"></mspace><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mrow><msub><mi>l</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ \mathcal F_x(v)=\sup_{(l_i)}\sum_i\frac{(Dl_i\,v)^2}{l_i(x)}.             \tag{1}
+</annotation></semantics></math></p>
+<p><strong>Theorem.</strong> For every such body
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ℱ</mi><mi>x</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>δ</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>;</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\mathcal F_x(v)=\delta(x;v)^2</annotation></semantics></math>,
+with a maximizing measurement. The following are equivalent: 1. At every
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∈</mo><mi>U</mi></mrow><annotation encoding="application/x-tex">x\in U</annotation></semantics></math>,
+the Baran norm is induced by an inner product. 2. At every
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∈</mo><mi>U</mi></mrow><annotation encoding="application/x-tex">x\in U</annotation></semantics></math>,
+(1) is a quadratic form in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>.
+3.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>
+is affinely isomorphic to the trace-one base of the square cone of a
+finite-dimensional Euclidean Jordan algebra.</p>
+<p>No smoothness of the norm field or of the body, no strict convexity,
+homogeneity, symmetry or prior spectral decomposition is assumed. In
+case 3 the metric is real analytic; in Jordan trace coordinates it is
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>ρ</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo>,</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>τ</mi><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><mi>v</mi><mo>∘</mo><msubsup><mi>L</mi><mi>ρ</mi><mrow><mi>−</mi><mn>1</mn></mrow></msubsup><mi>v</mi><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>L</mi><mi>ρ</mi></msub><mi>a</mi><mo>=</mo><mi>ρ</mi><mo>∘</mo><mi>a</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ g_\rho(v,v)=\tau\big(v\circ L_\rho^{-1}v\big),\qquad L_\rho a=\rho\circ a.
+                                                                            \tag{2}
+</annotation></semantics></math> Here
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>τ</mi><annotation encoding="application/x-tex">\tau</annotation></semantics></math>
+is the spectral trace, not a representation-dependent matrix trace.
+Direct sums are allowed. A Euclidean Jordan algebra means a
+finite-dimensional real unital commutative algebra with Jordan identity
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>L</mi><mi>a</mi></msub><mo>,</mo><msub><mi>L</mi><msup><mi>a</mi><mn>2</mn></msup></msub><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">[L_a,L_{a^2}]=0</annotation></semantics></math>
+and a positive definite inner product making all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mi>a</mi></msub><annotation encoding="application/x-tex">L_a</annotation></semantics></math>
+self-adjoint.</p>
+<p><strong>Consequence with the companion paper.</strong> Among
+<strong>all</strong> full-dimensional compact convex bodies with
+pointwise inner-product Baran norm, the equilibrium orthogonal
+polynomials have a degree-compatible Laplace–Beltrami eigenbasis if and
+only if the body is an ellipsoid or a simplex. The same classification
+holds for the Einstein equation
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">c</mi></mrow><mo>=</mo><mi>k</mi><mi>g</mi></mrow><annotation encoding="application/x-tex">{\mathrm{Ric}}=k g</annotation></semantics></math>
+with constant
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>.
+In fact the other bodies already fail preservation of affine functions
+and have unbounded unit Ricci curvature. This classifies the convex case
+of [P, Conjecture 1 and Question 1], not the nonconvex or relative
+algebraic cases. In particular in dimension two only ellipses and
+triangles occur: a Jordan algebra of dimension three has rank at most
+three; rank three leaves no off-diagonal spaces and rank two gives a
+ball base. Both negative tests in the companion paper apply in every
+dimension
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>≥</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">d\ge3</annotation></semantics></math>
+to the solid circular cone over a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(d-1)</annotation></semantics></math>-ball.</p>
+<p><strong>References for the proof.</strong> The classification uses
+the inscribed-ellipse theorem [BLMR] and standard Jordan facts [J]. The
+polynomial and Einstein consequences use the <a
+href="piazzon-counterexamples.md">companion analysis of Jordan state
+bodies</a>.</p>
+<h2 id="fisher-representation-and-contact-witnesses">2. Fisher
+representation and contact witnesses</h2>
+<p>Homogenize the affine space: write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><msup><mi>ℝ</mi><mrow><mi>d</mi><mo>+</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">V=\mathbb R^{d+1}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>
+for the last coordinate functional, identify
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>:</mo><mi>x</mi><mo>∈</mo><mi>K</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{(x,1):x\in K\}</annotation></semantics></math>,
+let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>
+be its closed positive cone, and put
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><mo>ker</mo><mi>u</mi></mrow><annotation encoding="application/x-tex">H=\ker u</annotation></semantics></math>.
+This cone is pointed with nonempty interior, and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>
+is interior to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>C</mi><mo>*</mo></msup><annotation encoding="application/x-tex">C^*</annotation></semantics></math>.
+Affine measurements correspond exactly to
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>i</mi></msub><mo>∈</mo><msup><mi>C</mi><mo>*</mo></msup><mo>\</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mspace width="2.0em"></mspace><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>w</mi><mi>i</mi></msub><mo>=</mo><mi>u</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ w_i\in C^*\setminus\{0\},\qquad \sum_i w_i=u .
+</annotation></semantics></math> For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>∈</mo><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">t</mi></mrow><mspace width="0.167em"></mspace><mi>C</mi><mo>,</mo><mspace width="0.222em"></mspace><mi>h</mi><mo>∈</mo><mi>V</mi></mrow><annotation encoding="application/x-tex">p\in{\mathrm{int}}\,C,\ h\in V</annotation></semantics></math>,
+set
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>p</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mo>sup</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>w</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></munder><munder><mo>∑</mo><mi>i</mi></munder><mfrac><mrow><msub><mi>w</mi><mi>i</mi></msub><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow><mrow><msub><mi>w</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ F_p(h)=\sup_{(w_i)}\sum_i\frac{w_i(h)^2}{w_i(p)} .
+</annotation></semantics></math> All denominators are positive. At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∈</mo><mi>U</mi></mrow><annotation encoding="application/x-tex">x\in U</annotation></semantics></math>
+this restricts to (1) on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>.</p>
+<p>By [BLMR, Theorem 4.1], for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∈</mo><mi>U</mi><mo>,</mo><mspace width="0.222em"></mspace><mi>v</mi><mo>∈</mo><mi>H</mi></mrow><annotation encoding="application/x-tex">x\in U,\ v\in H</annotation></semantics></math>
+we have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>;</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\delta(x;v)\le1</annotation></semantics></math>
+exactly when for some
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>∈</mo><mi>K</mi></mrow><annotation encoding="application/x-tex">q\in K</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mo>cos</mo><mn>2</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>θ</mi><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>x</mi><mo>+</mo><mo>sin</mo><mi>θ</mi><mspace width="0.167em"></mspace><mi>v</mi><mo>+</mo><msup><mo>sin</mo><mn>2</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>θ</mi><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>q</mi><mo>∈</mo><mi>K</mi><mspace width="1.0em"></mspace><mrow><mtext mathvariant="normal">for all </mtext><mspace width="0.333em"></mspace></mrow><mi>θ</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ E(\theta)=\cos^2(\theta/2)x+\sin\theta\,v+\sin^2(\theta/2)q\in K
+ \quad\text{for all }\theta.                                              \tag{3}
+</annotation></semantics></math> Indeed the reciprocal maximal
+inscribed-ellipse parameter gives the unit velocities; smaller ones
+follow by averaging with the reverse parameter. Segments are allowed,
+also by taking limits. With the half-angle substitution, (3) is
+equivalent to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>+</mo><mn>2</mn><mi>t</mi><mi>v</mi><mo>+</mo><msup><mi>t</mi><mn>2</mn></msup><mi>q</mi><mo>∈</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">x+2t v+t^2q\in C</annotation></semantics></math>
+for all real
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>,
+equivalently
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.222em"></mspace><mo>≥</mo><mspace width="0.222em"></mspace><mi>w</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mi>/</mi><mi>w</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="2.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>≠</mo><mi>w</mi><mo>∈</mo><msup><mi>C</mi><mo>*</mo></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ w(q)\ \ge\ w(v)^2/w(x)\qquad(0\ne w\in C^*),\qquad u(q)=1.               \tag{4}
+</annotation></semantics></math> The inequalities themselves imply
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>∈</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">q\in C</annotation></semantics></math>.
+Summing over any measurement gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>x</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">F_x(v)\le1</annotation></semantics></math>.</p>
+<p>Suppose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>;</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\delta(x;v)=1</annotation></semantics></math>,
+and take any feasible
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>.
+Restrict (4) to the compact base
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">w(x)=1</annotation></semantics></math>
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>C</mi><mo>*</mo></msup><annotation encoding="application/x-tex">C^*</annotation></semantics></math>.
+The convex hull of the restrictions to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>
+of the equality covectors contains zero. Otherwise a direction in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>
+strictly positive on all such covectors gives a small perturbation of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
+making (4) uniformly strict by compactness, and hence allowing a larger
+multiple of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>.
+If no equality exists the same contradiction is immediate. Take a finite
+convex combination witnessing zero. The combined covector vanishes on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>
+and equals one at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>,
+hence is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>.
+Absorbing the positive combination coefficients into the covectors
+yields a measurement
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>w</mi><mi>i</mi></msub><annotation encoding="application/x-tex">w_i</annotation></semantics></math>
+with equality in every term of (4). Consequently
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>x</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">F_x(v)=1</annotation></semantics></math>.
+This proves (1) equals
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>δ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\delta^2</annotation></semantics></math>
+by homogeneity, including attainment.</p>
+<p>For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mi>a</mi><mi>x</mi><mo>,</mo><mspace width="0.222em"></mspace><mi>a</mi><mo>=</mo><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>&gt;</mo><mn>0</mn><mo>,</mo><mspace width="0.222em"></mspace><mi>h</mi><mo>=</mo><mi>s</mi><mi>p</mi><mo>+</mo><mi>z</mi><mo>,</mo><mspace width="0.222em"></mspace><mi>z</mi><mo>∈</mo><mi>H</mi></mrow><annotation encoding="application/x-tex">p=a x,\ a=u(p)&gt;0,\ h=s p+z,\ z\in H</annotation></semantics></math>,
+each measurement splits into radial and tangential terms and
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>p</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>a</mi><msup><mi>s</mi><mn>2</mn></msup><mo>+</mo><mi>δ</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>;</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mi>/</mi><mi>a</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ F_p(h)=a s^2+\delta(x;z)^2/a .                                           \tag{5}
+</annotation></semantics></math> The supremum is attained, and the
+pointwise inner-product hypothesis is equivalent to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>p</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>G</mi><mi>p</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">F_p(h)=G_p(h,h)</annotation></semantics></math>
+for positive definite forms
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mi>p</mi></msub><annotation encoding="application/x-tex">G_p</annotation></semantics></math>
+throughout
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">t</mi></mrow><mspace width="0.167em"></mspace><mi>C</mi></mrow><annotation encoding="application/x-tex">{\mathrm{int}}\,C</annotation></semantics></math>.
+From now on assume it. In linear coordinates, identify
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mi>p</mi></msub><mo>:</mo><mi>V</mi><mo>→</mo><msup><mi>V</mi><mo>*</mo></msup></mrow><annotation encoding="application/x-tex">G_p:V\to V^*</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>p</mi></msub><mo>=</mo><msubsup><mi>G</mi><mi>p</mi><mrow><mi>−</mi><mn>1</mn></mrow></msubsup><mo>:</mo><msup><mi>V</mi><mo>*</mo></msup><mo>→</mo><mi>V</mi></mrow><annotation encoding="application/x-tex">A_p=G_p^{-1}:V^*\to V</annotation></semantics></math>;
+(5) gives
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mi>p</mi></msub><mi>p</mi><mo>=</mo><mi>u</mi><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>A</mi><mi>p</mi></msub><mi>u</mi><mo>=</mo><mi>p</mi><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>A</mi><mrow><mi>a</mi><mi>p</mi></mrow></msub><mo>=</mo><mi>a</mi><msub><mi>A</mi><mi>p</mi></msub><mspace width="1.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>&gt;</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ G_p p=u,\qquad A_p u=p,\qquad A_{a p}=a A_p\quad(a&gt;0).                  \tag{6}
+</annotation></semantics></math></p>
+<h2 id="automatic-regularity-via-quadratic-curves">3. Automatic
+regularity via quadratic curves</h2>
+<p>For fixed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>p</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">F_p(h)</annotation></semantics></math>
+is convex in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>,
+as a supremum of sums of reciprocals of positive affine functions with
+nonnegative coefficients. Thus the entries of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+are locally Lipschitz by polarization, and differentiability points are
+dense by Rademacher. We show that in fact
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+is analytic. The argument also identifies a positive quadratic vector
+needed below.</p>
+<p>At any
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mi>a</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">p=a x</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mi>s</mi><mi>p</mi><mo>+</mo><mi>z</mi></mrow><annotation encoding="application/x-tex">h=s p+z</annotation></semantics></math>
+as in (5), put
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mi>δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>;</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>a</mi></mrow><annotation encoding="application/x-tex">b=\delta(x;z)/a</annotation></semantics></math>.
+For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">b&gt;0</annotation></semantics></math>
+take (3) for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mi>z</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">v=z/(ab)</annotation></semantics></math>,
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
+and a contact measurement as above. Define
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><msup><mi>s</mi><mn>2</mn></msup><mi>p</mi><mo>+</mo><mn>2</mn><mi>s</mi><mi>z</mi><mo>+</mo><mi>a</mi><msup><mi>b</mi><mn>2</mn></msup><mi>q</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>γ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>p</mi><mo>+</mo><mn>2</mn><mi>t</mi><mi>h</mi><mo>+</mo><msup><mi>t</mi><mn>2</mn></msup><mi>Q</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ Q=s^2p+2s z+a b^2q,\qquad
+ \gamma(t)=p+2t h+t^2Q.
+</annotation></semantics></math> Then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>∈</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">Q\in C</annotation></semantics></math>
+by (3) in homogeneous form (substitute
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>
+as the two homogeneous parameters). For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">b=0</annotation></semantics></math>
+take
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><msup><mi>s</mi><mn>2</mn></msup><mi>p</mi></mrow><annotation encoding="application/x-tex">Q=s^2p</annotation></semantics></math>
+and any measurement. In both cases the contact measurement attains
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>p</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">F_p(h)</annotation></semantics></math>
+and, writing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>i</mi></msub><mo>=</mo><msub><mi>w</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>r</mi><mi>i</mi></msub><mo>=</mo><msub><mi>w</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><msub><mi>p</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">p_i=w_i(p),\ r_i=w_i(h)/p_i</annotation></semantics></math>,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>Q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>p</mi><mi>i</mi></msub><msubsup><mi>r</mi><mi>i</mi><mn>2</mn></msubsup><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>w</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>γ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>p</mi><mi>i</mi></msub><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>t</mi><msub><mi>r</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ w_i(Q)=p_i r_i^2,\qquad w_i(\gamma(t))=p_i(1+t r_i)^2.                 \tag{7}
+</annotation></semantics></math> For small
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>a</mi><mi>R</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>E</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>θ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>R</mi><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>s</mi><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup><msup><mi>t</mi><mn>2</mn></msup><mo>,</mo><mspace width="2.0em"></mspace><mi>θ</mi><mo>=</mo><mn>2</mn><mo>arctan</mo><mfrac><mrow><mi>b</mi><mi>t</mi></mrow><mrow><mn>1</mn><mo>+</mo><mi>s</mi><mi>t</mi></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ \gamma(t)=a R(t) E(\theta(t)),\qquad
+ R=(1+st)^2+b^2t^2,\qquad \theta=2\arctan\frac{bt}{1+st}.
+</annotation></semantics></math> For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">b=0</annotation></semantics></math>
+use the constant
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>=</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">E=x</annotation></semantics></math>.
+Whenever the arc is interior,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>E</mi><mo>;</mo><mi>E</mi><mi>′</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\delta(E;E&#39;)\le1</annotation></semantics></math>
+by rephasing (3). Thus (5) gives
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mrow><mi>γ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>γ</mi><mi>′</mi><mo>,</mo><mi>γ</mi><mi>′</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>a</mi><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>R</mi><mi>′</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mi>/</mi><mi>R</mi><mo>+</mo><mi>R</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>θ</mi><mi>′</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mo>=</mo><mn>4</mn><mi>a</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>s</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>4</mn><msub><mi>G</mi><mi>p</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ G_{\gamma(t)}(\gamma&#39;,\gamma&#39;)\le
+ a\big((R&#39;)^2/R+R(\theta&#39;)^2\big)=4a(s^2+b^2)=4G_p(h,h).
+</annotation></semantics></math> Conversely the map
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn><msub><mrow><mo stretchy="true" form="prefix">(</mo><msqrt><mrow><msub><mi>w</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msqrt><mo stretchy="true" form="postfix">)</mo></mrow><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\Phi(y)=2(\sqrt{w_i(y)})_i</annotation></semantics></math>
+has pullback form
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mi>y</mi></msub><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><mo>⊗</mo><msub><mi>w</mi><mi>i</mi></msub><mi>/</mi><msub><mi>w</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><msub><mi>G</mi><mi>y</mi></msub></mrow><annotation encoding="application/x-tex">M_y=\sum_i w_i\otimes w_i/w_i(y)\le G_y</annotation></semantics></math>,
+and maps this short curve to a Euclidean straight segment of constant
+squared speed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><msub><mi>G</mi><mi>p</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">4G_p(h,h)</annotation></semantics></math>
+by (7). So equality holds and the curve realizes the interior path
+distance from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+for small
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>:
+every competing path has length at least the Euclidean distance of the
+images.</p>
+<p>At a differentiability point
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+differentiate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mo>−</mo><mi>M</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>γ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msub><mi>γ</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">(G-M)_{\gamma(t)}\gamma&#39;(t)=0</annotation></semantics></math>
+at zero; this vector identity follows from equality of the speeds and
+positive semidefiniteness. The straight image gives
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mi>p</mi></msub><mi>γ</mi><mi>″</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>D</mi><mrow><mi>γ</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msub><mi>M</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>p</mi></msub><mi>γ</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><msub><mi>d</mi><mi>y</mi></msub><msub><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>M</mi><mi>y</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>γ</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mi>γ</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mrow><mi>y</mi><mo>=</mo><mi>p</mi></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ M_p\gamma&#39;&#39;(0)+(D_{\gamma&#39;(0)}M)_p\gamma&#39;(0)
+   =\tfrac12 d_y[M_y(\gamma&#39;(0),\gamma&#39;(0))]_{y=p}.
+</annotation></semantics></math> Indeed differentiate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>D</mi><mi>Φ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>T</mi></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>Φ</mi><mo>∘</mo><mi>γ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>′</mi></mrow><annotation encoding="application/x-tex">(D\Phi)^T(\Phi\circ\gamma)&#39;</annotation></semantics></math>;
+the image acceleration vanishes. The scalar on the right has the same
+differential with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+in place of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>,
+by the minimum of the nonnegative difference at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>.
+Substitution yields
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mi>p</mi></msub><mi>Q</mi><mo>=</mo><msub><mi>d</mi><mi>y</mi></msub><msub><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>G</mi><mi>y</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mrow><mi>y</mi><mo>=</mo><mi>p</mi></mrow></msub><mo>−</mo><mn>2</mn><msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>D</mi><mi>h</mi></msub><mi>G</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>p</mi></msub><mi>h</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ G_p Q=d_y[G_y(h,h)]_{y=p}-2(D_hG)_p h.                                \tag{8}
+</annotation></semantics></math> In particular
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><msub><mi>Q</mi><mi>p</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">Q=Q_p(h,h)</annotation></semantics></math>
+is unique and quadratic in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
+there, with coefficients locally uniformly bounded at differentiability
+points by local Lipschitz continuity and positive definiteness.</p>
+<p>We spell out the step from dense differentiability to analyticity.
+For differentiability centers
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+near any fixed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mn>0</mn></msub><mo>∈</mo><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">t</mi></mrow><mspace width="0.167em"></mspace><mi>C</mi></mrow><annotation encoding="application/x-tex">p_0\in{\mathrm{int}}\,C</annotation></semantics></math>,
+the maps
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>p</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>p</mi><mo>+</mo><mn>2</mn><mi>h</mi><mo>+</mo><msub><mi>Q</mi><mi>p</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">R_p(h)=p+2h+Q_p(h,h)</annotation></semantics></math>
+admit analytic inverses on balls of a common positive radius around
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>,
+taking values near zero, by the uniform quadratic bound (or contraction
+applied to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo>−</mo><mi>p</mi><mo>−</mo><msub><mi>Q</mi><mi>p</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">h=(y-p-Q_p(h,h))/2</annotation></semantics></math>).
+On a sufficiently small such neighborhood the calibration just proved
+applies all the way to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t=1</annotation></semantics></math>:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\gamma([0,1])</annotation></semantics></math>
+stays interior by the uniform bounds,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mi>s</mi><mi>t</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">1+st&gt;0</annotation></semantics></math>,
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>r</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mi>c</mi><mrow><mo stretchy="true" form="prefix">|</mo><mi>h</mi><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">|r_i|\le c|h|</annotation></semantics></math>
+uniformly since the dual bases
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">w(p)=1</annotation></semantics></math>
+are uniformly bounded near
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mn>0</mn></msub><annotation encoding="application/x-tex">p_0</annotation></semantics></math>.
+Hence the squared path distance from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+is the analytic function
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>p</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>4</mn><msub><mi>G</mi><mi>p</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msubsup><mi>R</mi><mi>p</mi><mrow><mi>−</mi><mn>1</mn></mrow></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><msubsup><mi>R</mi><mi>p</mi><mrow><mi>−</mi><mn>1</mn></mrow></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><mi>d</mi><msub><mi>D</mi><mi>p</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn><msub><mi>G</mi><mi>p</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo>−</mo><mi>p</mi><mo>,</mo><mi>⋅</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>y</mi><mo>−</mo><mi>p</mi><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+ D_p(y)=4G_p(R_p^{-1}(y),R_p^{-1}(y)),\quad
+ dD_p(y)=2G_p(y-p,\cdot)+O(|y-p|^2)
+</annotation></semantics></math> with uniform error. Its eikonal
+equation is
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>y</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><msub><mi>D</mi><mi>p</mi></msub><mo>,</mo><mi>d</mi><msub><mi>D</mi><mi>p</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>4</mn><msub><mi>D</mi><mi>p</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ A_y(dD_p,dD_p)=4D_p(y).                                                  \tag{9}
+</annotation></semantics></math> Away from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+the differential of the distance has dual norm at most one by lengths of
+short straight segments and continuity, with equality along the
+calibrated curve. At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+both sides vanish.</p>
+<p>For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mo>dim</mo><mi>V</mi></mrow><annotation encoding="application/x-tex">N=\dim V</annotation></semantics></math>,
+choose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">N(N+1)/2</annotation></semantics></math>
+vectors
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>h</mi><mi>j</mi></msub><annotation encoding="application/x-tex">h_j</annotation></semantics></math>
+such that the squares of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><msub><mi>p</mi><mn>0</mn></msub></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>h</mi><mi>j</mi></msub><mo>,</mo><mi>⋅</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">G_{p_0}(h_j,\cdot)</annotation></semantics></math>
+span the symmetric covariant matrices (a basis and pairwise sums
+suffice). Choose differentiability centers
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>j</mi></msub><mo>=</mo><msub><mi>p</mi><mn>0</mn></msub><mo>−</mo><mi>ϵ</mi><msub><mi>h</mi><mi>j</mi></msub><mo>+</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>ϵ</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">p_j=p_0-\epsilon h_j+O(\epsilon^2)</annotation></semantics></math>
+by density. For one fixed sufficiently small
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϵ</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\epsilon&gt;0</annotation></semantics></math>,
+the squares of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><msub><mi>D</mi><msub><mi>p</mi><mi>j</mi></msub></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>p</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">dD_{p_j}(p_0)</annotation></semantics></math>
+span as well, by the uniform expansion. Thus (9) is an invertible
+analytic linear system for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>y</mi></msub><annotation encoding="application/x-tex">A_y</annotation></semantics></math>
+near
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mn>0</mn></msub><annotation encoding="application/x-tex">p_0</annotation></semantics></math>.
+This proves analyticity everywhere. In particular (8), the positive
+witness
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mi>p</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">Q_p(h,h)</annotation></semantics></math>,
+and (7) are now available at <strong>every</strong> interior point.</p>
+<h2 id="a-canonical-choice-of-center-and-two-squares">4. A canonical
+choice of center and two squares</h2>
+<p>Maximize
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>det</mo><msub><mi>A</mi><mi>x</mi></msub></mrow><annotation encoding="application/x-tex">\det A_x</annotation></semantics></math>
+on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>
+in any fixed linear coordinate system on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>.
+The maximum is attained in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>.
+Indeed take one measurement spanning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>V</mi><mo>*</mo></msup><annotation encoding="application/x-tex">V^*</annotation></semantics></math>,
+possible by using small positive perturbations of positive multiples of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>
+summing back to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>
+(for instance scaled pairs
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>±</mo><mi>ϵ</mi><msub><mi>f</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">u\pm\epsilon f_j</annotation></semantics></math>
+for a basis
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mi>j</mi></msub><annotation encoding="application/x-tex">f_j</annotation></semantics></math>).
+Its effects have values at most one on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>,
+so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mi>x</mi></msub><annotation encoding="application/x-tex">G_x</annotation></semantics></math>
+has a uniform positive lower bound. Thus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>x</mi></msub><annotation encoding="application/x-tex">A_x</annotation></semantics></math>
+is uniformly bounded above. At a boundary point
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>
+take
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≠</mo><mi>w</mi><mo>∈</mo><msup><mi>C</mi><mo>*</mo></msup></mrow><annotation encoding="application/x-tex">0\ne w\in C^*</annotation></semantics></math>
+supporting there,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">w(y)=0</annotation></semantics></math>,
+scaled so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>−</mo><mi>w</mi></mrow><annotation encoding="application/x-tex">u-w</annotation></semantics></math>
+is positive and nonzero. The two-effect bound
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mi>x</mi></msub><mo>≥</mo><mi>w</mi><mo>⊗</mo><mi>w</mi><mi>/</mi><mi>w</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">G_x\ge w\otimes w/w(x)</annotation></semantics></math>
+gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>x</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo>,</mo><mi>w</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>w</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">A_x(w,w)\le w(x)</annotation></semantics></math>.
+Hence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>det</mo><msub><mi>A</mi><mi>x</mi></msub><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\det A_x\to0</annotation></semantics></math>
+as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>→</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x\to y</annotation></semantics></math>,
+proving the assertion by compactness.</p>
+<p>Choose a maximizer
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>.
+Use
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mi>p</mi></msub><annotation encoding="application/x-tex">G_p</annotation></semantics></math>
+as Euclidean inner product on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>
+and identify duals by it. Thus
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>p</mi></msub><mo>=</mo><msub><mi>G</mi><mi>p</mi></msub><mo>=</mo><mi>I</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>p</mi><mo>=</mo><mi>u</mi><mo>,</mo><mspace width="2.0em"></mspace><mrow><mo stretchy="true" form="prefix">|</mo><mi>u</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><mn>1</mn><mo>,</mo><mspace width="2.0em"></mspace><mi>H</mi><mo>=</mo><msup><mi>u</mi><mo>⊥</mo></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ A_p=G_p=I,\qquad p=u,\qquad |u|=1,\qquad H=u^\perp .
+</annotation></semantics></math> The determinant criterion is unchanged
+by the fixed change of coordinates. Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>z</mi></msub><mi>A</mi></mrow><annotation encoding="application/x-tex">D_z A</annotation></semantics></math>
+for the derivative at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>.
+Define a commutative bilinear product
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>,
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>h</mi></msub><mi>k</mi><mo>=</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">L_h k=S(h,k)</annotation></semantics></math>,
+by
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mi>z</mi><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><mo stretchy="false" form="prefix">⟨</mo><mi>h</mi><mo>,</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>D</mi><mi>z</mi></msub><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>k</mi><mo stretchy="false" form="postfix">⟩</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ \langle S(h,k),z\rangle=\langle h,(D_z A)k\rangle .
+</annotation></semantics></math> Differentiating (6) gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo>,</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">S(u,h)=h</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>u</mi></msub><mi>A</mi><mo>=</mo><mi>I</mi></mrow><annotation encoding="application/x-tex">D_u A=I</annotation></semantics></math>.
+By (8) and differentiation of the inverse at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>:=</mo><msub><mi>Q</mi><mi>p</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>D</mi><mi>h</mi></msub><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>h</mi><mo>−</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn><msubsup><mi>L</mi><mi>h</mi><mo>*</mo></msubsup><mi>h</mi><mo>−</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>∈</mo><mi>C</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ Q(h):=Q_p(h,h)=2(D_h A)h-S(h,h)=2L_h^* h-S(h,h)\in C.                 \tag{10}
+</annotation></semantics></math> For each
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>,
+choose the attaining measurement in (7). At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+its matrix
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><mo>⊗</mo><msub><mi>w</mi><mi>i</mi></msub><mi>/</mi><msub><mi>p</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">M=\sum_i w_i\otimes w_i/p_i</annotation></semantics></math>
+satisfies
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>≤</mo><mi>I</mi></mrow><annotation encoding="application/x-tex">M\le I</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mi>h</mi><mo>=</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">Mh=h</annotation></semantics></math>.
+Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mi>y</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≥</mo><msub><mi>M</mi><mi>y</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">G_y(h,h)\ge M_y(h,h)</annotation></semantics></math>
+with equality at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>,
+their derivatives agree. Therefore
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>r</mi><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msubsup><mi>r</mi><mi>i</mi><mn>2</mn></msubsup><msub><mi>w</mi><mi>i</mi></msub><mo>∈</mo><msup><mi>C</mi><mo>*</mo></msup><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>w</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>Q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>p</mi><mi>i</mi></msub><msubsup><mi>r</mi><mi>i</mi><mn>2</mn></msubsup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ h=\sum_i r_i w_i,\qquad
+ S(h,h)=\sum_i r_i^2 w_i\in C^*,\qquad
+ w_i(Q(h))=p_i r_i^2 .                                                   \tag{11}
+</annotation></semantics></math> Here and below
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>w</mi><mi>i</mi></msub><annotation encoding="application/x-tex">w_i</annotation></semantics></math>
+is identified with its Euclidean vector in sums. The coefficient map
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>↦</mo><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>a</mi><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><mi>/</mi><msqrt><msub><mi>p</mi><mi>i</mi></msub></msqrt></mrow><annotation encoding="application/x-tex">a\mapsto\sum_i a_i w_i/\sqrt{p_i}</annotation></semantics></math>
+has norm at most one because its product with its adjoint is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>.
+Taking
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>i</mi></msub><mo>=</mo><msqrt><msub><mi>p</mi><mi>i</mi></msub></msqrt><msubsup><mi>r</mi><mi>i</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">a_i=\sqrt{p_i}r_i^2</annotation></semantics></math>
+proves the key pointwise inequality
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo>≤</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>p</mi><mi>i</mi></msub><msubsup><mi>r</mi><mi>i</mi><mn>4</mn></msubsup><mo>=</mo><mo stretchy="false" form="prefix">⟨</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mi>Q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">⟩</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ \|S(h,h)\|^2\le\sum_i p_i r_i^4=\langle S(h,h),Q(h)\rangle .             \tag{12}
+</annotation></semantics></math></p>
+<h2 id="gaussian-cancellation-at-the-determinant-center">5. Gaussian
+cancellation at the determinant center</h2>
+<p>We prove
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">Q(h)=S(h,h)</annotation></semantics></math>
+identically. Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>Q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><msubsup><mi>L</mi><mi>h</mi><mo>*</mo></msubsup><mi>h</mi><mo>−</mo><msub><mi>L</mi><mi>h</mi></msub><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">D(h)=Q(h)-S(h,h)=2(L_h^*h-L_hh)</annotation></semantics></math>;
+here
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">D(h)</annotation></semantics></math>
+denotes a vector, distinct from the derivative notation
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>z</mi></msub><mi>A</mi></mrow><annotation encoding="application/x-tex">D_z A</annotation></semantics></math>.
+One has
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mi>h</mi><mo>,</mo><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="2.0em"></mspace><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>∈</mo><mi>H</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo>+</mo><mi>s</mi><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ \langle h,D(h)\rangle=0,\qquad D(h)\in H,\qquad D(h+s u)=D(h).
+</annotation></semantics></math> The first is adjointness; the other two
+follow from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo>,</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>h</mi><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>D</mi><mi>u</mi></msub><mi>A</mi><mo>=</mo><mi>I</mi><mo>,</mo><mspace width="0.222em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>D</mi><mi>h</mi></msub><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>u</mi><mo>=</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">S(u,h)=h,\ D_u A=I,\ (D_h A)u=h</annotation></semantics></math>.
+It suffices to work on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>.
+Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+for orthogonal projection onto
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>
+and take a standard Gaussian
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
+there. Stationarity in each
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>∈</mo><mi>H</mi></mrow><annotation encoding="application/x-tex">z\in H</annotation></semantics></math>
+gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>=</mo><msub><mi>D</mi><mi>z</mi></msub><mo>log</mo><mo>det</mo><mi>A</mi><mo>=</mo><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">r</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>D</mi><mi>z</mi></msub><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">0=D_z\log\det A={\mathrm{Tr}}(D_z A)</annotation></semantics></math>.
+Consequently
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><mspace width="0.167em"></mspace><mi>P</mi><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">
+ \mathbb E\,P S(h,h)=0,                                                  \tag{13}
+</annotation></semantics></math> because the Gaussian trace omits only
+the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>-entry
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo>,</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>u</mi></mrow><annotation encoding="application/x-tex">S(u,u)=u</annotation></semantics></math>.</p>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo stretchy="false" form="prefix">⟨</mo><mi>h</mi><mo>,</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">⟩</mo></mrow><annotation encoding="application/x-tex">T(h)=\langle h,S(h,h)\rangle</annotation></semantics></math>.
+On
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>
+its gradient is
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∇</mi><mi>T</mi><mo>=</mo><mn>3</mn><mi>P</mi><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ \nabla T=3P S(h,h)+D(h).
+</annotation></semantics></math> The ordinary divergence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">v</mi></mrow><mi>H</mi></msub><mi>D</mi></mrow><annotation encoding="application/x-tex">{\mathrm{div}}_H D</annotation></semantics></math>
+is linear since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>
+is homogeneous quadratic. Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>⋅</mo><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">h\cdot D(h)=0</annotation></semantics></math>,
+Gaussian integration by parts gives for every polynomial
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ϕ</mi><annotation encoding="application/x-tex">\phi</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>D</mi><mo>⋅</mo><mi>∇</mi><mi>ϕ</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mi>−</mi><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>ϕ</mi><mspace width="0.167em"></mspace><msub><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">v</mi></mrow><mi>H</mi></msub><mi>D</mi><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ \mathbb E[D\cdot\nabla\phi]=-\mathbb E[\phi\,{\mathrm{div}}_H D].
+</annotation></semantics></math> Testing the coordinate functions shows
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">v</mi></mrow><mi>H</mi></msub><mi>D</mi><mo>=</mo><mi>−</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>𝔼</mi><mi>D</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>⋅</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">{\mathrm{div}}_H D=-(\mathbb E D)\cdot h</annotation></semantics></math>.
+Applying this to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>,
+and using ordinary Gaussian integration by parts on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">hT</annotation></semantics></math>
+followed by (13), gives
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>D</mi><mo>⋅</mo><mi>∇</mi><mi>T</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>𝔼</mi><mi>D</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>⋅</mo><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>h</mi><mi>T</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>𝔼</mi><mi>D</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>⋅</mo><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>∇</mi><mi>T</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>𝔼</mi><mi>D</mi><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ \mathbb E[D\cdot\nabla T]=(\mathbb E D)\cdot\mathbb E[hT]
+ =(\mathbb E D)\cdot\mathbb E[\nabla T]=|\mathbb E D|^2.
+</annotation></semantics></math> But
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>⋅</mo><mi>∇</mi><mi>T</mi><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>D</mi><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mo>+</mo><mn>3</mn><mi>D</mi><mo>⋅</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≥</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>D</mi><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">D\cdot\nabla T=|D|^2+3D\cdot S(h,h)\ge|D|^2</annotation></semantics></math>
+by (12). Thus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>D</mi><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mo>≤</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>𝔼</mi><mi>D</mi><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\mathbb E|D|^2\le|\mathbb E D|^2</annotation></semantics></math>.
+The polynomial
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>
+is constant almost everywhere, hence everywhere, and vanishes by
+homogeneity. This proves the assertion on all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>.</p>
+<p>It follows that the product has invariant inner product:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mi>h</mi></msub><annotation encoding="application/x-tex">L_h</annotation></semantics></math>
+is self-adjoint for every
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>.
+Indeed on the full space the gradient of the cubic
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+is now
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">3S(h,h)</annotation></semantics></math>,
+whose derivative
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><msub><mi>L</mi><mi>h</mi></msub></mrow><annotation encoding="application/x-tex">6L_h</annotation></semantics></math>
+must be self-adjoint. Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>∘</mo><mi>k</mi><mo>=</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">h\circ k=S(h,k)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>h</mi><mn>2</mn></msup><mo>=</mo><mi>h</mi><mo>∘</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">h^2=h\circ h</annotation></semantics></math>.
+We have proved
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>h</mi><mn>2</mn></msup><mo>∈</mo><mi>C</mi><mo>∩</mo><msup><mi>C</mi><mo>*</mo></msup><mo>,</mo><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">⟨</mo><msup><mi>h</mi><mn>2</mn></msup><mo>,</mo><mi>w</mi><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><mo stretchy="false" form="prefix">⟨</mo><mi>h</mi><mo>,</mo><msub><mi>L</mi><mi>w</mi></msub><mi>h</mi><mo stretchy="false" form="postfix">⟩</mo><mspace width="1.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>w</mi><mo>∈</mo><mi>V</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ h^2\in C\cap C^*,\qquad
+ \langle h^2,w\rangle=\langle h,L_w h\rangle\quad(h,w\in V).             \tag{14}
+</annotation></semantics></math></p>
+<h2 id="from-optimal-effects-to-the-jordan-identity">6. From optimal
+effects to the Jordan identity</h2>
+<p>Fix any
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
+and its measurement (11). Merge effects with identical
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>r</mi><mi>i</mi></msub><annotation encoding="application/x-tex">r_i</annotation></semantics></math>,
+preserving (7) and (11), so the scores are distinct. By (14),
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><msub><mi>w</mi><mi>i</mi></msub></msub><mo>≽</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">L_{w_i}\succeq0</annotation></semantics></math>
+since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>i</mi></msub><mo>∈</mo><msup><mi>C</mi><mo>*</mo></msup></mrow><annotation encoding="application/x-tex">w_i\in C^*</annotation></semantics></math>.
+Their sum is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>u</mi></msub><mo>=</mo><mi>I</mi></mrow><annotation encoding="application/x-tex">L_u=I</annotation></semantics></math>.
+By (11) and the equality
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>h</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">Q(h)=h^2</annotation></semantics></math>,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><msub><mi>w</mi><mi>i</mi></msub><mo>,</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo>−</mo><msub><mi>r</mi><mi>i</mi></msub><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><msub><mi>p</mi><mi>i</mi></msub><msubsup><mi>r</mi><mi>i</mi><mn>2</mn></msubsup><mo>−</mo><mn>2</mn><msub><mi>r</mi><mi>i</mi></msub><msub><mi>p</mi><mi>i</mi></msub><msub><mi>r</mi><mi>i</mi></msub><mo>+</mo><msubsup><mi>r</mi><mi>i</mi><mn>2</mn></msubsup><msub><mi>p</mi><mi>i</mi></msub><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ \langle w_i,(h-r_i u)^2\rangle
+ =p_i r_i^2-2r_i p_i r_i+r_i^2 p_i=0.
+</annotation></semantics></math> Positivity forces
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><msub><mi>w</mi><mi>i</mi></msub></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo>−</mo><msub><mi>r</mi><mi>i</mi></msub><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">L_{w_i}(h-r_i u)=0</annotation></semantics></math>,
+or
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>h</mi></msub><msub><mi>w</mi><mi>i</mi></msub><mo>=</mo><msub><mi>r</mi><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">L_h w_i=r_i w_i</annotation></semantics></math>.
+Thus the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>w</mi><mi>i</mi></msub><annotation encoding="application/x-tex">w_i</annotation></semantics></math>
+are mutually orthogonal by self-adjointness. As
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><mo>=</mo><mi>u</mi></mrow><annotation encoding="application/x-tex">\sum_i w_i=u</annotation></semantics></math>,
+we have
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><msub><mi>w</mi><mi>i</mi></msub><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo>=</mo><mo stretchy="false" form="prefix">⟨</mo><mi>u</mi><mo>,</mo><msub><mi>w</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">⟩</mo><mo>,</mo><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">⟨</mo><mi>u</mi><mo>,</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>L</mi><msub><mi>w</mi><mi>i</mi></msub></msub><mo>−</mo><msubsup><mi>L</mi><msub><mi>w</mi><mi>i</mi></msub><mn>2</mn></msubsup><mo stretchy="true" form="postfix">)</mo></mrow><mi>u</mi><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ \|w_i\|^2=\langle u,w_i\rangle,\qquad
+ \langle u,(L_{w_i}-L_{w_i}^2)u\rangle=0.
+</annotation></semantics></math> The operator in parentheses is positive
+semidefinite since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><msub><mi>L</mi><msub><mi>w</mi><mi>i</mi></msub></msub><mo>≤</mo><mi>I</mi></mrow><annotation encoding="application/x-tex">0\le L_{w_i}\le I</annotation></semantics></math>.
+Applying it to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>
+now gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>w</mi><mi>i</mi><mn>2</mn></msubsup><mo>=</mo><msub><mi>w</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">w_i^2=w_i</annotation></semantics></math>.
+For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>≠</mo><mi>j</mi></mrow><annotation encoding="application/x-tex">i\ne j</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><msub><mi>w</mi><mi>j</mi></msub><mo>,</mo><msub><mi>L</mi><msub><mi>w</mi><mi>i</mi></msub></msub><msub><mi>w</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><mo stretchy="false" form="prefix">⟨</mo><msub><mi>w</mi><mi>i</mi></msub><mo>,</mo><msubsup><mi>w</mi><mi>j</mi><mn>2</mn></msubsup><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\langle w_j,L_{w_i}w_j\rangle=\langle w_i,w_j^2\rangle=0</annotation></semantics></math>,
+hence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>i</mi></msub><mo>∘</mo><msub><mi>w</mi><mi>j</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">w_i\circ w_j=0</annotation></semantics></math>.</p>
+<p>In particular <strong>every</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mo>∑</mo><msub><mi>r</mi><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">h=\sum r_iw_i</annotation></semantics></math>
+belongs to a coordinatewise associative subalgebra spanned by
+idempotents. No smooth choice of this decomposition in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
+is needed. The identity
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>h</mi><mn>2</mn></msup><mo>∘</mo><msup><mi>h</mi><mn>2</mn></msup><mo>=</mo><mi>h</mi><mo>∘</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo>∘</mo><msup><mi>h</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+ h^2\circ h^2=h\circ(h\circ h^2)
+</annotation></semantics></math> holds for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>;
+differentiating as a polynomial identity gives
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><msub><mi>L</mi><msup><mi>h</mi><mn>2</mn></msup></msub><msub><mi>L</mi><mi>h</mi></msub><mo>=</mo><msub><mi>L</mi><mrow><mi>h</mi><mo>∘</mo><msup><mi>h</mi><mn>2</mn></msup></mrow></msub><mo>+</mo><msub><mi>L</mi><mi>h</mi></msub><msub><mi>L</mi><msup><mi>h</mi><mn>2</mn></msup></msub><mo>+</mo><mn>2</mn><msubsup><mi>L</mi><mi>h</mi><mn>3</mn></msubsup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ 4L_{h^2}L_h=L_{h\circ h^2}+L_h L_{h^2}+2 L_h^3 .
+</annotation></semantics></math> Subtract the adjoint equation to obtain
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>L</mi><msup><mi>h</mi><mn>2</mn></msup></msub><mo>,</mo><msub><mi>L</mi><mi>h</mi></msub><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">5[L_{h^2},L_h]=0</annotation></semantics></math>.
+This is the Jordan identity. Together with the unit and invariant
+Euclidean pairing this proves that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>
+is a Euclidean Jordan algebra.</p>
+<p>Its square cone is exactly
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>.
+One inclusion is (14). Conversely if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>∈</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">h\in C</annotation></semantics></math>,
+its above decomposition has
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>i</mi></msub><mo>=</mo><msub><mi>w</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><msub><mi>p</mi><mi>i</mi></msub><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">r_i=w_i(h)/p_i\ge0</annotation></semantics></math>;
+hence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mo>∑</mo><msqrt><msub><mi>r</mi><mi>i</mi></msub></msqrt><mspace width="0.167em"></mspace><msub><mi>w</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">h=(\sum\sqrt{r_i}\,w_i)^2</annotation></semantics></math>.
+Finally the particular invariant inner product need not be the spectral
+trace pairing, but the base is affinely isomorphic to the spectral
+trace-one base. Indeed for the standard trace pairing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>τ</mi></msub><mo>=</mo><mi>τ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>∘</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(a,b)_\tau=\tau(a\circ b)</annotation></semantics></math>
+let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">B&gt;0</annotation></semantics></math>
+be defined by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>τ</mi></msub></mrow><annotation encoding="application/x-tex">\langle a,b\rangle=(Ba,b)_\tau</annotation></semantics></math>.
+The operators
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mi>a</mi></msub><annotation encoding="application/x-tex">L_a</annotation></semantics></math>
+are self-adjoint for both pairings [J], so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+commutes with every
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mi>a</mi></msub><annotation encoding="application/x-tex">L_a</annotation></semantics></math>,
+as do its real powers. In particular
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>y</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>B</mi><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">B(y^2)=(B^{1/2}y)^2</annotation></semantics></math>,
+by commuting
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>B</mi><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup><annotation encoding="application/x-tex">B^{1/2}</annotation></semantics></math>
+past each multiplier in turn. The same holds for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>B</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><annotation encoding="application/x-tex">B^{-1}</annotation></semantics></math>,
+so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+is a cone automorphism. Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mi>y</mi><mo>,</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>τ</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">⟨</mo><mi>y</mi><mo>,</mo><mi>u</mi><mo stretchy="false" form="postfix">⟩</mo></mrow><annotation encoding="application/x-tex">\tau(By)=(By,u)_\tau=\langle y,u\rangle</annotation></semantics></math>,
+it carries
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>
+onto the desired base.</p>
+<h2 id="converse">7. Converse</h2>
+<p>Take any finite-dimensional Euclidean Jordan algebra with its
+spectral trace pairing and square cone. Recall [J] that the cone is
+self-dual, that any element admits a spectral expansion in an
+orthonormal frame of primitive idempotents summing to the unit
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>e</mi><annotation encoding="application/x-tex">e</annotation></semantics></math>,
+and that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mi>ρ</mi></msub><annotation encoding="application/x-tex">L_\rho</annotation></semantics></math>
+for interior
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math>
+is positive definite (the Peirce eigenvalues are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>λ</mi><mi>i</mi></msub><annotation encoding="application/x-tex">\lambda_i</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>λ</mi><mi>i</mi></msub><mo>+</mo><msub><mi>λ</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">(\lambda_i+\lambda_j)/2</annotation></semantics></math>).
+Also
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn><msubsup><mi>L</mi><mi>a</mi><mn>2</mn></msubsup><mo>−</mo><msub><mi>L</mi><msup><mi>a</mi><mn>2</mn></msup></msub></mrow><annotation encoding="application/x-tex">P(a)=2L_a^2-L_{a^2}</annotation></semantics></math>
+maps the square cone into itself, the standard quadratic-representation
+fact, verified directly in §2 of the companion paper as well.</p>
+<p>For a trace-zero velocity
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
+at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math>
+of trace one, let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><msubsup><mi>L</mi><mi>ρ</mi><mrow><mi>−</mi><mn>1</mn></mrow></msubsup><mi>v</mi></mrow><annotation encoding="application/x-tex">a=L_\rho^{-1}v</annotation></semantics></math>.
+In a frame
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>c</mi><mi>i</mi></msub><annotation encoding="application/x-tex">c_i</annotation></semantics></math>
+diagonalizing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>,
+measurement by the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>c</mi><mi>i</mi></msub><annotation encoding="application/x-tex">c_i</annotation></semantics></math>
+gives scores
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>i</mi></msub><annotation encoding="application/x-tex">a_i</annotation></semantics></math>
+and Fisher value
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>∑</mo><mi>i</mi></munder><msubsup><mi>a</mi><mi>i</mi><mn>2</mn></msubsup><msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>ρ</mi><mo>,</mo><msub><mi>c</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>τ</mi></msub><mo>=</mo><msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>ρ</mi><mo>,</mo><msup><mi>a</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>τ</mi></msub><mo>=</mo><msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo>,</mo><msubsup><mi>L</mi><mi>ρ</mi><mrow><mi>−</mi><mn>1</mn></mrow></msubsup><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>τ</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ \sum_i a_i^2(\rho,c_i)_\tau=(\rho,a^2)_\tau=(v,L_\rho^{-1}v)_\tau .
+</annotation></semantics></math> Conversely when this value is one, the
+curve
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>θ</mi><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>e</mi><mo>+</mo><mo>sin</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>θ</mi><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>ρ</mi><mo>=</mo><msup><mo>cos</mo><mn>2</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>θ</mi><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>ρ</mi><mo>+</mo><mo>sin</mo><mi>θ</mi><mspace width="0.167em"></mspace><mi>v</mi><mo>+</mo><msup><mo>sin</mo><mn>2</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>θ</mi><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>ρ</mi></mrow><annotation encoding="application/x-tex">
+ P(\cos(\theta/2)e+\sin(\theta/2)a)\rho
+ =\cos^2(\theta/2)\rho+\sin\theta\,v+\sin^2(\theta/2)P(a)\rho
+</annotation></semantics></math> belongs to the cone and has trace one
+because
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">P(a)</annotation></semantics></math>
+is self-adjoint and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>e</mi><mo>=</mo><msup><mi>a</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">P(a)e=a^2</annotation></semantics></math>.
+This realizes (3), giving the reverse bound, hence (2). Both the ellipse
+description and (1) transform by affine substitution, completing the
+equivalence.</p>
+<h2 id="sources-and-limits-of-claim">Sources and limits of claim</h2>
+<ul>
+<li>[BLMR] D. Burns, N. Levenberg, S. Ma’u, Sz. Révész, <a
+href="https://arxiv.org/pdf/0705.1095#page=13"><em>Monge–Ampère measures
+for convex bodies and Bernstein–Markov type inequalities</em></a>,
+Theorem 4.1. The maximal-inscribed-ellipse formula is the prior
+pluripotential input.</li>
+<li>S. Ma’u, <a
+href="https://arxiv.org/pdf/1908.07118#page=44"><em>Extremal functions
+for real convex bodies: simplices, strips, and ellipses</em></a>,
+Theorem 12.4 and formula (6.6). For convex polytopes the extremal
+function is already given by a maximum over supporting simplices and
+strips (pullbacks of lower-dimensional simplices). Together with Baran’s
+simplex formula this gives a Fisher-type maximum on polytopes by taking
+the imaginary directional limit in barycentric coordinates. We do not
+assert priority for the Fisher representation (1) itself. The new
+direction claimed here is the reverse recognition of Jordan state bodies
+among arbitrary convex bodies, not the inscribed-ellipse theorem or the
+supporting-simplex method.</li>
+<li>[J] J. Faraut and A. Korányi, <em>Analysis on Symmetric Cones</em>,
+Chapters II–IV, in particular spectral trace, self-duality, quadratic
+representations and <a
+href="https://academic.oup.com/book/54470/chapter-abstract/422569105">Peirce
+decomposition</a>. See also <a
+href="https://arxiv.org/pdf/1712.06221#page=19">Lourenço, Theorem 28 and
+Proposition 29</a>.</li>
+<li>[P] F. Piazzon, <a
+href="https://doi.org/10.1007/s40315-019-00286-9"><em>Laplace Beltrami
+Operator in the Baran Metric and Pluripotential Equilibrium Measure: The
+Ball, the Simplex, and the Sphere</em></a>, <a
+href="https://arxiv.org/pdf/1703.08392">author version</a>, Conjecture
+1, Question 1, Definition 3 and the affirmative ball and simplex
+cases.</li>
+<li>The information metric on <strong>given</strong> Jordan algebras is
+prior work: F. M. Ciaglia, J. Jost, L. Schwachhöfer, <a
+href="https://arxiv.org/pdf/2112.09781"><em>Information Geometry, Jordan
+Algebras, and a Coadjoint Orbit-Like Construction</em></a>, especially
+§4; see also their <a href="https://arxiv.org/pdf/2005.02023">earlier
+quantum-statistical construction</a>. The classical maximization
+viewpoint in quantum statistics goes back to <a
+href="https://doi.org/10.1103/PhysRevLett.72.3439">Braunstein–Caves</a>.</li>
+<li>Other Jordan recognition theorems impose different hypotheses. The
+classical Koecher–Vinberg correspondence uses homogeneity and
+self-duality. <a
+href="https://arxiv.org/abs/1904.03753">Barnum–Hilgert</a> use strong
+symmetry and spectrality, obtaining simple Jordan bases or simplices. <a
+href="https://arxiv.org/abs/2306.00362">Barnum–Ududec–van de
+Wetering</a> use homogeneity and pure transitivity. Here neither group
+action nor spectrality is assumed; orthogonal idempotents are obtained
+from (1) at a determinant center. No claim is made for a restricted
+collection of measurements.</li>
+<li>The reverse classification identifies the convex body directly from
+the pointwise quadratic maximum in (1). See the <a
+href="piazzon-counterexamples.md">companion paper</a> for the
+differential and curvature tests.</li>
+</ul>
+</body>
+</html>

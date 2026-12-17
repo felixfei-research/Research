@@ -17,3 +17,7 @@ Public research and supporting materials, organized by discipline.
 ### Probability and stochastic analysis
 
 - [Pathwise nonuniqueness for flat and circular Brownian membranes](mathematics/probability/brownian-membranes/) · December 17, 2026
+
+### Approximation theory and pluripotential theory
+
+- [Baran metrics and Euclidean Jordan algebras](mathematics/approximation-and-potential-theory/baran-jordan-classification/) · December 17, 2026
