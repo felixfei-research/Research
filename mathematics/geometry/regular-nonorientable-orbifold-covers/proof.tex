@@ -1,0 +1,523 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\usepackage{bookmark}
+\setlength{\emergencystretch}{2em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newtheorem{mainthm}{Theorem}
+\title{Regular nonorientable covers of compact hyperbolic 2-orbifolds}
+\author{Felix Dongting Fei}
+\date{December 17, 2026}
+\hypersetup{pdftitle={Regular nonorientable covers of compact hyperbolic 2-orbifolds},pdfauthor={Felix Dongting Fei},pdflang={en-US}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every compact hyperbolic 2-orbifold with an orientation-reversing group element has a closed nonorientable regular orbifold cover. The first construction gives deck groups \(\mathrm{PSL}_2(\mathbb F_p)\) for a set of primes of positive density, with prescribed finite avoidance and arbitrarily large systole. The second constructs regular covers whose full isometry group is precisely the deck group, and characterizes when a prescribed finite-index subgroup of the original group contains such a covering subgroup. The two properties are obtained by different constructions; the exact-normaliser deck group need not be simple.
+\end{abstract}
+\part{Simple regular nonorientable covers of compact hyperbolic 2-orbifolds}\setcounter{section}{0}
+A proper cocompact NEC group here is a discrete group
+\(G\leq {\rm Isom}(\mathbb H^2)\) with compact quotient and nontrivial
+orientation character \(\epsilon:G\to\{\pm1\}\). Write
+\(G^+=\ker\epsilon\). A regular cover below is a regular
+\textbf{orbifold} cover, not generally a topological covering of the
+underlying spaces.
+
+\begin{mainthm}\label{thm:simple-regular} Let \(G\) be any proper cocompact NEC group,
+\(D\geq0\), and \(T\subset G\setminus\{1\}\) finite. There is a finite
+Galois extension \(E/\mathbb Q\) such that for every sufficiently large
+rational prime \(p\) splitting completely in \(E\) there is a
+homomorphism \[
+ \phi_p:G\longrightarrow {\rm PSL}_2(\mathbb F_p)
+\] with the following properties: 1.
+\(\phi_p(G^+)={\rm PSL}_2(\mathbb F_p)\). 2. \(N_p=\ker\phi_p\) avoids
+\(T\). No nonidentity element of \(N_p\) moves any point of
+\(\mathbb H^2\) by distance at most \(D\). 3. \(N_p\) is torsion-free,
+normal and of index \(p(p^2-1)/2\) in \(G\), and contains
+orientation-reversing elements.
+
+Consequently \(\mathbb H^2/N_p\) is a closed nonorientable hyperbolic
+surface giving a finite regular orbifold cover of \(\mathbb H^2/G\) with
+deck group \({\rm PSL}_2(\mathbb F_p)\). Its shortest closed geodesic
+has length greater than \(D\). For fixed input \(G,D,T\) the displayed
+choice of primes (completely split, up to finitely many omissions) has
+Dirichlet density \(1/[E:\mathbb Q]>0\); this is not claimed to be the
+density of all admissible primes, and \(E\) may depend on the input.
+
+\end{mainthm}
+
+This answers the general question in §1 and Question 4.10 of Bujalance,
+Cirre, Conder and Costa {[}B{]} affirmatively, including all hyperbolic
+signatures \[
+ (0;+;[m_1,\ldots,m_r];\{\mathcal C_1,\ldots,\mathcal C_k\}),\qquad k>0,\quad k_0+k_3\in\{0,1\},
+\] where \(k_0\) counts empty period cycles and \(k_3\) counts cycles
+with at least three link periods. No restrictions on the numbers of
+corners, mirror components or cone points besides the original
+hyperbolic hypotheses are used. A Fuchsian group alone cannot have a
+subgroup containing an orientation reverser. The requested subgroup is
+not the different kind of subgroup uniformising a bordered surface with
+reflections.
+
+\section{Proof}\label{part1:proof}
+
+\subsection{A finite set of witnesses} The canonical NEC presentation
+({[}B{]}, §2) in particular gives finite generation. The index-two group
+\(G^+\) is a cocompact Fuchsian group. By the classical orientable
+Fenchel theorem ({[}B{]}, Theorem 1.2), it has a finite-index subgroup
+which is the fundamental group of a closed orientable hyperbolic surface
+of genus at least two. This invocation is only of the classical theorem,
+not its nonorientable extension. Such a surface group maps onto the
+nonabelian free group of rank two by retaining two handle generators
+\(a_1,a_2\) and killing the rest of the handle generators. Thus \(G^+\)
+contains an infinite order element \(u\) and has a nontrivial element
+\(w\) in its second derived subgroup \((G^+)''\): the second derived
+subgroup of the surface group maps onto that of the free group, which is
+nontrivial (for instance the free group surjects onto \(S_4\), generated
+by a transposition and a four-cycle with adjacent interchanged letters,
+and \(S_4''\) is the Klein four-group).
+
+Choose a compact set \(C\subset\mathbb H^2\) whose \(G\)-translates
+cover the plane. Its closed \(D\)-neighbourhood \(C_D\) is compact.
+Proper discontinuity gives finiteness of \[
+ S_D=\{g\in G\setminus\{1\}:gC\cap C_D\ne\varnothing\}.
+\] If \(g\ne1\) moves some point by at most \(D\), conjugating that
+point into \(C\) conjugates \(g\) into \(S_D\). Every finite order
+isometry of \(\mathbb H^2\) fixes a point, for instance by the fixed
+point theorem for a finite group on a complete CAT(0) space. Thus this
+argument includes all nonidentity powers of elliptic elements, all
+reflections and all nonidentity elements of corner stabilisers. It does
+not rely on choosing one generator per torsion subgroup.
+
+Set \(S=T\cup S_D\cup\{w,u,u^2,u^3,u^4,u^5\}\subset G\setminus\{1\}\).
+
+\subsection{Simultaneous projective specialisation} In the upper
+half-plane, an isometry with real projective matrix \(A\) acts by its
+real-coefficient fractional linear transformation on \(z\) if
+\(\det A>0\), and on \(\bar z\) if \(\det A<0\). Complex conjugation
+commutes with fractional linear transformations with real coefficients;
+the signs multiply. This identifies the full isometry group with
+\({\rm PGL}_2(\mathbb R)\) as a group. The natural map from that group
+to \({\rm PGL}_2(\mathbb C)={\rm PSL}_2(\mathbb C)\) is injective: two
+proportional nonzero real matrices are proportional over \(\mathbb R\).
+This is a faithful group representation; it is not an assertion that
+orientation reversers act holomorphically on the upper half-plane.
+
+For a fixed finite generating list of \(G\), choose individual
+representatives \(A_j\in{\rm SL}_2(\mathbb C)\) by rescaling the real
+representatives. The representatives need not define a lift of the
+representation. Every word representing \(1\) evaluates on them to its
+own sign times \(I\). For each \(s\in S\) fix a representing word and
+write its evaluated matrix as \(B_s=(b_{ij})\). Choose a nonzero number
+\(d_s\) from \(b_{12},b_{21},b_{11}-b_{22}\); at least one is nonzero
+since \(B_s\) is not scalar.
+
+Consider the nonzero finitely generated \(\mathbb Q\)-algebra \[
+ R=\mathbb Q[\text{entries of the }A_j,\ d_s^{-1}\ (s\in S)]\subset\mathbb C.
+\] The matrices of all words have entries in \(R\) by determinant one.
+Taking a maximal ideal and applying Zariski's lemma gives a homomorphism
+from \(R\) to a number field \(F\). It preserves all determinant and
+signed word identities and \(d_s d_s^{-1}=1\). Equivalently, this is the
+weak Nullstellensatz on the determinant equations, signed relators and
+finitely many inverse equations. No arithmeticity of \(G\), no lifting
+through a central extension, and no faithfulness of the specialised
+representation are needed.
+
+Take \(E/\mathbb Q\) to be a finite Galois closure of \(F\). The
+finitely many specialised matrix entries and inverse witnesses lie in
+\(\mathcal O_E[1/m]\) for some positive integer \(m\). This latter
+assertion concerns those generators, not every element of the
+\(\mathbb Q\)-algebra. For \(p>5\) completely split in \(E\) with
+\(p\nmid m\), reduce them modulo any prime of \(E\) above \(p\), with
+residue field \(\mathbb F_p\). The signed word identities still hold, so
+after projectivising the matrices define a homomorphism \(\phi_p\) on
+\(G\). The inverse identities ensure \(\phi_p(s)\ne1\) for every
+\(s\in S\). The stated prime density follows from Chebotarev applied to
+the identity class, or {[}J{]}, Proposition 2.
+
+\subsection{Surjectivity on the positive half} Put
+\(H=\phi_p(G^+)\leq{\rm PSL}_2(\mathbb F_p)\). It is not metabelian
+because \(\phi_p(w)\ne1\) belongs to \(H''\). It contains an element of
+order greater than five since none of the first five positive powers of
+\(\phi_p(u)\) is trivial. The prime-field case of Dickson's subgroup
+theorem therefore gives \(H={\rm PSL}_2(\mathbb F_p)\). Here are the
+needed details without invoking the classification.
+
+If \(p\mid |H|\), Cauchy's theorem gives a subgroup of order \(p\). A
+nonidentity element of order \(p\) is projectively unipotent (the
+eigenvalue ratio has \(p\)-th power one in characteristic \(p\)); it has
+one fixed point, rational over \(\mathbb F_p\). After sending this point
+to infinity the subgroup is the entire group of translations, since the
+field is prime. If \(H\) fixes infinity then it lies in the metabelian
+affine group, a contradiction. Otherwise a conjugate of the translation
+subgroup fixes a different rational point, which a translation sends to
+zero. The order-\(p\) subgroup fixing zero is the lower unitriangular
+group projectively, by the same argument in the reciprocal coordinate.
+Upper and lower elementary matrices generate \({\rm SL}_2(\mathbb F_p)\)
+by elementary row operations, so \(H\) is the full projective group.
+Coordinate changes in \({\rm PGL}_2(\mathbb F_p)\) preserve
+\({\rm PSL}_2(\mathbb F_p)\).
+
+If \(p\nmid |H|=m_H\), each nonidentity element has exactly two fixed
+points on \(\mathbb P^1(\overline{\mathbb F}_p)\): repeated eigenvalues
+would give a nontrivial unipotent of projective order \(p\). Every point
+stabiliser is cyclic, since in coordinates fixing infinity it injects by
+the multiplier map into the multiplicative group of the field (the
+translation kernel has no nontrivial prime-to-\(p\) subgroup). Write
+\(e_1,\ldots,e_s\ge2\) for the stabiliser orders of the finitely many
+orbits of points with nontrivial stabiliser. Counting incidences of
+nonidentity elements with their fixed points gives \[
+ \sum_i(1-1/e_i)=2-2/m_H.
+\] As \(m_H>5\), there are two or three such orbits. With two, each
+\(e_i=m_H\), so \(H\) is cyclic. With three, sort the \(e_i\)
+increasingly. The sum of reciprocals exceeds one, and \(e_3>5\) because
+an element of order greater than five fixes a point. Thus \(e_1=e_2=2\),
+and the formula yields \(e_3=m_H/2\). The cyclic stabiliser of index two
+makes \(H\) metabelian. Both possibilities contradict \(H''\ne1\). This
+proves the claim.
+
+\subsection{Kernel and geometry} Since the image of \(G^+\) is the whole
+target, for \(r\in G\setminus G^+\) choose \(a\in G^+\) with
+\(\phi_p(a)=\phi_p(r)\). Then \(ra^{-1}\in N_p\setminus G^+\). Normality
+and avoidance of \(S_D\) give the displacement assertion and
+torsion-freeness. The order of the projective group gives the stated
+index. A discrete torsion-free isometry group acts freely because its
+point stabilisers are finite. The finite index makes the quotient
+compact, freeness gives a surface without boundary, and the reversing
+deck transformation of its universal cover makes this surface
+nonorientable. The regular orbifold cover of the original quotient has
+group \(G/N_p\). Compactness ensures a shortest closed geodesic, whose
+lifted segment is subject to the displacement bound. Equivalently its
+nonorientable genus is
+\(2+[G:N_p]\operatorname{area}(\mathbb H^2/G)/(2\pi)\) by Gauss--Bonnet.
+This proves the theorem.
+
+\textbf{Corollary (nested residual tower).} One can choose a strictly
+descending chain of such normal, torsion-free,
+orientation-reverser-containing subgroups of \(G\) with trivial
+intersection, systoles tending to infinity and deck groups finite
+products of the indicated projective simple groups. For each successive
+integer \(D\ge1\) choose a fresh prime larger than all previous ones as
+above. Use the intersections of the first \(j\) kernels. The image of
+\(G^+\) in the corresponding product surjects onto every factor, hence
+is the full product: inductively, the kernel of projection onto the
+previous product projects to a normal subgroup of the new simple factor.
+If trivial, that factor would be a quotient of the previous product,
+impossible since commuting normal factor images in a nonabelian simple
+group force a single old factor to surject and the factors have distinct
+orders. Thus the kernel fills the new factor. The same matching argument
+for orientation reversers works in every finite product, avoiding the
+false assertion that arbitrary intersections of nonorientable subgroups
+remain nonorientable. The displacement bound at step \(j\) forces
+trivial intersection.
+
+\section{References and
+comparison}\label{part1:references-and-comparison}
+
+\begin{itemize}
+\tightlist
+\item
+  {[}B{]} E. Bujalance, F. J. Cirre, M. D. E. Conder, A. F. Costa,
+  \emph{Fenchel's conjecture on NEC groups}, Rev.~Mat. Complut. 39
+  (2026), 311--335, published online 20 August 2025.
+  \url{https://link.springer.com/article/10.1007/s13163-025-00540-w\#Sec4}
+  . See §1, Theorems 1.2--1.3, §2, Theorem 4.9, Question 4.10 and
+  Theorem 4.11. Some signatures within the question were already
+  settled.
+\item
+  {[}LR{]} D. D. Long and A. W. Reid, \emph{Simple quotients of
+  hyperbolic 3-manifold groups}, Proc. AMS 126 (1998), 877--880.
+  \url{https://math.rice.edu/~ar99/simplequot.pdf} . Lemma 2.1, §3 and
+  Corollary 4.1 already give the split-prime, derived-series and
+  large-injectivity-radius strategy in the algebraic 3-manifold setting.
+\item
+  {[}LLR{]} D. D. Long, A. Lubotzky and A. W. Reid, \emph{Heegaard genus
+  and property \(\tau\) for hyperbolic 3-manifolds}, J. Topol. (2008).
+  \url{https://math.rice.edu/~ar99/LLR_tau_JTop_pub.pdf} . Proof of
+  Proposition 3.1 already uses surjectivity on a free subgroup at nearly
+  all split primes, and the discussion of Theorem 4.2 uses algebraic
+  specialisation. The arithmetic here is an elementary projective
+  variant and the NEC assertion is close to a corollary of those
+  methods.
+\item
+  {[}LR01{]} Long and Reid, \emph{Constructing hyperbolic manifolds
+  which bound geometrically},
+  \url{https://web.math.ucsb.edu/~long/pubpdf/constructing.pdf} .
+  Theorem 1.2 is a finite nonorientable manifold cover assertion, not
+  regularity; Lemma 2.2 takes a preimage of a cyclic group not asserted
+  normal.
+\item
+  {[}J{]} G. A. Jones, M. Mačaj and J. Širáň, \emph{Non-orientable
+  regular hypermaps of arbitrary hyperbolic type},
+  \url{https://arxiv.org/html/2508.10434v1} . Theorem 1(i) gives the
+  extended triangle case with positive-density projective simple groups.
+  Their part (ii) controls \textbf{all} hypermaps with a specified
+  rotation group at their primes; no such universal assertion is made
+  here.
+\item
+  {[}P{]} P. Potočnik, \emph{Riemann surfaces, hypermaps and graphs of
+  prescribed symmetry type}, 10 December 2026,
+  \url{https://arxiv.org/html/2612.17682v1} . Theorem 1.3 places its new
+  subgroup in \(K^+\), and Remark 1.9 explicitly distinguishes the
+  nonorientable question. The theorem above concerns the deck group, not
+  the full normaliser. Part II treats the latter.
+\end{itemize}
+
+The application treats all proper cocompact NEC groups, using the cited
+approach to strong approximation.
+
+
+\part{Nonorientable covers with prescribed full normaliser}\setcounter{section}{0}
+Let \(I={\rm Isom}(\mathbb H^2)\), with orientation-preserving subgroup
+\(I^+\). Write \(U^+=U\cap I^+\). NEC groups are cocompact here. We
+address the variant raised by Primož Potočnik in {[}P{]}, Remark 1.9.
+The core and normaliser strategy is his. The estimates below handle a
+nonorientable starting group without asymptotic results about random
+epimorphisms from surface groups.
+
+\begin{mainthm}\label{thm:exact-normaliser} Suppose \(G\le I\) is NEC and
+\(K\trianglelefteq G\) is torsion-free, finite-index and not contained
+in \(I^+\). Then there is a fixed finite-index subgroup \(B\le K\),
+normal in \(G\), such that for every sufficiently large integer \(n\)
+one can find \(L\le B\) of finite index satisfying \[
+ L\not\subset I^+,\qquad N_I(L)=G,\qquad B/L\cong A_n^{[G:B]}.
+\] In particular there are infinitely many such torsion-free \(L\). The
+surface \(\mathbb H^2/L\) is closed and nonorientable. Its full isometry
+group is precisely \(G/L\), not just a group containing the deck group
+of the orbifold cover. Equivalently, given any group of isometries of a
+closed nonorientable hyperbolic surface, one may choose a finite regular
+unbranched nonorientable surface cover whose full isometry group
+consists exactly of the lifts of that group.
+
+\end{mainthm}
+\section{Proof}
+
+\subsection{Enlarge the genus by an odd-index characteristic subgroup}
+The quotient by \(K\) is a closed nonorientable hyperbolic surface of
+nonorientable genus \(g\ge3\). Its standard presentation has \(g\)
+generators with the product of their squares equal to one. The
+characteristic subgroup \(B=[K,K]K^5\), where \(K^5\) is generated by
+fifth powers, has quotient the mod-five abelianisation of order
+\(5^{g-1}\): the single abelian relation has coefficients all equal to
+two. Hence \(B\trianglelefteq G\). Since the index in \(K\) is odd,
+\(B\) is not contained in \(K^+\). The quotient by \(B\) is a
+nonorientable surface of genus \[
+ h=2+5^{g-1}(g-2)\ge27.
+\] Let \(J=N_I(B)\). By {[}P{]}, Facts 2.1--2.3, \(G\le J\), \(J\) is
+NEC, \(B\) is normal of finite index in \(J\), and the area divided by
+\(2\pi\) is \(\mu(B)=h-2\). We will find a surjection \(f:B\to A_n\)
+with \(N_J(\ker f)=B\).
+
+\subsection{Abundant surjections} For \(n\ge8\), we use the elementary
+facts that \(A_n\) is nonabelian simple, two-generated, and
+\({\rm Aut}(A_n)\cong S_n\) by conjugation. For two generators one can
+use \((1\,2\,\cdots\,n),(1\,2\,3)\) for odd \(n\), and
+\((1\,2\,\cdots\,n-1),(1\,2\,n)\) for even \(n\). Indeed consecutive
+three-cycles generate the alternating group, by induction adjoining the
+next letter and conjugating the last triple (for four letters the three
+cyclic conjugates and their inverses suffice for triples containing the
+fourth). For even \(n\) one obtains the consecutive triples on the first
+\(n-1\) letters by multiplying \((i\,i+1\,n)(i+1\,i+2\,n)\), then
+obtains all remaining triples by conjugation.
+
+Every element of \(A_n\) is a product of five squares of elements of
+\(A_n\), allowing identities. Here is a direct proof to avoid any need
+for the Ore theorem. An involution of even sign is a product of an even
+number of disjoint transpositions. If it fixes two letters, pair the
+transpositions into disjoint double transpositions and take one
+four-cycle square root of each. If their product is odd, multiply it by
+a transposition of two fixed letters to make the square root even
+without changing its square. If it fixes fewer than two letters, there
+must be at least four transpositions when \(n\ge8\). Separate off two of
+them: both the resulting double transposition and the complementary even
+involution have at least two fixed letters. Thus every even involution
+is a product of at most two squares in \(A_n\).
+
+Each permutation is the product of two permutations squaring to one: on
+each cycle indexed modulo its length, write the shift by one as the
+product of the two maps \(j\mapsto 1-j\) and \(j\mapsto-j\), and combine
+these maps on disjoint supports. For an even permutation the two factors
+have like parity. If both are even, at most four squares suffice by the
+preceding paragraph. If both are odd, remove one transposition from each
+to write their product as \[
+ a\,(\tau\sigma)\,b,
+\] where \(a,b\) square to one and are even. The middle factor is
+identity, a three-cycle or a double transposition. Each is a square in
+\(A_n\): the inverse of a three-cycle is its square root, and a double
+transposition has at least two fixed letters here. This proves the
+five-square assertion.
+
+Use the presentation
+\(B=\langle d_1,\ldots,d_h\mid d_1^2\cdots d_h^2=1\rangle\). Fix the
+first two images to be generators of \(A_n\); choose the next \(h-7\)
+images arbitrarily. The inverse of the resulting product of squares can
+be supplied by the final five squares. Distinct free choices give
+distinct epimorphisms. Consequently \[
+ |\operatorname{Epi}(B,A_n)|\ge (n!/2)^{h-7}.
+\]
+
+\subsection{Fewer bad surjections} For an epimorphism \(f\), put
+\(M=\ker f\). If \(N_J(M)>B\), there is an intermediate
+\(B<\Lambda\le J\) with \([\Lambda:B]=p\) prime and
+\(M\trianglelefteq\Lambda\): take a subgroup of prime order in
+\(N_J(M)/B\) and pull it back. Only finitely many such \(\Lambda\) occur
+since \(J/B\) is finite, independently of \(n\).
+
+For fixed \(\Lambda\), each such epimorphism gives a homomorphism \[
+ \alpha_f:\Lambda\to{\rm Aut}(A_n)=S_n,\qquad
+ \alpha_f(\lambda)(f(b))=f(\lambda b\lambda^{-1}).
+\] This is well-defined by the normality of both \(B\) and \(M\) in
+\(\Lambda\). It determines \(f\) itself: its restriction to \(B\) is the
+inner action by \(f(b)\), and \(A_n\) has trivial centre. Thus it is
+enough to bound \(|\operatorname{Hom}(\Lambda,S_n)|\); we are counting
+epimorphisms on both sides, not conflating maps with kernels.
+
+Every finite subgroup of \(\Lambda\) injects into
+\(\Lambda/B\cong C_p\), since \(B\) is torsion-free. In the NEC
+signature of \(\Lambda\), therefore: - every proper period equals \(p\);
+- all mirror period cycles are empty, since a corner with link period
+\(m\ge2\) has dihedral stabiliser of order \(2m\), not cyclic of prime
+order; - mirrors are possible only for \(p=2\).
+
+These implications use the local stabilisers of the actual hyperbolic
+orbifold. They do not infer from the absence of corners that there are
+no proper periods. Write \(r\) for the number of proper periods, \(b\)
+for the number of mirrors, and \(a\) for twice the underlying genus in
+sign \(+\), or the underlying nonorientable genus in sign \(-\). The
+standard presentation and area formula ({[}B{]}, §2; {[}P{]}, §2.1) now
+give \[
+ a+b-2+r(1-1/p)=\mu(\Lambda)=\frac{h-2}{p}.
+\] Besides \(a\) handle or crosscap generators there are \(r\) elliptic
+generators of order \(p\), and one commuting pair \((c_j,e_j)\) per
+empty mirror, with \(c_j^2=1\). Ignore the long relation and even the
+latter involution condition for an upper bound.
+
+There are at most \(2^n n!\) commuting pairs in \(S_n\): summing
+centraliser sizes gives \(n!\) times the number of conjugacy classes,
+and partitions of \(n\) are at most the number \(2^{n-1}\) of
+compositions. For fixed prime \(p\), the permutations \(x\in S_n\) with
+\(x^p=1\) have \(k\) disjoint \(p\)-cycles and \(s=n-pk\) fixed letters.
+Thus \[
+ |\{x:x^p=1\}|=\sum_{k=0}^{\lfloor n/p\rfloor}
+ \frac{n!}{p^k k!(n-pk)!}
+ \le (n+1)2^n\frac{n!}{\lfloor n/p\rfloor!}
+ \le(n!)^{1-1/p+o(1)}.
+\] Indeed \(k+s\ge\lfloor n/p\rfloor\) and \(\binom{k+s}{k}\le2^n\); the
+final bound follows from Stirling's formula. Consequently \[
+ |\operatorname{Hom}(\Lambda,S_n)|
+ \le(n!)^{a+b+r(1-1/p)+o(1)}
+ =(n!)^{(h-2)/p+2+o(1)}
+ \le(n!)^{h/2+1+o(1)}.
+\] The sum over the fixed finite set of such \(\Lambda\) is still
+bounded by this last expression. It is negligible relative to the lower
+bound in Step 2, since \(h-7>h/2+1\) for \(h\ge27\). Hence for every
+sufficiently large \(n\) we obtain \(M\trianglelefteq B\) with
+\(B/M\cong A_n\) and \(N_J(M)=B\). In fact the proportion of bad
+epimorphisms tends to zero.
+
+\subsection{Core, orientation and full normaliser} The core mechanism is
+{[}P{]}, Lemma 3.2 and §3.4. We include its short application to check
+the orientation assertion. Set \[
+ L=\operatorname{Core}_G(M)=\bigcap_{g\in G}gMg^{-1},\qquad t=[G:B].
+\] There are exactly \(t\) distinct conjugates in this intersection, all
+normal in \(B\), because the stabiliser of \(M\) in \(J\) is \(B\). Then
+\(B/L\cong A_n^t\): the simultaneous map into the \(t\) simple factors
+is onto each, with distinct kernels. Inductively, after surjecting onto
+the first \(k\) factors, the kernel of that projection has normal image
+in the next simple factor. If that image were trivial, the next quotient
+would factor through \(A_n^k\); commuting normal factor images would
+force the surjection to use only one old factor, by an automorphism,
+contradicting distinct kernels. This proves the product assertion.
+
+Crucially \(B/L\) is perfect. If \(L\subset I^+\), the nontrivial
+orientation character of \(B\) would factor through this perfect
+quotient, which is impossible. Thus \(L\not\subset I^+\), even though
+taking arbitrary cores could lose all reversers.
+
+If \(x\in N_J(L)\), conjugation by \(x\) acts on \(B/L\) and permutes
+the kernels of the simple coordinate projections: these are exactly the
+normal subgroups with quotient \(A_n\), by the same commuting-factor
+argument. Hence \(xMx^{-1}=gMg^{-1}\) for some \(g\in G\), so
+\(g^{-1}x\in N_J(M)=B\). Since the reverse inclusion follows by
+normality of the core, \(N_J(L)=G\).
+
+Finally \(W=N_I(L)\) is NEC by {[}P{]}, Fact 2.2, and \(B\le G\le W\).
+Its coset action on \(W/B\) has degree at most \(84\mu(B)=84(h-2)\) by
+{[}P{]}, Fact 2.3. The normal subgroup \(L\) lies in the kernel of this
+action. Choose \(n>84(h-2)\), as is possible throughout for all
+sufficiently large \(n\). On restriction to \(B\) the action factors
+through \(B/L\cong A_n^t\), and every homomorphism from \(A_n\) to the
+symmetric group of this degree is trivial by simplicity and
+\(n!/2>(n-1)!\). The whole of \(B\) thus fixes every coset. This means
+\(B\trianglelefteq W\), so \(W\le J\), whence \(W=N_J(L)=G\).
+
+Different \(n\) give different indices. Every isometry of the quotient
+by \(L\) lifts to the universal hyperbolic plane, giving isometry group
+\(N_I(L)/L=G/L\). For the unbranched-cover formulation take \(K\) to be
+the uniformising group of the given surface and \(G\) to be the preimage
+of the specified isometry subgroup under \(N_I(K)\to N_I(K)/K\). Then
+\(K/L\) is the group of the regular cover of the given surface and every
+isometry upstairs projects to precisely the specified group downstairs.
+This proves the relative theorem independently of the existence
+assertion in Part I.
+
+\section{Absolute statement and sharpened
+criterion}\label{part2:absolute-statement-and-sharpened-criterion}
+
+Here we use the simple-quotient theorem of Part I. For any finite-index
+subgroup \(V\le G\) of a proper cocompact NEC group, there is a
+torsion-free finite-index \(L\le V\) with \(L\not\subset I^+\) and
+\(N_I(L)=G\) \textbf{if and only if}
+\(C=\operatorname{Core}_G(V)\not\subset I^+\). If it exists it can avoid
+any prescribed finite subset of \(G\setminus\{1\}\) and have systole
+exceeding any prescribed \(D\ge0\).
+
+Necessity follows from \(L\trianglelefteq G\). For sufficiency choose a
+homomorphism \(\phi_p\) in the theorem of Part I for the prescribed
+avoidance and displacement data and with
+\(|{\rm PSL}_2(\mathbb F_p)|>[G:C]\). Its restriction to
+\(C^+=C\cap G^+\) is onto: the image is normal in
+\(\phi_p(G^+)={\rm PSL}_2(\mathbb F_p)\) and cannot be trivial since
+\([G^+:C^+]\le[G:C]\). Here \(p>5\) and the image group is simple. Match
+any reversing element of \(C\) by an element of \(C^+\) with the same
+image. Thus \(K=C\cap\ker\phi_p\) is normal in \(G\), torsion-free,
+finite-index and still contains a reversing element. Apply the relative
+theorem to \(K\); its subgroup \(L\) inherits the displacement and
+avoidance conditions.
+
+Taking \(V=G\) gives the absolute nonorientable full-normaliser
+counterpart of {[}P{]}, Corollary 1.4. Taking successively \(V\) equal
+to the previously constructed \(L\) and letting \(D\to\infty\) gives a
+nested residual tower of closed nonorientable regular covers with exact
+normaliser \(G\) at every level. All nonidentity elements eventually
+fail the increasing displacement bound. The full group \(G/L\) in this
+statement need not be simple; it is not being identified with the simple
+deck group of the first construction.
+
+\section{Attribution and scope}\label{part2:attribution-and-scope}
+
+\begin{itemize}
+\tightlist
+\item
+  {[}P{]} P. Potočnik, \emph{Riemann surfaces, hypermaps and graphs of
+  prescribed symmetry type}, arXiv:2612.17682v1 (10 December 2026),
+  \url{https://arxiv.org/html/2612.17682v1} . Theorem 1.3 gives
+  \(L\le K^+\); Remark 1.9 asks for the nonorientable version when
+  \(K\trianglelefteq G\) is not in \(I^+\). See Facts 2.1--2.3, Lemma
+  3.2, Theorem 3.3 and §3.4 for the precise orientation-preserving
+  predecessor. The relative theorem follows its strategy but changes
+  genus amplification, estimates and the last orientation check. In
+  particular it does not apply that paper's Theorem 3.3 to a
+  non-Fuchsian group.
+\item
+  {[}B{]} E. Bujalance, F. J. Cirre, M. D. E. Conder, A. F. Costa,
+  \emph{Fenchel's conjecture on NEC groups},
+  \url{https://link.springer.com/article/10.1007/s13163-025-00540-w} .
+  See §2 for the presentations and §4, Question 4.10. Its regular cover
+  question alone does not demand the full normaliser.
+\item
+  Only the absolute statement and sharpened criterion above use Part I.
+\end{itemize}
+\end{document}

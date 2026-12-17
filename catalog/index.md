@@ -43,6 +43,7 @@
 
 #### Geometry
 
+- [Regular nonorientable covers of compact hyperbolic 2-orbifolds](../mathematics/geometry/regular-nonorientable-orbifold-covers/) · December 17, 2026
 - [Voronoi’s Conjecture with Spanning Reflection Normals](../mathematics/geometry/reflection-symmetric-parallelohedra/) · December 17, 2026
 - [The Bárány–Füredi Lattice-Diameter Area Conjecture](../mathematics/geometry/lattice-diameter-area/) · December 17, 2026
 - [Sharp lower bound and a square-bound counterexample for the planar flat-floor Sylvester problem](../mathematics/geometry/planar-flat-floor-sylvester/) · December 17, 2026
