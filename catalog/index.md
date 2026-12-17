@@ -74,6 +74,7 @@
 
 #### Statistical mechanics
 
+- [Exponential clustering and analytic pressure in the one-dimensional repulsive Bose–Hubbard model](../physics/statistical-mechanics/bose-hubbard-chain-all-temperatures/) · December 17, 2026
 - [Low-temperature order and quenched coexistence on the long-range Gaussian Nishimori line](../physics/statistical-mechanics/long-range-gaussian-nishimori-coexistence/) · December 17, 2026
 - [Relative entropy can increase in homogeneous inelastic hard-sphere gases](../physics/statistical-mechanics/granular-hcs-relative-entropy/) · December 17, 2026
 - [Exact Gibbs interaction fits can diverge at any prescribed rate](../physics/statistical-mechanics/exact-gibbs-fit-divergence/) · December 17, 2026
