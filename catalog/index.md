@@ -99,6 +99,7 @@
 
 #### Mathematical physics
 
+- [The Exact Gauge-Invariant Poincaré Exponent for Two-Dimensional Wilson U(1)](../physics/mathematical-physics/wilson-u1-exact-arrhenius-exponent/) · December 17, 2026
 - [The Sharp Logarithmic Overhauser Threshold in High-Density Coulomb Hartree–Fock Jellium](../physics/mathematical-physics/sharp-overhauser-hartree-fock-threshold/) · December 17, 2026
 - [The Axilrod–Teller–Muto law for separated hydrogen atoms uniformly in their number](../physics/mathematical-physics/uniform-electronic-axilrod-teller/) · December 17, 2026
 - [The London law for separated hydrogen atoms, uniformly in the number of atoms](../physics/mathematical-physics/uniform-exact-london-law/) · December 17, 2026
