@@ -1,0 +1,137 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Failure of the heavy-traffic process limit for a fixed symmetric queue},pdfauthor={Felix Dongting Fei}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Ee}{\mathbb E}
+\title[A fixed symmetric queue without a process limit]{Failure of the heavy-traffic process limit for a fixed symmetric queue}
+\author{Felix Dongting Fei}
+\date{December 17, 2026}
+\begin{document}
+\begin{abstract}
+A single fixed symmetric positional discipline can fail to have an empty-start heavy-traffic process limit under infinite service variance. For every exact Pareto index in \((1,2)\) and strictly subcritical stable drift parameter, we construct such a discipline by alternating processor sharing and preemptive-resume last-come-first-served over queue-size bands. We prove the needed processor-sharing excursion tightness, derive the drifted height limit for last-come-first-served, and separate their stationary window statistics without assuming that the mixed discipline is tight.
+\end{abstract}
+\maketitle
+\section{Statement and earlier results}
+In a symmetric positional \(M/G/1\) queue, at size \(j\) position \(i\) has service share \(\gamma(j,i)\ge0\) and the shares sum to one. At an arrival to size \(j\), the insertion probabilities are \(\gamma(j+1,i)\), shifting subsequent positions; departures remove their positions. This is the model of Zwart \cite[\S1]{zwart}. Processor sharing (PS) gives all positions equal share; last-come-first-served with preemptive resume (LCFS) serves position one exclusively.
+
+Zwart's Problem 2 \cite[\S2]{zwart} asks for process convergence in the regularly varying infinite-variance case. Fixed-time distributions from empty are already discipline-independent by Fralix and Zwart \cite{fz}, who also explain why the earlier suggested hyperexponential counterexample was incorrect. Zwart explicitly distinguishes the full PS and LCFS process laws in \S3. Lambert and Simatos \cite[\S6]{ls} identify the candidate PS excursion law, conditional on tightness or their condition (12); their example of a dramatically different PS and height process uses an exponent \(\Psi\) with \(\int^\infty d\lambda/\Psi(\lambda)=\infty\), unlike the stable exponents here. Neither a difference between two fixed disciplines nor switching disciplines as the traffic parameter changes establishes the assertion below.
+
+\begin{theorem}
+Fix \(1<\alpha<2\) and \(d>0\). Let \(\Pp(S>x)=(1+x)^{-\alpha}\) for \(x\ge0\), \(m=\Ee S=1/(\alpha-1)\), \(h_n=n^{1/\alpha}\), \(r_n=n/h_n\), and \(\kappa_n m=1-d/r_n\) for sufficiently large \(n\). There exists one fixed symmetric positional discipline \(\gamma\) such that its empty-start queue length \(Q_n(n\cdot)/r_n\) does not converge weakly in local \(J_1\). 
+\end{theorem}
+Here \(n\) is asymptotic to the diverging time scale \(c_{r_n}\) of \cite[\S2]{zwart}, the diverging solution of \(c_{r_n}\Pp(S>c_{r_n})=1/r_n\). The result is nonconvergence, not non-tightness, and does not concern Zwart's finite-variance Problem 1.
+
+\section{Net input and a uniform reset}
+Write \(\kappa_c=1/m\), and let \(V_n\) be compound Poisson input less elapsed time. The stable functional limit for the net input gives \(V_n(n\cdot)/h_n\Rightarrow X\) in \(J_1\); \(X\) is spectrally positive with Laplace exponent \(\psi(q)=C_\alpha q^\alpha+dq\), \(C_\alpha>0\). This is also the exact Pareto scaling of \cite[\S2.4]{ls}. The workload is reflection of the corresponding input plus initial workload.
+
+By Kelly's equilibrium product law \cite[\S3.3, Thm.~3.10 and (3.19)]{kelly}, the stationary queue size is geometric with mean \(O(r_n)\); conditional on size, the ordered residuals are independent with tail \((1+x)^{1-\alpha}\). For size at most \(M r_n\), the probability some residual exceeds \(A h_n\) is at most \(M A^{1-\alpha}\). The expectation of the sum of residuals truncated at \(A h_n\), divided by \(A h_n\), is at most \(C M A^{1-\alpha}\), by tail integration. Thus stationary initial workload divided by \(h_n\) is tight, uniformly in the discipline. If \(\tau_n\) is its first zero, then
+\[
+ \lim_{T\to\infty}\limsup_n \Pp(\tau_n>nT)=0.
+ \tag{1}
+\]
+Indeed restrict initial workload to \(K h_n\), then use the probability that the net input stays above \(-K h_n\) up to \(nT\). The stable limit, with a fixed slack in the threshold and Portmanteau for the running infimum, bounds this probability, and \(X\) drifts to \(-\infty\). Then remove the restriction on \(K\).
+
+Couple stationary and empty queues of the same discipline with identical future arrivals, services and insertion uniforms. Workload order ensures that when the stationary system clears, both are empty. They coincide thereafter. Thus for any bounded test \(F\) of a window of scaled length \(\ell\), its stationary expectation and its expectation for the empty system shifted by \(T\) differ by at most \(2\|F\|_\infty\Pp(\tau_n>nT)\), uniformly in the discipline and \(\ell\). Jumps of either queue have magnitude one almost surely: conditional on arrival times, initial size and insertion randomizers, use the finitely many event branches on a compact time interval. On a fixed branch the prior event times and service already supplied to surviving customers depend affinely on departed customers' marks, not on surviving customers' marks: the shares depend only on the ordered size. Thus a tie of two potential completions with positive rates imposes a proper affine equation on their two continuous remaining marks. Ties with a scheduled arrival impose another proper affine equation. The countable union of these null events is null. There is no explosion since departure counts on compact intervals are bounded by the initial number plus arrivals.
+
+\section{The two pure process limits}
+\subsection{LCFS with stable drift}
+Use a separate service clock for each customer, on which births form a Poisson process of rate \(\kappa_n\) up to its service length \(S\). Pause that clock while serving a child's entire subtree and insert an independent exponential holding of rate \(\kappa_n\) before a new root. This constructs the original marked Poisson arrival process: conditional survival of the next birth over successive active clock segments is the product of the exponential survivals, and new service marks are independent. The resulting birth-order forest is a plane Galton--Watson forest with mixed Poisson offspring \(\xi\mid S\sim{\rm Pois}(\kappa_n S)\), of mean \(1-d/r_n\).
+
+At birth \(j\), queue size is \(1+H_{j-1}\), where \(H\) is the lexicographic genealogical height. Between births \(j\) and \(j+1\) it lies between \(H_j\) and \(1+H_{j-1}\) (the size just before birth \(j+1\) is \(H_j\)). The centered Poisson error in the offspring walk, \(\sum (\xi-\kappa_n S)\), has maximal \(L^2\) size \(O(\sqrt n)\) over \(O(n)\) births, hence is negligible after division by \(\kappa_c h_n\). At birth index \(\lfloor\kappa_c nt\rfloor\) the centered marks have Lévy jump tail \(\kappa_c x^{-\alpha}\), since \(n\Pp(S>h_n x)\to x^{-\alpha}\), and the mean term after division by \(\kappa_c h_n\) tends to \(-dt\). Thus the Łukasiewicz walk in the scaling of \cite[(2.2)]{dlg} has limit \(X\).
+
+Apply \cite[Thm.~2.3.1]{dlg} with mass scale \(p_n=\lfloor\kappa_c h_n\rfloor\) and generation scale \(r_n\) (equivalently birth index scale \(p_n r_n\)); Grey's condition holds from \(\alpha>1\). To check their positive extinction-probability condition (2.28), dominate the forest by the critical offspring law with rate \(\kappa_c\), via thinning. Its generating function at \(1-u\) equals \(1-u+c u^\alpha+o(u^\alpha)\) with \(c>0\). Its one-root survival probabilities \(q_j\) decrease to zero and satisfy \(q_{j+1}\le q_j-(c/2)q_j^\alpha\) eventually. Convexity then gives linear growth of \(q_j^{1-\alpha}\) and \(q_{\lfloor\delta r_n\rfloor}\le C_\delta/h_n\). Thus extinction of \(p_n\) roots by that generation has probability bounded below, for every \(\delta>0\). This verifies (2.28); the associated Galton--Watson convergence is as in their Thm.~2.1.1. The height processes converge with continuous limit. The arrival clock, divided by \(\kappa_c n\), converges uniformly on compacts to time; the interbirth bound and continuous height limit give empty-start LCFS convergence to the height process of \(X\). By \cite[Thm.~1.4.4]{dlg} this limit is locally \(\beta\)-Hölder for \(\beta<(\alpha-1)/\alpha\). Limic \cite[p.~329]{limic} relates LCFS and stable heights; the argument here checks the strict-drift triangular array directly.
+
+\subsection{PS and the short-wide excursion criterion}
+We detail the tightness input needed for \cite[Thm.~6.6]{ls}. A busy cycle from one arriving customer corresponds by \cite[Lem.~6.3 and (9)]{ls} to the Lamperti time change of the chronological width \(Z_n\) of the one-root splitting tree. The root has ordinary lifetime \(S\), not a stationary residual. Its width is the local-time visit count of the compound Poisson contour, issued from \(S\), killed at zero, with slope \(-1\), jump rate \(\kappa_n\) and jump law \(S\). Let \(H_n\) be maximum contour height, and \(T_n\) its runtime, the area under the width. The maximum busy-cycle size equals \(\sup Z_n\). It suffices to prove
+\[
+ \lim_{\varepsilon\downarrow0}\limsup_n h_n
+ \Pp(\sup Z_n\ge\eta r_n,\ T_n\le\varepsilon n)=0
+ \quad(\eta>0).
+ \tag{2}
+\]
+
+\begin{lemma}
+For the critical one-root tree, with width \(Z_c\) and maximum contour height \(H_c\), for every \(p>0\) there is \(C_p<\infty\) such that for \(h,U\ge1\),
+\[
+ \Pp\left(\sup_{h\le a\le2h}Z_c(a)\ge U h^{\alpha-1}\right)
+ \le C_p h^{-1}U^{-p}.
+ \tag{3}
+\]
+\end{lemma}
+\begin{proof}
+Optional stopping of the nonnegative killed critical contour gives \(\Pp(H_c\ge h)\le m/h\). Set \(s'=\lceil h^\alpha\rceil^{1/\alpha}\), \(r'=(s')^{\alpha-1}\). We give the precise ordinary-root transfer of the local-time estimates in \cite[Appendix A, Props.~A.2--A.3]{ls}. The critical scale function \(w\) satisfies \(w(x)\asymp x^{\alpha-1}\) at infinity by the Laplace transform and monotone Tauberian theorem; in fact \(w(x)\sim c_0 x^{\alpha-1}\). Concavity gives \(w'(x)\gtrsim x^{\alpha-2}\) from \(w(2x)-w(x)\), and its renewal representation gives positivity on bounded intervals. The deterministic-root hit formula \(1-w(as'-x)/w(as')\) for \(0<x<as'\) therefore yields \(\Pp_S(H_c\ge as')\ge c/s'\) for \(a\) in any fixed compact subinterval of \((0,\infty)\), by restricting \(S\) to a fixed bounded positive interval. A start above \(as'\) must hit it before zero, since there are no negative jumps and the nondegenerate critical tree is almost surely finite.
+
+Appendix A's deterministic-start estimates (14)--(16) are mixed in (17)--(18) with the law \(\chi\) of the scaled initial point conditional on hitting \(a\). For an ordinary root, the only initial-law estimate to replace in Props.~A.2--A.3 is Lem.~A.10's bound on the probability \(\chi\in[a,c]\) (and its \([b,c]\) counterpart). Here, for \(0<a_0\le a<b<c\le A_0\),
+\[
+ \Pp(\chi\in[a,c])
+ \le \frac{\Pp(S\in[as',cs'])}{\Pp_S(H_c\ge as')}
+ \le C(c-a)(s')^{1-\alpha}
+ \le C(c-a)s'.
+ \tag{4}
+\]
+The last two bounds use the exact Pareto density and the hit bound above. To specify the transfer, Lemmas A.5--A.6, A.13--A.14 use deterministic-start uniform bounds. A.7--A.9 and A.15 use excursions or the post-first visit. A.11 is combinatorial, and A.12 uses only the A.10 first-term moment estimate or the small-level geometric bound. In (20), (21) and (28), after the initial path first hits \(b\) before \(a\), the visits at \(b\) following that hit are geometric and independent of its starting point and initial visits to \(c\), by the strong Markov property. Thus retaining those factorizations and inserting (4) proves the same two triple-increment estimates for the ordinary root. The tail power \(\gamma\) in these bounds can be taken arbitrarily large: in A.2 choose \(I_2,I_4\) sufficiently large to control the displayed powers of \(s'\), with \(4\mid I_2\); then increase \(I_1,I_3\) to achieve any sufficiently large common even \(\gamma=I_1+I_2/2=I_3+I_4\). In A.3 choose its even moment order at least as large. The mixed step case follows as in their proof of (13) using the large-increment bound and Bayes.
+
+Consequently the probability that both neighboring normalized increments in a triplet exceed \(\lambda\) is at most \(C(c-a)^{3/2}\lambda^{-\gamma}\) conditional on hitting a fixed lower level. Conditioning instead on hitting \(h/s'\in[1/2,1]\) costs just a bounded factor, by the optional upper and the scale lower bounds. Endpoint normalized counts have exponential tails: conditional on hitting that height the count is one plus geometric of parameter \(1/w(\text{height})\) by \cite[(1), Lem.~A.4]{ls}. If the endpoints are below \(U/2\) and the supremum exceeds \(U\), a dyadic subdivision exhibits a new midpoint above both old endpoints by \(\delta_j=c_\gamma U2^{-j/(4\gamma)}\) at some level \(j\), with \(\sum_j\delta_j=U/2\); otherwise successive dyadic maxima cannot gain \(U/2\). Right continuity realizes the supremum through a dense mesh. A union bound using the triple estimate gives \(C U^{-\gamma}\sum_j2^{-j/4}\). Together with the endpoint tails and the factor \(\Pp(H_c\ge h)\), this proves (3) (adjusting fixed rounding and thresholds).
+\end{proof}
+
+Thin births independently in the critical tree to obtain the subcritical tree with the same original root. This dominates its width pathwise at each chronological age. On \(H_n\le\delta h_n\), cover ages from \(1\) to \(\delta h_n\) by dyadic annuli of lower endpoints \(h_j=\delta h_n2^{-j}\ge1\). For \(\delta\) small enough that \(\eta\delta^{1-\alpha}\ge1\), the contributions to \(h_n\Pp(\sup Z_n\ge\eta r_n)\) on these annuli are bounded by
+\[
+ \sum_j h_n C h_j^{-1}
+       (\eta r_n/h_j^{\alpha-1})^{-p}
+ \le C_p\eta^{-p}\delta^{p(\alpha-1)-1},
+\]
+where \(p(\alpha-1)>1\). Ages below \(2\) have a geometric bound by the unrestricted critical-rate Yule process over time \(2\). This estimate for ages \(\le\delta h_n\) does not require a bound on the full contour height. On \(H_n>\delta h_n\), the first upcrossing of \(\delta h_n\) has probability at most \(m/(\delta h_n)\) by the killed supermartingale. To finish within \(\varepsilon n\), the future independent net input must fall at least \(\delta h_n\) within \(\varepsilon n\). The limsup of that probability tends to zero as \(\varepsilon\downarrow0\) by \(J_1\) input convergence and continuity at time zero. Multiply the probabilities by the strong Markov property, then take \(\varepsilon\downarrow0\) followed by \(\delta\downarrow0\). This proves (2).
+
+For clarity, the ordinary-root tightness estimate upstream in \cite[Prop.~5.4]{ls} can also be obtained using (3)--(4). Conditional on the contour reaching \(a_*h_n\), divide the unconditional low-age bound just proved by a hit probability at least \(c(a_*)/h_n\). This lower bound follows from the uniform scale derivative convergence on fixed positive scaled coordinates \cite[Lem.~3.4]{ls}, restricting the initial \(S\) to a bounded positive range. Away from zero, replace the root-law estimate by (4) with this same uniform lower bound, use the Appendix A triplet estimates and geometric endpoints, then patch to zero with the low-age estimate. The jumps in normalized width are \(1/r_n\). These estimates give the conditional ordinary-root tightness used there; the author's finite-dimensional identification is unchanged. Thus \cite[Thm.~6.6]{ls} gives empty-start PS convergence to their continuous regenerative process with excursion measure the Lamperti transform of the chronological local-time profile of positive excursions of reflected \(X\), with zero idle Lebesgue time. We use the original regenerative identification, not a new candidate limit.
+
+\section{A window statistic that distinguishes the limits}
+Let \(W\) denote the scale function of \(X\), with Laplace transform \(1/\psi\). Write \(b_h=W(h)\sim h^{\alpha-1}/(C_\alpha\Gamma(\alpha))\) as \(h\downarrow0\). Moreover \(W\) is Lipschitz on compact subsets of \((0,\infty)\): expand \(1/\psi\) geometrically for large \(q\) and invert to get terms
+\[
+ \frac{(-d)^j z^{(j+1)(\alpha-1)}}
+ {C_\alpha^{j+1}\Gamma(1+(j+1)(\alpha-1))},
+ \qquad j=0,1,\ldots .
+\]
+The series and its derivatives converge locally uniformly for \(z>0\); Laplace uniqueness identifies it.
+
+For the process started at \(x>0\) and killed at zero, use occupation-density local times at \(x,y=x+h\). Its potential matrix on those sites is
+\[
+ G_h=\begin{pmatrix}
+ W(x)&W(y)-W(h)\\ W(x)&W(y)
+ \end{pmatrix}.
+\]
+This is the killed potential \(W(v)-W(v-u)\) at start \(u\), target \(v\), obtained from the finite-cut kernel in \cite[App.~A.5, before (20)]{ls} by sending the upper cut to infinity; \(d>0\) makes the scale ratio tend to one. Set \(D_h=L(y)-L(x)\), \(M_h=G_h\,\mathrm{diag}(-1,1)\). Ordering the time integrals of mollified occupation, using the Markov property, and then removing the mollifiers gives \(\Ee_x D_h^j=j!(M_h^j\mathbf 1)_1\). This passage uses local continuity of the killed kernel and spatial local times; the unsigned moment bound of order \(j+1\) gives uniform integrability. Matrix multiplication gives \(\Ee D_h=-b_h+O(h)\), \(\Ee D_h^2=2W(x)b_h+O(h)\), and \(\Ee D_h^4=O(b_h^2)\): for the last bound \(M_0^2=0\), \(M_h-M_0=O(b_h)\), hence \(M_h^4=O(b_h^2)\).
+
+For an independent copy \(D_h'\), Paley--Zygmund applied to \((D_h-D_h')^2\) gives constants \(c_1,c_2>0\) with \(\Pp(|D_h-D_h'|>2c_1\sqrt{b_h})\ge c_2\). Hence uniformly in shifts \(a\), \(\Pp(|D_h+a|>c_1\sqrt{b_h})\ge c_2/2\). For a positive excursion conditional on first reaching \(x\), apply this to the independent post-hit killed process, with the pre-hit difference as shift (by the excursion Markov property, \cite[\S2.2]{ls}). Along dyadic \(h\) the probability of infinitely many such deviations is positive by the limsup inequality for bounded indicators. The local time at \(x\) is strictly positive, since the killed post-hit local time at \(x\) is exponential of mean \(W(x)\) by the same moment formula. On a neighborhood where the continuous total profile is bounded above and below by positive constants, the Lamperti clock is bi-Lipschitz. Thus with positive excursion measure PS is not \(\beta\)-Hölder on an interior positive neighborhood for any \(\beta>(\alpha-1)/2\). Choose \(\beta\) strictly between \((\alpha-1)/2\) and \((\alpha-1)/\alpha\), for which all LCFS limit windows are locally \(\beta\)-Hölder.
+
+For either pure regenerative limit let \(\nu\) be its excursion measure and \(\zeta\) its excursion duration. Both constructions preserve the underlying reflected-input excursion durations, and the inverse-infimum subordinator has exponent \(\psi^{-1}\), zero drift and mean \(1/d\) per unit local time. Thus \(0<\int\zeta\,d\nu<\infty\); zero sets have zero Lebesgue measure. The mean long-time window statistic for bounded \(F\) supported on paths whose minimum is positive is
+\[
+ \frac{\displaystyle\int \nu(de)\int_0^{(\zeta(e)-\ell)_+}
+                     F(e(u+\cdot))\,du}
+      {\displaystyle\int \zeta\,d\nu}.
+ \tag{5}
+\]
+Indeed split the Poisson excursions into successive unit-local-time blocks. Their durations and internal window rewards are iid and integrable, with reward bounded by \(\|F\|_\infty\) times duration. Apply the strong law, invert the clock, and bound the last incomplete block by its duration (integrable iid increments are \(o(k)\)). Windows crossing a zero contribute nothing. Boundedness gives convergence in expectation of the time averages as well.
+
+The PS rooted window measure in (5) puts positive mass on non-\(\beta\)-Hölder windows contained in a positive finite band, whereas the LCFS measure does not. For PS take the rough interior point already found, a small positive neighborhood and a rational window length so a positive interval of window starts contains that point; a countable union fixes the length and band. Consequently some bounded continuous test \(F\) on \(C([0,\ell])\), supported on \(\{\min\ge a,\max\le b\}\) for \(0<a<b<\infty\), gives different normalized integrals in (5). This follows from uniqueness of finite Borel measures against continuous tests and exhaustion by continuous min/max cutoffs. Extend \(F\) to \(D([0,\ell])\) by Tietze since \(C\) is \(J_1\)-closed, then multiply by a positive-band min/max cutoff equal to one on its original support. The min and max maps are \(J_1\)-continuous, so the extension is still bounded and continuous and supported in a slightly larger positive finite band.
+
+For each pure regime and fixed shift \(T\), the empty-start functional convergence gives convergence of the \(F\) expectation on the shifted window, since the limits are continuous. Average over shifts in \([0,M]\), pass \(n\to\infty\) for fixed \(M\), and then let \(M\to\infty\). By (1) the stationary finite-\(n\) expectation differs from this average by an amount tending to zero in this order of limits. By (5) the two pure stationary expectations have distinct limits, without constructing stationary continuum queues.
+
+\section{One fixed positional table}
+Choose integer cutoffs \(k_j\uparrow\infty\) with \(k_{j+1}/k_j\to\infty\), centers \(R_j\) with \(k_j/R_j\to0\), \(k_{j+1}/R_j\to\infty\), and integers \(n_j\) so that \(r_{n_j}/R_j\to1\). On sizes \(k_j\le k<k_{j+1}\) use PS for even \(j\) and LCFS for odd \(j\); fill finitely many remaining sizes arbitrarily. Insert according to the shares at the new size, as required by symmetry. This is one fixed table for all traffic rates.
+
+At each \(n_j\) couple the stationary mixed system to the corresponding pure stationary system, using identical ordered residuals from Kelly's law and identical future marks. They agree until exit from their common annulus; any insertion exiting the annulus is immaterial to windows that stay strictly inside it. For large \(j\) the positive finite band supporting \(F\), multiplied by \(r_{n_j}\), lies strictly inside that annulus. If either path has nonzero \(F\), it starts and stays in the band through the whole window, so the paths have not separated; if neither does, both values are zero. The mixed stationary expectations thus have the two distinct subsequential limits of the pure stationary expectations.
+
+If the empty-start mixed process converged in \(J_1\) along all \(n\), its limit would be continuous, since the prelimit jumps have size \(1/r_n\). Its shifted \(F\) expectations would converge for each fixed \(T\). Comparison with the stationary expectations using (1), and then \(T\to\infty\), forces their two distinct subsequential limits to coincide. This contradiction proves the theorem.
+
+\begin{thebibliography}{9}
+\bibitem{dlg} T. Duquesne and J.-F. Le Gall, \emph{Random trees, L\'evy processes and spatial branching processes}, Ast\'erisque \textbf{281} (2002), vi+147. \href{https://www.imo.universite-paris-saclay.fr/~jean-francois.le-gall/Mono-revised.pdf}{Author PDF}.
+\bibitem{fz} B. Fralix and B. Zwart, Time-dependent properties of symmetric queues, \emph{Queueing Systems} \textbf{67} (2011), 33--45. \href{https://doi.org/10.1007/s11134-010-9202-1}{DOI}.
+\bibitem{kelly} F. P. Kelly, \emph{Reversibility and Stochastic Networks}, Wiley, 1979. \href{https://www.statslab.cam.ac.uk/~fpk1/BOOKS/book/ch3.pdf#page=22}{Chapter 3}.
+\bibitem{ls} A. Lambert and F. Simatos, Asymptotic behavior of local times of compound Poisson processes with drift in the infinite variance case, \emph{J. Theoret. Probab.} \textbf{28} (2015), 41--91. \href{https://arxiv.org/html/1206.3800v2}{arXiv:1206.3800v2}.
+\bibitem{limic} V. Limic, A LIFO queue in heavy traffic, \emph{Ann. Appl. Probab.} \textbf{11} (2001), 301--331. \href{https://doi.org/10.1214/aoap/1015345294}{DOI}.
+\bibitem{zwart} B. Zwart, Conjectures on symmetric queues in heavy traffic, \emph{Queueing Systems} \textbf{100} (2022), 369--371. \href{https://doi.org/10.1007/s11134-022-09746-x}{DOI}; \href{https://arxiv.org/html/2202.02366v1#S2}{arXiv:2202.02366v1, \S2}.
+\end{thebibliography}
+\end{document}

@@ -8,6 +8,7 @@
 
 ## Probability and stochastic analysis
 
+- [Failure of the heavy-traffic process limit for a fixed symmetric queue](probability/zwart-problem-2-fixed-annular-counterexample/) · December 17, 2026
 - [The heavy-traffic process limit for symmetric queues with finite service variance](probability/zwart-symmetric-queues-heavy-traffic-problem-1/) · December 17, 2026
 - [The local limit of random spanning trees at critical disorder](probability/makowiec-critical-disorder-spanning-tree-local-limit/) · December 17, 2026
 - [First-order harmonic measure for rotated ordinary and nonbacktracking lattice walks](probability/kennedy-rotated-lattice-harmonic-measure/) · December 17, 2026
