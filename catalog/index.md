@@ -30,6 +30,7 @@
 
 #### Probability and stochastic analysis
 
+- [Existence and Uniqueness at the Mueller–Tribe Boundary and Nonexistence Beyond Hardy](../mathematics/probability/mueller-tribe-second-moment-boundary/) · December 17, 2026
 - [Absence of Quenched Absolutely Continuous Spectrum on Near-Critical Poisson Galton–Watson Trees](../mathematics/probability/near-critical-poisson-gw-no-ac-spectrum/) · December 17, 2026
 - [Spatial Averages at the Hardy Threshold for the Stochastic Heat Equation](../mathematics/probability/hardy-critical-stochastic-heat-averages/) · December 17, 2026
 - [Free Energy and Marked Microscopic Limits at a Fully Collapsed Ginibre Wall](../mathematics/probability/fully-collapsed-ginibre-wall/) · December 17, 2026
