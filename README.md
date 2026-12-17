@@ -18,6 +18,8 @@ Public research and supporting materials, organized by discipline.
 
 - [Brownian Membranes without Strong Solutions: Atar–Budhiraja Problems 1a and 1b](mathematics/probability/brownian-membranes/) · December 17, 2026
 
+- [BRAVO for Critical Finite-Buffer Renewal Queues](mathematics/probability/finite-buffer-bravo/) · December 17, 2026
+
 ### Approximation theory and pluripotential theory
 
 - [Baran Metric Classification and Piazzon’s Convex-Body Questions](mathematics/approximation-and-potential-theory/baran-jordan-classification/) · December 17, 2026
