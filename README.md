@@ -1,20 +1,31 @@
 # Research
 
-Public research and supporting materials, organized by discipline.
+Expanding the frontiers of human knowledge. Driven by GPT-6.3 Astra.
 
-## Chemistry
+Original research, proofs, preprints, and reproducibility materials, organized by discipline.
+
+## Featured research
+
+- [Coulomb Levy–Lieb zero-point coefficient](physics/mathematical-physics/coulomb-levy-lieb-zero-point-coefficient/) — Strong-coupling asymptotics for three-dimensional Coulomb systems.
+- [Tagged particle in finite-range asymmetric exclusion](mathematics/probability/axis-biased-tagged-exclusion/) — A diffusive invariance principle in two dimensions.
+- [Baran metric classification](mathematics/approximation-and-potential-theory/baran-jordan-classification/) — Convex geometry and pluripotential theory.
+- [Quantum steering](physics/quantum-information/isotropic-steering/) — Isotropic states and measurement thresholds.
+
+## Research by discipline
+
+### Chemistry
 
 [Hartree–Fock kinetic-energy counterexample](chemistry/hartree-fock-kinetic-energy/)
 
 [Original release · 28 November 2026](https://github.com/felixfei-research/hartree-fock-kinetic-energy/releases/tag/v1.0.0) · [DOI](https://doi.org/10.5281/zenodo.24751095) · [Downloads](https://github.com/felixfei-research/Research/releases/tag/hartree-fock-kinetic-energy/v1.0.1)
 
-## Mathematics
+### Mathematics
 
 [Proof of the quantum Pascal conjecture](mathematics/quantum-pascal-conjecture/)
 
 [Original release · 28 November 2026](https://github.com/felixfei-research/quantum-pascal-conjecture/releases/tag/v1.0.0) · [DOI](https://doi.org/10.5281/zenodo.24681495) · [Downloads](https://github.com/felixfei-research/Research/releases/tag/quantum-pascal-conjecture/v1.0.0)
 
-### Probability and stochastic analysis
+#### Probability and stochastic analysis
 
 - [Sharp Wasserstein central limit coefficients at every lattice rank](mathematics/probability/sharp-wasserstein-clt-coefficients/) · December 17, 2026
 - [Brownian Membranes without Strong Solutions: Atar–Budhiraja Problems 1a and 1b](mathematics/probability/brownian-membranes/) · December 17, 2026 · [Flat-membrane DOI](https://doi.org/10.5281/zenodo.25314550) · [Circular-membrane DOI](https://doi.org/10.5281/zenodo.25314551)
@@ -27,36 +38,36 @@ Public research and supporting materials, organized by discipline.
 
 - [Accumulation, Boundary Dimension and Ranked Gaps in the Brownian Span Set](mathematics/probability/brownian-span-gaps/) · December 17, 2026
 
-### Approximation theory and pluripotential theory
+#### Approximation theory and pluripotential theory
 
 - [Baran Metric Classification and Piazzon’s Convex-Body Questions](mathematics/approximation-and-potential-theory/baran-jordan-classification/) · December 17, 2026 · [DOI](https://doi.org/10.5281/zenodo.25314680)
 
-### Geometry
+#### Geometry
 
 - [Voronoi’s Conjecture with Spanning Reflection Normals](mathematics/geometry/reflection-symmetric-parallelohedra/) · December 17, 2026
 
 - [The Bárány–Füredi Lattice-Diameter Area Conjecture](mathematics/geometry/lattice-diameter-area/) · December 17, 2026
 - [Sharp lower bound and a square-bound counterexample for the planar flat-floor Sylvester problem](mathematics/geometry/planar-flat-floor-sylvester/) · December 17, 2026
 
-### Partial differential equations
+#### Partial differential equations
 
 - [Critical-regularity BGK waves for the periodic Vlasov–Poisson equation](mathematics/partial-differential-equations/critical-regularity-bgk-waves/) · December 17, 2026
 - [Convex constrained minimizing movements for every positive power of mean curvature](mathematics/partial-differential-equations/convex-power-mean-curvature/) · December 17, 2026
 - [Axis-Aligned Steiner Rearrangement Can Slow Fisher–KPP Propagation](mathematics/partial-differential-equations/steiner-rearrangement-fisher-kpp/) · December 17, 2026 · [DOI](https://doi.org/10.5281/zenodo.25312923)
 - [Simplicity and exact free-surface nodal counts for planar sloshing](mathematics/partial-differential-equations/planar-sloshing-nodal-count/) · December 17, 2026
 
-### Numerical analysis
+#### Numerical analysis
 
 - [Energy stability and the order of explicit Runge–Kutta methods](mathematics/numerical-analysis/explicit-runge-kutta-energy-stability/) · December 17, 2026
 
-## Physics and quantum information
+### Physics and quantum information
 
 - [Isotropic Quantum Steering Thresholds for Projective Measurements and All POVMs](physics/quantum-information/isotropic-steering/) · December 17, 2026 · [DOI](https://doi.org/10.5281/zenodo.25312903)
 - [The Sharp Frobenius Radius for Absolute Separability under Positive Perturbations](physics/quantum-information/positive-frobenius-separability/) · December 17, 2026 · [DOI](https://doi.org/10.5281/zenodo.25312905)
 - [When finite polynomial inequalities characterize quantum separability](physics/quantum-information/finite-polynomial-separability/) · December 17, 2026
 - [Sharp Schatten norms and extremizers for products of phase-insensitive bosonic Gaussian channels](physics/quantum-information/thermal-gaussian-schatten-norms/) · December 17, 2026
 
-### Statistical mechanics
+#### Statistical mechanics
 
 - [Relative entropy can increase in homogeneous inelastic hard-sphere gases](physics/statistical-mechanics/granular-hcs-relative-entropy/) · December 17, 2026
 - [Exact Gibbs interaction fits can diverge at any prescribed rate](physics/statistical-mechanics/exact-gibbs-fit-divergence/) · December 17, 2026
@@ -64,7 +75,7 @@ Public research and supporting materials, organized by discipline.
 - [From Random Dielectrics to the Thermal Casimir Force](physics/statistical-mechanics/thermal-casimir-random-dielectrics/) · December 17, 2026 · [DOI](https://doi.org/10.5281/zenodo.25312914)
 - [An Open Set of Strictly Positive Pair Correlations with No Pair Gibbs Realization](physics/statistical-mechanics/pair-correlation-nonrealizability/) · December 17, 2026 · [DOI](https://doi.org/10.5281/zenodo.25312919)
 
-### Mathematical physics
+#### Mathematical physics
 
 - [The equilibrium relaxation threshold in the Hairer–Mattingly heat chain](physics/mathematical-physics/hairer-mattingly-equilibrium-relaxation/) · December 17, 2026
 - [Lifshitz tails and Poisson edge statistics for the continuum random displacement model](physics/mathematical-physics/random-displacement-lifshitz-edge/) · December 17, 2026
