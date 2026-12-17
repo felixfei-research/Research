@@ -1,0 +1,116 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,hyperref}
+\title[Unscaled gasket limits and clock constants]{Unscaled cell limits and exact clock constants for high-level Sierpi\'nski gaskets}
+\author{Felix Dongting Fei}
+\date{December 17, 2026}
+\hypersetup{hidelinks,pdftitle={Unscaled cell limits and exact clock constants for high-level Sierpinski gaskets},pdfauthor={Felix Dongting Fei}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cE}{\mathcal E}
+\begin{document}
+\begin{abstract}
+For Brownian motion on the infinite high-level gasket without rescaling, we prove the positive-time finite-dimensional cell limit proposed by Croydon, Hambly and Kumagai. The limiting observations are independent uniform samples conditional on a continuous-time cell chain; its per-port jump rates depend on boundary incidence. In a separate compact-cell calculation we obtain exact equivalents for the resistance and time normalizations, with a closed two-dimensional constant and a cone capacity in higher dimensions.
+\end{abstract}
+\maketitle
+
+Croydon, Hambly and Kumagai \cite{CHK} prove a reflected Brownian limit after scaling time, and in Remark~1.4(c) predict a different, unscaled limit that equilibrates within cells. The cell description is theirs; we identify and prove the limit, including its rates where incidence changes. Remark~1.4(a) and Remark~3.3 separately ask for sharper clock asymptotics. We retain their exact normalization and improve the order estimates to equivalents.
+
+\section{The unscaled process}
+Fix \(d\ge2\). Let \(\Delta\) be the unit regular simplex with vertices \(0,e_1,\ldots,e_d\). The limiting cells are \(C_a=a+\Delta\), \(a=\sum_j n_j e_j\), \(n_j\in\mathbb Z_{\ge0}\). At a common vertex \(v\) write \(m_v\) for its cell incidence. Use the infinite blowup, energy and measure of \cite{CHK}, with one unit of mass per unit cell and the unordered-edge trace conductance \(2/(d+1)\) between its original vertices.
+
+\begin{theorem}
+For the unscaled infinite \(l\)-gasket Brownian motions started at \(0\), the joint law at any \(0<t_1<\cdots<t_k\) converges to independent normalized-volume samples conditional on the cells \(C(t_i)\) of the following chain started at \(C_0=\Delta\):
+\[
+ \mathcal Lb(C)=
+ \sum_{v\in\operatorname{Vert}(C)}\frac{2}{m_v}
+ \sum_{\substack{D\ni v\\D\ne C}}(b(D)-b(C)).
+\]
+At time zero the value stays \(0\). Jump rates per neighbor are uniform in the bulk, but not on every boundary cell. The original continuous paths are not tight in local uniform topology. No convergence of projected label paths is asserted.
+\end{theorem}
+
+\subsection{Geometry and equilibration}
+The unit cells of the first expansion \(l\,\mathrm{SG}(l)\) have nonnegative integer anchors with coordinate sum at most \(l-1\). Subsequent base-\(l\) subdivisions retain these cells and add only integer anchors. Hence the cells and incidences stabilize on bounded sets. Two distinct translates meet only at a corner: points of a coordinate simplex differing by a nonzero integer vector must be corners.
+
+The energy and measure are sums of the translated unit forms and unit probability measures, with matching values at shared corners; see \cite[(2.3)]{CHK}. Compactly supported tests of finite energy with matching values are admissible. The part forms of the infinite and unit reflecting processes agree locally off the ports. The incidence at a vertex is one plus the number of its positive coordinates.
+
+Write \(\mu_l,\cE_l\) for the probability measure and energy of one unit cell. The measures converge weakly to normalized volume: the first-level cells have equal masses and diameter \(1/l\), and their anchors give a Riemann sum. Theorems~1.3 and~1.5 of \cite{CHK} give \(\tau_l\to0\) and uniform convergence of the unit heat kernels at times \(\tau_l t\). At one sufficiently large fixed \(t\), the limiting Neumann heat kernel is bounded below on the compact simplex. The resulting uniform minorization of the unit transition kernel, writing it as a fixed positive multiple of the equilibrium projection plus a symmetric Markov contraction, gives its spectral gap at least \(c/\tau_l\). In particular
+\[
+ \|u-\mu_l(u)\|_2^2\le C\tau_l\cE_l(u,u).                 \tag{1}
+\]
+Bounded unit functions of bounded energy harmonic off the ports converge uniformly outside any fixed port neighborhoods to their possibly varying means. Indeed Theorem~4.7 of \cite{CHK} gives equicontinuity there on fixed small relative balls, up to an error vanishing with \(l\); (1) gives convergence in \(L^2\). If a deviation persisted, pass to a limiting center in the simplex and use equicontinuity and weak convergence of \(\mu_l\) to obtain a fixed ball of positive lower mass on which the deviation persists. The same argument applies to a bounded resolvent \(u_l=R^\infty_{l,\lambda}g_l\) of bounded energy with \(g_l\) uniformly bounded. On each such ball replace the restriction by its harmonic extension from the ball boundary. The resolvent martingale bounds the difference in sup norm by \(\|g_l-\lambda u_l\|_\infty\) times the maximal expected exit time, which is \(O(\tau_l)\) by Lemma~4.3(a) of \cite{CHK} at fixed ball radius. Balls here are relative to the unit cell away from ports, including points near a face.
+
+\subsection{Port conductance and collapse}
+For a port \(v\), fix \(0<r<1/8\). On the first-level network take the equilibrium potential \(w_{v,l}\) equal to \(1\) at \(v\), zero at nodes of distance at least \(r\), and harmonically extend from this network. Trace consistency gives the same energy pairing as on that network. It is supported within distance \(r+1/l\), with values in \([0,1]\). Summation by parts on the network gives
+\[
+ \cE_l(f,w_{v,l})=q_{v,l}\{f(v)-\nu_{v,l}(f)\},
+ \qquad q_{v,l}=\cE_l(w_{v,l},w_{v,l}),
+                                                               \tag{2}
+\]
+where \(\nu_{v,l}\) is the normalized opposite charge, a probability on the shell \([r,r+1/l]\). This follows because the interior free nodes have zero charge, the port charge equals the energy, and each grounded node has nonpositive charge, with total charge zero.
+
+Let \(H_{v,l}\) be harmonic off the original corners with the same corner values as \(w_{v,l}\). The corner harmonic functions sum to one and are permuted by simplex symmetries, so its mean is \(1/(d+1)\). Its energy is exactly \(2d/(d+1)\) by the corner trace, and this is also \(\cE_l(H_{v,l},w_{v,l})\) since their difference vanishes at the corners. Uniform equilibration on the support of \(\nu_{v,l}\) yields
+\[
+ q_{v,l}\longrightarrow 2 .                              \tag{3}
+\]
+By (1) and the vanishing of \(w_{v,l}\) on a region with mass bounded below, \(\|w_{v,l}\|_2\to0\).
+
+Take uniformly bounded forcings \(g_l\) with fixed bounded support and convergent cell means \(g(C)\). The infinite resolvent \(u_l=R^\infty_{l,\lambda}g_l\) has uniform sup, \(L^2\) and energy bounds by contractivity and the resolvent identity. Along a diagonal further subsequence, write \(b_C\) for limits of its cell means and \(a_v\) for limits at ports. Equilibration on the cap shell and (2)--(3) give the limiting pairing \(2(a_v-b_C)\) on each incident cell. Join all cap functions at \(v\) to a matching global test, zero elsewhere. This test has vanishing \(L^2\) norm, and the resolvent equation gives \(\sum_{C\ni v}2(a_v-b_C)=0\). Next test with \(1-\sum_{v\in C}w_{v,l}\) on a single cell, zero elsewhere, which vanishes at its ports and is close to its cell indicator in \(L^2\). The equation gives
+\[
+ \lambda b_C-\sum_{v\in C}2(a_v-b_C)=g(C).
+\]
+Thus \(a_v=m_v^{-1}\sum_{D\ni v}b_D\) and \(b=(\lambda-\mathcal L)^{-1}g\). The total rates are at most \(2(d+1)\), so uniformization gives the unique bounded resolvent solution (expand the inverse after a scalar shift greater than the rate bound). All subsequences give these limits. The initial vertex belongs only to \(C_0\), and \(u_l(0)\to b_{C_0}\). Multiplying a resolvent by a fixed compactly supported continuous \(f\) gives admissible new forcings with limiting means \(b_C\int_C f\,d\mathrm{vol}_{\rm norm}\), by (1) and weak measure convergence. In the bulk \(m_v=d+1\) at every port. In \(C_{e_1}\), the ports \(e_1\) and \(e_1+e_2\) have incidence \(2\) and \(3\) respectively, yielding neighbor rates \(1\) and \(2/3\).
+
+\subsection{Positive-time observations}
+Take \(f_1,\ldots,f_k\in C_c(\R^d)\) and let \(s_i>0\) denote successive time increments. The product moment is
+\[
+ G_l(s)=(P_{l,s_1}M_{f_1}P_{l,s_2}\cdots M_{f_{k-1}}P_{l,s_k}f_k)(0).
+\]
+Its multivariate Laplace transform is the repeated resolvent expression by Fubini, hence converges by the preceding calculation to that for the chain with each \(f_i\) replaced by its cell volume average. This is the moment of conditionally independent samples. For pointwise convergence of the moments, Lemma~3.5 of \cite{CHK} gives a uniform resistance diameter of the initial unit cell. Averaging the resistance inequality over that cell gives
+\[
+ |w(0)|\le\|w\|_2+\big(C\cE^\infty_l(w,w)\big)^{1/2}.
+\]
+For \(A_l\) the nonnegative self-adjoint generator with sign reversed, the spectral theorem bounds \((1+A_l)^{1/2}e^{-s_1A_l}\) and its derivative uniformly in operator norm on compact positive increment intervals, as well as the derivatives of all later semigroup factors in \(L^2\). The rightmost \(f_k\) has uniformly bounded \(L^2\) norm, since it meets only boundedly many unit cells. Thus the product moments are equicontinuous on compact positive boxes and globally bounded in sup norm. Diagonal Arzel\`a--Ascoli, dominated convergence of Laplace transforms and uniqueness of those transforms identify every locally uniform subsequential limit with the chain moments. Products of compact continuous tests give vague convergence, which is weak convergence since the limiting law is a probability. As \(t\downarrow0\) its marginal tends to normalized volume in \(C_0\), since jump rates are bounded, whereas \(X_l(0)\) is always \(0\). Any tight subsequence in local uniform topology would give a continuous limit with these marginals, a contradiction.
+
+\section{The compact-cell clock calculation}
+This calculation does not use the infinite process limit. Let \(c_d(R)\) be the capacity of 0 with vertices of distance at least \(R\) grounded in the nonnegative integer simplex cone, with nearest-neighbor unit conductances and unordered-edge energy. For \(d\ge3\) let \(c_d=\lim_{R\to\infty}c_d(R)\).
+
+\begin{theorem}
+For the original normalizations of \cite[Remark~3.3]{CHK},
+\[
+\begin{array}{ll}
+ d=2:& \rho_l\sim (3\sqrt3/\pi)\log l,\qquad
+        \tau_l\sim \pi/(3\sqrt3\log l),\\
+ d\ge3:& \rho_l\to(d+1)/c_d,\qquad
+        \tau_l\sim \dfrac{d!\,c_d}{2(d+1)}\,l^{2-d},
+        \qquad 0<c_d<\infty .
+\end{array}
+\]
+\end{theorem}
+
+On the first-level network of one compact cell, in the normalization of \cite[(2.2)--(2.3) and Lemma~3.4]{CHK}, the unordered edge conductance is \(2\rho_l/(d+1)\). Rescaling distances by \(l\), the nodes and incident edges through radius \(rl+1\) about the origin coincide with those of the cone for all large \(l\); in the simplex basis \(\sum_j n_j\le\sqrt2\|\sum_jn_je_j\|\) for nonnegative coordinates. Hence the same compact trace potential as in (2) has
+\[
+ q_{0,l}=\frac{2\rho_l}{d+1}\,c_d(rl).
+\]
+Its independent compact calibration (3) shows \(\rho_l c_d(rl)\to d+1\). For \(d\ge3\), the known order \(\rho_l\asymp1\) in \cite[Lemma~3.2]{CHK} and monotonicity of capacities show \(0<c_d<\infty\). In all dimensions the exact identity already in \cite[Remark~3.3]{CHK} is \(\tau_l=l^2/(2\rho_l N_{d,l})\) with \(N_{d,l}=\binom{d+l-1}{d}\sim l^d/d!\).
+
+In \(d=2\), the cone is the triangular-lattice wedge of angle \(\theta=\pi/3\). For the continuous piecewise affine interpolation \(u\) of any finitely supported vertex function its graph energy is exactly
+\[
+ E_{\rm graph}=\sqrt3\int_{\rm wedge}|\nabla u|^2+
+                     \tfrac12\sum_{\rm boundary\ edges}(\Delta u)^2. \tag{4}
+\]
+Indeed a single unit equilateral triangle contributes \(1/(2\sqrt3)\) times the sum of three squared edge increments to its Euclidean gradient energy. Interior edges appear twice, boundary edges once.
+
+For the upper bound sample the radial function equal to 1 for radii \(\le1\), \(\log(R/|x|)/\log R\) for \(1<|x|<R\), and zero outside. Its continuum gradient energy is \(\theta/\log R\). On regular triangles at radius \(s\ge2\), the affine interpolation gradient differs from the radial gradient by \(O(s^{-2}/\log R)\) from the Hessian bound, while the radial gradient is \(O(s^{-1}/\log R)\). The integrated squared-gradient error is \(O(\log^{-2}R)\) by the integrable bound \(C(s^{-2}+s^{-3})/\log^2 R\) after radial integration. The bounded inner shell contributes \(O(\log^{-2}R)\); the outer shell has \(O(R)\) triangles each with slope \(O((R\log R)^{-1})\). Boundary edge increments squared sum to \(O(\log^{-2}R)\) by the \(s^{-2}\) comparison along the two rays. Equation (4) gives \(c_2(R)\le \sqrt3\theta/\log R+O(\log^{-2}R)\).
+
+For the lower bound interpolate the minimizer. On the circle of radius 2, every triangle vertex is joined to the origin by a path of uniformly bounded length, so the interpolant is uniformly \(1+O(\sqrt{c_2(R)})\) there by Cauchy--Schwarz. It vanishes beyond \(R+1\). Radial Cauchy--Schwarz for each ray gives an energy contribution at least \(|u(2,\phi)|^2/\log((R+1)/2)\). Integrating over the wedge and using (4) gives the matching lower bound. Therefore \(c_2(R)\sim\pi/(\sqrt3\log R)\), and substitution finishes the compact clock calculation.
+
+\begin{thebibliography}{10}
+\bibitem{CHK}
+D. A. Croydon, B. Hambly and T. Kumagai,
+Scaling limit for Brownian motions on the \(l\)-level Sierpinski gaskets: The fractal to Euclidean crossover,
+Electron. J. Probab. 31 (2026), article 55,
+\href{https://doi.org/10.1214/26-EJP1514}{doi:10.1214/26-EJP1514};
+\href{https://arxiv.org/html/2509.20657v1}{arXiv:2509.20657v1}.
+\end{thebibliography}
+\end{document}
+
