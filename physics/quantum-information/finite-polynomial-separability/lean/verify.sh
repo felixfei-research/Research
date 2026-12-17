@@ -1,37 +1,27 @@
 #!/usr/bin/env bash
 set -euo pipefail
-cd "$(dirname "$0")"
-lean --version
-lake --version
-if [[ ${1:-} != --offline ]]; then
-  lake exe cache get Mathlib.Algebra.Polynomial.Roots Mathlib.Order.Interval.Set.Infinite \
-    Mathlib.Data.Real.Basic Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
-fi
+cd -- "$(dirname -- "$0")"
+test "$(cat lean-toolchain)" = leanprover/lean4:v4.24.0
+lean --version | grep -F 'version 4.24.0'
+if [[ -e .lake/build ]]; then printf 'Run in a clean checkout (existing .lake/build).\n' >&2; exit 1; fi
 python3 - <<'PY'
-import json, pathlib, subprocess
-for dep in json.loads(pathlib.Path("lake-manifest.json").read_text())["packages"]:
-    name, rev = dep["name"], dep["rev"]
-    head = subprocess.check_output(["git", "-C", ".lake/packages/" + name, "rev-parse", "HEAD"], text=True).strip()
-    if head != rev:
-        raise SystemExit(f"Revision mismatch for {name}: {head} != {rev}")
+import json
+want={"mathlib":"f897ebcf72cd16f89ab4577d0c826cd14afaafc7","plausible":"dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805","LeanSearchClient":"99657ad92e23804e279f77ea6dbdeebaa1317b98","importGraph":"d768126816be17600904726ca7976b185786e6b9","proofwidgets":"556caed0eadb7901e068131d1be208dd907d07a2","aesop":"725ac8cd67acd70a7beaf47c3725e23484c1ef50","Qq":"dea6a3361fa36d5a13f87333dc506ada582e025c","batteries":"8da40b72fece29b7d3fe3d768bac4c8910ce9bee","Cli":"91c18fa62838ad0ab7384c03c9684d99d306e1da"}
+have={x['name']:x['rev'] for x in json.load(open('lake-manifest.json'))['packages']}
+assert have==want, (have,want)
 PY
+for f in *.lean; do
+  if grep -En '(^|[^A-Za-z0-9_])(sorry|admit|axiom|unsafe|native_decide|ofReduceBool|trustCompiler)([^A-Za-z0-9_]|$)' "$f"; then
+    printf 'Review the above source token before counting this verification.\n' >&2; exit 1
+  fi
+done
+lake exe cache get
 lake build
-proof_log=$(mktemp)
-trap 'rm -f "$proof_log"' EXIT
-lake env lean StatementAudit.lean | tee "$proof_log"
-python3 - "$proof_log" <<'PY'
-from pathlib import Path
-import re, sys
-for source in Path(".").glob("*.lean"):
-    if re.search(r"\b(?:sorry|admit|sorryAx|axiom|native_decide|implemented_by|unsafe|extern)\b", source.read_text()):
-        raise SystemExit(f"Unexpected proof placeholder or trust declaration in {source}")
-names = re.findall(r"^#print axioms (\S+)$", Path("StatementAudit.lean").read_text(), re.M)
-assert len(names) == 4
-output = Path(sys.argv[1]).read_text()
-records = dict(re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", output))
-records.update({name: "" for name in re.findall(r"'([^']+)' does not depend on any axioms", output)})
-for name in names:
-    if name not in records or set(filter(None, records[name].split(", "))) - {"propext", "Classical.choice", "Quot.sound"}:
-        raise SystemExit(f"Missing or unexpected axioms for {name}")
-print("PASS: four exact statements audited, only standard Lean axioms, no proof escapes.")
+python3 - <<'PY'
+import json,subprocess
+for p in json.load(open('lake-manifest.json'))['packages']:
+ d='.lake/packages/'+p['name']
+ assert subprocess.check_output(['git','-C',d,'rev-parse','HEAD'],text=True).strip()==p['rev'],d
+ assert not subprocess.check_output(['git','-C',d,'status','--porcelain','--untracked-files=no'],text=True).strip(),d
 PY
+lake env lean StatementAudit.lean

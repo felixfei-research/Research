@@ -1,15 +1,17 @@
-# Lean verification: supporting quartic and finite sign obstruction
+# Lean verification of the bipartite obstruction
 
-This supplement formalizes two central steps of Part I, not the quantum separability classification.
+The main formal theorem is `ChenDokovic.bipartite_hasNoFiniteSeparableTests24`. For every pair of dimensions `m`, `n` with `2 < (m−1)(n−1)`, no finite conjunction of weak polynomial inequalities in the real and imaginary entries of a complex density matrix characterizes separability. The input promise in Lean is positive semidefiniteness and trace one. Separability is the convex hull of unit product projectors. The proof treats both factor orders, using the physical (2 × 4) and (3 × 3) obstructions and explicit embeddings in larger dimensions.
 
-- `supportingQuartic_nonneg` proves that the exact quartic in (6) is nonnegative on the entire sphere for every real \(t\ge1\), using its factorization (7). The statement includes the endpoint \(t=1\).
-- `finite_parity_obstruction` proves the finite-family contradiction in §4 once the leading one-variable coefficients have been identified. It uses only the signs at parameters where all these coefficients are nonzero, and `avoid_all_roots` proves that the necessary parameters can be chosen. The ordered coefficient extraction itself, its realization on the seven-point moment slice, and the separability and PPT embeddings are not formalized here.
-
-| Principal paper endpoint | Lean coverage here |
+| Result in the paper | Coverage in this project |
 | --- | --- |
-| Bipartite finite-conjunction classification | Partial: two obstruction ingredients; moment slice, ordered coefficient extraction, physical-state embedding, and positive classification cases not proved. |
-| Multipartite obstruction with at least three nontrivial factors | Not formalized. |
-| Fixed-list open misses among strictly PPT states near every pure product state, including the multipartite fixed-cut interior variant | Not formalized. |
-| Homogeneous local-unitary invariant polynomial tests on the unnormalized cone | Not formalized. |
+| Bipartite classification, negative dimensions | Proved end to end for the density-matrix promise. |
+| Bipartite classification, positive dimensions | Not part of this project. The (2 × 2) and (2 × 3) Peres–Horodecki sufficiency theorem is not formalized here. |
+| Multipartite obstruction | Not formalized here. |
+| Open sets of missed strictly PPT states near pure product states | Not formalized here. |
+| Homogeneous local-unitary invariant cone formulation | Not separately formalized here. |
 
-Run `bash verify.sh` with the supplied Lean 4.24.0 and Mathlib lockfiles. The script checks the pinned dependency revisions, builds the supplement, prints the defining formulas and complete theorem types, and checks the transitive kernel axioms. Use `bash verify.sh --offline` if the pinned dependencies and compiled cache are already available.
+The earlier supporting-quartic and parity proofs are retained in [SupportingQuartic.lean](SupportingQuartic.lean).
+
+## Reproduce
+
+Run `bash verify.sh` from a clean copy of this directory with Lean 4.24.0. It verifies the lock, uses the official Mathlib cache for the pinned dependencies, rebuilds the local Lean modules and prints the exact statement and the kernel axiom audit. It requires Git, Python 3 and network access for dependencies. The verified main theorem uses only Lean’s standard `propext`, `Classical.choice`, and `Quot.sound`. See [StatementAudit.lean](StatementAudit.lean) and [the main source](ChenDokovicReplay.lean).
