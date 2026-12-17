@@ -25,6 +25,7 @@
 
 ## Mathematical physics
 
+- [A sharp quantum gap from the spectral width of signed transverse-field Ising couplings](mathematical-physics/signed-tfim-spectral-width-quantum-gap/) · December 17, 2026
 - [The weak-coupling energy cost of spin-separated fermion signs](mathematical-physics/weak-coupling-spin-separated-fermion-signs/) · December 17, 2026
 - [Integer-power asymptotics at the critical charge of a two-electron atom](mathematical-physics/two-electron-critical-charge-bound-branch/) · December 17, 2026
 - [The quantum-dot Faber–Krahn inequality on simply connected domains](mathematical-physics/simply-connected-quantum-dot-faber-krahn/) · December 17, 2026

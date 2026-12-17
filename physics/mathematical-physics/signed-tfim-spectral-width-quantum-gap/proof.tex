@@ -1,0 +1,101 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,hyperref}
+\newtheorem{theorem}{Theorem}
+\title[Quantum gap for signed Ising couplings]{A sharp quantum gap from the spectral width of signed transverse-field Ising couplings}
+\author{Felix Dongting Fei}
+\date{December 17, 2026}
+\begin{document}
+\begin{abstract}
+For a finite transverse-field Ising Hamiltonian with arbitrary signed couplings and longitudinal fields, let \(\eta\) be the smallest transverse field and \(w\) the spectral width of its interaction matrix. We prove that \(w<\eta\) implies a full quantum energy gap of at least \(2\sqrt{\eta(\eta-w)}\). The bound is asymptotically optimal among such Hamiltonians. The criterion requires no bound on absolute row sums.
+\end{abstract}
+\maketitle
+\begin{theorem}
+Let \(J\) be a real symmetric \(N\times N\) matrix, \(h_i\in\mathbb R\), and \(B_i>0\). In the Pauli convention
+\[
+\begin{gathered}
+ H=-\sum_i B_i X_i-\sum_i h_i Z_i-\tfrac12\sum_{ij}J_{ij}Z_iZ_j,\\
+ \eta=\min_i B_i,\qquad w=\lambda_{\max}(J)-\lambda_{\min}(J),
+ \end{gathered}
+\]
+if \(w<\eta\), the lowest two energies satisfy \(E_1-E_0\ge2\sqrt{\eta(\eta-w)}\). For fixed \(\eta>0\) and \(w\in[0,\eta)\) there is a sequence with those parameters for which equality holds in the limit. At \(w=\eta\) there is a sequence with gap tending to zero.
+\end{theorem}
+Diagonal terms are scalar operators; \(w\) is taken for the matrix as displayed. One may choose any diagonal representative without changing the gap. The theorem concerns the Hamiltonian spectrum, not a Markov sampler.
+
+\section{A time-weighted covariance}
+Use the periodic \(M\)-slice Lie--Trotter representation at inverse temperature \(\beta\), with \(\delta=\beta/M\) and \(M\ge3\). Spatial action at a slice \(\sigma(k)\) is \(\delta\sigma(k)^TJ\sigma(k)/2+\delta h\cdot\sigma(k)\). The transition matrix \(e^{\delta B_iX_i}\) gives ferromagnetic time coupling \(K_i=\frac12\log\coth(\delta B_i)\) at each site. Shift \(J\) by \((-\lambda_{\min}(J)+\epsilon)I\) to obtain a positive definite matrix \(Q\) of norm \(W=w+\epsilon<\eta\); this changes the action only by a constant. Independent Gaussian fields \(\phi(k)\) of covariance \(Q\) decouple the spatial weight, and conditional on \(\phi\) the temporal spin cycles are independent over sites. Each has the displayed time coupling and field vector \(\delta h_i+\sqrt{\delta}\phi_i(\cdot)\). Writing \(z_i\) for its partition function, the Gaussian marginal has potential
+\[
+ V(\phi)=\tfrac12\sum_k \phi(k)^TQ^{-1}\phi(k)
+                  -\sum_i\log z_i(\delta h_i+\sqrt\delta\,\phi_i).
+\]
+Thus \(\nabla^2 V=Q^{-1}-\Sigma\) with \(Q^{-1}\) acting on each slice and \(\Sigma_{(i,k),(j,l)}=\delta{\bf1}_{i=j}C_i(k,l)\), where \(C_i\) is the conditional spin covariance.
+
+With \(d\) the oriented step distance from \(k\) to \(l\), the arbitrary-field cycle bound is
+\[
+ |C_i(k,l)|\le e^{-2\eta d\delta}+e^{-2\eta(M-d)\delta}.
+ \tag{1}
+\]
+Indeed, conditioning on the spin at \(k\) produces an open chain with both boundary values fixed to that spin. A boundary change propagates by one-step contraction at most \(\tanh K_i=e^{-2B_i\delta}\); for arbitrary downstream field the transition probability of \(+\) is \((1+\tanh(v+K_i s))/2\), whose change over \(s=\pm1\) is at most \(\tanh K_i\). Telescope the two boundary changes. The difference of conditional means at \(l\) is bounded by twice the sum of the two contractions, and the covariance formula multiplies by \(2p(1-p)\le1/2\), with \(p\) the marginal probability of \(+\) at \(k\). The diagonal case is immediate.
+
+Fix \(0<\gamma<2\sqrt{\eta(\eta-W)}\) and a source time \(l\). With \(d_\beta\) the shortest arc distance, set
+\[
+ T_{i,k}=\exp(\gamma\,d_\beta(k\delta,l\delta)).
+\] The symmetric part of \(T\Sigma T^{-1}\) multiplies each entry by the hyperbolic cosine of the exponent difference. Both connecting arcs bound the distance difference. Using (1), the absolute row and column sums are bounded by
+\[
+ M_\delta=\frac{\delta}{2}
+ \left[\coth\!\left(\frac{(2\eta-\gamma)\delta}{2}\right)
+ +\coth\!\left(\frac{(2\eta+\gamma)\delta}{2}\right)\right]
+ \longrightarrow\frac{4\eta}{4\eta^2-\gamma^2}<W^{-1}.
+ \tag{2}
+\]
+This follows by summing the two geometric series for \(e^{-2\eta s}\cosh(\gamma s)\) on the two arcs. The unweighted Hessian is uniformly positive for sufficiently small \(\delta\) by the same estimate at zero exponent.
+
+For \(\mu(d\phi)\propto e^{-V}d\phi\), use the covariance identity
+\[
+ \operatorname{Cov}_{\mu}(U,U')
+  =\langle \nabla U,\mathcal A^{-1}\nabla U'\rangle_{L^2(\mu)},\qquad
+ \mathcal A=(-\Delta+\nabla V\cdot\nabla)I+\nabla^2V.
+ \tag{3}
+\]
+It follows by solving the centered scalar Poisson equation using uniform convexity, differentiating it and integrating by parts; the smooth bounded Hessian at fixed discretization gives the same form identity by closure. The weight \(T\) commutes with the componentwise diffusion and \(Q^{-1}\). Since it is a fixed invertible matrix at each finite discretization, \(T\mathcal AT^{-1}\) has an inverse, whose norm is at most \((W^{-1}-M_\delta)^{-1}\) by the accretive form bound. In contrast with the unweighted covariance, (2) retains the separation of the two insertions in imaginary time.
+
+For a bounded real observable \(F\) at slice \(k\), put \(f_\phi=\mathbb E_\phi F\). Conditioning the other sites at \(k\), the observable is affine in spin \(i\); independence of the site chains gives
+\[
+ |\partial_{\phi_i(j)} f_\phi|
+ \le \tfrac12\sqrt{\delta}\,\operatorname{osc}_i(F)|C_i(k,j)|.
+\]
+The oscillation is the supremum of the change under flipping site \(i\). For \(G\) at \(l\), put \(g_\phi=\mathbb E_\phi G\). The triangle inequality on the circle and (1), followed by summing the squared geometric bounds, give
+\[
+\begin{aligned}
+ \|T^{-1}\nabla f_\phi\|_{L^2(\mu)}
+ &\le C_{\eta,\gamma}\|\operatorname{osc}(F)\|_2e^{-\gamma d_\beta(k\delta,l\delta)},\\
+ \|T\nabla g_\phi\|_{L^2(\mu)}
+ &\le C_{\eta,\gamma}\|\operatorname{osc}(G)\|_2.
+ \end{aligned}
+\]
+In (3) combine these with the weighted inverse. For the direct conditional covariance, the site pairs \((\sigma_i(k),\sigma_i(l))\) are independent over \(i\). The total variation distance of each pair from the product of its marginals is \(|C_i(k,l)|/2\), by the four binary probabilities. Telescope these pairs to bound the conditional covariance by \(\|F\|_\infty\|G\|_\infty\sum_i|C_i(k,l)|\). Total covariance is therefore bounded by \(C_{F,G} e^{-\gamma d_\beta(k\delta,l\delta)}\), with a constant independent of \(\delta\) sufficiently small and independent of \(\beta\). For this spectral argument the prefactor may depend on the observables and \(N\).
+
+\section{Full quantum spectrum and optimality}
+Taking the Trotter limit at fixed \(N,\beta\) gives the same bound for the connected Gibbs imaginary-time correlation (the product splits at the insertions). Then take \(\beta\to\infty\) with the time difference \(t\) fixed. The ground state \(\psi_0\) is simple and strictly positive in the \(Z\)-basis by Perron--Frobenius, since the configuration hypercube is connected by positive transverse fields. For \(F=G\), the limiting correlation is
+\[
+ \sum_{a>0} |\langle \psi_a,F\psi_0\rangle|^2 e^{-t(E_a-E_0)}.
+\]
+Multiplication of the strictly positive \(\psi_0\) by real diagonal observables spans the real Hilbert space, so any eigenspace below \(\gamma\) would contradict the bound as \(t\to\infty\). This probes the full gap, not just linear spin excitations. Send \(\gamma\uparrow2\sqrt{\eta(\eta-W)}\) and \(\epsilon\downarrow0\).
+
+For optimality take \(h=0\), all \(B_i=\eta\), and \(J=w{\bf1}{\bf1}^T/N\), \(N\ge2\). The ground state is permutation symmetric by uniqueness. In the symmetric \(X\)-basis indexed by the number \(k\) of flipped spins, \(M_x=N-2k\), and \(M_z/\sqrt N\) has off-diagonal coefficient \(\sqrt{(k+1)(1-k/N)}\) from \(k\) to \(k+1\). Hence \(H+\eta N\) tends on finite Fock vectors to the oscillator form
+\[
+ H_*=\eta p^2+(\eta-w)x^2-\eta,\qquad [x,p]=i .
+\]
+The spacing is the standard collective-spin oscillator result. For \(w<\eta\) the symmetric-spin Casimir bound \(M_z^2\le N(N+2)-M_x^2\) gives \(H+\eta N\ge2(\eta-w)k-w\). A ground sequence has bounded first moment of \(k\) by a finite-support trial, hence compactness in \(\ell^2\). Testing against finite vectors shows any normalized limit is an eigenvector of \(H_*\); its finite Fock core is essentially self-adjoint (finite vectors are analytic for this quadratic operator). Variational approximation of the ground state then gives convergence of the ground energy. The two lowest oscillator states, approximated by finite-vector trials, give the upper bound on the second symmetric energy, hence on the second full energy. The universal lower gap already proved matches the limiting spacing. At \(w=\eta\) the same Casimir bound gives \(H+\eta N\ge-\eta\) in the symmetric sector. Two orthogonal smooth trial bumps with disjoint support and arbitrarily small derivative norm approximate the bottom of \(\eta p^2-\eta\); finite Hermite approximations give a two-dimensional trial space for the finite matrix in the limit. The full gap therefore tends to zero there. This establishes optimality of the bound, not a new collective-spin critical exponent.
+
+\section{Effective dipole doublets}
+For centers in \(\mathbb R^3\) separated by at least \(R\), an effective Ising interaction with oriented moments \(d_i u_i\), \(0\le d_i\le d\), has off-diagonal entries given by the corresponding bilinear Coulomb Hessian with one common overall sign convention. Smear each dipole by the normalized indicator of a ball of radius \(R/3\) and volume \(v\). These supports are disjoint, so the vector field formed from coefficients \(a_i\) has squared norm at most \(d^2\sum_i|a_i|^2/v\). The Coulomb Hessian has Fourier multiplier \(-4\pi kk^T/|k|^2\), hence operator norm \(4\pi\); double mean value away from the diagonal recovers the exact point dipole entries. The artificial diagonal term is \(-4\pi d_i^2/(3v)\) by spherical symmetry. In particular \(\|J\|=O(d^2/R^3)\), uniformly in number and geometry, and \(w\le2\|J\|\). This gives a uniform high-field gap for the stipulated effective doublet model, not for an electronic material Hamiltonian.
+
+\section*{Relation to prior work}
+Vuong's same interaction-width threshold governs efficient Gibbs tasks and classical mixing at finite temperature; the corresponding finite-time single-site covariance estimate and Gaussian decoupling are prior. Weighted covariance in (3) is the Helffer--Sj\"ostrand method. The Curie--Weiss/LMG oscillator spectrum is established; it serves here as a matching comparator. The new claim is the sharp dimension-uniform lower bound for the full quantum gap in arbitrary signed geometries and longitudinal fields, using weights in the original imaginary time and the full diagonal observable algebra.
+
+\begin{thebibliography}{9}
+\bibitem{V} T.-D. Vuong, A computational phase diagram for the transverse field Ising model, \href{https://arxiv.org/abs/2610.02079v1}{arXiv:2610.02079v1}, especially Theorems 10 and 12 and Lemma 13.
+\bibitem{H} B. Helffer, J. Funct. Anal. \textbf{155} (1998), 571--586, \href{https://doi.org/10.1006/jfan.1997.3239}{doi:10.1006/jfan.1997.3239}.
+\bibitem{DV} S. Dusuel and J. Vidal, Finite-size scaling exponents of the Lipkin--Meshkov--Glick model, Phys. Rev. Lett. \textbf{93} (2004), 237204.
+\end{thebibliography}
+\end{document}

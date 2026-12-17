@@ -1,0 +1,7 @@
+# A sharp quantum gap from the spectral width of signed transverse-field Ising couplings
+
+Felix Dongting Fei · December 17, 2026
+
+For arbitrary finite signed couplings and longitudinal fields, if the interaction matrix's spectral width w is less than the minimum transverse field η, the full quantum gap is at least 2√[η(η−w)]. A collective-spin sequence attains the bound asymptotically.
+
+[PDF](proof.pdf) · [LaTeX](proof.tex) · [Theorem and proof guide](proof.md) · [Cite](citation.bib)
