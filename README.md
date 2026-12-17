@@ -57,6 +57,7 @@ Public research and supporting materials, organized by discipline.
 
 ### Statistical mechanics
 
+- [Relative entropy can increase in homogeneous inelastic hard-sphere gases](physics/statistical-mechanics/granular-hcs-relative-entropy/) · December 17, 2026
 - [Exact Gibbs interaction fits can diverge at any prescribed rate](physics/statistical-mechanics/exact-gibbs-fit-divergence/) · December 17, 2026
 - [Thermodynamics of Hard-Core Dipoles in an Applied Field: A Local Bulk Law and the Nonlocal Shape Term](physics/statistical-mechanics/mobile-dipole-thermodynamics/) · December 17, 2026 · [DOI](https://doi.org/10.5281/zenodo.25312912)
 - [From Random Dielectrics to the Thermal Casimir Force](physics/statistical-mechanics/thermal-casimir-random-dielectrics/) · December 17, 2026 · [DOI](https://doi.org/10.5281/zenodo.25312914)
