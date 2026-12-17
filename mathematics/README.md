@@ -24,6 +24,7 @@
 
 ## Geometry
 
+- [The Lu–Rowlett conjecture on signed mean curvature at infinity](geometry/lu-rowlett-quantum-layer-conjecture/) · December 17, 2026
 - [Regular nonorientable covers of compact hyperbolic 2-orbifolds](geometry/regular-nonorientable-orbifold-covers/) · December 17, 2026
 - [Voronoi’s Conjecture with Spanning Reflection Normals](geometry/reflection-symmetric-parallelohedra/) · December 17, 2026
 - [The Bárány–Füredi Lattice-Diameter Area Conjecture](geometry/lattice-diameter-area/) · December 17, 2026
