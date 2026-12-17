@@ -50,3 +50,4 @@ Public research and supporting materials, organized by discipline.
 ### Mathematical physics
 
 - [Exact zero-point coefficient for the three-dimensional Coulomb Levy–Lieb functional](physics/mathematical-physics/coulomb-levy-lieb-zero-point-coefficient/) · December 17, 2026 · [DOI](https://doi.org/10.5281/zenodo.25312925)
+- [Quantitative remainder on genuinely non-Monge three-electron Coulomb data](physics/mathematical-physics/non-monge-coulomb-quantitative-remainder/) · December 17, 2026
