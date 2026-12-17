@@ -30,6 +30,7 @@
 
 #### Probability and stochastic analysis
 
+- [Exact Strict Persistence of Integrated Random Walks under Finite Variance](../mathematics/probability/integrated-random-walk-finite-variance/) · December 17, 2026
 - [Uniform Fixed-Shape Fisher–Hartwig Fusion and Negative-Power Gaussian Multiplicative Chaos for the Spherical Ensemble](../mathematics/probability/spherical-fisher-hartwig-fusion-and-chaos/) · December 17, 2026
 - [Existence and Uniqueness at the Mueller–Tribe Boundary and Nonexistence Beyond Hardy](../mathematics/probability/mueller-tribe-second-moment-boundary/) · December 17, 2026
 - [Absence of Quenched Absolutely Continuous Spectrum on Near-Critical Poisson Galton–Watson Trees](../mathematics/probability/near-critical-poisson-gw-no-ac-spectrum/) · December 17, 2026
