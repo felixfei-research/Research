@@ -1,0 +1,94 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,hyperref}
+\newtheorem{theorem}{Theorem}
+\title[First-order harmonic measure]{First-order harmonic measure for rotated ordinary and nonbacktracking lattice walks}
+\author{Felix Dongting Fei}
+\date{December 17, 2026}
+\begin{document}
+\begin{abstract}
+We prove the ordinary and nonbacktracking cases of Kennedy's first-order exit-distribution conjecture for square, triangular and honeycomb lattices. The exit is the first boundary contact of the interpolated path, averaged over a single uniform rotation of the entire lattice. The proof uses a finite-state corrector and a marked ladder renewal limit in a flat boundary layer. Uniform renewal in the rotation angle is not required.
+\end{abstract}
+\maketitle
+\begin{theorem}
+Let \(D\) be a bounded simply connected \(C^\infty\) planar domain containing \(0\). On each of the square, triangular and honeycomb lattices of bond length \(\delta\), start an ordinary or nonbacktracking nearest-neighbor walk at \(0\), with first step uniform, and rotate the lattice by an independent uniform angle about \(0\). Let \(Z_\delta\) be the first point where its linearly interpolated path meets \(\partial D\). If \(g\in C^\infty(\partial D)\) and \(f\) is its harmonic extension, then
+\[
+ \lim_{\delta\downarrow0}\frac{\mathbb E g(Z_\delta)-f(0)}{\delta}
+ =c\int_{\partial D}\partial_{n_{\rm in}}f\,d\omega_0.
+\]
+Here \(c>0\) depends only on the lattice and the model, and has the marked renewal formula below. This is distributional convergence, with Kennedy's observable and sign convention.
+\end{theorem}
+
+\section{Bulk correction and entry into a thin layer}
+Work in lattice coordinates unless a rotation is explicitly applied. Let \(I_k\) record the lattice color for honeycomb (trivial on Bravais lattices) and, for nonbacktracking, the incoming step direction. Write \(V\) for a unit step and \(J\) for the new state. The finite state transition matrix \(P\) is irreducible, with periodicity allowed: on a Bravais lattice all directions except the reverse are permitted, while on honeycomb the colors alternate and the canonical direction label can change to either other label. The stationary law respects lattice rotations, reflections and inversion (with color interchange on honeycomb). If \(q\) is the degree, put \(a_i=0\) for the ordinary model and \(a_i=v_i/(q-2)\) for the nonbacktracking model, where \(v_i\) is the incoming step. Summing the allowed directions gives \((I-P)a=\mathbb E_i V\). Thus \(M_k=X_k+\delta a_{I_k}\) is a martingale from the first step on. Its conditional squared increments have mean at least \(c_0\delta^2\) uniformly over states. Indeed the corrected increment has a nonzero coefficient of \(V\) and the allowed set is not a singleton.
+
+Let \(\tau\) be the index of the endpoint of the first segment meeting the boundary. This is a stopping time, even if the endpoint lies inside. The stopped martingale is bounded, so optional stopping for its squared norm, initially with a time cutoff, gives \(\mathbb E\tau=O(\delta^{-2})\). Extend \(f\) smoothly to a neighborhood of \(\overline D\) and form
+\[
+ F_\delta(x,i)=f(x)+\delta a_i\cdot\nabla f(x)
+       +\delta^2 b_i:D^2 f(x)+\delta^3 d_i:D^3 f(x).
+\]
+In rotated coordinates the step vectors and the coefficient tensors are rotated too. At second order the forcing is \(B_i=\mathbb E_i[V^{\otimes2}/2+\operatorname{sym}(a_J\otimes V)]\); its stationary mean is scalar by the lattice rotations. Solve \((I-P)b=B-\overline B\) with zero stationary mean. The remaining second-order term vanishes by harmonicity. The third-order forcing is
+\[
+ C_i=\mathbb E_i[V^{\otimes3}/6+\operatorname{sym}(a_J\otimes V^{\otimes2})/2
+                          +\operatorname{sym}(b_J\otimes V)].
+\]
+Its stationary mean is zero by inversion, since \(a\) is odd and \(b\) is even, the latter by uniqueness of the centered solution. Solve \((I-P)d=C\). The one-step defect of \(F_\delta\) is now \(O(\delta^4)\) at interior starting vertices. At the first step its mean is \(f(0)+O(\delta^2)\), since the first direction and its incoming corrector both have mean zero. Optional stopping and Taylor expansion at the actual contact therefore yield
+\[
+ \delta^{-1}(\mathbb E g(Z_\delta)-f(0))
+ =-\mathbb E\!\left[\nabla f(Z_\delta)\cdot
+   \big((X_\tau-Z_\delta)/\delta+a_{I_\tau}\big)\right]+O(\delta).
+ \tag{1}
+\]
+The vector in parentheses is bounded independently of \(\delta\).
+
+The martingale functional CLT applies by bounded increments and the finite-state ergodic theorem for the bracket. The limiting covariance is a positive scalar matrix by lattice rotation symmetry and the positive mean squared increment. Apply this CLT in canonical coordinates jointly with the independent rotation. The Brownian exit point and angle in the limit have product law \(d\omega_0\,d\alpha/(2\pi)\), since rotation preserves isotropic Brownian motion. The exit functional is almost surely continuous at the limiting paths: the compact path before any time strictly earlier than exit is interior, and Brownian motion visits the exterior arbitrarily soon after contact, by smooth exterior regularity and the strong Markov property. The same argument applies to first vertex entry within \(m\delta\) from the boundary for any fixed \(m>2\); this precedes \(\tau\), since the start of an intersecting bond is within \(\delta\) of the boundary. At entry the inward depth in step units is in \([m-1,m]\). The entry position, projected onto the boundary, and the exit converge jointly to the same limit. No microscopic independence of rotation and exit is needed.
+
+\section{The marked flat renewal}
+Fix a generic outward normal \(\nu\) in lattice coordinates. Exclude step tangencies, the finite set of directions for which some state has zero projected increment variance after the correction, and the arithmetic exceptions below. For \(S_k\) the projected unrestricted path in unit step lengths, the martingale \(S_k+a_{I_k}\cdot\nu\) has uniformly positive conditional variance. Optional stopping for the square yields finite exit time from each bounded interval; optional stopping for the martingale with lower endpoint tending to minus infinity shows it crosses every fixed upper level almost surely.
+
+The successive strict ascending ladder records have positive increments at most one. Their incoming step has positive projection. For a Bravais ordinary walk the ladder increments are iid and nonarithmetic, since the first record can arise from either of two independent positive lattice rays. In the other cases the record endpoint states form a finite irreducible chain: successive positive steps allow every positive direction at each permitted color and never violate the no-reversal constraint. For ordinary honeycomb the incoming direction can also be recorded. Take returns to one reference positive endpoint state, choosing the honeycomb color with a unique positive incoming direction. By the strong Markov property the cycles are iid once started at the reference; their number of records has a geometric tail. Each cycle has height \(H>0\) bounded by that number of records. In the Bravais nonbacktracking case cycles consisting of \(v\) or \(w,v\), with \(v\) the reference incoming direction and \(w\) an independent positive direction, have noncommensurable heights outside a countable set of normals. On honeycomb the opposite color has two choices, giving two possible first-return two-step cycles, with independent displacement vectors. Their projected height ratios are irrational except on a countable set. In the iid case a cycle is a single record. This constructs a nonarithmetic cycle in all six cases.
+
+Write the internal levels of a cycle as \(0=A_0<A_1<\cdots<A_k=H\), with mark \(W_j=(v_j,i_j)\) carrying the last step and endpoint state. For any bounded function \(h(u,W)\) continuous in excess \(u\) for each mark, define
+\[
+ G(t)=\mathbb E\sum_j {\bf1}_{[A_{j-1},A_j)}(t)\,h(A_j-t,W_j)
+\quad(t\ge0).
+\]
+It is directly Riemann integrable: its discontinuities are contained in the countable atoms of record-level distributions, by dominated convergence, and it has the envelope \(\|h\|_\infty\mathbb P(H>t)\). The ordinary key renewal theorem, applied to cycles, gives the limiting law of the excess \(O\) and last mark at any level tending to infinity:
+\[
+ \mathbb E_\nu h(O,W)=\frac{1}{\mathbb E H}
+          \mathbb E\sum_j\int_0^{A_j-A_{j-1}}h(u,W_j)\,du .
+ \tag{2}
+\]
+From another initial phase use the finite delayed first visit of the reference phase and bounded convergence. The result holds uniformly over depths \([m-1,m]\) as \(m\to\infty\), because it is a real-level limit and the set of phases is finite. In particular there is no limiting atom at zero, and the mean excess is positive. The flat analogue of the vector in (1) has mean
+\[
+ j(\nu)=\mathbb E_\nu\!\left[\frac{O}{v\cdot\nu}v+a_i\right].
+ \tag{3}
+\]
+The excess is at most \(v\cdot\nu\), so this expression is bounded. Its normal projection is \(O\) in the ordinary case, and \(O+(v\cdot\nu)/(q-2)\) otherwise.
+
+\section{Transfer to the curved boundary}
+We give the local argument to avoid imposing uniform renewal across near-arithmetic normals. At a fixed generic \(\nu\), choose a small \(\eta>0\) such that the limiting excess mass in \([0,2\eta]\) is small. Take \(m\) large for the corresponding flat limit, uniformly over all phases and depths in \([m-1,m]\), and then \(N\) large so that the first strict flat crossing of signed level \(-\eta\) occurs by step \(N\) with high probability. The same \(N\) works for those depths by comparison with the largest level and the almost sure crossing already proved. Compare the actual signed distance in step units, including interpolation along each bond, to the affine flat trajectory using the same phase and step sequence. For \(N\) steps their difference is at most
+\[
+ CN^2\delta+N|\nu_{\rm actual}-\nu|,
+\]
+by the tubular Taylor estimate. Restrict the angle and entry position to a small neighborhood of the fixed generic pair, and take \(\delta\) small so the bound is strictly below \(\eta\).
+
+If the first crossing of \(-\eta\) occurs by \(N\) and has excess greater than \(2\eta\), all earlier flat segments have height at most \(-\eta\), and the last endpoint is outside. Hence the actual first contact occurs on that same segment; grazing on earlier segments is impossible on this event. The contact fraction differs from the affine crossing of zero by at most \(\eta/(v\cdot\nu)\). There is a positive minimum of the finitely many positive \(v\cdot\nu\) at the fixed normal, so this error is made small before shrinking the neighborhood. The last-state corrector is identical in lattice coordinates. On the bad event the vector in (1) is uniformly bounded. Thus the conditional mean actual vector in lattice coordinates is as close as desired to \(j(\nu)\), uniformly over entry depths and phases in this neighborhood. The same comparison for nearby flat normals, starting from the depth strip and invoking the strong Markov property there for walks from greater depths, shows continuity of \(j\) relative to the generic normals. Define it measurably there by the real-level renewal limit, and arbitrarily on the null exceptional set.
+
+Now almost every pair of rotation and boundary point has generic relative normal, by Fubini under \(d\alpha\,d\omega_0/(2\pi)\). For a given tolerance cover a compact subset of measure almost one by finitely many of the preceding neighborhoods, and use a continuous partition with residual of small limiting mass. Each term uses its own entrance depth; its partition weight evaluated at the actual contact can be replaced by its value at the projected entry by their joint convergence. The same replacement works for \(\nabla f\). The conditional comparison on the neighborhoods and the uniform bound on the residual give the limit of the expectation in (1) as
+\[
+ \int_{\partial D}\nabla f(z)\cdot \frac1{2\pi}\int_0^{2\pi}
+       R_\alpha j(R_{-\alpha}n_{\rm out}(z))\,d\alpha\,d\omega_0(z).
+\]
+The inner mean is \(c n_{\rm out}(z)\): rotation invariance of the angular measure gives covariance, and reflection across a canonical lattice symmetry axis makes the tangential mean zero. Its normal component \(c\) is the angle average of the projection in (3), strictly positive by (2). Inserting into (1) converts the outward derivative to the inward one, as stated. The right-hand functional is Kennedy's distribution: equivalently its smooth density is obtained from the harmonic-measure density by the inward Dirichlet-to-Neumann operator, which is self-adjoint against arclength.
+
+\section*{Scope and antecedents}
+Kennedy's Conjecture 1 includes a third model, the smart kinetic walk, not treated here. Wang--Xiang--Yang--Zou give overshoot formulas and numerical predictions for ordinary square and triangular lattices in the projection setup (Eq.~(3.9), Examples 3.4--3.5 and Table 2). These precede the formulas, not the curved-domain transfer for the first interpolated contact. The proofs for iid rotationally invariant step laws do not cover a fixed lattice with one uniform rotation. We do not claim fixed-angle convergence, nonsmooth domains or a pointwise density limit.
+
+\begin{thebibliography}{9}
+\bibitem{Kennedy} T. Kennedy, The first order correction to the exit distribution for some random walks, J. Stat. Phys. \textbf{164} (2016), 174--189; \href{https://arxiv.org/abs/1509.01616v3}{arXiv:1509.01616v3}.
+\bibitem{WXYZ} Y. Wang, K. Xiang, S. Yang and L. Zou, The high-order corrections of discrete harmonic measures and their correction constants, J. Stat. Phys. \textbf{191} (2024), 81, \href{https://doi.org/10.1007/s10955-024-03292-x}{doi:10.1007/s10955-024-03292-x}.
+\bibitem{JK} J. Jiang and T. Kennedy, The difference between a discrete and continuous harmonic measure, J. Theoret. Probab. \textbf{30} (2017), 1424--1444.
+\bibitem{WXZ} L. Wang, K. Xiang and L. Zou, The first order correction to harmonic measure for random walks of rotationally invariant step distribution, Bernoulli \textbf{25} (2019).
+\end{thebibliography}
+\end{document}
