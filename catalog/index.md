@@ -83,6 +83,7 @@
 
 #### Mathematical physics
 
+- [The London law for separated hydrogen atoms, uniformly in the number of atoms](../physics/mathematical-physics/uniform-exact-london-law/) · December 17, 2026
 - [A uniform charge gap for the spinful filling-one Coulomb lowest Landau level](../physics/mathematical-physics/spinful-filling-one-coulomb-charge-gap/) · December 17, 2026
 - [Three spinless orbitals with prescribed density and paramagnetic current](../physics/mathematical-physics/three-orbital-current-representability/) · December 17, 2026
 - [The equilibrium relaxation threshold in the Hairer–Mattingly heat chain](../physics/mathematical-physics/hairer-mattingly-equilibrium-relaxation/) · December 17, 2026
