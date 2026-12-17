@@ -1,366 +1,188 @@
-% Options for packages loaded elsewhere
-\PassOptionsToPackage{unicode}{hyperref}
-\PassOptionsToPackage{hyphens}{url}
-%
-\documentclass[
-]{article}
-\usepackage{amsmath,amssymb}
-\usepackage{iftex}
-\ifPDFTeX
-  \usepackage[T1]{fontenc}
-  \usepackage[utf8]{inputenc}
-  \usepackage{textcomp} % provide euro and other symbols
-\else % if luatex or xetex
-  \usepackage{unicode-math} % this also loads fontspec
-  \defaultfontfeatures{Scale=MatchLowercase}
-  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
-\fi
-\usepackage{lmodern}
-\DeclareUnicodeCharacter{03B5}{\ensuremath{\varepsilon}}
-\DeclareUnicodeCharacter{2081}{\ensuremath{{}_{1}}}
-\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
-\DeclareUnicodeCharacter{2082}{\ensuremath{{}_{2}}}
-\DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}
-\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
-\DeclareUnicodeCharacter{2113}{\ensuremath{\ell}}
-\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
-\DeclareUnicodeCharacter{221A}{\ensuremath{\surd}}
-\DeclareUnicodeCharacter{03C1}{\ensuremath{\rho}}
-\DeclareUnicodeCharacter{222B}{\ensuremath{\int}}
-\DeclareUnicodeCharacter{03A8}{\ensuremath{\Psi}}
-\DeclareUnicodeCharacter{2074}{\ensuremath{{}^{4}}}
-\DeclareUnicodeCharacter{2207}{\ensuremath{\nabla}}
-\DeclareUnicodeCharacter{00BD}{\ensuremath{\tfrac12}}
-\DeclareUnicodeCharacter{2218}{\ensuremath{\circ}}
-\DeclareUnicodeCharacter{2083}{\ensuremath{{}_{3}}}
-\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
-\DeclareUnicodeCharacter{2080}{\ensuremath{{}_{0}}}
-\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
-\DeclareUnicodeCharacter{2076}{\ensuremath{{}^{6}}}
-\DeclareUnicodeCharacter{2086}{\ensuremath{{}_{6}}}
-\DeclareUnicodeCharacter{03A0}{\ensuremath{\Pi}}
-\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
-\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
-\DeclareUnicodeCharacter{03C8}{\ensuremath{\psi}}
-\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
-\DeclareUnicodeCharacter{03C7}{\ensuremath{\chi}}
-\DeclareUnicodeCharacter{03A6}{\ensuremath{\Phi}}
-\DeclareUnicodeCharacter{221D}{\ensuremath{\propto}}
-\DeclareUnicodeCharacter{03BE}{\ensuremath{\xi}}
-\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
-\DeclareUnicodeCharacter{2272}{\ensuremath{\lesssim}}
-\DeclareUnicodeCharacter{2032}{\ensuremath{\prime}}
-\DeclareUnicodeCharacter{03C4}{\ensuremath{\tau}}
-\DeclareUnicodeCharacter{03B7}{\ensuremath{\eta}}
-\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
-\DeclareUnicodeCharacter{1D40}{\ensuremath{{}^{\mathsf T}}}
-\ifPDFTeX\else
-  % xetex/luatex font selection
-\fi
-% Use upquote if available, for straight quotes in verbatim environments
-\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
-\IfFileExists{microtype.sty}{% use microtype if available
-  \usepackage[]{microtype}
-  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
-}{}
-\makeatletter
-\@ifundefined{KOMAClassName}{% if non-KOMA class
-  \IfFileExists{parskip.sty}{%
-    \usepackage{parskip}
-  }{% else
-    \setlength{\parindent}{0pt}
-    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
-}{% if KOMA class
-  \KOMAoptions{parskip=half}}
-\makeatother
-\usepackage{xcolor}
+\documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
-\setlength{\emergencystretch}{3em} % prevent overfull lines
-\providecommand{\tightlist}{%
-  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
-\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
-\ifLuaTeX
-\usepackage[bidi=basic]{babel}
-\else
-\usepackage[bidi=default]{babel}
-\fi
-\babelprovide[main,import]{american}
-% get rid of language-specific shorthands (see #6817):
-\let\LanguageShortHands\languageshorthands
-\def\languageshorthands#1{}
-\ifLuaTeX
-  \usepackage{selnolig}  % disable illegal ligatures
-\fi
-\usepackage{bookmark}
-\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
-\urlstyle{same}
-\hypersetup{
-  pdftitle={Quantitative O(epsilon to the 3/4) Remainder on Genuinely Non-Monge Three-Electron Coulomb Data},
-  pdfauthor={Felix Dongting Fei},
-  pdflang={en-US},
-  hidelinks,
-  pdfcreator={LaTeX via pandoc}}
-
-\title{Quantitative \(O(\varepsilon^{3/4})\) Remainder on Genuinely
-Non-Monge Three-Electron Coulomb Data}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{linkblue}{RGB}{20,55,100}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue]{hyperref}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\dd}{\,d}
+\DeclareMathOperator{\tr}{tr}
+\setlength{\emergencystretch}{1.5em}
+\title{Quantitative \texorpdfstring{\(O(\varepsilon^{3/4})\)}{O(epsilon to the power 3/4)} Remainder on Genuinely Non-Monge Three-Electron Coulomb Data}
 \author{Felix Dongting Fei}
 \date{December 17, 2026}
-
+\hypersetup{pdftitle={Quantitative O(epsilon to the power 3/4) Remainder on Genuinely Non-Monge Three-Electron Coulomb Data},pdfauthor={Felix Dongting Fei}}
 \begin{document}
 \maketitle
+\begin{abstract}
+This proves a quantitative strong-coupling remainder for the classical contact construction credited below. It is not a new claim of priority for Coulomb Monge nonattainment and does not establish an unrestricted rate.
+\end{abstract}
+\section{Classical data, exact marginal and contact branches}
+We use OpenAI's construction \cite[Lemma~3.1 and Proposition~4.1]{openai}, in \(\R^3\).
+It gives five disjoint open balls about \(0,+e_1,-e_1,+e_2,-e_2\); smooth local maps \(Y_k,W_k\), \(k=1,2\), from a common open central neighborhood onto their outer images; each is a diffeomorphism.
+Its common potential \(u\) is smooth on each component (quadratic central and two outer components, locally minimized smooth value on the other two).
+The slack \(V=c-\sum u\geq0\) on the entire product of those balls, and contact consists precisely of the permutations of \((x,Y_k(x),W_k(x))\) when inputs lie in the given balls.
+The admissible triples with any other component pattern have strictly positive slack, including repeated-component triples as enforced by the singular pair cost.
+In the local representation with positive outer coordinate \(y\) held fixed, the Hessian of \(V\) in the other six coordinates is strictly positive near each graph; this is the \((x,z)\)-Hessian of \(F_k\) in Lemma~3.1, unchanged by subtracting its minimum value \(w_k(y)\).
+Thus the full nine-dimensional contact Hessian is positive definite on the six-dimensional normal bundle: it is nonnegative, kills all graph tangents, and has positive six-dimensional transverse restriction.
+Choose one small ball \(B\) with closure compactly in the common central graph domain and the outer images closures compactly in the corresponding balls.
+Take smooth defining function \(s(x)=\ell^2-|x-x_c|^2\) on \(B\) of radius \(\ell\), positive inside.
+Let \(\nu(\dd x)=a\exp(-1/s(x))\dd x\) on \(B\), zero outside; \(a\) normalizes it.
+Then \(\sqrt{\nu}\) and \(\nu\) are smooth compactly supported. Define
+\begin{equation}\label{eq:marginal}
+\rho\,\dd x=\frac13\nu+\frac16\sum_{k=1,2}\big[(Y_k)_\#\nu+(W_k)_\#\nu\big].
+\end{equation}
+\(\rho\) and \(\sqrt{\rho}\) are smooth compactly supported, because the five component closures are separated and the smooth diffeomorphisms extend across boundary.
+Each spatial marginal in the constrained search is this probability density.
+Let \(h=\varepsilon^{1/4}\) and \(F_\varepsilon\) denote the infimum of
+\begin{equation}\label{eq:search}
+\int c|\Psi|^2+\frac{h^4}{2}\int|\nabla\Psi|^2
+\end{equation}
+over normalized symmetric spatial scalar waves or pure spin-\(\tfrac12\) antisymmetric waves with those marginals.
+The symmetric plan formed by choosing \(x\sim\nu\), \(k\) equiprobably and then a permutation uniformly is feasible and zero-slack.
+Thus \(C=3\int u\rho\) is the classical optimum; optimal plans concentrate on the stated branch graph closures.
+Moreover, outer positive component marginal forces unordered branch base weights \(\nu/2\) for each \(k\): total counts of the \(+k\) particle over three coordinates equal \(\nu/2\) after pullback by \(Y_k\), and each branch-\(k\) configuration contributes exactly one count.
+In particular no pure Monge optimizer whose first coordinate is sampled from \(\rho\) can occur.
+On central \(x\), \(T_2\) must equal one among four distinct \(H=Y_k,W_k\).
+For each Borel selection set \(A\) where \(T_2=H\) and \(\nu(A)>0\), the source mass \(\nu(A)/3\) maps into \(H(A)\), while \(H(A)\) has target mass only \(\nu(A)/6\) by the diffeomorphism and disjoint supports; contradiction.
+This excludes any deterministic pair with measure-preserving maps, not just cyclic or regular maps, for this modified choice of \(\nu\) as well.
+Let \(g_k(x)=\frac12\tr\sqrt{H_{N,k}(x)}\), \(H_{N,k}\) normal Hessian in an orthonormal frame.
+This is smooth, bounded, uniformly positive on each compact branch.
+Define \(Z=\sum_k\int g_k\dd\nu/2\); it is the coefficient integral on every optimal plan by forced unordered branch masses.
+\section{Lower bound with a global branch observable}
+Choose a smooth bounded one-body \(f\) on a neighborhood of the physical support, equal to \(g_k\circ Y_k^{-1}\) on the \(+k\) component (and smoothly extended around its compact closure), zero on the three other components.
+This is possible because the five closures are pairwise disjoint.
+At every physical contact configuration, \(f(x_1)+f(x_2)+f(x_3)=g\) of the contact.
+The marginals imply \(\int\sum_i f(x_i)|\Psi|^2=3\int f\rho=Z\) exactly.
+Contact sheets (two times permutations) are disjoint by the component labels and have smooth extensions beyond the compact graph patch; their fixed tubular neighborhoods can be chosen mutually disjoint inside the indicated component products.
+A nearby point with physical first-accessed coordinate in the compact support projects onto the slightly extended graph, and the \(f\) identity holds there as well by extending definitions.
+The slack has a uniform quadratic normal floor inside these small neighborhoods, by the normal Hessian and third derivative bounds.
+Outside, on the compact physical support product, \(V\) has a positive lower bound by the complete contact characterization, lower semicontinuity and the positive cost singularities.
+On each tube, with orthogonal normal \(n\) and footpoint \(X_0\), use \(W=(1-A|n|)H_N(X_0)^{1/2}n\), represented in ambient normal space, multiplied by a fixed cutoff and extended by zero.
+Choose \(A\) and tubes so \(|W|^2\leq2V\) by cubic Taylor and uniform positive normal Hessian.
+Then \(\operatorname{div}W=2g(X_0)+O(|n|)\) in the inner tube, bounded elsewhere.
+Complete \((h^2\nabla\Psi+W\Psi)^2\) to obtain slack energy at least \(\frac{h^2}{2}\int\operatorname{div}W\,|\Psi|^2\).
+For \(O(h^2)\)-energy candidates (guaranteed by the upper bound), the expected distance to contact on tubes is \(O(h)\) and the complement mass is \(O(h^2)\).
+Since \(\sum_i f(x_i)\) differs from \(g\) by \(O(|n|)\) when moving from \(X_0\) to the actual spatial point, the result is at least \(h^2Z-O(h^3)\).
+This controls all physical contacts, not merely one selected optimizer.
 
-This proves a quantitative strong-coupling remainder for the classical
-contact construction credited below. It is not a new claim of priority
-for Coulomb Monge nonattainment and does not establish an unrestricted
-rate.
+\section{Normal frame, rank-six master and invariant flows}
+Work branch-by-branch, initially in the fixed order \((x,Y_k(x),W_k(x))\).
+Write \(M_k(x)=(x,G_k(x))\) with \(G_k=(Y_k,W_k)\) in \(\R^6\).
+The global smooth frame of the rank-six normal bundle, smooth in an extended \(B\), is
+\[
+Q=\begin{bmatrix}-DG_k^{\mathsf T}\\ I_6\end{bmatrix}
+(I_6+DG_kDG_k^{\mathsf T})^{-1/2}.
+\]
+Put \(L=(2\sqrt{H_N})^{-1/2}\).
+Every coordinate normal projection \(\Pi_i Q\) onto \(\R^3\) is surjective: failure would give (by taking the orthogonal complement) a nonzero one-coordinate-only vector tangent to the graph; every other graph coordinate has invertible differential and therefore no such tangent exists.
+Thus \(C_i(x_i)=\Pi_i QLL^{\mathsf T}Q^{\mathsf T}\Pi_i^{\mathsf T}\), viewed via the inverse \(i\)-th graph chart, is smooth and uniformly positive definite on a compact extension.
+Define \(B_i=\sigma(x)C_i^{1/2}(x_i)\), and initialize latent \(z_i=C_i^{-1/2}\Pi_i QLw\), where \(w\) is a single radial master in \(\R^6\).
+Each map \(w\mapsto z_i\) is a partial isometry onto \(\R^3\), so conditional on the contact base \(z_i\) has the same radial law \(\psi_R\), independent of that base and of \(i\); joint linear position velocity at initial time is exactly \(\sigma QLw\).
+Use \(\delta=c_0/\log(1/h)\) with \(c_0>0\) sufficiently small, and common cap \(\sigma=\chi(s/\delta)\) equal to \((s/\delta)^2\) near zero, equal to one beyond two, and comparable to \(\min(1,(s/\delta)^2)\).
+The branch marginal in coordinate \(i\) before permutations is \(\nu_i=(M_{k,i})_\#\nu\), a probability with \(|D^j\log\nu_i|\leq Cs^{-1-j}\) in its spatial coordinates for \(1\leq j\leq4\), where \(s\) is pulled through the inverse graph.
+Its velocity matrix derivatives satisfy \(|D^jB_i|\leq C\sigma/s^j\).
+Define \(d_{i,j}=\nu_i^{-1}\operatorname{div}_x(\nu_i(B_i)_{\cdot j})\); its derivatives satisfy \(|D^jd_i|\leq C\sigma/s^{2+j}\).
+In particular all estimates below are uniform after transporting the same base boundary scale by the diffeomorphisms.
 
-\subsection{Classical data, exact marginal and contact
-branches}\label{classical-data-exact-marginal-and-contact-branches}
+Master cutoff: \(\Phi_R(w)\propto\exp(-|w|^2/2)b(R-|w|)\), \(R=\sqrt{A_0\log(1/h)}\), with \(b\) smooth for \(t>0\), monotone, equal to \(t^m\) for \(t\) sufficiently near zero, equal to one for \(t\geq1\), zero outside \(t>0\), \(m\geq12\).
+Its covariance and Fisher errors from standard Gaussian are exponentially small in \(R^2\) for \(A_0\) large, and all fixed polynomial weighted master score-square integrals are uniformly bounded.
+Its three-dimensional projected radial density is
+\[
+\psi_R(r)=\mathrm{const}\cdot e^{-r^2/2}\int_{\R^3}
+ e^{-|z|^2/2} b\bigl(R-\sqrt{r^2+|z|^2}\bigr)\dd z.
+\]
+For \(r\leq R-2\), the integral is between fixed positive constants and its derivatives through order four are bounded by a polynomial in \(r\) (differentiate the smooth cutoff; its derivative only has support where \(\sqrt{r^2+|z|^2}\geq R-1\) and all \(b\) derivatives are bounded).
+Near the outer endpoint \(u=R-r\) sufficiently small, scale \(z=\sqrt{R^2-r^2}\,\xi\). The identity
+\begin{equation}
+R-\sqrt{r^2+(R^2-r^2)|\xi|^2}
+=\frac{u(R+r)(1-|\xi|^2)}{R+\sqrt{r^2+(R^2-r^2)|\xi|^2}}
+\end{equation}
+gives \(\psi_R=e^{-r^2/2}u^{m+3/2}P(r,u)\), \(P\) smooth positive for \(|u|\) small (simultaneous in \(r\approx R\)) after taking out the powers.
+\(P\) and needed derivatives have polynomial upper bounds and \(P\) reciprocal is bounded polynomially: restrict to \(|\xi|\lesssim R^{-1/2}\) for a lower bound and note the exponential in \(\xi\) is at most one and the displayed ratio and its derivative are bounded by fixed powers.
+At intermediate \(u\geq u_0>0\) and \(r\geq R-2\) a fixed \(z\) ball gives a positive cutoff factor for \(R\) large; the same polynomial estimates hold.
+Thus \(A_R(r)=\psi_R(r)^{-1}\int_r^R t\psi_R(t)\dd t\) has derivatives through order three bounded polynomially in local \(|r|\), extends beyond \(R\) in a fixed collar with polynomial derivative bounds, and vanishes at least linearly there.
+For the endpoint use \(s'=r+ut\) in the integral, pull out \(u\), and differentiate the expression with factor \((1-t)^{m+3/2}\) and \(P\) ratio; in the interior differentiate \(A'=-r-(\psi_R'/\psi_R)A\) and use Gaussian comparison and the lower bound for \(\psi_R/e^{-r^2/2}\).
+Near \(r=0\) smoothness is radial because \(\psi_R\) is smooth even and integration from zero yields an even smooth function.
 
-Use OpenAI, A counterexample to the Monge ansatz for the three-marginal
-Coulomb cost, 25 September 2026, Lemma 3.1 and Proposition 4.1 (\href{https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/A-counterexample-to-the-Monge-ansatz-for-the-three-marginal-Coulomb-cost-September-25-2026/paper.pdf}{official pinned preprint},
-journal status not asserted). Its construction in R³ gives five disjoint
-open balls about 0,+e₁,−e₁,+e₂,−e₂; smooth local maps Y\_k,W\_k, k=1,2,
-from a common open central neighborhood onto their outer images; each is
-a diffeomorphism. Its common potential u is smooth on each component
-(quadratic central and two outer components, locally minimized smooth
-value on the other two). The slack V=c−Σu≥0 on the entire product of
-those balls, and contact consists precisely of the permutations of
-(x,Y\_k(x),W\_k(x)) when inputs lie in the given balls. The admissible
-triples with any other component pattern have strictly positive slack,
-including repeated-component triples as enforced by the singular pair
-cost. In the local representation with positive outer coordinate y held
-fixed, the Hessian of V in the other six coordinates is strictly
-positive near each graph; this is the (x,z)-Hessian of F\_k in Lemma
-3.1, unchanged by subtracting its minimum value w\_k(y). Thus the full
-nine-dimensional contact Hessian is positive definite on the
-six-dimensional normal bundle: it is nonnegative, kills all graph
-tangents, and has positive six-dimensional transverse restriction.
-Choose one small ball B with closure compactly in the common central
-graph domain and the outer images closures compactly in the
-corresponding balls. Take smooth defining function
-s(x)=ℓ²−\textbar x−x\_c\textbar² on B of radius ℓ, positive inside. Let
-ν(dx)=a exp(−1/s(x)) dx on B, zero outside; a normalizes it. Then √ν and
-ν are smooth compactly supported. Define\\
-ρ dx = (1/3)ν + (1/6)Σ\_\{k=1,2\}{[}(Y\_k)\#ν+(W\_k)\#ν{]}.\\
-ρ and √ρ are smooth compactly supported, because the five component
-closures are separated and the smooth diffeomorphisms extend across
-boundary. Each spatial marginal in the constrained search is this
-probability density. Let h=ε\^{}\{1/4\} and Fε denote infimum of
-∫c\textbar Ψ\textbar² + h⁴/2∫\textbar∇Ψ\textbar² over normalized
-symmetric spatial scalar waves or pure spin-1/2 antisymmetric waves with
-those marginals.\\
-The symmetric plan formed by choosing x\textasciitilde ν, k equiprobably
-and then a permutation uniformly is feasible and zero-slack. Thus C=3∫uρ
-is the classical optimum; optimal plans concentrate on the stated branch
-graph closures. Moreover, outer positive component marginal forces
-unordered branch base weights ν/2 for each k: total counts of the +k
-particle over three coordinates equal ν/2 after pullback by Y\_k, and
-each branch-k configuration contributes exactly one count. In particular
-no pure Monge optimizer whose first coordinate is sampled from ρ can
-occur. On central x, T₂ must equal one among four distinct H=Y\_k,W\_k.
-For each Borel selection set A where T₂=H and ν(A)\textgreater0, the
-source mass ν(A)/3 maps into H(A), while H(A) has target mass only
-ν(A)/6 by the diffeomorphism and disjoint supports; contradiction. This
-excludes any deterministic pair with measure-preserving maps, not just
-cyclic or regular maps, for this modified choice of ν as well.\\
-Let g\_k(x)=½tr√H\_\{N,k\}(x), H\_\{N,k\} normal Hessian in an
-orthonormal frame. This is smooth, bounded, uniformly positive on each
-compact branch. Define Z=Σ\_k ∫g\_k dν/2; it is the coefficient integral
-on every optimal plan by forced unordered branch masses.
+Advance the one-body flow
+\begin{equation}
+\dot x=B_i(x)z_i,\qquad \dot z=A_R(|z_i|)d_i(x).
+\end{equation}
+Weighted divergence relative to \(\nu_i(x)\psi_R(z_i)\) is zero since \(\nabla_z(\psi_R A_R)=-z\psi_R\).
+This flow is complete on the open branch spatial domain and latent ball: spatial speed \(O_h(s^2)\) forbids reaching its boundary, and latent radial speed vanishes linearly at \(R\) and \(d_i\) is bounded for fixed \(h\) since \(\sigma/s^2\leq C/\delta^2\).
+Thus its smooth flow maps preserve that product law.
+Run all three one-body flows for time \(h\) from the correlated contact initial data.
+Each advanced coordinate has its exact branch marginal \(\nu_i\); symmetrizing across permutations and mixing \(k=1,2\) gives exact total \(\rho\).
+Use independent branch laws, not a single deterministic selection between the two branches.
+\section{Global injection and weighted estimates}
+Compare to the straight normal tube \(T(x,v)=M_k(x)+Q(x)v\) with \(v=h\sigma Lw\); its fixed geometry, Jacobian and inverse are smooth with uniformly bounded derivatives in a compact extension.
+Let \(E\) denote the displacement from this comparison point to the exact advanced position.
+On a local base radius \(cs\) rescale coordinate by \(s\) and time by \(\sigma/s^2\) (so \(\tau=h\sigma/s^2\leq Ch/\delta^2\)).
+Rescaled \(z\) derivatives and first three spatial derivatives of the phase field are bounded by polynomials in actual \(|w|\), uniformly; the rescaled spatial component carries an extra factor \(s\) (its physical speed \(\sigma\) divided by \(s\), then scaled by \(s^2/\sigma\)).
+The differentiated ODE integral equation through order two in initial variables thus gives rescaled \(x\)-component remainder \(O(s\tau^2)\) polynomial for \(|w|\leq2R\) because \(\tau\operatorname{poly}(R)=o(1)\); initial latent projection is a smooth partial isometry in the branch base and its derivatives are bounded.
+Scaling back twice (physical \(s\) and \(\tau\) time substitution) gives
+\begin{equation}\label{eq:error}
+|D_x^j D_w^l E|\leq Ch^2\sigma^2s^{-2-j}\operatorname{poly}(1+|w|),\qquad j+l\leq2.
+\end{equation}
+This same local estimate follows by differentiating \(x(h)-x(0)-h\dot x(0)\) twice: variational equations up to second derivative have bounded rescaled coefficients, and the first three derivatives of the rescaled \(x\)-component retain factor \(s\).
+At fixed \(v\), derivative of \(w=(h\sigma)^{-1}L^{-1}v\) in \(x\) costs \(O(|w|/s^j)\) through order two, while each \(v\) derivative costs \(1/(h\sigma)\).
+Hence replace each \(D_w\) by \((h\sigma)^{-1}D_v\) in the bound \eqref{eq:error}.
+Extend \(E\) by smooth cutoff in \(|w|/R\) equal to one up to \(R\) and zero by \(2R\), using the collar extension of \(A_R\), and by zero outside spatial branch base and outside the fixed tube.
+Across \(s=0\) displacement vanishes (\(h^2\sigma^2/s^2=O(h^2s^2/\delta^4)\)), so no boundary distribution in first derivative, as on truncated \(s>\eta\) domains followed by \(\eta\to0\).
+In ambient variables the global Lipschitz seminorm is at most \(C[h/\delta^2+h^2/\delta^3]\operatorname{poly}(R)=o(1)\) (uniform away from and inside the cap).
+Thus \(\operatorname{id}+E\) is a globally injective bi-Lipschitz perturbation of identity with determinant positive; on the actual open tube all derivatives are smooth.
+Second ambient derivatives satisfy \(|D^2E|\leq Cs^{-2}\operatorname{poly}(1+|w|)\) by the \(vv\) estimate and remaining factors \(h\sigma/s=o(1)\).
+The straight tube law has ambient density
+\[
+\frac{\nu(x)\Phi_R(w)}{(h\sigma)^6\det L\, J(x,v)}
+\quad\text{with leading ambient score}\quad
+S_0=Q(h\sigma)^{-1}L^{-\mathsf T}\nabla\log\Phi_R(w).
+\]
+Fixed-chart score minus \(S_0\) is \(O(s^{-2}\operatorname{poly}(1+|w|)(1+|\nabla\log\Phi_R|))\): branch base log derivative of size \(s^{-2}\), cap and coordinate derivative cost at most \(s^{-1}\), normal-to-tangent chart correction \(O(|v|)\), and Jacobian uniformly smooth.
+For advanced \(p\), the score transforms to \((I+DE)^{-\mathsf T}(S-\nabla\log\det(I+DE))\); the \(D^2E\) bound and \(DE\cdot S_0\) yield the same error size.
+All formulas apply to weak \(\sqrt p\in H^1\) by zero latent extension (finite cutoff Fisher), and cutoff of \(s<\eta\) whose error vanishes exponentially as \(\eta\to0\); the pushforward chain rule on compact truncated domains and energy integrability justify full extension.
+Thus scaled kinetic differs upward from leading
+\[
+\frac18\int \nu\sigma^{-2}\mathbb E|L^{-\mathsf T}\nabla\log\Phi_R|^2
+\quad\text{by at most}\quad
+Ch\int\frac{\nu}{\sigma s^2}+Ch^2\int\frac{\nu}{s^4}=O(h).
+\]
+These integrals are uniformly finite by \(\exp(-1/s)\), cap inverse at most \(C(1+(\delta/s)^2)\), bounded \(\delta\), and polynomial master score moments.
+Potential at \(T+E\) expands normally by uniform smoothness: \(E=O(h^2\sigma^2/s^2)\) weighted by latent polynomial, leading shift \(O(h\sigma |w|)\), giving error after division by \(h^2\) of \(O(h\int\nu/s^2)=O(h)\); the \(E^2\) error is smaller by \(h\sigma/s^2=o(1)\).
+Therefore scaled potential upper is
+\[
+\tfrac12\int\nu\sigma^2\mathbb E[w^{\mathsf T}L^{\mathsf T}H_N Lw]+O(h).
+\]
+Choose \(A_0\) large so Gaussian cutoff changes these two integrals by \(O(h)\).
+For \(\sigma=1\) their sum gives \(g_k\), and capped region changes it by at most \(C\int_{s<2\delta}\nu(1+\sigma^{-2})=O(h)\), from \(\exp(-1/s)\leq\exp(-1/(4\delta))\exp(-1/(2s))\) and \(c_0<1/4\).
+This completes the sharp upper bound for each branch without disturbing any spatial marginal.
 
-\subsection{Lower with global branch
-observable}\label{lower-with-global-branch-observable}
+\section{Mixture, spin, and conclusion}
+Mix two branch probabilities with weights \(1/2\) and apply all permutations equally; potential is linear, and kinetic written as Fisher is convex, so the upper bound for the mixture is \(C+h^2Z+O(h^3)\).
+After advanced flows all coordinates stay strictly in their own component domains, and every configuration uses three distinct components; thus pure fermionic representation is simple.
+Take the symmetric spatial square root, multiply by the locally constant sign of ordering the component labels (antisymmetric under coordinate permutation) and a constant all-up spin state.
+Interfaces where labels change are a positive distance from physical component closures, so the sign multiplier can be extended with bounded gradient away from support; kinetic and spatial law are unchanged.
+\begin{theorem}\label{thm:rate}
+The lower and upper bounds imply, for either of the stated statistics on this smooth three-electron Coulomb family with no Monge optimizer,
+\begin{equation}
+F_\varepsilon=C+\sqrt{\varepsilon}\,Z+O(\varepsilon^{3/4}).
+\end{equation}
+\end{theorem}
+No universally quantitative rate, necessity of a secondary dual, rate optimality or new nonattainment geometry is claimed.
 
-Choose a smooth bounded one-body f on a neighborhood of the physical
-support, equal to g\_k∘Y\_k\^{}-1 on the +k component (and smoothly
-extended around its compact closure), zero on the three other
-components. This is possible because the five closures are pairwise
-disjoint. At every physical contact configuration, f(x₁)+f(x₂)+f(x₃)=g
-of the contact. The marginals imply ∫Σ f \textbar Ψ\textbar²=3∫fρ=Z
-exactly. Contact sheets (two × permutations) are disjoint by the
-component labels and have smooth extensions beyond the compact graph
-patch; their fixed tubular neighborhoods can be chosen mutually disjoint
-inside the indicated component products. A nearby point with physical
-first-accessed coordinate in the compact support projects onto the
-slightly extended graph, and the f identity holds there as well by
-extending definitions. The slack has a uniform quadratic normal floor
-inside these small neighborhoods, by the normal Hessian and third
-derivative bounds. Outside, on the compact physical support product, V
-has a positive lower bound by the complete contact characterization,
-lower semicontinuity and the positive cost singularities. On each tube,
-with orthogonal normal n and footpoint X₀, use W=(1−A\textbar n\textbar)
-H\_N(X₀)\^{}\{1/2\}n, represented in ambient normal space, multiplied by
-a fixed cutoff and extended by zero. Choose A and tubes so
-\textbar W\textbar²≤2V by cubic Taylor and uniform positive normal
-Hessian. Then div W=2g(X₀)+O(\textbar n\textbar) in inner tube, bounded
-elsewhere. Complete (h²∇Ψ+WΨ)² to obtain slack energy ≥h²/2∫div W
-\textbar Ψ\textbar². For O(h²)-energy candidates (guaranteed by upper)
-the expected distance to contact on tubes is O(h) and complement mass
-O(h²). Since Σ f differs from g by O(\textbar n\textbar) when moving
-from X₀ to actual spatial point, the result is ≥h² Z−O(h³). This
-controls all physical contacts, not merely one selected optimizer.
-
-\subsection{Normal frame, rank-six master and one-coordinate invariant
-flows}\label{normal-frame-rank-six-master-and-one-coordinate-invariant-flows}
-
-Work branch-by-branch, initially in the fixed order (x,Y\_k(x),W\_k(x)).
-Write M\_k(x)=(x,G\_k(x)) with G\_k=(Y\_k,W\_k) in R⁶. Global smooth
-frame of the rank-six normal bundle is
-Q=\href{I₆+DG_kDG_k\%5ET}{−DG\_k\^{}T;I₆}\^{}−1/2, smooth in an extended
-B. Put L=(2√H\_N)\^{}−1/2. Every coordinate normal projection Π\_i Q
-onto R³ is surjective: failure would give (by taking the orthogonal
-complement) a nonzero one-coordinate-only vector tangent to the graph;
-every other graph coordinate has invertible differential and therefore
-no such tangent exists. Thus C\_i(x\_i)=Π\_i QLL\^{}T
-Q\textsuperscript{TΠ\_i}T, viewed via the inverse i-th graph chart, is
-smooth and uniformly positive definite on a compact extension. Define
-B\_i=σ(x) C\_i\^{}\{1/2\}(x\_i), and initialize latent
-z\_i=C\_i\^{}\{-1/2\}Π\_i QL w, where w is a single radial master in R⁶.
-Each map w→z\_i is a partial isometry onto R³, so conditional on the
-contact base z\_i has the same radial law ψ\_R, independent of that base
-and of i; joint linear position velocity at initial time is exactly σ
-QLw. Use δ=c₀/log(1/h) with c₀\textgreater0 sufficiently small, and
-common cap σ=χ(s/δ) equal to (s/δ)² near zero, equal to one beyond 2,
-and comparable to min(1,(s/δ)²). The branch marginal in coordinate i
-before permutations is ν\_i=(M\_\{k,i\})\#ν, a probability with
-\textbar D\^{}j logν\_i\textbar≤C s\^{}-1-j in its spatial coordinates
-for 1≤j≤4, where s is pulled through the inverse graph. Its velocity
-matrix derivatives satisfy \textbar D\^{}j B\_i\textbar≤Cσ/s\^{}j.
-Define d\_\{i,j\}=ν\_i\^{}-1 div\_x(ν\_i (B\_i)\_\{·j\}); its
-derivatives satisfy \textbar D\^{}j d\_i\textbar≤Cσ/s\^{}\{2+j\}. In
-particular all estimates below are uniform after transporting the same
-base boundary scale by the diffeomorphisms.
-
-Master cutoff:
-Φ\_R(w)∝exp(−\textbar w\textbar²/2)b(R−\textbar w\textbar), R=√(A₀
-log(1/h)), with b smooth for t\textgreater0, monotone, equals t\^{}m for
-t sufficiently near zero, equals 1 for t≥1, zero outside t\textgreater0,
-m≥12. Its covariance/Fisher errors from standard Gaussian exponentially
-small in R² for A₀ large, and all fixed polynomial weighted master
-score-square integrals uniformly bounded. Its three-dimensional
-projected radial density is
-ψ\_R(r)=const·e\^{}-r²/2∫\_\{R³\}e\^{}-\textbar z\textbar²/2
-b(R−√(r²+\textbar z\textbar²)) dz. Interior r≤R−2, the integral is
-between fixed positive constants and its derivatives through order 4
-bounded by a polynomial in r (differentiate the smooth cutoff; its
-derivative only has support where √(r²+\textbar z\textbar²)≥R−1 and all
-b derivatives bounded). For near outer endpoint u=R−r sufficiently
-small, scale z=√(R²−r²)ξ. The identity\\
-R−√(r²+(R²−r²)\textbar ξ\textbar²) =
-u(R+r)(1−\textbar ξ\textbar²)/(R+√(r²+(R²−r²)\textbar ξ\textbar²))\\
-gives ψ\_R=e\^{}-r²/2 u\^{}\{m+3/2\}P(r,u), P smooth positive for
-\textbar u\textbar{} small (simultaneous in r≈R) after taking out the
-powers. P and needed derivatives have polynomial upper bounds and P
-reciprocal bounded polynomially: restrict to
-\textbar ξ\textbar≲R\^{}-1/2 for a lower bound and note the exponential
-in ξ≤1 and the displayed ratio and its derivative bounded by fixed
-powers. At intermediate u≥u₀\textgreater0 and r≥R−2 a fixed z ball gives
-positive cutoff factor for R large; same polynomial estimates. Thus
-A\_R(r)=ψ\_R(r)\^{}-1∫\_r\^{}R tψ\_R(t)dt has derivatives through order
-3 bounded polynomially in local \textbar r\textbar, extends beyond R in
-a fixed collar with polynomial derivative bounds, and vanishes at least
-linearly there. For the endpoint use s′=r+u t in the integral, pull out
-u, and differentiate the expression with factor (1−t)\^{}\{m+3/2\} and P
-ratio; in interior differentiate A′=−r−(ψ\_R′/ψ\_R)A and use Gaussian
-comparison and lower bound for ψ\_R/e\^{}-r²/2. Near r=0 smoothness is
-radial because ψ\_R is smooth even and integration from zero yields an
-even smooth function.
-
-Advance one-body flow xdot=B\_i(x) z\_i,
-zdot=A\_R(\textbar z\_i\textbar) d\_i(x). Weighted divergence relative
-to ν\_i(x)ψ\_R(z\_i) is zero since ∇\_z(ψ\_R A\_R)=−zψ\_R. This flow is
-complete on the open branch spatial domain and latent ball: spatial
-speed O\_h(s²) forbids reaching its boundary, and latent radial speed
-vanishes linearly at R and d\_i bounded for fixed h since σ/s²≤C/δ².
-Thus its smooth flow maps preserve that product law. Run all three
-one-body flows for time h from the correlated contact initial data. Each
-advanced coordinate has its exact branch marginal ν\_i; symmetrizing
-across permutations and mixing k=1,2 gives exact total ρ. Use
-independent branch laws, not a single deterministic selection between
-the two branches.
-
-\subsection{Global injection and weighted
-estimates}\label{global-injection-and-weighted-estimates}
-
-Compare to straight normal tube T(x,v)=M\_k(x)+Q(x)v with v=hσ Lw; its
-fixed geometry, Jacobian and inverse are smooth with uniformly bounded
-derivatives in a compact extension. Let E denote the displacement from
-this comparison point to the exact advanced position. On a local base
-radius c s rescale coordinate by s and time by σ/s² (so τ=hσ/s²≤C h/δ²).
-Rescaled z derivatives and first three spatial derivatives of the phase
-field are bounded by polynomials in actual \textbar w\textbar,
-uniformly; the rescaled spatial component carries an extra factor s (its
-physical speed σ divided by s, then scaled by s²/σ). The differentiated
-ODE integral equation through order two in initial variables thus gives
-rescaled x-component remainder O(sτ²) polynomial for
-\textbar w\textbar≤2R because τ poly(R)=o(1); initial latent projection
-is a smooth partial isometry in the branch base and its derivatives are
-bounded. Scaling back twice (physical s and τ time substitution) gives\\
-\textbar D\_x\^{}j D\_w\^{}l E\textbar≤C h²σ² s\^{}(-2-j)
-poly(1+\textbar w\textbar), j+l≤2.\\
-This same local estimate follows by differentiating x(h)−x(0)−h xdot(0)
-twice: variational equations up to second derivative have bounded
-rescaled coefficients, and the first three derivatives of the rescaled
-x-component retain factor s. At fixed v, derivative of
-w=(hσ)\textsuperscript{-1L}-1v in x costs O(\textbar w\textbar/s\^{}j)
-through order 2, while each v derivative costs 1/(hσ). Hence replace
-each D\_w by (hσ)\^{}-1 D\_v in bound. Extend E by smooth cutoff in
-\textbar w\textbar/R equal one up to R and zero by 2R, using the collar
-extension of A\_R, and by zero outside spatial branch base and outside
-the fixed tube. Across s=0 displacement vanishes (h²σ²/s²=O(h²s²/δ⁴)),
-so no boundary distribution in first derivative, as on truncated
-s\textgreater η domains followed by η→0. In ambient variables global
-Lipschitz seminorm is at most C{[}h/δ²+h²/δ³{]} poly(R)=o(1) (uniform
-away and inside cap). Thus id+E is a globally injective bi-Lipschitz
-perturbation of identity with determinant positive; on actual open tube
-all derivatives smooth. Second ambient derivatives satisfy
-\textbar D²E\textbar≤C s\^{}-2 poly(1+\textbar w\textbar) by the vv
-estimate and remaining factors hσ/s=o(1). The straight tube law has
-ambient density ν(x)Φ\_R(w)/{[}(hσ)\^{}6 det L J(x,v){]} with leading
-ambient score S₀=Q(hσ)\^{}-1 L\^{}-T ∇logΦ\_R(w). Fixed-chart score
-minus S₀ is O(s\^{}-2
-poly(1+\textbar w\textbar)(1+\textbar∇logΦ\_R\textbar)): branch base log
-derivative of size s\^{}-2, cap and coordinate derivative cost at most
-s\^{}-1, normal-to-tangent chart correction O(\textbar v\textbar), and
-Jacobian uniformly smooth. For advanced p, score transforms to
-(I+DE)\^{}-T(S−∇logdet(I+DE)); the D²E bound and DE·S₀ yield the same
-error size. All formulas apply to weak √p∈H¹ by zero latent extension
-(finite cutoff Fisher), and cutoff of s\textless η whose error vanishes
-exponentially as η→0; pushforward chain rule on compact truncated
-domains and energy integrability justify full extension. Thus scaled
-kinetic differs upward from leading (1/8)∫νσ\^{}-2
-E\textbar L\^{}-T∇logΦ\_R\textbar² by at most\\
-C h∫ν/(σ s²)+C h²∫ν/s⁴=O(h).\\
-These integrals are uniformly finite by exp(−1/s), cap inverse
-≤C(1+(δ/s)\^{}2), bounded δ, and polynomial master score moments.
-Potential at T+E expands normally by uniform smoothness: E=O(h²σ²/s²)
-weighted by latent polynomial, leading shift O(hσ\textbar w\textbar),
-giving error after division by h² of O(h∫ν/s²)=O(h); the E² error
-smaller by hσ/s²=o(1). Therefore scaled potential upper is the leading
-½∫νσ² E{[}wᵀ LᵀH\_N L w{]}+O(h). Choose A₀ large so Gaussian cutoff
-changes these two integrals by O(h). For σ=1 their sum gives g\_k, and
-capped region changes it by ≤C∫\_\{s\textless2δ\}ν(1+σ\^{}-2)=O(h), from
-exp(−1/s)≤exp(−1/(4δ))exp(−1/(2s)) and c₀\textless1/4. This completes
-sharp upper for each branch without disturbing any spatial marginal.
-
-\subsection{Mixture, spin, and
-conclusion}\label{mixture-spin-and-conclusion}
-
-Mix two branch probabilities with weights 1/2 and apply all permutations
-equally; potential is linear, and kinetic written as Fisher is convex,
-so upper bound for the mixture is C+h²Z+O(h³). After advanced flows all
-coordinates stay strictly in their own component domains, and every
-configuration uses three distinct components; thus pure fermionic
-representation is simple. Take symmetric spatial square root, multiply
-by locally constant sign of ordering the component labels (antisymmetric
-under coordinate permutation) and a constant all-up spin state.
-Interfaces where labels change are a positive distance from physical
-component closures, so the sign multiplier can be extended with bounded
-gradient away from support; kinetic and spatial law unchanged. The lower
-and upper imply Fε=C+√ε Z+O(ε\^{}\{3/4\}) for this actual smooth
-three-electron Coulomb family with no Monge optimizer. No universally
-quantitative rate, necessity of a secondary dual, rate optimality or new
-nonattainment geometry is claimed.
-
+\begin{thebibliography}{9}
+\bibitem{openai} OpenAI. \emph{A counterexample to the Monge ansatz for the three-marginal Coulomb cost}. September 25, 2026.
+\href{https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/A-counterexample-to-the-Monge-ansatz-for-the-three-marginal-Coulomb-cost-September-25-2026/paper.pdf}{Official pinned preprint} (journal status not asserted).
+\end{thebibliography}
 \end{document}

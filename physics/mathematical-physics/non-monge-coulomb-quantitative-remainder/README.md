@@ -9,3 +9,5 @@ For an explicit smooth compactly supported three-electron density family in thre
 The classical construction and original Monge nonattainment result are due to [OpenAI, September 25, 2026](https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/A-counterexample-to-the-Monge-ansatz-for-the-three-marginal-Coulomb-cost-September-25-2026/paper.pdf), Lemma 3.1 and Proposition 4.1. The [general zero-point coefficient paper](https://doi.org/10.5281/zenodo.25312925) is a separate result and DOI; this quantitative supplement has no DOI yet.
 
 The Lean attachment verifies the finite branch-mass contradiction under the stated exact mass hypotheses, not the contact geometry or quantitative analytic remainder.
+
+Build the native AMS LaTeX source with `pdflatex proof.tex` twice (standard TeX Live with Latin Modern and microtype).
