@@ -46,3 +46,7 @@ Public research and supporting materials, organized by discipline.
 - [Thermodynamics of Hard-Core Dipoles in an Applied Field: A Local Bulk Law and the Nonlocal Shape Term](physics/statistical-mechanics/mobile-dipole-thermodynamics/) · December 17, 2026
 - [From Random Dielectrics to the Thermal Casimir Force](physics/statistical-mechanics/thermal-casimir-random-dielectrics/) · December 17, 2026
 - [An Open Set of Strictly Positive Pair Correlations with No Pair Gibbs Realization](physics/statistical-mechanics/pair-correlation-nonrealizability/) · December 17, 2026
+
+### Mathematical physics
+
+- [Exact zero-point coefficient for the three-dimensional Coulomb Levy–Lieb functional](physics/mathematical-physics/coulomb-levy-lieb-zero-point-coefficient/) · December 17, 2026
