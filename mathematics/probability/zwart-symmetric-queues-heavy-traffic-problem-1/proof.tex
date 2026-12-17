@@ -1,0 +1,108 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The heavy-traffic process limit for symmetric queues with finite service variance},pdfauthor={Felix Dongting Fei}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf1}
+\title[Symmetric queues in heavy traffic]{The heavy-traffic process limit for symmetric queues with finite service variance}
+\author{Felix Dongting Fei}
+\date{December 17, 2026}
+\begin{document}
+\begin{abstract}
+We prove the finite-variance process limit posed in Zwart's Problem 1 for the empty-start symmetric \(M/G/1\) queue. The limit is reflected Brownian motion for every symmetric positional discipline and every real heavy-traffic drift. We establish uniform state-space collapse using stationary residuals, a dyadic bound at arrivals of sufficiently large jobs, and regeneration at an empty epoch. No second moment of an equilibrium residual lifetime is required.
+\end{abstract}
+\maketitle
+
+\section{Model and statement}
+When \(n\ge1\) jobs are present, position \(i\) receives service at rate \(\gamma(n,i)\ge0\), with \(\sum_{i=1}^n\gamma(n,i)=1\). An independent arrival chooses position \(i\) with probability \(\gamma(n+1,i)\), shifting all subsequent positions up by one. A departure shifts the positions after it down by one. This is Zwart's convention \cite[\S1]{zwart}. Arrivals are Poisson; service requirements are independent of arrivals and positional randomizers and are identically distributed as \(S\). All processes below use right-continuous versions.
+
+The question in \cite[\S2, Problem 1]{zwart} asks for a functional limit. The one-time laws from empty are already discipline-independent \cite{fz}; that fact does not give tightness or determine the joint laws. Zwart \cite[\S3]{zwart} also records process-limit precedents for processor sharing and LCFS \cite{lsz,limic} and identifies state-space collapse as a possible route for general \(\gamma\). We prove the collapse without assuming further service moments or discipline-specific regularity.
+
+\begin{theorem}
+Let \(0<m=\E S<\infty\), \(\E S^2<\infty\), and \(e=\E S^2/(2m)\). Start empty. Suppose the arrival rates satisfy \(r(1-\lambda_r m)\to\beta\in\mathbb R\). For queue length \(Q_r\) and total unfinished work \(W_r\), and each \(T>0\),
+\[
+ r^{-1}\sup_{0\le t\le Tr^2}|W_r(t)-eQ_r(t)|\ \xrightarrow{\Prob}\ 0.
+\]
+Consequently \(Q_r(r^2\cdot)/r\) converges in distribution in the local Skorokhod \(J_1\) topology to reflected Brownian motion started at zero, with drift \(-\beta/e\) and variance rate \(2/e\).
+\end{theorem}
+
+We may assume \(S>0\) almost surely. With immediate deletion of zero-size jobs their arrival changes neither the ordered positive jobs nor their service after that instant. Thinning to positive jobs multiplies the arrival rate by \(p=\Prob(S>0)\), replaces \(S\) by \(S\mid S>0\), and leaves \(\lambda_r m\), \(e\), and the limiting workload variance rate \(\E S^2/m\) unchanged. Simultaneous departures, if present, are downward changes and do not affect the bounds below.
+
+\section{Stationary reference system}
+Fix \(\beta_0>0\) and use reference rates \(\bar\lambda_r=(1-\beta_0/r)/m\) for large \(r\). In this section the queue is stationary at the reference rates. Kelly's equilibrium formula \cite[\S3.3, Theorem 3.10 and (3.19)]{kelly} gives
+\[
+ \Prob(Q\ge k)=(\bar\lambda_rm)^k.
+\]
+Conditional on \(Q=n\), the \(R_i\) are i.i.d. with density \(m^{-1}\Prob(S>x)\) for \(x\ge0\). Here \(R_i\) are remaining service requirements and \(W=\sum_i R_i\). The residual law follows by integrating the equilibrium joint age and full-size measure \(du\,dF(s)/m\) on \(0\le u<s\) with residual \(s-u\). In particular \(\E R=e\), and no second moment of \(R\) is asserted. We use a stationary initial state independent of the future Poisson process and marks.
+
+The workload is the one-sided reflection of its initial value plus the compound Poisson input minus elapsed time. The compound Poisson functional central limit theorem under \(\E S^2<\infty\) and continuity of reflection give tightness with continuous subsequential limits on the diffusion scale. Indeed the geometric limit and independent random-sum law of large numbers give \(W(0)/r\Rightarrow e\,\mathrm{Exp}(\beta_0)\), where the exponential is parameterized by rate. Thus the workload maximum is \(O_{\Prob}(r)\), and its oscillation over physical time windows of size \(O(r)\) on a \(Tr^2\) horizon is \(o_{\Prob}(r)\). Here \(O_{\Prob}\) denotes boundedness in probability after division by the indicated scale.
+
+\subsection{Maximal queue length}
+On a physical mesh of step \(r\), there are \(O_T(r)\) points up to the first mesh point after \(Tr^2\). Conditional on \(Q=n\), truncating \(R\) at a fixed level with truncated mean at least \(3e/4\) and applying a bounded-variable lower-tail bound gives
+\[
+ \Prob(W<en/2\mid Q=n)\le \exp(-cn).
+\]
+A union bound excludes violations with \(Q\ge r\) at every mesh point, with probability tending to one. The workload maximum bounds the queue length at those points by \(O_{\Prob}(r)\). Between mesh points its increase is at most the arrival count; Chernoff's bound and a union bound over the mesh make the largest such count \(O_{\Prob}(r)\). Thus \(\sup_{0\le t\le Tr^2}Q(t)=O_{\Prob}(r)\).
+
+\subsection{Uniform control of large residuals}
+Fix \(a\in(0,1)\) and \(b_r=r^a\). We prove
+\[
+ r^{-1}\sup_{t\le Tr^2}\sum_i R_i(t)\ind_{\{R_i(t)>b_r\}}
+ \xrightarrow{\Prob}0.
+ \tag{1}
+\]
+We may restrict to \(\sup Q\le Mr\) and then send \(M\) to infinity. With probability tending to one no residual exceeds \(r\) during the horizon: the initial probability is at most \(\E Q\,\Prob(R>r)=o(1)\) since \(\E R<\infty\), and the expected number of arrivals of size \(>r\) is \(O(r^2)\Prob(S>r)=o(1)\).
+
+Set \(K_j=r2^{-j}\), \(1\le j\le J_r\), ending with the first \(K_{J_r}\le b_r\). Let \(N_j(t)\) count the residuals \(>K_j\), \(p_j=\Prob(R>K_j)\), and \(\mu_j=Mrp_j\). A residual is nonincreasing until its job departs, even when the position changes. Thus \(N_j\) can increase only at arrivals with \(S>K_j\), by at most one. On the queue cap it suffices to bound the initial and prearrival counts. For any deterministic time, if \(Q\le Mr\) the conditional count is dominated by a binomial with \(\lfloor Mr\rfloor\) trials and probability \(p_j\). For every \(\eta>0\) the exponential Markov bound at \(s=\log(3/2)\) yields
+\[
+ \Prob(N_j>2\mu_j+\eta2^{j/2},\ Q\le Mr)
+ \le \exp(-s\eta2^{j/2}).
+\]
+By the predictable Poisson compensator, the probability of a prearrival violation at some eligible arrival is at most this bound times \(\bar\lambda_rTr^2\Prob(S>K_j)\): the arriving service size is independent of the prearrival state. The deterministic-time bound applies inside the compensator by stationarity. No independence among the prearrival states is needed.
+
+The last multiplier is at most \(C_T2^{2j}\), by \(\E S^2<\infty\). The sum of these bounds, including the initial observation, over \(j>J\) tends to zero as \(J\to\infty\) uniformly in \(r\). For each fixed \(j\le J\), with high probability \(N_j\) is zero throughout: initially \(\E Q\,p_j=o(1)\) and the expected number of eligible arrivals is \(o(1)\) because \(K_j\) is a fixed positive fraction of \(r\).
+
+Discarding those exceptional events and residuals larger than \(r\), the contribution from (1) is bounded by \(\sum_j 2K_jN_j\), by assigning positive sizes to disjoint bins \((K_j,2K_j]\). For \(j>J\) insert the bound \(N_j\le2\mu_j+\eta2^{j/2}+1\). After division by \(r\), the mean contribution is at most
+\[
+ C M\sum_j K_jp_j
+ \le C'M\,\E[R\,\ind_{\{R>K_{J_r}\}}]=o(1),
+\]
+using the geometric sum over thresholds below a given \(R\). The other two contributions are bounded by \(C\eta\) and \(C2^{-J}\). Given a target magnitude and failure probability, first choose \(\eta\) small, then \(J\) large, then \(r\) large. Removing the queue cap using tightness proves (1).
+
+\subsection{Uniform state-space collapse}
+Use mesh step \(\delta r\) for fixed \(\delta>0\) and write \(e_r=\E(R\wedge b_r)\to e\). Truncated residuals have variance at most \(e b_r\). At a mesh time, condition on \(Q=n\le Mr\). Bernstein's inequality gives
+\[
+ \Prob\bigl(|\textstyle\sum_{i=1}^n(R_i\wedge b_r)-ne_r|>\eta r\mid Q=n\bigr)
+ \le2\exp(-c_{\eta,M}r/b_r).
+\]
+Sum this over the \(O_{T,\delta}(r)\) mesh points. By (1), the tight queue cap, and \(e_r\to e\), the largest mesh discrepancy \(|W-eQ|/r\) tends to zero in probability. For successive mesh times \(t_-,t_+\) and \(t\in[t_-,t_+]\), use
+\[
+ Q(t_+)-A(t,t_+]\le Q(t)\le Q(t_-)+A(t_-,t],
+\]
+where \(A(u,v]\) is the arrival count on \((u,v]\). The maximum workload oscillation divided by \(r\) tends to zero, and the maximum mesh arrival count divided by \(r\) is at most \(C\delta+o_{\Prob}(1)\) by Poisson concentration. This also controls the interval ending at the first mesh point beyond the horizon, by working on a slightly longer fixed horizon. Letting \(\delta\downarrow0\) gives stationary uniform collapse.
+
+\section{Regeneration and the original rates}
+For the stationary reference system, let \(\tau\) be the first zero of the workload. For every fixed \(T_0>0\), \(\liminf_r\Prob(\tau\le T_0r^2)>0\). Indeed the initial workload divided by \(r\) converges to a finite exponential multiple, and the independent future \emph{unreflected} net input at \(T_0r^2\), divided by \(r\), converges to a nondegenerate Gaussian. With probability bounded away from zero their sum is negative. This forces an earlier zero since, before \(\tau\), the workload follows the unreflected path, which has no negative jumps. At \(\tau\) the system is empty. The strong Markov property for the future marked Poisson process then bounds the reference empty-start collapse failure probability on horizon \(Tr^2\), multiplied by \(\Prob(\tau\le T_0r^2)\), by stationary collapse failure on horizon \((T+T_0)r^2\). Hence the reference empty-start failure probability tends to zero.
+
+To transfer to \(\lambda_r\), on the deterministic time interval of length \(L_r=Tr^2\) change only the intensity of the Poisson arrivals; keep independent service and insertion marks unchanged. Relative to the reference empty-start marked law the likelihood is
+\[
+\begin{aligned}
+ D_r&=\exp\bigl((\bar\lambda_r-\lambda_r)L_r\bigr)
+       (\lambda_r/\bar\lambda_r)^{A(0,L_r]},\\
+ \E_{\bar\lambda_r}D_r^2
+   &=\exp\bigl(L_r(\lambda_r-\bar\lambda_r)^2/\bar\lambda_r\bigr)
+   =O_T(1).
+\end{aligned}
+\]
+Thus by Cauchy--Schwarz any collapse failure probability tending to zero under the reference also tends to zero under the actual rates. Finally the original empty-start workload divided by \(r\) at times \(r^2t\) converges by the compound Poisson functional limit and reflection to reflected Brownian motion with drift \(-\beta\) and variance rate \(\E S^2/m\). Divide by \(e\) and use uniform collapse on each compact time interval. This gives the theorem.
+
+\begin{thebibliography}{9}
+\bibitem{fz} B. Fralix and B. Zwart, Time-dependent properties of symmetric queues, \emph{Queueing Systems} \textbf{67} (2011), 33--45. \href{https://doi.org/10.1007/s11134-010-9202-1}{DOI}.
+\bibitem{kelly} F. P. Kelly, \emph{Reversibility and Stochastic Networks}, Wiley, 1979. \href{https://www.statslab.cam.ac.uk/~fpk1/BOOKS/book/ch3.pdf#page=22}{Chapter 3}.
+\bibitem{lsz} A. Lambert, F. Simatos and B. Zwart, Scaling limits via excursion theory: interplay between Crump--Mode--Jagers branching processes and processor-sharing queues, \emph{Ann. Appl. Probab.} \textbf{23} (2013), 2357--2381.
+\bibitem{limic} V. Limic, A LIFO queue in heavy traffic, \emph{Ann. Appl. Probab.} \textbf{11} (2001), 301--331.
+\bibitem{zwart} B. Zwart, Conjectures on symmetric queues in heavy traffic, \emph{Queueing Systems} \textbf{100} (2022), 369--371. \href{https://doi.org/10.1007/s11134-022-09746-x}{DOI}; \href{https://arxiv.org/html/2202.02366v1#S2}{arXiv:2202.02366v1, \S2}.
+\end{thebibliography}
+\end{document}
