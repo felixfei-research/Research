@@ -55,3 +55,5 @@ Public research and supporting materials, organized by discipline.
 - [Quantitative remainder on genuinely non-Monge three-electron Coulomb data](physics/mathematical-physics/non-monge-coulomb-quantitative-remainder/) · December 17, 2026
 - [The next coefficient for a smooth nodal three-dimensional Coulomb density](physics/mathematical-physics/coulomb-zero-point-nodal-remainder-counterexample/) · December 17, 2026 · version 3
 - [An additive ε^(2/3) correction for radial support gaps in the two-electron Coulomb problem](physics/mathematical-physics/coulomb-radial-support-gap-correction/) · December 17, 2026
+- [Critical Wannier localization at full density and sparse topological obstructions](physics/mathematical-physics/critical-wannier-localization/) · December 17, 2026
+
