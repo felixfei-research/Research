@@ -1,0 +1,160 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Joint bulk limits and folding for polynomials of Wigner matrices},pdfauthor={Felix Dongting Fei}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\Sine}{\mathrm{Sine}}
+\title[Joint bulk limits for Wigner polynomials]{Joint bulk limits and folding for polynomials of Wigner matrices}
+\author{Felix Dongting Fei}
+\date{December 17, 2026}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+We establish joint asymptotic independence of the microscopic spectra at finitely many separated regular bulk energies of a noncomposite Wigner polynomial. For a real skew-adjoint generator evaluated on real inputs, the same conclusion holds at positive energies with unitary sine statistics, and negative energies are exact reflections. Applying the centralizer theorem of Bergman gives the generic bulk law for composite polynomials in the original Wigner model: independent rescaled branches in the usual cases, and twice-weighted atoms in the real skew case.
+\end{abstract}
+\maketitle
+\section{Model and results}
+Use the model of Guionnet, Huang and Wang (GHW) \cite[Def.~1.1]{ghw}. The inputs are a fixed finite family of independent Wigner matrices with independent upper-triangular entries, centered, with off-diagonal variance \(N^{-1}\), uniformly bounded diagonal scaled variances and bounded moments of every order for scaled entries. The real model has symmetric matrices and real coefficients for the output polynomial; the complex model has Hermitian matrices with zero off-diagonal unconjugated second moment and permits complex coefficients. Adjoint on the free algebra conjugates coefficients and reverses words. We use the density \(\rho_q\) of \(q\) at the free semicircular family and normalize a microscopic point at \(E\) by \(N\pi\rho_q(E)(\lambda-E)\), so that \(\Sine_\beta\) has intensity \(1/\pi\).
+
+GHW prove a single-energy law for noncomposite self-adjoint polynomials; composite statistics by superposing fibers are proposed in their introduction, and Remark 1.3 explicitly distinguishes this from an independence proof. We use their local-law and loop-equation machinery and Bourgade--Huang's (BH) single-process characterization \cite{bh}. The independent-entry pure-skew sine law is older \cite{ss}; it does not apply to dependent entries of nonlinear Wigner polynomials.
+
+\begin{theorem}\label{thm:joint}
+Let \(q=q^*\) be nonconstant and noncomposite over \(\mathbb C\).
+\begin{enumerate}
+\item In the ordinary real or complex model for \(q\), at every finite list of distinct fixed regular bulk energies the normalized processes converge jointly to independent \(\Sine_\beta\), with \(\beta=1\) and \(2\), respectively.
+\item For real Wigner inputs and \(q=i r\) with \(r\) real and \(r^*=-r\), take a finite list of distinct fixed positive regular bulk centers, also regular at their negatives. Their normalized processes converge jointly to independent \(\Sine_2\). The negative-center processes are the corresponding reflections, not additional independent copies.
+\end{enumerate}
+Here regular excludes the finite exceptional list for the single-polynomial stability and local laws, \(q(0)\), and, in the second case, zero and the negatives of the exceptional points.
+\end{theorem}
+
+\begin{theorem}\label{thm:all}
+For every nonconstant output polynomial \(p=p^*\) in the original GHW model, the generic fixed bulk limit is as follows. Write \(p=H(q)\) with a noncomposite inner generator as constructed in Section~\ref{sec:comp}. Outside a finite set of target values, all real preimages are simple and either regular bulk or exterior for \(q\). In the ordinary case retain all regular bulk preimages \(E_a\), put \(c_a=\rho_q(E_a)/|H'(E_a)|\) and \(\rho_p(e)=\sum_a c_a\). The limit in the \(p\)-coordinates \(N\pi\rho_p(e)(\lambda-e)\) is the union of independent images of \(\Sine_\beta\) under
+\[
+ x\longmapsto \frac{H'(E_a)\rho_p(e)}{\rho_q(E_a)}x.
+\]
+In the real skew case \(H\) is even; retain only positive regular bulk preimages, use \(\rho_p(e)=2\sum_a c_a\), and use the same map with independent \(\Sine_2\) processes, placing multiplicity two at each mapped atom.
+\end{theorem}
+All assertions concern fixed separated centers only. They do not address edges, merging preimages, or the folded zero fiber.
+
+\section{Two-point stability away from the diagonal}\label{sec:stability}
+Let \(K_0-zJ-\sum_r K_r x_r\) be the minimal self-adjoint pencil of \(q\), \(J=e_1e_1^*\), and set \(\mathcal S[T]=\sum_rK_rTK_r\). At a regular bulk energy \(E\) denote a boundary value of the Dyson solution by \(M_E\), with either sign, and write \(Q_E=|\Im M_E|>0\). The regularity, Dyson equation and irreducibility for the family \((M_EK_r)_r\) are those of \cite[Lems.~3.6, 3.9 and Prop.~3.12]{ghw}. In particular \(Q_E=M_E\mathcal S[Q_E]M_E^*\).
+
+We show that \(I-M_E\mathcal S[\cdot] M_F^*\) is invertible for \(E\ne F\) for every sign pair. Set \(A_r=Q_E^{-1/2}M_EK_rQ_E^{1/2}\), and define \(B_r\) at \(F\) identically. The maps with Kraus families \(A_r,B_r\) are unital. Their duals have invariant density matrices by finite-dimensional compactness and averaging, and these densities are faithful: the kernel of a dual-invariant positive matrix is invariant under every Kraus matrix, so irreducibility excludes a nonzero kernel.
+
+If the cross map fixes \(T\ne0\), consider a matrix \(P\) whose only nonzero block is upper-right \(T\). It is fixed under the unital block map \(\Phi\) with \(C_r=\mathrm{diag}(A_r,B_r)\). Its Schwarz defects at \(P\) and \(P^*\) are positive and have trace zero against the faithful invariant block density. The defects vanish; for example
+\[
+ \Phi(P^*P)-P^*P
+    =\sum_r(PC_r^*-C_r^*P)^*(PC_r^*-C_r^*P).
+\]
+The defect for \(P^*\) gives \(A_rT=TB_r\). Kernel and range invariance and irreducibility make \(T\) invertible. Undoing the \(Q\) conjugations gives an invertible \(X\) with \(M_EK_rX=XM_FK_r\). With \(Y=M_E^{-1}XM_F\) one has \(K_rX=YK_r\), \(M_EY=XM_F\), hence \(\mathcal S[M_E]X=Y\mathcal S[M_F]\). The Dyson equations then give \((K_0-EJ)X=Y(K_0-FJ)\).
+
+This strictly identifies the pencils normalized at their constant terms; \cite[Lem.~3.10]{ghw} implies that for generic tuples \(Z\) of \(n\)-square matrices,
+\[
+ \det\left(\frac{q(Z)-E}{q(0)-E}\right)
+   =\det\left(\frac{q(Z)-F}{q(0)-F}\right).
+\]
+Replace \(Z\) by \(tZ\). If \(D=\deg q\), its degree \(D\) homogeneous part has an invertible generic evaluation for every sufficiently large \(n\), by \cite[Lem.~2.4]{volcic}. Comparing coefficients of \(t^{Dn}\) for odd such \(n\) gives \(E=F\), a contradiction. The boundary adjoint is the opposite sign, so replacing \(M_F\) by its adjoint covers \(I-M_E\mathcal S[\cdot]M_F\) as well. The inverses stay bounded in small fixed disjoint rectangles by boundary continuity. We use no bound uniform in \(|E-F|\downarrow0\).
+
+\section{Cross-window overlaps and mixed loop equations}\label{sec:loop}
+We detail which estimates from GHW are used, and how their application changes when the centers differ. Write \(R(z)\) for the generalized pencil resolvent, \(v_l\) for its lifted eigenvectors, and \(Q_{ll'}\) for their internal overlap matrices, in the notation of \cite[\S\S4--6]{ghw}. Fixed internal matrices act tensored with \(I_N\); \(\Tr\) denotes an unnormalized trace. Write \(\prec\) for stochastic domination and \(\xi>0\) for an arbitrarily small exponent in such estimates. Set \(\eta=N^{-3/5}\), and \(I_E=\{l:|\lambda_l-E|\le\eta\}\).
+
+\subsection{Overlaps at two distinct centers}
+Apply the single-resolvent local law at each of \(z_1,z_2\) before the two-point expansion. In \cite[(4.7), (4.18), Lems.~4.5--4.7 and App.~A.1--A.5]{ghw}, the deterministic main term for an insertion \(A\) is the inverse stability operator applied to \(M_1AM_2\). The switched cumulant terms are organized by matrix-entry indices, not by equality of the real parts. Every entry local law is for one resolvent, each Ward bound uses its own imaginary part, and the remaining estimates use the minimum of their absolute imaginary parts. Thus (4.18) retains its error \(O_\prec((N\eta^2)^{-1})\) in each sign choice; its inverse is now bounded by Section~\ref{sec:stability}, with no same-center projection. Expanding the imaginary parts as four sign choices gives \(N^{-1}\Tr(\Im R_1 A\Im R_2 A^*)=O_\prec(1+(N\eta^2)^{-1})\) for upper signs.
+
+For the expectation use the centered trace equation of \cite[Prop.~4.3]{ghw}, with a fixed dual test after inversion of transposed stability. For clarity its errors in the separated case are:
+\[
+\begin{array}{c|l}
+\text{term} & \text{size up to }N^\xi\\ \hline
+\text{three uncentered remainders in (4.7)}
+ & (N\eta)^{-1}+(N^2\eta^3)^{-1}\\
+\text{centered diagonal covariance}&(N\eta)^{-1}\\
+\text{higher cumulants, Prop.~A.5(b)}&(N\eta^{3/2})^{-1}\\
+\text{real covariance pairing}&
+ (N\eta^{3/2})^{-1}+(N^{3/2}\eta^{5/2})^{-1}.
+\end{array}
+\]
+The real covariance bound pairs Hilbert--Schmidt factors using the four-sign bound; all other errors are per-resolvent Ward or product estimates (App.~A.6 requires no regularity of the fixed insertions). At \(\eta=N^{-3/5}\) these are bounded up to \(N^\xi\). The moment and Schur polynomial tail bounds turn high-probability bounds into expectation bounds by taking a sufficiently high probability power. Thus, for each deterministic internal matrix \(A\) of bounded norm,
+\[
+ \E\,N^{-1}\Tr(\Im R_1 A\Im R_2 A^*)\le C_\xi N^\xi
+ \qquad (z_1=E+i\eta,\ z_2=F+i\eta).
+\]
+The Schur spectral expansion of each imaginary part has the positive terms \(\eta v_l v_l^*/((\lambda_l-E)^2+\eta^2)\). Retain the terms in the respective windows, and sum over matrix-unit \(A\). This yields
+\begin{equation}
+ \E D_{EF}\le C_\xi N^{-1/5+\xi},
+ \qquad D_{EF}=\sum_{l\in I_E,\ l'\in I_F}\|Q_{ll'}\|_\HS^2 .
+ \label{eq:cross}
+\end{equation}
+
+\subsection{The mixed microscopic hierarchy}
+Use the microscopic centered variables \(s_j=s_{a(j),N}(w_j)\) of \cite[\S6.1]{ghw}, where \(a(j)\) records the center of that resolvent. On the intersection of the individual Lemma~6.5 events, the per-resolvent and finite-rank replacement bounds hold simultaneously; the complement has probability \(O(N^{-L})\) for arbitrarily large \(L\). In the cumulant differentiation of \cite[(6.4), \S\S6.2, 6.6]{ghw}, a derivative on \(s_j\) uses its own resolvent and its own scale \(q_{a(j)}\) in the coefficient of \(P_{1j}\). Neither the row estimates, the entrywise derivatives on the replacement domain, nor centering require a common real part. This gives the same fixed-degree remainder \(O(N^{-1/2+\varepsilon})\) for (6.4), with the labels retained. The one-resolvent \(F,T\) terms and same-label \(P\) approximation use Lemma~6.7 and Proposition~6.9 as in the original argument. The fixed extra factors at other labels are bounded by \(N^{O(\xi)}\) on the simultaneous event.
+
+For a distinct label, the spectral expansion (6.7) bounds \(P_{1j}\), apart from \(O(N^{-1+\xi})\), by a constant times
+\begin{equation}
+ N^{-3}\sum_{l,l'}
+  \frac{\|Q_{ll'}\|_\HS^2}{|\lambda_l-z_1|\,|\lambda_{l'}-z_j|^2}.
+ \label{eq:pair}
+\end{equation}
+Here \(z_i\) are now microscopic. For both indices in the corresponding mesoscopic windows the microscopic inverse denominators give a bound \(C D_{EF}\). If \(l\) is outside the first window, use the uniform square-overlap row/column sums of Lemma~5.4 and the trace bound of Lemma~6.5 to bound this part by \(C N^{-3}\eta^{-1}\sum_{l'}|\lambda_{l'}-z_j|^{-2}=O(N^{-2/5+\xi})\). If \(l'\) is outside the second, the analogous bound is \(C N^{-3}\eta^{-2}\sum_l|\lambda_l-z_1|^{-1}=O(N^{-4/5+\xi})\). Thus all cross collisions vanish in expectation by \eqref{eq:cross}, also against any fixed product of other microscopic factors by choosing the domination powers small enough. Event complements are handled by the polynomial bounds of \cite[Prop.~6.1]{ghw}. This proves the mixed hierarchy: the usual single-label loop residual, with collisions only within that label, has vanishing expected product with every monomial in the other labels.
+
+\section{Real skew generators}\label{sec:skew}
+Write \(q=i r\) with \(r\) real and skew-adjoint. The deterministic algebraic results of \cite[\S\S2--3]{ghw} depend on the complex Hermitian pencil, not the random-entry class. Erd\H{o}s--Kr\"uger--Nemish \cite[Thm.~5.1]{ekn} supply the single-resolvent law for complex-coefficient self-adjoint polynomials of centered Hermitian inputs under their stated stability hypotheses; shift the constant if needed for the normalized pencil. In the GHW diagonal-variance convention the correction in the diagonal Schur expectation of EKN (5.17) is \(O(N^{-1})\) and the off-diagonal variance/fluctuation-averaging bounds are unchanged. In \cite[\S4, (4.12)]{ghw}, the additional real-entry covariance is partial transpose in the spatial indices; it does not transpose or conjugate the internal Hermitian coefficients. The index sum and Hilbert--Schmidt isometry therefore continue to give the estimates of Section~\ref{sec:loop}. The appendix switches matrix-entry sites (and uses the individual Hermitian-resolvent Ward identities), and \S5 uses lifted Hermitian inner products, not a real eigenbasis. Thus same-window weak QUE, the cross bound \eqref{eq:cross}, and the finite simultaneous Lemma~6.5 events hold at the required \(E_a\) and \(-E_a\).
+
+\subsection{A full transpose identity}
+Use \(L(z)\) for the minimal pencil. The pencil \(L'(z)=-\overline{L(-\bar z)}\), where conjugation fixes the formal variables, is a minimal self-adjoint realization of the same \(q-z\) Schur complement. Indeed \(\bar q=-q\); conjugation and a sign preserve the minimal descriptor dimension. Choose a real constant shift \(c\ne0\), since \(q(0)=0\), and put
+\[
+ P=L(c;0),\quad A_r=P^{-1}K_r,\quad b=P^{-1}e_1
+\]
+with the analogous primed definitions. Minimality here is controllability and observability with the common output row \(e_1^*\), as in the minimal descriptor construction of GHW. The coefficient series agree for the inverse scalar corner of the two pencils. Therefore \(S(A_w b)=A'_w b'\) is well-defined on word vectors: an annihilated combination of \(A_w b\) gives a primed combination invisible to every output \(e_1^* A'_u\) by series equality, and hence zero. Controllability and the reverse argument show \(S\) is invertible, \(A'_rS=SA_r,\ Sb=b'\), and \(e_1^*S=e_1^*\).
+
+Now \(P A_r=A_r^*P\), and similarly for \(P'\). Thus \(D=S^*P'S-P\) intertwines \(A_r\) with \(A_r^*\), and \(Db=S^*e_1-e_1=0\). Controllability gives \(D=0\). Also \(S^*JS=J\), so \(L'(z)=S^{-*}L(z)S^{-1}\) identically. In actual real-symmetric matrices, with \(S\otimes I_N\) implicit, inversion and the identity \(R(\bar z)=R(z)^*\) give the exact full transpose relation and its derivative:
+\begin{equation}
+ R(z)^T=-S R(-z)S^*,\qquad
+ (R(z)JR(z))^T=S R(-z)J R(-z)S^* .
+ \label{eq:transpose}
+\end{equation}
+The first transpose acts on both internal and spatial indices. The derivative sign in the second identity follows from the argument \(-z\).
+
+\subsection{The real contraction splits into two different terms}
+Keep the two covariance derivatives \(\partial_{ab}+\partial_{ba}\) of the real variable in GHW \S6.6; do not combine them via real symmetry of \(R\). The derivative on \(R_1\) gives the ordinary forward term \(\Tr\mathcal S[G_1]G_1\) and the term \(T=N^{-2}\sum_r\Tr(K_r R_1^\Gamma K_rR_1)\), with \(\Gamma\) the spatial partial transpose. The derivative on \(s_j\) gives \(P_{1j}^+\) with summands
+\[
+ \frac{\Tr(K_rR_1^{ab})\,\Tr(K_r(R_jJR_j)^{ba})}
+      {N^3q_{a(j)}}
+\]
+and \(P_{1j}^-\) with the spatial block \((ab)\) instead of \((ba)\) in the second factor. Each occurs with coefficient one. Diagonal corrections and higher cumulants have the unchanged individual-resolvent bounds described above.
+
+To see what happens to the transpose terms, expand the internal traces in matrix units. The spatial trace then contains a factor \( (R_{\alpha\gamma})^T=(R^T)_{\gamma\alpha}\), or the corresponding derivative block. By \eqref{eq:transpose} it is a fixed linear combination of blocks from the resolvent at the negative argument (respectively its \(J\)-derivative). In the spectral expansion a trace of a product of two such spatial blocks multiplies two lifted inner products; hence its absolute coefficient is bounded by \(C\|Q_{ll'}\|_\HS^2\). For \(P^-\) this yields precisely the type \eqref{eq:pair}, with centers \(E_1,-E_j\). For \(T\) the prefactor is \(N^{-2}\) and there are two first-power denominators at \(E_1,-E_1\). Terms containing the bounded spectral remainder are \(o(1)\) using the single-resolvent Ward and absolute trace sums as in GHW Lemma~6.8. The constants depend only on the fixed internal \(K_r,S\).
+
+These reflected centers are distinct for positive test centers. For both indices in their windows \eqref{eq:cross} applies. Outside at least one window use Lemma~5.4 and the trace sums as for \eqref{eq:pair}; for \(T\), for example, the bound is \(C N^{-2}\eta^{-1}O_\prec(N^{1+\xi})=O_\prec(N^{-2/5+\xi})\). Consequently \(T\) and \(P^-\) vanish in the mixed hierarchy, and \(P^+\) vanishes across different positive labels. For a surviving forward collision at one center, the diagonal approximation and partial fractions of \cite[Prop.~6.9]{ghw} use \(K_r^*=K_r\) and \(Q_{ll'}^*=Q_{l'l}\), not realness. The forward coefficient \(\Tr(\mathcal S[Q_E]Q_E)>0\) is the same as on the quadratic term \(F\) of Lemma~6.7. Upon normalization the derivative term is absent and the forward collision has coefficient one: these are exactly the BH bulk coefficients \((2-\beta)/\beta,2/\beta\) at \(\beta=2\). This yields the mixed hierarchy at the positive centers with unitary, not orthogonal, symmetry.
+
+\section{Conditional identification and independence}\label{sec:ident}
+This argument applies to each of the hierarchies above. The solo approximate equations at a center give compact-uniform moments by \cite[Thm.~1.9, proof at (2.18)--(2.20)]{bh}, using the entire probability space since the GHW errors are absolute \(o(1)\). Finite tuples are tight in the holomorphic compact-open topology on \(\mathbb C\setminus\mathbb R\). Subsequence limits consist of particle-generated Nevanlinna functions by \cite[Lem.~2.1]{bh}; the pole measures give the point-process limits. Uniform higher moments and Cauchy derivative bounds pass the mixed identities to the limit, as well as the solo identities. By \cite[Prop.~3.3, (3.5)]{bh}, each limiting function at each fixed evaluation has sub-Gaussian tails. Reflection gives the lower as well as upper half-plane evaluations.
+
+Fix label \(a\), a loop residual \(R\) of that label as in BH (1.2), and a finite set of evaluated coordinates \(U\) of the other functions, taking their real and imaginary parts. The complex measure \(\nu(B)=\E[R\,{\bf1}_{\{U\in B\}}]\) is finite. Cauchy--Schwarz and the sub-Gaussian marginals imply \(\int e^{t|U|}\,d|\nu|<\infty\) for all finite \(t\), since there are finitely many coordinates. For every polynomial \(P\), \(\int P\,d\nu=0\) by the mixed identities; conjugate factors are supplied by Schwarz reflection. Its Fourier--Laplace transform is entire and all Taylor coefficients vanish. Fourier uniqueness gives \(\nu=0\). Taking finite subsets of a countable dense set of evaluations and using that they generate the Borel \(\sigma\)-field of the other holomorphic functions, we obtain \(\E[R\mid\text{other functions}]=0\).
+
+On one full-probability set this holds for every residual from a countable dense set of arguments. Conditional all-power sup moments over a countable compact exhaustion are finite there by the unconditional compact moment bounds and conditional expectation. Dominated continuity and Cauchy estimates therefore extend the residual identities to all test arguments, including coincident arguments defined by analytic continuation. The conditional law still consists of particle-generated functions and meets the moment assumption in \cite[Assump.~1.4]{bh}. The single-law theorem \cite[Thm.~1.5]{bh} makes its conditional pole process \(\Sine_\beta\) almost surely. In particular that pole process is independent of all the other functions, hence of their poles. Doing this for each label proves mutual independence. All subsequences have the same joint pole law, proving Theorem~\ref{thm:joint}.
+
+\section{Exhaustion by centralizers and the generic composite law}\label{sec:comp}
+For nonconstant \(p\), Bergman's centralizer theorem \cite[Thm.~5.3]{bergman} gives \(\mathcal C_{\mathbb C}(p)=\mathbb C[g]\); see also \cite[Lem.~3.1]{volcic}. Normalize \(g(0)=0\). This generator is noncomposite: if \(g=A(h)\) with \(\deg A\ge2\), then \(h\) commutes with \(p\in\mathbb C[g]\), so \(h=B(g)\). Multiplicativity of total degree contradicts \(0<\deg h<\deg g\). A scalar polynomial evaluated at \(g\) is injectively represented by the same degree argument. Every relevant involution fixing \(p\) acts bijectively on its centralizer (an anti-involution reverses two commuting factors) and sends \(g\) to another generator \(a g+b\). Affineness follows from invertibility as a polynomial substitution; preservation of the constant term gives \(b=0\).
+
+In the complex model use the adjoint \(g^*=a g\), \(|a|=1\). A phase change with phase divided by its conjugate equal to \(a\) gives a self-adjoint \(q\), and \(p=H(q)=p^*\) forces \(H\) to have real coefficients by injectivity. In the real model first use coefficient conjugation to make \(g\) real by a phase change. Now \(g^*=a g\) has \(a\in\{1,-1\}\) and the outer scalar polynomial has real coefficients. If \(a=1\) this is the ordinary real case. If \(a=-1\), self-adjointness forces the outer polynomial \(F\) in \(g\) to be even. Take \(q=i g\), \(H(t)=F(-it)\), real even; then Theorem~\ref{thm:joint}(2) applies at positive centers. This is an algebraic exhaustion, not an additional stochastic estimate.
+
+We spell out the generic exclusions. For each selected \(q\), its free spectral support \(J_q\) is compact and connected and its measure atomless by the results recalled in \cite[\S1]{ghw}. Their Prop.~3.8 gives the algebraic Dyson branch; the scalar boundary density is analytic algebraic away from finitely many real branch/pole points. On any interval inside \(J_q\) where that analytic boundary exists it cannot vanish identically: Stieltjes inversion with locally uniformly bounded analytic boundary values would give zero mass there. Its isolated zeros outside branch points are finite, being zeros of the nontrivial constant coefficient of its irreducible algebraic relation. Exclude these zeros, endpoints, and the finite exceptional energies of Theorem~\ref{thm:joint}, also their negatives in the skew case. Exclude all images of this finite list under \(H\) and the real critical values of \(H\). Each real preimage is now simple and either a regular bulk point or outside \(J_q\); generic bulk targets have at least one bulk preimage.
+
+For the exterior roots we use strong polynomial norm convergence, not just weak convergence of empirical measures. Under the GHW moment assumptions the independent Hermitian entry-pair arrays have the parameters of \cite[Thm.~3.29]{bvh}: the covariance-block parameter is \(O(N^{-1/2})\), the second-moment matrix differs from identity by \(O(N^{-1})\), and the maximal summand can be truncated at \(O(N^{-1/4})\) with probability tending to one, using a union bound and arbitrarily high entry moments. Their independent-array strong convergence therefore applies to these arrays with free semicircular limit. Polynomial approximation of an exterior cutoff on a common bounded spectral interval excludes eigenvalues in a small fixed neighborhood of each exterior root with probability tending to one.
+
+Finally \(H\) is proper on the real line, so all eigenvalues mapped to a shrinking interval at \(e\) are in neighborhoods of its real roots. The density pushforward gives the coefficients \(c_a\) of Theorem~\ref{thm:all}. On each regular branch the first-order Taylor map is uniform on compact microscopic windows, giving the signed dilation stated there. In the skew case complex conjugation pairs every nonzero eigenvalue of the pure imaginary Hermitian matrix exactly with its negative, including multiplicities. Because \(H\) is even, the two images agree as point measures already at finite \(N\); the independent positive-center processes are therefore superposed with double atoms, not with independent partners. At \(H(0)\) the centers meet and odd-size parity may force a zero; no result is asserted there. This proves Theorem~\ref{thm:all}.
+
+\begin{thebibliography}{9}
+\bibitem{bergman} G. M. Bergman, Centralizers in free associative algebras, \emph{Trans. Amer. Math. Soc.} \textbf{137} (1969), 327--344. \href{https://doi.org/10.1090/S0002-9947-1969-0236208-5}{DOI}.
+\bibitem{bh} P. Bourgade and J. Huang, Loop equations characterize random matrix statistics, \href{https://arxiv.org/abs/2607.07617v2}{arXiv:2607.07617v2}, 2026.
+\bibitem{bvh} T. Brailovskaya and R. van Handel, Universality and sharp matrix concentration inequalities, \href{https://arxiv.org/abs/2201.05142}{arXiv:2201.05142}.
+\bibitem{ekn} L. Erd\H{o}s, T. Kr\"uger and Y. Nemish, Local laws for polynomials of Wigner matrices, \href{https://arxiv.org/abs/1804.11340}{arXiv:1804.11340}.
+\bibitem{ghw} A. Guionnet, J. Huang and X. Wang, Bulk universality for polynomials of Wigner matrices, \href{https://arxiv.org/abs/2612.10014v1}{arXiv:2612.10014v1}, 2026.
+\bibitem{ss} P. Sosoe and U. Smilansky, On the spectrum of random anti-symmetric and tournament matrices, \href{https://arxiv.org/abs/1411.6914v2}{arXiv:1411.6914v2}.
+\bibitem{volcic} J. Vol\v{c}i\v{c}, Free Bertini's theorem and applications, \href{https://arxiv.org/abs/1908.08948}{arXiv:1908.08948}.
+\end{thebibliography}
+\end{document}

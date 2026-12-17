@@ -8,6 +8,7 @@
 
 ## Probability and stochastic analysis
 
+- [Joint bulk limits and folding for polynomials of Wigner matrices](probability/joint-bulk-wigner-polynomial-folding/) · December 17, 2026
 - [Failure of the heavy-traffic process limit for a fixed symmetric queue](probability/zwart-problem-2-fixed-annular-counterexample/) · December 17, 2026
 - [The heavy-traffic process limit for symmetric queues with finite service variance](probability/zwart-symmetric-queues-heavy-traffic-problem-1/) · December 17, 2026
 - [The local limit of random spanning trees at critical disorder](probability/makowiec-critical-disorder-spanning-tree-local-limit/) · December 17, 2026
