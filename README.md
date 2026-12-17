@@ -26,6 +26,8 @@ Public research and supporting materials, organized by discipline.
 
 - [Voronoi’s Conjecture with Spanning Reflection Normals](mathematics/geometry/reflection-symmetric-parallelohedra/) · December 17, 2026
 
+- [The Bárány–Füredi Lattice-Diameter Area Conjecture](mathematics/geometry/lattice-diameter-area/) · December 17, 2026
+
 ## Physics and quantum information
 
 - [Isotropic Quantum Steering Thresholds for Projective Measurements and All POVMs](physics/quantum-information/isotropic-steering/) · December 17, 2026
