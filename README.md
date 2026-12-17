@@ -24,6 +24,8 @@ Public research and supporting materials, organized by discipline.
 
 - [A Weak Logarithmic Tail and the Cutoff Phase Transition for Continuum Polymers in Lévy Noise](mathematics/probability/levy-polymer-cutoff-transition/) · December 17, 2026 · [DOI](https://doi.org/10.5281/zenodo.25312921)
 
+- [Accumulation, Boundary Dimension and Ranked Gaps in the Brownian Span Set](mathematics/probability/brownian-span-gaps/) · December 17, 2026
+
 ### Approximation theory and pluripotential theory
 
 - [Baran Metric Classification and Piazzon’s Convex-Body Questions](mathematics/approximation-and-potential-theory/baran-jordan-classification/) · December 17, 2026 · [DOI](https://doi.org/10.5281/zenodo.25314680)
