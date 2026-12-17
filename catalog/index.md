@@ -6,11 +6,10 @@
 
 ## Featured research
 
-- [Coulomb Levy–Lieb zero-point coefficient](../physics/mathematical-physics/coulomb-levy-lieb-zero-point-coefficient/) — Strong-coupling asymptotics for three-dimensional Coulomb systems.
-- [Hartree–Fock kinetic-energy counterexample](../chemistry/hartree-fock-kinetic-energy/) — A two-electron Coulomb system in which Hartree–Fock kinetic energy exceeds the exact value.
-- [Tagged particle in finite-range asymmetric exclusion](../mathematics/probability/axis-biased-tagged-exclusion/) — A diffusive invariance principle in two dimensions.
-- [Baran metric classification](../mathematics/approximation-and-potential-theory/baran-jordan-classification/) — Convex geometry and pluripotential theory.
-- [Quantum steering](../physics/quantum-information/isotropic-steering/) — Isotropic states and measurement thresholds.
+- [The 3D Coulomb Levy–Lieb zero-point coefficient](../physics/mathematical-physics/coulomb-levy-lieb-zero-point-coefficient/) — The exact leading strong-coupling correction at fixed density for bosons and pure spin-½ fermions in three dimensions.
+- [Hartree–Fock kinetic-energy counterexample](../chemistry/hartree-fock-kinetic-energy/) — In a four-centre Coulomb system, Hartree–Fock kinetic energy exceeds the exact value without symmetry breaking.
+- [Bárány–Füredi lattice-area conjecture](../mathematics/geometry/lattice-diameter-area/) — A computer-assisted proof of the conjectured maximum area for convex lattice polygons of a given lattice diameter.
+- [Gutiérrez–Krattenthaler quantum Pascal conjecture](../mathematics/quantum-pascal-conjecture/) — A Lean-checked proof of strong Schur log-concavity for every diagonal in Conjecture 2.
 
 ## Research by discipline
 

@@ -14,8 +14,7 @@ Papers, proofs, and reproducibility materials.
 
 ## Featured research
 
-- [Coulomb Levy–Lieb zero-point coefficient](physics/mathematical-physics/coulomb-levy-lieb-zero-point-coefficient/)
+- [The 3D Coulomb Levy–Lieb zero-point coefficient](physics/mathematical-physics/coulomb-levy-lieb-zero-point-coefficient/)
 - [Hartree–Fock kinetic-energy counterexample](chemistry/hartree-fock-kinetic-energy/)
-- [Tagged particle in finite-range asymmetric exclusion](mathematics/probability/axis-biased-tagged-exclusion/)
-- [Baran metric classification](mathematics/approximation-and-potential-theory/baran-jordan-classification/)
-- [Quantum steering](physics/quantum-information/isotropic-steering/)
+- [Bárány–Füredi lattice-area conjecture](mathematics/geometry/lattice-diameter-area/)
+- [Gutiérrez–Krattenthaler quantum Pascal conjecture](mathematics/quantum-pascal-conjecture/)
