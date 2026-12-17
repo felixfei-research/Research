@@ -8,6 +8,7 @@
 
 ## Probability and stochastic analysis
 
+- [Uniform Fixed-Shape Fisher–Hartwig Fusion and Negative-Power Gaussian Multiplicative Chaos for the Spherical Ensemble](probability/spherical-fisher-hartwig-fusion-and-chaos/) · December 17, 2026
 - [Existence and Uniqueness at the Mueller–Tribe Boundary and Nonexistence Beyond Hardy](probability/mueller-tribe-second-moment-boundary/) · December 17, 2026
 - [Absence of Quenched Absolutely Continuous Spectrum on Near-Critical Poisson Galton–Watson Trees](probability/near-critical-poisson-gw-no-ac-spectrum/) · December 17, 2026
 - [Spatial Averages at the Hardy Threshold for the Stochastic Heat Equation](probability/hardy-critical-stochastic-heat-averages/) · December 17, 2026
