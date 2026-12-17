@@ -20,6 +20,8 @@ Public research and supporting materials, organized by discipline.
 
 - [BRAVO for Critical Finite-Buffer Renewal Queues](mathematics/probability/finite-buffer-bravo/) · December 17, 2026
 
+- [A Weak Logarithmic Tail and the Cutoff Phase Transition for Continuum Polymers in Lévy Noise](mathematics/probability/levy-polymer-cutoff-transition/) · December 17, 2026
+
 ### Approximation theory and pluripotential theory
 
 - [Baran Metric Classification and Piazzon’s Convex-Body Questions](mathematics/approximation-and-potential-theory/baran-jordan-classification/) · December 17, 2026
@@ -29,6 +31,10 @@ Public research and supporting materials, organized by discipline.
 - [Voronoi’s Conjecture with Spanning Reflection Normals](mathematics/geometry/reflection-symmetric-parallelohedra/) · December 17, 2026
 
 - [The Bárány–Füredi Lattice-Diameter Area Conjecture](mathematics/geometry/lattice-diameter-area/) · December 17, 2026
+
+### Partial differential equations
+
+- [Axis-Aligned Steiner Rearrangement Can Slow Fisher–KPP Propagation](mathematics/partial-differential-equations/steiner-rearrangement-fisher-kpp/) · December 17, 2026
 
 ## Physics and quantum information
 
