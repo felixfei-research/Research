@@ -21,3 +21,7 @@ Public research and supporting materials, organized by discipline.
 ### Approximation theory and pluripotential theory
 
 - [Baran metrics and Euclidean Jordan algebras](mathematics/approximation-and-potential-theory/baran-jordan-classification/) · December 17, 2026
+
+## Physics and quantum information
+
+- [Exact isotropic steering thresholds in sufficiently large dimensions](physics/quantum-information/isotropic-steering/) · December 17, 2026

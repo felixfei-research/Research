@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Felix Fei Research" />
+  <meta name="dcterms.date" content="2026-12-17" />
+  <title>A relative comparison for volume-sampled Gaussian maxima</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">A relative comparison for volume-sampled Gaussian
+maxima</h1>
+<p class="author">Felix Fei Research</p>
+<p class="date">December 17, 2026</p>
+</header>
+<p>This is the analytic part of the sufficiently-large-dimension
+all-POVM isotropic steering argument. The <a
+href="isotropic-steering.md">companion steering paper</a> supplies the
+gain estimates and application. No lower-dimensional steering theorem,
+nor an asymptotic steering estimate with absolute error, is used in this
+comparison.</p>
+<h2 id="statement">1. Statement</h2>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mi>j</mi></msub><mo>∈</mo><msup><mi>ℂ</mi><mi>d</mi></msup></mrow><annotation encoding="application/x-tex">u_j\in\mathbb C^d</annotation></semantics></math>
+be any finite unit tight frame with positive weights, in the
+normalization
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>j</mi></msub><mo>=</mo><msub><mi>u</mi><mi>j</mi></msub><msubsup><mi>u</mi><mi>j</mi><mo>*</mo></msubsup><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>Q</mi><mi>j</mi></msub><mo>=</mo><mi>I</mi><mo>−</mo><msub><mi>P</mi><mi>j</mi></msub><mo>,</mo><mspace width="1.0em"></mspace><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>w</mi><mi>j</mi></msub><msub><mi>P</mi><mi>j</mi></msub><mo>=</mo><mi>I</mi><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>p</mi><mi>j</mi></msub><mo>=</mo><msub><mi>w</mi><mi>j</mi></msub><mi>/</mi><mi>d</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ P_j=u_ju_j^*,\quad Q_j=I-P_j,\quad \sum_j w_j P_j=I,\quad p_j=w_j/d.
+</annotation></semantics></math> Thus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><msub><mi>w</mi><mi>j</mi></msub><mo>=</mo><mi>d</mi><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>w</mi><mi>j</mi></msub><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\sum w_j=d,\ w_j\le1</annotation></semantics></math>.
+Write
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ℓ</mo><mo>=</mo><mo>log</mo><mi>d</mi><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>ρ</mi><mrow><mi>j</mi><mi>k</mi></mrow></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">|</mo><msubsup><mi>u</mi><mi>j</mi><mo>*</mo></msubsup><msub><mi>u</mi><mi>k</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>c</mi><mrow><mi>j</mi><mi>k</mi></mrow></msub><mo>=</mo><msubsup><mi>ρ</mi><mrow><mi>j</mi><mi>k</mi></mrow><mn>2</mn></msubsup><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>τ</mi><mi>j</mi></msub><mo>=</mo><munder><mo>∑</mo><mi>k</mi></munder><msub><mi>w</mi><mi>k</mi></msub><msub><mi>c</mi><mrow><mi>j</mi><mi>k</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>c</mi><mrow><mi>j</mi><mi>k</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>τ</mi><mo>=</mo><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>p</mi><mi>j</mi></msub><msub><mi>τ</mi><mi>j</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ \ell=\log d,\qquad \rho_{jk}=|u_j^*u_k|,\quad c_{jk}=\rho_{jk}^2,\qquad
+ \tau_j=\sum_k w_k c_{jk}(1-c_{jk}),\qquad \tau=\sum_j p_j\tau_j .
+</annotation></semantics></math> These deficits lie in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,1]</annotation></semantics></math>
+by tightness. Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>
+be standard complex Gaussian with covariance
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>j</mi></msub><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><msubsup><mi>u</mi><mi>j</mi><mo>*</mo></msubsup><mi>Z</mi><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">X_j=|u_j^*Z|^2</annotation></semantics></math>.
+Independently choose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>
+labels
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>
+with probability
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mrow><mo stretchy="true" form="prefix">|</mo><mo>det</mo><msub><mrow><mo stretchy="true" form="prefix">[</mo><msqrt><msub><mi>w</mi><mi>j</mi></msub></msqrt><msub><mi>u</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">]</mo></mrow><mrow><mi>j</mi><mo>∈</mo><mi>D</mi></mrow></msub><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><annotation encoding="application/x-tex">\left|\det[\sqrt{w_j}u_j]_{j\in D}\right|^2</annotation></semantics></math>.
+Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math>
+maximize
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mi>j</mi></msub><annotation encoding="application/x-tex">X_j</annotation></semantics></math>
+on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>,
+almost surely uniquely.</p>
+<p><strong>Relative comparison.</strong> For some absolute constants
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>,</mo><mi>κ</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">C,\kappa&gt;0</annotation></semantics></math>,
+put
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ν</mi><mo>=</mo><munder><mo>∑</mo><mrow><mi>j</mi><mo>,</mo><mi>k</mi></mrow></munder><msub><mi>p</mi><mi>j</mi></msub><msub><mi>w</mi><mi>k</mi></msub><msub><mi>c</mi><mrow><mi>j</mi><mi>k</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>c</mi><mrow><mi>j</mi><mi>k</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>e</mi><mrow><mi>−</mi><mi>κ</mi><mo>ℓ</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>c</mi><mrow><mi>j</mi><mi>k</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ \nu=\sum_{j,k} p_jw_k c_{jk}(1-c_{jk})e^{-\kappa\ell(1-c_{jk})}.
+</annotation></semantics></math> Then
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>d</mi></msub><mo>−</mo><mi>𝔼</mi><msub><mi>X</mi><mi>J</mi></msub><mo>≤</mo><mi>C</mi><mi>ν</mi><mo>+</mo><mi>o</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>τ</mi><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>H</mi><mi>d</mi></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>d</mi></munderover><mn>1</mn><mi>/</mi><mi>k</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+                  H_d-\mathbb E X_J\le C\nu+o(1)\tau,
+             \qquad H_d=\sum_{k=1}^d1/k .
+ \tag{1}
+</annotation></semantics></math> For Hermitian matrices
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mi>j</mi></msub><annotation encoding="application/x-tex">B_j</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>j</mi></msub><msub><mi>p</mi><mi>j</mi></msub><msub><mi>B</mi><mi>j</mi></msub><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="0.222em"></mspace><msub><mo>∑</mo><mi>j</mi></msub><msub><mi>p</mi><mi>j</mi></msub><msub><mi>b</mi><mi>j</mi></msub><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>b</mi><mi>j</mi></msub><mo>=</mo><msubsup><mi>u</mi><mi>j</mi><mo>*</mo></msubsup><msub><mi>B</mi><mi>j</mi></msub><msub><mi>u</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">\sum_j p_j B_j=0,\ \sum_j p_j b_j=0,\ b_j=u_j^*B_j u_j</annotation></semantics></math>,
+put
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>j</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">|</mo><mo>tr</mo><msub><mi>B</mi><mi>j</mi></msub><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mo>ℓ</mo><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>b</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mi>+</mi><mo stretchy="false" form="postfix">∥</mo><msub><mi>B</mi><mi>j</mi></msub><msub><mo stretchy="false" form="postfix">∥</mo><mi>F</mi></msub><mo>+</mo><msqrt><mo>ℓ</mo></msqrt><mspace width="0.167em"></mspace><mo stretchy="false" form="postfix">∥</mo><msub><mi>Q</mi><mi>j</mi></msub><msub><mi>B</mi><mi>j</mi></msub><msub><mi>u</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">∥</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ R_j=|\operatorname{tr}B_j+(\ell-1)b_j|+\|B_j\|_F+
+                    \sqrt\ell\,\|Q_j B_j u_j\|.
+</annotation></semantics></math> Here
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mo>⋅</mo><msub><mo stretchy="false" form="postfix">∥</mo><mi>F</mi></msub></mrow><annotation encoding="application/x-tex">\|\cdot\|_F</annotation></semantics></math>
+denotes Frobenius norm. We have
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>𝔼</mi><msup><mi>Z</mi><mo>*</mo></msup><msub><mi>B</mi><mi>J</mi></msub><mi>Z</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mi>o</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>p</mi><mi>j</mi></msub><msub><mi>R</mi><mi>j</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msqrt><msub><mi>τ</mi><mi>j</mi></msub></msqrt><mo>+</mo><msqrt><mi>τ</mi></msqrt><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+     |\mathbb E Z^*B_J Z|
+       \le o(1)\sum_j p_j R_j(\sqrt{\tau_j}+\sqrt\tau).
+ \tag{2}
+</annotation></semantics></math> All little-oh coefficients here and
+below tend to zero as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>→</mo><mi>∞</mi></mrow><annotation encoding="application/x-tex">d\to\infty</annotation></semantics></math>
+<strong>uniformly</strong> in the number of labels, the frame and the
+matrices. In particular there is no absolute additive error in (1) or
+(2), even for frames arbitrarily close to a projective measurement.</p>
+<p>For independent directions the void probability at level
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>x</mi></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>d</mi></msup><annotation encoding="application/x-tex">(1-e^{-x})^d</annotation></semantics></math>.
+We compare with this expression by interpolating complex Gaussian
+covariances. A first-order angular cancellation is needed for very small
+correlations. At the other extreme, squared volume suppresses almost
+parallel selected pairs. A second comparison, replacing one conditioned
+coordinate by a fresh Gaussian, controls arbitrary quadratic tests.</p>
+<h2 id="volume-sampling-damping-and-notation">2. Volume sampling,
+damping and notation</h2>
+<p>For a set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>
+of independent frame columns, condition on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>⊂</mo><mi>D</mi></mrow><annotation encoding="application/x-tex">R\subset D</annotation></semantics></math>,
+and write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>R</mi></msub><mo>=</mo><mi>D</mi><mo>\</mo><mi>R</mi></mrow><annotation encoding="application/x-tex">D_R=D\setminus R</annotation></semantics></math>
+in this conditional law. Use
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Q</mi><mi>R</mi></msub><annotation encoding="application/x-tex">Q_R</annotation></semantics></math>
+for projection onto the orthogonal complement of their span and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>w</mi><mi>j</mi><mi>R</mi></msubsup><mo>=</mo><msub><mi>w</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">∥</mo><msub><mi>Q</mi><mi>R</mi></msub><msub><mi>u</mi><mi>j</mi></msub><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">w_j^R=w_j\|Q_Ru_j\|^2</annotation></semantics></math>.
+By Cauchy–Binet the generating function of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>det</mo><mrow><mo stretchy="true" form="prefix">(</mo><mo>∑</mo><msub><mi>s</mi><mi>j</mi></msub><msub><mi>w</mi><mi>j</mi></msub><msub><mi>P</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\det(\sum s_j w_jP_j)</annotation></semantics></math>;
+expand at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>j</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">s_j=1</annotation></semantics></math>
+to obtain
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>Pr</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>R</mi><mo>⊂</mo><mi>D</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>det</mo><msub><mrow><mo stretchy="true" form="prefix">(</mo><msubsup><mi>u</mi><mi>j</mi><mo>*</mo></msubsup><msub><mi>u</mi><mi>k</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>j</mi><mo>,</mo><mi>k</mi><mo>∈</mo><mi>R</mi></mrow></msub><munder><mo>∏</mo><mrow><mi>j</mi><mo>∈</mo><mi>R</mi></mrow></munder><msub><mi>w</mi><mi>j</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ \Pr(R\subset D)=\det(u_j^*u_k)_{j,k\in R}\prod_{j\in R}w_j .
+</annotation></semantics></math> Factoring the volume with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>
+first gives the identical sampling law on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mi>R</mi></msub><msup><mi>ℂ</mi><mi>d</mi></msup></mrow><annotation encoding="application/x-tex">Q_R\mathbb C^d</annotation></semantics></math>
+with columns
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><msub><mi>w</mi><mi>j</mi></msub></msqrt><msub><mi>Q</mi><mi>R</mi></msub><msub><mi>u</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">\sqrt{w_j}Q_Ru_j</annotation></semantics></math>;
+they resolve its identity. In particular
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>Pr</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>j</mi><mo>∈</mo><msub><mi>D</mi><mi>R</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msubsup><mi>w</mi><mi>j</mi><mi>R</mi></msubsup></mrow><annotation encoding="application/x-tex">\Pr(j\in D_R)=w_j^R</annotation></semantics></math>,
+and for any label set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>Pr</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>D</mi><mi>R</mi></msub><mo>∩</mo><mi>B</mi><mo>=</mo><mi>⌀</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mo>det</mo><msub><mi>Q</mi><mi>R</mi></msub></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>I</mi><mo>−</mo><munder><mo>∑</mo><mrow><mi>j</mi><mo>∈</mo><mi>B</mi></mrow></munder><msub><mi>w</mi><mi>j</mi></msub><msub><mi>Q</mi><mi>R</mi></msub><msub><mi>P</mi><mi>j</mi></msub><msub><mi>Q</mi><mi>R</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mo>exp</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><munder><mo>∑</mo><mrow><mi>j</mi><mo>∈</mo><mi>B</mi></mrow></munder><msubsup><mi>w</mi><mi>j</mi><mi>R</mi></msubsup><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ \Pr(D_R\cap B=\varnothing)
+  =\det\nolimits_{Q_R}\left(I-\sum_{j\in B} w_j Q_R P_j Q_R\right)
+  \le\exp(-\sum_{j\in B} w_j^R).
+ \tag{3}
+</annotation></semantics></math> The probability of a further tuple
+being selected is bounded by the product of its original weights, with
+an additional factor
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><msub><mi>c</mi><mrow><mi>j</mi><mi>k</mi></mrow></msub></mrow><annotation encoding="application/x-tex">1-c_{jk}</annotation></semantics></math>
+for <strong>any one pair</strong> in that tuple: projection can only
+decrease its squared volume, and take that pair first in Gram–Schmidt.
+Zero-probability cases are always omitted.</p>
+<p>For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>≥</mo><mn>0</mn><mo>,</mo><mspace width="0.222em"></mspace><mi>m</mi><mo>=</mo><mi>d</mi><msup><mi>e</mi><mrow><mi>−</mi><mi>x</mi></mrow></msup></mrow><annotation encoding="application/x-tex">x\ge0,\ m=d e^{-x}</annotation></semantics></math>,
+use
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>O</mi><mo>*</mo></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O_*(A)</annotation></semantics></math>
+for a pointwise bound in absolute value by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mi>A</mi><msup><mi>e</mi><mrow><mi>−</mi><mi>a</mi><mi>m</mi><mo>−</mo><mi>a</mi><msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mo>ℓ</mo><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo></msub></mrow></msup></mrow><annotation encoding="application/x-tex">C A e^{-a m-a(x-\ell)_+}</annotation></semantics></math>,
+for some absolute
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>C</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a,C&gt;0</annotation></semantics></math>.
+Use
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>O</mi><mo>∘</mo></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O_\circ(A)</annotation></semantics></math>
+for the weaker bound
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mi>A</mi><msup><mi>e</mi><mrow><mi>−</mi><mi>a</mi><mi>m</mi></mrow></msup><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mo>ℓ</mo><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>C</mi></msup></mrow><annotation encoding="application/x-tex">C A e^{-a m}(1+(x-\ell)_+)^C</annotation></semantics></math>.
+The arguments
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+will not depend on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>.
+The notation
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>o</mi><mo>*</mo></msub><mo>,</mo><msub><mi>o</mi><mo>∘</mo></msub></mrow><annotation encoding="application/x-tex">o_*,o_\circ</annotation></semantics></math>
+adds a uniform little-oh coefficient. The constants may change in each
+occurrence. The first envelope is integrable uniformly in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">dx</annotation></semantics></math>;
+both are integrable uniformly in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">m\,dx</annotation></semantics></math>.
+Within either notation any fixed powers of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+with nonnegative exponents and of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>x</mi><mo>−</mo><mo>ℓ</mo><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">1+|x-\ell|</annotation></semantics></math>
+cost only a constant after decreasing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">1+x</annotation></semantics></math>
+costs
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>ℓ</mo><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(\ell)</annotation></semantics></math>.
+In particular, for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">b&gt;0</annotation></semantics></math>
+fixed,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>m</mi><mi>b</mi></msup><msup><mi>e</mi><mrow><mi>−</mi><mi>a</mi><mi>m</mi></mrow></msup><mo>=</mo><msub><mi>O</mi><mo>*</mo></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">m^b e^{-a m}=O_*(1)</annotation></semantics></math>.
+These facts follow by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><msup><mi>e</mi><mrow><mo>ℓ</mo><mo>−</mo><mi>x</mi></mrow></msup></mrow><annotation encoding="application/x-tex">m=e^{\ell-x}</annotation></semantics></math>.
+All estimates below are for sufficiently large
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>.</p>
+<p><strong>Damping lemma.</strong> Suppose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>v</mi><mi>j</mi></msub><annotation encoding="application/x-tex">v_j</annotation></semantics></math>
+are unit vectors in any complex Euclidean space with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><msub><mi>w</mi><mi>j</mi></msub><msub><mi>v</mi><mi>j</mi></msub><msubsup><mi>v</mi><mi>j</mi><mo>*</mo></msubsup><mo>≤</mo><mi>I</mi></mrow><annotation encoding="application/x-tex">\sum w_j v_jv_j^*\le I</annotation></semantics></math>,
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+is a standard complex Gaussian there, independent of the list. Given
+arbitrary values of the projection of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+onto a fixed subspace of dimension at most ten, and arbitrary
+deterministic shifts
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>z</mi><mi>j</mi></msub><annotation encoding="application/x-tex">z_j</annotation></semantics></math>,
+the probability
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>Pr</mo><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">{</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><msubsup><mi>v</mi><mi>j</mi><mo>*</mo></msubsup><mi>G</mi><mo>+</mo><msub><mi>z</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mo>≤</mo><mi>x</mi><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> for all </mtext><mspace width="0.333em"></mspace></mrow><mi>j</mi><mo>∈</mo><msub><mi>D</mi><mi>R</mi></msub><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">}</mo><mo>≤</mo><mi>C</mi><msup><mi>e</mi><mrow><mi>−</mi><mi>a</mi><mi>m</mi></mrow></msup></mrow><annotation encoding="application/x-tex">
+ \Pr\big\{|v_j^*G+z_j|^2\le x\text{ for all }j\in D_R\big\}
+            \le C e^{-a m}
+ \tag{4}
+</annotation></semantics></math> holds uniformly for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>R</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">|R|\le10</annotation></semantics></math>.
+One can also omit at most ten more indices.</p>
+<p>Here is a proof. The remaining scalar variances
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mi>j</mi></msub><annotation encoding="application/x-tex">q_j</annotation></semantics></math>
+satisfy
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><msub><mi>q</mi><mi>j</mi></msub><mo>≤</mo><mn>1</mn><mo>,</mo><mspace width="0.222em"></mspace><mo>∑</mo><msub><mi>w</mi><mi>j</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>q</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">0\le q_j\le1,\ \sum w_j(1-q_j)\le10</annotation></semantics></math>.
+By (3) we can bound the conditional probability by the expectation of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∏</mo><mi>j</mi></msub><mo>exp</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><msubsup><mi>w</mi><mi>j</mi><mi>R</mi></msubsup><msub><mn>𝟏</mn><mrow><mo stretchy="false" form="prefix">{</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><msubsup><mi>v</mi><mi>j</mi><mo>*</mo></msubsup><mi>G</mi><mo>+</mo><msub><mi>z</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mo>&gt;</mo><mi>x</mi><mo stretchy="false" form="postfix">}</mo></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\prod_j\exp(-w_j^R\mathbf1_{\{|v_j^*G+z_j|^2&gt;x\}})</annotation></semantics></math>,
+over non-omitted indices. Reduce exponents
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>w</mi><mi>j</mi><mi>R</mi></msubsup><annotation encoding="application/x-tex">w_j^R</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>w</mi><mi>j</mi><mi>R</mi></msubsup><msub><mi>q</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">w_j^R q_j</annotation></semantics></math>,
+ignoring zero entries. The residual normalized directions
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>j</mi></msub><annotation encoding="application/x-tex">a_j</annotation></semantics></math>
+satisfy
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><msubsup><mi>w</mi><mi>j</mi><mi>R</mi></msubsup><msub><mi>q</mi><mi>j</mi></msub><msub><mi>a</mi><mi>j</mi></msub><msubsup><mi>a</mi><mi>j</mi><mo>*</mo></msubsup><mo>≤</mo><mi>I</mi></mrow><annotation encoding="application/x-tex">\sum w_j^R q_j a_j a_j^*\le I</annotation></semantics></math>.</p>
+<p>We use geometric Gaussian Brascamp–Lieb: for unit
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>j</mi></msub><mo>,</mo><mspace width="0.222em"></mspace><mo>∑</mo><msub><mi>α</mi><mi>j</mi></msub><msub><mi>a</mi><mi>j</mi></msub><msubsup><mi>a</mi><mi>j</mi><mo>*</mo></msubsup><mo>≤</mo><mi>I</mi><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>α</mi><mi>j</mi></msub><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a_j,\ \sum \alpha_j a_ja_j^*\le I,\ \alpha_j\ge0</annotation></semantics></math>,
+the expectation of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∏</mo><msub><mi>f</mi><mi>j</mi></msub><msup><mrow><mo stretchy="true" form="prefix">(</mo><msubsup><mi>a</mi><mi>j</mi><mo>*</mo></msubsup><mi>G</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>α</mi><mi>j</mi></msub></msup></mrow><annotation encoding="application/x-tex">\prod f_j(a_j^*G)^{\alpha_j}</annotation></semantics></math>
+is at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∏</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>𝔼</mi><msub><mi>f</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>α</mi><mi>j</mi></msub></msup></mrow><annotation encoding="application/x-tex">\prod(\mathbb E f_j)^{\alpha_j}</annotation></semantics></math>
+for bounded positive functions. For completeness, realify the coordinate
+projections onto two real dimensions and rescale to real standard
+Gaussians. Replace each function by its Ornstein–Uhlenbeck evolution
+with generator
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mo>−</mo><mi>x</mi><mo>⋅</mo><mi>∇</mi></mrow><annotation encoding="application/x-tex">\Delta-x\cdot\nabla</annotation></semantics></math>.
+For smooth functions bounded away from zero with bounded derivatives,
+the derivative of the product integral is the integral of the product
+times
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><msub><mi>α</mi><mi>j</mi></msub><msup><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>g</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mo>−</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><mo>∑</mo><msub><mi>α</mi><mi>j</mi></msub><msub><mi>g</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\sum\alpha_j |g_j|^2-|\sum\alpha_j g_j|^2</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>j</mi></msub><annotation encoding="application/x-tex">g_j</annotation></semantics></math>
+are the lifted log-gradients. This follows by the product rule and
+Gaussian integration by parts and is nonnegative by the projection bound
+and Cauchy–Schwarz. At infinite time the result follows; smoothing and
+bounded convergence suffice here for disk indicators in the
+exponent.</p>
+<p>For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mi>j</mi></msub><mo>≥</mo><mn>1</mn><mo>−</mo><mn>1</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">q_j\ge1-1/(1+x)</annotation></semantics></math>,
+the probability of exceeding
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+is at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mi>−</mi><mi>x</mi><mo>−</mo><mn>1</mn></mrow></msup><annotation encoding="application/x-tex">e^{-x-1}</annotation></semantics></math>,
+since a disk of fixed radius has maximal Gaussian mass when centered
+(integrate circular density level sets). At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x=0</annotation></semantics></math>
+retain only
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mi>j</mi></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">q_j&gt;0</annotation></semantics></math>.
+The sum of retained exponents is at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>−</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">d-O(1+x)</annotation></semantics></math>,
+using
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><msubsup><mi>w</mi><mi>j</mi><mi>R</mi></msubsup><mo>=</mo><mi>d</mi><mo>−</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>R</mi><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">\sum w_j^R=d-|R|</annotation></semantics></math>.
+This gives (4) for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>≤</mo><msqrt><mi>d</mi></msqrt></mrow><annotation encoding="application/x-tex">x\le\sqrt d</annotation></semantics></math>;
+above
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mi>d</mi></msqrt><annotation encoding="application/x-tex">\sqrt d</annotation></semantics></math>
+the trivial bound suffices.</p>
+<h2 id="unconditioned-gaussian-comparison-for-residual-lists">3.
+Unconditioned Gaussian comparison for residual lists</h2>
+<p>Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>x</mi></mrow></msup></mrow><annotation encoding="application/x-tex">q=1-e^{-x}</annotation></semantics></math>,
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mi>R</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>Z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">W_R(Z)</annotation></semantics></math>
+for the indicator that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>j</mi></msub><mo>≤</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">X_j\le x</annotation></semantics></math>
+for every
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>∈</mo><msub><mi>D</mi><mi>R</mi></msub></mrow><annotation encoding="application/x-tex">j\in D_R</annotation></semantics></math>.
+We prove for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>R</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">|R|\le2</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><msub><mi>W</mi><mi>R</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>Z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msup><mi>q</mi><mrow><mi>d</mi><mo>−</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>R</mi><mo stretchy="true" form="postfix">|</mo></mrow></mrow></msup><mo>=</mo><msub><mi>O</mi><mo>*</mo></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>ν</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msub><mi>o</mi><mo>*</mo></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>τ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+             \mathbb E W_R(Z)-q^{d-|R|}=O_*(\nu)+o_*(\tau).
+ \tag{5}
+</annotation></semantics></math> Here the list is conditioned, not the
+Gaussian. Taking
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>
+empty and integrating in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">dx</annotation></semantics></math>
+proves (1), since the independent maximum has mean
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mi>d</mi></msub><annotation encoding="application/x-tex">H_d</annotation></semantics></math>
+by integrating
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><msup><mi>q</mi><mi>d</mi></msup></mrow><annotation encoding="application/x-tex">1-q^d</annotation></semantics></math>.</p>
+<p>Use the interpolated Gaussian coordinates
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mi>j</mi></msub><mo>=</mo><msubsup><mi>v</mi><mi>j</mi><mo>*</mo></msubsup><mi>G</mi></mrow><annotation encoding="application/x-tex">Y_j=v_j^*G</annotation></semantics></math>
+with
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>j</mi></msub><mo>=</mo><msqrt><mi>s</mi></msqrt><mspace width="0.167em"></mspace><msub><mi>u</mi><mi>j</mi></msub><mo>⊕</mo><msqrt><mrow><mn>1</mn><mo>−</mo><mi>s</mi></mrow></msqrt><mspace width="0.167em"></mspace><msub><mi>e</mi><mi>j</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><mn>0</mn><mo>≤</mo><mi>s</mi><mo>≤</mo><mn>1</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">
+        v_j=\sqrt s\,u_j\oplus\sqrt{1-s}\,e_j,\qquad 0\le s\le1,
+</annotation></semantics></math> for orthonormal auxiliary coordinates
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>e</mi><mi>j</mi></msub><annotation encoding="application/x-tex">e_j</annotation></semantics></math>.
+They satisfy
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><msub><mi>w</mi><mi>j</mi></msub><msub><mi>v</mi><mi>j</mi></msub><msubsup><mi>v</mi><mi>j</mi><mo>*</mo></msubsup><mo>≤</mo><mi>I</mi></mrow><annotation encoding="application/x-tex">\sum w_jv_j v_j^*\le I</annotation></semantics></math>:
+their weighted Gram matrix is a convex combination of the frame
+projection and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>diag</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>w</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\operatorname{diag}(w_j)</annotation></semantics></math>.
+Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">F(s)</annotation></semantics></math>
+for the probability all selected residual coordinates have squared
+moduli at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>.
+For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>s</mi><mo>&lt;</mo><mn>1</mn><mo>,</mo><mspace width="0.222em"></mspace><mi>x</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">0&lt;s&lt;1,\ x&gt;0</annotation></semantics></math>,
+differentiate the nonsingular complex Gaussian density and integrate by
+parts in the disks. Each ordered pair
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>≠</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">j\ne k</annotation></semantics></math>
+contributes to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">F&#39;(s)</annotation></semantics></math>
+an integral over
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mi>j</mi></msub><mo>=</mo><msqrt><mi>x</mi></msqrt><msup><mi>e</mi><mrow><mi>i</mi><mi>θ</mi></mrow></msup><mo>,</mo><msub><mi>Y</mi><mi>k</mi></msub><mo>=</mo><msqrt><mi>x</mi></msqrt><msup><mi>e</mi><mrow><mi>i</mi><mi>φ</mi></mrow></msup></mrow><annotation encoding="application/x-tex">Y_j=\sqrt x e^{i\theta},Y_k=\sqrt x e^{i\varphi}</annotation></semantics></math>
+of the following form:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>Pr</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>j</mi><mo>,</mo><mi>k</mi><mo>∈</mo><msub><mi>D</mi><mi>R</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>⋅</mo><mi>x</mi><mrow><mo stretchy="true" form="prefix">(</mo><msubsup><mi>u</mi><mi>j</mi><mo>*</mo></msubsup><msub><mi>u</mi><mi>k</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>e</mi><mrow><mi>i</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>φ</mi><mo>−</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><msub><mi>h</mi><mi>s</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>θ</mi><mo>,</mo><mi>φ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><msub><mi>L</mi><mi>s</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>θ</mi><mo>,</mo><mi>φ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mfrac><mrow><mi>d</mi><mi>θ</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>φ</mi></mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>π</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ \Pr(j,k\in D_R)\cdot x (u_j^*u_k)e^{i(\varphi-\theta)}
+          h_s(\theta,\varphi)\, L_s(\theta,\varphi)\,
+                    \frac{d\theta\,d\varphi}{(2\pi)^2}.
+ \tag{6}
+</annotation></semantics></math> Here
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mi>s</mi></msub><annotation encoding="application/x-tex">L_s</annotation></semantics></math>
+is the probability of the remaining disks given this selection and these
+values, and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>h</mi><mi>s</mi></msub><annotation encoding="application/x-tex">h_s</annotation></semantics></math>
+is the joint two-coordinate density times
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>π</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\pi^2</annotation></semantics></math>.
+In detail, the derivative of a circular complex Gaussian density of
+covariance
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Γ</mi><annotation encoding="application/x-tex">\Gamma</annotation></semantics></math>
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><msub><mover><mi>Γ</mi><mo accent="true">̇</mo></mover><mrow><mi>j</mi><mi>k</mi></mrow></msub><msub><mi>∂</mi><msub><mi>y</mi><mi>j</mi></msub></msub><msub><mi>∂</mi><msub><mover><mi>y</mi><mo accent="true">‾</mo></mover><mi>k</mi></msub></msub></mrow><annotation encoding="application/x-tex">\sum\dot\Gamma_{jk}\partial_{y_j}\partial_{\bar y_k}</annotation></semantics></math>
+applied to the density, by direct differentiation. Each disk derivative
+contributes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msub><mover><mi>y</mi><mo accent="true">‾</mo></mover><mi>j</mi></msub><mi>δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>y</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mo>−</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">-\bar y_j\delta(|y_j|^2-x)</annotation></semantics></math>
+or its conjugate;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>π</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><msup><mi>d</mi><mn>2</mn></msup><mi>y</mi><mo>=</mo><mi>d</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>y</mi><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>d</mi><mi>θ</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>π</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\pi^{-1}d^2y=d(|y|^2)d\theta/(2\pi)</annotation></semantics></math>.
+This gives (6). Bounds below are integrable up to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">s=1</annotation></semantics></math>,
+where continuity follows from non-atomic scalar marginals.</p>
+<p>For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>=</mo><msub><mi>ρ</mi><mrow><mi>j</mi><mi>k</mi></mrow></msub><mo>,</mo><mspace width="0.222em"></mspace><mi>r</mi><mo>=</mo><mi>s</mi><mi>ρ</mi></mrow><annotation encoding="application/x-tex">\rho=\rho_{jk},\ r=s\rho</annotation></semantics></math>,
+a phase shift puts
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>h</mi><mi>s</mi></msub><annotation encoding="application/x-tex">h_s</annotation></semantics></math>
+in the form
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mi>r</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo>exp</mo><mrow><mo stretchy="true" form="prefix">[</mo><mi>−</mi><mn>2</mn><mi>x</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>r</mi><mo>cos</mo><mi>θ</mi><mi>′</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mi>r</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+        (1-r^2)^{-1}\exp[-2x(1-r\cos\theta&#39;)/(1-r^2)].
+</annotation></semantics></math> Its angular mean is at most
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>C</mi><msup><mi>e</mi><mrow><mi>−</mi><mn>2</mn><mi>x</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup></mrow><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mi>r</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><msqrt><mrow><mn>1</mn><mo>+</mo><mi>r</mi><mi>x</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mi>r</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msqrt></mrow></mfrac><mo>,</mo></mrow><annotation encoding="application/x-tex">
+       \frac{C e^{-2x/(1+r)}}{(1-r^2)\sqrt{1+rx/(1-r^2)}} ,
+ \tag{7}
+</annotation></semantics></math> by bounding
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mo>cos</mo><mi>θ</mi><mi>′</mi></mrow><annotation encoding="application/x-tex">1-\cos\theta&#39;</annotation></semantics></math>
+below by a constant times the squared angular distance to zero. The
+remaining probability is bounded by (4), even after conditioning on the
+inclusion of a further specified vertex and omitting its disk.</p>
+<p><strong>Large pairs,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>≥</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\rho\ge1/2</annotation></semantics></math>.</strong>
+Integrating
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mi>ρ</mi></mrow><annotation encoding="application/x-tex">x\rho</annotation></semantics></math>
+times (7) in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+gives at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><msup><mi>e</mi><mrow><mi>−</mi><mi>x</mi></mrow></msup><msup><mi>e</mi><mrow><mi>−</mi><mi>κ</mi><mi>x</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>c</mi><mrow><mi>j</mi><mi>k</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup></mrow><annotation encoding="application/x-tex">C e^{-x}e^{-\kappa x(1-c_{jk})}</annotation></semantics></math>
+for some absolute
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>κ</mi><mo>&lt;</mo><mn>1</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">0&lt;\kappa&lt;1/4</annotation></semantics></math>,
+decreasing it if needed. Indeed use
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>r</mi><mo>=</mo><mi>ρ</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">dr=\rho\,ds</annotation></semantics></math>;
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≤</mo><mn>1</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">r\le1/4</annotation></semantics></math>
+use
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mi>x</mi><msup><mi>e</mi><mrow><mi>−</mi><mn>8</mn><mi>x</mi><mi>/</mi><mn>5</mn></mrow></msup></mrow><annotation encoding="application/x-tex">C x e^{-8x/5}</annotation></semantics></math>,
+and above
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">1/4</annotation></semantics></math>
+integrate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><msqrt><mrow><mi>x</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msqrt><msup><mi>e</mi><mrow><mi>−</mi><mi>x</mi></mrow></msup><msup><mi>e</mi><mrow><mi>−</mi><mi>x</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">C\sqrt{x/(1-r)}e^{-x}e^{-x(1-r)/2}</annotation></semantics></math>.
+Multiplying by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>j</mi></msub><msub><mi>w</mi><mi>k</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>c</mi><mrow><mi>j</mi><mi>k</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">w_jw_k(1-c_{jk})</annotation></semantics></math>
+and the damping in (4), and summing, gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>O</mi><mo>*</mo></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>ν</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O_*(\nu)</annotation></semantics></math>
+since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mrow><mi>j</mi><mi>k</mi></mrow></msub><mo>≥</mo><mn>1</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">c_{jk}\ge1/4</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mi>−</mi><mi>κ</mi><mi>x</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><mo>=</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>κ</mi><mo>ℓ</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><msup><mi>m</mi><mrow><mi>κ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup></mrow><annotation encoding="application/x-tex">e^{-\kappa x(1-c)}=e^{-\kappa\ell(1-c)}m^{\kappa(1-c)}</annotation></semantics></math>.</p>
+<p><strong>Middle pairs,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>=</mo><msup><mi>d</mi><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>8</mn></mrow></msup><mo>≤</mo><mi>ρ</mi><mo>&lt;</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\sigma=d^{-1/8}\le\rho&lt;1/2</annotation></semantics></math>.</strong>
+Use
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mi>x</mi><mi>ρ</mi><msup><mi>e</mi><mrow><mi>−</mi><mn>4</mn><mi>x</mi><mi>/</mi><mn>3</mn></mrow></msup></mrow><annotation encoding="application/x-tex">C x\rho e^{-4x/3}</annotation></semantics></math>
+before damping and the selection probability. Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>≤</mo><msub><mi>c</mi><mrow><mi>j</mi><mi>k</mi></mrow></msub><mi>/</mi><mi>σ</mi></mrow><annotation encoding="application/x-tex">\rho\le c_{jk}/\sigma</annotation></semantics></math>,
+the total is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>O</mi><mo>*</mo></msub><mrow><mo stretchy="true" form="prefix">(</mo><mo>ℓ</mo><msup><mi>d</mi><mrow><mn>1</mn><mo>+</mo><mn>1</mn><mi>/</mi><mn>8</mn><mo>−</mo><mn>4</mn><mi>/</mi><mn>3</mn></mrow></msup><mi>τ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>o</mi><mo>*</mo></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>τ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O_*(\ell d^{1+1/8-4/3}\tau)=o_*(\tau)</annotation></semantics></math>.</p>
+<p><strong>Small pairs,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>&lt;</mo><mi>σ</mi></mrow><annotation encoding="application/x-tex">\rho&lt;\sigma</annotation></semantics></math>.</strong>
+Put
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϵ</mi><mo>=</mo><msup><mo>ℓ</mo><mrow><mi>−</mi><mn>4</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\epsilon=\ell^{-4}</annotation></semantics></math>,
+so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>&lt;</mo><mi>ϵ</mi></mrow><annotation encoding="application/x-tex">\sigma&lt;\epsilon</annotation></semantics></math>
+eventually. The crude angular bound is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mi>x</mi><mi>ρ</mi><msup><mi>e</mi><mrow><mi>−</mi><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>σ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>x</mi></mrow></msup></mrow><annotation encoding="application/x-tex">C x\rho e^{-2(1-\sigma)x}</annotation></semantics></math>.
+First take lists with some further
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>l</mi><mo>∈</mo><msub><mi>D</mi><mi>R</mi></msub></mrow><annotation encoding="application/x-tex">l\in D_R</annotation></semantics></math>
+satisfying
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ρ</mi><mrow><mi>j</mi><mi>l</mi></mrow></msub><mo>&gt;</mo><mi>ϵ</mi></mrow><annotation encoding="application/x-tex">\rho_{jl}&gt;\epsilon</annotation></semantics></math>
+or
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ρ</mi><mrow><mi>k</mi><mi>l</mi></mrow></msub><mo>&gt;</mo><mi>ϵ</mi></mrow><annotation encoding="application/x-tex">\rho_{kl}&gt;\epsilon</annotation></semantics></math>.
+Use a union bound also specifying
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>l</mi><annotation encoding="application/x-tex">l</annotation></semantics></math>
+and the selection factor
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>j</mi></msub><msub><mi>w</mi><mi>k</mi></msub><msub><mi>w</mi><mi>l</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>c</mi><mrow><mi>j</mi><mi>l</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">w_jw_kw_l(1-c_{jl})</annotation></semantics></math>
+in the first case, with the other case symmetric. The sum of these
+selection bounds is at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msup><mi>d</mi><mn>2</mn></msup><msup><mi>ϵ</mi><mrow><mi>−</mi><mn>2</mn></mrow></msup><mi>τ</mi></mrow><annotation encoding="application/x-tex">2d^2\epsilon^{-2}\tau</annotation></semantics></math>,
+by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><msub><mi>c</mi><mrow><mi>j</mi><mi>l</mi></mrow></msub><mi>/</mi><msup><mi>ϵ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">1\le c_{jl}/\epsilon^2</annotation></semantics></math>
+in that case. With (4) this gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>O</mi><mo>*</mo></msub><mrow><mo stretchy="true" form="prefix">(</mo><mo>ℓ</mo><mi>σ</mi><msup><mi>ϵ</mi><mrow><mi>−</mi><mn>2</mn></mrow></msup><mi>τ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>o</mi><mo>*</mo></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>τ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O_*(\ell\sigma\epsilon^{-2}\tau)=o_*(\tau)</annotation></semantics></math>;
+here
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>d</mi><mrow><mn>2</mn><mi>σ</mi></mrow></msup><annotation encoding="application/x-tex">d^{2\sigma}</annotation></semantics></math>
+is bounded.</p>
+<p>On lists with no such
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>l</mi><annotation encoding="application/x-tex">l</annotation></semantics></math>,
+the first phase harmonic in (6) integrates to zero against a constant.
+First replace
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>h</mi><mi>s</mi></msub><annotation encoding="application/x-tex">h_s</annotation></semantics></math>
+by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mn>0</mn></msub><mi>′</mi><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mi>r</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>−</mi><mn>1</mn></mrow></msup><msup><mi>e</mi><mrow><mi>−</mi><mn>2</mn><mi>x</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mi>r</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup></mrow><annotation encoding="application/x-tex">h_0&#39;=(1-r^2)^{-1}e^{-2x/(1-r^2)}</annotation></semantics></math>.
+The difference is at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mi>x</mi><mi>ρ</mi><msup><mi>e</mi><mrow><mi>−</mi><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>σ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>x</mi></mrow></msup></mrow><annotation encoding="application/x-tex">C x\rho e^{-2(1-\sigma)x}</annotation></semantics></math>.
+By (4) the error after summing is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>O</mi><mo>*</mo></msub><mrow><mo stretchy="true" form="prefix">(</mo><msup><mo>ℓ</mo><mn>2</mn></msup><mi>τ</mi><mi>/</mi><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O_*(\ell^2\tau/d)</annotation></semantics></math>,
+using the extra
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math>.
+Next replace the remaining disk event, for each such list, by that at a
+fixed pair of phases. To bound the change, use the same Gaussian on the
+orthogonal complement of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>span</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>v</mi><mi>j</mi></msub><mo>,</mo><msub><mi>v</mi><mi>k</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\operatorname{span}(v_j,v_k)</annotation></semantics></math>
+at both phase pairs. For any remaining
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>l</mi><annotation encoding="application/x-tex">l</annotation></semantics></math>,
+the two conditional means each have modulus at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><msqrt><mi>x</mi></msqrt><mspace width="0.167em"></mspace><msub><mi>a</mi><mi>l</mi></msub></mrow><annotation encoding="application/x-tex">C\sqrt x\,a_l</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>l</mi></msub><mo>=</mo><msub><mi>ρ</mi><mrow><mi>j</mi><mi>l</mi></mrow></msub><mo>+</mo><msub><mi>ρ</mi><mrow><mi>k</mi><mi>l</mi></mrow></msub><mo>≤</mo><mn>2</mn><mi>ϵ</mi></mrow><annotation encoding="application/x-tex">a_l=\rho_{jl}+\rho_{kl}\le2\epsilon</annotation></semantics></math>,
+and the residual variance lies in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>1</mn><mo>−</mo><mi>C</mi><msup><mi>ϵ</mi><mn>2</mn></msup><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[1-C\epsilon^2,1]</annotation></semantics></math>.
+These follow from the two-by-two inverse Gram formula since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≤</mo><mi>σ</mi></mrow><annotation encoding="application/x-tex">r\le\sigma</annotation></semantics></math>.
+If the event changes, a selected
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>l</mi><annotation encoding="application/x-tex">l</annotation></semantics></math>
+has its centered residual squared modulus within
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mi>x</mi><msub><mi>a</mi><mi>l</mi></msub></mrow><annotation encoding="application/x-tex">C x a_l</annotation></semantics></math>
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>,
+an event of probability at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mi>x</mi><msub><mi>a</mi><mi>l</mi></msub><msup><mi>e</mi><mrow><mi>−</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>C</mi><mi>ϵ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>x</mi></mrow></msup></mrow><annotation encoding="application/x-tex">C x a_l e^{-(1-C\epsilon)x}</annotation></semantics></math>;
+all remaining disks hold for at least one of the phase pairs. Condition
+on this third coordinate and inclusion, drop the list restriction on the
+other vertices, and apply (4) with the corresponding shifts to each of
+the two possibilities. The total error is bounded using
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>∑</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mrow><mi>j</mi><mo>,</mo><mi>k</mi><mo>,</mo><mi>l</mi><mo>:</mo><mspace width="0.167em"></mspace><msub><mi>ρ</mi><mrow><mi>j</mi><mi>k</mi></mrow></msub><mo>&lt;</mo><mi>σ</mi></mrow></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mrow><msub><mi>ρ</mi><mrow><mi>j</mi><mi>l</mi></mrow></msub><mo>,</mo><msub><mi>ρ</mi><mrow><mi>k</mi><mi>l</mi></mrow></msub><mo>≤</mo><mi>ϵ</mi></mrow></mtd></mtr></mtable></munder><msub><mi>w</mi><mi>j</mi></msub><msub><mi>w</mi><mi>k</mi></msub><msub><mi>w</mi><mi>l</mi></msub><msub><mi>ρ</mi><mrow><mi>j</mi><mi>k</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>ρ</mi><mrow><mi>j</mi><mi>l</mi></mrow></msub><mo>+</mo><msub><mi>ρ</mi><mrow><mi>k</mi><mi>l</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>C</mi><msup><mi>d</mi><mn>2</mn></msup><mi>τ</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+  \sum_{\substack{j,k,l:\,\rho_{jk}&lt;\sigma\\
+                      \rho_{jl},\rho_{kl}\le\epsilon}}
+          w_jw_kw_l \rho_{jk}(\rho_{jl}+\rho_{kl})\le C d^2\tau .
+</annotation></semantics></math> Indeed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>a</mi><mi>b</mi><mo>≤</mo><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">2ab\le a^2+b^2</annotation></semantics></math>,
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>≤</mo><mn>2</mn><mi>c</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">c\le2c(1-c)</annotation></semantics></math>
+for the small overlaps. With
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><msup><mi>e</mi><mrow><mi>−</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo>−</mo><mn>2</mn><mi>σ</mi><mo>−</mo><mi>C</mi><mi>ϵ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>x</mi></mrow></msup></mrow><annotation encoding="application/x-tex">x^2 e^{-(3-2\sigma-C\epsilon)x}</annotation></semantics></math>
+and (4), this gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>O</mi><mo>*</mo></msub><mrow><mo stretchy="true" form="prefix">(</mo><msup><mo>ℓ</mo><mn>2</mn></msup><mi>τ</mi><mi>/</mi><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O_*(\ell^2\tau/d)</annotation></semantics></math>,
+as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>d</mi><mrow><mi>C</mi><mi>ϵ</mi></mrow></msup><annotation encoding="application/x-tex">d^{C\epsilon}</annotation></semantics></math>
+is bounded. The remaining integral vanishes by phase. This proves (5) by
+integration in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>.</p>
+<h2 id="replacing-a-conditioned-coordinate">4. Replacing a conditioned
+coordinate</h2>
+<p>For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>∈</mo><mi>R</mi><mo>,</mo><mspace width="0.222em"></mspace><mrow><mo stretchy="true" form="prefix">|</mo><mi>R</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mn>2</mn><mo>,</mo><mspace width="0.222em"></mspace><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>z</mi><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mo>=</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">i\in R,\ |R|\le2,\ |z|^2=x</annotation></semantics></math>,
+let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>Z</mi><mi>z</mi></msup><mo>=</mo><msub><mi>Q</mi><mi>i</mi></msub><mi>Z</mi><mo>+</mo><mi>z</mi><msub><mi>u</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">Z^z=Q_i Z+z u_i</annotation></semantics></math>.
+For every real or complex polynomial
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><mi>M</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>Z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">M=M(Z)</annotation></semantics></math>
+of degree at most two in real Gaussian coordinates,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">[</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>M</mi><mo stretchy="true" form="postfix">|</mo></mrow><mspace width="0.167em"></mspace><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>W</mi><mi>R</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>Z</mi><mi>z</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mi>W</mi><mi>R</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>Z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mo>≤</mo><msub><mi>o</mi><mo>∘</mo></msub><mrow><mo stretchy="true" form="prefix">(</mo><msqrt><msub><mi>τ</mi><mi>i</mi></msub></msqrt><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mo stretchy="false" form="postfix">∥</mo><mi>M</mi><msub><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+  \mathbb E[|M|\,|W_R(Z^z)-W_R(Z)|]
+               \le o_\circ(\sqrt{\tau_i})\,\|M\|_2 .
+ \tag{8}
+</annotation></semantics></math> The indicator difference uses the same
+residual list. We use two elementary moment bounds:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>M</mi><msub><mo stretchy="false" form="postfix">∥</mo><mn>4</mn></msub><mo>≤</mo><mi>C</mi><mo stretchy="false" form="postfix">∥</mo><mi>M</mi><msub><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">\|M\|_4\le C\|M\|_2</annotation></semantics></math>,
+and the conditional second norm given a projection onto at most two
+complex dimensions of norm
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>
+is at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">∥</mo><mi>M</mi><msub><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">C(1+b^2)\|M\|_2</annotation></semantics></math>.
+The first follows by diagonalizing real quadratic forms and expanding
+fourth moments of sums of independent centered squared normals, treating
+the constant and linear parts separately by orthogonality of Hermite
+degrees. The second follows by expansion in an orthonormal Hermite basis
+on the conditioned coordinates and Cauchy–Schwarz; the fixed-dimensional
+degree-two basis has pointwise norm
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(1+b^2)</annotation></semantics></math>.</p>
+<p>When the indicators differ, some selected
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+changes disk status and every other disk holds at one of the two inputs.
+Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>=</mo><msub><mi>ρ</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><mo>,</mo><mspace width="0.222em"></mspace><mi>c</mi><mo>=</mo><msub><mi>c</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\rho=\rho_{ik},\ c=c_{ik}</annotation></semantics></math>.
+The selection probability is at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>k</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">w_k(1-c)</annotation></semantics></math>.
+Condition on the Gaussian projection onto
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>span</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>u</mi><mi>i</mi></msub><mo>,</mo><msub><mi>u</mi><mi>k</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\operatorname{span}(u_i,u_k)</annotation></semantics></math>;
+the probability of the remaining disks at either specified input is at
+most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><msup><mi>e</mi><mrow><mi>−</mi><mi>a</mi><mi>m</mi></mrow></msup></mrow><annotation encoding="application/x-tex">C e^{-a m}</annotation></semantics></math>
+by (4).</p>
+<p>For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>&gt;</mo><mi>ϵ</mi><mo>=</mo><msup><mo>ℓ</mo><mrow><mi>−</mi><mn>4</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\rho&gt;\epsilon=\ell^{-4}</annotation></semantics></math>,
+the probability of being outside either before or after replacement is
+at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msup><mi>e</mi><mrow><mi>−</mi><mi>x</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>4</mn></mrow></msup></mrow><annotation encoding="application/x-tex">2 e^{-x(1-c)/4}</annotation></semantics></math>
+before imposing the other disks. In fact the shifted coordinate has mean
+of modulus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><msqrt><mi>x</mi></msqrt></mrow><annotation encoding="application/x-tex">\rho\sqrt x</annotation></semantics></math>
+and variance
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">1-c</annotation></semantics></math>,
+so the Gaussian tail exponent is at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>ρ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>ρ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">x(1-\rho)/(1+\rho)</annotation></semantics></math>.
+Summing with selection and damping gives a probability
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>O</mi><mo>∘</mo></msub><mrow><mo stretchy="true" form="prefix">(</mo><mo>min</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>τ</mi><mi>i</mi></msub><mo>,</mo><mn>1</mn><mi>/</mi><mo>ℓ</mo><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O_\circ(\min(\tau_i,1/\ell))</annotation></semantics></math>.
+For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>≥</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\rho\ge1/2</annotation></semantics></math>
+use both
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><msub><mi>w</mi><mi>k</mi></msub><mi>c</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>τ</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\sum w_k c(1-c)=\tau_i</annotation></semantics></math>
+(with this sum over all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>)
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>sup</mo><mrow><mi>s</mi><mo>≥</mo><mn>0</mn></mrow></msub><mi>s</mi><msup><mi>e</mi><mrow><mi>−</mi><mo>ℓ</mo><mi>s</mi><mi>/</mi><mn>4</mn></mrow></msup><mo>=</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mi>/</mi><mo>ℓ</mo><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\sup_{s\ge0} s e^{-\ell s/4}=O(1/\ell)</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><msub><mi>w</mi><mi>k</mi></msub><mi>c</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\sum w_k c=1</annotation></semantics></math>,
+trading
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>ℓ</mo><annotation encoding="application/x-tex">\ell</annotation></semantics></math>
+by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>m</mi><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>4</mn></mrow></msup><annotation encoding="application/x-tex">m^{(1-c)/4}</annotation></semantics></math>.
+For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϵ</mi><mo>&lt;</mo><mi>ρ</mi><mo>&lt;</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\epsilon&lt;\rho&lt;1/2</annotation></semantics></math>
+use
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><msup><mi>ϵ</mi><mrow><mi>−</mi><mn>2</mn></mrow></msup><msup><mi>d</mi><mrow><mi>−</mi><mn>3</mn><mi>/</mi><mn>16</mn></mrow></msup><msub><mi>τ</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">C\epsilon^{-2} d^{-3/16}\tau_i</annotation></semantics></math>
+inside the envelope. Hölder with the fourth norm thus bounds this part
+of (8), since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>min</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>τ</mi><mi>i</mi></msub><mo>,</mo><mn>1</mn><mi>/</mi><mo>ℓ</mo><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mn>3</mn><mi>/</mi><mn>4</mn></mrow></msup><mo>≤</mo><msup><mo>ℓ</mo><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>4</mn></mrow></msup><msqrt><msub><mi>τ</mi><mi>i</mi></msub></msqrt></mrow><annotation encoding="application/x-tex">\min(\tau_i,1/\ell)^{3/4}\le \ell^{-1/4}\sqrt{\tau_i}</annotation></semantics></math>.</p>
+<p>For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>≤</mo><mi>ϵ</mi></mrow><annotation encoding="application/x-tex">\rho\le\epsilon</annotation></semantics></math>,
+write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><msubsup><mi>u</mi><mi>i</mi><mo>*</mo></msubsup><mi>Z</mi></mrow><annotation encoding="application/x-tex">v=u_i^* Z</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>u</mi><mi>k</mi><mo>*</mo></msubsup><msub><mi>Q</mi><mi>i</mi></msub><mi>Z</mi><mo>=</mo><msqrt><mrow><mn>1</mn><mo>−</mo><mi>c</mi></mrow></msqrt><mspace width="0.167em"></mspace><mi>g</mi></mrow><annotation encoding="application/x-tex">u_k^*Q_i Z=\sqrt{1-c}\,g</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>
+independent standard complex Gaussian. A change requires
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">|</mo><msqrt><mrow><mn>1</mn><mo>−</mo><mi>c</mi></mrow></msqrt><mspace width="0.167em"></mspace><mrow><mo stretchy="true" form="prefix">|</mo><mi>g</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>−</mo><msqrt><mi>x</mi></msqrt><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">|</mo><mo>≤</mo><mi>ρ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msqrt><mi>x</mi></msqrt><mo>+</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>v</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+        \big|\sqrt{1-c}\,|g|-\sqrt x\big|\le\rho(\sqrt x+|v|).
+</annotation></semantics></math> The conditional probability given
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
+is at most
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mi>ρ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>x</mi><mo>+</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>v</mi><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>e</mi><mrow><mi>−</mi><mi>x</mi><mo>+</mo><mi>C</mi><mi>ϵ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>v</mi><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup></mrow><annotation encoding="application/x-tex">
+       C\rho(1+x+|v|^2)e^{-x+C\epsilon(x+|v|^2)}
+</annotation></semantics></math> by bounding the length and lower
+endpoint of the interval of allowed squared moduli. On that interval
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>g</mi><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mo>≤</mo><mi>C</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>v</mi><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">|g|^2\le C(x+|v|^2)</annotation></semantics></math>.
+Use conditional Cauchy–Schwarz with the remaining disks and the
+conditional second norm of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>;
+this retains
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><msup><mi>e</mi><mrow><mi>−</mi><mi>a</mi><mi>m</mi><mi>/</mi><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">C e^{-a m/2}</annotation></semantics></math>
+and costs
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>x</mi><mo>+</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>v</mi><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">∥</mo><mi>M</mi><msub><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">C(1+x+|v|^2)\|M\|_2</annotation></semantics></math>.
+Integrate over
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
+and use
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mrow><mi>ρ</mi><mo>≤</mo><mi>ϵ</mi></mrow></msub><msub><mi>w</mi><mi>k</mi></msub><mi>ρ</mi><mo>≤</mo><mi>C</mi><msqrt><mrow><mi>d</mi><msub><mi>τ</mi><mi>i</mi></msub></mrow></msqrt></mrow><annotation encoding="application/x-tex">\sum_{\rho\le\epsilon}w_k\rho\le C\sqrt{d\tau_i}</annotation></semantics></math>.
+The result is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>O</mi><mo>∘</mo></msub><mrow><mo stretchy="true" form="prefix">(</mo><msup><mo>ℓ</mo><mn>2</mn></msup><msup><mi>d</mi><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup><msqrt><msub><mi>τ</mi><mi>i</mi></msub></msqrt><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">∥</mo><mi>M</mi><msub><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">O_\circ(\ell^2 d^{-1/2}\sqrt{\tau_i})\|M\|_2</annotation></semantics></math>.
+This proves (8).</p>
+<h2 id="centered-quadratic-tests-and-the-winning-label">5. Centered
+quadratic tests and the winning label</h2>
+<p>Fix
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>i</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">R=\{i\}</annotation></semantics></math>,
+and let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mn>0</mn></msub><mo>=</mo><msub><mi>Q</mi><mi>i</mi></msub><msub><mi>B</mi><mi>i</mi></msub><msub><mi>Q</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">C_0=Q_i B_i Q_i</annotation></semantics></math>.
+An integration by parts gives
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">[</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>Z</mi><mo>*</mo></msup><msub><mi>C</mi><mn>0</mn></msub><mi>Z</mi><mo>−</mo><mo>tr</mo><msub><mi>C</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>W</mi><mi>R</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>Z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mspace width="1.0em"></mspace><mo>=</mo><mi>−</mi><msup><mi>e</mi><mrow><mi>−</mi><mi>x</mi></mrow></msup><munder><mo>∑</mo><mi>j</mi></munder><msubsup><mi>w</mi><mi>j</mi><mi>R</mi></msubsup><mspace width="0.167em"></mspace><mi>𝔼</mi><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">[</mo><mo>Re</mo><mo stretchy="false" form="prefix">{</mo><mover><mi>z</mi><mo accent="true">‾</mo></mover><mspace width="0.167em"></mspace><msubsup><mi>u</mi><mi>j</mi><mo>*</mo></msubsup><msub><mi>C</mi><mn>0</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><msub><mi>u</mi><mi>j</mi></msub><mo>+</mo><msub><mi>Q</mi><mi>j</mi></msub><mi>Z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">}</mo><msub><mi>W</mi><mrow><mi>R</mi><mo>∪</mo><mo stretchy="false" form="prefix">{</mo><mi>j</mi><mo stretchy="false" form="postfix">}</mo></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><msub><mi>u</mi><mi>j</mi></msub><mo>+</mo><msub><mi>Q</mi><mi>j</mi></msub><mi>Z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mo>,</mo></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{split}
+ &amp;\mathbb E[(Z^*C_0 Z-\operatorname{tr}C_0)W_R(Z)]\\
+ &amp;\quad=- e^{-x}\sum_j w_j^R\,
+   \mathbb E\!\left[
+   \operatorname{Re}\{\bar z\,u_j^* C_0 (z u_j+Q_j Z)\}
+                W_{R\cup\{j\}}(z u_j+Q_j Z)\right],
+\end{split}
+ \tag{9}
+</annotation></semantics></math> where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><msqrt><mi>x</mi></msqrt><msup><mi>e</mi><mrow><mi>i</mi><mi>θ</mi></mrow></msup></mrow><annotation encoding="application/x-tex">z=\sqrt x e^{i\theta}</annotation></semantics></math>
+uses an independent uniform phase; terms with zero weight are omitted.
+Indeed use
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><msub><mover><mi>Z</mi><mo accent="true">‾</mo></mover><mi>a</mi></msub><mi>f</mi><mo>=</mo><mi>𝔼</mi><msub><mi>∂</mi><msub><mi>Z</mi><mi>a</mi></msub></msub><mi>f</mi></mrow><annotation encoding="application/x-tex">\mathbb E\bar Z_a f=\mathbb E\partial_{Z_a} f</annotation></semantics></math>
+on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mn>0</mn></msub><mi>Z</mi></mrow><annotation encoding="application/x-tex">C_0 Z</annotation></semantics></math>
+times the disk indicators, taking real parts. Differentiating a disk
+inserts its boundary delta, whose scalar density is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mi>−</mi><mi>x</mi></mrow></msup><annotation encoding="application/x-tex">e^{-x}</annotation></semantics></math>;
+conditioning the list gives (9). This can equally be done by smooth
+approximations: for each selected independent tuple the joint coordinate
+density is nonsingular, so the other disk boundaries have zero
+conditional measure and Gaussian polynomial moments at the single
+boundary are locally bounded.</p>
+<p>In (9) replace the indicator by its unconditioned-Gaussian version
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mrow><mi>R</mi><mo>∪</mo><mo stretchy="false" form="prefix">{</mo><mi>j</mi><mo stretchy="false" form="postfix">}</mo></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>Z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">W_{R\cup\{j\}}(Z)</annotation></semantics></math>,
+with error bounded by (8) using coordinate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>
+and polynomial norm at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">∥</mo><msub><mi>C</mi><mn>0</mn></msub><msub><mi>u</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">∥</mo></mrow><annotation encoding="application/x-tex">C(1+x)\|C_0u_j\|</annotation></semantics></math>.
+The remaining linear term in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>
+has zero expectation by global phase symmetry; use (5) on the constant
+term. Since
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>w</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">∥</mo><msub><mi>C</mi><mn>0</mn></msub><msub><mi>u</mi><mi>j</mi></msub><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo>=</mo><mo stretchy="false" form="postfix">∥</mo><msub><mi>C</mi><mn>0</mn></msub><msubsup><mo stretchy="false" form="postfix">∥</mo><mi>F</mi><mn>2</mn></msubsup><mo>,</mo><mspace width="1.0em"></mspace><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>w</mi><mi>j</mi></msub><msub><mi>τ</mi><mi>j</mi></msub><mo>=</mo><mi>d</mi><mi>τ</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>ν</mi><mo>≤</mo><mi>τ</mi><mo>≤</mo><mn>1</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">
+ \sum_j w_j\|C_0u_j\|^2=\|C_0\|_F^2,\quad
+ \sum_j w_j\tau_j=d\tau,\qquad
+ \nu\le\tau\le1 ,
+</annotation></semantics></math> the sum of the two errors is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>O</mi><mo>∘</mo></msub><mrow><mo stretchy="true" form="prefix">(</mo><mo>ℓ</mo><msup><mi>d</mi><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup><msqrt><mi>τ</mi></msqrt><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">∥</mo><msub><mi>C</mi><mn>0</mn></msub><msub><mo stretchy="false" form="postfix">∥</mo><mi>F</mi></msub></mrow><annotation encoding="application/x-tex">O_\circ(\ell d^{-1/2}\sqrt\tau)\|C_0\|_F</annotation></semantics></math>
+by Cauchy–Schwarz and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>e</mi><mrow><mi>−</mi><mi>x</mi></mrow></msup><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>m</mi><mi>/</mi><mi>d</mi></mrow><annotation encoding="application/x-tex">(1+x)e^{-x}=(1+x)m/d</annotation></semantics></math>.
+Finally
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><munder><mo>∑</mo><mi>j</mi></munder><msubsup><mi>w</mi><mi>j</mi><mi>R</mi></msubsup><msubsup><mi>u</mi><mi>j</mi><mo>*</mo></msubsup><msub><mi>C</mi><mn>0</mn></msub><msub><mi>u</mi><mi>j</mi></msub><mo>−</mo><mo>tr</mo><msub><mi>C</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>w</mi><mi>j</mi></msub><msub><mi>c</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>c</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">∥</mo><msub><mi>C</mi><mn>0</mn></msub><msub><mo stretchy="false" form="postfix">∥</mo><mi>F</mi></msub><mo>=</mo><msub><mi>τ</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">∥</mo><msub><mi>C</mi><mn>0</mn></msub><msub><mo stretchy="false" form="postfix">∥</mo><mi>F</mi></msub></mrow><annotation encoding="application/x-tex">
+ \left|\sum_j w_j^R u_j^* C_0u_j-\operatorname{tr}C_0\right|
+ \le\sum_j w_j c_{ij}(1-c_{ij})\|C_0\|_F=\tau_i\|C_0\|_F
+</annotation></semantics></math> because
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mn>0</mn></msub><mo>=</mo><msub><mi>Q</mi><mi>i</mi></msub><msub><mi>C</mi><mn>0</mn></msub><msub><mi>Q</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">C_0=Q_i C_0 Q_i</annotation></semantics></math>.
+Consequently (9) equals
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>x</mi><msup><mi>e</mi><mrow><mi>−</mi><mi>x</mi></mrow></msup><msup><mi>q</mi><mrow><mi>d</mi><mo>−</mo><mn>2</mn></mrow></msup><mo>tr</mo><msub><mi>C</mi><mn>0</mn></msub><mo>+</mo><msub><mi>o</mi><mo>∘</mo></msub><mrow><mo stretchy="true" form="prefix">(</mo><msqrt><msub><mi>τ</mi><mi>i</mi></msub></msqrt><mo>+</mo><msqrt><mi>τ</mi></msqrt><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">∥</mo><msub><mi>C</mi><mn>0</mn></msub><msub><mo stretchy="false" form="postfix">∥</mo><mi>F</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+    -x e^{-x}q^{d-2}\operatorname{tr}C_0+
+             o_\circ(\sqrt{\tau_i}+\sqrt\tau)\|C_0\|_F .
+ \tag{10}
+</annotation></semantics></math></p>
+<p>To evaluate the winning test, condition on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>∈</mo><mi>D</mi><mo>,</mo><mspace width="0.222em"></mspace><msubsup><mi>u</mi><mi>i</mi><mo>*</mo></msubsup><mi>Z</mi><mo>=</mo><mi>z</mi><mo>,</mo><mspace width="0.222em"></mspace><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>z</mi><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mo>=</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">i\in D,\ u_i^*Z=z,\ |z|^2=x</annotation></semantics></math>.
+In the residual Gaussian representation the test is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>Q</mi><mi>i</mi></msub><mi>Z</mi><mo>+</mo><mi>z</mi><msub><mi>u</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>*</mo></msup><msub><mi>B</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>Q</mi><mi>i</mi></msub><mi>Z</mi><mo>+</mo><mi>z</mi><msub><mi>u</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">M=(Q_i Z+z u_i)^*B_i(Q_i Z+z u_i)</annotation></semantics></math>.
+It has mean
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>tr</mo><msub><mi>B</mi><mi>i</mi></msub><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>b</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">m_i(x)=\operatorname{tr}B_i+(x-1)b_i</annotation></semantics></math>
+and second norm at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>x</mi><mo>−</mo><mo>ℓ</mo><mo stretchy="true" form="postfix">|</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>R</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">C(1+|x-\ell|)R_i</annotation></semantics></math>
+by the quadratic variance formula
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><msub><mi>C</mi><mn>0</mn></msub><msubsup><mo stretchy="false" form="postfix">∥</mo><mi>F</mi><mn>2</mn></msubsup><mo>+</mo><mn>2</mn><mi>x</mi><mo stretchy="false" form="postfix">∥</mo><msub><mi>Q</mi><mi>i</mi></msub><msub><mi>B</mi><mi>i</mi></msub><msub><mi>u</mi><mi>i</mi></msub><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\|C_0\|_F^2+2x\|Q_iB_i u_i\|^2</annotation></semantics></math>.
+That
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+wins is the event
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mi>R</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>Z</mi><mi>z</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">W_R(Z^z)=1</annotation></semantics></math>.
+Replace the indicator by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mi>R</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>Z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">W_R(Z)</annotation></semantics></math>
+using (8). The linear term vanishes, the centered quadratic term gives
+(10), and the mean term gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>q</mi><mrow><mi>d</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">m_i(x)q^{d-1}</annotation></semantics></math>
+up to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>o</mi><mo>∘</mo></msub><mrow><mo stretchy="true" form="prefix">(</mo><msqrt><mi>τ</mi></msqrt><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>R</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">o_\circ(\sqrt\tau)R_i</annotation></semantics></math>
+by (5), since
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ν</mi><mo>≤</mo><mo>min</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>τ</mi><mo>,</mo><mi>C</mi><mi>/</mi><mo>ℓ</mo><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>C</mi><mi>′</mi><msqrt><mrow><mi>τ</mi><mi>/</mi><mo>ℓ</mo></mrow></msqrt><mi>.</mi></mrow><annotation encoding="application/x-tex">
+       \nu\le\min(\tau,C/\ell)\le C&#39;\sqrt{\tau/\ell}.
+</annotation></semantics></math> Thus
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><msup><mi>Z</mi><mo>*</mo></msup><msub><mi>B</mi><mi>J</mi></msub><mi>Z</mi><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>w</mi><mi>i</mi></msub><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><msup><mi>e</mi><mrow><mi>−</mi><mi>x</mi></mrow></msup><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>m</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>q</mi><mrow><mi>d</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>−</mo><mi>x</mi><msup><mi>e</mi><mrow><mi>−</mi><mi>x</mi></mrow></msup><msup><mi>q</mi><mrow><mi>d</mi><mo>−</mo><mn>2</mn></mrow></msup><mo>tr</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>Q</mi><mi>i</mi></msub><msub><mi>B</mi><mi>i</mi></msub><msub><mi>Q</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msub><mi>o</mi><mo>∘</mo></msub><mrow><mo stretchy="true" form="prefix">(</mo><msqrt><msub><mi>τ</mi><mi>i</mi></msub></msqrt><mo>+</mo><msqrt><mi>τ</mi></msqrt><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>R</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">]</mo></mrow><mi>d</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ \mathbb E Z^* B_J Z
+   =\sum_i w_i\int_0^\infty e^{-x}
+   \left[
+     m_i(x)q^{d-1}-x e^{-x} q^{d-2}\operatorname{tr}(Q_i B_i Q_i)
+                +o_\circ(\sqrt{\tau_i}+\sqrt\tau)R_i
+   \right]dx .
+</annotation></semantics></math> Both displayed main terms sum to zero
+at every
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+by the centering assumptions. The error is integrable against
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">m\,dx</annotation></semantics></math>
+by the envelope convention, proving (2).
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>▫</mi><annotation encoding="application/x-tex">\square</annotation></semantics></math></p>
+<p>The standard volume-sampling identity, geometric Gaussian
+Brascamp–Lieb inequality and Gaussian covariance interpolation are not
+new. The relative estimates here concern their combination for
+volume-sampled complex coordinates and arbitrary marked quadratic
+scores, with no loss independent of the frame deficit.</p>
+</body>
+</html>
