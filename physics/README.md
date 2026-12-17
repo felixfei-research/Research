@@ -25,6 +25,7 @@
 
 ## Mathematical physics
 
+- [The Sharp Logarithmic Overhauser Threshold in High-Density Coulomb Hartree–Fock Jellium](mathematical-physics/sharp-overhauser-hartree-fock-threshold/) · December 17, 2026
 - [The Axilrod–Teller–Muto law for separated hydrogen atoms uniformly in their number](mathematical-physics/uniform-electronic-axilrod-teller/) · December 17, 2026
 - [The London law for separated hydrogen atoms, uniformly in the number of atoms](mathematical-physics/uniform-exact-london-law/) · December 17, 2026
 - [A uniform charge gap for the spinful filling-one Coulomb lowest Landau level](mathematical-physics/spinful-filling-one-coulomb-charge-gap/) · December 17, 2026
