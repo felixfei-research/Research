@@ -8,6 +8,7 @@
 
 ## Probability and stochastic analysis
 
+- [The optimal cost of an online spanning tree in random order](probability/online-spanning-tree-random-order/) · December 17, 2026
 - [Cover times and strictly positive local times on compact real trees](probability/compact-real-tree-cover-local-times/) · December 17, 2026
 - [Sharp angular integrability for the derivative martingale of branching Brownian motion](probability/branching-brownian-angular-integrability/) · December 17, 2026
 - [Opening bonds lowers quenched entropy in a jointly ergodic coupling](probability/nonmonotone-quenched-percolation-entropy/) · December 17, 2026 · [DOI](https://doi.org/10.5281/zenodo.25324686)
