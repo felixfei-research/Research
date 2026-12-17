@@ -2,7 +2,7 @@
 
 # Physics and quantum information
 
-[All research](../README.md)
+[Research home](../README.md)
 
 ## Quantum information
 
