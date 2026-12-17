@@ -1,0 +1,107 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\FN}{\mathrm{D}}
+\title{The weak-coupling energy cost of spin-separated fermion signs}
+\author{Felix Dongting Fei}
+\date{December 17, 2026}
+\begin{document}
+\begin{abstract}
+We compute the leading weak-coupling variational error of requiring the sign of a real electronic wavefunction to factor across two spin populations, without restricting its amplitude or the measurable sign factors. For a simple gapped product reference with regular nodal sheets off sets of zero Sobolev capacity, the coefficient is the difference of the free and fixed-node resolvents in the double-excitation sector. For a four-electron two-center Coulomb Hamiltonian this difference is strictly positive. In that example the interacting scalar spin component has two nodal cells, whereas its noninteracting reference has four.
+\end{abstract}
+\maketitle
+\section{Optimizing separated signs}
+Consider real scalar Coulomb Schr\"odinger operators \(H_A,H_B\) on the antisymmetric spatial spaces of two fixed spin populations. Let their real normalized ground states \(\phi_A,\phi_B\) be simple and gapped, with energies \(e_A,e_B\). Assume that the orbitals are continuous, and smooth off the Coulomb singularities, and that their zero sets off these singularities are smooth regular hypersurfaces apart from a locally \(H^1\)-polar set. Here polar means of zero local Sobolev capacity; the Coulomb collision sets are also assumed locally polar. Write
+\[
+ \Phi=\phi_A\otimes\phi_B,\quad A_i=H_i-e_i,\quad
+ A=A_A\otimes1+1\otimes A_B,\quad Q_i=1-|\phi_i\rangle\langle\phi_i|.
+\]
+Let \(H(g)=H_A\otimes1+1\otimes H_B+gW\), with a real spin-permutation-invariant Coulomb perturbation \(W\), \(W\Phi\in L^2\), and an analytic, simple isolated ground branch \(\Psi_g\) in the form domain at \(g=0\). The branch is chosen real, normalized and continuous from \(\Phi\). We write \(E(g)\) for its energy and \(E_{\rm sep}(g)\) for the infimum of the form over normalized real separately antisymmetric \(u\in H^1\) for which \(s(X)t(Y)u(X,Y)\ge0\) a.e., with measurable factors \(s,t\) taking values in \(\{-1,1\}\). In particular a nonnegative amplitude can depend freely on both blocks.
+
+Let \(A_i^{\FN}\) denote the Dirichlet form restriction of \(H_i-e_i\) to the complement of the old zeros, with the same antisymmetry. Put \(d=(Q_A\otimes Q_B)W\Phi\). A subscript \(d\) on an operator denotes restriction to the double-excitation space, meaning orthogonality to the ground in each block.
+\begin{theorem}
+As \(g\downarrow0\),
+\[
+ \frac{E_{\rm sep}(g)-E(g)}{g^2}
+ \longrightarrow
+ \ip{d}{A_d^{-1}d}
+ -\ip{d}{(A_A^{\FN}\otimes1+1\otimes A_B^{\FN})_d^{-1}d}.
+\]
+The same limit holds as \(g\uparrow0\). No optimizer or smooth deformation of a nodal boundary is assumed.
+\end{theorem}
+
+\begin{proof}
+Write \(\Psi_g=\Phi+g\Psi_1+O(g^2)\) in \(H^1\), with \(\Psi_1=-A^{-1}_{\Phi^\perp}(1-|\Phi\rangle\langle\Phi|)W\Phi\).
+Let \(F\) be the antisymmetric \(H^1_0\) space off the product's nodal set. We show that the possible first-order tangent vectors, with weak limits for necessity and strong diagonal recovery for sufficiency, are precisely the normalized part of
+\[
+ F+\{p\otimes\phi_B+\phi_A\otimes q:\ p,q\text{ in the block form spaces}\}.
+\]
+For the lower bound take approximate minimizers with excess \(O(g^2)\); the reference trial gives this order. Choose the global sign to align \(\Psi_g\). The gap and Coulomb form bounds imply \(\|u_g-\Psi_g\|_{H^1}=O(|g|)\), since for normalized states the energy excess is the shifted form on \(u_g-\Psi_g\). Thus \(w_g=(u_g-\Phi)/g\) is bounded in \(H^1\); pass to \(w_g\rightharpoonup w\perp\Phi\).
+
+In a regular sheet chart of the first block use \(x=\phi_A(X)\) as normal coordinate, with tangential variable \(\theta\). Fix finitely many compact second-block patches away from its nodes. In a fixed first-block ball where \(\phi_A\) is bounded below by a positive constant (or has fixed nonzero sign), Fubini and \(u_g\to\Phi\) in \(L^2\) give a row on which the second sign factor, after renormalizing both factors by the same sign, agrees with \(\operatorname{sgn}\phi_B\) up to a set of measure tending to zero on those patches. Indeed any disagreement forces \(u_g\) to have wrong weak sign throughout that row and incurs a fixed squared error. The common renormalization is harmless.
+
+The local trace of \(w_g\) converges strongly in \(L^2\) on compact joint-variable charts by the trace theorem and Rellich. The slice estimate
+\[
+ \int |w_g(\theta,g\tau,Y)-(\operatorname{Tr}_X w_g)(\theta,Y)|^2
+ \,d\theta\,d\tau\,dY
+ \le C|g|\,\|\partial_x w_g\|_{L^2(\mathrm{chart})}^2
+\]
+holds for each bounded \(\tau\) interval by the fundamental theorem on normal slices. On such intervals \(u_g(\theta,g\tau,Y)/g\) therefore converges in local \(L^2\) to \(\tau\phi_B(Y)+\operatorname{Tr}_Xw(\theta,Y)\). For almost every pair \(Y,Y'\), the two values multiplied by their respective second sign factors have a nonnegative product at a common \(X\). Passing to an a.e. subsequence on the specified compact sets shows that
+\[
+ (\tau+\operatorname{Tr}_X w(\theta,Y)/\phi_B(Y))
+ (\tau+\operatorname{Tr}_X w(\theta,Y')/\phi_B(Y'))\ \ge0.
+\]
+Exhaustion yields this for almost every real \(\tau\), so the two ratios agree. Interchanging blocks gives the other trace condition.
+
+Taking the partial inner products of \(w\) with the ground states gives \(p,q\) in the block form spaces. Partial inner products commute with the local trace by approximation and boundedness on \(H^1\). The residual \(r=w-p\otimes\phi_B-\phi_A\otimes q\) has zero trace on every regular sheet. It lies in \(F\): truncate in amplitude first and remove the polar sets by local cutoffs, then apply the zero-trace characterization on smooth local sheets, partition and exhaust. Polar sets in one block remain locally polar on products by tensoring cutoffs, and intersections of two regular sheets have zero \(H^1\) capacity. This proves necessity. Weak lower semicontinuity of the nonnegative form of \(A\) gives the lower bound by the squared \(A^{1/2}\)-distance from \(\Psi_1\) to the tangent space just identified.
+
+For recovery approximate \(p,q\) by smooth sector functions and \(r\in F\) by symmetric-sector compact smooth tests off the zeros and collision sets, in \(H^1\). Such an \(r\) equals \(\Phi f\) for smooth bounded permutation-invariant \(f\). The normalized trial proportional to \((\phi_A+gp)(\phi_B+gq)(1+gf)\) is admissible for \(1+gf>0\). Its derivative is the desired tangent vector after subtracting its component along \(\Phi\). Diagonal recovery proves the upper bound. Both arguments work for negative \(g\) because the sign-product inequality is unchanged when both quotients are divided by negative \(g\).
+
+Finally \(F\) is the product form closure of the block Dirichlet spaces (by tensor density of compact tests on product opens). Each \(\phi_i\) belongs to its own Dirichlet space by nodal truncation. Projection onto each block ground state preserves \(F\), so the tangent contains all singles and its double part is precisely the double Dirichlet space. Completing the square in the double form gives the stated difference of resolvent values.
+\end{proof}
+
+\section{A four-electron Coulomb witness}
+Fix a sufficiently large \(R\). Set \(h=-\Delta/2-|x-Re_z/2|^{-1}-|x+Re_z/2|^{-1}\) and \(W=\sum_{i<j}|x_i-x_j|^{-1}\). Take two electrons of each spin. The two lowest orbitals \(p,q\) are simple, with \(p>0\) even and \(q\) odd under the midplane reflection. Indeed IMS localization to the two hydrogenic wells and their exterior excludes any third low level below a fixed cutoff between the atomic \(1s\) and next level; symmetric and antisymmetric combinations of localized \(1s\) orbitals give one low level of each parity. Positivity makes the ground strict. The block ground is \(\phi=p\wedge q\). Analytic stratification off collisions and uniqueness from vanishing Dirichlet and normal data on a regular analytic sheet exclude a codimension-one singular nodal stratum. The remaining locally stratified codimension-at-least-two sets have zero \(H^1\) capacity, using logarithmic cutoffs in codimension two; Coulomb planes have codimension three.
+
+\begin{theorem}
+At \(g=0\) the real scalar spin component has four nodal cells, and for all sufficiently small \(g>0\) it has exactly two. Its optimized separated-sign error is \(c_Rg^2+o(g^2)\) with \(c_R>0\), and the error using the old noninteracting nodes also has a strictly positive quadratic coefficient. With charges \(Z,Z\) separated by \(R/Z\), the corresponding physical statements hold for sufficiently large integer \(Z\) by \(g=1/Z\) and multiplication of energies by \(Z^2\).
+\end{theorem}
+\begin{proof}
+Choose distinct points \(x_1,x_2\) on the midplane away from nuclei so that \(\partial_z q(x_2)\ne0\). This derivative cannot vanish throughout the plane, by analytic Cauchy uniqueness; \(\phi\) has a regular zero at \(X=(x_1,x_2)\). Let \(A_b=h(1)+h(2)-e_p-e_q\) in the antisymmetric block. For the Coulomb form \(D(f,k)=\iint f(r)k(s)|r-s|^{-1}dr\,ds\) define
+\[
+ C_t(X,r)=[e^{-tA_b}Q_b(\delta_{r=x_1}+\delta_{r=x_2})\phi](X),
+ \qquad Q_b=1-|\phi\rangle\langle\phi|.
+\]
+The notation inside the semigroup denotes multiplication by the density insertion before evaluation, in the sense of distributions in \(r\). At a double node \((X,Y)\) only the double part of the first derivative survives, and its heat-resolvent representation is
+\[
+ \Psi_1(X,Y)=-\int_0^\infty D(C_t(X,\cdot),C_t(Y,\cdot))\,dt .
+\]
+To justify evaluation, the identity holds first in \(L^2\) by projection and the semigroup formula for the positive-gap inverse. The density insertion on a determinant propagates as a sum of two wedges, each with one occupied orbital and a one-particle heat kernel, minus the ground projection. At \(t\le1\), Coulomb heat kernels have a Gaussian upper bound by the Brownian-bridge exponential bound (the uniform bridge integral of the Coulomb potential is \(O(\sqrt{t})\) for small \(t\); bridge subdivision gives the bound on bounded time intervals). The propagated densities are bounded by finitely many mass-bounded Gaussian lumps at scale \(\sqrt t\) plus a fixed ground term. Their Coulomb pairing is \(O(1+t^{-1/2})\) by rescaling and Cauchy--Schwarz in \(D\). At large times the ground subtraction removes the occupied piece, and by the one-particle gap and fixed-time smoothing the remaining kernels decay exponentially in \(L^2(dr)\) on compact evaluation sets; multiplication by occupied \(L^3\) orbitals gives \(L^{6/5}\) decay and hence decay of \(D\). Dominated convergence gives a continuous double component even at shared coordinates. One-block contributions have a continuous single-block resolvent factor and vanish on the double node. Continuity of that factor follows from local elliptic regularity or the same heat bounds applied to the one-body mean Coulomb source. Full local differentiability in \(g\) is used only on compact sets away from all Coulomb collisions, where it follows from the analytic operator branch and elliptic bootstrapping.
+
+Writing \(k_t\) for the heat kernel of \(h\), at our mirror-plane pair the wedge formula reduces to
+\[
+ C_t(X,r)=\frac{e^{te_q} q(r)}{\sqrt2}
+   [p(x_1)k_t(x_2,r)-p(x_2)k_t(x_1,r)].
+\]
+At small time and distance comparable to \(\sqrt{t}\) from \(x_2\) on the normal side, \(q(r)\ne0\); the attractive kernel from \(x_2\) dominates the free kernel and the other kernel is exponentially small by separation. Thus \(C_t\) is not zero for small \(t\); Fourier positivity makes \(D(C_t,C_t)>0\). The displayed integral is negative at \((X,X)\), hence also at a nearby mirror-plane regular double node \((X,Y)\) where all four electron coordinates are distinct.
+
+The old block has two cells: the orbit of any nodal cell under \(S_2\) covers all cells by the nodal tiling argument below. At the collision-free double node use \(\phi(X'),\phi(Y')\) as transverse coordinates. There the product plus \(g\Psi_1+O(g^2)\) is negative along \((t,-t)\) through the crossing for small \(g>0\), uniformly on a sufficiently short segment. In coordinates rescaled by \(\sqrt g\) the limiting profile divided by \(g\) is \(uv+\Psi_1(X,Y)\). The segment connects the two formerly distinct negative product cells. Its endpoints can be connected inside those old cells to a pair of points interchanged by simultaneous pair swap, using compact paths avoiding the finitely many collision planes of codimension three. Uniform convergence preserves the signs on those paths. For tiling, truncate any nodal cell and extend by zero; nodal truncation and the weak equation give form energy equal to the eigenvalue times its squared norm. The finite union of its orbit under the separate permutations carries a sector vector of the same Rayleigh quotient. Simplicity forces this orbit to cover all cells. Now simultaneous swap stabilizes the connected negative cell, while a single swap reverses the sign, leaving exactly two cells.
+
+Finally the old-node trace of \(\Psi_1\) is nonzero near the regular collision-free double node, so the ordinary fixed-node squared form distance is strictly positive. For the optimized distance the necessary first-sheet trace is a scalar multiple of \(\phi(Y')\) on each slice. By continuity this is impossible: approaching the second regular node within the positive-\(\phi\) side near \(Y\), the ratio \(\Psi_1/\phi\) tends to \(-\infty\), whereas it is bounded on a fixed nearby patch with \(\phi>0\). Both assertions persist uniformly for first-sheet tangential points near \(X\). The subspace satisfying the factorized trace condition is weakly closed in \(H^1\) since it is the kernel of the continuous map subtracting the partial ground projection from the trace on compact charts (or, locally, using one normalized compact test as the coefficient). Hence the optimized form distance from \(\Psi_1\) is strictly positive by the gap and equivalence of form and \(H^1\) norms on \(\Phi^\perp\). Scaling gives the physical statement.
+\end{proof}
+
+\section*{Relation to prior work}
+Ceperley's tiling principle and the general variational upper bound are prior. Exact two-cell arguments in four-electron atomic \(^{1}S\) states are due to Bressanini, Ceperley and Reynolds and to Bressanini; avoided nodal crossings also occur in earlier examples. Mitas's harmonic analysis uses a BCS variational wavefunction. Rousset studies smooth fixed-node shape derivatives; Rasch, Hu and Mitas study bias numerically. The distinction here is the exact weak-coupling coefficient after optimization over measurable separated signs and its evaluation as strictly positive in a true nonspherical Coulomb example. Many-body joint signs, a general fixed-node algorithm analysis, and finite-coupling extrapolation are outside the result.
+
+\begin{thebibliography}{9}
+\bibitem{Ceperley} D. M. Ceperley, Fermion nodes, J. Stat. Phys. \textbf{63} (1991), 1237--1267.
+\bibitem{BCR} D. Bressanini, D. M. Ceperley and P. J. Reynolds, What do we know about wave function nodes?, \href{https://arxiv.org/abs/quant-ph/0106062}{arXiv:quant-ph/0106062}, Sect.~3.2.
+\bibitem{Bressanini} D. Bressanini, Phys. Rev. B \textbf{86} (2012), 115120, \href{https://doi.org/10.1103/PhysRevB.86.115120}{doi:10.1103/PhysRevB.86.115120}.
+\bibitem{Mitas} L. Mitas, Structure of fermion nodes and nodal cells, Phys. Rev. Lett. \textbf{96} (2006), 240402.
+\bibitem{Rousset} M. Rousset, On a probabilistic interpretation of shape derivatives of Dirichlet groundstates with application to Fermion nodes, ESAIM Math. Model. Numer. Anal. \textbf{44} (2010), 977--995.
+\bibitem{RHM} K. M. Rasch, S. Hu and L. Mitas, Fixed-node errors in quantum Monte Carlo: interplay of electron density and node nonlinearities, \href{https://arxiv.org/abs/1310.2311v2}{arXiv:1310.2311v2}.
+\end{thebibliography}
+\end{document}
