@@ -34,3 +34,4 @@ Public research and supporting materials, organized by discipline.
 ### Statistical mechanics
 
 - [Thermodynamics of Hard-Core Dipoles in an Applied Field: A Local Bulk Law and the Nonlocal Shape Term](physics/statistical-mechanics/mobile-dipole-thermodynamics/) · December 17, 2026
+- [From Random Dielectrics to the Thermal Casimir Force](physics/statistical-mechanics/thermal-casimir-random-dielectrics/) · December 17, 2026
