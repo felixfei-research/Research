@@ -6,3 +6,7 @@ For every sufficiently large finite dimension, the projective and all-POVM isotr
 
 - Projective and All-POVM Isotropic Quantum Steering Thresholds Coincide in Sufficiently Large Dimensions: [PDF](isotropic-steering.pdf) · [LaTeX](isotropic-steering.tex) · [Cite](citation.bib)
 - A Relative Comparison for Volume-Sampled Gaussian Maxima in Isotropic Quantum Steering: [PDF](gaussian-maxima.pdf) · [LaTeX](gaussian-maxima.tex) · [Cite](citation.bib)
+
+## Zenodo
+
+- [Projective and All-POVM Isotropic Quantum Steering Thresholds Coincide in Sufficiently Large Dimensions](https://doi.org/10.5281/zenodo.25312903) (includes the companion PDF)

@@ -16,15 +16,15 @@ Public research and supporting materials, organized by discipline.
 
 ### Probability and stochastic analysis
 
-- [Brownian Membranes without Strong Solutions: Atar–Budhiraja Problems 1a and 1b](mathematics/probability/brownian-membranes/) · December 17, 2026
+- [Brownian Membranes without Strong Solutions: Atar–Budhiraja Problems 1a and 1b](mathematics/probability/brownian-membranes/) · December 17, 2026 · [Flat-membrane DOI](https://doi.org/10.5281/zenodo.25312893) · [Circular-membrane DOI](https://doi.org/10.5281/zenodo.25312897)
 
-- [BRAVO for Critical Finite-Buffer Renewal Queues](mathematics/probability/finite-buffer-bravo/) · December 17, 2026
+- [BRAVO for Critical Finite-Buffer Renewal Queues](mathematics/probability/finite-buffer-bravo/) · December 17, 2026 · [DOI](https://doi.org/10.5281/zenodo.25312917)
 
-- [A Weak Logarithmic Tail and the Cutoff Phase Transition for Continuum Polymers in Lévy Noise](mathematics/probability/levy-polymer-cutoff-transition/) · December 17, 2026
+- [A Weak Logarithmic Tail and the Cutoff Phase Transition for Continuum Polymers in Lévy Noise](mathematics/probability/levy-polymer-cutoff-transition/) · December 17, 2026 · [DOI](https://doi.org/10.5281/zenodo.25312921)
 
 ### Approximation theory and pluripotential theory
 
-- [Baran Metric Classification and Piazzon’s Convex-Body Questions](mathematics/approximation-and-potential-theory/baran-jordan-classification/) · December 17, 2026
+- [Baran Metric Classification and Piazzon’s Convex-Body Questions](mathematics/approximation-and-potential-theory/baran-jordan-classification/) · December 17, 2026 · [DOI](https://doi.org/10.5281/zenodo.25312899)
 
 ### Geometry
 
@@ -34,19 +34,19 @@ Public research and supporting materials, organized by discipline.
 
 ### Partial differential equations
 
-- [Axis-Aligned Steiner Rearrangement Can Slow Fisher–KPP Propagation](mathematics/partial-differential-equations/steiner-rearrangement-fisher-kpp/) · December 17, 2026
+- [Axis-Aligned Steiner Rearrangement Can Slow Fisher–KPP Propagation](mathematics/partial-differential-equations/steiner-rearrangement-fisher-kpp/) · December 17, 2026 · [DOI](https://doi.org/10.5281/zenodo.25312923)
 
 ## Physics and quantum information
 
-- [Isotropic Quantum Steering Thresholds for Projective Measurements and All POVMs](physics/quantum-information/isotropic-steering/) · December 17, 2026
-- [The Sharp Frobenius Radius for Absolute Separability under Positive Perturbations](physics/quantum-information/positive-frobenius-separability/) · December 17, 2026
+- [Isotropic Quantum Steering Thresholds for Projective Measurements and All POVMs](physics/quantum-information/isotropic-steering/) · December 17, 2026 · [DOI](https://doi.org/10.5281/zenodo.25312903)
+- [The Sharp Frobenius Radius for Absolute Separability under Positive Perturbations](physics/quantum-information/positive-frobenius-separability/) · December 17, 2026 · [DOI](https://doi.org/10.5281/zenodo.25312905)
 
 ### Statistical mechanics
 
-- [Thermodynamics of Hard-Core Dipoles in an Applied Field: A Local Bulk Law and the Nonlocal Shape Term](physics/statistical-mechanics/mobile-dipole-thermodynamics/) · December 17, 2026
-- [From Random Dielectrics to the Thermal Casimir Force](physics/statistical-mechanics/thermal-casimir-random-dielectrics/) · December 17, 2026
-- [An Open Set of Strictly Positive Pair Correlations with No Pair Gibbs Realization](physics/statistical-mechanics/pair-correlation-nonrealizability/) · December 17, 2026
+- [Thermodynamics of Hard-Core Dipoles in an Applied Field: A Local Bulk Law and the Nonlocal Shape Term](physics/statistical-mechanics/mobile-dipole-thermodynamics/) · December 17, 2026 · [DOI](https://doi.org/10.5281/zenodo.25312912)
+- [From Random Dielectrics to the Thermal Casimir Force](physics/statistical-mechanics/thermal-casimir-random-dielectrics/) · December 17, 2026 · [DOI](https://doi.org/10.5281/zenodo.25312914)
+- [An Open Set of Strictly Positive Pair Correlations with No Pair Gibbs Realization](physics/statistical-mechanics/pair-correlation-nonrealizability/) · December 17, 2026 · [DOI](https://doi.org/10.5281/zenodo.25312919)
 
 ### Mathematical physics
 
-- [Exact zero-point coefficient for the three-dimensional Coulomb Levy–Lieb functional](physics/mathematical-physics/coulomb-levy-lieb-zero-point-coefficient/) · December 17, 2026
+- [Exact zero-point coefficient for the three-dimensional Coulomb Levy–Lieb functional](physics/mathematical-physics/coulomb-levy-lieb-zero-point-coefficient/) · December 17, 2026 · [DOI](https://doi.org/10.5281/zenodo.25312925)

@@ -6,3 +6,8 @@ A flat membrane and a circular membrane give negative answers to [Atar and Budhi
 
 - A Flat Brownian Membrane with No Strong Solution: Atar–Budhiraja Problem 1a: [PDF](flat-membrane.pdf) · [LaTeX](flat-membrane.tex) · [Cite](citation.bib)
 - A Circular Brownian Membrane with No Strong Solution: Atar–Budhiraja Problem 1b: [PDF](circle-membrane.pdf) · [LaTeX](circle-membrane.tex) · [Cite](citation.bib)
+
+## Zenodo
+
+- [A Flat Brownian Membrane with No Strong Solution: Atar–Budhiraja Problem 1a](https://doi.org/10.5281/zenodo.25312893)
+- [A Circular Brownian Membrane with No Strong Solution: Atar–Budhiraja Problem 1b](https://doi.org/10.5281/zenodo.25312897)

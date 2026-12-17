@@ -6,3 +6,7 @@ The Baran metric of a full-dimensional compact convex body is quadratic exactly 
 
 - Classification of Convex Baran Bodies by Euclidean Jordan Algebras: [PDF](classification.pdf) · [LaTeX](classification.tex) · [Cite](citation.bib)
 - Counterexamples to Piazzon’s Baran Metric Conjecture and Einstein Question: [PDF](piazzon-counterexamples.pdf) · [LaTeX](piazzon-counterexamples.tex) · [Cite](citation.bib)
+
+## Zenodo
+
+- [Classification of Convex Baran Bodies by Euclidean Jordan Algebras](https://doi.org/10.5281/zenodo.25312899) (includes the companion PDF)
