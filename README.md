@@ -39,6 +39,7 @@ Public research and supporting materials, organized by discipline.
 
 ### Partial differential equations
 
+- [Convex constrained minimizing movements for every positive power of mean curvature](mathematics/partial-differential-equations/convex-power-mean-curvature/) · December 17, 2026
 - [Axis-Aligned Steiner Rearrangement Can Slow Fisher–KPP Propagation](mathematics/partial-differential-equations/steiner-rearrangement-fisher-kpp/) · December 17, 2026 · [DOI](https://doi.org/10.5281/zenodo.25312923)
 - [Simplicity and exact free-surface nodal counts for planar sloshing](mathematics/partial-differential-equations/planar-sloshing-nodal-count/) · December 17, 2026
 
