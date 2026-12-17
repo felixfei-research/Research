@@ -14,6 +14,7 @@
 
 ## Statistical mechanics
 
+- [Low-temperature order and quenched coexistence on the long-range Gaussian Nishimori line](statistical-mechanics/long-range-gaussian-nishimori-coexistence/) · December 17, 2026
 - [Relative entropy can increase in homogeneous inelastic hard-sphere gases](statistical-mechanics/granular-hcs-relative-entropy/) · December 17, 2026
 - [Exact Gibbs interaction fits can diverge at any prescribed rate](statistical-mechanics/exact-gibbs-fit-divergence/) · December 17, 2026
 - [Thermodynamics of Hard-Core Dipoles in an Applied Field: A Local Bulk Law and the Nonlocal Shape Term](statistical-mechanics/mobile-dipole-thermodynamics/) · December 17, 2026 · [DOI](https://doi.org/10.5281/zenodo.25312912)
