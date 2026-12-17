@@ -21,6 +21,7 @@
 
 ## Mathematical physics
 
+- [Three spinless orbitals with prescribed density and paramagnetic current](mathematical-physics/three-orbital-current-representability/) · December 17, 2026
 - [The equilibrium relaxation threshold in the Hairer–Mattingly heat chain](mathematical-physics/hairer-mattingly-equilibrium-relaxation/) · December 17, 2026
 - [Lifshitz tails and Poisson edge statistics for the continuum random displacement model](mathematical-physics/random-displacement-lifshitz-edge/) · December 17, 2026
 - [Caflisch–Luke variance growth in scalar conductor and periodic Stokes models](mathematical-physics/caflisch-luke-variance-growth/) · December 17, 2026 — matching typical-particle variance orders for the infinite scalar model, and directional lower bounds for fully interacting periodic Stokes flow in dimensions three and four.
