@@ -25,3 +25,4 @@ Public research and supporting materials, organized by discipline.
 ## Physics and quantum information
 
 - [Isotropic Quantum Steering Thresholds for Projective Measurements and All POVMs](physics/quantum-information/isotropic-steering/) · December 17, 2026
+- [The Sharp Frobenius Radius for Absolute Separability under Positive Perturbations](physics/quantum-information/positive-frobenius-separability/) · December 17, 2026
