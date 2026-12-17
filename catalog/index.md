@@ -103,6 +103,7 @@
 
 #### Mathematical physics
 
+- [Integer-power asymptotics at the critical charge of a two-electron atom](../physics/mathematical-physics/two-electron-critical-charge-bound-branch/) · December 17, 2026
 - [The quantum-dot Faber–Krahn inequality on simply connected domains](../physics/mathematical-physics/simply-connected-quantum-dot-faber-krahn/) · December 17, 2026
 - [The averaged Mott–Berezinskii law for the one-dimensional Anderson model](../physics/mathematical-physics/one-dimensional-anderson-averaged-mott-law/) · December 17, 2026
 - [The Exact Gauge-Invariant Poincaré Exponent for Two-Dimensional Wilson U(1)](../physics/mathematical-physics/wilson-u1-exact-arrhenius-exponent/) · December 17, 2026
