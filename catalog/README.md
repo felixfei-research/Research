@@ -4,4 +4,4 @@ Add one entry to [the catalog](research.json) when publishing a project in Resea
 
 Include only material cleared for public release. Keep existing project paths, citation links, and original releases available when publishing a revision.
 
-Run `python3 tools/render_index.py` to preview the homepage and discipline indexes. After a push to `main`, the research index workflow updates those pages from the catalog.
+Run `python3 tools/render_index.py` to preview the homepage, full index, and discipline pages. After a push to `main`, the research index workflow updates those pages from the catalog.
