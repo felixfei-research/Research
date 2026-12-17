@@ -66,6 +66,7 @@ Public research and supporting materials, organized by discipline.
 
 ### Mathematical physics
 
+- [The equilibrium relaxation threshold in the Hairer–Mattingly heat chain](physics/mathematical-physics/hairer-mattingly-equilibrium-relaxation/) · December 17, 2026
 - [Lifshitz tails and Poisson edge statistics for the continuum random displacement model](physics/mathematical-physics/random-displacement-lifshitz-edge/) · December 17, 2026
 - [Caflisch–Luke variance growth in scalar conductor and periodic Stokes models](physics/mathematical-physics/caflisch-luke-variance-growth/): matching typical-particle variance orders for the infinite scalar model, and directional lower bounds for fully interacting periodic Stokes flow in dimensions three and four.
 - [Exact zero-point coefficient for the three-dimensional Coulomb Levy–Lieb functional](physics/mathematical-physics/coulomb-levy-lieb-zero-point-coefficient/) · December 17, 2026 · [DOI, typeset v2](https://doi.org/10.5281/zenodo.25314241)
