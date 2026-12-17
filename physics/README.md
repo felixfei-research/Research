@@ -25,6 +25,7 @@
 
 ## Mathematical physics
 
+- [The averaged Mott–Berezinskii law for the one-dimensional Anderson model](mathematical-physics/one-dimensional-anderson-averaged-mott-law/) · December 17, 2026
 - [The Exact Gauge-Invariant Poincaré Exponent for Two-Dimensional Wilson U(1)](mathematical-physics/wilson-u1-exact-arrhenius-exponent/) · December 17, 2026
 - [The Sharp Logarithmic Overhauser Threshold in High-Density Coulomb Hartree–Fock Jellium](mathematical-physics/sharp-overhauser-hartree-fock-threshold/) · December 17, 2026
 - [The Axilrod–Teller–Muto law for separated hydrogen atoms uniformly in their number](mathematical-physics/uniform-electronic-axilrod-teller/) · December 17, 2026
