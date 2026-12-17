@@ -20,6 +20,7 @@ Public research and supporting materials, organized by discipline.
 
 - [BRAVO for Critical Finite-Buffer Renewal Queues](mathematics/probability/finite-buffer-bravo/) · December 17, 2026 · [DOI](https://doi.org/10.5281/zenodo.25312917)
 - [Diffusive invariance principle for the ordinary tagged particle in two-dimensional finite-range asymmetric exclusion](mathematics/probability/axis-biased-tagged-exclusion/) · December 17, 2026 · version 2
+- [Invariance principles for a tagged particle in one-dimensional long-range asymmetric exclusion](mathematics/probability/one-dimensional-long-jump-tagged-exclusion/) · December 17, 2026
 
 - [A Weak Logarithmic Tail and the Cutoff Phase Transition for Continuum Polymers in Lévy Noise](mathematics/probability/levy-polymer-cutoff-transition/) · December 17, 2026 · [DOI](https://doi.org/10.5281/zenodo.25312921)
 

@@ -1,0 +1,267 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{linkblue}{RGB}{20,55,100}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue]{hyperref}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\dd}{\,d}
+\DeclareMathOperator{\tr}{tr}
+\setlength{\emergencystretch}{1.5em}
+\title{Invariance principles for a tagged particle in one-dimensional long-range asymmetric exclusion}
+\author{Felix Dongting Fei}
+\date{December 17, 2026}
+\hypersetup{pdftitle={Invariance principles for a tagged particle in one-dimensional long-range asymmetric exclusion},pdfauthor={Felix Dongting Fei}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove the stationary path invariance principle for an ordinary tagged particle in one-dimensional asymmetric simple exclusion with asymmetric power-law jump rates of exponent \(1+\alpha\), for \(3/2\leq\alpha\leq2\).
+The limit is an \(\alpha\)-stable Lévy process below \(\alpha=2\), and Brownian motion at \(\alpha=2\), with the latter on the square-root logarithmically enhanced scale.
+This gives in particular the missing one-dimensional interval in Zhao's invariance principle.
+The key estimate subtracts a ballistic first-chaos corrector from the fluctuating drift; its residual is controlled by the symmetric one- and two-particle forms.
+\end{abstract}
+
+\section{Model and result}
+Fix \(\rho\in(0,1)\), \(c_+,c_-\geq0\) with \(c_+\ne c_-\), and \(3/2\leq\alpha\leq2\).
+For \(z\ne0\) in \(\mathbb Z\) set \(p(z)=c_+z^{-1-\alpha}\) for \(z>0\) and \(p(z)=c_-|z|^{-1-\alpha}\) for \(z<0\); set \(p(0)=0\).
+At rate \(p(z)\) a particle at \(x\) attempts to move to \(x+z\), and moves if that site is vacant.
+Initially sample the Bernoulli(\(\rho\)) product measure conditioned to have a particle at zero and label this particle.
+Its position is \(X_t\).
+Write \(m=\sum_z zp(z)\), finite and nonzero, and \(v=(1-\rho)m\).
+
+\begin{theorem}\label{thm:limit}
+Put \(A_T=T^{1/\alpha}\) for \(\alpha<2\), and \(A_T=\sqrt{T\log T}\) for \(\alpha=2\).
+On every finite interval \([0,H]\), the processes \((X_{Tt}-vTt)/A_T\) converge in law in the Skorokhod \(J_1\) topology.
+For \(\alpha<2\) the limit is the Lévy process with characteristic exponent
+\begin{equation}\label{eq:stable}
+\psi(\theta)=(1-\rho)\int_{\R}(e^{i\theta x}-1-i\theta x)(c_+\mathbf1_{\{x>0\}}+c_-\mathbf1_{\{x<0\}})|x|^{-1-\alpha}\dd x .
+\end{equation}
+Here \(\mathbb E e^{i\theta Y_t}=e^{t\psi(\theta)}\).
+At \(\alpha=2\) the limit is Brownian motion with variance rate \((1-\rho)(c_++c_-)/2\).
+Equivalently, with space normalization \(N\) and time \(N^\alpha\) for \(\alpha<2\) the stable law is unchanged; with space \(N\) and time \(N^2/\log N\) for \(\alpha=2\) the variance rate is \((1-\rho)(c_++c_-)\), since \(A_{N^2/\log N}/N\to\sqrt2\).
+\end{theorem}
+Zhao \cite[Theorem~2.4]{Zhao} proved the corresponding stationary invariance principle in dimension one for \(0<\alpha<3/2\) and in higher dimensions for \(0<\alpha\leq2\).
+Remark~2.5 isolates the one-dimensional interval \([3/2,2]\).
+The exact overlap with the power-law kernel in \cite[\S2]{Zhao} is \(c_+=1,c_-=0\) (and reflection and deterministic rate multiples).
+This result concerns convergence in law, not convergence of actual second moments, and does not cover \(\alpha>2\), zero drift, or finite-range kernels.
+
+\section{Stationary environment and comparison of forms}
+Let \(\eta_t\) be the environment centered at the tag with the tag site suppressed.
+Its stationary law \(\nu\) is the independent Bernoulli(\(\rho\)) law on \(\mathbb Z_*=\mathbb Z\setminus\{0\}\) \cite[\S2]{Zhao}.
+Write \(\chi=\rho(1-\rho)\), \(\xi_y=(\eta(y)-\rho)/\sqrt\chi\).
+Off-origin bulk jumps have generator
+\[
+\sum_{x,y\in\mathbb Z_*}p(y-x)\eta(x)(1-\eta(y))(f(\eta^{x,y})-f(\eta)),
+\]
+where \(\eta^{x,y}\) swaps two occupations.
+The tag term is \(\sum_{z\ne0}p(z)(1-\eta(z))(f(\tau_z\eta)-f(\eta))\).
+Under \(\eta(z)=0\) its new coordinate \(y\) is \(\eta(y+z)\) at \(y\ne-z\), and is zero at \(y=-z\).
+Equivalently before multiplication by \(1-\eta(z)\) use the product-preserving coordinate permutation sending old coordinate \(z\) to new coordinate \(-z\).
+Denote full generator by \(L\) and its symmetric part by \(S\).
+The energy \(-\langle g,Lg\rangle\) is half the stationary integral of the jump rates times squared differences.
+
+Use orthonormal chaoses indexed by subsets of \(\mathbb Z_*\): coefficient \(g(A)\) multiplies \(\prod_{y\in A}\xi_y\).
+For degrees one and two identify with symmetric ordered tuples, allowing fixed combinatorial constants in norm bounds.
+Let \(E(k)=\sum_{z\ne0}s(z)(1-\cos zk)\), with \(s(z)=(p(z)+p(-z))/2\).
+Near zero \(E(k)\) is comparable to \(|k|^\alpha\) for \(\alpha<2\) and \(k^2\log(2/|k|)\) for \(\alpha=2\), by splitting the sum at \(1/|k|\), using \(1-\cos u\) comparable to \(u^2\) for \(|u|\leq1\).
+It is bounded below away from zero.
+For a coefficient \(f\) of degree \(n=1,2\) let \(f^0\) denote its zero extension to free tuples on \(\mathbb Z^n\).
+Then
+\begin{equation}\label{eq:forms}
+\|f\|_{-1,\mu}^2:=\langle f,(\mu-S)^{-1}f\rangle
+\leq C\int_{[-\pi,\pi]^n}\frac{|\widehat{f^0}(k)|^2}{\mu+\sum_j E(k_j)}\dd k.
+\end{equation}
+The same bound with summed right sides holds for a sum of these degrees.
+
+For comparison, bulk energy alone equals the symmetric exclusion form, since the invariant product law and antisymmetry of rates leave exactly the symmetrized rates in the squared-difference form.
+That form preserves degree and moves each ordered coordinate to an unoccupied nonzero site.
+Extend a test function by assigning each free tuple a good representative, identity on good tuples, with each coordinate moved a bounded distance: for example assign sequentially the first available nonzero site among \(x,x+1,x+2\).
+The map has uniformly bounded fibers.
+Each free edge changes one coordinate, by \(z\).
+For large \(|z|\) move the unchanged coordinate if necessary to a nearby temporary site distinct from initial and final positions of the moving coordinate and from zero.
+Make the long jump (length \(z\) plus a bounded correction), then move the unchanged coordinate to its final site.
+All temporary moves have bounded length.
+For bounded \(|z|\), the moving coordinate's endpoints are within a bounded interval of one another.
+If coordinates are far apart use independent direct adjustments; otherwise choose two spare sites within the same bounded enlargement, move the coordinates there and then to their destinations without collision.
+These paths have bounded length.
+For a given long edge, both original free moving-coordinate endpoints and the unchanged coordinate are within bounded distance of the respective path coordinates, so there are only boundedly many free edges using it; the two long rates are comparable.
+For a fixed short path edge in the large-\(|z|\) case, all original positions except at most the remote endpoint of the moving coordinate are within bounded distance of the path coordinates at that edge.
+Summing its weights over the remaining endpoint gives at most \(C\sum_z s(z)\).
+Every allowed bounded displacement has a positive rate bounded below.
+Cauchy--Schwarz along the paths therefore bounds free energy of the extension by true bulk energy.
+Symmetrize the extension if needed.
+Pairing \(f^0\) with this extension gives exactly the true pairing, up to fixed normalization for ordered tuples.
+The variational norm with the \(\mu\) mass term proves \eqref{eq:forms}.
+\section{A ballistic corrector for the fluctuating velocity}
+The tag has instantaneous compensated velocity \(v+F\), where \(F=-\sqrt\chi\sum_z zp(z)\xi_z\).
+Let \(f\) denote its first-chaos coefficients, extended by \(f(0)=0\).
+Choose a nearest-neighbor coefficient walk \(B\) of mean \(\rho m\). Our convention is
+\[
+(Bg)(y)=\sum_h r(h)(g(y-h)-g(y)),\qquad r(1),r(-1)>0,\quad r(1)-r(-1)=\rho m.
+\]
+Set \(u=(\lambda-B)^{-1}f\) on \(\mathbb Z\), and \(g=u-u(0)\delta_0\).
+The same \(g\) denotes the environment observable.
+The biased walk is transient and its Green kernel is uniformly bounded by its value at zero, by hitting-time decomposition.
+As \(f\in\ell^1\), this yields \(\|u\|_\infty\leq C\) and \(u\in\ell^1\) for \(\lambda>0\).
+The symbol of \(\lambda-B\) has modulus at least \(c(\lambda+|k|)\) on \([-\pi,\pi]\) for \(0<\lambda\leq1\).
+Consequently
+\begin{equation}\label{eq:corrector}
+|\widehat g(k)|\leq C/(\lambda+|k|),\quad
+\|g\|_2^2\leq C/\lambda,\quad
+\|g(\cdot-z)-g\|_2^2\leq C|z|\quad(z\ne0).
+\end{equation}
+The last bound follows by integrating \(\min(|zk|^2,1)/k^2\).
+The bulk energy of \(g\) is bounded by \(C\int E(k)/k^2\dd k\), which is finite.
+A tag permutation differs from a full translation only at the suppressed and pinned sites; the resulting coefficient difference has square norm at most \(C(|z|+1)\).
+Thus tag energy is bounded by \(C\sum_z p(z)(|z|+1)\).
+In particular the true energy of \(g\) is bounded uniformly in \(\lambda\).
+
+Write \(F+Lg=\lambda g+b_\lambda\).
+For \(0<\mu\leq1/2\) we prove
+\begin{align}
+\|b_\lambda\|_2&\leq C,\qquad
+\|b_\lambda\|_{-1,\mu}^2\leq C[I_\alpha(\mu)+\lambda^2/\mu],\label{eq:residual}\\
+I_\alpha(\mu)&=1+\iint\frac{\dd k\,\dd l}{\mu+E(k)+E(l)}.\notag
+\end{align}
+Constants are independent of small \(\lambda,\mu\).
+\(I_\alpha\) is bounded for \(\alpha<2\); at \(\alpha=2\) it is \(O(1+\log\log(e^2/\mu))\), by the two-dimensional radial integral with denominator comparable near zero to \(\mu+r^2\log(2/r)\).
+
+\subsection{First-chaos part}
+The full off-origin formula at output site \(y\) is \(Qg(y)+a_g(y)\), where
+\[
+(Qg)(y)=\sum_h q(h)(g(y-h)-g(y)),\qquad
+q(h)=p(h)+(1-\rho)p(-h),
+\]
+and
+\begin{align}
+a_g(y)={}&[\rho p(y)+(1-\rho)p(-y)]g(y)+(1-\rho)p(y)g(-y)\notag\\
+&-(1-2\rho)p(y)[g(-y)-g(y)].\label{eq:local}
+\end{align}
+Indeed, linear projection of \(\eta(x)(1-\eta(y))\) is \(\sqrt\chi[(1-\rho)\xi_x-\rho\xi_y]\); removing jumps involving zero gives the first term in \(a_g\).
+The homogeneous tag part is the reverse shift with rate \((1-\rho)p\), and rewriting the pinned coordinate, using \(\xi_z^2=1+(1-2\rho)\xi_z/\sqrt\chi\), gives the latter two terms.
+For zero extension to the full line the correction is \(a_g\) on \(\mathbb Z_*\) and \(-Qg(0)\) at zero.
+Algebraically the three local terms combine to \((1-\rho)(p(y)+p(-y))g(y)+\rho p(y)g(-y)\).
+Summing and changing \(y\) to \(-y\) in the second term gives \(\sum_y[p(-y)+(1-\rho)p(y)]g(y)=Qg(0)\).
+The extended correction thus has zero mass, and its absolute first moment is bounded uniformly.
+Its Fourier transform is \(O(|k|)\).
+
+The two coefficient walks \(Q,B\) have the same mean \(\rho m\).
+Taylor subtraction, splitting jumps at \(1/|k|\), bounds their symbol difference by \(CE(k)\).
+Since \((\lambda-B)u=f\) and \(g=u-u(0)\delta_0\), the full first-chaos residual is \((Q-B)g\) plus the preceding zero-mass correction plus \(u(0)(\lambda-B)\delta_0\).
+The term with \(B\delta_0\) has zero mass and uniformly bounded first moment.
+The remaining mass term is bounded in squared free massive norm by \(C\lambda^2/\mu\).
+Both \(E(k)/(\lambda+|k|)\) and \(|k|\) give uniformly bounded squared integrals after division by \(\mu+E(k)\), as well as uniformly bounded \(L^2\) norms.
+The comparison of forms proves the assertion for the first-chaos part.
+
+\subsection{Second-chaos part}
+For an unordered pair \(x,y\in\mathbb Z_*\), \(x\ne y\), the bulk coefficient in normalized chaoses is
+\begin{equation}\label{eq:quadratic}
+-\sqrt\chi\,[p(y-x)-p(x-y)](g(y)-g(x)).
+\end{equation}
+On the full pair lattice its Fourier transform is, up to a fixed scalar and Fourier sign,
+\(\widehat g(P+Q)\sum_z a(z)[\sin(zP)+\sin(zQ)]\), where \(a(z)=(p(z)-p(-z))/2\).
+Indeed expand \(g(y)-g(x)\), substitute \(y=x+z\), and apply oddness of \(a\) to each one-coordinate Fourier factor.
+The sine sum has absolute value at most \(|z|\operatorname{dist}(P+Q,2\pi\mathbb Z)\) because \(z\) is integral and \(\sin(zP)=-\sin(z(-P))\).
+Thus the transform is uniformly bounded by the corrector bound and \(\sum_z|za(z)|<\infty\).
+Removing rows with \(x=0\) or \(y=0\) changes it by terms of uniformly bounded \(\ell^1\) norm; the diagonal was already zero.
+
+For a tag jump \(z\) the two-chaos part is \(-\sqrt\chi\,p(z)\) times the pair coefficient pinned at \(z\) with free coordinate \(y\ne0,z\) and coefficient \(g(y-z)-g(y)\).
+This follows by expanding the centered vacancy factor after using the permutation; the term multiplying \(\xi_z^2\) contributes no second chaos.
+Extend the unmasked anchor to all \(y\).
+Its Fourier transform is, up to symmetrization and convention, \(e^{izP}(e^{izQ}-1)\widehat g(Q)\).
+Its absolute value after summing over jumps with rates is at most \(C\sum_z p(z)|z|\).
+The two removed rows per anchor are individual entries of size at most \(Cp(z)\), whence the masks have bounded total \(\ell^1\) norm.
+No degree higher than two occurs.
+Boundedness of these Fourier transforms gives both the stated \(L^2\) bound and massive bound in \eqref{eq:residual} by the preceding comparison.
+\section{Uniform negligibility of the integrated drift}
+The standard stationary forward--backward maximal inequality in massive energy norm gives, for \(L^2\) observables \(h\) and \(t>0\),
+\begin{equation}\label{eq:maximal}
+\mathbb E_\nu\sup_{0\leq u\leq t}\left|\int_0^u h(\eta_s)\dd s\right|^2
+\leq Ct\|h\|_{-1,1/t}^2.
+\end{equation}
+For clarity, solve \(w=(t^{-1}-S)^{-1}h\); write \(h=t^{-1}w-Sw\), and express integral of \(Sw\) by adding forward and backward Dynkin formulas over the fixed horizon \(t\).
+Their martingales have quadratic mean bounded by \(2t\langle w,-Sw\rangle\).
+The mass term is bounded by \(\|w\|^2\), giving \eqref{eq:maximal}.
+In the application \(h\) has degree at most two.
+The symmetric bulk generator is bounded on each fixed degree (total outgoing rates are bounded by degree times \(\sum_z p(z)\)); the tag part of \(S\) is bounded on \(L^2\), since the permutation preserves \(\nu\), vacancy factor is bounded, and rates are summable.
+In the same way full \(L\) maps a fixed number of degrees to neighboring degrees by bounded operators.
+For the only non-preserving bulk estimate, the raising block for inserted \(x\) attaches to one of at most \(n\) previously present sites \(y\) with weight bounded by \(C|a(x-y)|\); row and column sums are bounded by constants depending only on \(n\) and \(\sum|a|\).
+The lowering block is its negative adjoint.
+Thus finite-chaos cylinder truncations converge in the generator graph on each bounded collection of degrees.
+The formal symmetric operator is the bounded tag perturbation of the self-adjoint bulk direct sum, and finite-chaos cylinders are a core; approximation in its energy domain justifies the forward--backward formulas.
+The ordinary Dynkin formula for \(g\) is justified by the same fixed-degree approximation.
+On cylinders the generator formulas follow from graphical dynamics and summability of rates.
+
+Take \(\mu=1/T\).
+For \(\alpha<2\) choose \(\lambda=1/T\); at \(\alpha=2\) choose \(\lambda=\sqrt{\log T}/T\).
+On fixed macroscopic horizon \(H\), use \eqref{eq:maximal} with \(t=HT\) (massive norms at \(1/(HT)\) and \(1/T\) differ by at most a fixed factor).
+The residual supremum has squared mean \(O_H(T)\) below the endpoint and \(O_H(T[1+\log\log T])\) at it (the extra contribution \(T\lambda^2/\mu\) is bounded by \(C\log T\)).
+The corrector martingale has squared maximal mean \(O_H(T)\) by its energy.
+Stationarity bounds the squared maximal integral of \(\lambda g\) by \(C_HT^2\lambda\).
+All are \(o(A_T^2)\).
+
+It remains to control \(g(\eta_s)\) itself uniformly in time.
+For fixed stationary time it is a sum of independent bounded centered variables with squared coefficient norm \(\leq C/\lambda\), so the probability of exceeding \(\epsilon A_T\) is at most \(2\exp(-c\epsilon^2\lambda A_T^2)\).
+Because \(\lambda A_T^2/\log T\to\infty\), a union bound controls integer times \(s\leq HT\).
+On each unit interval the corrector Dynkin martingale has uniformly bounded \(r\)-th maximal moment for any fixed \(2<r<2\alpha\).
+Indeed its bracket density is the nonnegative stationary carré du champ, with uniformly bounded mean from the energy estimate.
+This density has degree at most three, and all its \(L^q\) norms for fixed finite \(q\) are bounded in terms of its \(L^1\) norm by product-measure hypercontractivity and interpolation (apply first to partial sums of the nonnegative jump terms and pass to the limit).
+A bulk jump changes \(g\) by a bounded amount, hence its \(r\)-th jump moment intensity is bounded by a constant times its quadratic intensity.
+A tag jump's coefficient difference has squared norm at most \(C(|z|+1)\), so its \(r\)-th intensity is at most \(C_r\sum_z p(z)(|z|+1)^{r/2}<\infty\) after stationary expectation.
+The martingale maximal moment estimate follows from the martingale moment inequality with predictable quadratic bracket and \(r\)-th jump compensator.
+Also \(Lg=\lambda g+b_\lambda-F\) has uniformly bounded \(L^2\) norm and degree at most two, hence uniformly bounded \(L^r\) norm.
+Jensen bounds the corresponding unit-interval drift.
+A union bound for resulting increments gives \(O_H(T/A_T^r)\to0\).
+Consequently \(\sup_{s\leq HT}|g(\eta_s)|/A_T\to0\) in probability.
+The Dynkin identity and preceding bounds prove
+\begin{equation}\label{eq:drift}
+A_T^{-1}\sup_{0\leq t\leq H}\left|\int_0^{Tt}F(\eta_s)\dd s\right|\longrightarrow0
+\end{equation}
+in probability.
+
+\section{The compensated jump limit}
+Let \(M_t=X_t-vt-\int_0^t F(\eta_s)\dd s\).
+Its marked jump rates are \(p(z)(1-\eta_s(z))\); finite absolute first moment makes \(M\) an integrable compensated martingale.
+For fixed \(\theta\) write \(A=A_T\) and set
+\begin{equation}\label{eq:compensator}
+K_T(t)=\int_0^{Tt}\sum_z p(z)(1-\eta_s(z))(e^{i\theta z/A}-1-i\theta z/A)\dd s.
+\end{equation}
+The complex process \(\exp(i\theta M_{Tt}/A-K_T(t))\) is a true martingale on each fixed horizon: real part of its negative compensating exponent is bounded deterministically there by \(C_H\sum_zTp(z)\min((z/A)^2,1)\leq C_H\).
+Independence under \(\nu\) gives the instantaneous centered exponent variance bound; by stationarity and Cauchy--Schwarz, squared mean of the supremum of \(|K_T(t)-\mathbb E K_T(t)|\) is at most
+\begin{equation}
+C_HT^2\left[A^{-4}\sum_{1\leq z\leq A}z^{2-2\alpha}+A^{-1-2\alpha}\right]=o(1).
+\end{equation}
+The small-jump sum grows at most logarithmically at \(\alpha=3/2\) and is bounded for larger \(\alpha\).
+For \(\alpha<2\) the mean exponent per macroscopic time tends to \(\psi(\theta)\) by Riemann sums using integrable bounds of order \(|x|^2\) at zero and \(|x|+1\) at infinity.
+For \(\alpha=2\), the part \(|z|\leq A\) has quadratic sum \((c_++c_-)\log A+O(1)\), the small-jump third-order Taylor error is \(O(T/A^2)\), and the part beyond \(A\) is also \(O(T/A^2)\).
+Since \(T\log A/A^2\to1/2\), limiting exponent is \(-\theta^2(1-\rho)(c_++c_-)/4\).
+
+For deterministic \(s<t\), divide the exponential martingale by its nonzero value at \(s\).
+Its increment ratio has conditional expectation one and is bounded on \([0,H]\).
+Replacing compensator increment by \((t-s)\psi(\theta)\), or the Brownian exponent at \(\alpha=2\), is valid in \(L^1\) by preceding convergence and bounded real parts.
+This gives convergence of the conditional characteristic function in \(L^1\) to the deterministic limiting increment characteristic function.
+Iteration proves convergence of finite-dimensional distributions.
+
+For tightness truncate \(M\) to jumps \(|z|\leq A\), compensating them separately.
+Its rescaled predictable quadratic bracket grows at a bounded rate on macroscopic time intervals by the deterministic truncated quadratic sum.
+The rate of removed jumps on the macroscopic scale is bounded and tends to zero at \(\alpha=2\); the removed compensating drift has bounded slope and likewise vanishes at \(\alpha=2\).
+These facts imply the stopping-time increment condition of Aldous.
+For compact containment, the short martingale satisfies the \(L^2\) maximal inequality and removed jumps have uniformly tight total absolute size on the rescaled interval, by \(T\sum_{|z|>A}(|z|/A)p(z)\leq C\).
+Thus the paths are \(J_1\)-tight.
+The limiting processes are stochastically continuous, so these estimates and finite-dimensional convergence identify the \(J_1\) limit.
+The uniform-in-probability drift estimate \eqref{eq:drift} transfers the conclusion from \(M\) to \(X-vt\), proving Theorem~\ref{thm:limit}.
+
+\begin{thebibliography}{9}
+\bibitem{Zhao} L. Zhao. The motion of the tagged particle in the asymmetric exclusion process with long jumps. \emph{Bernoulli}, 30 (2024), 2399--2422. \url{https://arxiv.org/abs/2301.00398}.
+\end{thebibliography}
+\end{document}
