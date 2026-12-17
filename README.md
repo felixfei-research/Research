@@ -57,6 +57,7 @@ Public research and supporting materials, organized by discipline.
 
 ### Mathematical physics
 
+- [Caflisch–Luke variance growth in scalar conductor and periodic Stokes models](physics/mathematical-physics/caflisch-luke-variance-growth/): matching typical-particle variance orders for the infinite scalar model, and directional lower bounds for fully interacting periodic Stokes flow in dimensions three and four.
 - [Exact zero-point coefficient for the three-dimensional Coulomb Levy–Lieb functional](physics/mathematical-physics/coulomb-levy-lieb-zero-point-coefficient/) · December 17, 2026 · [DOI, typeset v2](https://doi.org/10.5281/zenodo.25314241)
 - [Quantitative remainder on genuinely non-Monge three-electron Coulomb data](physics/mathematical-physics/non-monge-coulomb-quantitative-remainder/) · December 17, 2026
 - [The next coefficient for a smooth nodal three-dimensional Coulomb density](physics/mathematical-physics/coulomb-zero-point-nodal-remainder-counterexample/) · December 17, 2026 · version 3
