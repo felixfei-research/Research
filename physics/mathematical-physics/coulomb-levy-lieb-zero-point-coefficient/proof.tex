@@ -1,410 +1,220 @@
-% Options for packages loaded elsewhere
-\PassOptionsToPackage{unicode}{hyperref}
-\PassOptionsToPackage{hyphens}{url}
-%
-\documentclass[
-]{article}
-\usepackage{amsmath,amssymb}
-\usepackage{iftex}
-\ifPDFTeX
-  \usepackage[T1]{fontenc}
-  \usepackage[utf8]{inputenc}
-  \usepackage{textcomp} % provide euro and other symbols
-\else % if luatex or xetex
-  \usepackage{unicode-math} % this also loads fontspec
-  \defaultfontfeatures{Scale=MatchLowercase}
-  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
-\fi
-\usepackage{lmodern}
-\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
-\DeclareUnicodeCharacter{03C1}{\ensuremath{\rho}}
-\DeclareUnicodeCharacter{221A}{\ensuremath{\surd}}
-\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
-\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
-\DeclareUnicodeCharacter{03B5}{\ensuremath{\varepsilon}}
-\DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}
-\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
-\DeclareUnicodeCharacter{207B}{\ensuremath{\textsuperscript{-}}}
-\DeclareUnicodeCharacter{222B}{\ensuremath{\int}}
-\DeclareUnicodeCharacter{03A8}{\ensuremath{\Psi}}
-\DeclareUnicodeCharacter{2225}{\ensuremath{\Vert}}
-\DeclareUnicodeCharacter{2082}{\ensuremath{{}_{2}}}
-\DeclareUnicodeCharacter{2297}{\ensuremath{\otimes}}
-\DeclareUnicodeCharacter{2207}{\ensuremath{\nabla}}
-\DeclareUnicodeCharacter{03A0}{\ensuremath{\Pi}}
-\DeclareUnicodeCharacter{2080}{\ensuremath{{}_{0}}}
-\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
-\DeclareUnicodeCharacter{2193}{\ensuremath{\downarrow}}
-\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
-\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
-\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
-\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
-\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
-\DeclareUnicodeCharacter{2074}{\ensuremath{{}^{4}}}
-\DeclareUnicodeCharacter{220F}{\ensuremath{\prod}}
-\DeclareUnicodeCharacter{03C7}{\ensuremath{\chi}}
-\DeclareUnicodeCharacter{2081}{\ensuremath{{}_{1}}}
-\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
-\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
-\DeclareUnicodeCharacter{2211}{\ensuremath{\sum}}
-\DeclareUnicodeCharacter{2209}{\ensuremath{\notin}}
-\DeclareUnicodeCharacter{2229}{\ensuremath{\cap}}
-\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
-\DeclareUnicodeCharacter{03C4}{\ensuremath{\tau}}
-\DeclareUnicodeCharacter{223C}{\ensuremath{\sim}}
-\DeclareUnicodeCharacter{2191}{\ensuremath{\uparrow}}
-\ifPDFTeX\else
-  % xetex/luatex font selection
-\fi
-% Use upquote if available, for straight quotes in verbatim environments
-\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
-\IfFileExists{microtype.sty}{% use microtype if available
-  \usepackage[]{microtype}
-  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
-}{}
-\makeatletter
-\@ifundefined{KOMAClassName}{% if non-KOMA class
-  \IfFileExists{parskip.sty}{%
-    \usepackage{parskip}
-  }{% else
-    \setlength{\parindent}{0pt}
-    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
-}{% if KOMA class
-  \KOMAoptions{parskip=half}}
-\makeatother
-\usepackage{xcolor}
+\documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
-\setlength{\emergencystretch}{3em} % prevent overfull lines
-\providecommand{\tightlist}{%
-  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
-\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
-\ifLuaTeX
-\usepackage[bidi=basic]{babel}
-\else
-\usepackage[bidi=default]{babel}
-\fi
-\babelprovide[main,import]{american}
-% get rid of language-specific shorthands (see #6817):
-\let\LanguageShortHands\languageshorthands
-\def\languageshorthands#1{}
-\ifLuaTeX
-  \usepackage{selnolig}  % disable illegal ligatures
-\fi
-\usepackage{bookmark}
-\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
-\urlstyle{same}
-\hypersetup{
-  pdftitle={Exact zero-point coefficient for the three-dimensional Coulomb Levy--Lieb functional},
-  pdfauthor={Felix Dongting Fei},
-  pdflang={en-US},
-  hidelinks,
-  pdfcreator={LaTeX via pandoc}}
-
-\title{Exact zero-point coefficient for the three-dimensional Coulomb
-Levy--Lieb functional}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{linkblue}{RGB}{20,55,100}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue]{hyperref}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\dd}{\,d}
+\DeclareMathOperator{\tr}{tr}
+\setlength{\emergencystretch}{1.5em}
+\title{Exact zero-point coefficient for the three-dimensional Coulomb Levy--Lieb functional}
 \author{Felix Dongting Fei}
 \date{December 17, 2026}
-
+\hypersetup{pdftitle={Exact zero-point coefficient for the three-dimensional Coulomb Levy--Lieb functional},pdfauthor={Felix Dongting Fei}}
 \begin{document}
 \maketitle
+\begin{abstract}
+For every fixed \(N\geq2\) in \(\R^3\) and nonnegative one-electron probability density \(\rho\) with \(\sqrt\rho\in H^1\), we identify the leading strong-coupling correction to the Coulomb constrained-search energy as the infimum of the zero-point oscillator functional over Coulomb-optimal transport plans. The result applies both to spinless bosons and pure spin-1/2 fermions, allows zeros and unbounded supports in the density, and does not assume a Monge plan or smooth contact manifold. The key recovery step combines a centered, \(o(h)\) exact marginal correction before smoothing with compactly supported posterior reconstruction at the smaller scale \(\alpha h\). The result identifies the coefficient with an \(o(\sqrt\varepsilon)\) remainder; it provides neither an \(O(\varepsilon^{3/4})\) bound nor a minimizer existence theorem.
+\end{abstract}
+\section{Setup and theorem}\label{sec:setup}
+Write \(X=(x_1,\ldots,x_N)\) and \(c(X)=\sum_{i<j}|x_i-x_j|^{-1}\).
+We normalize \(\int \rho=1\), so the usual physical number density is \(N\rho\).
+In the bosonic search, \(\Psi\in H^1(\R^{3N};\C)\) is symmetric and \(\|\Psi\|_2=1\).
+In the fermionic search, \(\Psi\in H^1(\R^{3N};(\C^2)^{\otimes N})\) is a normalized pure wavefunction antisymmetric under simultaneous spatial and spin permutations.
+In both cases let \(p_\Psi(X)=\|\Psi(X)\|^2\), where the norm sums spin indices when present.
+Require each coordinate marginal of \(p_\Psi\) to equal \(\rho\). Define
+\begin{equation}\label{eq:search}
+F_\varepsilon^{\mathrm{stat}}(\rho)
+=\inf_\Psi\left[\frac{\varepsilon}{2}\int\|\nabla\Psi\|^2+\int c\,p_\Psi\right].
+\end{equation}
+Let \(\Pi(\rho)\) be symmetric probability measures with all coordinate marginals \(\rho\), \(C=\min_{P\in\Pi(\rho)}\int c\dd P\), and \(\Pi_0(\rho)\) the optimizers.
+Coulomb duality and separation give a bounded, globally Lipschitz, uniformly semiconcave normalized symmetric dual potential \(u\),
+\(V(X)=c(X)-\sum_i u(x_i)\geq0\), \(C=N\int u\rho\), and a uniform \(\delta_0>0\)
+such that every optimal \(P\) gives full mass to all pair distances \(\geq\delta_0\) \cite{BCDP,DP}.
+The concentration hypothesis needed there follows from absolute continuity of the integral of the \(L^1\) probability density, uniformly over balls of small volume.
+By Alexandrov's theorem and absolute continuity of each coordinate marginal, \(H(X)=D^2V(X)\)
+exists \(P\)-a.e.\ and is positive semidefinite there, since \(V=0\) on the contact set.
+Put \(Z(P)=\frac12\int\tr\sqrt{H(X)}\dd P\).
 
-\subsection{Abstract}\label{abstract}
+\begin{theorem}\label{thm:coefficient}
+For either choice of statistics,
+\begin{equation}\label{eq:coefficient}
+\lim_{\varepsilon\downarrow0}
+\frac{F_\varepsilon^{\mathrm{stat}}(\rho)-C}{\sqrt{\varepsilon}}
+=\inf_{P\in\Pi_0(\rho)} Z(P).
+\end{equation}
+Every \(P\in\Pi_0(\rho)\) has finite \(Z(P)\).
+More precisely, among sequences of admissible wavefunction laws converging weakly to \(P\), the lower bound is \(Z(P)\) if \(P\) is optimal, and \(+\infty\) otherwise; each optimal \(P\) admits an admissible recovery sequence with that coefficient.
+The formula holds for any qualifying \(u\), without a uniqueness assertion.
+\end{theorem}
 
-For every fixed N≥2 in R³ and nonnegative one-electron probability
-density ρ with √ρ∈H¹, we identify the leading strong-coupling correction
-to the Coulomb constrained-search energy as the infimum of the
-zero-point oscillator functional over Coulomb-optimal transport plans.
-The result applies both to spinless bosons and pure spin-1/2 fermions,
-allows zeros and unbounded supports in the density, and does not assume
-a Monge plan or smooth contact manifold. The key recovery step combines
-a centered, o(h) exact marginal correction before smoothing with
-compactly supported posterior reconstruction at the smaller scale αh.
-The result identifies the coefficient with an o(√ε) remainder; it
-provides neither an O(ε\^{}\{3/4\}) bound nor a minimizer existence
-theorem.
+Set \(h=\varepsilon^{1/4}\); thus the scaled kinetic term is \(h^2\int\|\nabla\Psi\|^2/2\), and the scaled potential term is \(\int V p_\Psi/h^2\).
+Unless indicated, constants may depend on \(N,\rho\) or fixed auxiliary parameters, but not \(h\).
 
-\subsection{Setup and theorem}\label{setup-and-theorem}
+\section{Relation to earlier work}
+\cite{CDS} obtains a general lower bound with \(C^2\) regularity around the contact set and the matching upper bound for two electrons in one spatial dimension under regularity assumptions. The formal expansion of \cite{GVS} and the \(O(\varepsilon^{3/4})\) formulation in \cite[Eq.~(1.2)]{CDS} go beyond the rate proved here. Our posterior reconstruction is the marginal-preserving construction of \cite[\S\S5--6]{B}, not a new posterior operator; the new use is after \(o(h)\) exact marginal correction, with compact convolution only at a second, smaller scale to retain the sharp spatially varying oscillator energy. \cite{CFK} establishes the leading semiclassical limit for pure fermions using a different antisymmetrization that cuts one projected ordering and replaces the excess density with a Harriman–Lieb state. \cite{L} treats mixed fermionic states at leading order. None of these earlier results is used as an assertion of the coefficient proved here.
+\section{Centered marginal correction}
+Let \(\mu\) be finite subprobability AC and \(X\) have law \(\mu\) (work with normalized mass if nonzero).
+\(Z\) is bounded by \(R\), \(\mathbb E[Z\mid X]=0\), and the joint law has density \(g(x,z)\).
+For \(\mu_t=\operatorname{law}(X+tZ)\), \(b_t(y)=\mathbb E[Z\mid X+tZ=y]\) satisfies \(|b_t|\leq R\) and
+\begin{equation}
+\int |b_t|^2\dd\mu_t\leq R\int\left|\int z\,g(y-tz,z)\dd z\right|\dd y=o(1)
+\end{equation}
+by \(L^1\) shear continuity in \(x\) and centering. Shear continuity follows from density of continuous compactly supported functions in \(L^1\), with Jacobian \(1\). The chain rule proves the continuity equation.
+The superposition theorem \cite{AGS} for narrowly continuous measures with integrable bounded Borel velocity gives a path law with marginals \(\mu_t\) and \(\gamma'=b_t(\gamma)\), hence endpoint displacement at most \(Rt\) and expected squared displacement at most \(t\int_0^t\|b_s\|^2\dd s=o(t^2)\).
+Reverse its endpoint kernel. Apply to each marginal of the good \(N\)-body subplan separately, conditioning independently on corrected noisy coordinates; symmetry is retained as the same kernel is used for equal marginals.
+This yields a global \(X+hZ\to B_h\) coupling with displacement \(O(h)\) pointwise and \(o(h)\) RMS, \(B_h\) exactly restoring the good submarginals.
+The bad subplan is untouched, so the combined \(B_h\) has exact original marginals.
 
-Write X=(x\_1,\ldots,x\_N) and
-c(X)=Σ\_\{i\textless j\}\textbar x\_i−x\_j\textbar⁻¹. We normalize ∫ρ=1,
-so the usual physical number density is Nρ. In the bosonic search,
-Ψ∈H¹(R\^{}\{3N\};C) is symmetric and ∥Ψ∥₂=1. In the fermionic search,
-Ψ∈H¹(R\textsuperscript{\{3N\};(C²)}\{⊗N\}) is a normalized pure
-wavefunction antisymmetric under simultaneous spatial and spin
-permutations. In both cases let p\_Ψ(X)=∥Ψ(X)∥², where the norm sums
-spin indices when present. Require each coordinate marginal of p\_Ψ to
-equal ρ. Define\\
-F\_ε\^{}stat(ρ)=inf\_Ψ {[} (ε/2)∫∥∇Ψ∥² +∫c p\_Ψ {]}.\\
-Let Π(ρ) be symmetric probability measures with all coordinate marginals
-ρ, C=min\_\{P∈Π(ρ)\}∫c dP, and Π₀(ρ) the optimizers. Coulomb duality and
-separation give a bounded, globally Lipschitz, uniformly semiconcave
-normalized symmetric dual potential u, V(X)=c(X)−Σ\_i u(x\_i)≥0, C=N∫uρ,
-and a uniform δ₀\textgreater0 such that every optimal P gives full mass
-to all pair distances ≥δ₀ {[}BCDP, DP{]}. The concentration hypothesis
-needed there follows from absolute continuity of the integral of the L¹
-probability density, uniformly over balls of small volume. By
-Alexandrov's theorem and absolute continuity of each coordinate
-marginal, H(X)=D²V(X) exists P-a.e. and is positive semidefinite there,
-since V=0 on the contact set. Put Z(P)= (1/2)∫ tr √H(X) dP.\\
-Theorem. For either choice of statistics,\\
-lim\_\{ε↓0\}(F\_ε\^{}stat(ρ)−C)/√ε = inf\_\{P∈Π₀(ρ)\} Z(P).\\
-Every P∈Π₀(ρ) has finite Z(P). More precisely, among sequences of
-admissible wavefunction laws converging weakly to P, the lower bound is
-Z(P) if P is optimal, and +∞ otherwise; each optimal P admits an
-admissible recovery sequence with that coefficient. The formula holds
-for any qualifying u, without a uniqueness assertion. Set
-h=ε\^{}\{1/4\}; thus the scaled kinetic term is h²∫∥∇Ψ∥²/2, and the
-scaled potential term is ∫V p\_Ψ/h². Unless indicated, constants may
-depend on N, ρ or fixed auxiliary parameters, but not h.
+\section{Fisher stability of compact mollification}
+Fix \(\alpha>0\) and a compact smooth bump \(K\) on \(\R^{3N}\), a product of identical symmetric coordinate kernels, with \(\sqrt K\) smooth and \(\int|\nabla\sqrt K|^4/K\) finite (standard exponential bump).
+For coupled centers \(A_h,B_h\) at \(o(h)\) RMS, define \(U_h(x)=\sqrt{K_{\alpha h}(x-A_h)}\), \(V_h(x)=\sqrt{K_{\alpha h}(x-B_h)}\) as vectors in \(L^2\) of the coupling.
+Translation continuity gives \(\|U-V\|_2+h\|\nabla U-\nabla V\|_2\to0\) by dominated convergence in probability.
+Pointwise \(\|U\|\) and \(\|V\|\) are mixture density roots.
+At positive norm the derivative is the inner product with the unit direction, and is zero on the zero set.
+The unit direction difference \(D\leq2\) satisfies \(\|V\|D\leq2\|U-V\|\), choosing an arbitrary bounded-norm direction when \(U\) vanishes.
+Hence \(\int\|V\|^2D^4\to0\).
+Jensen yields \(\int|h\nabla V|^4/\|V\|^2\) bounded uniformly (use the fourth score moment).
+Hölder thus gives \(h\|\nabla\|U\|-\nabla\|V\|\|_2\to0\).
+Translation as convolution does not increase Fisher by convexity.
+This compares only good components, normalized when needed.
 
-\subsection{Relation to earlier work}\label{relation-to-earlier-work}
+\section{Exact Bayesian repair at the smaller scale}
+Let \(B\) have exact marginals \(\rho\); \(B\) may be a singular symmetric probability.
+Take a compact smooth even coordinate kernel \(k_s\) at radius \(s\), and let \(Y\) be \(B\) plus independent noise on coordinates.
+Put \(q=\operatorname{law}(Y)\), \(m=\rho*k_s\).
+Draw \(X_i\) conditionally independently from
+\[
+b_i(y_i,x_i)=\frac{\rho(x_i)k_s(y_i-x_i)}{m(y_i)},
+\]
+defining it arbitrarily on \(m=0\).
+Then \(X\) has exact marginals \(\rho\), is symmetric whenever \(B\) is, and displacement in each of \(B\to Y\) and \(Y\to X\) is at most \(s\).
+The kernel \(k\) is built from a squared smooth positive-interior exponential bump, with finite fourth score moment.
+If \(I(f)=\int|\nabla f|^2/f\), then
+\begin{equation}\label{eq:fisher}
+\sqrt{I(\operatorname{law}X)}\leq \sqrt{I(q)}+\sqrt{N I(\rho)}.
+\end{equation}
+Indeed the joint law has density \(P(x,y)=q(y)\prod_i b_i(y_i,x_i)\).
+For each \(i\), the \(x_i\) score of \(X\) is the conditional expectation given \(X\) of \(s_\rho(X_i)+s_{q,i}(Y)-s_m(Y_i)\), by integration by parts in \(y_i\).
+Thus Jensen and the triangle inequality, then \(\int |s_{q,i}(Y)-s_m(Y_i)|^2q=I_i(q)-I(m)\) (the conditional expectation identity for the marginal score), give the asserted bound.
+For weak score justification, use test vector fields and cutoffs \(\chi(m(y_i)/\delta)\) and spatial cutoffs in \(y_i\).
+The derivative on \(\chi\) has expected absolute size at most \(C\int_{\delta<m<2\delta}|\nabla m|\) since the \(y_i\) marginal is \(m\) and \(m/\delta\leq2\).
+This tends to zero by Cauchy--Schwarz and finite \(I(m)\).
+The product derivative in \(x\) is legitimate for \(\rho\in W^{1,1}\); contributions involving the \(k_s\) score are integrable by each \((X_i,Y_i)\) joint law, exactly \(\rho(x_i)k_s(y_i-x_i)\).
+The remaining \(y\) terms are integrable by Fisher bounds; tails are controlled by the spatial cutoff gradient.
+Standard distributional finite Fisher characterization gives \(\sqrt p\in H^1\).
+The posterior construction and its coefficient-one Fisher estimate originate in \cite[\S\S5--6]{B}.
+The compact kernel identity and the following drift estimate suffice here.
 
-{[}CDS{]} obtains a general lower bound with C² regularity around the
-contact set and the matching upper bound for two electrons in one
-spatial dimension under regularity assumptions. The formal expansion of
-{[}GVS{]} and the O(ε\^{}\{3/4\}) formulation in {[}CDS, Eq. (1.2){]} go
-beyond the rate proved here. Our posterior reconstruction is the
-marginal-preserving construction of {[}B, §§5--6{]}, not a new posterior
-operator; the new use is after o(h) exact marginal correction, with
-compact convolution only at a second, smaller scale to retain the sharp
-spatially varying oscillator energy. {[}CFK{]} establishes the leading
-semiclassical limit for pure fermions using a different
-antisymmetrization that cuts one projected ordering and replaces the
-excess density with a Harriman--Lieb state. {[}L{]} treats mixed
-fermionic states at leading order. None of these earlier results is used
-as an assertion of the coefficient proved here.
+For any cost \(c\) with bounded first and second derivatives along the relevant separated configurations,
+\[
+|\mathbb E c(X)-\mathbb E c(B)|\leq C s^2(1+\|\nabla\rho\|_1).
+\]
+The first leg uses independent centered noise and bounded Hessian.
+For the second leg the conditional mean \(d(y)=\mathbb E[X_i-Y_i\mid Y]\) depends on \(y_i\) alone, and
+\begin{equation}\label{eq:drift}
+\int |d(y)|m(y)\dd y
+\leq\int |z|k_s(z)\|\rho(\,\cdot-z)-\rho\|_1\dd z
+\leq Cs^2\|\nabla\rho\|_1
+\end{equation}
+since \(k_s\) is centered and \(\rho\in W^{1,1}\) by \(\sqrt\rho\in H^1\).
+The quadratic remainder is also at most \(Cs^2\).
+This uses only local uniform separation, since all points along both segment legs move by at most \(O(s)\).
+Importantly, compare \(c\) rather than \(V\) here, since both \(B\) and \(X\) have exact \(\rho\); no uniform or \(\rho\)-weighted Hessian bound on \(u\) is needed.
+\section{Pure antisymmetry without changing the spatial law}
+Fix a separation \(\sigma\) below recovery support. Choose a finite net of unit directions such that every configuration in \(\Omega_\sigma\) has some direction with all projected pair distances at least \(a\sigma\).
+For each fixed set of normalized pair vectors, a union bound over sphere strips produces an \(e\) with all scalar products at least \(2a\), and a uniform \(a\)-net preserves at least \(a\).
+Let \(\chi_j\) be a symmetric \(C^2\) semialgebraic partition of squares on \(\Omega_\sigma\), obtained by products of cutoffs of squared projected gaps, divided by the positive square root of the sum of squares; choose cutoffs zero below \((a\sigma/2)^2\) and one above \((a\sigma)^2\), with uniformly bounded derivatives.
+Define \(M_j\) as \(\chi_j\) times the signed unitary permutation on the spin tensor factors mapping ordered particle slots to actual labels, zero whenever the cutoff is zero.
+The \(M_j\) are bounded \(C^2\) and semialgebraic, and each tuple is equivariant for sign times spin permutation.
+The closure \(T\) of the tuple image is compact semialgebraic with dimension at most \(3N\); it still has \(\sum_j\chi_j^2=1\), which is also encoded by matrix norms, so at least one \(M_j\) is invertible in each tuple.
+For \(v_j\in\C^{2^N}\), the incidence \(\sum_j M_jv_j=0\) has real fiber codimension \(2^{N+1}\) over each tuple, hence its projection has lower dimension than parameter space because \(2^{N+1}>3N\).
+Choose \(v\) outside; compactness supplies a uniform positive lower bound for the vector norm.
+Normalize and multiply by the square root of the recovered spatial density.
+Equivariance yields pure fermionic antisymmetry, pointwise squared spin norm exactly one preserves all spatial probabilities, and the real product-rule cross term is zero.
+Bounded derivatives add \(O(1)\) kinetic energy unscaled.
+Extend by zero outside \(\Omega_\sigma\) because spatial support stays a fixed distance from its boundary.
 
-\subsection{Centered marginal
-correction}\label{centered-marginal-correction}
+\section{Local harmonic-oscillator lower bound}\label{sec:lower}
+Take a bounded scaled-energy sequence with configuration laws converging weakly to \(P\) (any sequence has weakly converging subsequences by fixed marginals).
+Since \(\int V\leq O(h^2)\) and \(V\) is nonnegative and lower semicontinuous, \(P\) is optimal.
+A nonoptimal weak limit thus has infinite scaled liminf.
+Choose compact \(K\subset\R^3\) with \(\rho(K^c)\) arbitrarily small on which \(u\) has uniform Alexandrov Taylor and continuous Hessian (Egorov and Lusin); \(X_i\notin K\) has mass at most \(N\rho(K^c)\) for sequence and limit.
+Choose fixed \(\delta\) below uniform separation of optimal \(P\); by weak convergence the sequence mass where pair distances are at most \(\delta\) tends to zero (closed set).
+Define compact \(E=K^N\cap\{\text{pair distance}\geq\delta\}\); \(H\) is continuous and bounded on \(E\).
+Use an IMS partition by square partition bumps on a grid of scale \(Rh\), with supports in balls of radius \(Rh\) (rescale constants) and total squared gradients at most \(C/(Rh)^2\).
+For each ball intersecting \(E\), choose \(y_j\in E\) in its support; relabel \(R\) by a factor of two so the support lies within \(|z|\leq R\) around \(y_j\) and uniform Taylor holds on the ball of radius \(5R\) in \(z\) coordinates as \(h\to0\).
+\(Q_j(z)\) is the scaled quadratic Taylor and \(Q_j\geq-o(1)\) on that ball, uniformly in \(j\) for fixed \(R\).
+Separate active eigenvalues \(\lambda\geq\tau\), inactive others; fix \(w\) in inactive directions for each active fiber.
+In active directions \(Q\) is a positive quadratic with center \(z_*\) independent of \(w\).
+If \(|z_*|\leq2R\), its value at \((z_*,w)\) is at least \(-o(1)\) for \(|w|\leq R\); the whole-space oscillator inequality yields at least \(\frac12\sum_{\mathrm{active}}\sqrt{\lambda}-o(1)\) for the compactly supported fiber.
+If \(|z_*|>2R\), from any active \(z\) in the support take a step \(R\) toward \(z_*\), reaching a point inside the ball of radius \(5R\) and lowering \(Q\) by at least \(\tau R^2/2\) (because distance to center was greater than \(R\)).
+Thus pointwise \(Q\) on the support is at least \(\tau R^2/2-o(1)\), dominating the required local oscillator floor for large \(R\) at fixed \(\tau\) and fixed \(E\).
+If there are no active eigenvalues use nonnegativity. This works for scalar or spin-valued wavefunctions.
+The local floor is at least \(g(y_j)-(3N/2)\sqrt{\tau}\), with \(g=\min(M,\frac12\tr\sqrt{H_+})\).
+Choose a uniformly continuous extension \(g_E\) to all configuration space with \(0\leq g_E\leq M\) (continuous compactly supported extension).
+As \(h\to0\) for fixed \(R\), \(|g_E(X)-g_E(y_j)|\to0\) on each selected support; omitted supports contribute at most \(M\) times the mass outside \(E\), because every partition bump nonzero on \(E\) is selected and \(\sum_j\chi_j^2=1\).
+After IMS the lower bound is
+\[
+\int g_E\dd P-MN\rho(K^c)-C/R^2-(3N/2)\sqrt{\tau}.
+\]
+On \(P\cap E\), \(g_E\) gives the truncated true coefficient since the contact Hessian is positive semidefinite; \(P\) mass outside \(E\) is at most \(N\rho(K^c)\).
+Let \(R\to\infty\), \(\tau\to0\), take \(K\) of arbitrarily large mass for fixed \(M\), then \(M\to\infty\) by monotone convergence on \(P\).
+This yields at least \(\int\frac12\tr\sqrt H\dd P\geq Z\). No quantitative remainder is claimed.
 
-Let μ be finite subprobability AC and X have law μ (work with normalized
-mass if nonzero). Z bounded by R, E{[}Z\textbar X{]}=0, joint law
-density g(x,z). For μ\_t=law(X+tZ), b\_t(y)=E{[}Z\textbar X+tZ=y{]}
-satisfies \textbar b\_t\textbar≤R and
-∫\textbar b\_t\textbar²dμ\_t≤R∫\textbar∫z g(y−tz,z)dz\textbar dy=o(1) by
-L¹ shear continuity in x and centering. Shear continuity follows density
-of continuous compact support in L¹, Jacobian 1. Chain rule proves
-continuity equation. The superposition theorem {[}AGS{]} for narrowly
-continuous measures with integrable bounded Borel velocity gives path
-law with marginals μ\_t and γ'=b\_t(γ), hence endpoint displacement ≤Rt
-and E displacement²≤t∫\_0\^{}t
-\textbar\textbar b\_s\textbar\textbar²ds=o(t²). Reverse its endpoint
-kernel. Apply to each marginal of the good N-body subplan separately,
-conditioning independently on corrected noisy coordinates; symmetry
-retained as same kernel for equal marginals. This yields global
-X+hZ→B\_h coupling with displacement O(h) pointwise and o(h) RMS, B\_h
-exactly restoring the good submarginals. Bad subplan is untouched, so
-the combined B\_h has exact original marginals.
+\section{Finiteness and recovery at the sharp coefficient}\label{sec:recovery}
+First obtain a crude uniform estimate: for any \(P\in\Pi_0(\rho)\), take \(B\sim P\) and apply the smaller-scale repair with \(s=h\).
+Initial compact convolution has \(I(q)\leq Ch^{-2}\) by convexity of Fisher; posterior repair preserves this order, and the Coulomb cost changes by \(O(h^2)\).
+The distributions stay separated and tend weakly to \(P\). Use the pure-spin construction if needed.
+The local lower bound then implies \(Z(P)<\infty\) for every \(P\) (indeed a uniform bound).
+Now refine the recovery construction to the correct coefficient.
 
-\subsection{Fisher stability of compact
-mollification}\label{fisher-stability-of-compact-mollification}
+Fix any \(P\in\Pi_0(\rho)\); its zero-point integral is finite by the crude estimate.
+For eigenvalue \(\lambda\) use covariance cap \(c_L(\lambda)=\min(L,1/(2\sqrt{\lambda}))\), with value \(L\) at zero; do not lower-cap.
+Oscillator energy of the Gaussian is bounded by \(C(1+\sqrt{\lambda})\) uniformly in \(L\geq1\) and tends to \(\frac12\sqrt{\lambda}\).
+At fixed \(L\), replace standard normal with a smooth truncated radial square-root bump tending to standard normal, so kinetic and covariance are each changed by scalar factors tending to one, independently of \(C(X)\) (by radial symmetry).
+Choose Egorov good symmetric \(G\) at each fixed \(\alpha\) with \(P(G^c)<\alpha^4\), and \(H\) bounded there; on \(G\) the positive smallest covariance is then bounded below.
+Generate oscillator noise only on \(G\) and exactly correct good submarginals using the centered dynamic coupling above.
+Leave the bad plan precisely unmoved. The resulting full \(B\) has exact \(\rho\).
+On good \(G\), displacement \(X_{\mathrm{initial}}\to B\) is \(hZ+E_h\) with \(E_h=O(h)\) surely and \(o(h)\) RMS.
+Uniform Taylor yields \(\int V(B)/h^2\) equal to the oscillator quadratic term on \(G\) plus \(o(1)\); on the bad part \(V=0\). No Hessian measure integral is needed.
+Convolve \(B\) at \(s=\alpha h\); the scaled kinetic good bound uses Fisher stability with convolution and comparison to the uncorrected good mixture.
+Bad scaled kinetic is at most \(Cp/\alpha^2\).
+Apply posterior reconstruction: the square-root Fisher \(O(1)\) addition is scaled \(o(1)\) because \(h\sqrt{I(q)}\) is bounded at fixed parameters.
+Potential scaled cost from both repair legs is at most \(C\alpha^2(1+\|\nabla\rho\|_1)\).
+Then \(\alpha\downarrow0\), cutoff \(\to\infty\) and \(L\uparrow\infty\) as sequential parameters.
+All compact supports and bounded displacements keep the laws in one separated region, regardless of positive density, zero sets, supports or tails.
+Attach the pure spinor if needed, at scaled cost \(O(h^2)\).
+The fixed-parameter constructions converge weakly to \(P\) by the uniformly \(O(h)\) displacements, and diagonalization gives a single recovery sequence.
+Taking the infimum over \(P\) proves the upper bound for \(F\).
+The lower bound for \(F\) follows by choosing approximate minimizers at error \(o(h^2)\) and using tightness and the proved lower bound for every weak limit.
 
-Fix α\textgreater0 and compact smooth bump K on R\^{}(3N), product of
-identical symmetric coordinate kernels, with sqrt K smooth and
-∫\textbar∇sqrt K\textbar⁴/K finite (standard exp bump). For coupled
-centers A\_h,B\_h at o(h) RMS, define U\_h(x)=sqrt K\_\{αh\}(x−A\_h),
-V\_h(x)=sqrt K\_\{αh\}(x−B\_h) as vectors in L² of coupling. Translation
-continuity gives
-\textbar\textbar U−V\textbar\textbar₂+h\textbar\textbar∇U−∇V\textbar\textbar₂→0
-by dominated convergence in probability. Pointwise
-\textbar\textbar U\textbar\textbar{} and
-\textbar\textbar V\textbar\textbar{} are mixture density roots. At
-positive norm derivative is inner product with unit direction, and is
-zero on zero set. Unit direction difference D≤2 and
-\textbar\textbar V\textbar\textbar D≤2\textbar\textbar U−V\textbar\textbar,
-choosing arbitrary bounded-norm direction when U vanishes. Hence
-∫\textbar\textbar V\textbar\textbar²D⁴→0. Jensen yields
-∫\textbar h∇V\textbar⁴/\textbar\textbar V\textbar\textbar² bounded
-uniformly (use fourth score moment). Hölder thus gives
-h\textbar\textbar∇\textbar\textbar U\textbar\textbar−∇\textbar\textbar V\textbar\textbar\textbar\textbar₂→0.
-Translation as convolution does not increase Fisher by convexity. This
-compares only good components, normalized when needed.
+\begin{thebibliography}{9}
+\bibitem{BCDP} Buttazzo, Champion and De Pascale, Continuity and estimates for multimarginal optimal transportation problems with singular costs, Appl. Math. Optim. 78 (2018), 185--200, especially Thms. 2.4 and 3.6. \url{https://arxiv.org/abs/1608.08780}
 
-\subsection{Exact Bayesian repair at the smaller
-scale}\label{exact-bayesian-repair-at-the-smaller-scale}
+\bibitem{DP} De Pascale, Optimal transport with Coulomb cost. Approximation and duality, ESAIM M2AN 49 (2015), 1643--1657. \url{https://doi.org/10.1051/m2an/2015035}
 
-Let B have exact marginals rho; B may be a singular symmetric
-probability. Compact smooth even coordinate kernel k\_s at radius s,
-Y=B+(independent noise on coordinates). q=law(Y), m=rho*k\_s. Draw X\_i
-conditionally independently from
-b\_i(y\_i,x\_i)=rho(x\_i)k\_s(y\_i−x\_i)/m(y\_i); define arbitrarily on
-m=0. Then X has exact marginals rho, is symmetric whenever B is, and
-displacement in each of B→Y and Y→X is at most s. Kernel k built from
-squared smooth positive-interior exponential bump, with finite fourth
-score moment.\\
-If I(f)=∫\textbar∇f\textbar²/f, then\\
-sqrt I(law X) ≤ sqrt I(q) + sqrt(N I(rho)).\\
-Indeed joint law P(x,y)=q(y)∏\emph{i b\_i(y\_i,x\_i). For each i, the
-x\_i score of X is conditional expectation given X of
-s\_rho(X\_i)+s}\{q,i\}(Y)−s\_m(Y\_i), by integration by parts in y\_i.
-Thus Jensen and triangle, then
-∫\textbar s\_\{q,i\}(Y)−s\_m(Y\_i)\textbar²q=I\_i(q)−I(m) (conditional
-expectation identity for marginal score), give asserted bound. Weak
-score justification: use test vector fields and cutoffs χ(m(y\_i)/δ) and
-spatial cutoffs in y\_i. Derivative on χ has expected absolute size at
-most C∫\_\{δ\textless m\textless2δ\}\textbar∇m\textbar{} since y\_i
-marginal m and m/δ≤2. This tends to zero by Cauchy--Schwarz and finite
-I(m). Product derivative in x is legitimate for rho in W¹,¹;
-contributions involving k\_s score integrable by each (X\_i,Y\_i) joint
-law exactly rho(x\_i)k\_s(y\_i−x\_i). The remaining y terms are
-integrable by Fisher bounds; tails controlled by spatial cutoff
-gradient. Standard distributional finite Fisher characterization gives
-sqrt p∈H¹. The posterior construction and its coefficient-one Fisher
-estimate originate in {[}B, §§5--6{]}. Compact kernel identity and the
-following drift estimate suffice here.\\
-For any cost c with bounded first and second derivatives along the
-relevant separated configurations, \textbar E c(X)−E c(B)\textbar≤C s²
-(1+\textbar\textbar∇rho\textbar\textbar₁). First leg uses independent
-centered noise and bounded Hessian. For second leg conditional mean
-d(y)=E{[}X\_i−Y\_i\textbar Y{]} depends on y\_i alone, and
-∫\textbar d(y)\textbar m(y)dy≤
-∫\textbar z\textbar k\_s(z)\textbar\textbar rho(·−z)−rho\textbar\textbar₁
-dz ≤ Cs²\textbar\textbar∇rho\textbar\textbar₁ since k\_s centered and
-rho∈W¹,¹ by sqrt rho∈H¹. The quadratic remainder also ≤Cs². This uses
-only local uniform separation, since all points along both segment legs
-move ≤O(s). Importantly compare c rather than V here, since both B and X
-have exact rho; no uniform or rho-weighted Hessian bound on u needed.
+\bibitem{CDS} Colombo, Di Marino and Stra, First order expansion in the semiclassical limit of the Levy--Lieb functional, Arch. Ration. Mech. Anal. 249 (2025), 69. \url{https://doi.org/10.1007/s00205-025-02143-7}
 
-\subsection{Pure antisymmetry without changing the spatial
-law}\label{pure-antisymmetry-without-changing-the-spatial-law}
+\bibitem{B} Ugo Bindini, \emph{Smoothing operators in multi-marginal optimal transport}, Math. Phys. Anal. Geom. 23 (2020), Article 21. \url{https://doi.org/10.1007/s11040-020-09349-z}; arXiv version \S\S5--6: \url{https://arxiv.org/abs/1901.07407}.
 
-Fix a separation σ below recovery support. Choose a finite net of unit
-directions such that every configuration in Ωσ has some direction with
-all projected pair distances ≥aσ. For each fixed set of normalized pair
-vectors, union bound over sphere strips produces an e with all scalar
-products ≥2a, and a uniform finite a-net preserves ≥a. Let χ\_j be
-symmetric C² semialgebraic partition of squares on Ωσ, obtained by
-products of cutoffs of squared projected gaps, divided by positive sqrt
-sum squares; choose cutoffs zero below (aσ/2)² and one above (aσ)²,
-uniformly bounded derivatives. Define M\_j=χ\_j times signed unitary
-permutation on the spin tensor factors mapping ordered particle slots to
-actual labels, zero whenever cutoff zero. M\_j are bounded C²,
-semialgebraic and each tuple is equivariant for sign times spin
-permutation. The closure T of tuple image is compact semialgebraic with
-dimension ≤3N; it still has Σχ\_j²=1, which is also encoded by matrix
-norms, so at least one M\_j invertible in each tuple. For
-v\_j∈C\textsuperscript{(2}N), incidence ∑M\_jv\_j=0 has real fiber
-codimension 2\^{}(N+1) over each tuple, hence its projection is lower
-dimension than parameter space because 2\^{}(N+1)\textgreater3N. Choose
-v outside; compactness supplies uniform positive lower bound for the
-vector norm. Normalize and multiply by sqrt of recovered spatial
-density. Equivariance yields pure fermionic antisymmetry, pointwise
-squared spin norm exactly one preserves all spatial probabilities, and
-real product-rule cross term is zero. Derivatives bounded, adds O(1)
-kinetic unscaled. Extend by zero outside Ωσ because spatial support
-stays a fixed distance from its boundary.
+\bibitem{CFK} Cotar, Friesecke and Klüppelberg, Smoothing of transport plans with fixed marginals and rigorous semiclassical limit of the Hohenberg--Kohn functional, Arch. Ration. Mech. Anal. 228 (2018), 891--922. \url{https://arxiv.org/abs/1706.05676}
 
-\subsection{Local harmonic-oscillator lower
-bound}\label{local-harmonic-oscillator-lower-bound}
+\bibitem{L} Lewin, Semi-classical limit of the Levy--Lieb functional in density functional theory, C. R. Math. 356 (2018), 449--455. \url{https://doi.org/10.1016/j.crma.2018.03.002}
 
-Take a bounded scaled-energy sequence with configuration laws converging
-weakly to P (any sequence has weakly converging subsequences by fixed
-marginals). Since ∫V≤O(h²) and V is nonnegative lsc, P is optimal. A
-nonoptimal weak limit thus has infinite scaled liminf. Choose compact K
-in R³ with ρ(K\^{}c) arbitrarily small on which u has uniform Alexandrov
-Taylor and continuous Hessian (Egorov and Lusin); X\_i∉K mass
-≤Nρ(K\^{}c) for sequence and limit. Choose fixed δ below uniform
-separation of optimal P; by weak convergence the sequence mass where
-pair distances ≤δ tends to zero (closed set). Define compact
-E=K\^{}N∩\{pair distance≥δ\}; H continuous bounded on E. IMS partition
-by square partition bumps on a grid of scale Rh, supports ball of radius
-Rh (rescale constants), total squared gradients ≤C/(Rh)². For each ball
-intersecting E choose y\_j∈E in its support; relabel R by factor 2 so
-support lies within \textbar z\textbar≤R around y\_j and uniform Taylor
-holds on ball 5R in z coordinates as h→0. Q\_j(z) is scaled quadratic
-Taylor and Q\_j≥−o(1) on 5R, uniformly in j for fixed R. Separate active
-eigenvalues λ≥τ, inactive others; fix w in inactive directions for each
-active fiber. In active directions Q is positive quadratic with center
-z* independent of w. If \textbar z\emph{\textbar≤2R, its value at (z},w)
-is ≥−o(1) for \textbar w\textbar≤R; whole-space oscillator inequality
-yields ≥1/2Σ\_active sqrt λ−o(1) for the compactly supported fiber. If
-\textbar z\emph{\textbar\textgreater2R, from any active z in support
-take step R toward z}, reaching a point inside 5R and lowering Q by
-≥τR²/2 (because distance to center was \textgreater R). Thus pointwise Q
-on support is ≥τR²/2−o(1), dominating the required local oscillator
-floor for large R at fixed τ and fixed E. If no active eigenvalues use
-nonnegativity. This works for scalar or spin-valued wavefunction. Local
-floor ≥g(y\_j)−(3N/2)sqrt τ, with g=min(M, 1/2 tr sqrt(H\_+)). Choose a
-uniformly continuous extension g\_E to all configuration space with
-0≤g\_E≤M (continuous compactly supported extension). As h→0 fixed R,
-\textbar g\_E(X)−g\_E(y\_j)\textbar→0 on each selected support; omitted
-supports contribute at most M mass outside E, because every partition
-bump nonzero on E is selected and ∑χ\_j²=1. After IMS lower bound get
-∫g\_E dP−MNρ(K\^{}c)−C/R²−(3N/2)sqrt τ. On P∩E, g\_E gives truncated
-true coefficient since contact Hessian PSD; P mass outside E
-≤Nρ(K\^{}c). Let R→∞, τ→0, take K mass arbitrarily large for fixed M,
-then M→∞ by monotone convergence on P. This yields ≥∫(1/2)tr sqrt H
-dP≥Z. No claim to quantitative remainder.
+\bibitem{GVS} Gori-Giorgi, Vignale and Seidl, Electronic zero-point oscillations in the strong-interaction limit of density functional theory, J. Chem. Theory Comput. 5 (2009), 743--753. \url{https://arxiv.org/abs/0812.0742}
 
-\subsection{Finiteness and recovery at the sharp
-coefficient}\label{finiteness-and-recovery-at-the-sharp-coefficient}
-
-First obtain a crude uniform estimate: for any P∈Π₀(ρ), take B∼P and
-apply the smaller-scale repair with s=h. Initial compact convolution has
-I(q)≤Ch⁻² by convexity of Fisher; posterior repair preserves this order,
-and the Coulomb cost changes by O(h²). The distributions stay separated
-and tend weakly to P. Use the pure-spin construction if needed. The
-local lower bound then implies Z(P)\textless∞ for every P (indeed a
-uniform bound). Now refine the recovery construction to the correct
-coefficient.\\
-Fix any P∈Π₀(ρ); its zero-point integral is finite by the crude
-estimate. For eigenvalue λ use covariance cap c\_L(λ)=min(L,1/(2sqrt
-λ)), with value L at 0; do not lower-cap. Oscillator energy of Gaussian
-is bounded by C(1+sqrt λ) uniformly in L≥1 and tends to (1/2)sqrt λ. At
-fixed L replace standard normal with smooth truncated radial square-root
-bump tending to standard normal, so kinetic and covariance each changed
-by scalar factors tending to 1, independently of C(X) (by radial
-symmetry). Choose Egorov good symmetric G at each fixed α with
-P(G\^{}c)\textless α⁴, and H bounded there; on G positive smallest
-covariance is then bounded below. Generate oscillator noise only on G
-and exactly correct good submarginals using the centered dynamic
-coupling above. Leave bad plan precisely unmoved. The resulting full B
-has exact rho. On good G, displacement X\_initial→B=hZ+E\_h with
-E\_h=O(h) surely and o(h) RMS. Uniform Taylor yields ∫V(B)/h² =
-oscillator quadratic term on G+o(1); bad V=0. No Hess measure integral
-needed. Convolve B at s=αh; scaled kinetic good bound uses Fisher
-stability with convolution and comparison to the uncorrected good
-mixture. Bad scaled kinetic ≤Cp/α². Apply posterior reconstruction: the
-sqrt-Fisher O(1) addition is scaled o(1) because h sqrt I(q) bounded
-fixed parameters. Potential scaled cost from both repair legs ≤Cα²
-(1+\textbar\textbar∇rho\textbar\textbar₁). Then α↓0, cutoff→∞ and L↑∞ as
-sequential parameters. All compact supports and bounded displacements
-keep the laws in one separated region, regardless of positive density,
-zero sets, supports or tails. Attach the pure spinor if needed, at
-scaled cost O(h²). The fixed-parameter constructions converge weakly to
-P by the uniformly O(h) displacements, and diagonalization gives a
-single recovery sequence. Taking the infimum over P proves the upper
-bound for F. The lower bound for F follows by choosing approximate
-minimizers at error o(h²) and using tightness and the proved lower bound
-for every weak limit.\\
-\#\# Primary references\\
-- {[}BCDP{]} Buttazzo, Champion and De Pascale, Continuity and estimates
-for multimarginal optimal transportation problems with singular costs,
-Appl. Math. Optim. 78 (2018), 185--200, especially Thms. 2.4 and 3.6.
-https://arxiv.org/abs/1608.08780\\
-- {[}DP{]} De Pascale, Optimal transport with Coulomb cost.
-Approximation and duality, ESAIM M2AN 49 (2015), 1643--1657.
-https://doi.org/10.1051/m2an/2015035\\
-- {[}CDS{]} Colombo, Di Marino and Stra, First order expansion in the
-semiclassical limit of the Levy--Lieb functional, Arch. Ration. Mech.
-Anal. 249 (2025), 69. https://doi.org/10.1007/s00205-025-02143-7\\
-- {[}B{]} Ugo Bindini, \emph{Smoothing operators in multi-marginal
-optimal transport}, Math. Phys. Anal. Geom. 23 (2020), Article 21.
-https://doi.org/10.1007/s11040-020-09349-z; arXiv version §§5--6:
-https://arxiv.org/abs/1901.07407.\\
-- {[}CFK{]} Cotar, Friesecke and Klüppelberg, Smoothing of transport
-plans with fixed marginals and rigorous semiclassical limit of the
-Hohenberg--Kohn functional, Arch. Ration. Mech. Anal. 228 (2018),
-891--922. https://arxiv.org/abs/1706.05676\\
-- {[}L{]} Lewin, Semi-classical limit of the Levy--Lieb functional in
-density functional theory, C. R. Math. 356 (2018), 449--455.
-https://doi.org/10.1016/j.crma.2018.03.002\\
-- {[}GVS{]} Gori-Giorgi, Vignale and Seidl, Electronic zero-point
-oscillations in the strong-interaction limit of density functional
-theory, J. Chem. Theory Comput. 5 (2009), 743--753.
-https://arxiv.org/abs/0812.0742\\
-- {[}AGS{]} Ambrosio, Gigli and Savaré, Gradient Flows in Metric Spaces
-and in the Space of Probability Measures, 2nd ed., Birkhäuser, 2008,
-Thm. 8.2.1 (superposition for the continuity equation).
-
+\bibitem{AGS} Ambrosio, Gigli and Savaré, Gradient Flows in Metric Spaces and in the Space of Probability Measures, 2nd ed., Birkhäuser, 2008, Thm. 8.2.1 (superposition for the continuity equation).
+\end{thebibliography}
 \end{document}

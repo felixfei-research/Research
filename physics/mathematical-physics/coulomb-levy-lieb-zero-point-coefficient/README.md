@@ -6,7 +6,7 @@ For every fixed N ≥ 2 in three dimensions and every probability density ρ wit
 
 [Proof](proof.md) · [PDF](proof.pdf) · [LaTeX](proof.tex) · [Cite](citation.bib)
 
-Compile the source with `pdflatex proof.tex` (standard Pandoc LaTeX packages).
+Compile the source with `pdflatex proof.tex` twice (standard TeX Live with AMS packages, Latin Modern and microtype). The PDF on GitHub is a typesetting revision with the same mathematical claims. The original PDF remains at the version DOI below.
 
 ## Zenodo
 
