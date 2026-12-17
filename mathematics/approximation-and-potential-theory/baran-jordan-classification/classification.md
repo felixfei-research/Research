@@ -1,8 +1,8 @@
-# Classification of convex Baran bodies by Euclidean Jordan algebras
+# Classification of Convex Baran Bodies by Euclidean Jordan Algebras
 
-**Author:** Felix Fei Research  
+**Author:** Felix Dongting Fei  
 **Date:** December 17, 2026  
-**Version:** 1.0
+[PDF](classification.pdf) · [LaTeX](classification.tex) · [Cite](citation.bib)
 
 ## 1. The theorem
 

@@ -1,8 +1,8 @@
-# A relative comparison for volume-sampled Gaussian maxima
+# A Relative Comparison for Volume-Sampled Gaussian Maxima in Isotropic Quantum Steering
 
-**Author:** Felix Fei Research  
+**Author:** Felix Dongting Fei  
 **Date:** December 17, 2026  
-**Version:** 1.0
+[PDF](gaussian-maxima.pdf) · [LaTeX](gaussian-maxima.tex) · [Cite](citation.bib)
 
 This is the analytic part of the sufficiently-large-dimension all-POVM isotropic steering argument. The [companion steering paper](isotropic-steering.md) supplies the gain estimates and application. No lower-dimensional steering theorem, nor an asymptotic steering estimate with absolute error, is used in this comparison.
 

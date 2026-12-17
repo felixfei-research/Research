@@ -16,12 +16,12 @@ Public research and supporting materials, organized by discipline.
 
 ### Probability and stochastic analysis
 
-- [Pathwise nonuniqueness for flat and circular Brownian membranes](mathematics/probability/brownian-membranes/) · December 17, 2026
+- [Brownian Membranes without Strong Solutions: Atar–Budhiraja Problems 1a and 1b](mathematics/probability/brownian-membranes/) · December 17, 2026
 
 ### Approximation theory and pluripotential theory
 
-- [Baran metrics and Euclidean Jordan algebras](mathematics/approximation-and-potential-theory/baran-jordan-classification/) · December 17, 2026
+- [Baran Metric Classification and Piazzon’s Convex-Body Questions](mathematics/approximation-and-potential-theory/baran-jordan-classification/) · December 17, 2026
 
 ## Physics and quantum information
 
-- [Exact isotropic steering thresholds in sufficiently large dimensions](physics/quantum-information/isotropic-steering/) · December 17, 2026
+- [Isotropic Quantum Steering Thresholds for Projective Measurements and All POVMs](physics/quantum-information/isotropic-steering/) · December 17, 2026

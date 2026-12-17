@@ -1,8 +1,8 @@
-# A flat membrane with no strong solution and diffuse conditional laws
+# A Flat Brownian Membrane with No Strong Solution: Atar–Budhiraja Problem 1a
 
-**Author:** Felix Fei Research  
+**Author:** Felix Dongting Fei  
 **Date:** December 17, 2026  
-**Version:** 1.0
+[PDF](flat-membrane.pdf) · [LaTeX](flat-membrane.tex) · [Cite](citation.bib)
 
 ## 1. Statement
 

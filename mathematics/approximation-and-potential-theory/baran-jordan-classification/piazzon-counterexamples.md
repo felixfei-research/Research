@@ -1,8 +1,8 @@
-# The Baran metric is Jordan information geometry on state bodies: two convex counterexamples in one family
+# Counterexamples to Piazzon’s Baran Metric Conjecture and Einstein Question
 
-**Author:** Felix Fei Research  
+**Author:** Felix Dongting Fei  
 **Date:** December 17, 2026  
-**Version:** 1.0
+[PDF](piazzon-counterexamples.pdf) · [LaTeX](piazzon-counterexamples.tex) · [Cite](citation.bib)
 
 ## 1. Result
 

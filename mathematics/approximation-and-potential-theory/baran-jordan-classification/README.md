@@ -1,25 +1,8 @@
-# Baran metrics and Euclidean Jordan algebras
+# Baran Metric Classification and Piazzon’s Convex-Body Questions
 
-**Author:** Felix Fei Research  
-**Date:** December 17, 2026  
-**Version:** 1.0
+Felix Dongting Fei · December 17, 2026
 
-A full-dimensional compact convex body has a pointwise inner-product Baran metric exactly when it is affinely equivalent to the trace-one positive state space of a finite-dimensional Euclidean Jordan algebra. The companion manuscript uses this geometry to classify the convex cases of [Piazzon’s eigenpolynomial and Einstein questions](https://arxiv.org/abs/1703.08392): in each case, the positive examples are ellipsoids and simplices.
+The Baran metric of a full-dimensional compact convex body is quadratic exactly for affine copies of Euclidean Jordan state spaces. In this class, ellipsoids and simplices are exactly the positive cases for each of [Piazzon’s eigenpolynomial and Einstein questions](https://arxiv.org/abs/1703.08392).
 
-| Manuscript | Files |
-| --- | --- |
-| Classification of convex Baran bodies by Euclidean Jordan algebras | [Proof](classification.md) · [HTML](classification.html?raw=1) · [LaTeX source](classification.tex) |
-| The Baran metric on Jordan state bodies and two convex counterexamples | [Proof](piazzon-counterexamples.md) · [HTML](piazzon-counterexamples.html?raw=1) · [LaTeX source](piazzon-counterexamples.tex) |
-
-## Citation
-
-```bibtex
-@misc{FelixFeiResearch2026BaranJordan,
-  author       = {{Felix Fei Research}},
-  title        = {Baran Metrics and Euclidean Jordan Algebras},
-  year         = {2026},
-  month        = dec,
-  howpublished = {Research manuscripts, version 1.0},
-  url          = {https://github.com/felixfei-research/Research/tree/main/mathematics/approximation-and-potential-theory/baran-jordan-classification}
-}
-```
+- Classification of Convex Baran Bodies by Euclidean Jordan Algebras: [PDF](classification.pdf) · [LaTeX](classification.tex) · [Cite](citation.bib)
+- Counterexamples to Piazzon’s Baran Metric Conjecture and Einstein Question: [PDF](piazzon-counterexamples.pdf) · [LaTeX](piazzon-counterexamples.tex) · [Cite](citation.bib)

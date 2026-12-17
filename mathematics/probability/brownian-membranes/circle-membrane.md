@@ -1,8 +1,8 @@
-# A Brownian membrane on the unit circle: no strong solution without any ordinary drift
+# A Circular Brownian Membrane with No Strong Solution: Atar–Budhiraja Problem 1b
 
-**Author:** Felix Fei Research  
+**Author:** Felix Dongting Fei  
 **Date:** December 17, 2026  
-**Version:** 1.0
+[PDF](circle-membrane.pdf) · [LaTeX](circle-membrane.tex) · [Cite](citation.bib)
 
 ## 1. Statement
 

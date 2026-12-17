@@ -1,8 +1,8 @@
-# Projective and all-POVM isotropic steering thresholds coincide in all sufficiently large dimensions
+# Projective and All-POVM Isotropic Quantum Steering Thresholds Coincide in Sufficiently Large Dimensions
 
-**Author:** Felix Fei Research  
+**Author:** Felix Dongting Fei  
 **Date:** December 17, 2026  
-**Version:** 1.0
+[PDF](isotropic-steering.pdf) · [LaTeX](isotropic-steering.tex) · [Cite](citation.bib)
 
 **Theorem.** There exists an absolute integer \(d_0\ge2\) such that for every integer \(d\ge d_0\), the isotropic state
 \[
