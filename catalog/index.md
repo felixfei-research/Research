@@ -30,6 +30,7 @@
 
 #### Probability and stochastic analysis
 
+- [The local limit of random spanning trees at critical disorder](../mathematics/probability/makowiec-critical-disorder-spanning-tree-local-limit/) · December 17, 2026
 - [First-order harmonic measure for rotated ordinary and nonbacktracking lattice walks](../mathematics/probability/kennedy-rotated-lattice-harmonic-measure/) · December 17, 2026
 - [Local equilibration for the one-dimensional FA-1f model at every vacancy density](../mathematics/probability/fa1f-local-equilibrium-all-densities/) · December 17, 2026
 - [Persistence and the Meander of Integrated Random Walks in Stable Domains of Attraction](../mathematics/probability/profeta-simon-discrete-stable-persistence-and-meander/) · December 17, 2026

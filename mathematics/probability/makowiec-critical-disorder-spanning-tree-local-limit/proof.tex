@@ -1,0 +1,77 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,hyperref}
+\newtheorem{theorem}{Theorem}
+\title[Spanning trees at critical disorder]{The local limit of random spanning trees at critical disorder}
+\author{Felix Dongting Fei}
+\date{December 17, 2026}
+\newcommand{\E}{\mathbb E}
+\newcommand{\tr}{\operatorname{Tr}}
+\begin{document}
+\begin{abstract}
+\emergencystretch=1em
+On the complete graph with independent uniform edge costs, sample a spanning tree with weights proportional to the exponential of minus inverse temperature times its total cost. When inverse temperature divided by the number of vertices tends to \(b\in(0,\infty)\), its annealed local limit is the root component of the wired spanning forest on the Poisson-weighted infinite tree whose conductance at cost \(x\) is \(e^{-b x}\). The limit retains scaled costs and finite cost windows. This identifies the order-\(n\) local limit asked for by Makowiec.
+\end{abstract}
+\maketitle
+\begin{theorem}
+Let \(U_e\) be iid uniform on \([0,1]\) on \(K_n\), and sample a spanning tree with conditional probability proportional to \(\prod_{e\in T}e^{-\beta_n U_e}\). Give each edge the label \(x_e=nU_e\), and root at a uniform vertex. If \(\beta_n/n\to b\in(0,\infty)\), the rooted tree converges in annealed local distribution, with labels, to the root component of the wired conductance-weighted spanning forest of the rate-one Poisson-weighted infinite tree (PWIT), with edge conductance \(e^{-b x_e}\). Jointly, one may observe the underlying rooted exploration at any fixed finite cost cutoff and radius, with the tree indicators on its edges.
+\end{theorem}
+
+Makowiec \cite[after Theorem 1.3]{Mak} asks for this critical window, having established the uniform- and minimum-spanning-tree limits away from it. K\'usz \cite[Theorems 1.2--1.3]{Kusz} improves the off-window regimes, for complete graphs to \(\beta_n\ll n\) and \(\beta_n\gg n\log n\), respectively. These include quenched conclusions there. The wired \emph{minimum} spanning forest on the PWIT at zero temperature \cite{NT} is not the finite-\(b\) wired conductance-weighted spanning forest here. Classical transfer current and wired exhaustion \cite{BP,BLPS} are used below. Aldous--Lyons \cite[Proposition 7.1]{AL} prove continuity of the UST-to-WUSF limit for locally finite rooted networks in the usual local topology. In our window the limiting PWIT has infinite degree and summable incident conductances, and the finite complete graphs do not converge in that locally finite topology without truncation. The proof establishes the trace control needed to remove these cutoffs.
+
+\section{Transfer current and a deletion bound}
+Orient each edge arbitrarily and write its incidence column as \(b_e=\sqrt{c_e}(\delta_u-\delta_v)\), where \(c_e=e^{-(\beta_n/n)x_e}\) on \(K_n\). Algebraic signs can be fixed consistently on any observed finite patch; changing them conjugates each kernel by a diagonal sign matrix and leaves its minors unchanged. Let \(B\) be the incidence operator, \(L=BB^*\), and, for \(\varepsilon>0\), let \(R=(L+\varepsilon)^{-1}\), \(K_\varepsilon=B^*RB\). In finite connected networks the full transfer-current projection is \(K=B^*L^+B\); spanning tree edge inclusions are its principal minors. Both kernels are positive contractions and \(K_\varepsilon\uparrow K\) as \(\varepsilon\downarrow0\). If the positive eigenvalues of \(L\) are \(\lambda_j\), then
+\[
+ \tr(K-K_\varepsilon)=\sum_j\frac{\varepsilon}{\lambda_j+\varepsilon}.
+ \tag{1}
+\]
+Also \(K_\varepsilon(e,e)\le2c_e/\varepsilon\).
+
+Retain a subnetwork with incidence \(B_0\), Laplacian \(L_0\), and resolvent \(R_0\). Put \(q_{\rm del}(v)=\sum_{\rm deleted\ e}|\langle b_e,v\rangle|^2\), an extended nonnegative form. For any vector \(x\),
+\[
+ 0\le \langle x,(R_0-R)x\rangle\le q_{\rm del}(R_0x).
+ \tag{2}
+\]
+Indeed each resolvent value is the supremum of \(2\operatorname{Re}\langle x,v\rangle\) minus its shifted quadratic form. Test the full supremum at the retained optimizer \(R_0x\) if it lies in the full form domain; otherwise the claimed upper bound is infinite. This does not assume a bounded perturbation.
+
+For finite graphs use trace and the estimates \(\|R_0\|\le\varepsilon^{-1}\), \(R_0L_0R_0\le\varepsilon^{-1}I\). The total vertex-diagonal difference in (2) is at most \(2\varepsilon^{-2}\sum_{\rm deleted}c_e\); for the retained-edge diagonal difference \(B_0^*(R_0-R)B_0\) the total is at most \(2\varepsilon^{-1}\sum_{\rm deleted}c_e\). The corresponding expected rooted bounds hold in the limit network, using half of the incident sums to count unoriented edges. In detail, expand the right side of (2) as nonnegative squared matrix entries. For a vertex-root trace, send from the vertex half its contribution to each endpoint of each deleted edge. Reversing by mass transport gives half the expected incident sum of \(\|R_0 b_e\|^2\). For an edge-root trace, split each retained edge and each deleted edge equally between their two endpoints in this transport; reversing gives half the expected incident sum of \(\|B_0^*R_0 b_e\|^2\). The two bounds follow from the displayed operator norms. All terms are nonnegative, so this argument needs no prior summability of the double sums.
+
+\section{Unbounded networks and regularization}
+First delete \(x_e>R_*\), then delete edges incident to vertices of degree greater than \(D_*\) in the \(R_*\)-cut network. The mean deleted conductance per vertex (half the mean incident sum) is bounded by \(C_b e^{-b R_*/2}+o_{D_*}(1)\) for fixed \(R_*\), uniformly for large \(n\). The long-edge estimate is the direct integral of the conductance against the uniform cost intensity at the root; the degree estimate follows from uniformly bounded binomial moments at fixed \(R_*\) and, for degree at the other endpoint, mass transport. The same estimates hold for the PWIT: its cutoff explorations are the limits of those finite explorations, and its incident total conductance is finite almost surely by Poisson integration. The cost-window local limit itself follows by exploring a fixed number of generations in the sparse graph with edge probability \(R_*/n\): conditional labels are iid uniform in \([0,R_*]\), the finite explorations have uniform moments, and collisions disappear in the limit. In particular the limiting rooted labelled law is unimodular (apply mass transport on bounded finite cost windows first, then exhaust).
+
+On the retained graphs \(L_0\) has a deterministic norm bound \(2D_*\). Consequently \(R_0\) is uniformly approximable in operator norm by polynomials in \(L_0\), with local entries for each fixed polynomial. Degrees at a deletion boundary are decided by one additional cost-cut generation. Taking the cost-window limit, then letting the deletion errors vanish using (2), gives, for every \(\varepsilon>0\),
+\[
+ \lim_{n\to\infty}\E\big[n^{-1}\tr(\varepsilon(L+\varepsilon)^{-1})\big]
+   =\E\langle\delta_o,\varepsilon(L_{\mathrm P}+\varepsilon)^{-1}\delta_o\rangle .
+ \tag{3}
+\]
+Here \(L_{\mathrm P}\) is the operator of the closed PWIT form
+\(\mathcal Q(f)=\sum_e c_e|f(u)-f(v)|^2\) in \(\ell^2\). Closedness follows from coordinate convergence and Fatou. Finite support is a form core: threshold the real and imaginary amplitudes by \(s\mapsto\operatorname{sgn}(s)(|s|-\delta)_+\); these thresholds have finite support. The errors converge to zero in \(\ell^2\), and their bond gradients tend to zero dominated by the original gradients, since the complementary clipping map is a contraction. The form kernel consists of square-summable constants on the connected infinite graph and hence is zero. Therefore the right side of (3) tends to zero as \(\varepsilon\downarrow0\) by the spectral theorem and dominated convergence. The use of the kernel here is about the \(\ell^2\) Laplacian, not a recurrence or percolation assertion.
+
+Writing \(B^*\) for the closed weighted gradient, the infinite regularized kernels are positive contractions by polar decomposition and increase to the projection onto the closure of the gradient range. This is the wired transfer-current kernel: for wiring the complement of a finite vertex set, its determinantal kernel is the projection onto gradients of potentials supported in that vertex set, with all crossing edges represented separately if they become parallel. The finite-support core makes the projections increase to the indicated limit. One may thus use either wired exhaustion or the transfer-current projection to define the same forest.
+
+The argument with countably many crossing edges of summable conductances can equivalently be obtained by truncating those parallel edges and taking the elementary finite matrix limit on each tested set. Equivalently, for finite-support potentials the weighted gradient Gram matrix is the finite Dirichlet Laplacian with those parallel conductances summed.
+
+\section{Joint labelled convergence and removal of cutoffs}
+Fix a finite cost window \(S\) and radius \(r\). The number of vertices and edges in the corresponding underlying exploration has all moments bounded uniformly in \(n\). This follows by expanding moments into counts of finitely many rooted connected diagrams: a diagram with \(v\) vertices other than its root requires at least \(v\) distinct edges, and contributes at most \(n^v(S/n)^v\). The same holds in the limit.
+
+We describe how rooted estimates control the whole exploration. If incident error at a vertex is nonnegative with mean at a uniform root tending to zero, the probability of any vertex in the \(S\)-ball having error greater than \(a>0\) tends to zero: bound it by the expectation of the number of such vertices, reverse by mass transport, and then apply Cauchy--Schwarz with the second moment of the ball size and Markov's inequality for the incident error. Use this first for vertices affected by degree deletions, taking \(R_*\ge S\) and \(D_*\to\infty\). Next apply it to (2) on retained edges. The difference kernel there is positive semidefinite, so a matrix entry has modulus bounded by the geometric mean of its diagonal entries. Together with the polynomial approximation, this gives convergence of the regularized kernel on the observed finite edges at fixed \(\varepsilon\). To pass to the true kernels apply the same reasoning to the positive error \(K-K_\varepsilon\); the expected incident sum equals twice the expected normalized trace, controlled by (1) and (3) as \(n\to\infty\) and then \(\varepsilon\downarrow0\). In the limit network the regularized kernels already increase pointwise to the wired kernel. Truncate the number of tested edges at a large deterministic bound before applying determinant inclusion--exclusion. Principal minors and their finite alternating combinations are continuous in the kernel entries, so the labelled window and its forest indicators converge jointly.
+
+For full sampled balls, the expected number of sampled incident edges with cost greater than \(S\) in the finite graph is bounded by
+\[
+ \frac2n\E\tr(K-K_\varepsilon)
+       +\frac4{n\varepsilon}\E\sum_{x_e>S} c_e .
+ \tag{4}
+\]
+The first term is made small by choosing \(\varepsilon\) small, the second by then taking \(S\) large. The same limiting tail bound follows in the PWIT forest by first restricting to higher finite windows and using their convergence, then monotone convergence. In particular its rooted forest degree is finite almost surely, since finite window expectations are bounded by the finite graphs' mean degree, at most two. The same holds at all vertices reached within any finite cost exploration by mass transport and exhaustion.
+
+For fixed sampled radius \(r\), choose thresholds \(S_1\le\cdots\le S_r\) successively. If the first excessive edge occurs at step \(j\) on a sampled path, its starting vertex lies in the underlying radius \(j-1\) ball with cost cutoff \(S_{j-1}\). Rooted bad-incidence probability in (4), lifted by mass transport and Cauchy--Schwarz with the second moment for that previous ball, makes this event as small as desired by choosing \(S_j\) next. Union bound over \(j\) makes the true balls agree with those observed in the finite window, with arbitrarily large probability in both the finite and limiting laws. A joint fixed underlying window may be included in the largest observation. Since both sampled outputs are forests, their rooted induced balls have no additional same-level edges to check. This proves the claimed local convergence with labels and completes the proof.
+
+\begin{thebibliography}{9}
+\bibitem{Mak} L. Makowiec, Local limits of random spanning trees in random environment, \href{https://arxiv.org/abs/2410.16836v2}{arXiv:2410.16836v2}.
+\bibitem{Kusz} A. K\'usz, The local limit of weighted spanning trees on balanced networks, \href{https://arxiv.org/abs/2512.25001v2}{arXiv:2512.25001v2}.
+\bibitem{BP} R. Burton and R. Pemantle, Local characteristics, entropy and limit theorems for spanning trees and domino tilings via transfer-impedances, Ann. Probab. \textbf{21} (1993), 1329--1371.
+\bibitem{BLPS} I. Benjamini, R. Lyons, Y. Peres and O. Schramm, Uniform spanning forests, Ann. Probab. \textbf{29} (2001), 1--65.
+\bibitem{AL} D. Aldous and R. Lyons, Processes on unimodular random networks, Electron. J. Probab. \textbf{12} (2007), 1454--1508, \href{https://www.stat.berkeley.edu/~aldous/Papers/me-russ.pdf}{author-hosted PDF}.
+\bibitem{NT} A. Nachmias and P. Tang, The wired minimal spanning forest on the Poisson-weighted infinite tree, \href{https://arxiv.org/abs/2207.09305}{arXiv:2207.09305}.
+\end{thebibliography}
+\end{document}
