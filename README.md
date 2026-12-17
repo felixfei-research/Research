@@ -46,6 +46,7 @@ Public research and supporting materials, organized by discipline.
 - [Isotropic Quantum Steering Thresholds for Projective Measurements and All POVMs](physics/quantum-information/isotropic-steering/) · December 17, 2026 · [DOI](https://doi.org/10.5281/zenodo.25312903)
 - [The Sharp Frobenius Radius for Absolute Separability under Positive Perturbations](physics/quantum-information/positive-frobenius-separability/) · December 17, 2026 · [DOI](https://doi.org/10.5281/zenodo.25312905)
 - [When finite polynomial inequalities characterize quantum separability](physics/quantum-information/finite-polynomial-separability/) · December 17, 2026
+- [Sharp Schatten norms and extremizers for products of phase-insensitive bosonic Gaussian channels](physics/quantum-information/thermal-gaussian-schatten-norms/) · December 17, 2026
 
 ### Statistical mechanics
 
