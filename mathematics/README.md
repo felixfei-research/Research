@@ -45,6 +45,7 @@
 
 ## Partial differential equations
 
+- [Circumradius and Dirichlet eigenfunctions for the largest-Hessian operator](analysis/truncated-laplacian-circumradius-dirichlet/) · December 17, 2026
 - [Critical-regularity BGK waves for the periodic Vlasov–Poisson equation](partial-differential-equations/critical-regularity-bgk-waves/) · December 17, 2026
 - [Convex constrained minimizing movements for every positive power of mean curvature](partial-differential-equations/convex-power-mean-curvature/) · December 17, 2026
 - [Axis-Aligned Steiner Rearrangement Can Slow Fisher–KPP Propagation](partial-differential-equations/steiner-rearrangement-fisher-kpp/) · December 17, 2026 · [DOI](https://doi.org/10.5281/zenodo.25312923)
