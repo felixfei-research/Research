@@ -1,77 +1,34 @@
-% Options for packages loaded elsewhere
-\PassOptionsToPackage{unicode}{hyperref}
-\PassOptionsToPackage{hyphens}{url}
-%
-\documentclass[
-]{article}
-\usepackage{amsmath,amssymb}
-\usepackage{iftex}
-\ifPDFTeX
-  \usepackage[T1]{fontenc}
-  \usepackage[utf8]{inputenc}
-  \usepackage{textcomp} % provide euro and other symbols
-\else % if luatex or xetex
-  \usepackage{unicode-math} % this also loads fontspec
-  \defaultfontfeatures{Scale=MatchLowercase}
-  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
-\fi
-\usepackage{lmodern}
-\ifPDFTeX\else
-  % xetex/luatex font selection
-\fi
-% Use upquote if available, for straight quotes in verbatim environments
-\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
-\IfFileExists{microtype.sty}{% use microtype if available
-  \usepackage[]{microtype}
-  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
-}{}
-\makeatletter
-\@ifundefined{KOMAClassName}{% if non-KOMA class
-  \IfFileExists{parskip.sty}{%
-    \usepackage{parskip}
-  }{% else
-    \setlength{\parindent}{0pt}
-    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
-}{% if KOMA class
-  \KOMAoptions{parskip=half}}
-\makeatother
-\usepackage{xcolor}
+\documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
-\setlength{\emergencystretch}{3em} % prevent overfull lines
-\providecommand{\tightlist}{%
-  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
-\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
-\ifLuaTeX
-\usepackage[bidi=basic]{babel}
-\else
-\usepackage[bidi=default]{babel}
-\fi
-\babelprovide[main,import]{american}
-% get rid of language-specific shorthands (see #6817):
-\let\LanguageShortHands\languageshorthands
-\def\languageshorthands#1{}
-\ifLuaTeX
-  \usepackage{selnolig}  % disable illegal ligatures
-\fi
-\usepackage{bookmark}
-\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
-\urlstyle{same}
-\hypersetup{
-  pdftitle={Classification of Convex Baran Bodies by Euclidean Jordan Algebras},
-  pdfauthor={Felix Dongting Fei},
-  pdflang={en-US},
-  hidelinks,
-  pdfcreator={LaTeX via pandoc}}
-
-\title{Classification of Convex Baran Bodies by Euclidean Jordan
-Algebras}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{linkblue}{RGB}{20,55,100}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue]{hyperref}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\dd}{\,d}
+\DeclareMathOperator{\tr}{tr}
+\setlength{\emergencystretch}{1.5em}
+\title{Classification of Convex Baran Bodies by Euclidean Jordan Algebras}
 \author{Felix Dongting Fei}
-\date{December 17, 2026}
-
+\date{December 17, 2026 \quad (typesetting revision)}
+\hypersetup{pdftitle={Classification of Convex Baran Bodies by Euclidean Jordan Algebras},pdfauthor={Felix Dongting Fei}}
 \begin{document}
 \maketitle
+\begin{abstract}
+A full-dimensional compact convex body has a pointwise inner-product Baran norm exactly when it is affinely a trace-one state body of a finite-dimensional Euclidean Jordan algebra. The proof uses the maximum classical Fisher form over all finite affine measurements.
+\end{abstract}
 
-\subsection{1. The theorem}\label{the-theorem}
+\section{The theorem}\label{the-theorem}
 
 Let \(K\subset\mathbb R^d,\ d\ge2\), be an arbitrary compact convex body
 with nonempty interior \(U\). Use total degree, the ordinary
@@ -81,23 +38,25 @@ function \(V_K\) with unit logarithmic growth normalization, and \[
 \] On the same body, a \textbf{measurement} means any finite list of
 nonzero affine functions \(l_i\ge0\) on \(K\) with \(\sum l_i=1\). Use
 all such measurements, with no restriction on the effects. Define the
-maximum classical Fisher form \[
+maximum classical Fisher form \begin{equation}\label{eq:1}
  \mathcal F_x(v)=\sup_{(l_i)}\sum_i\frac{(Dl_i\,v)^2}{l_i(x)}.             \tag{1}
-\]
+\end{equation}
 
-\textbf{Theorem.} For every such body \(\mathcal F_x(v)=\delta(x;v)^2\),
+\begin{theorem}\label{thm:main}
+For every such body \(\mathcal F_x(v)=\delta(x;v)^2\),
 with a maximizing measurement. The following are equivalent: 1. At every
 \(x\in U\), the Baran norm is induced by an inner product. 2. At every
-\(x\in U\), (1) is a quadratic form in \(v\). 3. \(K\) is affinely
+\(x\in U\), \eqref{eq:1} is a quadratic form in \(v\). 3. \(K\) is affinely
 isomorphic to the trace-one base of the square cone of a
 finite-dimensional Euclidean Jordan algebra.
+\end{theorem}
 
 No smoothness of the norm field or of the body, no strict convexity,
 homogeneity, symmetry or prior spectral decomposition is assumed. In
-case 3 the metric is real analytic; in Jordan trace coordinates it is \[
+case 3 the metric is real analytic; in Jordan trace coordinates it is \begin{equation}\label{eq:2}
  g_\rho(v,v)=\tau\big(v\circ L_\rho^{-1}v\big),\qquad L_\rho a=\rho\circ a.
                                                                             \tag{2}
-\] Here \(\tau\) is the spectral trace, not a representation-dependent
+\end{equation} Here \(\tau\) is the spectral trace, not a representation-dependent
 matrix trace. Direct sums are allowed. A Euclidean Jordan algebra means
 a finite-dimensional real unital commutative algebra with Jordan
 identity \([L_a,L_{a^2}]=0\) and a positive definite inner product
@@ -119,13 +78,15 @@ negative tests in the companion paper apply in every dimension \(d\ge3\)
 to the solid circular cone over a \((d-1)\)-ball.
 
 \textbf{References for the proof.} The classification uses the
-inscribed-ellipse theorem {[}BLMR{]} and standard Jordan facts {[}J{]}.
+inscribed-ellipse theorem \cite{BLMR} and standard Jordan facts \cite{J}.
 The polynomial and Einstein consequences use the
 \href{https://github.com/felixfei-research/Research/blob/main/mathematics/approximation-and-potential-theory/baran-jordan-classification/piazzon-counterexamples.md}{companion analysis of Jordan state
 bodies}.
 
-\subsection{2. Fisher representation and contact
+\section{Fisher representation and contact
 witnesses}\label{fisher-representation-and-contact-witnesses}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
 
 Homogenize the affine space: write \(V=\mathbb R^{d+1}\), \(u\) for the
 last coordinate functional, identify \(K\) with \(\{(x,1):x\in K\}\),
@@ -139,16 +100,16 @@ Affine measurements correspond exactly to \[
 \(H\).
 
 By {[}BLMR, Theorem 4.1{]}, for \(x\in U,\ v\in H\) we have
-\(\delta(x;v)\le1\) exactly when for some \(q\in K\) \[
+\(\delta(x;v)\le1\) exactly when for some \(q\in K\) \begin{equation}\label{eq:3}
  E(\theta)=\cos^2(\theta/2)x+\sin\theta\,v+\sin^2(\theta/2)q\in K
  \quad\text{for all }\theta.                                              \tag{3}
-\] Indeed the reciprocal maximal inscribed-ellipse parameter gives the
+\end{equation} Indeed the reciprocal maximal inscribed-ellipse parameter gives the
 unit velocities; smaller ones follow by averaging with the reverse
 parameter. Segments are allowed, also by taking limits. With the
 half-angle substitution, (3) is equivalent to \(x+2t v+t^2q\in C\) for
-all real \(t\), equivalently \[
+all real \(t\), equivalently \begin{equation}\label{eq:4}
  w(q)\ \ge\ w(v)^2/w(x)\qquad(0\ne w\in C^*),\qquad u(q)=1.               \tag{4}
-\] The inequalities themselves imply \(q\in C\). Summing over any
+\end{equation} The inequalities themselves imply \(q\in C\). Summing over any
 measurement gives \(F_x(v)\le1\).
 
 Suppose \(\delta(x;v)=1\), and take any feasible \(q\). Restrict (4) to
@@ -165,17 +126,17 @@ equality in every term of (4). Consequently \(F_x(v)=1\). This proves
 (1) equals \(\delta^2\) by homogeneity, including attainment.
 
 For \(p=a x,\ a=u(p)>0,\ h=s p+z,\ z\in H\), each measurement splits
-into radial and tangential terms and \[
+into radial and tangential terms and \begin{equation}\label{eq:5}
  F_p(h)=a s^2+\delta(x;z)^2/a .                                           \tag{5}
-\] The supremum is attained, and the pointwise inner-product hypothesis
+\end{equation} The supremum is attained, and the pointwise inner-product hypothesis
 is equivalent to \(F_p(h)=G_p(h,h)\) for positive definite forms \(G_p\)
 throughout \({\mathrm{int}}\,C\). From now on assume it. In linear
 coordinates, identify \(G_p:V\to V^*\), \(A_p=G_p^{-1}:V^*\to V\); (5)
-gives \[
+gives \begin{equation}\label{eq:6}
  G_p p=u,\qquad A_p u=p,\qquad A_{a p}=a A_p\quad(a>0).                  \tag{6}
-\]
+\end{equation}
 
-\subsection{3. Automatic regularity via quadratic
+\section{Automatic regularity via quadratic
 curves}\label{automatic-regularity-via-quadratic-curves}
 
 For fixed \(h\), \(F_p(h)\) is convex in \(p\), as a supremum of sums of
@@ -193,9 +154,9 @@ as above. Define \[
 \] Then \(Q\in C\) by (3) in homogeneous form (substitute \(s\) and
 \(b\) as the two homogeneous parameters). For \(b=0\) take \(Q=s^2p\)
 and any measurement. In both cases the contact measurement attains
-\(F_p(h)\) and, writing \(p_i=w_i(p),\ r_i=w_i(h)/p_i\), \[
+\(F_p(h)\) and, writing \(p_i=w_i(p),\ r_i=w_i(h)/p_i\), \begin{equation}\label{eq:7}
  w_i(Q)=p_i r_i^2,\qquad w_i(\gamma(t))=p_i(1+t r_i)^2.                 \tag{7}
-\] For small \(t\), \[
+\end{equation} For small \(t\), \[
  \gamma(t)=a R(t) E(\theta(t)),\qquad
  R=(1+st)^2+b^2t^2,\qquad \theta=2\arctan\frac{bt}{1+st}.
 \] For \(b=0\) use the constant \(E=x\). Whenever the arc is interior,
@@ -218,9 +179,9 @@ image gives \[
 \] Indeed differentiate \((D\Phi)^T(\Phi\circ\gamma)'\); the image
 acceleration vanishes. The scalar on the right has the same differential
 with \(G\) in place of \(M\), by the minimum of the nonnegative
-difference at \(p\). Substitution yields \[
+difference at \(p\). Substitution yields \begin{equation}\label{eq:8}
  G_p Q=d_y[G_y(h,h)]_{y=p}-2(D_hG)_p h.                                \tag{8}
-\] In particular \(Q=Q_p(h,h)\) is unique and quadratic in \(h\) there,
+\end{equation} In particular \(Q=Q_p(h,h)\) is unique and quadratic in \(h\) there,
 with coefficients locally uniformly bounded at differentiability points
 by local Lipschitz continuity and positive definiteness.
 
@@ -237,9 +198,9 @@ uniformly bounded near \(p_0\). Hence the squared path distance from
 \(p\) is the analytic function \[
  D_p(y)=4G_p(R_p^{-1}(y),R_p^{-1}(y)),\quad
  dD_p(y)=2G_p(y-p,\cdot)+O(|y-p|^2)
-\] with uniform error. Its eikonal equation is \[
+\] with uniform error. Its eikonal equation is \begin{equation}\label{eq:9}
  A_y(dD_p,dD_p)=4D_p(y).                                                  \tag{9}
-\] Away from \(p\) the differential of the distance has dual norm at
+\end{equation} Away from \(p\) the differential of the distance has dual norm at
 most one by lengths of short straight segments and continuity, with
 equality along the calibrated curve. At \(p\) both sides vanish.
 
@@ -253,7 +214,7 @@ linear system for \(A_y\) near \(p_0\). This proves analyticity
 everywhere. In particular (8), the positive witness \(Q_p(h,h)\), and
 (7) are now available at \textbf{every} interior point.
 
-\subsection{4. A canonical choice of center and two
+\section{A canonical choice of center and two
 squares}\label{a-canonical-choice-of-center-and-two-squares}
 
 Maximize \(\det A_x\) on \(U\) in any fixed linear coordinate system on
@@ -276,23 +237,23 @@ coordinates. Write \(D_z A\) for the derivative at \(p\). Define a
 commutative bilinear product \(S\), and \(L_h k=S(h,k)\), by \[
  \langle S(h,k),z\rangle=\langle h,(D_z A)k\rangle .
 \] Differentiating (6) gives \(S(u,h)=h\) and \(D_u A=I\). By (8) and
-differentiation of the inverse at \(p\), \[
+differentiation of the inverse at \(p\), \begin{equation}\label{eq:10}
  Q(h):=Q_p(h,h)=2(D_h A)h-S(h,h)=2L_h^* h-S(h,h)\in C.                 \tag{10}
-\] For each \(h\), choose the attaining measurement in (7). At \(p\) its
+\end{equation} For each \(h\), choose the attaining measurement in (7). At \(p\) its
 matrix \(M=\sum_i w_i\otimes w_i/p_i\) satisfies \(M\le I\) and
 \(Mh=h\). Since \(G_y(h,h)\ge M_y(h,h)\) with equality at \(p\), their
-derivatives agree. Therefore \[
+derivatives agree. Therefore \begin{equation}\label{eq:11}
  h=\sum_i r_i w_i,\qquad
  S(h,h)=\sum_i r_i^2 w_i\in C^*,\qquad
  w_i(Q(h))=p_i r_i^2 .                                                   \tag{11}
-\] Here and below \(w_i\) is identified with its Euclidean vector in
+\end{equation} Here and below \(w_i\) is identified with its Euclidean vector in
 sums. The coefficient map \(a\mapsto\sum_i a_i w_i/\sqrt{p_i}\) has norm
 at most one because its product with its adjoint is \(M\). Taking
-\(a_i=\sqrt{p_i}r_i^2\) proves the key pointwise inequality \[
+\(a_i=\sqrt{p_i}r_i^2\) proves the key pointwise inequality \begin{equation}\label{eq:12}
  \|S(h,h)\|^2\le\sum_i p_i r_i^4=\langle S(h,h),Q(h)\rangle .             \tag{12}
-\]
+\end{equation}
 
-\subsection{5. Gaussian cancellation at the determinant
+\section{Gaussian cancellation at the determinant
 center}\label{gaussian-cancellation-at-the-determinant-center}
 
 We prove \(Q(h)=S(h,h)\) identically. Let
@@ -303,9 +264,9 @@ distinct from the derivative notation \(D_z A\). One has \[
 \(S(u,h)=h,\ D_u A=I,\ (D_h A)u=h\). It suffices to work on \(H\). Write
 \(P\) for orthogonal projection onto \(H\) and take a standard Gaussian
 \(h\) there. Stationarity in each \(z\in H\) gives
-\(0=D_z\log\det A={\mathrm{Tr}}(D_z A)\). Consequently \[
+\(0=D_z\log\det A={\mathrm{Tr}}(D_z A)\). Consequently \begin{equation}\label{eq:13}
  \mathbb E\,P S(h,h)=0,                                                  \tag{13}
-\] because the Gaussian trace omits only the \(u\)-entry and
+\end{equation} because the Gaussian trace omits only the \(u\)-entry and
 \(S(u,u)=u\).
 
 Let \(T(h)=\langle h,S(h,h)\rangle\). On \(H\) its gradient is \[
@@ -329,12 +290,12 @@ It follows that the product has invariant inner product: \(L_h\) is
 self-adjoint for every \(h\). Indeed on the full space the gradient of
 the cubic \(T\) is now \(3S(h,h)\), whose derivative \(6L_h\) must be
 self-adjoint. Write \(h\circ k=S(h,k)\), \(h^2=h\circ h\). We have
-proved \[
+proved \begin{equation}\label{eq:14}
  h^2\in C\cap C^*,\qquad
  \langle h^2,w\rangle=\langle h,L_w h\rangle\quad(h,w\in V).             \tag{14}
-\]
+\end{equation}
 
-\subsection{6. From optimal effects to the Jordan
+\section{From optimal effects to the Jordan
 identity}\label{from-optimal-effects-to-the-jordan-identity}
 
 Fix any \(h\) and its measurement (11). Merge effects with identical
@@ -379,7 +340,7 @@ for \(B^{-1}\), so \(B\) is a cone automorphism. Since
 \(\tau(By)=(By,u)_\tau=\langle y,u\rangle\), it carries \(K\) onto the
 desired base.
 
-\subsection{7. Converse}\label{converse}
+\section{Converse}\label{converse}
 
 Take any finite-dimensional Euclidean Jordan algebra with its spectral
 trace pairing and square cone. Recall {[}J{]} that the cone is
@@ -403,7 +364,9 @@ self-adjoint and \(P(a)e=a^2\). This realizes (3), giving the reverse
 bound, hence (2). Both the ellipse description and (1) transform by
 affine substitution, completing the equivalence.
 
-\subsection{Sources and limits of
+\end{proof}
+
+\section{Sources and limits of
 claim}\label{sources-and-limits-of-claim}
 
 \begin{itemize}
@@ -468,4 +431,10 @@ claim}\label{sources-and-limits-of-claim}
   differential and curvature tests.
 \end{itemize}
 
+\begin{thebibliography}{99}
+\bibitem[P]{P} F. Piazzon. Laplace Beltrami operator in the Baran metric and pluripotential equilibrium measure: The ball, the simplex, and the sphere. \url{https://doi.org/10.1007/s40315-019-00286-9}.
+\bibitem[BLMR]{BLMR} D. Burns, N. Levenberg, S. Ma'u and Sz. Révész. Monge--Ampère measures for convex bodies and Bernstein--Markov type inequalities. \url{https://arxiv.org/abs/0705.1095}.
+\bibitem[J]{J} J. Faraut and A. Korányi. \emph{Analysis on Symmetric Cones}. Chapters II--IV.
+\bibitem[CJS]{CJS} F. M. Ciaglia, J. Jost and L. Schwachhöfer. Information geometry, Jordan algebras, and a coadjoint orbit-like construction. \url{https://arxiv.org/abs/2112.09781}.
+\end{thebibliography}
 \end{document}
