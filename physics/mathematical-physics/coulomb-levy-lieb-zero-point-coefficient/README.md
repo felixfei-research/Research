@@ -11,3 +11,7 @@ Compile the source with `pdflatex proof.tex` (standard Pandoc LaTeX packages).
 ## Zenodo
 
 - [Exact zero-point coefficient for the three-dimensional Coulomb Levy–Lieb functional](https://doi.org/10.5281/zenodo.25312925)
+
+## Lean verification of selected lemmas
+
+[Lean sources and build instructions](formalization/): the finite-dimensional remote-center estimate and the sharp real-scalar one-dimensional oscillator lower bound for compactly supported C¹ functions. These are supporting lemmas, not a formalization of the full Coulomb Levy–Lieb theorem. This attachment is on GitHub; the Zenodo PDF is unchanged.
