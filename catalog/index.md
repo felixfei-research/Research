@@ -8,8 +8,12 @@
 
 - [The 3D Coulomb Levy–Lieb zero-point coefficient](../physics/mathematical-physics/coulomb-levy-lieb-zero-point-coefficient/) — The exact leading strong-coupling correction at fixed density for bosons and pure spin-½ fermions in three dimensions.
 - [Hartree–Fock kinetic-energy counterexample](../chemistry/hartree-fock-kinetic-energy/) — In a four-centre Coulomb system, Hartree–Fock kinetic energy exceeds the exact value without symmetry breaking.
+- [Voronoi’s conjecture with spanning reflections](../mathematics/geometry/reflection-symmetric-parallelohedra/) — Proves the conjecture in every dimension for convex translational tiles whose reflection normals span the space, using a comparison theorem for finite abelian groups.
 - [Bárány–Füredi lattice-area conjecture](../mathematics/geometry/lattice-diameter-area/) — A computer-assisted proof of the conjectured maximum area for convex lattice polygons of a given lattice diameter.
-- [Gutiérrez–Krattenthaler quantum Pascal conjecture](../mathematics/quantum-pascal-conjecture/) — A Lean-checked proof of strong Schur log-concavity for every diagonal in Conjecture 2.
+- [Baran metrics and Jordan state spaces](../mathematics/approximation-and-potential-theory/baran-jordan-classification/) — Relates the Baran metric to maximal classical Fisher information and classifies the convex bodies on which it is Riemannian via Euclidean Jordan algebras.
+- [Finite polynomial tests for quantum separability](../physics/quantum-information/finite-polynomial-separability/) — Characterizes when a finite list of simultaneous polynomial inequalities in the state can test full separability, settling the Chen–Đoković conjectures.
+- [BGK waves at critical regularity](../mathematics/partial-differential-equations/critical-regularity-bgk-waves/) — Characterizes accumulation near admissible homogeneous equilibria at the critical Besov endpoint of the one-dimensional periodic Vlasov–Poisson equation.
+- [The quantum Pascal conjecture](../mathematics/quantum-pascal-conjecture/) — A Lean-checked proof of strong Schur log-concavity for every diagonal in Conjecture 2.
 
 ## Research by discipline
 

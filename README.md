@@ -16,5 +16,9 @@ Papers, proofs, and reproducibility materials.
 
 - [The 3D Coulomb Levy–Lieb zero-point coefficient](physics/mathematical-physics/coulomb-levy-lieb-zero-point-coefficient/)
 - [Hartree–Fock kinetic-energy counterexample](chemistry/hartree-fock-kinetic-energy/)
+- [Voronoi’s conjecture with spanning reflections](mathematics/geometry/reflection-symmetric-parallelohedra/)
 - [Bárány–Füredi lattice-area conjecture](mathematics/geometry/lattice-diameter-area/)
-- [Gutiérrez–Krattenthaler quantum Pascal conjecture](mathematics/quantum-pascal-conjecture/)
+- [Baran metrics and Jordan state spaces](mathematics/approximation-and-potential-theory/baran-jordan-classification/)
+- [Finite polynomial tests for quantum separability](physics/quantum-information/finite-polynomial-separability/)
+- [BGK waves at critical regularity](mathematics/partial-differential-equations/critical-regularity-bgk-waves/)
+- [The quantum Pascal conjecture](mathematics/quantum-pascal-conjecture/)
