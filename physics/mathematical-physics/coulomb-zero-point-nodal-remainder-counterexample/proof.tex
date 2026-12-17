@@ -18,29 +18,30 @@
 \newcommand{\dd}{\,d}
 \DeclareMathOperator{\tr}{tr}
 \setlength{\emergencystretch}{1.5em}
-\title{A smooth Coulomb density with a positive zero-point remainder larger than
-\texorpdfstring{\(\varepsilon^{3/4}\)}{epsilon to the power 3/4}}
+\title{Sharp positive zero-point remainder for a smooth nodal three-dimensional Coulomb density}
 \author{Felix Dongting Fei}
-\date{December 17, 2026}
-\hypersetup{pdftitle={A smooth Coulomb density with a positive zero-point remainder larger than epsilon to the power 3/4},pdfauthor={Felix Dongting Fei}}
+\date{December 17, 2026 \quad (Version 2)}
+\hypersetup{pdftitle={Sharp positive zero-point remainder for a smooth nodal three-dimensional Coulomb density},pdfauthor={Felix Dongting Fei}}
 \begin{document}
 \maketitle
 \begin{abstract}
-The exact first strong-coupling correction to the Coulomb Levy--Lieb constrained search is the zero-point functional. Its frequently stated \(O(\varepsilon^{3/4})\) remainder, however, is false on the full density domain. We construct a radial compactly supported probability density \(\rho\) on \(\R^3\) for which \(\rho\) and \(\sqrt\rho\) are \(C^\infty\), and prove a positive lower excess \(\geq c_\rho\varepsilon^{(2+\alpha)/(3+\alpha)}\) for a fixed \(\alpha\in(0,1)\). The coefficient is still exact. The effect comes from forced label switching at an interior nodal radius, not a tail, the Coulomb collision singularity, or a failure of Monge transport.
+The exact first strong-coupling correction to the Coulomb Levy--Lieb constrained search is the zero-point functional. Its frequently stated \(O(\varepsilon^{3/4})\) remainder, however, is false on the full density domain. We construct a radial compactly supported probability density \(\rho\) on \(\R^3\) for which \(\rho\) and \(\sqrt\rho\) are \(C^\infty\), and prove matching positive bounds for the excess, of order \(\varepsilon^{(2+\alpha)/(3+\alpha)}\), for a sufficiently small fixed \(\alpha=1/(2m+1)\). The coefficient is still exact. The effect comes from forced label switching at an interior nodal radius, not a tail, the Coulomb collision singularity, or a failure of Monge transport.
 \end{abstract}
 
 \section{Scope and literature}
 Colombo--Di Marino--Stra \cite[Eq.~(1.2)]{CDS} state the strong-coupling form with an \(O(\varepsilon^{3/4})\) remainder. Their proved theorem has a different scope: first-order coefficient bounds with the lower bound subject to local \(C^2\) slack regularity and upper bound in one spatial dimension for two electrons with additional hypotheses. The counterexample here addresses the quantitative expansion when read as a bound throughout the physical density domain \(\sqrt\rho\in H^1\). It does not contradict their theorem or refute a formulation restricted to sufficiently regular nondegenerate contact geometry. The formal molecular normal-mode expansion of Gori-Giorgi--Vignale--Seidl \cite{GVS} is not claimed to include the nodal contact used here. In fact its radial normal frequency is unbounded on approach to an interior node. The two-particle radial antipodal co-motion geometry itself is classical \cite{Seidl}; the new argument is the signed layer energy and exterior calibration.
 
 \begin{theorem}\label{thm:nodal}
-There exist a radial compactly supported probability density \(\rho\) on \(\R^3\), with both \(\rho\) and \(\sqrt\rho\) in \(C^\infty\), a fixed \(\alpha\in(0,1)\) and a constant \(c_\rho>0\), such that for all sufficiently small \(\varepsilon>0\),
+There exist a radial compactly supported probability density \(\rho\) on \(\R^3\), with both \(\rho\) and \(\sqrt\rho\) in \(C^\infty\), a fixed \(\alpha\in(0,1)\) and constants \(c_\rho,C_\rho>0\), such that for all sufficiently small \(\varepsilon>0\),
 \begin{equation}\label{eq:excess}
-F_\varepsilon-C-\sqrt{\varepsilon}\,Z
-\geq c_\rho\varepsilon^{(2+\alpha)/(3+\alpha)}
+c_\rho\varepsilon^{(2+\alpha)/(3+\alpha)}
+\leq F_\varepsilon-C-\sqrt{\varepsilon}\,Z
+\leq C_\rho\varepsilon^{(2+\alpha)/(3+\alpha)}
 \end{equation}
-in both the symmetric spatial and the pure spin-\(\tfrac12\) fermionic search with exact number density \(2\rho\). Here \(C\) is the classical Coulomb optimum and \(Z\) its exact zero-point coefficient. The power \((2+\alpha)/(3+\alpha)\) is strictly between \(1/2\) and \(3/4\); no matching upper bound is claimed.
+in both the symmetric spatial and the pure spin-\(\tfrac12\) fermionic search with exact number density \(2\rho\). Here \(C\) is the classical Coulomb optimum and \(Z\) its exact zero-point coefficient. The power \((2+\alpha)/(3+\alpha)\) is strictly between \(1/2\) and \(3/4\); no limit for the next rescaled coefficient is claimed.
 \end{theorem}
 
+\part{Positive lower bound}
 \section{Data, scale, and exact splitting}
 Take the constrained search over normalized \(H^1\) symmetric spatial wavefunctions, or normalized pure spin-\(\tfrac12\) antisymmetric wavefunctions with spin-summed spatial law, and require each coordinate marginal to be the probability density \(\rho\). The conventional number density is \(2\rho\). The energy is
 \[
@@ -100,7 +101,7 @@ Wherever one physical radius is near \(r_\#\), call it \(y\) and the other \(x\)
 On remaining compact radial support values \(f_{\mathrm{rad}}\) is bounded.
 For \(f_{\mathrm{rad}}\) to be defined on all physical radial states choose these one-body formulas independently, finite a.e.
 At endpoints \(r=a,b\), \(T\) has smooth extensions if the boundary bump is chosen symmetric in the matching endpoint coordinate up to a smooth nonzero constant.
-Enforce this by selecting positive \(b(r)\) near endpoints so the exact radial densities satisfy \(p(a+t)=p(b-t)\) for small \(t\); choose a common flat bump of standard exponential type (whose square root is smooth), divide it by \((r-r_*)^{2m}\) on these disjoint endpoint collars, and blend to positive interior \(b(r)\).
+Enforce this by prescribing \(p(a+t)=p(b-t)=c_{\mathrm{end}}\exp(-1/t)\) for small \(t\) and a common \(c_{\mathrm{end}}>0\); divide this specified bump by \((r-r_*)^{2m}\) on the two disjoint endpoint collars, blend to positive interior \(b(r)\), and normalize. Its square root is smooth.
 Then \(T(a+t)=b-t\) for small \(t\) and all other graph regions away from the two node charts are compact smooth. The \(H^1\) property and the node asymptotics are unchanged; choose interior mass to keep \(r_*\) not the median.
 
 Fix \(L=C_L\alpha^{-1/(3+\alpha)}\) with universal \(C_L\) sufficiently large.
@@ -201,8 +202,144 @@ F_\varepsilon-C-h^2Z\geq c_\rho h^{4(2+\alpha)/(3+\alpha)}
 for sufficiently small \(h\), contradicting \(O(h^3)=O(\varepsilon^{3/4})\).
 Equivalently, for \(\beta=(2+\alpha)/(3+\alpha)<3/4\), the positive excess is bounded below by \(c_\rho\varepsilon^\beta\) as in \eqref{eq:excess}.
 This proves failure of the unrestricted \(O(\varepsilon^{3/4})\) remainder for both searches.
-It does not identify the optimal exponent or a matching upper bound.
+The matched upper in Part~II identifies its order for the explicit common-bump model, not a limit for the next rescaled coefficient.
 Since \(\beta>1/2\), it is consistent with the exact \(\sqrt\varepsilon\) coefficient for the full \(H^1\) domain.
+
+\part{Matching upper bound}
+\section{Data and reduction to the radial joint law}
+There are two electrons in \(\R^3\), conventional search kinetic \(\varepsilon/2\) with \(h=\varepsilon^{1/4}\), symmetric spatial scalar or pure spin-\(\tfrac12\).
+Each spatial marginal is \(\rho\), normalized so the radial law is \(p(r)\dd r\), with normalized \(p=b(r)(r-r_*)^{2m}\) in \(a<r<b\).
+\(b(r)\) is positive smooth in the interior. On equal-width endpoint collars choose the radial probability density itself to satisfy \(p(a+u)=p(b-u)=c_{\mathrm{end}}\exp(-1/u)\) for small \(u>0\), with common \(c_{\mathrm{end}}>0\), and zero beyond the annulus.
+This is arranged by prescribing the interior multiplier to be a common positive multiple of \(\exp(-1/u)/(r-r_*)^{2m}\) on the two collars, then interpolating positively away from the node and normalizing.
+The exact co-motion graph there is reflection and the flat endpoint bounds are explicit.
+A bimarginal optimizer couples opposite angles and radii \(s=T(r)=F^{-1}(1-F(r))\).
+The node \(r_*\) is not the median, and \(r_\#=T(r_*)\) differs from it and has positive radial density.
+Fix \(\alpha=1/(2m+1)\) as in the lower bound.
+Near nodal contact, \(x=r-r_*\), \(y=s-r_\#\), \(x\approx-A_x\operatorname{sgn}(y)|y|^\alpha\); there is an exact quantile diffeomorphism away from \(y=0\), \(y(x)\) is smooth including \(x=0\), \(T'\) has magnitude \(\asymp |y|^{1-\alpha}\), and fixed-order derivatives of the inverse and densities are controlled after rescaling by the base radii \(X=|y|^\alpha\) and \(Y=|y|\); factors \(A_x\) are fixed.
+The radial slack is \(U=(r+s)^{-1}-u(r)-u(s)\geq0\), \(C=2\int u\rho\).
+Angular slack is \(A_{\mathrm{ang}}=|r\omega-s\nu|^{-1}-(r+s)^{-1}\geq0\).
+Ground radial frequency is \(g_R=\sqrt{\lambda_N}/2\), one normal Hessian eigenvalue \(\lambda_N\asymp A\alpha |y|^{\alpha-1}\).
+The radial master width is \(b_N=(2\sqrt{\lambda_N})^{-1/2}\asymp |y|^\gamma\), \(\gamma=(1-\alpha)/4\), with constants depending on the fixed model.
+Set \(\delta=(h^4/A)^{1/(3+\alpha)}\). An error \(O(\delta^{2+\alpha})\) is \(O(\varepsilon^{(2+\alpha)/(3+\alpha)})\).
+
+For any symmetric joint radial law with \(H^1\) square root \(f^{1/2}\) and exact \(p\) marginals, attach the following normalized angular root at each pair of radii (using uniform normalized surface measures).
+Let \(t=1+\omega\cdot\nu\), uniformly distributed on \([0,2]\) for independent original uniform angles; let \(A_0=rs/(r+s)^3\), \(B_0=r^{-2}+s^{-2}\), \(w=\sqrt{A_0/B_0}\).
+Use
+\begin{equation}\label{eq:angular-upper}
+\zeta_{r,s}(\omega,\nu)=N_h(r,s)\exp(-wt/h^2).
+\end{equation}
+It is rotationally invariant with angular marginals exactly uniform for every \((r,s)\).
+Expectation under \(\zeta^2\) is exponential \(t\) of parameter \(2w/h^2\) truncated at two.
+We have \(|\nabla_{\mathrm{ang}}t|^2=B_0t(2-t)\) and \(A_{\mathrm{ang}}=A_0t+O(t^2)\) near \(t=0\).
+The remainder has exponentially small integral away from \(t=0\) even at the Coulomb singularity, since \(A_{\mathrm{ang}}\leq C(2-t)^{-1/2}\) throughout the compact annulus and is integrable.
+Thus angular energy equals \(h^2\sqrt{A_0B_0}+O(h^4)\) uniformly (insert \(\mathbb E t=h^2/(2w)+\text{exponentially small error}\) and \(\mathbb E t^2=O(h^4)\) into \(h^4\int|\nabla\zeta|^2/2\)).
+Radial derivatives of \(\zeta\) are uniformly bounded in angular \(L^2\) since the derivative of the normalized log root is \(-(\partial w)(t-\mathbb E t)/h^2\) and \(\operatorname{Var}(t)=O(h^4)\); their radial product cross vanishes because \(\int\zeta\partial\zeta=0\).
+For spatial wavefunction \(f^{1/2}\zeta/(rs)\) with fixed annular support and zero boundary trace, radial kinetic energy of \(f^{1/2}\) is the standard \(\dd r\dd s\) Dirichlet integral; multiplying by \(1/r\) and \(1/s\) and integrating in weighted radial measure cancels the volume terms by integration by parts, or bounding them yields \(O(h^3)\) on states of bounded scaled energy.
+Rotational invariance gives the exact spatial density.
+Symmetrize the radial law if needed, use spatial square root and optionally a constant antisymmetric spin singlet.
+Average \(\sqrt{A_0B_0}\) differs from optimal-graph angular frequency by \(O(h)\) whenever \(\int U=O(h^2)\): the radial graph has \(U\geq c\,\mathrm{dist}^2\) as proved in Part~I, and angular ground frequency is Lipschitz in physical radii, with a Lipschitz additive observable on the optimal graph (choose low node coordinate near the node, where \(T\) is smooth).
+Thus it suffices to upper bound radial slack energy by \(h^2\int g_R\dd P+O(\delta^{2+\alpha})\), where \(P\) is radial optimal.
+
+\section{Dyadic exact submarginals and the central band}
+Treat both signs of \(y\) about \(r_\#\) and the swapped contact by symmetric decomposition; each branch may be built oriented and symmetrized at the end.
+Select a fixed small source chart \(|y|<Y_*\) with positive regular \(p(y+r_\#)\).
+Define \(Y_j=L2^j\delta\), \(j\geq0\), with \(L\) a sufficiently large fixed constant.
+Use a smooth flat dyadic partition from bumps in \(\log_2(|y|/(L\delta))\): let \(b_0(t)=\exp(-1/(1-t^2))\) on \(|t|<1\), zero outside, divide each integer translate by the sum over all translates (uniformly positive smooth periodic denominator).
+Thus weight supports have \(|y|\approx Y_j\) and normalized edge distance \(u_j\) is the minimum distance in log-coordinate to the two support endpoints, smoothly replaced by a positive central value.
+Derivatives of log weights up to fixed order \(l\) are bounded by \(C_l/(Y_j^lu_j^{l+1})\), and weights \(\leq C\exp(-c/u_j)\) near edge.
+Pull the partition through \(T\) to the low base coordinate; estimates replace \(Y_j\) with \(X_j\approx Y_j^\alpha\) because inverse and direct chart derivatives of normalized \(x/X_j\) and \(y/Y_j\) are bounded (model fixed).
+Group all indices \(j<0\) into one central cutoff, equal to one near \(y=0\) and flat at outer edges.
+Truncate at the largest \(J_h\) with \(Y_j\) in a fixed small interior shell of the chart; group remaining weights into the compact regular complement.
+Its transitions lie in a compact regular region uniformly with flat derivative bounds.
+The nodal partition may be pieced with a fixed outer chart partition if needed; no term is duplicated.
+The radial optimal law splits accordingly into subprobabilities, whose coordinate marginals sum to \(p\).
+
+For the central subplan, support is \(|y|\leq CL\delta\) and \(|x|\leq C(L\delta)^\alpha\).
+Its two radial marginals, both of mass \(O(\delta)\), have Fisher \(O(\delta^{-1})\) in the high coordinate and \(O(\delta^{1-2\alpha})\) in the low coordinate, by fixed scaled densities on these intervals and nodal factor \(x^{2m}\), with flat cutoffs.
+More explicitly differentiation of square root of \(p\) times cutoff in \(y\) gives derivative cost length to the power minus one; in low \(x\), normalized radial density shape has \(x^{2m}\) with cutoff pulled back by the smooth map \(y(x)\) of scaled derivative bounds, and its mass \(O(\delta)\) and derivative cost \(\delta/(\delta^\alpha)^2\).
+Couple radial variables by normalized product (one marginal mass \(m\) times product of probability-normalized marginals).
+Fisher is the sum of submarginal Fishers.
+On its support \(U\leq C\delta^{1+\alpha}\) by radial derivative and local \(x,y\) ranges; thus \(\int U\leq C\delta^{2+\alpha}\).
+Kinetic cost is \(O(h^4/\delta)=O(\delta^{2+\alpha})\).
+Since central zero-point contribution is nonnegative we may simply add this error to global \(h^2\int g_R\).
+
+\section{Exact one-dimensional radial phase construction on a band}
+For a regular oriented band \(j\) fix \(Y=Y_j\) and \(X\approx Y^\alpha\).
+Radial contact is graph \((x,y(x))\), tangent slope \(\asymp Y/X\) and curvature \(O(Y/X^2)\); all fixed rescaled derivatives are controlled; compact graph near the node is smooth, has a fixed normal tube, and derivatives of normal frame and chart are bounded.
+Let \(q_i\) denote its two radial submarginal densities, of mass \(\lesssim Y\) and with fixed order log derivative \(j'\) weighted by coordinate scale (\(Y\) for high, \(X\) for low) and \(u\) similarly to partition.
+Normal unit is \(e=(-T',1)/\sqrt{1+T'^2}\) and master standard scalar is \(z\).
+Width \(b(x)=(2\sqrt{\lambda_N})^{-1/2}\approx Y^\gamma\) with derivatives at base scale \(X\) controlled.
+For endpoint \(u\) define \(\eta_j=c/(j+1)\), mobility \(\sigma(u)=1\) for \(u\geq2\eta_j\), comparable to \(\min(1,(u/\eta_j)^2)\), smooth on the open band and with log derivative factors \(u^{-1}\).
+Coordinate velocity matrices are scalar \(B_i=\sigma b e_i\) as functions of their own \(x_i\) since each coordinate parametrizes this one branch.
+Thus \(|B_y|\lesssim\sigma b\) and \(|B_x|\lesssim\sigma bY/X\), with log-coordinate jet weights; zeros of slope do not occur inside each band.
+Use the same initial \(z\) for both coordinate copies, with even compact Gaussian cutoff \(\phi_j\propto e^{-z^2/2}b_{\mathrm{cut}}(R_j-|z|)\), \(R_j\geq R_{\mathrm{base}}+\sqrt{D(j+1)}\), where \(b_{\mathrm{cut}}\) vanishes polynomially to sufficiently high order.
+Take \(A_j(q)=\phi_j(q)^{-1}\int_q^{R_j}t\phi_j(t)\dd t\) (even extension), and \(d_i=q_i^{-1}(q_iB_i)'\).
+Run
+\begin{equation}\label{eq:phase}
+\dot x_i=B_i(x_i)z_i,\qquad \dot z_i=A_j(|z_i|)d_i(x_i)
+\end{equation}
+for time \(h\).
+The weighted divergence of \(q_i\phi_j\) vanishes: \(\partial_z(\phi_j A_j)=-z\phi_j\).
+Each phase flow is complete on the open band times latent interval, because velocity tapers quadratically at every endpoint (and \(d_i\) is bounded for fixed \(j,h\)) and \(A_j\) vanishes at the latent boundary.
+Initial law in each own coordinate has \(q_i\phi_j\), so the resulting joint radial law has exact submarginals.
+Its initial comparison map is the normal tube with physical normal \(v=h\sigma bz\).
+Changes in true output relative to this tube are the vector \(E\).
+\section{Weighted estimates, including band edges}
+Locally rescale the high base variable by \(Yu\) and low by \(Xu\), with local \(u\) comparable.
+High \(d_i\) jets cost \(\sigma b/(Yu^2)\), low cost \(\sigma b(Y/X)/(Xu^2)\), hence no larger.
+Rescale time by \(\sigma b/(Yu^2)\).
+On these local neighborhoods the derivatives through order three of the normalized vector field are bounded by fixed polynomials in \(j\) and actual \(|z|\); normalized spatial velocity carries an additional factor \(u\) (it is \(\sigma b/(Yu)\), not \(\sigma b/(Yu^2)\)), and the low coordinate has the extra \(Y/X\) suppression.
+The small time \(h\sigma b/(Yu^2)\operatorname{poly}(R_j)\) is uniformly as small as desired, for all \(h,j\) under consideration, after fixing \(L\) sufficiently large independently of \(h\):
+\(\sigma/u^2\leq C(j+1)^2\) and \(hb/Y\lesssim L^{-(3+\alpha)/4}2^{-j(3+\alpha)/4}\) times fixed constants.
+The vector field and differentiated integral equation to second order in (base,\(z\)) therefore give true output remainder
+\begin{equation}\label{eq:band-E}
+|D_x^aD_z^lE|\leq C\frac{h^2\sigma^2b^2}{Yu^2}(Xu)^{-a}\operatorname{poly}(j,1+|z|),
+\qquad a+l\leq2 .
+\end{equation}
+To see scaling of the undifferentiated \(x\) component, its time acceleration is derivative of \(B_i\) times base speed plus \(B_i\) times latent acceleration, both bounded by \(\sigma^2b^2/(Yu^2)\); differentiated estimates follow by rescaled ODE and retain the same leading factors, or by noting the normalized base component's second time derivative retains the extra \(u\).
+Convert to fixed physical \(v\) using \(z=v/(h\sigma b)\), whose base derivatives cost \((Xu)^{-a}\) times \(|z|\); each \(v\) derivative costs \((h\sigma b)^{-1}\).
+Thus \(E\) bounds in (base,\(v\)) or ambient are \(E=O(h^2\sigma^2b^2/(Yu^2))\), \(DE=O(h\sigma b/(Yu^2))\), \(D^2E=O(1/(Yu^2))\), times polynomials in \(j\) and \(|z|\); mixed and pure base second terms are no worse since \(h\sigma b/(Xu)\) is uniformly small.
+Normal chart jets are independent of band; graph curvature is controlled even as \(x\to0\).
+Extend \(E\) by a cutoff in \(|z|/R_j\) up to \(2R_j\) with collar continuation \(A_j\), and by zero across band edges and tube boundary: \(E\) vanishes as \(u\to0\) because \(\sigma\sim u^2\), and uniform \(DE\) gives a valid \(W^{1,\infty}\) extension by zero (truncated collars and zero limiting trace).
+For fixed large \(L\), global \(\sup |DE|<1/2\) per band by the preceding exponentially decaying small-time bound, so \(\operatorname{id}+E\) is globally injective.
+No injectivity between bands is needed, since we mix laws with Fisher convexity.
+The spatial density after flow has the Jacobian score formula.
+
+Straight tube leading score is \(S_0=e(h\sigma b)^{-1}\partial_z\log\phi_j\) and other score terms are bounded by
+\[
+\frac{C\operatorname{poly}(j,|z|)(1+|\partial\log\phi_j|)}{Yu^2}:
+\]
+base \(\log q\) and \(\sigma\) derivatives, physical chart and Jacobian are controlled by low scale \(X\geq cY\) and normalized weights.
+The advanced score is \((I+DE)^{-\mathsf T}(S-\nabla\log\det(I+DE))\), with the same score-error bound by \(D^2E\) and \(DE\,S_0\).
+Finite energy and weak score at edges follow by cutoff at \(u>\eta\to0\) (flat weights beat all powers), and radial \(\phi_j\) score integrability.
+Thus exact advanced radial kinetic above the leading capped oscillator term is bounded by
+\begin{equation}\label{eq:band-kinetic}
+Ch^3b^{-1}\operatorname{poly}(j)+Ch^4Y^{-1}\operatorname{poly}(j)
+\end{equation}
+per band, using \(q\) mass \(O(Y)\), flat integrability \(\int e^{-c/u}\sigma^{-1}u^{-2}\) and \(\int e^{-c/u}u^{-4}\) bounded by polynomials in \(j\), and uniform polynomial weighted Gaussian score moments.
+The \(h^4/Y\) term is no larger than \(h^3/b\) since \(hb/Y\) is bounded.
+For potential, \(U\) is smooth inside a comparable \(y\) collar (choose \(L\) to make true displacement \(h\sigma bR_j\) uniformly as small a fraction of \(Y\) as needed) and third derivatives are \(\leq C\lambda_N/Y\) in physical radial coordinates there because the singular derivative is in high \(y\) only, other derivatives better at low \(x\).
+The straight cubic and mixed \(E\) term integrated against \(q\) give \(Ch^3b^{-1}\operatorname{poly}(j)\); \(E^2\) is smaller by relative \(h\sigma b/(Yu^2)\) already bounded.
+Leading quadratic and leading kinetic moments give \(h^2\int g_R\) for \(\sigma=1\), plus differences bounded by
+\begin{equation}\label{eq:band-moment}
+Ch^2Y^{(1+\alpha)/2}
+\big[e^{-cR_j^2}+\operatorname{poly}(j)e^{-c'/\eta_j}\big].
+\end{equation}
+For the cap penalty, on support \(u<2\eta_j\), the integrand \(q_j\sigma^{-2}\leq Ce^{-c/u}(1+(\eta_j/u)^4)\); the exponential tail estimate with chosen small \(c\) in \(\eta_j\) makes the rate \(c'/\eta_j\) arbitrarily steep.
+For Gaussian cutoff choose \(D\) large so the rate dominates dyadic factor \(2^{j(1+\alpha)/2}\).
+All per-band estimates admit constants depending on the fixed \(\alpha\) and model, sufficient for the matching exponent.
+
+\section{Summation and compact middle}
+Sum all dyadic field errors \(\leq Ch^3\delta^{-\gamma}\) since \(\sum_j2^{-\gamma j}\operatorname{poly}(j)<\infty\) and \(\gamma>0\); this is \(C_\rho\delta^{2+\alpha}\) by \(\delta\) calibration.
+Leading moment and cap errors sum to \(\leq Ch^2\delta^{(1+\alpha)/2}=C_\rho\delta^{2+\alpha}\).
+For the compact regular complement all radial Hessian, graph, and coordinate diffeomorphism jets are uniformly bounded (endpoints chosen matching); true density is flat near physical endpoints and compact-middle partition edges with uniform scaled neighborhoods.
+Apply the same one-dimensional phase and tube calculation on these finitely many patches with flat cap on edge \(u\leq c/\log(1/h)\) and latent radius \(\sim\sqrt{\log(1/h)}\): relative times \(h\operatorname{poly}(\log)\to0\); \(E\), \(DE\) and score estimates there give integrated kinetic and potential errors \(O(h^3)\) since flat weights control integrals with \(\sigma^{-1}\) and \(u^{-k}\) uniformly (\(\sigma=1\) away from edge, cap inverse only polynomial times exponential tail).
+Moment and cap errors are \(O(h^3)\) by the chosen cutoff constants.
+Smooth strictly positive density regions need no edge cap except for artificial cutoffs.
+The top dyadic band boundary parameter stays in a fixed regular interval, giving uniform such estimates.
+Mix exact radial subplans by Fisher convexity, retaining joint radial energy \(\leq h^2\int g_R+O(\delta^{2+\alpha})\) and exact \(p\) marginals.
+Add the explicit angle root \eqref{eq:angular-upper}; angular contribution is \(h^2\int g_A+O(h^3)\), so total is at most \(C+h^2Z+O(\delta^{2+\alpha})\).
+Together with the positive lower bound, this gives the sharp model-specific order \(\Theta(\varepsilon^{(2+\alpha)/(3+\alpha)})\), not a limit coefficient of the next correction.
 
 \begin{thebibliography}{9}
 \bibitem{Seidl} M. Seidl. Strong-interaction limit of density-functional theory. \emph{Phys. Rev. A}, 60 (1999), 4387--4395. \url{https://doi.org/10.1103/PhysRevA.60.4387}.
