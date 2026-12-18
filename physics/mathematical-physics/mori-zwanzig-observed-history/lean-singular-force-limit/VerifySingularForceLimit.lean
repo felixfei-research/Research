@@ -1,0 +1,9 @@
+import MZH8ForceUniform
+
+#check @MZResidue.h8_actual_hidden_and_singular_force_uniform
+#print axioms MZResidue.h8_actual_hidden_and_singular_force_uniform
+#print axioms MZResidue.h8_actual_initialized_feedback_laplace_graph
+#print axioms MZResidue.h8_feedback_resolvent_core
+#print axioms MZResidue.h8_actual_strong_resolvent
+#print axioms MZResidue.h8_path_variation
+#print axioms MZResidue.h8_uniform_orbit_from_actual_resolvents
