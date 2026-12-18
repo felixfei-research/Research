@@ -1,0 +1,4 @@
+import MZRawDysonNecessity
+
+#check MZRawDyson.theorem1_dyson_necessity
+#print axioms MZRawDyson.theorem1_dyson_necessity
