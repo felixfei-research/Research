@@ -1,0 +1,7 @@
+import GibbsOriginalNormalization
+open GibbsFit.Binary
+#check @canonicalB1_norm_exact
+#check @canonicalRange_b1_dense
+#check @actual_all_stage_gibbs_pair_divergence
+#print axioms actual_all_stage_gibbs_pair_divergence
+#print axioms symmetrizedOrbit_integral_eq_anchored
