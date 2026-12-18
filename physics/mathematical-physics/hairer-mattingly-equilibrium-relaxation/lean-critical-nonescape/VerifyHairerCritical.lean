@@ -1,0 +1,12 @@
+import HairerCriticalActual
+
+#check HairerCritical.norm_clip_uniform_on_critical_shell
+#check HairerCritical.PhysicalOrbit.scale_energy
+#check HairerCritical.PhysicalOrbit.physical_bath_velocity
+#check HairerCritical.no_critical_hamiltonian_escape
+#check HairerCritical.critical_physical_bath_nonescape
+#print axioms HairerCritical.norm_clip_uniform_on_critical_shell
+#print axioms HairerCritical.PhysicalOrbit.scale_energy
+#print axioms HairerCritical.PhysicalOrbit.physical_bath_velocity
+#print axioms HairerCritical.no_critical_hamiltonian_escape
+#print axioms HairerCritical.critical_physical_bath_nonescape
