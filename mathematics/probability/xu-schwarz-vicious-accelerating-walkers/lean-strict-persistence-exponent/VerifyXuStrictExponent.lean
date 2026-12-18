@@ -1,0 +1,17 @@
+import XuProductJet
+#check XuSchwarz.pair_count_degree
+#print axioms XuSchwarz.pair_count_degree
+#check XuSchwarz.actual_lamperti_position_derivative
+#print axioms XuSchwarz.actual_lamperti_position_derivative
+#check XuSchwarz.first_contact_velocity_nonpos
+#print axioms XuSchwarz.first_contact_velocity_nonpos
+#check XuSchwarz.physical_generator_is_actual_derivatives
+#print axioms XuSchwarz.physical_generator_is_actual_derivatives
+#check XuSchwarz.actual_physical_generator_eq
+#print axioms XuSchwarz.actual_physical_generator_eq
+#check XuSchwarz.actual_stopped_expectation_converges
+#print axioms XuSchwarz.actual_stopped_expectation_converges
+#check XuSchwarz.actual_killed_semigroup_strict
+#print axioms XuSchwarz.actual_killed_semigroup_strict
+#check XuSchwarz.strict_xu_schwarz_persistence_exponent
+#print axioms XuSchwarz.strict_xu_schwarz_persistence_exponent
