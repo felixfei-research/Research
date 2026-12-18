@@ -1,0 +1,5 @@
+import CriticalCharge
+#check SphericalFH.sphericalChartLaw_probability
+#print axioms SphericalFH.sphericalChartLaw_probability
+#check SphericalFH.central_single_charge_expectation_infinite
+#print axioms SphericalFH.central_single_charge_expectation_infinite
