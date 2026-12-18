@@ -17,3 +17,5 @@ Lean proofs: [finite word-refresh identities](lean/) · [finite stationary CTMC 
 [Lean: minimum complex realization dimension for supplied modes (§6.3)](lean-minimum-dimension/) · [Lean: constructive tolerance and state-count upper bound (§7.1)](lean-positive-completion/STATE-COUNT.md).
 
 [Lean: all-time finite-sample error bound (§7.2)](lean-positive-completion/FINITE-SAMPLE.md) for a known positive marginal and independent whole blocks. The bound concerns the stationary two-time response, not path laws.
+
+[Lean: local positive residue at a given singular imaginary-axis point (§6.1)](lean-local-positive-residue/). For the actual compressed Laplace response, this proves a simple local memory pole with a nonzero positive semidefinite residue whose range is the response kernel. It does not prove global pole counting or a time-domain cutoff theorem.
