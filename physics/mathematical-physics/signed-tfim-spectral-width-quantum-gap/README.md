@@ -6,4 +6,4 @@ For arbitrary finite signed couplings and longitudinal fields, if the interactio
 
 [PDF](proof.pdf) · [LaTeX](proof.tex) · [Theorem and proof guide](proof.md) · [Cite](citation.bib)
 
-[Lean: finite spectral-gap lower bound](lean/) · [Lean: subcritical saturation and critical zero for the uniform rank-one sequence](lean/COLLECTIVE-LIMITS.md). The Lean supplements do not cover the effective dipole corollary.
+[Lean: finite spectral-gap lower bound](lean/) · [Lean: subcritical saturation and critical zero for the uniform rank-one sequence](lean/COLLECTIVE-LIMITS.md). [Lean: effective dipole bounds and common-sign high-field gap](lean-effective-dipole/) for separated finite arrays of 3D point dipoles, not microscopic materials.
