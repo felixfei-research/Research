@@ -9,3 +9,5 @@ For exponentially local projections with a uniformly positive lower occupation d
 [Stack replay](wannier-stack-certificate.js): run `node wannier-stack-certificate.js`. It checks exact polynomial, sign, and finite-residue calculations for the stack examples. The analytic and all-scale arguments are in the paper.
 
 [Lean: integer-layer packing equivalence (B(5))](lean-layer-packing/). This does not cover the geometric or topological conclusions, basis construction, or all of Part B.
+
+[Lean: fixed-height spatial deletion and layer equivalence](lean-layer-packing/SPATIAL-LAYERS.md) on the six-neighbor ℤ³ graph for coordinate-aligned integer heights. This does not cover the topological or basis results.
