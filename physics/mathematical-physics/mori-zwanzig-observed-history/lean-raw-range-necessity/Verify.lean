@@ -1,0 +1,4 @@
+import MZRawRangeNecessity
+
+#check MZRaw.theorem1_raw_range_necessity
+#print axioms MZRaw.theorem1_raw_range_necessity
