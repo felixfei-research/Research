@@ -1,0 +1,6 @@
+import MZFilteredP12UniversalDraft
+
+#print axioms MZResidue.zero_integrated_graph_history_vanishes
+#print axioms MZResidue.actual_zero_initial_graph_history_unique
+#print axioms MZResidue.actual_graph_history_graph_norm_continuous
+#print axioms MZResidue.P12_any_original_zero_initial_graph_histories
