@@ -1,0 +1,4 @@
+import MZReversal
+
+#check MZCompletion.finite_positive_completion_reversal
+#print axioms MZCompletion.finite_positive_completion_reversal
