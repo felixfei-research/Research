@@ -1,0 +1,5 @@
+# Lean check: finite word refresh and stationary lags
+
+Supplement to [Mori–Zwanzig observed history](https://github.com/felixfei-research/Research/tree/37a949ef/physics/mathematical-physics/mori-zwanzig-observed-history), §7.1. The explicit finite matrix advances a word deterministically until its last phase, then draws a fresh word from the prescribed probability weights. The phase-weighted functional with weight p(w)/N is invariant for normalized word weights. For a pointwise phase-centered feature the lag is the truncated within-word sum, vanishes at k ≥ N, and equals (1 − k/N)U(k) when the supplied within-word moment equals U(k). No Poissonization, continuous dynamics, heat bath, or generalized Langevin conclusion is formalized here.
+
+Source SHA-256: `16b715d44da7738855432cd7a30e17bdb107d3ec97fcc564353bf1b329890aaf`. Replay: `lake build`, then `lake env lean WordRefresh.lean`. Four source axiom audits were checked with the pinned toolchain; they list only propext, Classical.choice and Quot.sound.
