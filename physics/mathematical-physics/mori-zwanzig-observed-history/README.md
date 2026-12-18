@@ -25,3 +25,5 @@ The Lean supplements verify the [finite pole catalogue and isolating strip](lean
 Lean verifies the [continuous memory kernel and its exact Laplace transform](lean-local-positive-residue/TIME-DOMAIN.md) and the [resolved Volterra equation](lean-local-positive-residue/VOLTERRA.md). The [raw sharp-cutoff result](lean-local-positive-residue/RAW-CUTOFF-DICHOTOMY.md) proves uniform all-time convergence exactly when there are no imaginary-axis poles. The [pole-preserving cutoff](lean-local-positive-residue/CORRECTED-CUTOFF.md) instead keeps all pole terms and truncates only the fast part, giving uniform exponential convergence even when poles are present.
 
 [Lean: fast-memory derivative bounds (M.6)](lean-local-positive-residue/FAST-MEMORY-DERIVATIVES.md) verifies exponential decay of the actual fast memory kernel and its first two time derivatives in the induced Euclidean operator norm for nonnegative times.
+
+[Lean: explicit Gram lower bound for raw cutoff error (M.12)](lean-local-positive-residue/GRAM-CUTOFF-BOUND.md) verifies the moving-window lower bound in Euclidean operator norm when the actual pole catalogue is nonempty, under the stated hypotheses.
