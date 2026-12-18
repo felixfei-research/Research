@@ -1,0 +1,6 @@
+import CTMCNoPole
+
+#check MZNoPole.no_imaginary_axis_resolvent_zero
+#print axioms MZNoPole.no_imaginary_axis_resolvent_zero
+#check MZNoPole.no_observed_resolvent_kernel
+#print axioms MZNoPole.no_observed_resolvent_kernel
