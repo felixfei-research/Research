@@ -1,0 +1,13 @@
+import GinibreEdgeStripLaplace
+
+#check GinibreWall.edgeKernel_diag_supercritical
+#check GinibreWall.edgeOriginalChart_normalized
+#check GinibreWall.edgeOriginalChart_expected_count
+#check GinibreWall.edge_strip_actual_noescape
+#check GinibreWall.edge_actual_ginibre_marked_Airy_strip_Laplace
+
+#print axioms GinibreWall.edgeKernel_diag_supercritical
+#print axioms GinibreWall.edgeOriginalChart_normalized
+#print axioms GinibreWall.edgeOriginalChart_expected_count
+#print axioms GinibreWall.edge_strip_actual_noescape
+#print axioms GinibreWall.edge_actual_ginibre_marked_Airy_strip_Laplace
