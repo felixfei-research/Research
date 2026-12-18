@@ -1,0 +1,11 @@
+import GinibreEdgeMarks
+
+#check GinibreWall.edge_actual_Fredholm_finite
+#check GinibreWall.edge_actual_marked_kernel_pointwise
+#check GinibreWall.edge_actual_ginibre_marked_Airy_compact_Laplace
+#check GinibreWall.edge_limiting_marks_factor
+
+#print axioms GinibreWall.edge_actual_Fredholm_finite
+#print axioms GinibreWall.edge_actual_marked_kernel_pointwise
+#print axioms GinibreWall.edge_actual_ginibre_marked_Airy_compact_Laplace
+#print axioms GinibreWall.edge_limiting_marks_factor
