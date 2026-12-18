@@ -1,0 +1,6 @@
+import MZHiddenDysonSufficiency
+
+#check MZDysonSuff.theorem1_hidden_dyson_sufficiency
+#print axioms MZDysonSuff.theorem1_hidden_dyson_sufficiency
+#check MZDysonSuff.hidden_dyson_of_admissible
+#print axioms MZDysonSuff.hidden_dyson_of_admissible

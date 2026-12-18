@@ -1,0 +1,7 @@
+# Theorem 1: Dyson sufficiency for hidden initial data
+
+This Lean development proves the hidden-space sufficiency direction of (R.2) in §2 of [Mori–Zwanzig observed history](../proof.md). For the original ambient semigroup and original observed operator with closable graph, the raw range condition (R.1) yields the compressed semigroup from the sibling Lean development. If its actual original-domain observed output satisfies the finite-time L¹ bound (R.2), every hidden initial vector admits the Dyson motion (2), with hidden trajectory given by that semigroup.
+
+The proof obtains continuity of the original graph orbit on its compressed generator domain, derives the actual variation-of-constants identity there, and extends it using the L¹ bound, completeness, and almost-everywhere closed-graph passage. This is the converse to the hidden-data admissibility necessity result in the sibling development. It does not assert sufficiency for arbitrary ambient initial vectors, the compact-submersion theorem, or the full manuscript.
+
+Run `./verify-hidden-dyson-sufficiency.sh /absolute/path/to/.lake/packages` with Lean 4.24.0 available as `lean` or via `LEAN_BIN`. Use the prepared dependency checkout pinned by the sibling raw-range necessity kit. The verifier checks exact sibling source and dependency hashes, builds in a disposable directory, and audits both theorem statements and their axioms.
