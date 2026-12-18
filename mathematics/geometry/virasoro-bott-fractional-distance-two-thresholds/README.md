@@ -5,3 +5,5 @@ For the standard real-centered extension of the smooth orientation-preserving ci
 [PDF](proof.pdf) · [LaTeX](proof.tex) · [Proof](proof.md) · [BibTeX](citation.bib)
 
 [Lean: subcritical central collapse in coordinates](lean-central-collapse/). For `0 ≤ s < 3/2`, the proof constructs piecewise-smooth horizontal loops with arbitrary signed central displacement and arbitrarily small Fourier length. It does not establish the global Bott metric or separation at the critical exponent.
+
+[Lean: critical central separation](lean-critical-center/) proves a positive lower bound on the critical Fourier length for a prescribed nonzero central displacement, for the explicit piecewise periodic lift charts and stated regularity assumptions. It does not prove the full group-distance theorem.

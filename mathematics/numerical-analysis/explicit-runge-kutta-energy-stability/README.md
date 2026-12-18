@@ -21,3 +21,5 @@ The [Lean fixed-field supplement](lean-fixed-field/) verifies the Part II, §5 o
 [Lean: fixed-step autonomous/nonautonomous equivalence](lean-fixed-step-autonomous/) verifies the equivalence in Part I for the original real explicit tableau with row-sum nodes and the stated smooth scalar local order-two hypothesis, at fixed positive step and state Lipschitz bound. It is not Theorem A or the separate one-field result with varying initial states.
 
 [Lean: one autonomous field with varying starts](lean-fixed-step-autonomous/ONE-FIELD-AUTONOMOUS.md) verifies the Part I result for the original real explicit tableau under the stated smooth planar order-five test: a single small compactly supported semibounded C¹ field gives strict norm growth at dyadic steps from varying equal-norm initial states. It does not give a fixed initial state.
+
+[Lean: pointwise autonomous energy stability at unbounded order (Theorem A)](lean-pointwise-unbounded-order/) verifies classical order exactly 2k+1 for every k ≥ 1, with energy nonincrease from each fixed initial state for sufficiently small steps under the stated assumptions. This is not a uniform step restriction.

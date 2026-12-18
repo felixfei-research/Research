@@ -9,3 +9,5 @@ The same paper gives a rational pentagon that exceeds the square upper bound at 
 [Paper (PDF)](proof.pdf) · [LaTeX source](proof.tex) · [Markdown source](proof.md) · [BibTeX](citation.bib) · [Exact rational replay](verify-pentagon.py)
 
 Run `python3 verify-pentagon.py` to check the pentagon arithmetic. It verifies a probability lower bound, not an exact probability.
+
+[Lean: exact quantitative flat-floor bound (Part II)](lean-flat-floor-quantitative/) verifies measurability of the whole anchored hull-boundary event and the lower bound 1644157209101 / 7881787089701 for three independent uniform points in the normalized pentagon. This is not the exact probability or a Part I result.
