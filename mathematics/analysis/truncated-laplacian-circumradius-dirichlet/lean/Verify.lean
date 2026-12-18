@@ -1,0 +1,6 @@
+import CircumradiusContact
+#check CircumradiusContact.probe
+#check CircumradiusContact.ray_positive_slope
+#check CircumradiusContact.balanced_no_positive
+#check CircumradiusContact.upper_phase
+#print axioms CircumradiusContact.upper_phase
