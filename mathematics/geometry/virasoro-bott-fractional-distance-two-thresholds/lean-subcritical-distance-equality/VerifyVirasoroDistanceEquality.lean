@@ -1,0 +1,13 @@
+import VirasoroFiber
+
+#check VirasoroDistance.actual_intermediate_central_fibers
+#print axioms VirasoroDistance.actual_intermediate_central_fibers
+
+#check VirasoroDistance.actual_circle_distance_equality
+#print axioms VirasoroDistance.actual_circle_distance_equality
+#print axioms VirasoroDistance.actual_lift_distance_equality
+#print axioms VirasoroDistance.actual_short_central_loop
+#print axioms VirasoroDistance.actual_center_correction
+#print axioms VirasoroDistance.BasePath.horizontalLift
+#print axioms VirasoroDistance.CentralLeg.right_sameLength
+#print axioms VirasoroDistance.BaseLeg.rightCocycle_derivative
