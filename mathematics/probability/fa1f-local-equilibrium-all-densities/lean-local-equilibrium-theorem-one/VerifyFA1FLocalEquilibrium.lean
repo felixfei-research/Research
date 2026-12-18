@@ -1,0 +1,7 @@
+import FA1FActualLocalEquilibrium
+#check FA1FLine.actual_FA1f_local_equilibrium_all_densities
+#check FA1FLine.actual_ring_clipped_exponential_mixing_profile
+#check FA1FLine.actual_line_final_good_state_estimate
+#print axioms FA1FLine.actual_FA1f_local_equilibrium_all_densities
+#print axioms FA1FLine.actual_ring_clipped_exponential_mixing_profile
+#print axioms FA1FLine.actual_line_final_good_state_estimate

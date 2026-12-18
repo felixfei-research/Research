@@ -1,0 +1,9 @@
+import FA1FLocalEquilibriumRandom
+#check FA1FLine.actual_initial_tail_is_probability
+#check FA1FLine.actual_FA1f_initial_law_error
+#check FA1FLine.actual_FA1f_initial_law_local_convergence
+#check FA1FLine.actual_FA1f_initial_law_exponential
+#print axioms FA1FLine.actual_initial_tail_is_probability
+#print axioms FA1FLine.actual_FA1f_initial_law_error
+#print axioms FA1FLine.actual_FA1f_initial_law_local_convergence
+#print axioms FA1FLine.actual_FA1f_initial_law_exponential

@@ -1,0 +1,23 @@
+# Theorem 1: full-line local equilibrium
+
+This supplement proves the printed deterministic all-density exponential cylinder estimate in [FA-1f local equilibration](https://github.com/felixfei-research/Research/blob/914e6a6878e47460bd2c8da2ba23313ebc92aeee/mathematics/probability/fa1f-local-equilibrium-all-densities/proof.md#model-and-conclusions), proof blob `53f5a9cd1122f4bdf66b9fcc6dc8528071f9be3d`.
+
+`FA1FLine.actual_FA1f_local_equilibrium_all_densities` fixes a finite support and its center, and obtains positive constants independent of the test, initial layout and time. For every sufficiently large real time, any initial layout with a vacancy within the stated linear cone has exponentially small error from the exact Bernoulli product cylinder mean. The observable is an arbitrary signed bounded test supported on those fixed sites (supremum over tests bounded by one gives twice total variation). The theorem is not a growing observation-window statement. The two initial-law corollaries integrate this actual line semigroup against any initial probability law. The error is bounded by the deterministic error plus twice the observable norm times the probability that the ball of radius `t/B` has no vacancy. If the initial layout has a vacancy almost surely, dominated convergence gives local convergence; when the nearest-vacancy distance has an exponential tail, the convergence is exponential. No independent or product initial law is required.
+
+The finite inputs are stated explicitly, separately from the full-line endpoint: the filled-exterior nonempty-path block gap from [Blondel–Cancrini–Martinelli–Roberto–Toninelli, Theorem 6.1](https://arxiv.org/abs/1205.4584); the finite entropy/variance inequality with the coarser factor \(4+2h\) for minimum positive mass at least \(e^{-h}\), following [Diaconis–Saloff-Coste, Appendix A, Theorem A.1 and Corollary A.4](https://www2.stat.duke.edu/~scs/Courses/Stat376/Papers/ConvergeRates/DiaconisSaloffCosteSobolev1996.pdf); generic product variance and entropy tensorization in its section forms ([Faris–Segal; see Chen–Liu–Saloff-Coste, Theorem 1.3](https://numdam.org/articles/10.5802/afst.1183/)); the finite reversible L² spectral decay and Gross L²-to-Lᵖ inequality ([Diaconis–Saloff-Coste, Sections 2–3, Theorem 3.5](https://www2.stat.duke.edu/~scs/Courses/Stat376/Papers/ConvergeRates/DiaconisSaloffCosteSobolev1996.pdf)). These are theorem parameters, not Lean axioms. None of the inputs assumes a finite FA ring mixing bound or the target infinite-line conclusion.
+
+The proof constructs the exact cyclic law and its common-clock relation to the line; proves all-time vacancy control in the finite cone; derives the restricted rates, product conditioning, and actual Dirichlet comparison; uses a two-ball union and Duhamel occupation argument to control clipping; and selects explicit compatible time/radius scales. The start-pose exceptional cases are controlled through the actual line semigroup.
+
+## Replay
+
+Use Bash, Git, `shasum`, Lean 4.24.0 (compiler hash `797c613eb9b6d4ec95db23e3e00af9ac6657f24b`) and prepared official dependency checkouts with prebuilt `.lake/build/lib/lean` directories, at the exact revisions in [DENSE-DEPENDENCIES.tsv](https://github.com/felixfei-research/Research/blob/b4a2905432e15f7e84b44091cb8035d53316a384/mathematics/probability/fa1f-local-equilibrium-all-densities/lean-line-vacancy-estimate/DENSE-DEPENDENCIES.tsv). Set `LEAN_PACKAGES` to that packages directory and `PUBLIC_RESEARCH_CHECKOUT` to an official public Research Git clone containing commit `b4a2905432e15f7e84b44091cb8035d53316a384` (fetch it if missing). From this supplement, run:
+
+```bash
+LEAN_PACKAGES=/absolute/path/to/.lake/packages \
+PUBLIC_RESEARCH_CHECKOUT=/absolute/path/to/Research \
+bash verify-local-equilibrium.sh
+```
+
+Optionally set `LEAN` to the Lean executable. The verifier reads the dependency table and 197 earlier sources directly from the immutable public commit (80 Gibbs, 89 right-front including the original entropy provider, and 28 line-vacancy modules), instead of duplicating them here. It checks modes and exact Git blob hashes for the pinned inputs, checks the 30 local module hashes, and builds all 227 modules in their pinned serial order in disposable scratch. The two final audit modules check seven named statements for standard Lean axioms only.
+
+The author checked the deterministic and random-law endpoints and their named axiom audits in native builds. This portable combined 227-module verifier is a replay recipe for a prepared environment, not a claim of a separately completed clean replay.
