@@ -1,0 +1,13 @@
+import RobinIntervalMain
+#check RobinInterval.actual_interval_first_two
+#check RobinInterval.actual_length_modes_simple
+#check RobinInterval.interval_classical_gap_formula
+#check RobinInterval.actual_interval_gap_increasing
+#check RobinInterval.actual_interval_gap_neumann
+#check RobinInterval.actual_robin_interval_comparison
+#print axioms RobinInterval.actual_interval_first_two
+#print axioms RobinInterval.actual_length_modes_simple
+#print axioms RobinInterval.interval_classical_gap_formula
+#print axioms RobinInterval.actual_interval_gap_increasing
+#print axioms RobinInterval.actual_interval_gap_neumann
+#print axioms RobinInterval.actual_robin_interval_comparison
