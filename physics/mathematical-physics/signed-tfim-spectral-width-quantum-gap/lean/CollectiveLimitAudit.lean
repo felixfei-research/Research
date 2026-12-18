@@ -1,0 +1,6 @@
+import TFIMCollectiveGapLimit
+
+#check SignedTFIM.collectiveFullGap_subcritical_limit
+#check SignedTFIM.collectiveFullGap_critical_limit
+#print axioms SignedTFIM.collectiveFullGap_subcritical_limit
+#print axioms SignedTFIM.collectiveFullGap_critical_limit
