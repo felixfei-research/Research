@@ -1,0 +1,11 @@
+import HairerBreather
+#check HairerBreather.inv_ND_data
+#print axioms HairerBreather.inv_ND_data
+#check HairerBreather.actual_nonlinear_tail_bound
+#print axioms HairerBreather.actual_nonlinear_tail_bound
+#check HairerBreather.actual_coefficient_ODE
+#print axioms HairerBreather.actual_coefficient_ODE
+#check HairerBreather.coefficient_simple_at_turn
+#print axioms HairerBreather.coefficient_simple_at_turn
+#check HairerBreather.actual_all_finite_chain_breather_tails
+#print axioms HairerBreather.actual_all_finite_chain_breather_tails
