@@ -1,0 +1,7 @@
+import MZTimeJetMapDraft
+
+#check MZResidue.TimeJet.actual_fast_time_derivatives_operator_norm
+#print axioms MZResidue.TimeJet.contourJet_derivative
+#print axioms MZResidue.TimeJet.shiftJet_derivative
+#print axioms MZResidue.TimeJet.actual_reconstructed_fast_time_derivatives
+#print axioms MZResidue.TimeJet.actual_fast_time_derivatives_operator_norm
