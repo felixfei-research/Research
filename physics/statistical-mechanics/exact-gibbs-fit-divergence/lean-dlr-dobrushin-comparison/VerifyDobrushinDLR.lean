@@ -1,0 +1,10 @@
+import GibbsDobrushinDLR
+open GibbsFit.Binary
+#check actual_stationary_summable_pair_multisite_DLR
+#check actual_pairDLR_iff_full_single_site_specifications
+#check actual_stationary_summable_pair_DLR_exists_unique
+#check actual_Dobrushin_comparison_for_full_DLR
+#print axioms actual_stationary_summable_pair_multisite_DLR
+#print axioms actual_pairDLR_iff_full_single_site_specifications
+#print axioms actual_stationary_summable_pair_DLR_exists_unique
+#print axioms actual_Dobrushin_comparison_for_full_DLR
