@@ -1,0 +1,7 @@
+import GraftSeparation
+#check GraftSeparation.comparison
+#check GraftSeparation.zero_strictly_before
+#check GraftSeparation.at_most_one_exceptional
+#print axioms GraftSeparation.comparison
+#print axioms GraftSeparation.zero_strictly_before
+#print axioms GraftSeparation.at_most_one_exceptional
