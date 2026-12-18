@@ -1,0 +1,10 @@
+import SmoothDistance
+
+#check VirasoroDistance.actual_smooth_circle_distance_equality
+#check VirasoroDistance.actual_smooth_intermediate_central_fibers
+#print axioms VirasoroDistance.integral_circle_contDiff
+#print axioms VirasoroDistance.BaseLeg.JointSmooth.horizontal
+#print axioms VirasoroDistance.CentralLeg.JointSmooth.right
+#print axioms VirasoroDistance.smooth_short_central_loop
+#print axioms VirasoroDistance.actual_smooth_circle_distance_equality
+#print axioms VirasoroDistance.actual_smooth_intermediate_central_fibers
