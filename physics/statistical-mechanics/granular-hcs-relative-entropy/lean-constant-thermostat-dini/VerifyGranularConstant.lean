@@ -1,0 +1,13 @@
+import GranularConstantMain
+#check GranularLocal.uniform_physical_angular_gain
+#print axioms GranularLocal.uniform_physical_angular_gain
+#check GranularLocal.constant_thermostat_hot_cold
+#print axioms GranularLocal.constant_thermostat_hot_cold
+#check GranularLocal.collision_production_repair_lower
+#print axioms GranularLocal.collision_production_repair_lower
+#check GranularLocal.exact_tail_budgets
+#print axioms GranularLocal.exact_tail_budgets
+#check GranularLocal.corrected_background_actual_moments
+#print axioms GranularLocal.corrected_background_actual_moments
+#check GranularLocal.constant_gaussian_thermostat_positive_entropy_slope
+#print axioms GranularLocal.constant_gaussian_thermostat_positive_entropy_slope
