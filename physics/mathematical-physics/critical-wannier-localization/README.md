@@ -7,3 +7,5 @@ For exponentially local projections with a uniformly positive lower occupation d
 [Paper (PDF)](proof.pdf) · [LaTeX source](proof.tex) · [Markdown source](proof.md) · [BibTeX](citation.bib)
 
 [Stack replay](wannier-stack-certificate.js): run `node wannier-stack-certificate.js`. It checks exact polynomial, sign, and finite-residue calculations for the stack examples. The analytic and all-scale arguments are in the paper.
+
+[Lean: integer-layer packing equivalence (B(5))](lean-layer-packing/). This does not cover the geometric or topological conclusions, basis construction, or all of Part B.

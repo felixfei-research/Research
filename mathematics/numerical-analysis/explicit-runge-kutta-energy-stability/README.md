@@ -9,3 +9,5 @@ Ordinary explicit Runge–Kutta methods can have arbitrarily high order and be e
 Run the arithmetic check with Python 3: `python3 verify-rk4.py`. It checks the ten-stage tableau’s rational identities, order conditions and stability constants, not the analytic proofs.
 
 [Lean: rational order-condition certificate](lean/) · [Lean: real and complex one-step stability (Part III)](lean-energy-stability/). The stability proof covers the real and complex ten-stage scheme under `hL ≤ 1/2048`. A [separate Lean proof of local order](lean-energy-stability/README-order.md) establishes fourth-order local accuracy for real C⁵ nonautonomous problems and rules out fifth order for this tableau. It does not prove complex accuracy, global convergence, or maximality among methods.
+
+[Lean: uniform stability sufficiency for a fixed real tableau (Part II)](lean-uniform-certificate/). This proves (ii)⇒(i) of Theorem 2, not necessity or the general order ceiling.
