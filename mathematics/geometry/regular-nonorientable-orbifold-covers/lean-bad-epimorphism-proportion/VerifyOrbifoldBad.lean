@@ -1,0 +1,16 @@
+import OrbifoldBad
+
+#check OrbifoldBad.actual_prime_torsion_upper
+#print axioms OrbifoldBad.actual_prime_torsion_upper
+#check OrbifoldBad.actual_commuting_pair_upper
+#print axioms OrbifoldBad.actual_commuting_pair_upper
+#check OrbifoldBad.actual_nec_hom_bound
+#print axioms OrbifoldBad.actual_nec_hom_bound
+#check OrbifoldBad.bad_has_prime_overgroup
+#print axioms OrbifoldBad.bad_has_prime_overgroup
+#check OrbifoldBad.sigmaBadMap_injective
+#print axioms OrbifoldBad.sigmaBadMap_injective
+#check OrbifoldBad.fixed_nec_log_hom_bound
+#print axioms OrbifoldBad.fixed_nec_log_hom_bound
+#check OrbifoldBad.actual_bad_epimorphism_proportion_zero
+#print axioms OrbifoldBad.actual_bad_epimorphism_proportion_zero
