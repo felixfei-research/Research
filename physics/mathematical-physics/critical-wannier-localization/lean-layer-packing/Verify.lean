@@ -1,0 +1,3 @@
+import WannierLayers
+#check WannierLayers.layer_packing_iff_sparse_deletion
+#print axioms WannierLayers.layer_packing_iff_sparse_deletion
