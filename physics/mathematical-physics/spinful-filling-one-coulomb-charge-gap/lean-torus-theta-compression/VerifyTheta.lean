@@ -1,0 +1,7 @@
+import LLLThetaUnfold
+#check LLLCharge.physical_fourier_pair_eq_distinct_expectations
+#print axioms LLLCharge.physical_fourier_pair_eq_distinct_expectations
+#check LLLCharge.actual_torus_theta_weyl_compression
+#print axioms LLLCharge.actual_torus_theta_weyl_compression
+#check LLLCharge.actual_torus_theta_orthonormal
+#print axioms LLLCharge.actual_torus_theta_orthonormal
