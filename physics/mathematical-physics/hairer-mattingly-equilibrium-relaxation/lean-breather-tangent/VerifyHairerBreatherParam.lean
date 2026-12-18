@@ -1,0 +1,6 @@
+import HairerBreatherParam
+
+#check HairerBreatherParam.actual_differentiated_half
+#print axioms HairerBreatherParam.actual_differentiated_half
+#check HairerBreatherParam.actual_all_finite_chain_breather_tangent_C2
+#print axioms HairerBreatherParam.actual_all_finite_chain_breather_tangent_C2
