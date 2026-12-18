@@ -1,0 +1,6 @@
+import MZAmbientDataNecessity
+
+#check MZAmbient.theorem1_full_ambient_dyson_necessity
+#print axioms MZAmbient.theorem1_full_ambient_dyson_necessity
+#check MZAmbient.lift_classical_correction
+#print axioms MZAmbient.lift_classical_correction
