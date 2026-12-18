@@ -1,0 +1,6 @@
+import BaranJordanConverse
+
+#check BaranJordan.JordanData.jordan_converse_Eq2
+#print axioms BaranJordan.JordanData.jordan_converse_Eq2
+#check BaranJordan.JordanData.all_measurements_optimal_Eq2
+#print axioms BaranJordan.JordanData.all_measurements_optimal_Eq2
