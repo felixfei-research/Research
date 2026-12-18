@@ -1,0 +1,13 @@
+import MZObservedTheorem3Draft
+#check MZResidue.exact_observed_evolution_H4
+#check MZResidue.observed_H4_matches_ambient
+#check MZResidue.observed_H4_ambient_solves
+#check MZResidue.observed_ambient_window_data
+#check MZResidue.OriginalFeedbackHistoryOn.unique
+#print axioms MZResidue.exact_observed_evolution_H4
+#print axioms MZResidue.observed_H4_matches_ambient
+#print axioms MZResidue.observed_H4_ambient_solves
+#print axioms MZResidue.observed_ambient_window_data
+#print axioms MZResidue.OriginalFeedbackHistoryOn.unique
+#check MZResidue.observed_H4_window_iff_actual
+#print axioms MZResidue.observed_H4_window_iff_actual
