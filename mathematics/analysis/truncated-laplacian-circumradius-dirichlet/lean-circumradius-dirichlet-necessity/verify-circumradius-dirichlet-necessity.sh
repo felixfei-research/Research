@@ -1,0 +1,67 @@
+#!/usr/bin/env bash
+set -euo pipefail
+here="$(cd "$(dirname "$0")" && pwd)"
+baseline="$(cd "$here/../lean" && pwd)"
+formula="$(cd "$here/../lean-circumradius-formula" && pwd)"
+deps="$(cd "${1:-$baseline/.lake/packages}" && pwd)"
+leanbin="${LEAN_BIN:-lean}"
+leanbin="$(command -v "$leanbin")"
+tmp="$(mktemp -d)"
+trap 'rm -rf -- "$tmp"' EXIT
+inputs() {
+  test "$("$leanbin" --githash)" = 797c613eb9b6d4ec95db23e3e00af9ac6657f24b
+  test "$(git hash-object "$baseline/lean-toolchain")" = c00a53503cc3cc776c290056ed21ce7e5d80b083
+  test "$(git hash-object "$baseline/lake-manifest.json")" = 368ef2f55fe20a413d6575798d6c2b855561ca12
+
+
+  test "$(git hash-object "$formula/CircumradiusActualViscosityEigenvalue.lean")" = 72efad1f6eabdc08dad6ea076bf2677520c04f64
+  test "$(git hash-object "$here/CircumradiusCriticalDirichletNecessity.lean")" = 0d6ebc0300c3a3687ecdcd7001ec629a922b51dd
+  python3 - "$baseline/lake-manifest.json" "$deps" <<'PY'
+import json, pathlib, subprocess, sys
+lock, root = map(pathlib.Path, sys.argv[1:])
+paths = []
+for p in json.loads(lock.read_text())["packages"]:
+    checkout = root / p["name"]
+    git = lambda *args: subprocess.run(["git", "-C", str(checkout), *args],
+                                       text=True, capture_output=True, check=True).stdout.strip()
+    if git("rev-parse", "HEAD") != p["rev"] or git("status", "--porcelain", "--untracked-files=all"):
+        raise SystemExit("dependency revision or tracked source mismatch: " + p["name"])
+    lib = checkout / ".lake" / "build" / "lib" / "lean"
+    if not lib.is_dir():
+        raise SystemExit("prepared official Lean dependency cache missing: " + p["name"])
+    paths.append(str(lib))
+print(":".join(paths))
+PY
+}
+paths="$(inputs)"
+export LEAN_PATH="$tmp:$paths"
+cd "$tmp"
+cp "$here/CircumradiusActualViscosityEigenvalue.lean" .
+cp "$here/CircumradiusCriticalDirichletNecessity.lean" .
+"$leanbin" -j1 -o CircumradiusActualViscosityEigenvalue.olean CircumradiusActualViscosityEigenvalue.lean >base.log 2>&1 || { cat base.log >&2; exit 1; }
+test -f CircumradiusActualViscosityEigenvalue.olean
+"$leanbin" -j1 -o CircumradiusCriticalDirichletNecessity.olean CircumradiusCriticalDirichletNecessity.lean >check.log 2>&1 || { cat check.log >&2; exit 1; }
+test -f CircumradiusCriticalDirichletNecessity.olean
+test "$(git hash-object CircumradiusCriticalDirichletNecessity.lean)" = 0d6ebc0300c3a3687ecdcd7001ec629a922b51dd
+test "$(git hash-object CircumradiusActualViscosityEigenvalue.lean)" = 72efad1f6eabdc08dad6ea076bf2677520c04f64
+test "$(inputs)" = "$paths"
+audit_log() {
+  python3 - "$1" "$2" <<'PY'
+import pathlib, re, sys
+path, name = sys.argv[1:]
+log = pathlib.Path(path).read_text()
+prefix = r"(?m)^[ \t]*'" + re.escape(name) + r"'\s+depends\s+on\s+axioms\s*:"
+matches = list(re.finditer(prefix, log))
+expected = ["propext", "Classical.choice", "Quot.sound"]
+body = re.match(r"\s*\[([^\[\]]*)\][ \t]*(?=\r?\n|\Z)", log[matches[0].end():]) if len(matches) == 1 else None
+if "sorryAx" in log or not body or [item.strip() for item in body.group(1).split(",")] != expected:
+    print(f"{path}: expected exactly one standard axiom audit for {name}; found {len(matches)} named audit headers", file=sys.stderr)
+    print(log, file=sys.stderr, end="" if log.endswith("\n") else "\n")
+    raise SystemExit(1)
+print(f"'{name}' depends on axioms: [{', '.join(expected)}]")
+PY
+}
+audit_log base.log Circumradius.largest_hessian_principal_eigenvalue_eq_circumradius
+audit_log base.log Circumradius.largest_hessian_condition_rayleigh_equivalent
+audit_log check.log Circumradius.no_positive_critical_viscosity_supersolution_zero_trace_at_boundary_center
+audit_log check.log Circumradius.critical_positive_zero_boundary_trace_requires_interior_center
