@@ -1,0 +1,6 @@
+import MZAmbientDysonSufficiency
+
+#check MZDysonAmbient.theorem1_ambient_dyson_sufficiency
+#print axioms MZDysonAmbient.theorem1_ambient_dyson_sufficiency
+#check MZDysonAmbient.correction_dyson
+#print axioms MZDysonAmbient.correction_dyson
