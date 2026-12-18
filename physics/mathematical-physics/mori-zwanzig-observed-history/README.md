@@ -33,3 +33,5 @@ Lean verifies the [continuous memory kernel and its exact Laplace transform](lea
 [Lean: finite Bernstein rollout (§6.3)](lean-local-positive-residue/BERNSTEIN-ROLLOUT.md) verifies the actual finite linear model's state count and weighted all-time O(1/n) response error under the stated assumptions. It does not give a path-law approximation or noisy-data recovery.
 
 [Lean: real Bernstein realization (§6.3)](lean-local-positive-residue/REAL-BERNSTEIN-ROLLOUT.md) derives conjugate pole and residue pairing from the stated real semigroup symmetry and proves the real state count and exact trajectory agreement with the specified complex model. The weighted error estimate is verified separately.
+
+[Lean: positive block frequency bias (P.14)](lean-positive-block-frequency-bias/) verifies the uniform compact-set O(T⁻²+√h) bound for the exact-lag block formula under the stated decay and Lipschitz assumptions. It does not establish the pole-cluster result (P.15).
