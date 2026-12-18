@@ -1,0 +1,3 @@
+import CellCost
+#check WassersteinCell.nonquadratic_cell_counterexample
+#print axioms WassersteinCell.nonquadratic_cell_counterexample
