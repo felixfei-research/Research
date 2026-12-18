@@ -1,0 +1,7 @@
+import GinibreFreeEnergy
+#check GinibreWall.actual_full_logdet_limit
+#check GinibreWall.ginibre_wall_free_energy_eq1
+#check GinibreWall.ginibre_wall_free_energy_remainder
+#print axioms GinibreWall.actual_full_logdet_limit
+#print axioms GinibreWall.ginibre_wall_free_energy_eq1
+#print axioms GinibreWall.ginibre_wall_free_energy_remainder
