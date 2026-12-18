@@ -1,0 +1,15 @@
+import LyonsProjectiveBands
+
+#check LyonsTransport.projective_word_borel
+#check LyonsTransport.projective_tendsto_iff
+#check LyonsTransport.projective_and_word_metrics_cofinal
+#check LyonsTransport.actual_matrixDev_unitary
+#check LyonsTransport.signature_law_determined_by_developments
+#check LyonsTransport.published_reference_analytic_law_determination
+
+#print axioms LyonsTransport.projective_word_borel
+#print axioms LyonsTransport.projective_tendsto_iff
+#print axioms LyonsTransport.projective_and_word_metrics_cofinal
+#print axioms LyonsTransport.actual_matrixDev_unitary
+#print axioms LyonsTransport.signature_law_determined_by_developments
+#print axioms LyonsTransport.published_reference_analytic_law_determination
