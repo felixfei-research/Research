@@ -1,0 +1,7 @@
+import LondonFormExhaustion
+#check UniformLondon.shifted_form_local_projection
+#check UniformLondon.energy_projection_tendsto
+#check UniformLondon.shifted_form_strong_exhaustion
+#check UniformLondon.shifted_form_strong_resolvent_tendsto
+#print axioms UniformLondon.shifted_form_local_projection
+#print axioms UniformLondon.shifted_form_strong_resolvent_tendsto
