@@ -1,0 +1,13 @@
+import NashCoexistenceFinal
+
+#print NishimoriCoexistence.HasNishimoriCoexistence
+#print NishimoriCoexistence.GibbsSigned
+#print NishimoriCoexistence.signedAdmissible
+#print NishimoriCoexistence.positiveSpinPhase
+#print NishimoriCoexistence.negativeSpinPhase
+#print NishimoriCoexistence.disorderLaw
+#print NishimoriCoexistence.edgeGaussian
+#check NishimoriCoexistence.nishimori_quenched_coexistence
+#print axioms NishimoriCoexistence.actual_disorder_shift_zero_one
+#print axioms NishimoriCoexistence.actual_quenched_exterior_measure
+#print axioms NishimoriCoexistence.nishimori_quenched_coexistence
