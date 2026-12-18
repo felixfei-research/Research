@@ -1,0 +1,13 @@
+import SpheroidShape
+
+#check DipoleSpheroid.axial_eq_ratio
+#print axioms DipoleSpheroid.axial_eq_ratio
+
+#check DipoleSpheroid.actual_transverse_eq
+#print axioms DipoleSpheroid.actual_transverse_eq
+
+#check DipoleSpheroid.actual_axial_needle_fixed_radius
+#print axioms DipoleSpheroid.actual_axial_needle_fixed_radius
+
+#check DipoleSpheroid.actual_reduced_spheroid_shape_dependence
+#print axioms DipoleSpheroid.actual_reduced_spheroid_shape_dependence
