@@ -1,0 +1,6 @@
+import MZRawAmbientSufficiency
+
+#check MZRawAmbientSuff.theorem1_raw_ambient_sufficiency
+#print axioms MZRawAmbientSuff.theorem1_raw_ambient_sufficiency
+#check MZRawAmbientSuff.correction_raw
+#print axioms MZRawAmbientSuff.correction_raw
