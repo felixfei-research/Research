@@ -1,0 +1,13 @@
+import ThinCornerVariational
+
+#check LifshitzVariational.actual_smooth_core_variational_rate
+#print axioms LifshitzVariational.actual_smooth_core_variational_rate
+
+#check LifshitzVariational.actual_smooth_core_anisotropy
+#print axioms LifshitzVariational.actual_smooth_core_anisotropy
+
+#check LifshitzVariational.physical_smooth_core_eq4
+#print axioms LifshitzVariational.physical_smooth_core_eq4
+
+#check LifshitzVariational.actual_positive_definite_smooth_core_eq4
+#print axioms LifshitzVariational.actual_positive_definite_smooth_core_eq4
