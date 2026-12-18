@@ -1,0 +1,3 @@
+import BoundaryCenter
+#check TruncatedCircumradius.boundary_center_no_zero_trace
+#print axioms TruncatedCircumradius.boundary_center_no_zero_trace
