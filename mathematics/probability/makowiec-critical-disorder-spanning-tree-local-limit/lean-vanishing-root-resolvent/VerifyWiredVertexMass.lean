@@ -1,0 +1,11 @@
+import WiredVanishingVertex
+#check WiredTransfer.massVertex_eq_mul_resolvent
+#print axioms WiredTransfer.massVertex_eq_mul_resolvent
+#check WiredTransfer.actual_mass_vertex_strong_zero
+#print axioms WiredTransfer.actual_mass_vertex_strong_zero
+#check WiredTransfer.rootMass_norm_le_one
+#print axioms WiredTransfer.rootMass_norm_le_one
+#check WiredTransfer.root_mass_nhds_zero
+#print axioms WiredTransfer.root_mass_nhds_zero
+#check WiredTransfer.expected_root_mass_nhds_zero
+#print axioms WiredTransfer.expected_root_mass_nhds_zero
