@@ -1,0 +1,13 @@
+import ConeOperator
+#check BaranSpin.explicitSolidConeEllipse_iff_formula
+#print axioms BaranSpin.explicitSolidConeEllipse_iff_formula
+#check BaranSpin.coneMetric_warped_exact
+#print axioms BaranSpin.coneMetric_warped_exact
+#check BaranSpin.euclidean_ballMetric_matrix
+#print axioms BaranSpin.euclidean_ballMetric_matrix
+#check BaranSpin.coneVolume_is_positive_sqrt_det
+#print axioms BaranSpin.coneVolume_is_positive_sqrt_det
+#check BaranSpin.warpedBlock_mul_inverse
+#print axioms BaranSpin.warpedBlock_mul_inverse
+#check BaranSpin.actual_metric_affine_layer_failure
+#print axioms BaranSpin.actual_metric_affine_layer_failure
