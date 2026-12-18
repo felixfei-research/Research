@@ -1,0 +1,13 @@
+import RKFixedFieldTheorem
+
+#check RKUniform.classical_five_one_fixed_semibounded_field
+
+#print axioms RKUniform.classical_five_one_fixed_semibounded_field
+#print axioms RKUniform.construct_one_supported_anchored_RK_level
+#print axioms RKUniform.anchored_order_forces_concrete_witness_directions
+#print axioms RKUniform.glue_nested_supported_RK_levels
+#print axioms RKUniform.glue_exact_step_samples_into_one_field
+#print axioms RKExactExtension.build_supported_level_from_exact_slices
+#print axioms RKExactExtension.exact_slices_at_all_stage_times
+#print axioms RKUniform.exists_strict_anchored_instability_data
+#print axioms RKExactExtension.geometric_nodes_cross_window
