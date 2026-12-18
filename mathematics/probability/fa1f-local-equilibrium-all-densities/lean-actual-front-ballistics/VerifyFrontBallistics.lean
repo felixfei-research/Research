@@ -1,0 +1,12 @@
+import FA1FMarkedExactTransfer
+#check FA1FFront.actual_all_stationary_uniform_drift_pos
+#check FA1FFront.actual_uniform_expected_front_advance
+#check FA1FFront.finite_physical_front_ballistic_lower_tail
+#check FA1FFront.boundaryAttempt_finite_actual
+#check FA1FFront.actual_attempt_law_normalized
+#check FA1FFront.finite_exact_attempt_lower_tail
+#check FA1FFront.trueMarkedLowerTail_limit
+#check FA1FFront.actual_right_front_uniform_ballistic_lower_tail
+#print axioms FA1FFront.finite_exact_attempt_lower_tail
+#print axioms FA1FFront.trueMarkedLowerTail_limit
+#print axioms FA1FFront.actual_right_front_uniform_ballistic_lower_tail

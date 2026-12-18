@@ -1,0 +1,21 @@
+import FA1FFrontEntropyStationarity
+#check FA1FFront.matrixGenerator_iterate_exact
+#check FA1FFront.finiteFrontSemigroup_positive
+#check FA1FFront.front_finite_semigroups_short_time_feller_limit
+#print axioms FA1FFront.matrixGenerator_iterate_exact
+#print axioms FA1FFront.finiteFrontSemigroup_positive
+#print axioms FA1FFront.front_finite_semigroups_short_time_feller_limit
+
+#check FA1FFront.actual_front_all_time_strong_limit
+#check FA1FFront.actualFrontOperator_semigroup
+#print axioms FA1FFront.actualFrontOperator_semigroup
+
+#check FA1FFront.actual_stationary_front_cylinder_identity
+#print axioms FA1FFront.actual_front_generator_uniform_expansion
+#print axioms FA1FFront.actual_stationary_front_cylinder_identity
+
+#check FA1FFront.actual_stationary_prefix_full_support
+#print axioms FA1FFront.actual_stationary_prefix_full_support
+
+#check FA1FFront.actual_prefix_entropy_stationary
+#print axioms FA1FFront.actual_prefix_entropy_stationary
