@@ -6,7 +6,6 @@
 
 ## Quantum information
 
-- [Entropy-continuous convex quantum families admit a common all-temperature Hamiltonian](quantum-information/entropy-continuity-common-hamiltonian/) · December 17, 2026
 - [Isotropic Quantum Steering Thresholds for Projective Measurements and All POVMs](quantum-information/isotropic-steering/) · December 17, 2026 · [DOI](https://doi.org/10.5281/zenodo.25312903)
 - [When finite polynomial inequalities characterize quantum separability](quantum-information/finite-polynomial-separability/) · December 17, 2026
 - [Sharp Schatten norms and extremizers for products of phase-insensitive bosonic Gaussian channels](quantum-information/thermal-gaussian-schatten-norms/) · December 17, 2026
@@ -32,7 +31,6 @@
 - [The Axilrod–Teller–Muto law for separated hydrogen atoms uniformly in their number](mathematical-physics/uniform-electronic-axilrod-teller/) · December 17, 2026
 - [The London law for separated hydrogen atoms, uniformly in the number of atoms](mathematical-physics/uniform-exact-london-law/) · December 17, 2026
 - [A uniform charge gap for the spinful filling-one Coulomb lowest Landau level](mathematical-physics/spinful-filling-one-coulomb-charge-gap/) · December 17, 2026
-- [Three spinless orbitals with prescribed density and paramagnetic current](mathematical-physics/three-orbital-current-representability/) · December 17, 2026
 - [The equilibrium relaxation threshold in the Hairer–Mattingly heat chain](mathematical-physics/hairer-mattingly-equilibrium-relaxation/) · December 17, 2026
 - [Lifshitz tails and Poisson edge statistics for the continuum random displacement model](mathematical-physics/random-displacement-lifshitz-edge/) · December 17, 2026
 - [Caflisch–Luke variance growth in scalar conductor and periodic Stokes models](mathematical-physics/caflisch-luke-variance-growth/) · December 17, 2026 — matching typical-particle variance orders for the infinite scalar model, and directional lower bounds for fully interacting periodic Stokes flow in dimensions three and four.

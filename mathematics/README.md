@@ -29,7 +29,6 @@
 - [The optimal cost of an online spanning tree in random order](probability/online-spanning-tree-random-order/) · December 17, 2026
 - [Cover times and strictly positive local times on compact real trees](probability/compact-real-tree-cover-local-times/) · December 17, 2026
 - [Sharp angular integrability for the derivative martingale of branching Brownian motion](probability/branching-brownian-angular-integrability/) · December 17, 2026
-- [Opening bonds lowers quenched entropy in a jointly ergodic coupling](probability/nonmonotone-quenched-percolation-entropy/) · December 17, 2026 · [DOI](https://doi.org/10.5281/zenodo.25324686)
 - [Sharp Wasserstein central limit coefficients at every lattice rank](probability/sharp-wasserstein-clt-coefficients/) · December 17, 2026
 - [Brownian Membranes without Strong Solutions: Atar–Budhiraja Problems 1a and 1b](probability/brownian-membranes/) · December 17, 2026 · [Flat-membrane DOI](https://doi.org/10.5281/zenodo.25314550) · [Circular-membrane DOI](https://doi.org/10.5281/zenodo.25314551)
 - [Diffusive invariance principle for the ordinary tagged particle in two-dimensional finite-range asymmetric exclusion](probability/axis-biased-tagged-exclusion/) · December 17, 2026 · version 2
@@ -55,7 +54,6 @@
 - [A Minkowski-measurable Jordan drum with no second Weyl coefficient](analysis/minkowski-measurable-jordan-drum-no-second-weyl-coefficient/) · December 17, 2026
 - [Circumradius and Dirichlet eigenfunctions for the largest-Hessian operator](analysis/truncated-laplacian-circumradius-dirichlet/) · December 17, 2026
 - [Critical-regularity BGK waves for the periodic Vlasov–Poisson equation](partial-differential-equations/critical-regularity-bgk-waves/) · December 17, 2026
-- [Convex constrained minimizing movements for every positive power of mean curvature](partial-differential-equations/convex-power-mean-curvature/) · December 17, 2026
 - [Simplicity and exact free-surface nodal counts for planar sloshing](partial-differential-equations/planar-sloshing-nodal-count/) · December 17, 2026
 
 ## Numerical analysis

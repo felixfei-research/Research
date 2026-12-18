@@ -56,7 +56,6 @@
 - [The optimal cost of an online spanning tree in random order](../mathematics/probability/online-spanning-tree-random-order/) · December 17, 2026
 - [Cover times and strictly positive local times on compact real trees](../mathematics/probability/compact-real-tree-cover-local-times/) · December 17, 2026
 - [Sharp angular integrability for the derivative martingale of branching Brownian motion](../mathematics/probability/branching-brownian-angular-integrability/) · December 17, 2026
-- [Opening bonds lowers quenched entropy in a jointly ergodic coupling](../mathematics/probability/nonmonotone-quenched-percolation-entropy/) · December 17, 2026 · [DOI](https://doi.org/10.5281/zenodo.25324686)
 - [Sharp Wasserstein central limit coefficients at every lattice rank](../mathematics/probability/sharp-wasserstein-clt-coefficients/) · December 17, 2026
 - [Brownian Membranes without Strong Solutions: Atar–Budhiraja Problems 1a and 1b](../mathematics/probability/brownian-membranes/) · December 17, 2026 · [Flat-membrane DOI](https://doi.org/10.5281/zenodo.25314550) · [Circular-membrane DOI](https://doi.org/10.5281/zenodo.25314551)
 - [Diffusive invariance principle for the ordinary tagged particle in two-dimensional finite-range asymmetric exclusion](../mathematics/probability/axis-biased-tagged-exclusion/) · December 17, 2026 · version 2
@@ -82,7 +81,6 @@
 - [A Minkowski-measurable Jordan drum with no second Weyl coefficient](../mathematics/analysis/minkowski-measurable-jordan-drum-no-second-weyl-coefficient/) · December 17, 2026
 - [Circumradius and Dirichlet eigenfunctions for the largest-Hessian operator](../mathematics/analysis/truncated-laplacian-circumradius-dirichlet/) · December 17, 2026
 - [Critical-regularity BGK waves for the periodic Vlasov–Poisson equation](../mathematics/partial-differential-equations/critical-regularity-bgk-waves/) · December 17, 2026
-- [Convex constrained minimizing movements for every positive power of mean curvature](../mathematics/partial-differential-equations/convex-power-mean-curvature/) · December 17, 2026
 - [Simplicity and exact free-surface nodal counts for planar sloshing](../mathematics/partial-differential-equations/planar-sloshing-nodal-count/) · December 17, 2026
 
 #### Numerical analysis
@@ -93,7 +91,6 @@
 
 #### Quantum information
 
-- [Entropy-continuous convex quantum families admit a common all-temperature Hamiltonian](../physics/quantum-information/entropy-continuity-common-hamiltonian/) · December 17, 2026
 - [Isotropic Quantum Steering Thresholds for Projective Measurements and All POVMs](../physics/quantum-information/isotropic-steering/) · December 17, 2026 · [DOI](https://doi.org/10.5281/zenodo.25312903)
 - [When finite polynomial inequalities characterize quantum separability](../physics/quantum-information/finite-polynomial-separability/) · December 17, 2026
 - [Sharp Schatten norms and extremizers for products of phase-insensitive bosonic Gaussian channels](../physics/quantum-information/thermal-gaussian-schatten-norms/) · December 17, 2026
@@ -119,7 +116,6 @@
 - [The Axilrod–Teller–Muto law for separated hydrogen atoms uniformly in their number](../physics/mathematical-physics/uniform-electronic-axilrod-teller/) · December 17, 2026
 - [The London law for separated hydrogen atoms, uniformly in the number of atoms](../physics/mathematical-physics/uniform-exact-london-law/) · December 17, 2026
 - [A uniform charge gap for the spinful filling-one Coulomb lowest Landau level](../physics/mathematical-physics/spinful-filling-one-coulomb-charge-gap/) · December 17, 2026
-- [Three spinless orbitals with prescribed density and paramagnetic current](../physics/mathematical-physics/three-orbital-current-representability/) · December 17, 2026
 - [The equilibrium relaxation threshold in the Hairer–Mattingly heat chain](../physics/mathematical-physics/hairer-mattingly-equilibrium-relaxation/) · December 17, 2026
 - [Lifshitz tails and Poisson edge statistics for the continuum random displacement model](../physics/mathematical-physics/random-displacement-lifshitz-edge/) · December 17, 2026
 - [Caflisch–Luke variance growth in scalar conductor and periodic Stokes models](../physics/mathematical-physics/caflisch-luke-variance-growth/) · December 17, 2026 — matching typical-particle variance orders for the infinite scalar model, and directional lower bounds for fully interacting periodic Stokes flow in dimensions three and four.
