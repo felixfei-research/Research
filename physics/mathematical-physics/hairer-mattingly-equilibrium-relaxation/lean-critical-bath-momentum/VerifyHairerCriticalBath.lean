@@ -1,0 +1,10 @@
+import HairerCriticalBath
+
+#check HairerCriticalBath.actual_critical_bath_breather_limit_S1
+#print axioms HairerCriticalBath.actual_critical_bath_breather_limit_S1
+#check HairerCriticalBath.critical_bath_nearness_parity
+#print axioms HairerCriticalBath.critical_bath_nearness_parity
+#check HairerCriticalBath.phase_average_at_quarter_pi
+#print axioms HairerCriticalBath.phase_average_at_quarter_pi
+#check HairerCriticalBath.derivative_symmetries_of_angular_branch
+#print axioms HairerCriticalBath.derivative_symmetries_of_angular_branch
