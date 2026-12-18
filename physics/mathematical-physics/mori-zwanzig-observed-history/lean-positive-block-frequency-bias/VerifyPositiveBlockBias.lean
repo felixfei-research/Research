@@ -1,0 +1,5 @@
+import MZBlockBiasEndpointDraft
+
+#print axioms MZBlockBias.actualBlockResolvent_eq
+#print axioms MZBlockBias.exact_block_frequency_bias
+#print axioms MZBlockBias.compact_exact_block_frequency_bias
