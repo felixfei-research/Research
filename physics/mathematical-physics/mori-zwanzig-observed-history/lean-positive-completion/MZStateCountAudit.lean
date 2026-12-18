@@ -1,0 +1,5 @@
+import MZStateCount
+#check MZCompletion.p6_parameter_choice
+#print axioms MZCompletion.p6_parameter_choice
+#check MZCompletion.p6_epsilon_state_count
+#print axioms MZCompletion.p6_epsilon_state_count
