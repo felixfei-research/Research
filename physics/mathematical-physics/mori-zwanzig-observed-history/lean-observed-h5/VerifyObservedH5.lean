@@ -1,0 +1,11 @@
+import MZObservedH5FullDraft
+#check MZResidue.full_observed_reconstruction_H5
+#check MZResidue.full_observed_H5_from_original_feedback
+#check MZResidue.original_feedback_integrated_Duhamel_H5
+#check MZResidue.observed_forcing_integrated_graph
+#check MZResidue.observed_forcing_continuous_on
+#print axioms MZResidue.full_observed_reconstruction_H5
+#print axioms MZResidue.full_observed_H5_from_original_feedback
+#print axioms MZResidue.original_feedback_integrated_Duhamel_H5
+#print axioms MZResidue.observed_forcing_integrated_graph
+#print axioms MZResidue.observed_forcing_continuous_on
