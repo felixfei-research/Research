@@ -1,0 +1,4 @@
+import OpenBallMultipartite24
+
+#check ChenDokovic.qCD_OpenBall_multipartite24
+#print axioms ChenDokovic.qCD_OpenBall_multipartite24
