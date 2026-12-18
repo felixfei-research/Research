@@ -1,0 +1,5 @@
+import FinalFisherHartwig
+#check SphericalFH.exact_spherical_eq5_distinct
+#print axioms SphericalFH.exact_spherical_eq5_distinct
+#check SphericalFH.exact_spherical_eq5_one_add
+#print axioms SphericalFH.exact_spherical_eq5_one_add
