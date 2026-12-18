@@ -1,0 +1,9 @@
+import MZSingleDatumActual
+
+#check @MZResidue.actual_finite_observation_single_datum_criterion
+#print axioms MZResidue.actual_finite_observation_single_datum_criterion
+#print axioms MZResidue.datumDyson_iff_range
+#print axioms MZResidue.finiteFeedbackFamily.tendsto_scaled_resolvent
+#print axioms MZResidue.finiteFeedbackFamily.full_limit_of_bounded
+#print axioms MZResidue.datumDyson_L2_iff_bounded
+#print axioms MZResidue.datumDyson_L2_actual_strong
