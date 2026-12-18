@@ -19,3 +19,5 @@ Lean proofs: [finite word-refresh identities](lean/) · [finite stationary CTMC 
 [Lean: all-time finite-sample error bound (§7.2)](lean-positive-completion/FINITE-SAMPLE.md) for a known positive marginal and independent whole blocks. The bound concerns the stationary two-time response, not path laws.
 
 [Lean: local positive residue at a given singular imaginary-axis point (§6.1)](lean-local-positive-residue/). For the actual compressed Laplace response, this proves a simple local memory pole with a nonzero positive semidefinite residue whose range is the response kernel. It does not prove global pole counting or a time-domain cutoff theorem.
+
+The Lean supplements verify the [finite pole catalogue and isolating strip](lean-local-positive-residue/POLE-STRIP.md), the [analytic remainder after pole subtraction](lean-local-positive-residue/ANALYTIC-REMAINDER.md), and the [uniform fourth-order high-frequency estimate](lean-local-positive-residue/HIGH-FREQUENCY.md) for the compressed contraction response under the stated decay and regularity hypotheses. These do not establish time inversion or a cutoff theorem.

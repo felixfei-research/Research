@@ -15,3 +15,5 @@ Run the arithmetic check with Python 3: `python3 verify-rk4.py`. It checks the t
 [Lean: fifth-order obstruction to the uniform stability certificate (§4)](lean-uniform-certificate/README-order-five-certificate.md). This rules out the certificate, not fifth-order stability in general.
 
 [Lean: uniform stability equivalence for original real tableaux](lean-uniform-certificate/README-chronological.md). The proof uses step-preserving chronological reduction and rules out order five or higher in this positive-radius uniform class. It does not cover the per-field question or the same-field sequence in §5.
+
+The [Lean fixed-field supplement](lean-fixed-field/) verifies the Part II, §5 obstruction: for an original real explicit tableau of classical order at least five and any positive Lipschitz cap, one compactly supported, jointly C¹, semibounded nonautonomous field gives strict one-step norm growth from the same unit initial state along a decreasing sequence of positive step sizes tending to zero.
