@@ -1,0 +1,7 @@
+import CDPartIClassification
+#print axioms CDBipartite.partI_classification
+#print axioms CDBipartite.two_site_classification
+#print axioms CDBipartite.few_cone_tests
+#print axioms CDBipartite.deleteUnit_traceOne_iff
+#print axioms CDBipartite.deleteUnit_density_iff
+#print axioms CDBipartite.deleteUnit_invariantCone_iff
