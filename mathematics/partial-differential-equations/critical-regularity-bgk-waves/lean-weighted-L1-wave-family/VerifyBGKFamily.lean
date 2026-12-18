@@ -1,0 +1,3 @@
+import BGKActualFamily
+#check BGKEnergyOrbit.actual_weighted_L1_wave_family
+#print axioms BGKEnergyOrbit.actual_weighted_L1_wave_family
