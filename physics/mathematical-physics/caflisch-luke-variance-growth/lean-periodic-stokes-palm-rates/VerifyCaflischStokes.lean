@@ -1,0 +1,21 @@
+import CaflischPalmNormalization
+#check CaflischStokes.actual_stokes_palm_linear_d3
+#print axioms CaflischStokes.actual_stokes_palm_linear_d3
+#check CaflischStokes.actual_stokes_palm_log_d4
+#print axioms CaflischStokes.actual_stokes_palm_log_d4
+#check CaflischStokes.actual_common_space_influence
+#print axioms CaflischStokes.actual_common_space_influence
+#check CaflischStokes.expected_finite_influence
+#print axioms CaflischStokes.expected_finite_influence
+#check CaflischStokes.palm_bit_influence_variance
+#print axioms CaflischStokes.palm_bit_influence_variance
+#check CaflischStokes.actual_stokes_grid_quadratic
+#print axioms CaflischStokes.actual_stokes_grid_quadratic
+#check CaflischStokes.sine_probe_orthogonality
+#print axioms CaflischStokes.sine_probe_orthogonality
+#check CaflischStokes.shellPoint_sum
+#print axioms CaflischStokes.shellPoint_sum
+#check CaflischStokes.palm_mean_from_stokes_energy
+#print axioms CaflischStokes.palm_mean_from_stokes_energy
+#check CaflischStokes.packing_size_bias_dominance
+#print axioms CaflischStokes.packing_size_bias_dominance
