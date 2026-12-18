@@ -1,0 +1,13 @@
+import SpanBrownianRank
+
+#check SpanRanking.curve_is_window_measure
+#check SpanRanking.relative_right_endpoint
+#check SpanRanking.truncated_count_bounds
+#check SpanRanking.trunc_to_count_path
+#check SpanRanking.brownian_span_both_ranked_laws
+
+#print axioms SpanRanking.curve_is_window_measure
+#print axioms SpanRanking.relative_right_endpoint
+#print axioms SpanRanking.truncated_count_bounds
+#print axioms SpanRanking.trunc_to_count_path
+#print axioms SpanRanking.brownian_span_both_ranked_laws
