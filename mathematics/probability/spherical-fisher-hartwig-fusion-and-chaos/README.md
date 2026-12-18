@@ -7,3 +7,5 @@ An exact regularized determinant describes attractive singularities on a fixed c
 [Paper (PDF)](proof.pdf) · [LaTeX](proof.tex) · [Proof in Markdown](proof.md) · [BibTeX](citation.bib)
 
 [Lean: exact finite spherical cap quotient (Eq. 5)](lean-finite-cap-quotient/) verifies the normalized chart moment quotient and its determinant forms for distinct microscopic locations and individual charges in [0,2). This does not establish Eq. (4), asymptotic fusion, or chaos.
+
+[Lean proof of critical divergence at the chart center](lean-finite-cap-quotient/CRITICAL-CHARGE.md): for each N ≥ 1, the normalized single-charge expectation at the center is infinite for γ ≥ 2. This supplement does not formalize rotations to other positions or chaos limits.
