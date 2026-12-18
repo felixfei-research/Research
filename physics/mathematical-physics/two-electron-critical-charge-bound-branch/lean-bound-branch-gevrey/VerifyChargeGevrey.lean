@@ -1,0 +1,15 @@
+import ChargePhysical
+#check CriticalChargeGevrey.weighted_coulomb_recursion
+#print axioms CriticalChargeGevrey.weighted_coulomb_recursion
+#check CriticalChargeGevrey.true_domain_residual
+#print axioms CriticalChargeGevrey.true_domain_residual
+#check CriticalChargeGevrey.actual_ground_state_gevrey_remainder
+#print axioms CriticalChargeGevrey.actual_ground_state_gevrey_remainder
+#check CriticalChargeGevrey.CoulombBoundBranch.coefficient_budget
+#print axioms CriticalChargeGevrey.CoulombBoundBranch.coefficient_budget
+#check CriticalChargeGevrey.CoulombBoundBranch.optimized_actual_error
+#print axioms CriticalChargeGevrey.CoulombBoundBranch.optimized_actual_error
+#check CriticalChargeGevrey.physical_shift_eigenpair
+#print axioms CriticalChargeGevrey.physical_shift_eigenpair
+#check CriticalChargeGevrey.physical_integer_power_and_optimized
+#print axioms CriticalChargeGevrey.physical_integer_power_and_optimized
