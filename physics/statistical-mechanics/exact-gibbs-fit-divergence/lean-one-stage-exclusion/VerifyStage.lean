@@ -1,0 +1,7 @@
+import GibbsStageFit
+open GibbsFit.Binary
+#check exact_physical_quotient_controls_periodic_flip
+#check exact_stage_coeff_bound
+#check stationary_minimizer_uniform_strip_gap
+#check actual_finite_stage_exclusion_thermal_target
+#check actual_one_stage_exact_fits_all_escape
