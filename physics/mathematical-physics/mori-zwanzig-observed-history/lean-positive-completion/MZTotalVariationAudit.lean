@@ -1,0 +1,5 @@
+import MZTotalVariation
+#check MZCompletion.p6_concrete_alltime_tv
+#print axioms MZCompletion.p6_concrete_alltime_tv
+#check MZCompletion.p6kernel_mulVec
+#check MZCompletion.p6_worst_row_tv
