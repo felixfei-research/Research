@@ -1,0 +1,15 @@
+import FringeEndpoint
+
+#check GWFringe.actual_conditioned_gw_fringe_identity
+#check GWFringe.finite_preorder_stops_iff
+#check GWFringe.actual_preorder_vertex_fringe
+#check GWFringe.conditioned_size_fringe_identity
+#check GWFringe.unique_good_rotation
+#check GWFringe.conditioned_tree_normalized
+
+#print axioms GWFringe.actual_conditioned_gw_fringe_identity
+#print axioms GWFringe.finite_preorder_stops_iff
+#print axioms GWFringe.actual_preorder_vertex_fringe
+#print axioms GWFringe.conditioned_size_fringe_identity
+#print axioms GWFringe.unique_good_rotation
+#print axioms GWFringe.conditioned_tree_normalized
