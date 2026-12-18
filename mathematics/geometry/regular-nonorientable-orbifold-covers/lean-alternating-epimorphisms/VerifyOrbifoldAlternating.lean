@@ -1,0 +1,10 @@
+import OrbifoldAlternating
+
+#check OrbifoldFiveSquare.alternating_every_element_five_squares
+#print axioms OrbifoldFiveSquare.alternating_every_element_five_squares
+#check OrbifoldFiveSquare.alternating_two_generated_odd
+#print axioms OrbifoldFiveSquare.alternating_two_generated_odd
+#check OrbifoldFiveSquare.alternating_two_generated_even
+#print axioms OrbifoldFiveSquare.alternating_two_generated_even
+#check OrbifoldFiveSquare.actual_epimorphisms_surface_count
+#print axioms OrbifoldFiveSquare.actual_epimorphisms_surface_count
