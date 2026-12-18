@@ -1,0 +1,7 @@
+import ScalarMonotonicity
+
+#check XuSchwarz.actual_xu_schwarz_printed_eq5
+#check XuSchwarz.actual_xu_schwarz_printed_triple_drift
+#print axioms XuSchwarz.scaledSmoothU_iteratedDeriv
+#print axioms XuSchwarz.actual_xu_schwarz_printed_eq5
+#print axioms XuSchwarz.actual_xu_schwarz_printed_triple_drift
