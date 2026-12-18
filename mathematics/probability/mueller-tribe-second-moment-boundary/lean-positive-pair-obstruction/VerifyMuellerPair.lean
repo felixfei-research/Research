@@ -1,0 +1,9 @@
+import MuellerPairNonexistence
+
+#check MuellerPair.actual_annular_rayleigh_escape
+#check MuellerPair.actual_dirichlet_pair_compact_cutoff
+#check MuellerPair.actual_pair_nonexistence
+
+#print axioms MuellerPair.actual_annular_rayleigh_escape
+#print axioms MuellerPair.actual_dirichlet_pair_compact_cutoff
+#print axioms MuellerPair.actual_pair_nonexistence
