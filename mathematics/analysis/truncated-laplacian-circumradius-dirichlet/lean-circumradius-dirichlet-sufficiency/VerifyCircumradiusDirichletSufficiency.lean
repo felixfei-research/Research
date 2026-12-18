@@ -1,0 +1,13 @@
+import CircumradiusDirichletSufficiencyDraft
+
+open Circumradius
+#check @critical_dirichlet_mode_exists_of_interior_circumcenter
+#check @critical_dirichlet_mode_iff_interior_circumcenter
+#check @subsolutions_explicit_cap_bound
+#check @actual_viscosity_super_stable
+#check @actual_viscosity_sub_stable
+#print axioms critical_dirichlet_mode_exists_of_interior_circumcenter
+#print axioms critical_dirichlet_mode_iff_interior_circumcenter
+#print axioms subsolutions_explicit_cap_bound
+#print axioms actual_viscosity_super_stable
+#print axioms actual_viscosity_sub_stable
