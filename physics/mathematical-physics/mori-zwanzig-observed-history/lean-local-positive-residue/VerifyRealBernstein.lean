@@ -1,0 +1,14 @@
+import MZRealObservedSemigroupDraft
+
+#check MZResidue.FiniteAuxiliary.RealData.actual_real_semigroup_bernstein_rollout
+#print axioms MZResidue.FiniteAuxiliary.RealData.actual_real_semigroup_bernstein_rollout
+#print axioms MZResidue.FiniteAuxiliary.RealData.observed_symbol_real_bernstein
+#print axioms MZResidue.FiniteAuxiliary.RealData.original_reconstructed_memory_real
+#print axioms MZResidue.FiniteAuxiliary.RealData.finite_pole_conjugation
+#print axioms MZResidue.FiniteAuxiliary.RealData.residue_from_right
+#print axioms MZResidue.FiniteAuxiliary.RealData.real_data_from_original_symbol
+#print axioms MZResidue.FiniteAuxiliary.real_euclidean_bernstein_rollout
+#print axioms MZResidue.FiniteAuxiliary.actual_real_bernstein_model
+#print axioms MZResidue.FiniteAuxiliary.model_generator_preserves_conjugation
+#print axioms MZResidue.FiniteAuxiliary.fixed_real_dimension
+#print axioms MZResidue.FiniteAuxiliary.restricted_real_flow
