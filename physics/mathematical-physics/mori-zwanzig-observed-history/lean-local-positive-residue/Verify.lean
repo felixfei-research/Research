@@ -1,0 +1,8 @@
+import MZResidueObserved
+
+#check MZResidue.actual_memory_positive_residue
+#print axioms MZResidue.actual_memory_positive_residue
+#print axioms MZResidue.positive_simple_inverse_residue
+#print axioms MZResidue.inverse_residue_range
+#print axioms MZResidue.laplace_analytic_halfplane
+#print axioms MZResidue.semigroupLaplace_positive_energy
