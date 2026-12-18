@@ -1,0 +1,8 @@
+import WassersteinAllP
+
+#check HermiteGap.actual_iid_Wasserstein_strict_gap
+#check HermiteGap.explicit_paired_iid_law
+#print axioms HermiteGap.actual_iid_Wasserstein_strict_gap
+#print axioms HermiteGap.allP_scaled_actual_gap
+#print axioms HermiteGap.explicit_paired_iid_law
+#print axioms HermiteGap.actual_quantile_Lp
