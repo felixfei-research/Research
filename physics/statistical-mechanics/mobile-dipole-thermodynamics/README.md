@@ -9,3 +9,5 @@ For classical, Bose, and Fermi models of mobile three-dimensional hard-core perm
 ## Zenodo
 
 - [Thermodynamics of Hard-Core Dipoles in an Applied Field: A Local Bulk Law and the Nonlocal Shape Term](https://doi.org/10.5281/zenodo.25312912)
+
+[Lean proof of the reduced ellipsoid response](lean-ellipsoid-response/) gives the unique minimizing moment, the field derivative and the internal-field sign in Eq. (4). The Eq. (3) profile reduction uses the classical ellipsoid identity as an input; the microscopic law is not formalized here.

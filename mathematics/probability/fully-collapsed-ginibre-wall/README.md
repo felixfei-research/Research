@@ -7,3 +7,5 @@ For the fixed half-plane wall $a\ge\sqrt2$ in the complex Ginibre ensemble, this
 [Paper (PDF)](proof.pdf) · [LaTeX](proof.tex) · [Proof in Markdown](proof.md) · [BibTeX](citation.bib)
 
 [Lean: exact finite wall probability (Eq. 4)](lean-exact-wall-probability/) for every positive integer size and real wall position. This does not cover the asymptotic results.
+
+[Lean proof of Eq. (1)](lean-wall-free-energy/) gives the fixed-wall log-probability expansion through the order-N term with remainder o(N), for every fixed a ≥ √2. It does not cover the microscopic kernel or marked Airy limit.

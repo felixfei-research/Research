@@ -7,3 +7,5 @@ For the standard real-centered extension of the smooth orientation-preserving ci
 [Lean: subcritical central collapse in coordinates](lean-central-collapse/). For `0 ≤ s < 3/2`, the proof constructs piecewise-smooth horizontal loops with arbitrary signed central displacement and arbitrarily small Fourier length. It does not establish the global Bott metric or separation at the critical exponent.
 
 [Lean: critical central separation](lean-critical-center/) proves a positive lower bound on the critical Fourier length for a prescribed nonzero central displacement, for the explicit piecewise periodic lift charts and stated regularity assumptions. It does not prove the full group-distance theorem.
+
+[Lean proofs for piecewise C¹ coordinate paths](lean-subcritical-distance-equality/) and [jointly smooth coordinate paths](lean-subcritical-distance-equality/JOINTLY-SMOOTH.md) give the equality of base and lifted distance infima for 0 ≤ s < 3/2, and characterize zero distance by equality of base endpoints for 1/2 < s < 3/2. These are coordinate-path results, not an identification with an abstract diffeomorphism-group path class.

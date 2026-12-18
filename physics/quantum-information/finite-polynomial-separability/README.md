@@ -13,3 +13,5 @@ In the negative dimensions, any given finite list of individually necessary test
 [Lean: three-qubit all-fixed-cut obstruction (Part II)](lean-multipartite/ALL-CUT-EXTENSION.md) rules out a finite conjunction of weak polynomial tests for full separability even on positive-definite trace-one three-qubit states that are strictly PPT and separable across every fixed bipartition. This does not extend the promise to larger systems.
 
 [Lean: general multipartite all-fixed-cut obstruction (Part II)](lean-multipartite/MULTIPARTITE-ALL-CUT.md) extends the strict-PPT and fixed-cut separability promise to arbitrary finite systems with at least three nontrivial factors. It rules out finite weak polynomial conjunctions for full separability on that promise, not the Part III open-ball result.
+
+[Lean proof of the multipartite branch of Part III](lean-open-ball-multipartite/) gives a full trace-one open ball near any pure product state that passes all active tests strictly, has positive definite partial transposes, and lies inside every fixed-cut separable set but outside full separability. It does not cover the bipartite branch.
