@@ -1,0 +1,10 @@
+import WilsonEdgePoincare
+
+#check WilsonUpper.actual_Wilson_edge_poincare_area
+#print axioms WilsonUpper.actual_Wilson_edge_poincare_area
+#print axioms WilsonUpper.actual_Wilson_edge_poincare
+#print axioms WilsonUpper.actual_Wilson_edge_pushforward
+#print axioms WilsonUpper.actual_Wilson_representative_pushforward
+#print axioms WilsonUpper.actual_edgeGauge_fiber
+#print axioms WilsonUpper.edge_deriv_fiber
+#print axioms WilsonUpper.actual_quotient_directional_chain
