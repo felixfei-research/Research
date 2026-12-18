@@ -1,0 +1,14 @@
+import MZFeedbackLemma41Draft
+
+#check MZResidue.original_feedback_lemma41
+#check MZResidue.original_feedback_history_energy_H2
+#check MZResidue.original_feedback_initialized_H2_H3
+#check MZResidue.original_feedback_hidden_contraction_semigroup
+#check MZResidue.original_feedback_forced_continuous_linear_H3
+#check MZResidue.original_feedback_causal_on_finite_prefix
+#print axioms MZResidue.original_feedback_lemma41
+#print axioms MZResidue.original_feedback_history_energy_H2
+#print axioms MZResidue.original_feedback_initialized_H2_H3
+#print axioms MZResidue.original_feedback_hidden_contraction_semigroup
+#print axioms MZResidue.original_feedback_forced_continuous_linear_H3
+#print axioms MZResidue.original_feedback_causal_on_finite_prefix
