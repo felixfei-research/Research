@@ -9,3 +9,5 @@ For finite-dimensional responses with the stated decay and regularity, persisten
 [Paper (PDF)](proof.pdf) · [LaTeX source](proof.tex) · [Markdown source](proof.md) · [BibTeX](citation.bib)
 
 Exact replay scripts: [sheet and interface data](verify-mz-sheets-v1.js) and [positive block models](verify-mz-block-v1.js). Run each with Node.js; the scripts check finite algebraic identities, not the analytic theorems.
+
+Lean proofs: [finite word-refresh identities](lean/) · [finite stationary CTMC resolvent obstruction (§7.4)](lean-ctmc-obstruction/) · [finite CTMC positive completion and correlation identity (P.2–P.3)](lean-positive-completion/) · [hidden time-reversal involution (P.5)](lean-positive-completion/REVERSAL.md) · [concrete conditional-operator error bound (P.6)](lean-positive-completion/P6-OPERATOR.md). These supplements do not formalize the entire paper.
