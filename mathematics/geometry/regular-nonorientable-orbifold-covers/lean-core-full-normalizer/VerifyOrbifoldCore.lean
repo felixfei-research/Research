@@ -1,0 +1,13 @@
+import OrbifoldCore
+
+#check OrbifoldCore.coreInJ_base_quotient
+#print axioms OrbifoldCore.coreInJ_base_quotient
+
+#check OrbifoldCore.core_normalizer_in_J
+#print axioms OrbifoldCore.core_normalizer_in_J
+
+#check OrbifoldCore.ambientCore_eq_actual
+#print axioms OrbifoldCore.ambientCore_eq_actual
+
+#check OrbifoldCore.actual_alternating_core_full_normalizer
+#print axioms OrbifoldCore.actual_alternating_core_full_normalizer
