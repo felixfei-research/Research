@@ -1,0 +1,13 @@
+import LifshitzThree
+#check LifshitzThree.actual_ratio_2D
+#print axioms LifshitzThree.actual_ratio_2D
+#check LifshitzThree.actual_ratio_3D
+#print axioms LifshitzThree.actual_ratio_3D
+#check LifshitzThree.ellipsoid_volume
+#print axioms LifshitzThree.ellipsoid_volume
+#check LifshitzThree.deterministic_volume_gap
+#print axioms LifshitzThree.deterministic_volume_gap
+#check LifshitzThree.deterministic_single_phase
+#print axioms LifshitzThree.deterministic_single_phase
+#check LifshitzThree.partIV_actual_three_level_volume_and_phase
+#print axioms LifshitzThree.partIV_actual_three_level_volume_and_phase
