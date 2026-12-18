@@ -1,0 +1,36 @@
+import ThreeQubitStrictPPT24
+
+/-! Statements and transitive trust for the three-qubit supplement. -/
+
+#print ChenDokovic.HasFiniteMultipartiteTraceTests24
+#print ChenDokovic.HasFiniteThreeQubitPDTests24
+#print ChenDokovic.HasFiniteThreeQubitStrictPPTTests24
+#print ChenDokovic.qPartialTranspose24
+#print ChenDokovic.multiSeparableCone24
+#print ChenDokovic.multiSeparableGenerators24
+
+#check ChenDokovic.qXState24_mem_iff_cosineHull
+#check ChenDokovic.qPlaneState24_cone_iff
+#check ChenDokovic.cdArcRat_actual24
+#check ChenDokovic.cdNoFiniteOnArc24
+#check ChenDokovic.qXState24_posDef
+#check ChenDokovic.qPairCut24_involutive
+#check ChenDokovic.qPartialTranspose24_XState
+#check ChenDokovic.qXState24_strictPPT
+#check ChenDokovic.cdPlane_arc_strictPPT24
+#check ChenDokovic.noFiniteWeakPolynomialConjunction_threeQubitTrace24
+#check ChenDokovic.noFiniteWeakPolynomialConjunction_threeQubitPD24
+#check ChenDokovic.noFiniteWeakPolynomialConjunction_threeQubitStrictPPT24
+
+#print axioms ChenDokovic.qXState24_mem_iff_cosineHull
+#print axioms ChenDokovic.qPlaneState24_cone_iff
+#print axioms ChenDokovic.cdArcRat_actual24
+#print axioms ChenDokovic.cdNoFiniteOnArc24
+#print axioms ChenDokovic.qXState24_posDef
+#print axioms ChenDokovic.qPairCut24_involutive
+#print axioms ChenDokovic.qPartialTranspose24_XState
+#print axioms ChenDokovic.qXState24_strictPPT
+#print axioms ChenDokovic.cdPlane_arc_strictPPT24
+#print axioms ChenDokovic.noFiniteWeakPolynomialConjunction_threeQubitTrace24
+#print axioms ChenDokovic.noFiniteWeakPolynomialConjunction_threeQubitPD24
+#print axioms ChenDokovic.noFiniteWeakPolynomialConjunction_threeQubitStrictPPT24
