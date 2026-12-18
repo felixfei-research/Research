@@ -1,0 +1,214 @@
+import TFIMFullGap
+import TFIMActualSlowCovariance
+import TFIMCycleMatrixTrace
+import TFIMRegularizedCovariance
+import TFIMPositiveObservableWeight
+import TFIMGibbsMassLimit
+import TFIMWittenTiltedGradient
+import TFIMScalarTestedGradient
+import TFIMWittenVectorComponents
+import TFIMWittenSourceUniqueness
+import TFIMSchrodingerCoercive
+import TFIMVectorCutoffGeometry
+import TFIMVectorCutoffUniqueness
+import TFIMClosedCutoffEnergy
+import TFIMLocalSourceCutoff
+import TFIMLocalGradientSetup
+import TFIMLocalGradientBound
+import TFIMStrongMollifier
+import TFIMMollifierLaplacian
+import TFIMMollifierAverage
+import TFIMSchrodingerCutoff
+import TFIMActualDrift
+import TFIMGibbsConjugation
+import TFIMWittenAdmissibleTests
+import TFIMDistributionalWitten
+import TFIMAdjointCommutator
+import TFIMActualCovarianceSplit
+import TFIMActualDirectCovariance
+import TFIMActualObservableGradient
+import TFIMActualWittenWeak
+import TFIMCyclePartitionCorrespondence
+import TFIMAffinePartitionHessian
+import TFIMFiniteGibbsMass
+import TFIMTestDensity
+import TFIMGibbsGradientClosure
+import TFIMGibbsTestGraph
+import TFIMActualSpinCovariance
+import TFIMCycleCoercivity
+import TFIMCycleMetric
+import TFIMCycleScalar
+import TFIMDiagonalSpectralProbe
+import TFIMDirectConditionalCov
+import TFIMFiniteFieldDerivatives
+import TFIMGaussianDecouple
+import TFIMGibbsSpectralLimit
+import TFIMGroundSupport
+import TFIMInteractionShift
+import TFIMIsingChain
+import TFIMIsingCycle
+import TFIMLieTrotter
+import TFIMMatrixGibbsTrace
+import TFIMPauliTransfer
+import TFIMQuantumGapFromDecay
+import TFIMSharpRateBridge
+import TFIMTrotterTraceLimit
+import TFIMWeightedDiffusionCore
+import TFIMWeightedObservable
+import TFIMWeightedSchur
+
+set_option pp.universes false
+open SignedTFIM
+#check tfim_trotterStep_ising_kernel
+#check matrixTrotter_trace_insertions_limit
+#check gaussianDecoupling_covariance
+#check actualTFIM_hessian_rate
+#check actualCycleWeightedHessian_margin
+#check cycleObservableGradient_L2
+#check directConditional_productCovariance_bound
+#check helfferSjostrand_smooth_solution_core
+#check tfim_sharp_quantum_gap_from_matrix_decay
+#print axioms tfim_trotterStep_ising_kernel
+#print axioms matrixTrotter_trace_insertions_limit
+#print axioms gaussianDecoupling_covariance
+#print axioms actualTFIM_hessian_rate
+#print axioms actualCycleWeightedHessian_margin
+#print axioms cycleObservableGradient_L2
+#print axioms directConditional_productCovariance_bound
+#print axioms helfferSjostrand_smooth_solution_core
+#print axioms tfim_sharp_quantum_gap_from_matrix_decay
+
+#check @SignedTFIM.gibbs_kinetic_weakResolvent
+#print axioms SignedTFIM.gibbs_kinetic_weakResolvent
+
+#check @SignedTFIM.gibbs_closedGraph_directionalAdjoint
+#print axioms SignedTFIM.gibbs_closedGraph_directionalAdjoint
+
+#check @SignedTFIM.gibbs_gradientGraph_functional
+#print axioms SignedTFIM.gibbs_gradientGraph_functional
+
+#check @SignedTFIM.finiteTFIMGaussianPotential_siteForm
+#check @SignedTFIM.finiteTFIMGaussianPotential_finiteMass
+#print axioms SignedTFIM.finiteTFIMGaussianPotential_siteForm
+#print axioms SignedTFIM.finiteTFIMGaussianPotential_finiteMass
+
+#check @SignedTFIM.finiteTFIMGaussianPotential_mixedHessian
+#print axioms SignedTFIM.finiteTFIMGaussianPotential_mixedHessian
+
+#check @SignedTFIM.rawCycleCovariance_exact
+#check @SignedTFIM.actualTFIM_tiltedDifferentialHessian_rate
+#print axioms SignedTFIM.rawCycleCovariance_exact
+#print axioms SignedTFIM.actualTFIM_tiltedDifferentialHessian_rate
+
+#check @SignedTFIM.ActualWittenAvailable
+#print SignedTFIM.ActualWittenAvailable
+#check @SignedTFIM.actualTFIM_WittenWeak_inverse
+#print axioms SignedTFIM.actualTFIM_WittenWeak_inverse
+
+#check @SignedTFIM.gaussianSliceObservable_weightedGradient_L2
+#print axioms SignedTFIM.gaussianSliceObservable_weightedGradient_L2
+
+#check SignedTFIM.gaussianSlice_directCovariance_decay
+#print axioms SignedTFIM.gaussianSlice_directCovariance_decay
+
+#check SignedTFIM.gaussianSlice_covarianceSplit_remainder
+#print axioms SignedTFIM.gaussianSlice_covarianceSplit_remainder
+
+#check SignedTFIM.gibbsGenerator_adjoint_commutator
+#print axioms SignedTFIM.gibbsGenerator_adjoint_commutator
+
+#check SignedTFIM.distributional_witten_coordinate
+#print axioms SignedTFIM.distributional_witten_coordinate
+
+#check SignedTFIM.gibbs_closedGraph_generator_resolvent
+#print axioms SignedTFIM.gibbs_closedGraph_generator_resolvent
+#check SignedTFIM.gibbs_closedGraph_coordinateAdjoint
+#print axioms SignedTFIM.gibbs_closedGraph_coordinateAdjoint
+#check SignedTFIM.actualGaussianPotential_contDiff_all
+#print axioms SignedTFIM.actualGaussianPotential_contDiff_all
+
+#check SignedTFIM.wittenVector_conjugation
+#print axioms SignedTFIM.wittenVector_conjugation
+#print axioms SignedTFIM.gibbsUnweight_integral_sq
+
+#check SignedTFIM.actualTFIM_driftDifference_bounded
+#print axioms SignedTFIM.actualTFIM_driftDifference_bounded
+
+#check SignedTFIM.caccioppoli_local_bound
+#print axioms SignedTFIM.caccioppoli_local_bound
+
+#check SignedTFIM.mollifyReal_L2_contraction
+#print axioms SignedTFIM.mollifyReal_L2_contraction
+
+#check SignedTFIM.mollify_distributional_negLap
+#print axioms SignedTFIM.mollify_distributional_negLap
+#check SignedTFIM.normedKernel_smooth_L2
+#print axioms SignedTFIM.normedKernel_smooth_L2
+
+#check SignedTFIM.smoothByKernel_L2_approximate_identity
+#print axioms SignedTFIM.smoothByKernel_L2_approximate_identity
+
+#check SignedTFIM.local_mollified_gradient_sq_Cauchy
+#print axioms SignedTFIM.local_mollified_gradient_sq_Cauchy
+
+#check SignedTFIM.localDistributionalLap_closedGradient
+#print axioms SignedTFIM.localDistributionalLap_closedGradient
+
+#check SignedTFIM.localDistributionalLap_closedGradient_of_localSource
+#print axioms SignedTFIM.localDistributionalLap_closedGradient_of_localSource
+
+#check SignedTFIM.localDistributionalLap_cutoffEnergy_of_localSource
+#print axioms SignedTFIM.localDistributionalLap_cutoffEnergy_of_localSource
+
+#check SignedTFIM.distributional_vector_cutoff_bound
+#print axioms SignedTFIM.distributional_vector_cutoff_bound
+#check SignedTFIM.boundary_cutoff_exhaustion_zero
+#print axioms SignedTFIM.boundary_cutoff_exhaustion_zero
+
+#check SignedTFIM.matrixSchrodinger_distributional_unique
+#print axioms SignedTFIM.matrixSchrodinger_distributional_unique
+
+#check SignedTFIM.actualTFIM_Witten_distributional_unique
+#print axioms SignedTFIM.actualTFIM_Witten_distributional_unique
+
+#check SignedTFIM.gibbsWitten_distributional_same_source
+#print axioms SignedTFIM.gibbsWitten_distributional_same_source
+
+#check SignedTFIM.vectorEnergy_weak_tested
+#print axioms SignedTFIM.vectorEnergy_weak_tested
+
+#check SignedTFIM.gibbsWitten_gradient_tested
+#print axioms SignedTFIM.gibbsWitten_gradient_tested
+
+#check SignedTFIM.actualScalarGradient_eq_tiltedInverse
+#print axioms SignedTFIM.actualScalarGradient_eq_tiltedInverse
+
+#check SignedTFIM.actualTFIM_regularizedScalarGradient
+#print axioms SignedTFIM.actualTFIM_regularizedScalarGradient
+
+#check SignedTFIM.gibbsAdjointTestSpan_dense_centered
+#print axioms SignedTFIM.gibbsAdjointTestSpan_dense_centered
+
+#check SignedTFIM.gibbsResolvent_mass_zero_centered
+#print axioms SignedTFIM.gibbsResolvent_mass_zero_centered
+
+#check SignedTFIM.actualCenteredCovariance_weighted_bound
+#print axioms SignedTFIM.actualCenteredCovariance_weighted_bound
+#check SignedTFIM.gaussianSliceObservable_positiveWeightedGradient_L2
+#print axioms SignedTFIM.gaussianSliceObservable_positiveWeightedGradient_L2
+
+#check SignedTFIM.gaussianSliceConditionalMeans_centered_weighted
+#print axioms SignedTFIM.gaussianSliceConditionalMeans_centered_weighted
+#check SignedTFIM.actualGaussianSpin_integral_reduced
+#print axioms SignedTFIM.actualGaussianSpin_integral_reduced
+#check SignedTFIM.trace_mul_diagonal_cut
+#print axioms SignedTFIM.trace_mul_diagonal_cut
+
+#check SignedTFIM.actualTrotter_gaussian_connected
+#print axioms SignedTFIM.actualTrotter_gaussian_connected
+#check SignedTFIM.actualTFIM_eventual_trotter_decay
+#print axioms SignedTFIM.actualTFIM_eventual_trotter_decay
+#check SignedTFIM.matrixTFIM_connectedGibbs_decay
+#print axioms SignedTFIM.matrixTFIM_connectedGibbs_decay
+#check SignedTFIM.signedTFIM_sharp_quantum_lower_gap
+#print axioms SignedTFIM.signedTFIM_sharp_quantum_lower_gap
