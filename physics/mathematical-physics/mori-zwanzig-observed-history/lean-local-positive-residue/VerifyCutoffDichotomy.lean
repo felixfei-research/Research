@@ -1,0 +1,11 @@
+import MZCutoffDichotomyDraft
+
+#check MZResidue.observed_persistent_sharp_cutoff_obstruction
+#check MZResidue.observed_no_pole_sharp_cutoff_convergence
+#check MZResidue.sharp_cutoff_integrated_solution_unique
+#check MZResidue.observed_sharp_cutoff_iff_no_poles
+
+#print axioms MZResidue.observed_persistent_sharp_cutoff_obstruction
+#print axioms MZResidue.observed_no_pole_sharp_cutoff_convergence
+#print axioms MZResidue.sharp_cutoff_integrated_solution_unique
+#print axioms MZResidue.observed_sharp_cutoff_iff_no_poles
