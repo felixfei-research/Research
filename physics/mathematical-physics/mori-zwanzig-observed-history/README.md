@@ -13,3 +13,5 @@ Exact replay scripts: [sheet and interface data](verify-mz-sheets-v1.js) and [po
 Lean proofs: [finite word-refresh identities](lean/) · [finite stationary CTMC resolvent obstruction (§7.4)](lean-ctmc-obstruction/) · [finite CTMC positive completion and correlation identity (P.2–P.3)](lean-positive-completion/) · [hidden time-reversal involution (P.5)](lean-positive-completion/REVERSAL.md) · [concrete conditional-operator error bound (P.6)](lean-positive-completion/P6-OPERATOR.md). These supplements do not formalize the entire paper.
 
 [Lean: worst-cell two-time conditional total-variation bound](lean-positive-completion/TOTAL-VARIATION.md). This is not a bound on path laws.
+
+[Lean: minimum complex realization dimension for supplied modes (§6.3)](lean-minimum-dimension/) · [Lean: constructive tolerance and state-count upper bound (§7.1)](lean-positive-completion/STATE-COUNT.md).
