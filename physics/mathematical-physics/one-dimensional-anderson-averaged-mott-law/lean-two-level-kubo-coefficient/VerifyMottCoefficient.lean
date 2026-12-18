@@ -1,0 +1,19 @@
+import MottPhysicalNormalization
+
+#check MottCoefficient.normalized_two_level
+#check MottCoefficient.lifted_current_cancellation
+#check MottCoefficient.two_sign_tuning_coarea
+#check MottCoefficient.coarea_connector_density
+#check MottCoefficient.physical_velocity_density
+#check MottCoefficient.actual_kubo_strip
+#check MottCoefficient.physical_transport_normalization
+#check MottCoefficient.physical_coefficient_extraction
+
+#print axioms MottCoefficient.normalized_two_level
+#print axioms MottCoefficient.lifted_current_cancellation
+#print axioms MottCoefficient.two_sign_tuning_coarea
+#print axioms MottCoefficient.coarea_connector_density
+#print axioms MottCoefficient.physical_velocity_density
+#print axioms MottCoefficient.actual_kubo_strip
+#print axioms MottCoefficient.physical_transport_normalization
+#print axioms MottCoefficient.physical_coefficient_extraction
