@@ -1,0 +1,8 @@
+import ThermalReplacer
+
+#check ThermalReplacer.zero_gain_unbounded_from_thermal
+#check ThermalReplacer.all_replacers_unbounded
+#check ThermalReplacer.product_with_zero_gain_unbounded
+#print axioms ThermalReplacer.zero_gain_unbounded_from_thermal
+#print axioms ThermalReplacer.all_replacers_unbounded
+#print axioms ThermalReplacer.product_with_zero_gain_unbounded
