@@ -1,0 +1,11 @@
+import EndoJordanGeometry
+#check EndoJordan.jordan_geometry_all_D
+#print axioms EndoJordan.jordan_geometry_all_D
+#print axioms EndoJordan.printed_jordan_geometry
+#print axioms EndoJordan.actual_assembled_connected
+#print axioms EndoJordan.actual_printed_boundary_is_jordan
+#print axioms EndoJordan.euclidean_actual_boundary_dim_one
+#print axioms EndoJordan.actual_joined_inner_tube_limit
+#print axioms EndoJordan.actual_full_boundary_tube_limit
+#print axioms EndoJordan.actual_exterior_volume_bound
+#print axioms EndoJordan.tubeExponent_eq
