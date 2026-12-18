@@ -1,0 +1,9 @@
+import CircleEndpoint
+
+#check VirasoroCircleLift.actual_embedded_circle_bott_distance
+#check VirasoroCircleLift.intrinsic_base_infimum
+#check VirasoroCircleLift.intrinsic_bott_infimum
+#print axioms VirasoroCircleLift.actual_embedded_circle_bott_distance
+#print axioms VirasoroCircleLift.intrinsic_base_infimum
+#print axioms VirasoroCircleLift.intrinsic_bott_infimum
+#print axioms VirasoroCircleLift.bott_eq_of_actual_circle_eq
