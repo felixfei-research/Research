@@ -1,0 +1,10 @@
+import CDBipMultiNegative
+open CDBipartite
+#check @multi_cone_exact
+#check @normalized_multiSep_iff
+#check @multipartite_negative_three_presentations
+#check @multipartite_negative_of_count
+#print axioms multi_cone_exact
+#print axioms normalized_multiSep_iff
+#print axioms multipartite_negative_three_presentations
+#print axioms multipartite_negative_of_count
