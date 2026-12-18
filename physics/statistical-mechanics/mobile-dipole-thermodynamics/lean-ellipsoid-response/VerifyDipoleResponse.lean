@@ -1,0 +1,11 @@
+import ProfileReduction
+#check DipoleResponse.ellipsoid_minimizer_exists
+#print axioms DipoleResponse.ellipsoid_minimizer_exists
+#check DipoleResponse.exact_ellipsoid_internal_field_eq4
+#print axioms DipoleResponse.exact_ellipsoid_internal_field_eq4
+#check DipoleResponse.actual_ellipsoid_response
+#print axioms DipoleResponse.actual_ellipsoid_response
+#check DipoleResponse.ellipsoid_profile_reduction_eq3
+#print axioms DipoleResponse.ellipsoid_profile_reduction_eq3
+#check DipoleResponse.ellipsoid_profile_internal_field
+#print axioms DipoleResponse.ellipsoid_profile_internal_field
