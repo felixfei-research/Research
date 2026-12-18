@@ -1,0 +1,7 @@
+import BGKSobolevEndpoint
+#print BGKEnergyOrbit.classicalJets
+#print BGKEnergyOrbit.periodW2p
+#check BGKEnergyOrbit.actual_rescaled_jets
+#print axioms BGKEnergyOrbit.actual_rescaled_jets
+#check BGKEnergyOrbit.actual_BGK_W2p_period_cell
+#print axioms BGKEnergyOrbit.actual_BGK_W2p_period_cell
