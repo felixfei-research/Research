@@ -27,3 +27,5 @@ Lean verifies the [continuous memory kernel and its exact Laplace transform](lea
 [Lean: fast-memory derivative bounds (M.6)](lean-local-positive-residue/FAST-MEMORY-DERIVATIVES.md) verifies exponential decay of the actual fast memory kernel and its first two time derivatives in the induced Euclidean operator norm for nonnegative times.
 
 [Lean: explicit Gram lower bound for raw cutoff error (M.12)](lean-local-positive-residue/GRAM-CUTOFF-BOUND.md) verifies the moving-window lower bound in Euclidean operator norm when the actual pole catalogue is nonempty, under the stated hypotheses.
+
+[Lean: weighted pole-preserving cutoff bounds (M.9)–(M.10)](lean-local-positive-residue/WEIGHTED-CUTOFF.md) verifies both weighted operator-norm estimates and the discounted fast-tail bound for the actual corrected cutoff, which keeps all poles. It does not give these estimates for the raw cutoff.
