@@ -1,0 +1,7 @@
+import ThinCornerLaplace
+
+#check LifshitzSingleSite.actual_thin_corner_laplace
+#print axioms LifshitzSingleSite.actual_thin_corner_laplace
+
+#check LifshitzSingleSite.actual_corner_event_laplace
+#print axioms LifshitzSingleSite.actual_corner_event_laplace
