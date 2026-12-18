@@ -1,0 +1,9 @@
+import MZStripObserved
+
+#check MZResidue.actual_memory_pole_catalogue
+#check MZResidue.actual_memory_finite_pole_strip
+#print axioms MZResidue.actual_memory_pole_catalogue
+#print axioms MZResidue.actual_memory_finite_pole_strip
+#print axioms MZResidue.high_strip_matrix
+#print axioms MZResidue.compact_strip_zeros_finite
+#print axioms MZResidue.laplace_high_frequency
