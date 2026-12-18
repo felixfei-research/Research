@@ -1,0 +1,22 @@
+import OrbifoldRelative
+
+#check OrbifoldRelative.exact_mod_five_index
+#print axioms OrbifoldRelative.exact_mod_five_index
+
+#check OrbifoldRelative.chosenB_normalizer
+#print axioms OrbifoldRelative.chosenB_normalizer
+
+#check OrbifoldRelative.chosenB_orientation
+#print axioms OrbifoldRelative.chosenB_orientation
+
+#check OrbifoldRelative.eventually_good_surface_epimorphisms
+#print axioms OrbifoldRelative.eventually_good_surface_epimorphisms
+
+#check OrbifoldRelative.relative_all_large_alt_cores
+#print axioms OrbifoldRelative.relative_all_large_alt_cores
+
+#check OrbifoldRelative.actual_relative_group_theorem
+#print axioms OrbifoldRelative.actual_relative_group_theorem
+
+#check OrbifoldRelative.actual_relative_after_modfive_enlargement
+#print axioms OrbifoldRelative.actual_relative_after_modfive_enlargement
