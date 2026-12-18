@@ -1,0 +1,6 @@
+import MZSampleCompletion
+import MZSampleTotalError
+#check MZSample.finite_sample_completion
+#print axioms MZSample.finite_sample_completion
+#check MZSample.finite_sample_total_error
+#print axioms MZSample.finite_sample_total_error
