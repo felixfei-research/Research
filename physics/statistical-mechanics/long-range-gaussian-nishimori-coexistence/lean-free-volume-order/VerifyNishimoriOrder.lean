@@ -1,0 +1,7 @@
+import NashTheorem
+#check NishimoriOrder.nishimori_free_volume_order
+#print axioms NishimoriOrder.nishimori_free_volume_order
+#print axioms NishimoriOrder.physical_average_eq
+#print axioms NishimoriOrder.actual_volume_overlap
+#print axioms NishimoriOrder.actual_block_failure
+#print axioms NishimoriOrder.actual_overlap_transfer
