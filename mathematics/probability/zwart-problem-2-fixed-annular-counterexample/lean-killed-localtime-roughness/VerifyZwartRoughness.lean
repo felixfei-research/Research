@@ -1,0 +1,9 @@
+import ZwartLamperti
+
+#check ZwartRough.killed_increment_uniform_shift
+#check ZwartRough.killed_stable_localtime_no_right_holder
+#check ZwartRough.ps_lamperti_roughness
+
+#print axioms ZwartRough.killed_increment_uniform_shift
+#print axioms ZwartRough.killed_stable_localtime_no_right_holder
+#print axioms ZwartRough.ps_lamperti_roughness
