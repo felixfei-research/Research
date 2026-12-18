@@ -1,0 +1,12 @@
+import MultipartiteAllCut24
+
+#check ChenDokovic.localTraceFill24_partialTranspose
+#check ChenDokovic.localTraceFill24_posDef
+#check ChenDokovic.localTraceFill24_groupedCone
+#check ChenDokovic.noFiniteAllCutStrictPPT_ofThreeNontrivial24
+#check ChenDokovic.noFiniteAllCutStrictPPT_ofNontrivialFactors24
+#print axioms ChenDokovic.localTraceFill24_partialTranspose
+#print axioms ChenDokovic.localTraceFill24_posDef
+#print axioms ChenDokovic.localTraceFill24_groupedCone
+#print axioms ChenDokovic.noFiniteAllCutStrictPPT_ofThreeNontrivial24
+#print axioms ChenDokovic.noFiniteAllCutStrictPPT_ofNontrivialFactors24
