@@ -14,11 +14,16 @@ Papers, proofs, and reproducibility materials.
 
 ## Featured research
 
-- [The 3D Coulomb Levy–Lieb zero-point coefficient](physics/mathematical-physics/coulomb-levy-lieb-zero-point-coefficient/)
 - [Hartree–Fock kinetic-energy counterexample](chemistry/hartree-fock-kinetic-energy/)
-- [Voronoi’s conjecture with spanning reflections](mathematics/geometry/reflection-symmetric-parallelohedra/)
-- [Bárány–Füredi lattice-area conjecture](mathematics/geometry/lattice-diameter-area/)
+- [The London law for separated hydrogen atoms, uniformly in the number of atoms](physics/mathematical-physics/uniform-exact-london-law/)
+- [The 3D Coulomb Levy–Lieb zero-point coefficient](physics/mathematical-physics/coulomb-levy-lieb-zero-point-coefficient/)
+- [A sharp quantum gap from the spectral width of signed transverse-field Ising couplings](physics/mathematical-physics/signed-tfim-spectral-width-quantum-gap/)
 - [Baran metrics and Jordan state spaces](mathematics/approximation-and-potential-theory/baran-jordan-classification/)
+- [Joint bulk limits and folding for polynomials of Wigner matrices](mathematics/probability/joint-bulk-wigner-polynomial-folding/)
+- [Brownian Membranes without Strong Solutions: Atar–Budhiraja Problems 1a and 1b](mathematics/probability/brownian-membranes/)
 - [Finite polynomial tests for quantum separability](physics/quantum-information/finite-polynomial-separability/)
-- [BGK waves at critical regularity](mathematics/partial-differential-equations/critical-regularity-bgk-waves/)
+- [Isotropic Quantum Steering Thresholds for Projective Measurements and All POVMs](physics/quantum-information/isotropic-steering/)
+- [Sharp Schatten norms and extremizers for products of phase-insensitive bosonic Gaussian channels](physics/quantum-information/thermal-gaussian-schatten-norms/)
+- [The averaged Mott–Berezinskii law for the one-dimensional Anderson model](physics/mathematical-physics/one-dimensional-anderson-averaged-mott-law/)
+- [Critical Wannier localization at full density and sparse topological obstructions](physics/mathematical-physics/critical-wannier-localization/)
 - [The quantum Pascal conjecture](mathematics/quantum-pascal-conjecture/)

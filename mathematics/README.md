@@ -32,10 +32,8 @@
 - [Opening bonds lowers quenched entropy in a jointly ergodic coupling](probability/nonmonotone-quenched-percolation-entropy/) · December 17, 2026 · [DOI](https://doi.org/10.5281/zenodo.25324686)
 - [Sharp Wasserstein central limit coefficients at every lattice rank](probability/sharp-wasserstein-clt-coefficients/) · December 17, 2026
 - [Brownian Membranes without Strong Solutions: Atar–Budhiraja Problems 1a and 1b](probability/brownian-membranes/) · December 17, 2026 · [Flat-membrane DOI](https://doi.org/10.5281/zenodo.25314550) · [Circular-membrane DOI](https://doi.org/10.5281/zenodo.25314551)
-- [BRAVO for Critical Finite-Buffer Renewal Queues](probability/finite-buffer-bravo/) · December 17, 2026 · [DOI](https://doi.org/10.5281/zenodo.25312917)
 - [Diffusive invariance principle for the ordinary tagged particle in two-dimensional finite-range asymmetric exclusion](probability/axis-biased-tagged-exclusion/) · December 17, 2026 · version 2
 - [Invariance principles for a tagged particle in one-dimensional long-range asymmetric exclusion](probability/one-dimensional-long-jump-tagged-exclusion/) · December 17, 2026
-- [A Weak Logarithmic Tail and the Cutoff Phase Transition for Continuum Polymers in Lévy Noise](probability/levy-polymer-cutoff-transition/) · December 17, 2026 · [DOI](https://doi.org/10.5281/zenodo.25312921)
 - [Accumulation, Boundary Dimension and Ranked Gaps in the Brownian Span Set](probability/brownian-span-gaps/) · December 17, 2026
 
 ## Approximation theory and pluripotential theory
@@ -49,7 +47,6 @@
 - [The Robin Fundamental Gap on Convex Domains: a Planar Lower Bound and Higher-Dimensional Collapse](geometry/robin-fundamental-gap-dimension-dichotomy/) · December 17, 2026
 - [The Lu–Rowlett conjecture on signed mean curvature at infinity](geometry/lu-rowlett-quantum-layer-conjecture/) · December 17, 2026
 - [Regular nonorientable covers of compact hyperbolic 2-orbifolds](geometry/regular-nonorientable-orbifold-covers/) · December 17, 2026
-- [Voronoi’s Conjecture with Spanning Reflection Normals](geometry/reflection-symmetric-parallelohedra/) · December 17, 2026
 - [The Bárány–Füredi Lattice-Diameter Area Conjecture](geometry/lattice-diameter-area/) · December 17, 2026
 - [Sharp lower bound and a square-bound counterexample for the planar flat-floor Sylvester problem](geometry/planar-flat-floor-sylvester/) · December 17, 2026
 
@@ -59,7 +56,6 @@
 - [Circumradius and Dirichlet eigenfunctions for the largest-Hessian operator](analysis/truncated-laplacian-circumradius-dirichlet/) · December 17, 2026
 - [Critical-regularity BGK waves for the periodic Vlasov–Poisson equation](partial-differential-equations/critical-regularity-bgk-waves/) · December 17, 2026
 - [Convex constrained minimizing movements for every positive power of mean curvature](partial-differential-equations/convex-power-mean-curvature/) · December 17, 2026
-- [Axis-Aligned Steiner Rearrangement Can Slow Fisher–KPP Propagation](partial-differential-equations/steiner-rearrangement-fisher-kpp/) · December 17, 2026 · [DOI](https://doi.org/10.5281/zenodo.25312923)
 - [Simplicity and exact free-surface nodal counts for planar sloshing](partial-differential-equations/planar-sloshing-nodal-count/) · December 17, 2026
 
 ## Numerical analysis

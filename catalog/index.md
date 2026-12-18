@@ -6,13 +6,18 @@
 
 ## Featured research
 
-- [The 3D Coulomb Levy–Lieb zero-point coefficient](../physics/mathematical-physics/coulomb-levy-lieb-zero-point-coefficient/) — The exact leading strong-coupling correction at fixed density for bosons and pure spin-½ fermions in three dimensions.
 - [Hartree–Fock kinetic-energy counterexample](../chemistry/hartree-fock-kinetic-energy/) — In a four-centre Coulomb system, Hartree–Fock kinetic energy exceeds the exact value without symmetry breaking.
-- [Voronoi’s conjecture with spanning reflections](../mathematics/geometry/reflection-symmetric-parallelohedra/) — Proves the conjecture in every dimension for convex translational tiles whose reflection normals span the space, using a comparison theorem for finite abelian groups.
-- [Bárány–Füredi lattice-area conjecture](../mathematics/geometry/lattice-diameter-area/) — A computer-assisted proof of the conjectured maximum area for convex lattice polygons of a given lattice diameter.
-- [Baran metrics and Jordan state spaces](../mathematics/approximation-and-potential-theory/baran-jordan-classification/) — Relates the Baran metric to maximal classical Fisher information and classifies the convex bodies on which it is Riemannian via Euclidean Jordan algebras.
-- [Finite polynomial tests for quantum separability](../physics/quantum-information/finite-polynomial-separability/) — Characterizes when a finite list of simultaneous polynomial inequalities in the state can test full separability, settling the Chen–Đoković conjectures.
-- [BGK waves at critical regularity](../mathematics/partial-differential-equations/critical-regularity-bgk-waves/) — Characterizes accumulation near admissible homogeneous equilibria at the critical Besov endpoint of the one-dimensional periodic Vlasov–Poisson equation.
+- [The London law for separated hydrogen atoms, uniformly in the number of atoms](../physics/mathematical-physics/uniform-exact-london-law/) — For neutral hydrogen with fixed protons, London pair terms are asymptotically exact at large minimum separation, with an error bound uniform in the number and arrangement of atoms.
+- [The 3D Coulomb Levy–Lieb zero-point coefficient](../physics/mathematical-physics/coulomb-levy-lieb-zero-point-coefficient/) — For fixed particle number and density with √ρ in H¹, identifies the leading strong-coupling correction in three dimensions for spinless bosons and pure spin-½ fermions.
+- [A sharp quantum gap from the spectral width of signed transverse-field Ising couplings](../physics/mathematical-physics/signed-tfim-spectral-width-quantum-gap/) — Bounds the full gap for finite signed couplings and arbitrary longitudinal fields when spectral width is below the smallest transverse field; a collective-spin sequence attains the bound asymptotically.
+- [Baran metrics and Jordan state spaces](../mathematics/approximation-and-potential-theory/baran-jordan-classification/) — Classifies full-dimensional compact convex bodies with a Riemannian Baran metric as affine copies of Euclidean Jordan state spaces.
+- [Joint bulk limits and folding for polynomials of Wigner matrices](../mathematics/probability/joint-bulk-wigner-polynomial-folding/) — For the stated admissible Wigner polynomials, proves joint bulk limits at separated regular energies and identifies the real-skew case’s reflection and doubled atoms under even folding.
+- [Brownian Membranes without Strong Solutions: Atar–Budhiraja Problems 1a and 1b](../mathematics/probability/brownian-membranes/) — Constructs flat and circular membranes that have a unique joint law with the driving Brownian motion but no strong solution.
+- [Finite polynomial tests for quantum separability](../physics/quantum-information/finite-polynomial-separability/) — Classifies when full separability can be tested by one finite conjunction of weak polynomial inequalities without auxiliary variables, under the density-matrix promise.
+- [Isotropic Quantum Steering Thresholds for Projective Measurements and All POVMs](../physics/quantum-information/isotropic-steering/) — Shows that projective and general-measurement isotropic steering thresholds coincide in every sufficiently large finite dimension.
+- [Sharp Schatten norms and extremizers for products of phase-insensitive bosonic Gaussian channels](../physics/quantum-information/thermal-gaussian-schatten-norms/) — Obtains the exact product norm and characterizes extremizers for finite products of the stated phase-insensitive channels in the ordinary Schatten range 1 < p < q < ∞.
+- [The averaged Mott–Berezinskii law for the one-dimensional Anderson model](../physics/mathematical-physics/one-dimensional-anderson-averaged-mott-law/) — Proves the frequency-averaged low-frequency law for a class of one-dimensional Anderson models and gives the exact coefficient under an additional regularity condition.
+- [Critical Wannier localization at full density and sparse topological obstructions](../physics/mathematical-physics/critical-wannier-localization/) — For exponentially local projections at uniformly positive lower occupation density, compares exponential localization and critical localization with uniform tails, and identifies sparse topological obstructions.
 - [The quantum Pascal conjecture](../mathematics/quantum-pascal-conjecture/) — A Lean-checked proof of strong Schur log-concavity for every diagonal in Conjecture 2.
 
 ## Research by discipline
@@ -54,10 +59,8 @@
 - [Opening bonds lowers quenched entropy in a jointly ergodic coupling](../mathematics/probability/nonmonotone-quenched-percolation-entropy/) · December 17, 2026 · [DOI](https://doi.org/10.5281/zenodo.25324686)
 - [Sharp Wasserstein central limit coefficients at every lattice rank](../mathematics/probability/sharp-wasserstein-clt-coefficients/) · December 17, 2026
 - [Brownian Membranes without Strong Solutions: Atar–Budhiraja Problems 1a and 1b](../mathematics/probability/brownian-membranes/) · December 17, 2026 · [Flat-membrane DOI](https://doi.org/10.5281/zenodo.25314550) · [Circular-membrane DOI](https://doi.org/10.5281/zenodo.25314551)
-- [BRAVO for Critical Finite-Buffer Renewal Queues](../mathematics/probability/finite-buffer-bravo/) · December 17, 2026 · [DOI](https://doi.org/10.5281/zenodo.25312917)
 - [Diffusive invariance principle for the ordinary tagged particle in two-dimensional finite-range asymmetric exclusion](../mathematics/probability/axis-biased-tagged-exclusion/) · December 17, 2026 · version 2
 - [Invariance principles for a tagged particle in one-dimensional long-range asymmetric exclusion](../mathematics/probability/one-dimensional-long-jump-tagged-exclusion/) · December 17, 2026
-- [A Weak Logarithmic Tail and the Cutoff Phase Transition for Continuum Polymers in Lévy Noise](../mathematics/probability/levy-polymer-cutoff-transition/) · December 17, 2026 · [DOI](https://doi.org/10.5281/zenodo.25312921)
 - [Accumulation, Boundary Dimension and Ranked Gaps in the Brownian Span Set](../mathematics/probability/brownian-span-gaps/) · December 17, 2026
 
 #### Approximation theory and pluripotential theory
@@ -71,7 +74,6 @@
 - [The Robin Fundamental Gap on Convex Domains: a Planar Lower Bound and Higher-Dimensional Collapse](../mathematics/geometry/robin-fundamental-gap-dimension-dichotomy/) · December 17, 2026
 - [The Lu–Rowlett conjecture on signed mean curvature at infinity](../mathematics/geometry/lu-rowlett-quantum-layer-conjecture/) · December 17, 2026
 - [Regular nonorientable covers of compact hyperbolic 2-orbifolds](../mathematics/geometry/regular-nonorientable-orbifold-covers/) · December 17, 2026
-- [Voronoi’s Conjecture with Spanning Reflection Normals](../mathematics/geometry/reflection-symmetric-parallelohedra/) · December 17, 2026
 - [The Bárány–Füredi Lattice-Diameter Area Conjecture](../mathematics/geometry/lattice-diameter-area/) · December 17, 2026
 - [Sharp lower bound and a square-bound counterexample for the planar flat-floor Sylvester problem](../mathematics/geometry/planar-flat-floor-sylvester/) · December 17, 2026
 
@@ -81,7 +83,6 @@
 - [Circumradius and Dirichlet eigenfunctions for the largest-Hessian operator](../mathematics/analysis/truncated-laplacian-circumradius-dirichlet/) · December 17, 2026
 - [Critical-regularity BGK waves for the periodic Vlasov–Poisson equation](../mathematics/partial-differential-equations/critical-regularity-bgk-waves/) · December 17, 2026
 - [Convex constrained minimizing movements for every positive power of mean curvature](../mathematics/partial-differential-equations/convex-power-mean-curvature/) · December 17, 2026
-- [Axis-Aligned Steiner Rearrangement Can Slow Fisher–KPP Propagation](../mathematics/partial-differential-equations/steiner-rearrangement-fisher-kpp/) · December 17, 2026 · [DOI](https://doi.org/10.5281/zenodo.25312923)
 - [Simplicity and exact free-surface nodal counts for planar sloshing](../mathematics/partial-differential-equations/planar-sloshing-nodal-count/) · December 17, 2026
 
 #### Numerical analysis
@@ -94,7 +95,6 @@
 
 - [Entropy-continuous convex quantum families admit a common all-temperature Hamiltonian](../physics/quantum-information/entropy-continuity-common-hamiltonian/) · December 17, 2026
 - [Isotropic Quantum Steering Thresholds for Projective Measurements and All POVMs](../physics/quantum-information/isotropic-steering/) · December 17, 2026 · [DOI](https://doi.org/10.5281/zenodo.25312903)
-- [The Sharp Frobenius Radius for Absolute Separability under Positive Perturbations](../physics/quantum-information/positive-frobenius-separability/) · December 17, 2026 · [DOI](https://doi.org/10.5281/zenodo.25312905)
 - [When finite polynomial inequalities characterize quantum separability](../physics/quantum-information/finite-polynomial-separability/) · December 17, 2026
 - [Sharp Schatten norms and extremizers for products of phase-insensitive bosonic Gaussian channels](../physics/quantum-information/thermal-gaussian-schatten-norms/) · December 17, 2026
 
@@ -106,8 +106,6 @@
 - [Relative entropy can increase in homogeneous inelastic hard-sphere gases](../physics/statistical-mechanics/granular-hcs-relative-entropy/) · December 17, 2026
 - [Exact Gibbs interaction fits can diverge at any prescribed rate](../physics/statistical-mechanics/exact-gibbs-fit-divergence/) · December 17, 2026
 - [Thermodynamics of Hard-Core Dipoles in an Applied Field: A Local Bulk Law and the Nonlocal Shape Term](../physics/statistical-mechanics/mobile-dipole-thermodynamics/) · December 17, 2026 · [DOI](https://doi.org/10.5281/zenodo.25312912)
-- [From Random Dielectrics to the Thermal Casimir Force](../physics/statistical-mechanics/thermal-casimir-random-dielectrics/) · December 17, 2026 · [DOI](https://doi.org/10.5281/zenodo.25312914)
-- [An Open Set of Strictly Positive Pair Correlations with No Pair Gibbs Realization](../physics/statistical-mechanics/pair-correlation-nonrealizability/) · December 17, 2026 · [DOI](https://doi.org/10.5281/zenodo.25312919)
 
 #### Mathematical physics
 

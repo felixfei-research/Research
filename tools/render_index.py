@@ -57,8 +57,8 @@ def validate(catalog):
                     if not re.fullmatch(r"https://[^()\s<>]+", url):
                         raise ValueError(f"Invalid public link for {path}: {url}")
     featured = [work["path"] for work in catalog["featured"]]
-    if not 5 <= len(featured) <= 8:
-        raise ValueError("Select five to eight featured works from the public catalog")
+    if not 10 <= len(featured) <= 15:
+        raise ValueError("Select ten to fifteen featured works from the public catalog")
     if len(featured) != len(set(featured)) or set(featured) - paths:
         raise ValueError("Each featured work must refer to a distinct catalog project")
 

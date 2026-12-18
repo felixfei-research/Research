@@ -8,7 +8,6 @@
 
 - [Entropy-continuous convex quantum families admit a common all-temperature Hamiltonian](quantum-information/entropy-continuity-common-hamiltonian/) · December 17, 2026
 - [Isotropic Quantum Steering Thresholds for Projective Measurements and All POVMs](quantum-information/isotropic-steering/) · December 17, 2026 · [DOI](https://doi.org/10.5281/zenodo.25312903)
-- [The Sharp Frobenius Radius for Absolute Separability under Positive Perturbations](quantum-information/positive-frobenius-separability/) · December 17, 2026 · [DOI](https://doi.org/10.5281/zenodo.25312905)
 - [When finite polynomial inequalities characterize quantum separability](quantum-information/finite-polynomial-separability/) · December 17, 2026
 - [Sharp Schatten norms and extremizers for products of phase-insensitive bosonic Gaussian channels](quantum-information/thermal-gaussian-schatten-norms/) · December 17, 2026
 
@@ -20,8 +19,6 @@
 - [Relative entropy can increase in homogeneous inelastic hard-sphere gases](statistical-mechanics/granular-hcs-relative-entropy/) · December 17, 2026
 - [Exact Gibbs interaction fits can diverge at any prescribed rate](statistical-mechanics/exact-gibbs-fit-divergence/) · December 17, 2026
 - [Thermodynamics of Hard-Core Dipoles in an Applied Field: A Local Bulk Law and the Nonlocal Shape Term](statistical-mechanics/mobile-dipole-thermodynamics/) · December 17, 2026 · [DOI](https://doi.org/10.5281/zenodo.25312912)
-- [From Random Dielectrics to the Thermal Casimir Force](statistical-mechanics/thermal-casimir-random-dielectrics/) · December 17, 2026 · [DOI](https://doi.org/10.5281/zenodo.25312914)
-- [An Open Set of Strictly Positive Pair Correlations with No Pair Gibbs Realization](statistical-mechanics/pair-correlation-nonrealizability/) · December 17, 2026 · [DOI](https://doi.org/10.5281/zenodo.25312919)
 
 ## Mathematical physics
 
