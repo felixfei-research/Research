@@ -1,0 +1,13 @@
+import QuantumDotSphere
+#check QuantumDotSphere.physical_sphere_energy
+#print axioms QuantumDotSphere.physical_sphere_energy
+#check QuantumDotSphere.boundary_azimuth_winding
+#print axioms QuantumDotSphere.boundary_azimuth_winding
+#check QuantumDotSphere.disk_quotient_from_radial_robin
+#print axioms QuantumDotSphere.disk_quotient_from_radial_robin
+#check QuantumDotSphere.disk_order_and_equality
+#print axioms QuantumDotSphere.disk_order_and_equality
+#check QuantumDotSphere.smooth_domain_comparison_from_actual_mode
+#print axioms QuantumDotSphere.smooth_domain_comparison_from_actual_mode
+#check QuantumDotSphere.smooth_scalar_faber_krahn_comparison
+#print axioms QuantumDotSphere.smooth_scalar_faber_krahn_comparison

@@ -1,0 +1,9 @@
+# Smooth-domain scalar Faber–Krahn comparison
+
+This supplement verifies the smooth-domain scalar disk comparison in [the manuscript](../proof.md): the equal-area disk value is no greater than the domain's first scalar value, and equality forces the domain to be a disk. The domain's scalar branch comes from the unchanged [nonvanishing continuation](../lean-scalar-nonvanishing/README.md) at every positive Robin parameter.
+
+The proof constructs the actual stereographic map from the two-component spinor. It differentiates its real coordinate curves, proves the signed spherical Jacobian and gradient combination, verifies unit length, smoothness through the closure and real analyticity in the interior, and computes the latitude and boundary azimuth winding. It then converts the geometric comparison to the physical inequality by the radial Robin equation and strict Bessel quotient monotonicity, treating both sides of the first positive J0 zero.
+
+The inputs are the smooth physical bottom-mode system and normal on the fixed simply connected domain, the classical winding-to-degree bridge for regular values above the boundary latitude, [Ammari–Qiu Theorem 6.1](https://arxiv.org/html/2610.08665v2#S6.Thmtheorem1) in its full latitude range, and the classical Bessel quotient and radial disk spectral identification. The latter gives the positive radial bottom branch, its Robin condition, and the standard Bessel derivative; the exact equation for the quotient and its use in the comparison are proved here. This supplement does not reprove the geometric theorem or construct the physical Robin operator, pass to general C² domains, or identify the mass-dependent Dirac spectrum.
+
+Run `./verify.sh /path/to/.lake/packages` with the pinned Lean toolchain and prepared Mathlib packages. The runner checks the exact published predecessor source and rebuilds both modules in temporary scratch before printing signatures and axiom audits.
