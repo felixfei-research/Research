@@ -1,0 +1,19 @@
+import ZwartFullTransfer
+#check ZwartEmpty.marked_path_likelihood
+#print axioms ZwartEmpty.marked_path_likelihood
+#check ZwartEmpty.physical_likelihood_square
+#print axioms ZwartEmpty.physical_likelihood_square
+#check ZwartEmpty.reflected_work_at_first_downcrossing
+#print axioms ZwartEmpty.reflected_work_at_first_downcrossing
+#check ZwartEmpty.positive_stationary_launch
+#print axioms ZwartEmpty.positive_stationary_launch
+#check ZwartEmpty.quantified_regeneration_transfer
+#print axioms ZwartEmpty.quantified_regeneration_transfer
+#check ZwartEmpty.diffusive_marked_moment_bound
+#print axioms ZwartEmpty.diffusive_marked_moment_bound
+#check ZwartEmpty.actual_empty_start_all_drift_SSC
+#print axioms ZwartEmpty.actual_empty_start_all_drift_SSC
+#check ZwartEmpty.actual_RBM_scale_constants
+#print axioms ZwartEmpty.actual_RBM_scale_constants
+#check ZwartEmpty.zwart_actual_empty_start_all_drifts
+#print axioms ZwartEmpty.zwart_actual_empty_start_all_drifts
