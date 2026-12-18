@@ -1,0 +1,9 @@
+import WholePath
+
+#print VirasoroCritical.PiecewiseVirasoroPath
+#print VirasoroCritical.ClassicalPathRegularity
+#print VirasoroCritical.PiecewiseVirasoroPath.length
+#check VirasoroCritical.actual_piecewise_critical_center_bound
+#check VirasoroCritical.actual_nonzero_center_separation
+#print axioms VirasoroCritical.actual_piecewise_critical_center_bound
+#print axioms VirasoroCritical.actual_nonzero_center_separation
