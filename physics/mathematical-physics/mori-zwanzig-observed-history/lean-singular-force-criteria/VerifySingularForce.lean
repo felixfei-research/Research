@@ -1,0 +1,10 @@
+import MZSingularCriterion
+
+#check @MZResidue.singular_ordinary_force_criteria
+#check @MZResidue.singular_raw_iff_force_in_original_space
+#check @MZResidue.singular_dyson_iff_force_primitive
+#print axioms MZResidue.singular_ordinary_force_criteria
+#print axioms MZResidue.singular_raw_iff_force_in_original_space
+#print axioms MZResidue.singular_dyson_iff_force_primitive
+#print axioms MZResidue.singular_adjoint_resolvent_graph
+#print axioms MZResidue.singular_extrapolation_on_original_adjoint_test
