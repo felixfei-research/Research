@@ -73,7 +73,6 @@
 - [The Robin Fundamental Gap on Convex Domains: a Planar Lower Bound and Higher-Dimensional Collapse](../mathematics/geometry/robin-fundamental-gap-dimension-dichotomy/) · December 17, 2026
 - [The Lu–Rowlett conjecture on signed mean curvature at infinity](../mathematics/geometry/lu-rowlett-quantum-layer-conjecture/) · December 17, 2026
 - [Regular nonorientable covers of compact hyperbolic 2-orbifolds](../mathematics/geometry/regular-nonorientable-orbifold-covers/) · December 17, 2026
-- [The Bárány–Füredi Lattice-Diameter Area Conjecture](../mathematics/geometry/lattice-diameter-area/) · December 17, 2026
 - [Sharp lower bound and a square-bound counterexample for the planar flat-floor Sylvester problem](../mathematics/geometry/planar-flat-floor-sylvester/) · December 17, 2026
 
 #### Partial differential equations
