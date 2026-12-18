@@ -1,0 +1,6 @@
+import MZRawRangeSufficiency
+
+#check MZYosida.theorem1_raw_range_sufficiency
+#print axioms MZYosida.theorem1_raw_range_sufficiency
+#check MZYosida.yosida_actual_contractive_generation
+#print axioms MZYosida.yosida_actual_contractive_generation
