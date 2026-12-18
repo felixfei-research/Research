@@ -1,0 +1,6 @@
+import FA1FActualDenseSeeds
+#check FA1FLine.actual_line_right_front_intertwining
+#check FA1FLine.actualLineCylinder_same_clock_comparison
+#check FA1FLine.actual_line_one_vacancy_to_dense_seed
+#print axioms FA1FLine.actual_line_right_front_intertwining
+#print axioms FA1FLine.actual_line_one_vacancy_to_dense_seed
