@@ -13,3 +13,5 @@ Run the arithmetic check with Python 3: `python3 verify-rk4.py`. It checks the t
 [Lean: uniform stability sufficiency for a fixed real tableau (Part II)](lean-uniform-certificate/). This proves (ii)⇒(i) of Theorem 2, not necessity or the general order ceiling.
 
 [Lean: fifth-order obstruction to the uniform stability certificate (§4)](lean-uniform-certificate/README-order-five-certificate.md). This rules out the certificate, not fifth-order stability in general.
+
+[Lean: uniform stability equivalence for original real tableaux](lean-uniform-certificate/README-chronological.md). The proof uses step-preserving chronological reduction and rules out order five or higher in this positive-radius uniform class. It does not cover the per-field question or the same-field sequence in §5.

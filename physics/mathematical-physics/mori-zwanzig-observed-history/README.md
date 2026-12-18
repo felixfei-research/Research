@@ -15,3 +15,5 @@ Lean proofs: [finite word-refresh identities](lean/) · [finite stationary CTMC 
 [Lean: worst-cell two-time conditional total-variation bound](lean-positive-completion/TOTAL-VARIATION.md). This is not a bound on path laws.
 
 [Lean: minimum complex realization dimension for supplied modes (§6.3)](lean-minimum-dimension/) · [Lean: constructive tolerance and state-count upper bound (§7.1)](lean-positive-completion/STATE-COUNT.md).
+
+[Lean: all-time finite-sample error bound (§7.2)](lean-positive-completion/FINITE-SAMPLE.md) for a known positive marginal and independent whole blocks. The bound concerns the stationary two-time response, not path laws.
