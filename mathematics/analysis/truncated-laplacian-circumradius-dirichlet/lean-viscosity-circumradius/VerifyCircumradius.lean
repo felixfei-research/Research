@@ -1,0 +1,7 @@
+import HessianSpectral
+#check TruncatedCircumradius.spectral_principal_equals_circumradius
+#print axioms TruncatedCircumradius.spectral_principal_equals_circumradius
+#check TruncatedCircumradius.largestHessian_eigenpair
+#print axioms TruncatedCircumradius.largestHessian_eigenpair
+#check TruncatedCircumradius.eigenvalue_le_largestHessian
+#print axioms TruncatedCircumradius.eigenvalue_le_largestHessian
