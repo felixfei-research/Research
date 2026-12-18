@@ -1,0 +1,7 @@
+import MZCorrectedIntegratedDraft
+
+#check MZResidue.Corrected.observed_pole_preserving_integrated_convergence
+
+#print axioms MZResidue.Corrected.observed_pole_preserving_cutoff_convergence
+#print axioms MZResidue.Corrected.integrated_of_ordered_variation
+#print axioms MZResidue.Corrected.observed_pole_preserving_integrated_convergence
