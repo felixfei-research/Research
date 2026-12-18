@@ -1,0 +1,12 @@
+import LLLOriginalFourierForm
+
+#check LLLCharge.actual_LLL_charge_activation
+#check LLLCharge.actual_projected_LLL_ground_gap
+#check LLLCharge.normalized_polarized_ground
+#check LLLCharge.actual_physical_pair_decomposition
+#check LLLCharge.actual_explicit_projected_pair_ground_gap
+#print axioms LLLCharge.actual_LLL_charge_activation
+#print axioms LLLCharge.actual_projected_LLL_ground_gap
+#print axioms LLLCharge.normalized_polarized_ground
+#print axioms LLLCharge.actual_physical_pair_decomposition
+#print axioms LLLCharge.actual_explicit_projected_pair_ground_gap
