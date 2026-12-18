@@ -1,0 +1,23 @@
+import WiredVertexResolvent
+#check WiredTransfer.graph_closed
+#print axioms WiredTransfer.graph_closed
+#check WiredTransfer.graph_eq_closure_finite
+#print axioms WiredTransfer.graph_eq_closure_finite
+#check WiredTransfer.connected_gradient_kernel
+#print axioms WiredTransfer.connected_gradient_kernel
+#check WiredTransfer.regularized_contraction
+#print axioms WiredTransfer.regularized_contraction
+#check WiredTransfer.quadratic_regularization_monotone
+#print axioms WiredTransfer.quadratic_regularization_monotone
+#check WiredTransfer.wired_transfer_strong_limit
+#print axioms WiredTransfer.wired_transfer_strong_limit
+#check WiredTransfer.finite_wiring_strong_limit
+#print axioms WiredTransfer.finite_wiring_strong_limit
+#check WiredTransfer.edgeColumn_exact_orientation
+#print axioms WiredTransfer.edgeColumn_exact_orientation
+#check WiredTransfer.same_wired_kernel_both_limits
+#print axioms WiredTransfer.same_wired_kernel_both_limits
+#check WiredTransfer.vertex_resolvent_weak
+#print axioms WiredTransfer.vertex_resolvent_weak
+#check WiredTransfer.regularized_kernel_is_transfer_current
+#print axioms WiredTransfer.regularized_kernel_is_transfer_current
