@@ -1,0 +1,9 @@
+import CapEqSix
+#check SphericalCap.cappedCharge
+#check SphericalCap.capBetaMoment
+#check SphericalCap.uncappedCharge_absolute_limit
+#check SphericalCap.capConstantSix_printed
+#check SphericalCap.cappedCharge_eq_six_floor
+#print axioms SphericalCap.uncappedCharge_absolute_limit
+#print axioms SphericalCap.capConstantSix_printed
+#print axioms SphericalCap.cappedCharge_eq_six_floor
