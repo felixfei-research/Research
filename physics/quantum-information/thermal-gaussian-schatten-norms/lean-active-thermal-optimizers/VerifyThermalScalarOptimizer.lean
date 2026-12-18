@@ -1,0 +1,11 @@
+import ThermalScalarPrincipal
+
+#print axioms ThermalScalar.pure_loss_unique_thermal_mean
+#print axioms ThermalScalar.pure_amplifier_unique_thermal_mean
+#print axioms ThermalScalar.optimizers_match_at_switch
+#print axioms ThermalScalar.mixed_active_unique_base
+#print axioms ThermalScalar.active_unique_thermal_mean_open
+#print axioms ThermalScalar.active_vacuum_unique_trace_input
+#print axioms ThermalScalar.active_vacuum_unique_trace_to_infty
+#print axioms ThermalScalar.active_unique_thermal_mean_to_infty
+#print axioms ThermalScalar.phase_insensitive_active_scalar_optimizers
