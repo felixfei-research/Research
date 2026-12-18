@@ -1,0 +1,9 @@
+import MZCutoffFirstPassDraft
+
+#check MZResidue.actual_first_passage_triangle
+#check MZResidue.actual_first_passage_remainder
+#check MZResidue.observed_persistent_sharp_cutoff_obstruction
+
+#print axioms MZResidue.actual_first_passage_triangle
+#print axioms MZResidue.actual_first_passage_remainder
+#print axioms MZResidue.observed_persistent_sharp_cutoff_obstruction
