@@ -1,0 +1,6 @@
+import MultipartiteDensity24
+
+#check ChenDokovic.noFiniteDensityConjunction_ofThreeParties24
+#print axioms ChenDokovic.noFiniteDensityConjunction_ofThreeParties24
+#check ChenDokovic.noFiniteDensityConjunction_ofThreeNontrivial24
+#print axioms ChenDokovic.noFiniteDensityConjunction_ofThreeNontrivial24
