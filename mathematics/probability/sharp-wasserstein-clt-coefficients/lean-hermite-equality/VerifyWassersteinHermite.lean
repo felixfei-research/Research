@@ -1,0 +1,13 @@
+import WassersteinHermiteLiteralDraft
+
+open WassersteinHermite
+#check @standardGaussianMeasure_probability
+#print axioms standardGaussianMeasure_probability
+#check @CubicTensor.Wasserstein_PartII_Hermite_equality
+#check @CubicTensor.hermite_actual_distributional_source
+#check @CubicTensor.gaussian_optimizer_classification
+#check @CubicTensor.standard_gaussian_original_optimal_iff
+#print axioms CubicTensor.Wasserstein_PartII_Hermite_equality
+#print axioms CubicTensor.hermite_actual_distributional_source
+#print axioms CubicTensor.gaussian_optimizer_classification
+#print axioms CubicTensor.standard_gaussian_original_optimal_iff
