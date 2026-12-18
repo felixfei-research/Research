@@ -1,0 +1,8 @@
+import ThreeQubitAllCut24
+
+#check ChenDokovic.qFixedCut_every_singleton24
+#check ChenDokovic.qXState_all_fixed_cuts24
+#check ChenDokovic.noFiniteWeakPolynomialConjunction_threeQubitAllCutStrictPPT24
+#print axioms ChenDokovic.qFixedCut_every_singleton24
+#print axioms ChenDokovic.qXState_all_fixed_cuts24
+#print axioms ChenDokovic.noFiniteWeakPolynomialConjunction_threeQubitAllCutStrictPPT24
