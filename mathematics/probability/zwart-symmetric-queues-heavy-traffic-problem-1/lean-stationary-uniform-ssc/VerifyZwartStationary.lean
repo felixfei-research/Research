@@ -1,0 +1,15 @@
+import ZwartStationaryMain
+#check ZwartStationary.stationary_uniform_ssc_from_original_inputs
+#print axioms ZwartStationary.stationary_uniform_ssc_from_original_inputs
+#check ZwartStationary.stationary_queue_tight_from_kelly_hoeffding
+#print axioms ZwartStationary.stationary_queue_tight_from_kelly_hoeffding
+#check ZwartStationary.physical_residual_tail
+#print axioms ZwartStationary.physical_residual_tail
+#check ZwartStationary.event_time_count
+#print axioms ZwartStationary.event_time_count
+#check ZwartStationary.campbell_arrival_bound
+#print axioms ZwartStationary.campbell_arrival_bound
+#check ZwartStationary.original_dyadic_mass_budget
+#print axioms ZwartStationary.original_dyadic_mass_budget
+#check ZwartStationary.clipped_means
+#print axioms ZwartStationary.clipped_means
