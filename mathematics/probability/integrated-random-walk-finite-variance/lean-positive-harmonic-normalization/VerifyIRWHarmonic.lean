@@ -1,0 +1,17 @@
+import IRWPositiveLimit
+#check IRWHarmonic.killed_apply_exact
+#print axioms IRWHarmonic.killed_apply_exact
+#check IRWHarmonic.expect_defect
+#print axioms IRWHarmonic.expect_defect
+#check IRWHarmonic.actual_occupation_time_bound
+#print axioms IRWHarmonic.actual_occupation_time_bound
+#check IRWHarmonic.tail_weight_zero
+#print axioms IRWHarmonic.tail_weight_zero
+#check IRWHarmonic.KilledEstimates.defect_absolute_summable
+#print axioms IRWHarmonic.KilledEstimates.defect_absolute_summable
+#check IRWHarmonic.KilledEstimates.actual_V_harmonic
+#print axioms IRWHarmonic.KilledEstimates.actual_V_harmonic
+#check IRWHarmonic.KilledEstimates.actual_original_profile_limit
+#print axioms IRWHarmonic.KilledEstimates.actual_original_profile_limit
+#check IRWHarmonic.KilledEstimates.actual_strict_positive_normalization
+#print axioms IRWHarmonic.KilledEstimates.actual_strict_positive_normalization
