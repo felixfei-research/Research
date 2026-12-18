@@ -1,0 +1,7 @@
+# Stability of one-stage Gibbs fit exclusion in stationary cylinder neighborhoods
+
+This supplement formalizes the cylinder-neighborhood conclusion of Section 3 of [Exact Gibbs interaction fits can diverge at any prescribed rate](../proof.md). For the paper's one-stage enlarged finite-dimensional fitting space, it constructs a nonempty cylinder neighborhood in the space of stationary binary probability measures. Each probability measure in that neighborhood admits an exact optimizer, and every exact optimizer has physical quotient distance greater than twice the prescribed radius parameter from the lifted comparison interaction. The construction uses the finite block masses around a periodic-thermal limiting profile. It identifies the block masses of the finite mixture of periodic orbit laws with the original periodic Gibbs block masses.
+
+The principal theorem is `GibbsFit.Binary.actual_stationary_cylinder_neighborhood_escape` in `GibbsStationaryNeighborhood.lean`. Its statement includes the actual comparison interaction, finite fitting space and domain of stationary probability measures.
+
+With official Lean 4.24.0 and its locked dependencies—Mathlib revision `f897ebcf72cd16f89ab4577d0c826cd14afaafc7`—set `GIBBS_STAGE_DIR` to the exact one-stage proof alongside the three baseline source directories required by that proof. Set `LEAN_PACKAGES` to the prepared package checkouts and optionally `LEAN_BIN` to the compiler. Run `bash verify-neighborhood.sh` for a disposable build and axiom audit.
