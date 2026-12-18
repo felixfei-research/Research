@@ -1,0 +1,6 @@
+import BaranCone
+#check BaranCone.warped_derivative_identity
+#check BaranCone.warped_coordinate_formula
+#check BaranCone.four_points_no_affine
+#print axioms BaranCone.warped_coordinate_formula
+#print axioms BaranCone.four_points_no_affine
