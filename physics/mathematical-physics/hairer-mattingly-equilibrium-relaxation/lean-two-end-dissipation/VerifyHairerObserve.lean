@@ -1,0 +1,10 @@
+import HairerObserve
+
+#check HairerObserve.derive_actual_weighted_eq6
+#print axioms HairerObserve.derive_actual_weighted_eq6
+#check HairerObserve.uniform_two_end_observability_eq7
+#print axioms HairerObserve.uniform_two_end_observability_eq7
+#check HairerObserve.exact_scaled_energy_identity
+#print axioms HairerObserve.exact_scaled_energy_identity
+#check HairerObserve.actual_hairer_mattingly_two_end_dissipation
+#print axioms HairerObserve.actual_hairer_mattingly_two_end_dissipation
