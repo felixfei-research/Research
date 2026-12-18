@@ -1,0 +1,19 @@
+import GinibreBulkMicroscopicLaplace
+import GinibreBulkUniformOfficial
+
+#check GinibreWall.bulk_actual_wall_product_chart_measure
+#check GinibreWall.bulk_actual_Gram_kernel_printed
+#check GinibreWall.bulk_actual_finite_Laplace_series
+#check GinibreWall.bulk_actual_Fredholm_series
+#check GinibreWall.bulk_actual_ginibre_microscopic_Laplace
+
+#print axioms GinibreWall.bulk_actual_wall_product_chart_measure
+#print axioms GinibreWall.bulk_actual_Gram_kernel_printed
+#print axioms GinibreWall.bulk_actual_finite_Laplace_series
+#print axioms GinibreWall.bulk_actual_Fredholm_series
+#print axioms GinibreWall.bulk_actual_ginibre_microscopic_Laplace
+
+#check GinibreWall.bulk_actual_original_physical_kernel_uniformOn_compact
+#print axioms GinibreWall.bulk_actual_original_physical_kernel_uniformOn_compact
+#check GinibreWall.bulk_actual_original_phase_free_kernel_uniformOn_compact
+#print axioms GinibreWall.bulk_actual_original_phase_free_kernel_uniformOn_compact
