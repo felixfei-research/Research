@@ -1,0 +1,11 @@
+import HardyPhysicalExtinction
+#check HardyChaos.finite_gaussian_noise_probes
+#print axioms HardyChaos.finite_gaussian_noise_probes
+#check HardyChaos.physical_ordered_time_block_projection
+#print axioms HardyChaos.physical_ordered_time_block_projection
+#check HardyChaos.ordered_l2_noise_mixture
+#print axioms HardyChaos.ordered_l2_noise_mixture
+#check HardyChaos.hardy_physical_unit_ball_extinction
+#print axioms HardyChaos.hardy_physical_unit_ball_extinction
+#check HardyChaos.hardy_superdiffusive_ball_extinction
+#print axioms HardyChaos.hardy_superdiffusive_ball_extinction
