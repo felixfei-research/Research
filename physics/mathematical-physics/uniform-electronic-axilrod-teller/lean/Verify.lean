@@ -1,0 +1,6 @@
+import AxilrodTellerTriangle
+#check AxilrodTeller.trace_expand
+#check AxilrodTeller.signed_triangle
+#check AxilrodTeller.signed_dipole_triangle
+#check AxilrodTeller.triangle_angle_factor
+#print axioms AxilrodTeller.triangle_angle_factor
