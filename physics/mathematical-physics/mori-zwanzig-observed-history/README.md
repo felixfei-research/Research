@@ -31,3 +31,5 @@ Lean verifies the [continuous memory kernel and its exact Laplace transform](lea
 [Lean: weighted pole-preserving cutoff bounds (M.9)–(M.10)](lean-local-positive-residue/WEIGHTED-CUTOFF.md) verifies both weighted operator-norm estimates and the discounted fast-tail bound for the actual corrected cutoff, which keeps all poles. It does not give these estimates for the raw cutoff.
 
 [Lean: finite Bernstein rollout (§6.3)](lean-local-positive-residue/BERNSTEIN-ROLLOUT.md) verifies the actual finite linear model's state count and weighted all-time O(1/n) response error under the stated assumptions. It does not give a path-law approximation or noisy-data recovery.
+
+[Lean: real Bernstein realization (§6.3)](lean-local-positive-residue/REAL-BERNSTEIN-ROLLOUT.md) derives conjugate pole and residue pairing from the stated real semigroup symmetry and proves the real state count and exact trajectory agreement with the specified complex model. The weighted error estimate is verified separately.
