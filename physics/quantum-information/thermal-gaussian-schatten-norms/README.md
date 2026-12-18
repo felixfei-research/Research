@@ -7,3 +7,5 @@ For a finite product of one-mode phase-insensitive bosonic Gaussian channels wit
 The theorem concerns product channels, not coupled multimode channels. The norm proof uses the [joint relative-entropy inequality of Gao and Adesso](https://arxiv.org/html/2611.22915v1), Proposition 2, with its required strict quadratic comparison. The equality proof includes the monitored argument in the same manuscript.
 
 [Paper (PDF)](proof.pdf) · [LaTeX source](proof.tex) · [Markdown source](proof.md) · [BibTeX](citation.bib)
+
+[Lean: zero-gain thermal replacer (§7)](lean-zero-gain-replacer/) for finite exponents and diagonal thermal witnesses, including the ordered mixed case with zero first gain. This does not prove a reordering theorem or a positive-gain result.
