@@ -1,0 +1,6 @@
+import BaranFisher
+
+#check BaranFisher.Fisher_supremum_eq_baran_with_angular_BLMR
+#print axioms BaranFisher.Fisher_supremum_eq_baran_with_angular_BLMR
+#check BaranFisher.Fisher_maximum_eq_baran_with_angular_BLMR
+#print axioms BaranFisher.Fisher_maximum_eq_baran_with_angular_BLMR
