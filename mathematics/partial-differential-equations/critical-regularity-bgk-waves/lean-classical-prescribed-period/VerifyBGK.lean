@@ -1,0 +1,9 @@
+import BGKPhysicalEndpoint
+open BGKEnergyOrbit
+#print ClassicalWave
+#check dielectric_response
+#print axioms dielectric_response
+#check small_actual_oscillation
+#print axioms small_actual_oscillation
+#check flattened_Schwartz_classical_BGK
+#print axioms flattened_Schwartz_classical_BGK
