@@ -1,0 +1,7 @@
+import XYNormalized
+#check MarginalXY.normalized_cosCorrelation_eq
+#print axioms MarginalXY.normalized_cosCorrelation_eq
+#check MarginalXY.marginal_xy_normalized_lattice_torus
+#print axioms MarginalXY.marginal_xy_normalized_lattice_torus
+#check MarginalXY.marginal_xy_correlation_limit
+#print axioms MarginalXY.marginal_xy_correlation_limit
