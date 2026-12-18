@@ -1,0 +1,9 @@
+import MZCutoffPicardDraft
+
+#check MZResidue.sharp_cutoff_integrated_solution
+#check MZResidue.exact_cutoff_integrated_transform
+#check MZResidue.observed_memory_sharp_cutoff_variation
+
+#print axioms MZResidue.sharp_cutoff_integrated_solution
+#print axioms MZResidue.exact_cutoff_integrated_transform
+#print axioms MZResidue.observed_memory_sharp_cutoff_variation
