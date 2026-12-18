@@ -1,0 +1,4 @@
+import WannierSpatialLayers
+#check WannierLayers.spatial_iff_level_deletion
+#print axioms WannierLayers.spatial_iff_level_deletion
+#check WannierLayers.spatial_implies_packing
