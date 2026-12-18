@@ -1,0 +1,12 @@
+import MZFilteredP12GraphEndpointDraft
+
+#print axioms MZVectorLine.FourierL2
+#print axioms MZResidue.actual_filtered_line_bound
+#print axioms MZResidue.actual_filteredLineMap_causal
+#print axioms MZResidue.actual_laplace_generator_pair
+#print axioms MZResidue.generatorGraph_closed
+#print axioms MZResidue.actual_integrated_graph_history_transform
+#print axioms MZResidue.smooth_core_actual_graph_solution
+#print axioms MZResidue.actual_smooth_graph_history_energy
+#print axioms MZResidue.actual_causal_graph_history_all_weighted
+#print axioms MZResidue.P12_actual_graph_history_sobolev_stability
