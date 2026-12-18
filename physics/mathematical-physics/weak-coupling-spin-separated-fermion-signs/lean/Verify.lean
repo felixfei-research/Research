@@ -1,0 +1,5 @@
+import FermionSign
+#check FermionSign.pair_rigidity
+#check FermionSign.essential_constancy
+#check FermionSign.product_essential_constancy
+#print axioms FermionSign.product_essential_constancy
