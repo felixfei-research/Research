@@ -1,0 +1,5 @@
+import LyonsPublishedTransform
+#check @LyonsTransport.entireProjective_iff
+#check @LyonsTransport.published_arbitrary_competitor_transform
+#print axioms LyonsTransport.entireProjective_iff
+#print axioms LyonsTransport.published_arbitrary_competitor_transform
