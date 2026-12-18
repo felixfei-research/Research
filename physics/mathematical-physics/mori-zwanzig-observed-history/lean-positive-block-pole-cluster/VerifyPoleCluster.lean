@@ -1,0 +1,9 @@
+import PoleResiduesActual
+import PoleCompactActual
+
+#check MZPoleCluster.actual_local_pole_chart
+#check MZPoleCluster.actual_cluster_residues
+#check MZPoleCluster.actual_no_spurious_compact
+#print axioms MZPoleCluster.actual_local_pole_chart
+#print axioms MZPoleCluster.actual_cluster_residues
+#print axioms MZPoleCluster.actual_no_spurious_compact
