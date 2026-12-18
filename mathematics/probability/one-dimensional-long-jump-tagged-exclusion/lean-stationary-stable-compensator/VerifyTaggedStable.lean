@@ -1,0 +1,11 @@
+import TaggedStablePhysical
+#check TaggedStable.scaled_stable_one_sided_exponent
+#print axioms TaggedStable.scaled_stable_one_sided_exponent
+#check TaggedStable.physical_stable_integral
+#print axioms TaggedStable.physical_stable_integral
+#check TaggedStable.actual_stable_uniform_square
+#print axioms TaggedStable.actual_stable_uniform_square
+#check TaggedStable.actual_stable_compensator_levy_limit
+#print axioms TaggedStable.actual_stable_compensator_levy_limit
+#check TaggedStable.actual_stable_compensator_mean
+#print axioms TaggedStable.actual_stable_compensator_mean
