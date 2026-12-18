@@ -1,0 +1,11 @@
+import BoseWindingGap
+
+#check BoseWinding.actual_hermitian_part
+#check BoseWinding.boundary_contraction
+#check BoseWinding.actual_trace_tilt
+#check BoseWinding.finite_charged_exponential
+#check BoseWinding.actual_uniform_winding_spectral_separation
+#print axioms BoseWinding.actual_hermitian_part
+#print axioms BoseWinding.boundary_contraction
+#print axioms BoseWinding.actual_trace_tilt
+#print axioms BoseWinding.finite_charged_exponential
