@@ -1,0 +1,10 @@
+import HairerFloquetLog
+
+#check HairerFloquet.principalLog_actual_series
+#print axioms HairerFloquet.principalLog_actual_series
+#check HairerFloquet.exp_logPath_eq_affine
+#print axioms HairerFloquet.exp_logPath_eq_affine
+#check HairerFloquet.FloquetHessian_matches_average
+#print axioms HairerFloquet.FloquetHessian_matches_average
+#check HairerFloquet.physical_frozen_Floquet_Hessian
+#print axioms HairerFloquet.physical_frozen_Floquet_Hessian
