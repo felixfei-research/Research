@@ -1,0 +1,8 @@
+import MZActualWeightedDraft
+
+#check MZResidue.Weighted.observed_weighted_pole_preserving_cutoff
+#print axioms MZResidue.Weighted.observed_weighted_pole_preserving_cutoff
+#print axioms MZResidue.Weighted.corrected_family_from_actual_kernel
+#print axioms MZResidue.Weighted.weighted_cutoff_exact_bounds
+#print axioms MZResidue.Weighted.exact_weighted_discarded_tail
+#print axioms MZResidue.Weighted.pointwise_exact_contraction
