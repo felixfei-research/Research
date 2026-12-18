@@ -1,0 +1,16 @@
+import GranularObstruction
+
+#check GranularLocal.weak_collision_limit_S7
+#print axioms GranularLocal.weak_collision_limit_S7
+#check GranularLocal.actual_cooling_limit_S6
+#print axioms GranularLocal.actual_cooling_limit_S6
+#check GranularLocal.repairedTrial_moments
+#print axioms GranularLocal.repairedTrial_moments
+#check GranularLocal.shell_entropy_production_S8
+#print axioms GranularLocal.shell_entropy_production_S8
+#check GranularLocal.choose_shell_amplitude
+#print axioms GranularLocal.choose_shell_amplitude
+#check GranularLocal.localWeakLogHistory_dini
+#print axioms GranularLocal.localWeakLogHistory_dini
+#check GranularLocal.repaired_shell_positive_right_dini
+#print axioms GranularLocal.repaired_shell_positive_right_dini
