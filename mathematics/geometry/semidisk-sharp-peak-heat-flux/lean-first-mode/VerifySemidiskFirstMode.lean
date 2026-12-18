@@ -1,0 +1,13 @@
+import SemidiskMidpoint
+
+#check SemidiskModel.actual_semidisk_first_mode_attainment
+#check SemidiskModel.actual_mode_in_dirichlet_form_closure
+#check SemidiskModel.midpoint_peak_positive_length
+#print axioms SemidiskModel.actual_semidisk_first_mode_attainment
+#print axioms SemidiskModel.actual_mode_in_dirichlet_form_closure
+#print axioms SemidiskModel.midpoint_peak_positive_length
+#print axioms SemidiskModel.rayleigh_first_root
+#print axioms SemidiskModel.weak_mode
+#print axioms SemidiskModel.model_pointwise_helmholtz
+#print axioms SemidiskModel.norm_model_exact
+#print axioms SemidiskModel.exists_first_positive_j1_zero
