@@ -1,0 +1,13 @@
+import RobinThinMain
+#check RobinThin.thinCutCube_convex
+#print axioms RobinThin.thinCutCube_convex
+#check RobinThin.robin_weighted_ground_identity
+#print axioms RobinThin.robin_weighted_ground_identity
+#check RobinThin.actual_agmon_barrier_mass
+#print axioms RobinThin.actual_agmon_barrier_mass
+#check RobinThin.thin_domain_agmon_gap
+#print axioms RobinThin.thin_domain_agmon_gap
+#check RobinThin.normalized_thin_domain_exact_diameter
+#print axioms RobinThin.normalized_thin_domain_exact_diameter
+#check RobinThin.fixed_diameter_thin_robin_exponential_collapse
+#print axioms RobinThin.fixed_diameter_thin_robin_exponential_collapse
