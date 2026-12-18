@@ -1,0 +1,14 @@
+import MZBernsteinObservedDraft
+
+#check MZResidue.Bernstein.observed_finite_bernstein_rollout
+#print axioms MZResidue.Bernstein.observed_finite_bernstein_rollout
+#print axioms MZResidue.Bernstein.same_model_bernstein_rollout
+#print axioms MZResidue.Bernstein.actual_matrix_model_ode
+#print axioms MZResidue.Bernstein.actual_ordered_variation_from_ode
+#print axioms MZResidue.Bernstein.bernstein_weighted_L1_error
+#print axioms MZResidue.Bernstein.exact_bernstein_error
+#print axioms MZResidue.Bernstein.log_scale_second_derivative
+#print axioms MZResidue.Bernstein.actual_chain_forced_output
+#print axioms MZResidue.FiniteAuxiliary.exact_finite_bernstein_model
+#print axioms MZResidue.FiniteAuxiliary.bernstein_state_finrank
+#print axioms MZResidue.FiniteAuxiliary.exact_pole_kernel
