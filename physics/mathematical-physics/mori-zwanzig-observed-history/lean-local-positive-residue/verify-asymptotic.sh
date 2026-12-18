@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
+[[ "$(lean --short-version)" == '4.24.0' ]]
+[[ "$(lean --githash)" == '797c613eb9b6d4ec95db23e3e00af9ac6657f24b' ]]
+[[ -n "${LEAN_PATH:-}" ]] || { echo "Run under lake env with the pinned Mathlib build" >&2; exit 2; }
+check_inputs() {
+sha256sum -c <<'SUMS'
+17dde9f524e7254fe9313af590d759f7dde5024469764b20e143c60fbbf963a4  MZResidueAngular.lean
+618a3ccb58f8a8fcf9e957e012ce23ec480d6a3afff929443fa56d40c2b70c78  MZResidueLaplace.lean
+aa84e436e22de34d65fc3b735be9f5ffec96d2dc6775b778a5e57940403ebdbf  MZResidueLocal.lean
+1e23f77644061e33ed0ec09881665fc1de44f5cc38ab7b8941dad80928b6e4f8  MZResidueMeromorphic.lean
+db23b1693b6e43e8425c0c89a2dbff73f3ff00537463cd458bfa9b9237f58fd3  MZResidueObserved.lean
+2f6adf500833f12150ee7392e330815db131164f005e131c5c3dcb8dcbfb3cf1  MZResidueRange.lean
+baa395d3d553536e4633f91d767dd25d16f4c7164c54e51ce9e67c56d151d670  MZResidueSemigroup.lean
+0a501c1fdc4acdbd5243b3c3a9df393bd73e62bd3fb331b764352cff40cba96f  MZStripGlobal.lean
+d6e36b67543dea5f30e34621298ebd690afa2536435c4840e01cbf33f88b6bc2  MZStripLaplace.lean
+4e0939390bbf6aecdfe577cd118cee497bad5470303f00dbe013d4b0b2d53b21  MZStripObserved.lean
+9a6b40ae830d5c89cf5347d023ea4dce51201697c4093fdb5755f6c645f8d6d1  Verify.lean
+0e28e4df77041d0882ed74181217f3149f6479d83da5797d571db65968d7e3ce  VerifyStrip.lean
+d6b1cb61cad13b7c6708a9572d2d7b23c75498e740f8225055f639b9b304d148  lake-manifest.json
+42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434  lean-toolchain
+c1b64cfcb7ec0d548094d01a4cc0657d93cb2dbae4415c6c03d96b3ffb0d166d  MZStripSubtract.lean
+fe6c03bff3066f0df6eef93ee266af94fc4c409729f585c6b15d58504267d2df  VerifyRemainder.lean
+ad911045dd3e7dcc87560cf01ed6f1b9283d3d89cf227ee600eb941e7ce7f17f  MZStripAsymptoticDraft.lean
+210943544e02148ecb35d94c341e1208b49f4167037b5f0b1eff8c6c7ca820ec  VerifyAsymptotic.lean
+SUMS
+python3 - <<'PY'
+import json, subprocess
+for p in json.load(open("lake-manifest.json"))["packages"]:
+    d = ".lake/packages/" + p["name"]
+    assert subprocess.check_output(["git", "-C", d, "rev-parse", "HEAD"], text=True).strip() == p["rev"]
+    assert not subprocess.check_output(["git", "-C", d, "status", "--porcelain", "--untracked-files=no"], text=True).strip()
+PY
+}
+check_inputs
+out="$(mktemp -d)"
+trap 'rm -rf -- "$out"' EXIT
+export LEAN_PATH="$out:$LEAN_PATH"
+for module in MZResidueAngular MZResidueLaplace MZResidueMeromorphic MZResidueRange MZResidueSemigroup MZResidueLocal MZResidueObserved; do
+  lean -j1 -s65536 -o "$out/$module.olean" "$module.lean"
+done
+lean -j1 -s65536 Verify.lean
+for module in MZStripLaplace MZStripGlobal MZStripObserved; do
+  lean -j1 -s65536 -o "$out/$module.olean" "$module.lean"
+done
+lean -j1 -s65536 VerifyStrip.lean
+lean -j1 -s65536 -o "$out/MZStripSubtract.olean" MZStripSubtract.lean
+lean -j1 -s65536 VerifyRemainder.lean
+lean -j1 -s65536 -o "$out/MZStripAsymptoticDraft.olean" MZStripAsymptoticDraft.lean
+lean -j1 -s65536 VerifyAsymptotic.lean
+check_inputs
