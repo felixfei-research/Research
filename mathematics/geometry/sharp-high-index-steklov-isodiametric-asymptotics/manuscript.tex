@@ -1,0 +1,316 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\sech}{sech}
+\DeclareMathOperator{\csch}{csch}
+
+\title{Sharp high-index Steklov isodiametric asymptotics for planar convex domains}
+\author{Felix Dongting Fei}
+\date{19 December 2026}
+\renewcommand{\datename}{\textit{Manuscript date}:}
+\hypersetup{
+  pdftitle={Sharp high-index Steklov isodiametric asymptotics for planar convex domains},
+  pdfauthor={Felix Dongting Fei},
+  pdfsubject={Sharp high-index Steklov eigenvalue asymptotics and width rigidity for planar convex domains},
+  pdfkeywords={Steklov eigenvalues, convex domains, diameter, spectral asymptotics, width rigidity}
+}
+\subjclass[2020]{35P15, 49Q10, 35J05}
+\keywords{Steklov eigenvalues, convex domains, diameter, spectral asymptotics}
+
+\begin{document}
+\begin{abstract}
+For planar convex domains the maximal diameter-normalized \(k\)-th Steklov
+eigenvalue is \((\pi/\alpha+o(1))k\), where
+\(\alpha\tanh\alpha=1\). After scaling to unit diameter, every
+asymptotically optimal sequence collapses to a diameter segment.
+Away from its endpoints, the cross-sectional width is
+asymptotic to \(2\alpha/(\pi k)\) times the diameter. The constant comes
+from the interaction of the even and odd modes of a strip when its width
+and the spectral wavelength are comparable.
+\end{abstract}
+\maketitle
+
+\section{The extremal problem}
+Let \(K\) be a planar convex body with nonempty interior. Write
+\(\sigma_k(K)\) for the Steklov eigenvalues of its interior, counted with
+multiplicity and indexed by \(\sigma_0=0\). Thus the weak problem is
+\[
+ \int_K \nabla u\cdot\nabla v=\sigma\int_{\partial K}uv
+ \qquad(v\in H^1(K)).
+\]
+Al Sayed, Bogosel, Henrot, and Nacry proved that
+\(\sup_K\diam(K)\sigma_k(K)\) is attained for each \(k\)
+\cite[Theorem~2.1]{ABHN}. Their computations suggested that the maximizing
+domains tend to a segment as \(k\to\infty\); see \cite[Remark~4.1]{ABHN}.
+The following result determines the limiting optimum and the scale of
+this collapse.
+
+\begin{theorem}\label{thm:main}
+Let \(\alpha>0\) be determined by \(\alpha\tanh\alpha=1\). Then
+\begin{equation}\label{eq:main}
+ \lim_{k\to\infty}\frac{1}{k}\sup_K\diam(K)\sigma_k(K)
+ =\frac{\pi}{\alpha}=2.61869516\ldots .
+\end{equation}
+Suppose that \(\diam(K_k)=1\) and \(\sigma_k(K_k)/k\to\pi/\alpha\).
+After placing any diameter of each \(K_k\) at \([0,1]\times\{0\}\),
+the bodies converge to that segment in Hausdorff distance.
+If \(w_k(x)\) denotes their vertical section length, then
+\begin{equation}\label{eq:width}
+ k w_k(x)\longrightarrow \frac{2\alpha}{\pi}
+ \text{ locally uniformly on }(0,1),\qquad
+ k\max w_k,\ k|K_k|\longrightarrow\frac{2\alpha}{\pi}.
+\end{equation}
+\end{theorem}
+
+A fixed-domain Weyl law does not control the joint limit in
+Theorem~\ref{thm:main}. In the planar multiplicity-counted spectrum its
+coefficient is \(\pi/P(K)\), where \(P(K)=|\partial K|\)
+\cite[Theorem~1.1 and Equation~(1.2)]{KLP}. The known general linear
+diameter bounds \cite[Theorem~1.2]{GuWan} do not specify the sharp
+asymptotic constant. Henrot and Michetti \cite[Section~3]{HM} study
+thinning at fixed eigenvalue index, rather than the joint limit here.
+Our argument uses both a uniform one-sided estimate for nondegenerate
+convex limits and a two-sided strip count for collapsing domains.
+
+\section{A strip counting inequality}
+For \(\lambda>0\), put
+\[
+ N_K(\lambda)=\#\{j\geq 0:\sigma_j(K)<\lambda\},\qquad
+ Q_{K,\lambda}(u)=\int_K|\nabla u|^2-\lambda\int_{\partial K}|u|^2.
+\]
+The count is the maximal dimension of a subspace on which \(Q_{K,\lambda}\)
+is strictly negative off zero. Indeed, the harmonic extension of a trace
+is orthogonal in energy to its zero-trace remainder; the harmonic
+component diagonalizes in the Steklov basis. In particular
+\(N_K(\sigma_k(K))\leq k\), and \(N_K(\lambda)>k\) implies
+\(\sigma_k(K)<\lambda\).
+Cutting across an interior interface and dropping continuity gives an
+upper bound by the sum of negative indices, with no boundary mass on the
+cut. Prescribing zero trace on the cut instead gives a lower bound,
+because one can extend the resulting test functions by zero.
+
+For the strip \(I\times(-h,h)\) measure both horizontal sides. If
+the vertical ends are Dirichlet, use longitudinal sine frequencies
+\(q_m=m\pi/|I|\), \(m\geq1\); for Neumann ends use cosines with \(m\geq0\).
+In each frequency the transverse even and odd energy-minimizing
+functions are proportional to \(\cosh(q_my)\) and \(\sinh(q_my)\).
+The quotients are \(q_m\tanh(q_mh)\) and \(q_m\coth(q_mh)\).
+At \(m=0\) they are \(0\) and \(1/h\), from constant and linear functions.
+These are all modes relevant to the negative index: the longitudinal
+Fourier expansion diagonalizes both forms, and at fixed boundary
+values the transverse energy minimizer leaves a zero-trace remainder
+of nonnegative energy.
+
+For \(s>0\), let \(X(s)>0\) solve \(X\tanh X=s\). Set \(Y(s)=0\) for
+\(s\leq1\); for \(s>1\) let \(Y(s)>0\) solve \(Y\coth Y=s\).
+The positive branches are strictly increasing in the frequency,
+so the two integer counts for the Dirichlet-end strip give
+\begin{equation}\label{eq:count}
+ N^D_{I,h}(t)\geq \frac{t|I|}{\pi}G(th)-2,\qquad
+ G(s)=\frac{X(s)+Y(s)}{s}.
+\end{equation}
+
+\begin{lemma}\label{lem:scalar}
+The function \(G\) has unique minimum \(G(1)=\alpha\).
+It tends to \(+\infty\) at zero and to \(2\) at infinity.
+\end{lemma}
+
+\begin{proof}
+For \(s\leq1\), \(G(s)=\coth X(s)\geq\coth\alpha=\alpha\),
+with equality only at \(1\). For \(s>1\),
+\(Y(s)\geq s-1\), since \(y\coth y=y+2y/(e^{2y}-1)\leq y+1\).
+Also \(1<\alpha<5/4\), as \(e^{5/2}>9\).
+For \(s\geq4/3\) we have \(G(s)\geq1+(s-1)/s\geq5/4\).
+For \(1<s<4/3\),
+\[
+ -\frac{d}{ds}\coth X(s)
+ =\frac{\csch^2 X(s)}{\tanh X(s)+X(s)\sech^2 X(s)}
+ \leq\alpha(\alpha^2-1)<\frac{45}{64}<\frac34.
+\]
+The decrease in the even contribution from \(\alpha\) is less than
+\(3(s-1)/4\), whereas the odd contribution is at least \((s-1)/s\).
+The end limits follow from the small- and large-argument limits of
+the hyperbolic functions.
+\end{proof}
+
+\section{An attaining sequence}
+Take \(R_k=(0,1)\times(-h_k,h_k)\), where \(h_k=\alpha/(\pi k)\).
+Cut off a square of side \(2h_k\) at each end, and drop continuity at
+the cuts. For fixed \(s\in(0,1)\), put \(t_k=s/h_k\). Rescaling the
+end squares to side \(2\) bounds each negative index by that of
+the full square Steklov form at parameter \(1\); in particular these
+indices are bounded independently of \(k\).
+The middle rectangle has Neumann ends and no odd mode below \(t_k\).
+The even count is at most \(1+(1-4h_k)X(s)/(\pi h_k)\).
+Thus \(N_{R_k}(t_k)\leq kX(s)/\alpha+O(1)<k\) for large \(k\), and
+\(\sigma_k(R_k)\geq t_k\). Since \(\diam(R_k)\to1\), taking \(k\to\infty\)
+and then \(s\uparrow1\) proves the lower bound in \eqref{eq:main}.
+
+\section{Nondegenerate convex limits}
+\begin{lemma}\label{lem:nondegenerate}
+If convex bodies \(K_i\) converge in Hausdorff distance to a convex
+body \(K\) with nonempty interior and \(k_i\to\infty\), then
+\[
+ \limsup_i\frac{\sigma_{k_i}(K_i)}{k_i}\leq\frac{\pi}{P(K)}.
+\]
+\end{lemma}
+\begin{proof}
+Fix a small \(\eta>0\).
+Choose finitely many disjoint compact arcs on \(\partial K\) covering
+at least \(P(K)-\eta\) total length. Each is inside a slightly longer
+arc which, in suitably rotated coordinates, is an upper graph
+of slope at most \(\eta\) in absolute value. Indeed, the lifted
+tangent angle of a convex Jordan curve is nondecreasing with total
+turn \(2\pi\). Divide its range into intervals of width less than
+\(\arctan\eta\), with cut angles having zero arclength preimages,
+and trim the corresponding arclength intervals slightly at their ends.
+After rotation the longitudinal projection is strictly monotone and
+the supporting outward normal has positive vertical component,
+so the arc lies on the upper graph. The fixed projection intervals
+\(I_\nu\) have total length \(L\geq(P(K)-\eta)/\sqrt{1+\eta^2}\).
+
+The upper and lower graphs of \(K_i\) converge uniformly on compact
+subintervals of the interior of each projection. To see this, put an
+origin where \(rB\subset K\) and write \(d_i=d_H(K_i,K)\); the support
+functions give \((1-d_i/r)K\subset K_i\subset(1+d_i/r)K\).
+The corresponding graph bounds converge uniformly on the interior
+compact intervals. Because the fixed intervals \(I_\nu\) are inside
+the longer charts, right and left secants at a fixed small distance
+give a slope bound \(2\eta\) for the upper graphs \(f_i\) there.
+Vertical thickness is bounded away from zero on these intervals
+for all large \(i\). The compact arcs are mutually separated.
+Consequently the inward vertical collars
+\((x,z)\mapsto(x,f_i(x)-z)\), with \(x\in I_\nu\) and \(0<z<b\),
+are disjoint and lie in \(K_i\) for a sufficiently small fixed \(b>0\).
+
+The collar map multiplies the flat Dirichlet energy by at most
+\(A_\eta=1+O(\eta)\), from its shear matrix, and its boundary mass
+along \(z=0\) is at least the flat mass. The flat strip with
+Dirichlet ends and bottom has quotients \(q_m\coth(q_m b)\leq q_m+1/b\)
+on its top. Selecting modes with \(q_m+1/b<\lambda/A_\eta\) and using
+their full spans gives \(N_{K_i}(\lambda)\geq\lambda L/(\pi A_\eta)-C_\eta\),
+with \(C_\eta\) independent of large \(i\) and \(\lambda\).
+For \(B>\pi A_\eta/L\), set \(\lambda=Bk_i\); the count exceeds \(k_i\)
+for large \(i\). Letting \(\eta\downarrow0\) proves the lemma.
+\end{proof}
+
+Normalize diameters to one and fix the endpoints at \((0,0),(1,0)\).
+All bodies then belong to the intersection of the two endpoint unit
+disks and contain the diameter segment. They are Hausdorff sequentially
+compact, for instance by equicontinuity of their support functions.
+A nondegenerate limit has perimeter at least two, from its two boundary
+paths joining the endpoints. Thus its coefficient is at most
+\(\pi/2<\pi/\alpha\) by Lemma~\ref{lem:nondegenerate}.
+It cannot occur on an asymptotically optimal sequence, independently
+of the sharp upper bound to follow.
+
+\section{The collapsing regime}
+In diameter coordinates write the upper and lower graphs as \(f\geq0\)
+and \(g\leq0\), and put \(w=f-g\), \(c=(f+g)/2\), \(H=\max w\).
+Both graphs vanish at the endpoints by the diameter constraint.
+By concavity of \(f\) and \(-g\), for \(x\in[\varepsilon,1-\varepsilon]\),
+\begin{equation}\label{eq:geometry}
+ w(x)\geq\varepsilon H,\qquad
+ |f'(x)|,|g'(x)|\leq H/\varepsilon\quad\text{a.e.}
+\end{equation}
+The first estimate compares \(w\) with the chords from a maximum
+point to the endpoints, and the second uses the endpoint secants.
+Convergence to the segment is equivalent to \(H\to0\).
+
+Fix \(0<\varepsilon<1/2\), and partition \([\varepsilon,1-\varepsilon]\)
+into \(M\) intervals of length at most \(\delta\), with sample points
+\(x_I\in I\). Set \(h_I=w(x_I)/2\) and map the flat cell
+\(I\times(-h_I,h_I)\) by
+\[
+ F_I(x,y)=(x,c(x)+a(x)y),\qquad a(x)=w(x)/(2h_I).
+\]
+Estimate \eqref{eq:geometry} gives \(|a-1|\leq2\delta/\varepsilon^2\)
+and \(|c'+a'y|\leq2H/\varepsilon\).
+Thus on a collapsing sequence, for any \(A>1\), first take the
+partition sufficiently fine and then take the bodies sufficiently
+far along the sequence. The matrix \(DF_I\) is close enough to the
+identity that \(|\det DF_I|\|DF_I^{-1}\|^2\leq A\).
+The map multiplies Dirichlet energy by at most \(A\) and does not
+decrease the horizontal-side mass, since graph arclength is at least
+\(dx\). Dirichlet-end test spaces extend by zero over the vertical cuts.
+Summing the local bounds \eqref{eq:count}, at threshold \(\lambda/A\)
+before mapping, gives
+\begin{equation}\label{eq:maincount}
+ N_K(\lambda)\geq
+ \frac{\lambda}{\pi A}\sum_I |I|\,
+     G\!\left(\frac{\lambda w(x_I)}{2A}\right)-2M
+ \geq\frac{\alpha\lambda(1-2\varepsilon)}{\pi A}-2M .
+\end{equation}
+Here the sum of dimensions is valid for full local spans because the
+comparisons hold for every test function and the cells have disjoint
+interiors and boundary traces.
+
+If \(\lambda=Bk_i\) with \(B>\pi A/(\alpha(1-2\varepsilon))\),
+the count on a collapsing sequence exceeds \(k_i\) for large \(i\).
+Let \(A\downarrow1\), then \(\varepsilon\downarrow0\), to get the
+upper bound \(\pi/\alpha\) on every collapsing subsequence. Every
+normalized sequence has a Hausdorff convergent subsequence, with
+limit either the segment or a nondegenerate convex body. Together
+with Lemma~\ref{lem:nondegenerate} and the rectangles, this proves
+\eqref{eq:main}.
+
+\section{Width rigidity}
+Take \(\lambda_k=\sigma_k(K_k)\) along any asymptotically optimal
+sequence. It collapses, and \(N_{K_k}(\lambda_k)\leq k\).
+In \eqref{eq:maincount}, if \(kH_k\to0\) along a subsequence,
+all the arguments of \(G\) tend to zero, which is impossible by
+Lemma~\ref{lem:scalar}. If instead \(kH_k\to\infty\),
+\eqref{eq:geometry} makes all arguments tend to infinity, and
+\eqref{eq:maincount} would give
+\(1\geq 2(1-2\varepsilon)/(\alpha A)\).
+Small \(\varepsilon\) and \(A\) close to one rule this out.
+Thus \(kH_k\) is bounded above and away from zero.
+
+Estimate \eqref{eq:geometry} makes \(k w_k\) uniformly bounded,
+locally equi-Lipschitz and locally bounded away from zero.
+On a further subsequence it converges locally uniformly to a positive
+continuous function \(W\) in \((0,1)\). Divide \eqref{eq:maincount}
+at \(\lambda_k\) by \(k\) and take this subsequential limit for each
+fixed partition. With fixed \(\varepsilon,A\), arbitrarily fine
+partitions are permitted, so Riemann convergence gives
+\[
+ 1\geq \frac1{\alpha A}\int_\varepsilon^{1-\varepsilon}
+          G\!\left(\frac{\pi W(x)}{2\alpha A}\right)\,dx .
+\]
+First let \(A\downarrow1\) and then enlarge the interval to \((0,1)\).
+By Lemma~\ref{lem:scalar} the integrand is everywhere at least
+\(\alpha\), with equality only when \(\pi W(x)/(2\alpha)=1\).
+Continuity forces this equality throughout \((0,1)\).
+The limit is the same for every subsequence.
+Bounded \(kH_k\) gives the area limit by dominated convergence.
+If a maximum occurs outside \([\varepsilon,1-\varepsilon]\),
+concavity gives \(w_k(\varepsilon)\geq(1-\varepsilon)H_k\) or
+\(w_k(1-\varepsilon)\geq(1-\varepsilon)H_k\); otherwise local uniform
+convergence captures the maximum.
+Letting \(\varepsilon\downarrow0\) proves \eqref{eq:width}.
+
+\begin{thebibliography}{9}
+\bibitem{ABHN}
+A. Al Sayed, B. Bogosel, A. Henrot, and F. Nacry,
+\textit{Maximization of the Steklov eigenvalues with a diameter constraint},
+SIAM J. Math. Anal. \textbf{53} (2021), 710--729.
+\href{https://doi.org/10.1137/20M1335042}{doi:10.1137/20M1335042}.
+\bibitem{GuWan}
+P. Gu and Y. Wan,
+\textit{Isodiametric-type upper bounds for Steklov eigenvalues},
+\href{https://arxiv.org/abs/2608.30807v2}{arXiv:2608.30807v2} (2026).
+\bibitem{HM}
+A. Henrot and M. Michetti,
+\textit{A comparison between Neumann and Steklov eigenvalues},
+J. Spectr. Theory \textbf{12} (2022), 1405--1442.
+\href{https://arxiv.org/abs/2107.10075}{arXiv:2107.10075}.
+\bibitem{KLP}
+M. Karpukhin, J. Lagac\'e, and I. Polterovich,
+\textit{Weyl's law for the Steklov problem on surfaces with rough boundary},
+Arch. Ration. Mech. Anal. \textbf{247} (2023), article 77.
+\href{https://doi.org/10.1007/s00205-023-01912-6}{doi:10.1007/s00205-023-01912-6}.
+\end{thebibliography}
+\end{document}
