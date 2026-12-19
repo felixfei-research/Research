@@ -1,0 +1,516 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\dd}{\mathop{}\!d}
+\newcommand{\Dom}{\mathcal{D}}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\texttt{#1}}}
+\allowdisplaybreaks[1]
+
+\title[Sharp fractional Brownian persistence]{Sharp persistence for fractional Brownian\\ motion with Hurst index above one half}
+\author{Felix Dongting Fei}
+\date{19 December 2026 (manuscript date)}
+\subjclass[2020]{Primary 60G18; Secondary 60G15, 60J35}
+\keywords{Fractional Brownian motion, persistence, Lamperti transform,
+Ornstein--Uhlenbeck process, killed semigroup}
+\hypersetup{pdftitle={Sharp persistence for fractional Brownian motion with Hurst index above one half},pdfauthor={Felix Dongting Fei}}
+
+\begin{document}
+
+\begin{abstract}
+For \(1/2<H<1\), the probability that fractional Brownian motion
+stays at or below one on \([0,T]\) is asymptotic to
+\(C_H T^{-(1-H)}\), where \(0<C_H<\infty\).
+In logarithmic time, an exact Gaussian Markov representation of the
+Lamperti transform combines all slow components into two coordinates.
+The killed transition operator on the latent state is Hilbert--Schmidt
+and has a strictly positive kernel at a sufficiently large fixed time.
+A translation of one slow coordinate removes the moving boundary
+while retaining the full initial survival event. The simple dominant
+eigenvalue gives the equivalent and, for each fixed \(H\), a power
+remainder.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and statement}
+
+Let \(B_H\) be fractional Brownian motion starting at zero, normalized by
+\[
+  \E(B_H(t)-B_H(s))^2=|t-s|^{2H}.
+\]
+For the continuous-time survival probability
+\[
+  p_H(T)=\Prob\big(B_H(t)\le 1\text{ for all }0\le t\le T\big),
+\]
+the exponent \(1-H\) is known. The distribution of the maximum was
+studied by Sinai \cite{Sinai}, and Molchan \cite{Molchan} proved
+\(\log p_H(T)/\log T\to -(1-H)\). In the positively correlated range
+\(1/2<H<1\), Aurzada, Guillotin-Plantard and P\`ene
+\cite[Theorem~12]{AGP} obtained an upper bound of order \(T^{-(1-H)}\)
+and a lower bound with a logarithmic loss. M\"onch
+\cite[Theorem~B]{Monch} proved the sharp equivalent in the rough range
+\(0<H<1/2\). At \(H=1/2\) the reflection principle gives the equivalent
+\(\sqrt{2/\pi}\,T^{-1/2}\). We address the remaining range \(1/2<H<1\).
+
+\begin{theorem}\label{thm:main}
+For every fixed \(H\in(1/2,1)\) there exists \(C_H\in(0,\infty)\) such that
+\[
+   p_H(T)\sim C_H T^{-(1-H)} \qquad (T\to\infty).
+\]
+Equivalently,
+\(\Prob(\max_{0\le t\le1}B_H(t)\le x)
+ \sim C_H x^{(1-H)/H}\) as \(x\downarrow0\).
+\end{theorem}
+
+The proof uses a positive killed operator on an auxiliary Markov state.
+Baxevani and Podg\'orski \cite[Theorems~2 and~3]{BP} decomposed the
+Lamperti transform in the range \(H>1/2\) into differences of dependent
+Ornstein--Uhlenbeck processes and aggregated slow terms for a truncated
+approximation. Here all fast coordinates are kept, but the full exact
+state needs only two slow coordinates. This makes the stationary
+endpoint law have a square-integrable density relative to the product
+of its marginals at large times. We then verify strict positivity of
+the continuously killed kernel by isolating a Brownian direction that
+does not change either endpoint.
+
+The connection between persistence and a dominant eigenvalue of a
+killed Markov operator is classical; see Aurzada, Mukherjee and
+Zeitouni \cite{AMZ} for a spectral treatment of persistence at discrete
+times. In the present setting, the Markov state is infinite-dimensional,
+the wall is enforced throughout each interval, and the initial
+distribution must retain survival of the original process on
+\([0,1]\). The exact initial shift that makes this possible is given in
+Section~\ref{sec:init}. Section~\ref{sec:rate} separately proves a
+power remainder at each fixed \(H\); no uniform rate or closed form
+for \(C_H\) is asserted.
+
+\section{An exact Markov state with two slow coordinates}
+\label{sec:lift}
+
+Fix \(1/2<H<1\), put \(a=1-H\), and let \(\lambda_n=n-H\) for \(n\ge2\).
+The covariance of the stationary Lamperti transform
+\(e^{-Ht}B_H(e^t)\), as a function of \(t\ge0\), is
+\begin{align}
+ R_H(t)
+ &=\tfrac12\big(e^{-Ht}+e^{Ht}[1-(1-e^{-t})^{2H}]\big) \notag\\
+ &=\tfrac12e^{-Ht}+He^{-at}
+         -\sum_{n\ge2} d_n e^{-\lambda_n t},
+ \qquad d_n=\tfrac12(-1)^n\binom{2H}{n}>0 .
+ \label{eq:covariance}
+\end{align}
+The covariance is even. The binomial coefficients give
+\(d_n=O(n^{-1-2H})\), for example by the gamma-ratio formula, so
+\(L=\sum_{n\ge2}d_n\lambda_n<\infty\).
+Since \(R_H(t)=\cosh(Ht)-\tfrac12(2\sinh(t/2))^{2H}\) on \(t\ge0\),
+its right derivative at zero is zero. Absolute summability of the
+differentiated series in \eqref{eq:covariance} shows
+\begin{equation}\label{eq:L}
+       L=H/2+Ha.
+\end{equation}
+
+Set \(w_H=H/(2L)\), \(w_a=Ha/L\), so \(w_H+w_a=1\). For
+\(\rho\in\{H,a\}\) and \(n\ge2\), let \(W_{\rho n}\) be mutually
+independent two-sided standard Brownian motions. Let \(Z_{\rho n}\)
+be the stationary unit-variance Ornstein--Uhlenbeck process driven
+by \(W_{\rho n}\), with equation
+\[
+ \dd Z_{\rho n}(t)=-\lambda_n Z_{\rho n}(t)\,\dd t
+                         +\sqrt{2\lambda_n}\,\dd W_{\rho n}(t).
+\]
+Define \(b_{\rho n}=\big(w_\rho d_n(\lambda_n^2-\rho^2)\big)^{1/2}\)
+and the two aggregate coordinates
+\begin{align}
+ S_{\rho n}(t)&=b_{\rho n}\int_{-\infty}^t
+                           e^{-\rho(t-u)} Z_{\rho n}(u)\,\dd u,\notag\\
+ S_\rho(t)&=\sum_{n\ge2} S_{\rho n}(t),&
+ X(t)&=S_H(t)+S_a(t).
+ \label{eq:aggregate}
+\end{align}
+The latent state consists of \(S_H,S_a\) and all \(Z_{\rho n}\);
+the summands \(S_{\rho n}\) are not separately retained.
+
+\begin{lemma}\label{lem:lift}
+The sums in \eqref{eq:aggregate} converge in \(L^2\) at each time and
+have continuous versions. The continuous Gaussian process \(X\) has
+covariance \(R_H\). The latent state is stationary Markov, with its
+conditional future path law determined by the latent state at the
+conditioning time.
+\end{lemma}
+
+\begin{proof}
+For \(S_{\rho n}\) the causal Brownian convolution kernel, at lag \(u\ge0\),
+is
+\[
+ \frac{b_{\rho n}\sqrt{2\lambda_n}}{\lambda_n-\rho}
+                 \big(e^{-\rho u}-e^{-\lambda_n u}\big).
+\]
+The covariance at lag \(t\) follows by integrating two such kernels:
+\begin{equation}\label{eq:pair-cov}
+ \E[S_{\rho n}(t)S_{\rho n}(0)]
+ = \frac{b_{\rho n}^2}{\lambda_n^2-\rho^2}
+       \left(\frac{\lambda_n}{\rho}e^{-\rho |t|}
+                            -e^{-\lambda_n|t|}\right).
+\end{equation}
+The variance is \(b_{\rho n}^2/[\rho(\rho+\lambda_n)]\), summable by
+\eqref{eq:L}. Independence gives \(L^2\) convergence. The increment
+variance of \(S_\rho\) is at most \(2w_\rho L|t|\) at lag \(t\):
+in \eqref{eq:pair-cov}, subtract the covariance at \(t\) from the
+variance at zero and discard the subtracted nonnegative term from
+\(1-e^{-\lambda_n|t|}\). Gaussian moments and the Kolmogorov continuity
+criterion give continuous versions. Summing \eqref{eq:pair-cov} using
+\(w_H L/H=1/2\) and \(w_a L/a=H\) gives
+\eqref{eq:covariance} at all lags. Thus \(t^H X(\log t)\), \(t>0\), has
+the law of \(B_H\) as a continuous path on \((0,\infty)\) and the same
+continuous extension to zero.
+
+For stationarity and the Markov property we use an integrated
+representation; no pointwise sum of the driving terms
+\(\sum_n b_{\rho n}Z_{\rho n}\) is assumed. For any \(s\ge0\) each
+\(Z_{\rho n}(t+s)\) is \(e^{-\lambda_n s}Z_{\rho n}(t)\) plus an
+independent fresh Gaussian innovation, and \eqref{eq:aggregate} gives
+\begin{equation}\label{eq:mild}
+ S_\rho(t+s)=e^{-\rho s}S_\rho(t)
+       +\sum_{n\ge2} b_{\rho n}
+                 \int_0^s e^{-\rho(s-u)}Z_{\rho n}(t+u)\,\dd u .
+\end{equation}
+This equality holds in \(L^2\) by summing the differences of stationary
+slow variables. Substitution of the fast evolution gives the initial-state
+coefficient in the \(n\)-th term as
+\(\displaystyle b_{\rho n}(e^{-\rho s}-e^{-\lambda_n s})/(\lambda_n-\rho)\).
+It is square-summable over \(n\), since
+\begin{equation}\label{eq:sq-coeff}
+ \sum_{n\ge2}\frac{b_{\rho n}^2}{(\lambda_n-\rho)^2}
+   = w_\rho\sum_{n\ge2} d_n\,\frac{\lambda_n+\rho}{\lambda_n-\rho}<\infty .
+\end{equation}
+The fresh-innovation sum is also \(L^2\), by subtraction in
+\eqref{eq:mild}. The future Brownian increments are independent of the
+whole driving past. These expressions therefore give the Markov property
+for finite-dimensional conditional future laws. The path version follows
+by taking a countable dense set of times and using coordinatewise
+continuity. Stationarity follows from the two-sided stationary
+construction.
+\end{proof}
+
+\section{Compactness and positivity after killing}
+\label{sec:compact}
+
+We first put the state in coordinates with independent standard normal
+marginals at each fixed time. Set
+\begin{equation}\label{eq:whiten-fields}
+ \kappa_{\rho n}=\frac{b_{\rho n}}{\rho+\lambda_n},\qquad
+ \sigma_\rho^2=\sum_{n\ge2}
+       \frac{b_{\rho n}^2\lambda_n}{\rho(\rho+\lambda_n)^2}.
+\end{equation}
+The \(\kappa_{\rho n}\) are square-summable, and
+\(0<\sigma_\rho^2<\infty\) by \eqref{eq:L}. Directly from
+\eqref{eq:aggregate}, the covariance of \(S_\rho(t)\) with
+\(Z_{\rho n}(t)\) is \(\kappa_{\rho n}\).
+Its variance minus \(\sum_n\kappa_{\rho n}^2\) is \(\sigma_\rho^2\).
+Consequently
+\[
+ U_\rho(t)=\sigma_\rho^{-1}
+       \left(S_\rho(t)-\sum_{n\ge2}\kappa_{\rho n}Z_{\rho n}(t)\right)
+\]
+is, at each time, a standard normal independent of the fast coordinates.
+The series converges in \(L^2\) and almost surely at fixed times.
+Let \(Y(t)\) be the state in coordinates
+\((U_\rho(t),Z_{\rho n}(t):\rho\in\{H,a\},n\ge2)\), let \(\mu\) denote its
+invariant product Gaussian law, and let \(\ell\) be the linear observation
+on this state for which \(X(t)=\ell(Y(t))\). It is defined \(\mu\)-almost
+surely by the square-summable coefficient series. In particular
+\(\ell\) is standard normal under \(\mu\).
+
+\begin{lemma}\label{lem:two-time}
+For every sufficiently large fixed \(s\), the joint law of
+\((Y(0),Y(s))\) has a strictly positive density in
+\(L^2(\mu\otimes\mu)\).
+\end{lemma}
+
+\begin{proof}
+At elapsed time \(s\) the fast conditional mean is diagonal with
+coefficients \(e^{-\lambda_n s}\). Using \eqref{eq:mild}, the conditional
+mean of \(U_\rho(s)\) is
+\begin{multline}\label{eq:whiten-mean}
+ e^{-\rho s}U_\rho(0)\\
+ {}+\frac{1}{\sigma_\rho}\sum_{n\ge2}
+    \left(\kappa_{\rho n}+\frac{b_{\rho n}}{\lambda_n-\rho}\right)
+       (e^{-\rho s}-e^{-\lambda_n s})Z_{\rho n}(0).
+\end{multline}
+These rows give the cross-correlation operator on the Hilbert space of
+coordinate coefficients, up to transpose. The fast diagonal is
+Hilbert--Schmidt for \(s>0\) since \(\lambda_n=n-H\); there are only two
+additional square-summable rows by \eqref{eq:sq-coeff}. Its norm tends
+to zero as \(s\to\infty\), because the fast diagonal tends to zero in
+norm and each additional row has norm \(O(e^{-\rho s})\).
+
+At a fixed sufficiently large \(s\), take singular-vector coordinates
+for the cross-correlation. The two endpoint laws now decompose together
+into independent standard-normal pairs with correlations \(r_j\), where
+\(\sup_j r_j<1\) and \(\sum_j r_j^2<\infty\), with independent
+coordinates on the null spaces. Orthogonal changes of the coefficient
+bases preserve the product Gaussian laws. The transformed coordinates
+generate the same completed sigma fields, by the \(L^2\) expansions in
+the inverse bases. The sample state is not assumed to belong to
+\(\ell^2\).
+
+For a correlated pair the density relative to two independent standard
+normals is
+\[
+ m_r(x,y)=(1-r^2)^{-1/2}
+     \exp\!\left(\frac{2rxy-r^2(x^2+y^2)}{2(1-r^2)}\right).
+\]
+A Gaussian integral gives \(\|m_r\|_2^2=(1-r^2)^{-1}\).
+The finite products are therefore a likelihood-ratio martingale bounded
+in \(L^2\), since \(\prod_j(1-r_j^2)^{-1}<\infty\).
+Its limit is the joint density by the finite-coordinate marginals.
+Under the independent reference law, the logarithms of the pair
+densities have mean \(O(r_j^2)\) and variance \(O(r_j^2)\); this follows
+from the displayed quadratic expression and \(\sup_j r_j<1\).
+The sum of their means is absolutely convergent, and the independent
+centered sum converges almost surely. Thus the limiting density
+is strictly positive almost everywhere.
+\end{proof}
+
+Let \(\Dom=\{y:\ell(y)<0\}\). For \(s>0\), on \(L^2(\Dom,\mu)\) set
+\begin{equation}\label{eq:killed}
+ K_s f(y)=\E\big[f(Y(s));\ X(u)\le0\text{ for all } 0\le u\le s
+                                    \mid Y(0)=y\big],
+\end{equation}
+where \(f\) is extended by zero off \(\Dom\). The event is defined using
+the continuous observation, equivalently on a dense countable set
+together with the endpoints. The boundary \(\ell=0\) is \(\mu\)-null,
+so it has zero probability at deterministic cut times under the
+stationary state and no effect in \eqref{eq:killed}. Lemma~\ref{lem:lift}
+and this convention give the semigroup property \(K_{s+t}=K_sK_t\),
+with \(K_0=I\). Each \(K_s\) is an \(L^2\) contraction, by conditional
+Cauchy--Schwarz and stationarity of the unkilled state.
+
+\begin{lemma}\label{lem:killed}
+At some \(s_0>0\), the operator \(K_{s_0}\) is Hilbert--Schmidt and
+its kernel is strictly positive \(\mu\otimes\mu\)-almost everywhere on
+\(\Dom\times\Dom\).
+\end{lemma}
+
+\begin{proof}
+Choose \(s_0\) from Lemma~\ref{lem:two-time}. The killed joint endpoint
+measure is dominated by its unkilled counterpart, so its
+\(\mu\otimes\mu\) density is in \(L^2\). To prove its positivity, fix
+\(s=s_0\) and one fast mode in one subsystem, of rate \(\lambda\) and
+with coefficient \(b>0\) in the slow coordinate of rate \(\rho\).
+Choose a smooth \(g\) positive on \((0,s)\), with \(g=g'=0\) at the
+endpoints. A deterministic change of this one input by a path \(h\)
+with \(h(0)=0\) and
+\[
+ z_*(u)=-\frac{g'(u)+\rho g(u)}{b},\qquad
+ h'(u)=\frac{z_*'(u)+\lambda z_*(u)}{\sqrt{2\lambda}}
+\]
+changes the fast coordinate by \(z_*\) and the slow coordinate by
+\(-g\). In fact these functions solve the two linear equations for
+the deterministic perturbation from zero initial displacement.
+Both changes vanish at time \(s\), and the initial state and all other
+coordinates are unchanged.
+
+Let \(\xi\) be the stochastic integral of \(h'/\|h'\|_2\) against this
+one future Brownian input on \([0,s]\). Removing its component
+\(\xi h/\|h'\|_2\) leaves a Gaussian residual independent of the
+standard normal \(\xi\). The residual, the other future inputs, and
+the initial state determine the endpoint pair, since the extracted
+component has zero effect at both endpoints. They also determine
+the continuous residual observation \(X^\perp\), and
+\[
+        X(u)=X^\perp(u)-\xi\, g(u)/\|h'\|_2 .
+\]
+When both endpoints are in \(\Dom\), the residual observation is
+negative near both endpoints by continuity. On a remaining compact
+interior interval \(g\) has a strictly positive minimum. Consequently
+all sufficiently large positive \(\xi\) give survival, with strictly
+positive conditional probability. Conditioning again on the
+endpoint pair proves that the survival probability given the pair
+is strictly positive for almost every pair in \(\Dom\times\Dom\)
+under the unkilled joint law. That law is equivalent to
+\(\mu\otimes\mu\) by Lemma~\ref{lem:two-time}, which gives the claimed
+strict positivity of the killed kernel.
+\end{proof}
+
+\section{The dominant mode on the logarithmic clock}
+\label{sec:spectral}
+
+Write \(K=K_{s_0}\) for the operator in Lemma~\ref{lem:killed}.
+Jentzsch's theorem for positive compact kernel operators gives a simple dominant
+eigenvalue. We give the details relevant to the time asymptotic.
+First, its spectral radius \(r\) is positive. If \(k(x,y)\) denotes
+the kernel, there are \(\epsilon>0\) and
+\(A\subset\Dom\), \(\mu(A)>3\mu(\Dom)/4\), such that for each
+\(x\in A\) the set \(\{y\in\Dom:k(x,y)\le\epsilon\}\) has measure
+less than \(\mu(\Dom)/4\). This follows from almost-everywhere
+positivity and dominated convergence. Thus
+\(K\1_A\ge(\epsilon\mu(\Dom)/2)\1_A\), which implies \(r>0\) by
+iteration and the spectral radius formula. The compact
+Krein--Rutman theorem gives nonnegative eigenfunctions for \(K\) and
+\(K^*\) at \(r\); strict positivity of their kernels makes the
+eigenfunctions \(\psi,\psi^*\) strictly positive.
+
+For a complex eigenfunction \(f\) at \(|\lambda|=r\) we have
+\(K|f|\ge r|f|\). Pairing with \(\psi^*\) forces equality. Equality
+in the triangle inequality against the strictly positive kernel makes
+\(f\) of constant complex phase on its nonzero set. Hence
+\(\lambda=r\). Two real positive eigenfunctions at \(r\), normalized
+to pair equally with \(\psi^*\), must coincide: otherwise their
+difference is a sign-changing eigenfunction. A Jordan chain is
+impossible, because an equation of the form
+\((K-rI)v=\psi\) contradicts pairing with \(\psi^*\).
+This proves algebraic simplicity and the strict gap in modulus
+by compactness. Normalize \(\pair{\psi^*}{\psi}=1\) and denote
+the resulting spectral projection by
+\(\Pi f=\pair{\psi^*}{f}\psi\).
+
+The commutation of \(K_s\) with \(K\) gives \(K_s\psi=c(s)\psi\).
+For \(0\le s\le s_0\), the scalar is positive since
+\(K_{s_0-s}K_s\psi=r\psi\); the semigroup gives positivity for all
+\(s\). Also \(c(s)\le1\) by contractivity, so the positive multiplicative
+function \(c(s)\) is nonincreasing. Rational approximation now gives
+\(c(s)=e^{-\vartheta s}\), where
+\(\vartheta=-s_0^{-1}\log r\). The left eigenfunction has the same
+factor, by pairing. At integer multiples of \(s_0\),
+\(r^{-m}K^m\to\Pi\) in norm by the gap. Writing \(s=ms_0+u\) with
+\(0\le u<s_0\), we have \(\|K_u\|\le1\) and
+\(K_u\Pi=e^{-\vartheta u}\Pi\). It follows that
+\begin{equation}\label{eq:clock}
+ e^{\vartheta s}\pair{F}{K_s G}
+ \longrightarrow \pair{F}{\psi}\pair{\psi^*}{G},
+ \qquad F,G\in L^2(\Dom,\mu).
+\end{equation}
+No assertion of self-adjointness of \(K_s\) is needed.
+
+\section{The moving boundary and the original initial history}
+\label{sec:init}
+
+For \(T\ge1\), set \(s=\log T\). Using the inverse Lamperti transform
+from Lemma~\ref{lem:lift}, the event defining \(p_H(T)\) is equivalent to
+\(X(u)\le e^{-Hu}\) for all \(u\le s\). Let
+\[
+ E_{\rm early}=\{X(u)\le e^{-Hu}\text{ for every }u\le0\}.
+\]
+This is the survival event on the whole original interval \([0,1]\),
+including the endpoint at \(1\) and the automatic value \(B_H(0)=0\).
+Its probability is positive, for example by Molchan's large-time
+lower bound and monotonicity in the horizon. Put
+\[
+ g_0(y)=\Prob(E_{\rm early}\mid Y(0)=y).
+\]
+This is a weight in \([0,1]\), vanishing almost everywhere on
+\(\{\ell(y)>1\}\). The future driving increments are independent of
+the whole past driving sigma field. Thus, in conditioning on the
+unshifted latent state, \(g_0\) carries the entire early event.
+
+For the evolution from time zero onward, shift the initial
+\(S_H(0)\) down by one, and leave every other unwhitened coordinate
+and every future innovation unchanged. Formula \eqref{eq:mild} then
+subtracts exactly \(e^{-Hu}\) from \(X(u)\) for \(u\ge0\).
+In the whitened state this is translation of the single
+\(U_H\) coordinate by \(-d\), where \(d=1/\sigma_H\).
+If \(e_H\) denotes the unit shift in that coordinate, the translated
+initial measure has density
+\begin{equation}\label{eq:initial-density}
+    g_1(y)=g_0(y+d e_H)\exp\big(-d\,U_H(y)-d^2/2\big)
+\end{equation}
+relative to \(\mu\), by the one-dimensional Gaussian translation
+formula. In particular \(g_1\in L^2(\mu)\), is nonnegative and
+nonzero, and is supported on \(\Dom\) up to its \(\mu\)-null boundary.
+There is no shift of the past event; it is evaluated at the original
+state in \eqref{eq:initial-density}.
+
+The future survival calculation is therefore exactly
+\begin{equation}\label{eq:p-transfer}
+       p_H(T)=\pair{g_1}{K_{\log T}\1_{\Dom}} .
+\end{equation}
+By \eqref{eq:clock},
+\(p_H(T)\sim C_H T^{-\vartheta}\), where
+\(C_H=\pair{g_1}{\psi}\pair{\psi^*}{\1_{\Dom}}\) is positive and finite.
+Molchan's exponent \cite{Molchan} identifies \(\vartheta=1-H\).
+If the logarithmic result is taken with strict inequalities,
+comparison to the barriers \(1\) and \(1+\eta\) gives the same
+exponent in our non-strict convention by self-similarity.
+This proves Theorem~\ref{thm:main}.
+
+\clearpage
+\section{A power remainder at fixed Hurst index}
+\label{sec:rate}
+
+\begin{proposition}\label{prop:rate}
+For each fixed \(H\in(1/2,1)\) there exists \(\eta_H>0\) such that
+\[
+ p_H(T)=C_H T^{-(1-H)}
+       +O_H\big(T^{-(1-H)-\eta_H}\big) .
+\]
+No explicit or uniform value of \(\eta_H\) is supplied.
+\end{proposition}
+
+\begin{proof}
+Take \(r_*\in(0,r)\) larger than the spectral radius of \(K-r\Pi\).
+The spectral radius formula gives
+\(\|K^m-r^m\Pi\|=O(r_*^m)\). For \(s=ms_0+u\) with \(0\le u<s_0\),
+apply \(K_u\), use its contraction bound and
+\(K_u\Pi=e^{-\vartheta u}\Pi\), and obtain
+\[
+ K_s=e^{-\vartheta s}\Pi+O\big(e^{-(\vartheta+\eta_H)s}\big),
+ \qquad \eta_H=s_0^{-1}\log(r/r_*)>0
+\]
+in operator norm. Pairing with the fixed functions in
+\eqref{eq:p-transfer} proves the proposition.
+\end{proof}
+
+\begin{thebibliography}{6}
+\raggedright
+
+\bibitem{AGP}
+F.~Aurzada, N.~Guillotin-Plantard, and F.~P\`ene,
+\emph{Persistence probabilities for stationary increment processes},
+Stochastic Process.\ Appl.\ \textbf{128} (2018), 1750--1771.
+\doi{10.1016/j.spa.2017.07.016}.
+
+\bibitem{AMZ}
+F.~Aurzada, S.~Mukherjee, and O.~Zeitouni,
+\emph{Persistence exponents in Markov chains},
+Ann.\ Inst.\ Henri Poincar\'e Probab.\ Stat.\ \textbf{57} (2021),
+1411--1441. \doi{10.1214/20-AIHP1114}.
+
+\bibitem{BP}
+A.~Baxevani and K.~Podg\'orski,
+\emph{Series decomposition of fractional Brownian motion and its Lamperti
+transform},
+Acta Phys.\ Polon.\ B \textbf{40} (2009), 1395--1435.
+\href{https://www.actaphys.uj.edu.pl/fulltext?series=Reg&vol=40&page=1395}{Journal PDF}.
+
+\bibitem{Molchan}
+G.~M.~Molchan,
+\emph{Maximum of a fractional Brownian motion: probabilities of small values},
+Comm.\ Math.\ Phys.\ \textbf{205} (1999), 97--111.
+\doi{10.1007/s002200050669}.
+
+\bibitem{Monch}
+C.~M\"onch,
+\emph{Local structure at the maximum and sharp persistence asymptotics of
+rough fractional Brownian motion},
+\href{https://arxiv.org/abs/2607.21374v2}{arXiv:2607.21374v2}, 2026.
+
+\bibitem{Sinai}
+Ya.~G.~Sinai,
+\emph{Distribution of the maximum of a fractional Brownian motion},
+Russian Math.\ Surveys \textbf{52} (1997), 359--378.
+\doi{10.1070/RM1997v052n02ABEH001781}.
+
+\end{thebibliography}
+
+\end{document}
