@@ -1,0 +1,15 @@
+import QuantumDotActualChart
+#check QuantumDotC2.conformal_exhaustion_c2_scalar_inequality
+#print axioms QuantumDotC2.conformal_exhaustion_c2_scalar_inequality
+#check QuantumDotC2.actual_c2_scalar_faber_krahn
+#print axioms QuantumDotC2.actual_c2_scalar_faber_krahn
+#check QuantumDotC2.actual_chart_dilation_derivative
+#print axioms QuantumDotC2.actual_chart_dilation_derivative
+#check QuantumDotC2.conformal_weight_uniform
+#print axioms QuantumDotC2.conformal_weight_uniform
+#check QuantumDotC2.matched_radius_tendsto
+#print axioms QuantumDotC2.matched_radius_tendsto
+#check QuantumDotC2.graph_bottom_same_trial_infimum
+#print axioms QuantumDotC2.graph_bottom_same_trial_infimum
+#check QuantumDotC2.weighted_bottom_tendsto
+#print axioms QuantumDotC2.weighted_bottom_tendsto
