@@ -35,6 +35,7 @@
 
 #### Probability and stochastic analysis
 
+- [Sharp tail asymptotics and the conditional path law for Brownian wedge occupation](../mathematics/probability/brownian-wedge-occupation/) · December 19, 2026
 - [Unscaled cell limits and exact clock constants for high-level Sierpiński gaskets](../mathematics/probability/chk-unscaled-gasket-cell-limit-clock/) · December 17, 2026
 - [Expected signatures determine stopped Brownian signature laws](../mathematics/probability/lyons-ni-stopped-brownian-signature-determinacy/) · December 17, 2026
 - [Sharp moment blowup for the critical stochastic wave equation](../mathematics/probability/critical-stochastic-wave-moment-blowup/) · December 17, 2026
