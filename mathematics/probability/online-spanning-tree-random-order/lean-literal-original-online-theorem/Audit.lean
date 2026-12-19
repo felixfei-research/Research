@@ -1,0 +1,58 @@
+import AABLiteralOriginalOnlineTheorem
+
+#check AABFluid.actual_poisson_random_order_shared_online_limit
+#print axioms AABFluid.actual_poisson_random_order_shared_online_limit
+
+#check AABFluid.genuine_poisson_online_original_limit
+#print axioms AABFluid.genuine_poisson_online_original_limit
+
+#check AABFluid.genuine_poisson_lower_value_comparison
+#print axioms AABFluid.genuine_poisson_lower_value_comparison
+
+#check AABFluid.genuine_poisson_upper_value_comparison
+#print axioms AABFluid.genuine_poisson_upper_value_comparison
+
+#check AABFluid.horizonScaledRule_admissible_and_spend
+#print axioms AABFluid.horizonScaledRule_admissible_and_spend
+
+#check AABFluid.independent_seed_preserves_poisson_unrestricted_value
+#print axioms AABFluid.independent_seed_preserves_poisson_unrestricted_value
+
+#check AABFluid.poissonOnlineControl_rational_enclosure
+#print axioms AABFluid.poissonOnlineControl_rational_enclosure
+
+#check AABFluid.poissonOriginalBracketWidth_tendsto_zero
+#print axioms AABFluid.poissonOriginalBracketWidth_tendsto_zero
+
+#check AABFluid.raw_clock_and_seeded_poisson_shared_limit
+#print axioms AABFluid.raw_clock_and_seeded_poisson_shared_limit
+
+#check AABFluid.genuinePoissonUnrestrictedValue_unit_le_four
+#print axioms AABFluid.genuinePoissonUnrestrictedValue_unit_le_four
+
+#check AABRank.rank_sorted_joint
+#print axioms AABRank.rank_sorted_joint
+
+#check AABRank.decode_law
+#print axioms AABRank.decode_law
+
+#check AABRank.rank_value_eq_raw
+#print axioms AABRank.rank_value_eq_raw
+
+#check AABRank.independent_seed_preserves_rank_value
+#print axioms AABRank.independent_seed_preserves_rank_value
+
+#check AABFluid.literal_rank_and_seeded_poisson_shared_limit
+#print axioms AABFluid.literal_rank_and_seeded_poisson_shared_limit
+
+#check AABFluid.literal_seeded_poisson_value_at_most_four
+#print axioms AABFluid.literal_seeded_poisson_value_at_most_four
+
+#check AABFluid.literal_original_online_theorem
+#print axioms AABFluid.literal_original_online_theorem
+
+#check AABFluid.literal_original_online_theorem_independent_seeds
+#print axioms AABFluid.literal_original_online_theorem_independent_seeds
+
+#check AABFluid.literal_online_rational_enclosure
+#print axioms AABFluid.literal_online_rational_enclosure
