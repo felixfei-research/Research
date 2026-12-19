@@ -1,0 +1,7 @@
+import LifshitzActualSpatialPoisson
+#check LifshitzEnergy.actual_equation21_single_mode
+#print axioms LifshitzEnergy.actual_equation21_single_mode
+#check LifshitzEnergy.true_state_barycentre_and_maximum
+#print axioms LifshitzEnergy.true_state_barycentre_and_maximum
+#check LifshitzEnergy.actual_lifshitz_partV_spatial_poisson
+#print axioms LifshitzEnergy.actual_lifshitz_partV_spatial_poisson
