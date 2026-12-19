@@ -1,0 +1,8 @@
+import MZUnrestrictedDatumActual
+
+#check MZFeedbackUnrestricted.actual_closed_observation_single_datum_criterion
+#print axioms MZFeedbackUnrestricted.actual_closed_observation_single_datum_criterion
+#print axioms MZFeedbackUnrestricted.closedFeedbackFamily.resolvent_identity
+#print axioms MZFeedbackUnrestricted.closedFeedbackFamily.initial_resolvent_identity
+#print axioms MZFeedbackUnrestricted.closedFeedbackFamily.tendsto_scaled_resolvent
+#print axioms MZFeedbackUnrestricted.closedFeedbackFamily.primitive_commutes
