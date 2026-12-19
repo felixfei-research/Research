@@ -1,0 +1,11 @@
+import GinibreEdgeCriticalTailLaw
+
+#print axioms GinibreWall.edgeCritical_mode_equation
+#print axioms GinibreWall.edgeCritical_mode_right_energy
+#print axioms GinibreWall.edgeCritical_translationStar_duhamel
+#print axioms GinibreWall.edgeCritical_eval_defect_sq
+#print axioms GinibreWall.edgeCritical_integrated_eval_defect
+#print axioms GinibreWall.edgeKernel_diag_critical
+#print axioms GinibreWall.edgeCritical_error_times_gaussian_small
+#print axioms GinibreWall.edgeCritical_strip_actual_noescape
+#print axioms GinibreWall.edgeCritical_actual_ginibre_marked_Airy_strip_Laplace
