@@ -1,0 +1,38 @@
+#!/bin/sh
+set -eu
+here=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
+: "${MATHLIB_ROOT:?Set MATHLIB_ROOT to the pinned prepared checkout}"
+: "${BOSE_PROVIDER_ROOT:?Set BOSE_PROVIDER_ROOT to the physical paper directory at the pinned public commit}"
+need_mathlib=$(cat "$here/mathlib-revision")
+[ "$(git -C "$MATHLIB_ROOT" rev-parse HEAD)" = "$need_mathlib" ]
+git -C "$MATHLIB_ROOT" diff --quiet HEAD -- .
+toolchain=$(cat "$here/lean-toolchain")
+lean=$(ELAN_TOOLCHAIN="$toolchain" elan which lean)
+[ "$("$lean" --githash)" = '797c613eb9b6d4ec95db23e3e00af9ac6657f24b' ]
+packages=${LEAN_PACKAGES_DIR:-"$MATHLIB_ROOT/.lake/packages"}
+[ -d "$packages" ]
+work=$(mktemp -d "${TMPDIR:-/tmp}/bose-pressure.XXXXXX")
+trap 'rm -rf "$work"' EXIT HUP INT TERM
+export LEAN_PATH="$work:$MATHLIB_ROOT/.lake/build/lib/lean:$(find "$packages" -type d -path '*/build/lib/lean' | paste -sd: -)"
+tab=$(printf '\t')
+while IFS="$tab" read -r d rel flat sha; do
+  if [ "$d" = '.' ]; then file="$here/$rel"; else file="$BOSE_PROVIDER_ROOT/$d/$rel"; fi
+  [ "$(git hash-object -- "$file")" = "$sha" ]
+  cp -- "$file" "$work/$flat"
+  (cd "$work" && "$lean" -j1 -o "${flat%.lean}.olean" "$flat")
+done < "$here/MODULES.tsv"
+cp -- "$here/AuditPressure.lean" "$work/"
+(cd "$work" && "$lean" -j1 AuditPressure.lean) > "$work/audit.log" 2>&1 || {
+  cat "$work/audit.log"
+  exit 1
+}
+cat "$work/audit.log"
+python3 - "$work/audit.log" <<'PY'
+import re, sys
+s=open(sys.argv[1]).read()
+expected=set(["actual_cycle_history_partition_uncut","actual_open_history_partition_uncut","actual_signed_charged_history_partition","actual_endpoint_memLp","actual_bose_charged_sector_powers","actual_sector_Perron_overlap","actual_bose_uniform_winding","actual_bose_open_pressure","actual_bose_cyclic_perron_ratio","actual_bose_common_pressure"])
+rows=re.findall(r"'BoseTransfer\.(\w+)' depends on axioms:\s*\[([^\]]*)\]", s)
+assert len(rows)==len(expected) and {name for name,_ in rows}==expected
+for name, text in rows:
+    assert set(re.split(r"\s*,\s*", text.strip())) <= {"propext","Classical.choice","Quot.sound"}, name
+PY

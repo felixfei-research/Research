@@ -1,0 +1,9 @@
+# Lean: common open and cyclic Bose–Hubbard pressure
+
+This source companion verifies the common thermodynamic-pressure formula in the [manuscript](https://github.com/felixfei-research/Research/blob/338d528f166cc6bca91eb287eab470e293e80211/physics/statistical-mechanics/bose-hubbard-chain-all-temperatures/proof.md). For the literal open and cyclic occupation-cutoff Gibbs matrices with β, U, J > 0 and real μ, the two limiting pressures are β⁻¹ log r₀. The normalized cyclic partition coefficient is one. The main endpoints are `BoseTransfer.actual_bose_common_pressure` and `BoseTransfer.actual_bose_cyclic_perron_ratio`.
+
+The proof derives all open, cyclic, and signed charged finite-volume history identities, the cutoff suprema, the real integral operator, the actual charged endpoint L² bounds, the charge restrictions, and the strict Perron overlaps. It uses the earlier finite trace-comparison interface, the physical finite-volume heat-limit input (including the open trace estimates specified in `BoseWinding.OpenTraceData`), and explicit generic interfaces for Jentzsch–Perron, the compact orthogonal-block power limit, and the Hilbert–Schmidt cyclic trace and trace-duality theorems. The winding estimate is applied to the actual charged and uncharged powers, not supplied as a hypothesis. This does not verify analyticity, the limiting Gibbs states, or exponential clustering.
+
+## Replay
+
+Use Lean 4.24.0 and the listed Mathlib revision with compiled dependencies. Set `MATHLIB_ROOT`, optionally `LEAN_PACKAGES_DIR`, and `BOSE_PROVIDER_ROOT` to the physical paper directory at the linked public commit. Run `./verify`. The build verifies each input Git blob, reuses the exact public source dependencies, and compiles the modules in a disposable directory. This author checkpoint still awaits independent full replay.

@@ -1,0 +1,22 @@
+import BoseActualCyclicPressure
+
+#check @BoseTransfer.actual_cycle_history_partition_uncut
+#print axioms BoseTransfer.actual_cycle_history_partition_uncut
+#check @BoseTransfer.actual_open_history_partition_uncut
+#print axioms BoseTransfer.actual_open_history_partition_uncut
+#check @BoseTransfer.actual_signed_charged_history_partition
+#print axioms BoseTransfer.actual_signed_charged_history_partition
+#check @BoseTransfer.actual_endpoint_memLp
+#print axioms BoseTransfer.actual_endpoint_memLp
+#check @BoseTransfer.actual_bose_charged_sector_powers
+#print axioms BoseTransfer.actual_bose_charged_sector_powers
+#check @BoseTransfer.actual_sector_Perron_overlap
+#print axioms BoseTransfer.actual_sector_Perron_overlap
+#check @BoseTransfer.actual_bose_uniform_winding
+#print axioms BoseTransfer.actual_bose_uniform_winding
+#check @BoseTransfer.actual_bose_open_pressure
+#print axioms BoseTransfer.actual_bose_open_pressure
+#check @BoseTransfer.actual_bose_cyclic_perron_ratio
+#print axioms BoseTransfer.actual_bose_cyclic_perron_ratio
+#check @BoseTransfer.actual_bose_common_pressure
+#print axioms BoseTransfer.actual_bose_common_pressure
