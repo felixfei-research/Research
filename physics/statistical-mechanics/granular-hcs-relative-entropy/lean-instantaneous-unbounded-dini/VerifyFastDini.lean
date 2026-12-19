@@ -1,0 +1,12 @@
+import GranularFastWeakPhysical
+
+#check GranularLocal.actual_instantaneous_granular_unbounded_dini
+#print axioms GranularLocal.actual_instantaneous_granular_unbounded_dini
+#check GranularLocal.euler_log_drift_identification
+#print axioms GranularLocal.euler_log_drift_identification
+#check GranularLocal.fast_cooling_diverges
+#print axioms GranularLocal.fast_cooling_diverges
+#check GranularLocal.fast_entropy_limit
+#print axioms GranularLocal.fast_entropy_limit
+#check GranularLocal.fastMass_rpow
+#print axioms GranularLocal.fastMass_rpow

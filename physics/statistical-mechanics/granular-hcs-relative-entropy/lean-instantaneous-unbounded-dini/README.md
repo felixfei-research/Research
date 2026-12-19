@@ -1,0 +1,13 @@
+# Arbitrarily large initial entropy increase in instantaneous granular cooling
+
+Formalization of [Part I §§4–5, Eqs. (6)–(13)](https://github.com/felixfei-research/Research/blob/870eb3ef182a747452d5429ae52d64ff3022fded/physics/statistical-mechanics/granular-hcs-relative-entropy/proof.md#4-the-sparse-fast-shell) (proof blob `1bce530ddb63258cb3de9b14fc17c61953d4e4b1`).
+
+For every restitution coefficient in ((0,1)), every positive entropy tolerance and every positive slope threshold, the theorem derives a smooth strictly positive radial initial law with mass one, mean zero and energy (3/2). Its entropy relative to the reference is below the tolerance, and for all sufficiently small positive normalized times its entropy difference quotient exceeds the given slope threshold. The initial law equals the reference outside a compact ball.
+
+The proof uses the physical weak hard-sphere collision pairing and cubic cooling normalization. It constructs the fast shell at radii ((j+1)^2) with mass (R^{-5/2}), solves the two moment repairs exactly, proves weighted (L^1_2) and entropy convergence to a compact seed, and separates the bounded direct collision term from the diverging physical cooling rate. The scaled compact-shell integration by parts gives the required uniform shell-score estimate. The Euler log-test identity is derived by differentiating the actual log ratio and using compact divergence; the entropy step uses convex support and the actual fixed-test weak evolution, not an entropy chain rule.
+
+Inputs are the named stationary positive radial HCS and its two-sided tail/seed data, the ordinary compact divergence and scaled-shell integration-by-parts identities, the physical finite angular surface measure for the original kernel, and the weak Cauchy history (its fixed-test rate is explicitly required to be continuous at the origin, with actual equation and entropy integrability). These represent the prior stationary/weak Cauchy theory and compact inputs of the manuscript; the formalization does not construct the general Boltzmann flow. It is not Part II's small third-moment perturbation or Part III's constant anti-drift equation.
+
+Main statement: `GranularLocal.actual_instantaneous_granular_unbounded_dini`.
+
+Run `MATHLIB_ROOT=/path/to/mathlib LEAN_BIN=/path/to/lean ./verify` with the pinned Lean and prepared Mathlib package builds. `LEAN_PACKAGES_DIR` selects that existing cache when it is not in the Mathlib checkout. The verifier checks exact pinned source files in the adjacent `lean-repaired-shell-dini` and `lean-third-moment-local-failure` directories; `GRANULAR_SHELL_REFERENCE_DIR` and `GRANULAR_THIRD_REFERENCE_DIR` can override those paths.
