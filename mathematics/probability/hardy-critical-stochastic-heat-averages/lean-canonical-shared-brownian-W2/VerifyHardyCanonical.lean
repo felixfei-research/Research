@@ -1,0 +1,8 @@
+import HardyCanonicalJoin
+
+#check HardyCanonical.same_path_physical_short_time_w2
+#print axioms HardyCanonical.same_path_physical_short_time_w2
+#check HardyCanonical.actual_higher_order_isometries_sum
+#print axioms HardyCanonical.actual_higher_order_isometries_sum
+#check HardyCanonical.firstMean_actual_real_heat_average
+#print axioms HardyCanonical.firstMean_actual_real_heat_average
