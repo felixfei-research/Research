@@ -1,0 +1,12 @@
+import LLLEigenspaceFinal
+
+#check LLLCharge.centered_theta_is_perice_full_basis
+#print axioms LLLCharge.centered_theta_is_perice_full_basis
+#check LLLCharge.actual_spatial_fourier_chart
+#print axioms LLLCharge.actual_spatial_fourier_chart
+#check LLLCharge.actual_fermion_sector_in_perice_complete_basis
+#print axioms LLLCharge.actual_fermion_sector_in_perice_complete_basis
+#check LLLCharge.actual_entire_sector_ground_eq
+#print axioms LLLCharge.actual_entire_sector_ground_eq
+#check LLLCharge.literal_square_torus_filling_one_all_spin_activation
+#print axioms LLLCharge.literal_square_torus_filling_one_all_spin_activation
