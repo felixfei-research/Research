@@ -1,0 +1,9 @@
+import GinibreEdgeMaxAiryInput
+
+#print axioms GinibreWall.edgeOfficial_void_eq
+#print axioms GinibreWall.edgeNoPoint_clip
+#print axioms GinibreWall.edge_marked_void_fubini
+#print axioms GinibreWall.edge_marked_void_box
+#print axioms GinibreWall.edgeActualMaxCDF_void
+#print axioms GinibreWall.classicalUnmarkedAiryFredholmCDF_of_countingLaw
+#print axioms GinibreWall.edgeActual_ginibre_max_cdf_tracy_widom
