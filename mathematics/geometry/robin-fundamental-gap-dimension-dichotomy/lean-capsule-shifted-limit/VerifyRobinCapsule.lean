@@ -1,0 +1,23 @@
+import RobinCapsulePhysical
+
+#check RobinCapsule.strip_chart_jacobian
+#check RobinCapsule.physical_lift_normalized_strip_mass
+#check RobinCapsule.effective_parameter_smaller
+#check RobinCapsule.actual_capsule_fixed_diameter
+#check RobinCapsule.transverse_scaled_first_mode_limit
+#check RobinCapsule.exact_cap_parts_coercive
+#check RobinCapsule.projected_interval_lower_with_error
+#check RobinCapsule.lifted_profile_energy_error_zero
+#check RobinCapsule.original_capsule_equation_one_thickness_filter
+#check RobinCapsule.original_thin_capsule_strict_interval_reversal
+
+#print axioms RobinCapsule.strip_chart_jacobian
+#print axioms RobinCapsule.physical_lift_normalized_strip_mass
+#print axioms RobinCapsule.effective_parameter_smaller
+#print axioms RobinCapsule.actual_capsule_fixed_diameter
+#print axioms RobinCapsule.transverse_scaled_first_mode_limit
+#print axioms RobinCapsule.exact_cap_parts_coercive
+#print axioms RobinCapsule.projected_interval_lower_with_error
+#print axioms RobinCapsule.lifted_profile_energy_error_zero
+#print axioms RobinCapsule.original_capsule_equation_one_thickness_filter
+#print axioms RobinCapsule.original_thin_capsule_strict_interval_reversal
