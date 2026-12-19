@@ -1,0 +1,11 @@
+# General spatial sparse cuts and the restricted integer coboundary
+
+This verifies the two directions between (H.13) and the spatial sparse-cut predicate in §6.6 of [Critical Wannier localization at full density and sparse topological obstructions](https://github.com/felixfei-research/Research/blob/21c140bb7785656b1252affa685c35d8079e2d15/physics/mathematical-physics/critical-wannier-localization/proof.md#66-from-the-restricted-determinant-to-sparse-cuts) (manuscript blob `92dff0f3e848ef0ac00eb65b62b95d7d37e46438`).
+
+The main theorem `WannierSparseCut.stoneCech_H13_iff_sparse_cut` uses the actual Stone–Čech compactification of the discrete lattice ℤ³, the principal embedding, and shifts obtained by the compactification universal property. It considers arbitrary integer heights, not only a height depending on one coordinate. Cube density is uniform over all integer translates of half-open cubes. The proof identifies directional failures, proves that finitely many translates and unions remain sparse, and obtains constant corrected height on every remaining nearest-neighbor component. Conversely it constructs the bounded correction by choosing one representative of each remaining component and shows that all directional failures lie at the incident edges of the cut. Both integer-valued extension steps are proved: finite-range lattice extension by the Stone–Čech universal property and integer extension from a closed subspace by finite clopen covers.
+
+The stated independent inputs are zero-dimensionality of the discrete Stone–Čech compactification, invariance and closedness of the selected support, the clopen support/zero-uniform-density correspondence from §6.5 and (J.1), and the continuous lifted increments with their lattice-gradient identification. No cut theorem or global correction is taken as an input. This does not build the position probe, identify its K-class, construct the suspended phase/logarithm, or certify all of Theorem B.
+
+## Prepared native replay
+
+Run `LEAN_BIN=/path/to/lean MATHLIB_PACKAGES=/path/to/.lake/packages ./verify.sh` with official Lean 4.24.0 and built Mathlib and dependencies at the listed Git pins. The verifier checks the source and source dependency revisions, builds this module in scratch, and audits the five kernel statements. It does not cold-build Mathlib or modify the input cache.
