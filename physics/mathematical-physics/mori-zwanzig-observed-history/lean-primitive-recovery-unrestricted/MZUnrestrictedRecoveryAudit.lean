@@ -1,0 +1,7 @@
+import MZUnrestrictedRecoveryActual
+
+#check MZFeedbackUnrestricted.actual_primitive_recovery_and_uniform_hidden_orbit
+#check MZFeedbackUnrestricted.actual_recovery_estimate
+#print axioms MZFeedbackUnrestricted.actual_primitive_recovery_and_uniform_hidden_orbit
+#print axioms MZFeedbackUnrestricted.actual_recovery_estimate
+#print axioms MZFeedbackUnrestricted.contractive_orbits_uniform_of_primitive
