@@ -68,6 +68,7 @@
 
 #### Geometry
 
+- [Sharp high-index Steklov isodiametric asymptotics for planar convex domains](../mathematics/geometry/sharp-high-index-steklov-isodiametric-asymptotics/) · December 19, 2026
 - [Two thresholds for fractional Sobolev distance on the Virasoro–Bott circle group](../mathematics/geometry/virasoro-bott-fractional-distance-two-thresholds/) · December 17, 2026
 - [The Semidisk Maximizes Peak Heat Flux on Convex Planar Domains](../mathematics/geometry/semidisk-sharp-peak-heat-flux/) · December 17, 2026
 - [The Robin Fundamental Gap on Convex Domains: a Planar Lower Bound and Higher-Dimensional Collapse](../mathematics/geometry/robin-fundamental-gap-dimension-dichotomy/) · December 17, 2026
