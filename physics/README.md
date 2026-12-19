@@ -21,6 +21,7 @@
 
 ## Mathematical physics
 
+- [Nuclear-contact instability in the complete Coulomb dispersion hierarchy](mathematical-physics/nuclear-contact-instability-coulomb-dispersion/) · December 19, 2026
 - [A sharp quantum gap from the spectral width of signed transverse-field Ising couplings](mathematical-physics/signed-tfim-spectral-width-quantum-gap/) · December 17, 2026
 - [The weak-coupling energy cost of spin-separated fermion signs](mathematical-physics/weak-coupling-spin-separated-fermion-signs/) · December 17, 2026
 - [Integer-power asymptotics at the critical charge of a two-electron atom](mathematical-physics/two-electron-critical-charge-bound-branch/) · December 17, 2026
