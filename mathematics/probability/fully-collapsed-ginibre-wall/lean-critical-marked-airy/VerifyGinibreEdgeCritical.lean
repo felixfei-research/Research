@@ -1,0 +1,12 @@
+import GinibreEdgeCriticalLaplace
+
+#print axioms GinibreWall.edgeCritical_cutoff_position_bound
+#print axioms GinibreWall.edgeCritical_cutoff_ladder_defect_sq
+#print axioms GinibreWall.edgeCritical_translation_duhamel
+#print axioms GinibreWall.edgeCritical_trial_form_limit
+#print axioms GinibreWall.edgeCritical_inverse_strong
+#print axioms GinibreWall.edgeCritical_compressed_inverse_strong
+#print axioms GinibreWall.edgeCritical_actual_marked_kernel_pointwise
+#print axioms GinibreWall.edgeCritical_actual_ginibre_marked_Airy_compact_Laplace
+#print axioms GinibreWall.edgeCritical_actual_independent_marks_factor
+#print axioms GinibreWall.edgeCritical_mark_density_mass
