@@ -1,0 +1,21 @@
+import IntrinsicCriticalAllThreshold
+
+#check VirasoroCritical.interior_leg_smooth_time_clamp
+#check VirasoroCritical.closed_original_profiles
+#check VirasoroCritical.closed_leg_original_energies
+#check VirasoroCritical.ClampedLeg.actual_leg_motion
+#check VirasoroCritical.CentralLeg.physical_length_from_closed
+#check VirasoroCritical.central_leg_original_balance
+#check VirasoroCritical.central_path_original_balance
+#check VirasoroCritical.critical_cycle_same_projection_positive
+#check VirasoroCritical.actual_embedded_circle_critical_point_separation
+
+#print axioms VirasoroCritical.interior_leg_smooth_time_clamp
+#print axioms VirasoroCritical.closed_original_profiles
+#print axioms VirasoroCritical.closed_leg_original_energies
+#print axioms VirasoroCritical.ClampedLeg.actual_leg_motion
+#print axioms VirasoroCritical.CentralLeg.physical_length_from_closed
+#print axioms VirasoroCritical.central_leg_original_balance
+#print axioms VirasoroCritical.central_path_original_balance
+#print axioms VirasoroCritical.critical_cycle_same_projection_positive
+#print axioms VirasoroCritical.actual_embedded_circle_critical_point_separation
