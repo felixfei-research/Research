@@ -1,0 +1,3 @@
+import IRWActualEndpoint
+#check IRWHarmonic.actual_strict_survival_and_meander
+#print axioms IRWHarmonic.actual_strict_survival_and_meander
