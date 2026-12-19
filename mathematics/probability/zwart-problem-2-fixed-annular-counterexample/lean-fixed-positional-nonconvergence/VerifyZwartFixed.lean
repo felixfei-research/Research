@@ -1,0 +1,19 @@
+import ZwartFixedAnnularMain
+
+#check @ZwartFixed.queueScale_printed
+#check @ZwartFixed.printed_rate_admissible
+#check @ZwartFixed.actual_reward_ratio
+#check @ZwartFixed.actual_excursion_window_distinction
+#check @ZwartFixed.regenerative_window_average
+#check @ZwartFixed.stationary_pure_window_limit
+#check @ZwartFixed.actual_mixed_distinct_limits
+#check @ZwartFixed.actual_fixed_positional_annular_nonconvergence
+
+#print axioms ZwartFixed.queueScale_printed
+#print axioms ZwartFixed.printed_rate_admissible
+#print axioms ZwartFixed.actual_reward_ratio
+#print axioms ZwartFixed.actual_excursion_window_distinction
+#print axioms ZwartFixed.regenerative_window_average
+#print axioms ZwartFixed.stationary_pure_window_limit
+#print axioms ZwartFixed.actual_mixed_distinct_limits
+#print axioms ZwartFixed.actual_fixed_positional_annular_nonconvergence
