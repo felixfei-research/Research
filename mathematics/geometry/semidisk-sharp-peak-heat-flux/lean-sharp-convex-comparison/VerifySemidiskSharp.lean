@@ -1,0 +1,14 @@
+import SemidiskSharpAttainment
+#print axioms SemidiskModel.universal_sharp_semidisk_comparison_and_rigidity
+#print axioms SemidiskModel.same_first_root_model_attains_sharp
+#print axioms SemidiskModel.actual_semidisk_first_mode_attainment
+#print axioms SemidiskModel.midpoint_peak_positive_length
+#print axioms SemidiskModel.actual_chart_flux_overlap
+#print axioms SemidiskModel.actual_chart_angular_comparison
+#print axioms SemidiskModel.actual_blowup_angular_uniform
+#print axioms SemidiskModel.tangent_graph_measure_real_test
+#print axioms SemidiskModel.positive_half_plane_source
+#print axioms SemidiskModel.wronskian_sign_from_trapezoids
+#print axioms SemidiskModel.actual_wronskian_small_origin
+#print axioms SemidiskModel.shape_from_ae_sharp_chart_overlap
+#print axioms SemidiskModel.spatialToLocal_measurePreserving
