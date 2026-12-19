@@ -1,0 +1,12 @@
+import SpanGlobalProbability
+
+#check BrownianSpanGlobal.ae_partII_section5_all_windows
+#print axioms BrownianSpanGlobal.ae_partII_section5_all_windows
+#check BrownianSpanGlobal.ae_unique_actual_rational_cuts
+#print axioms BrownianSpanGlobal.ae_unique_actual_rational_cuts
+#check BrownianSpanGlobal.outer_extremizer_yields_actual_copy
+#print axioms BrownianSpanGlobal.outer_extremizer_yields_actual_copy
+#check BrownianSpanGlobal.inner_extremizer_yields_actual_copy
+#print axioms BrownianSpanGlobal.inner_extremizer_yields_actual_copy
+#check BrownianSpanGlobal.actual_ramp_tie_in_exceptional_pair
+#print axioms BrownianSpanGlobal.actual_ramp_tie_in_exceptional_pair
