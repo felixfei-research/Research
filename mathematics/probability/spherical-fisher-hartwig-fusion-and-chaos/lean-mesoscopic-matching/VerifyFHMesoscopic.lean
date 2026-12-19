@@ -1,0 +1,16 @@
+import FHFinalPhysical
+
+#check FHActual.actual_spherical_chord
+#print axioms FHActual.actual_spherical_chord
+#check FHActual.total_polarization
+#print axioms FHActual.total_polarization
+#check FHActual.sample_in_matching_window
+#print axioms FHActual.sample_in_matching_window
+#check FHActual.sample_scaled_small
+#print axioms FHActual.sample_scaled_small
+#check FHActual.kl_error_reduction
+#print axioms FHActual.kl_error_reduction
+#check FHActual.spherical_fh_large_distance_and_mesoscopic
+#print axioms FHActual.spherical_fh_large_distance_and_mesoscopic
+#check FHActual.mesoscopic_explicit_constant_without_overlap
+#print axioms FHActual.mesoscopic_explicit_constant_without_overlap
