@@ -1,0 +1,17 @@
+import MZFeedbackUnrestrictedTheorem
+import MZFeedbackPrefix
+import MZFeedbackFiniteUnique
+
+#print axioms MZFeedbackUnrestricted.original_unrestricted_feedback
+#print axioms MZFeedbackUnrestricted.FeedbackRel.prefix_causal
+#print axioms MZFeedbackUnrestricted.zero_history_on_finite_window
+#print axioms MZFeedbackUnrestricted.actual_hidden_feedback_semigroup
+#print axioms MZFeedbackUnrestricted.smooth_zero_initial_feedback
+#print axioms MZFeedbackUnrestricted.smooth_initial_feedback
+#print axioms MZFeedbackUnrestricted.original_feedback_history_energy_H2
+#print axioms MZFeedbackUnrestricted.initial_relation_exists
+#print axioms MZFeedbackUnrestricted.forced_relation_exists
+#print axioms MZFeedbackUnrestricted.feedback_forced_operators
+#print axioms MZFeedbackUnrestricted.forward_average_bochner
+#print axioms MZFeedbackUnrestricted.causal_positiveCore_closure
+#print axioms MZResidue.unrestricted_original_lift
