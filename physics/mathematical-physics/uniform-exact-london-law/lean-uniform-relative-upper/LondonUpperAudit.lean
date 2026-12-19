@@ -1,0 +1,14 @@
+import LondonUniformUpper
+#print axioms LondonUniform.bounded_grouping_retains_actual_W6
+#print axioms LondonUniform.hydrogen_pair_variational_calibration
+#print axioms LondonUniform.RawPairCalibration.inequality
+#print axioms LondonUniform.physical_group_upper_calibrated
+#print axioms LondonUniform.local_model_trial_upper
+#print axioms LondonUniform.normalized_pair_trial_site_density
+#print axioms LondonUniform.normalized_marginal_moments
+#print axioms LondonUniform.actual_cross_coulomb_cancellation_and_weighted_bound
+#print axioms LondonUniform.cross_model_row_sum
+#print axioms LondonUniform.atomic_cutoff_error_is_relative
+#print axioms LondonUniform.signed_disjoint_orbit_preserves_norm_and_energy
+#print axioms LondonUniform.RawUpperTrial.exact_sector_trial
+#print axioms LondonUniform.uniform_relative_london_upper
