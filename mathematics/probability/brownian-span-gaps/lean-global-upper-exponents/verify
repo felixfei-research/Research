@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+set -euo pipefail
+here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+mathlib=$(cd "${MATHLIB_ROOT:?Set MATHLIB_ROOT to the pinned Mathlib checkout}" && pwd)
+rev=f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+test "$(git -C "$mathlib" rev-parse HEAD)" = "$rev"
+test "$(git -C "$mathlib" status --porcelain --untracked-files=no)" = ""
+bin=${LEAN_BIN:-lean}
+case "$("$bin" --version)" in
+  *"version 4.24.0"*"797c613eb9b6"*) ;;
+  *) echo 'Expected exact Lean 4.24.0 release' >&2; exit 1;;
+esac
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+formals=(BrownianSpanLagExtrema BrownianSpanBoundary BrownianSpanGaussian BrownianSpanDyadic BrownianSpanDyadicProbability BrownianSpanCountMoment BrownianSpanCountTail BrownianSpanUpper BrownianSpanSignBlock BrownianSpanGlobal BrownianSpanGapCount BrownianSpanComponent BrownianSpanActualCount BrownianSpanPartIIUpper BrownianSpanUpperExponent)
+for module in "${formals[@]}" VerifyUpper; do cp "$here/$module.lean" "$tmp/"; done
+libdirs="$mathlib/.lake/build/lib/lean"
+packages=${LEAN_PACKAGES_DIR:-"$mathlib/.lake/packages"}
+for d in "$packages"/*; do
+  if [ -d "$d/.lake/build/lib/lean" ]; then libdirs="$libdirs:$d/.lake/build/lib/lean"; fi
+done
+cd "$tmp"
+export LEAN_PATH="$tmp:$libdirs"
+for module in "${formals[@]}"; do "$bin" -j1 -s65536 -o "$module.olean" "$module.lean"; done
+"$bin" -j1 -s65536 VerifyUpper.lean

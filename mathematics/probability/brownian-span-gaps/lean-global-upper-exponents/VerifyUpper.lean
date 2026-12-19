@@ -1,0 +1,9 @@
+import BrownianSpanUpperExponent
+#check BrownianSpan.partII_global_dyadic_upper
+#print axioms BrownianSpan.partII_global_dyadic_upper
+#check BrownianSpan.partII_global_upper_exponents
+#print axioms BrownianSpan.partII_global_upper_exponents
+#check BrownianSpan.ae_frontier_away_zero
+#print axioms BrownianSpan.ae_frontier_away_zero
+#check BrownianSpan.actual_component_count
+#print axioms BrownianSpan.actual_component_count
