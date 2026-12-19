@@ -107,6 +107,7 @@
 #### Mathematical physics
 
 - [Nuclear-contact instability in the complete Coulomb dispersion hierarchy](../physics/mathematical-physics/nuclear-contact-instability-coulomb-dispersion/) · December 19, 2026
+- [A uniform Laughlin gap in slowly varying positive magnetic fields](../physics/mathematical-physics/laughlin-gap-slow-positive-magnetic-fields/) · December 19, 2026
 - [A sharp quantum gap from the spectral width of signed transverse-field Ising couplings](../physics/mathematical-physics/signed-tfim-spectral-width-quantum-gap/) · December 17, 2026
 - [The weak-coupling energy cost of spin-separated fermion signs](../physics/mathematical-physics/weak-coupling-spin-separated-fermion-signs/) · December 17, 2026
 - [Integer-power asymptotics at the critical charge of a two-electron atom](../physics/mathematical-physics/two-electron-critical-charge-bound-branch/) · December 17, 2026
