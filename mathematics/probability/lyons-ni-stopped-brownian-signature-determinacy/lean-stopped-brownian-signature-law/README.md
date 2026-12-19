@@ -1,0 +1,9 @@
+# Determinacy of stopped Brownian signatures
+
+This companion checks the main exponential-stopping-time claim in [the manuscript](https://github.com/felixfei-research/Research/blob/7cfe7a37075d4eac08b7ede60eb88d0e4adc5476/mathematics/probability/lyons-ni-stopped-brownian-signature-determinacy/proof.tex). `LyonsTransport.actual_stopped_brownian_signature_determined` concerns the pushforward of the actual stopped signature and arbitrary Borel probability competitors on the entire group-like tensor state space. A competitor need only have integrable word coordinates with the same word expectations, not analytic developments or a positive expected radius.
+
+The canonical measurable Stratonovich stopped lift is a named probabilistic input. The proof instantiates [Liu–Lyu–Ni, Theorems 3.26 and 3.27](https://arxiv.org/html/2609.06980v2#S3.SS3.SSS2) at Brownian finite variation zero and total bracket d times the stopping time, deriving the required bracket exponential moment. Only their scalar word integrability and their real radial derivative moment estimates for real skew generators are used, not their law determinacy result. The complex entire word power series intertwines with realification. The local L² analytic Taylor representation, its agreement along the horizontal strip, the pushforward from stopped paths to signature space, and the arbitrary-competitor conclusion are derived; reference L² holomorphy is not an input. There is no construction of the Brownian lift or independent proof that all bounded-open exit times have an exponential moment in this package.
+
+## Replay
+
+Use `./verify.sh /path/to/official/Research /path/to/prepared/.lake/packages` with prepared locked packages and Lean 4.24.0 (set `LEAN` to its absolute path if needed). The verifier checks 26 unchanged incumbent provider blobs, local hashes and package revisions, builds in fresh scratch, and requires the named terminal audit. It does not update dependencies.
