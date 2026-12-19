@@ -1,0 +1,7 @@
+import LifshitzPhysicalPoisson
+#check LifshitzEnergy.actual_minmax_ordered_match
+#print axioms LifshitzEnergy.actual_minmax_ordered_match
+#check LifshitzEnergy.poisson_pmf_laplace
+#print axioms LifshitzEnergy.poisson_pmf_laplace
+#check LifshitzEnergy.actual_lifshitz_partV_unfolded_energy_poisson
+#print axioms LifshitzEnergy.actual_lifshitz_partV_unfolded_energy_poisson
