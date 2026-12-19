@@ -1,0 +1,12 @@
+import SloshingPhysical
+
+#check SloshingContact.actual_planar_sloshing_contact_nonvanishing_and_simple
+#print axioms SloshingContact.actual_planar_sloshing_contact_nonvanishing_and_simple
+#check SloshingContact.actual_contact_zero_forces_zero_trace
+#print axioms SloshingContact.actual_contact_zero_forces_zero_trace
+#check SloshingContact.height_deriv_positive
+#print axioms SloshingContact.height_deriv_positive
+#check SloshingContact.physical_flux_start_and_far
+#print axioms SloshingContact.physical_flux_start_and_far
+#check SloshingContact.actual_height_trace_FTC
+#print axioms SloshingContact.actual_height_trace_FTC
