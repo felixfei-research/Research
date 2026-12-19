@@ -1,0 +1,11 @@
+import ChargeSpectralShrink
+#check CriticalChargeJets.physical_coulomb_endpoint_derivatives
+#print axioms CriticalChargeJets.physical_coulomb_endpoint_derivatives
+#check CriticalChargeJets.bound_branch_local_Cauchy
+#print axioms CriticalChargeJets.bound_branch_local_Cauchy
+#check CriticalChargeJets.contour_intertwines_pencil
+#print axioms CriticalChargeJets.contour_intertwines_pencil
+#check CriticalChargeJets.projection_difference_from_sandwich
+#print axioms CriticalChargeJets.projection_difference_from_sandwich
+#check CriticalChargeJets.cq_shift_is_physical
+#print axioms CriticalChargeJets.cq_shift_is_physical
