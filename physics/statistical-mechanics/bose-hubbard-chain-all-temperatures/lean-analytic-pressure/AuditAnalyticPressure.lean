@@ -1,0 +1,22 @@
+import BoseActualAnalyticPressure
+
+#check @BoseTransfer.complex_pathKernel_envelope
+#print axioms BoseTransfer.complex_pathKernel_envelope
+#check @BoseTransfer.complex_pathKernel_cutoff_envelope
+#print axioms BoseTransfer.complex_pathKernel_cutoff_envelope
+#check @BoseTransfer.complex_cutoff_analyticAt
+#print axioms BoseTransfer.complex_cutoff_analyticAt
+#check @BoseTransfer.complex_cutoff_real_specialization
+#print axioms BoseTransfer.complex_cutoff_real_specialization
+#check @BoseTransfer.actual_complex_uncut_ae_uniform_envelope
+#print axioms BoseTransfer.actual_complex_uncut_ae_uniform_envelope
+#check @BoseTransfer.actual_complex_uniform_cutoff_at_history
+#print axioms BoseTransfer.actual_complex_uniform_cutoff_at_history
+#check @BoseTransfer.actual_analytic_sector_L2_specializes
+#print axioms BoseTransfer.actual_analytic_sector_L2_specializes
+#check @BoseTransfer.actual_analytic_sector_L2
+#print axioms BoseTransfer.actual_analytic_sector_L2
+#check @BoseTransfer.actual_bose_thermodynamic_pressure_realAnalytic
+#print axioms BoseTransfer.actual_bose_thermodynamic_pressure_realAnalytic
+#check @BoseTransfer.actual_bose_common_analytic_pressure
+#print axioms BoseTransfer.actual_bose_common_analytic_pressure
