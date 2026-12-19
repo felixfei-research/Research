@@ -1,0 +1,9 @@
+# Single occupied vacuum plane in ambient uniform Roe K-theory
+
+Formalization of the distinct lattice counterexample in §8.3, exact proof.md 92dff0f3e848ef0ac00eb65b62b95d7d37e46438 at felixfei-research/Research@21c140bb7785656b1252affa685c35d8079e2d15.
+
+The actual one-plane orthogonal projection on the square-summable integer stack is exponentially local and has zero ambient uniform Roe K-zero class but admits no complete orthonormal basis with a uniform exponential squared-column moment at arbitrary real centers. The projection is identically zero off that layer. The class computation uses generic orthogonal additivity for exponentially local projections and invariance under the unit lattice shift; the actual stack, its upper half-line and their orthogonal decomposition are constructed and verified. The supplied planar projection is the named nonzero-Chern exponentially local input; this kit does not construct the flux index or (K_0) functor. It uses the necessity direction of [Bols, Theorem 2.3, arXiv:2610.08278v1](https://arxiv.org/html/2610.08278v1#S2.SS3), which does not require separately bounded center multiplicity. The plane ONB and pointwise projected-center estimate are both derived, not supplied. This is not a counterexample to Theorem A under positive lower occupancy and does not verify Theorems A–C, the continuum embedding, or a gapped material model.
+
+## Reproduction
+
+With the locked Lean 4.24.0 compiler and already built package dependencies, set `LEAN_BIN` to the compiler executable and `MATHLIB_PACKAGES` to the package directory. Run `bash verify.sh` from this folder. The verifier checks the compiler, the exact package revisions, the tracked dependency worktrees and source hashes before building the five proof modules in fresh scratch space. It does not install or modify the dependencies.
