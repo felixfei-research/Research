@@ -1,0 +1,13 @@
+import SpanLowerExponent
+
+#check BrownianSpan.potential_positive_hausdorff_dimension
+#check BrownianSpan.lower_actual_component_count
+#check BrownianSpan.actual_local_span_lower_bounds
+#check BrownianSpan.inverse_count_geometric
+#check BrownianSpan.printed_lower_count_eventual
+
+#print axioms BrownianSpan.potential_positive_hausdorff_dimension
+#print axioms BrownianSpan.lower_actual_component_count
+#print axioms BrownianSpan.actual_local_span_lower_bounds
+#print axioms BrownianSpan.inverse_count_geometric
+#print axioms BrownianSpan.printed_lower_count_eventual
