@@ -1,0 +1,17 @@
+import RobinCapsuleRadialTransfer
+
+#check RobinCapsule.rounded_capsule_sandwich
+#check RobinCapsule.rounded_capsule_exact_fixed_diameter
+#check RobinCapsule.rounded_capsule_strictly_convex_closure
+#check RobinCapsule.rounded_capsule_smooth_boundary
+#check RobinCapsule.radial_gauge_jet_tendsto
+#check RobinCapsule.actual_rounded_capsule_index_converges
+#check RobinCapsule.original_smooth_capsule_interval_reversal
+
+#print axioms RobinCapsule.rounded_capsule_sandwich
+#print axioms RobinCapsule.rounded_capsule_exact_fixed_diameter
+#print axioms RobinCapsule.rounded_capsule_strictly_convex_closure
+#print axioms RobinCapsule.rounded_capsule_smooth_boundary
+#print axioms RobinCapsule.radial_gauge_jet_tendsto
+#print axioms RobinCapsule.actual_rounded_capsule_index_converges
+#print axioms RobinCapsule.original_smooth_capsule_interval_reversal
