@@ -24,6 +24,7 @@
 - [Nuclear-contact instability in the complete Coulomb dispersion hierarchy](mathematical-physics/nuclear-contact-instability-coulomb-dispersion/) · December 19, 2026
 - [A uniform Laughlin gap in slowly varying positive magnetic fields](mathematical-physics/laughlin-gap-slow-positive-magnetic-fields/) · December 19, 2026
 - [Finite-flux classification of anomalous acoustic interfaces](mathematical-physics/finite-flux-anomalous-acoustic-interfaces/) · December 19, 2026
+- [Macroscopic electrostatic screening in unconfined quantum jellium](mathematical-physics/macroscopic-screening-unconfined-jellium/) · December 19, 2026
 - [A sharp quantum gap from the spectral width of signed transverse-field Ising couplings](mathematical-physics/signed-tfim-spectral-width-quantum-gap/) · December 17, 2026
 - [The weak-coupling energy cost of spin-separated fermion signs](mathematical-physics/weak-coupling-spin-separated-fermion-signs/) · December 17, 2026
 - [Integer-power asymptotics at the critical charge of a two-electron atom](mathematical-physics/two-electron-critical-charge-bound-branch/) · December 17, 2026
