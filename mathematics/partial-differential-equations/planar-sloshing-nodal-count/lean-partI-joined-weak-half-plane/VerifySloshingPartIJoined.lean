@@ -1,0 +1,5 @@
+import SloshingPartIJoined
+#check SloshingContact.JoinedContactChart.same_mode_no_affine_and_link
+#print axioms SloshingContact.JoinedContactChart.same_mode_no_affine_and_link
+#check SloshingContact.actual_planar_sloshing_partI_from_weak_half_plane
+#print axioms SloshingContact.actual_planar_sloshing_partI_from_weak_half_plane
