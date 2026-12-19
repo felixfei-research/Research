@@ -1,0 +1,757 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,mathtools,needspace}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={A uniform Laughlin gap in slowly varying positive magnetic fields},
+  pdfauthor={Felix Dongting Fei},
+  pdfsubject={A uniform spectral gap for the projected derivative-contact parent on finite torus covers},
+  pdfkeywords={Laughlin Hamiltonian, spectral gap, Aharonov-Casher band, Bergman kernel, magnetic field}
+}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Tr}{Tr}
+\newcommand{\LLL}{\mathcal V}
+\newcommand{\Hcal}{\mathcal H}
+\newcommand{\Qraw}{\mathcal Q}
+\newcommand{\Kcal}{\mathcal K}
+\newcommand{\Tcal}{\mathcal T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Epsi}{\mathcal E}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\nn}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\st}{^{\dagger}}
+\newcommand{\N}{\mathbb N}
+\title[The Laughlin gap in slowly varying positive fields]
+{A uniform Laughlin gap in slowly varying positive magnetic fields}
+\author{Felix Dongting Fei}
+\date{19 December 2026}
+\renewcommand{\datename}{\textit{Manuscript date}:}
+\subjclass[2020]{81V70, 81Q10, 32A25}
+\keywords{Laughlin Hamiltonian, spectral gap, Aharonov--Casher band, Bergman kernel}
+
+\begin{document}
+\begin{abstract}
+We prove a particle-number-independent excitation gap for the projected
+fermionic relative-one derivative-contact Hamiltonian in a slowly varying,
+strictly positive magnetic field. The field is a fixed positive smooth
+profile on a flat torus, dilated relative to the magnetic length. The
+bound holds uniformly on every finite cover and for arbitrary flat
+holonomies, so the number of modulation cells may grow independently of
+the modulation scale. At filling \(1/3\) the zero space consists of
+exactly the three torus Laughlin states. The proof transports a finite
+planar certificate through local Bergman asymptotics and weighted
+covariant-derivative identities; the errors are relative to the
+interaction energy, not to the system size or particle number. For
+any nonconstant profile, the global orbital normalization relative to
+the homogeneous Landau level is exponentially ill-conditioned, so a
+criterion based on its small spread does not yield this bound.
+\end{abstract}
+\maketitle
+
+\section{Model and statement}\label{sec:model}
+Let \(X\) be a fixed flat complex torus with area form \(dA_X\).
+Let \(L\to X\) be a Hermitian holomorphic line bundle of degree \(d>0\),
+with curvature \(-2 i b_X dA_X\), where
+\(b_X\) is smooth and \(b_*:=\min_X b_X>0\).
+For a finite torus cover \(\pi:Y\to X\), give \(Y\) the physical metric
+\(m\pi^*g_X\), where \(m\) is a positive integer, and put
+\[
+  E=(\pi^*L)^m\otimes F,
+\]
+where \(F\) is an arbitrary flat unitary line bundle on \(Y\).
+Write \(dA\) for the physical area form and \(b=\pi^*b_X\).
+The curvature of \(E\) is \(-2 i b\,dA\). Consequently, in physical
+coordinates, every derivative of \(b\) of fixed order \(j\geq1\) is
+\(O_j(m^{-j/2})\). The amplitude of \(b-\overline b\), where
+\(\overline b\) is its cell average, need not be small.
+
+The one-particle Aharonov--Casher lowest band is
+\(\LLL=H^0(Y,E)\) with the physical \(L^2\) inner product.
+For an orthonormal basis \((f_j)\) and the associated fermionic
+annihilators \((a_j)\), set \(\alpha(z)=\sum_j f_j(z)a_j\).
+
+\Needspace{5\baselineskip}
+In a local holomorphic frame with metric factor \(e^{-2\phi}\), write
+physical sections as \(e^{-k\phi}h\) in charge \(k\). Define
+\begin{equation}\label{eq:D}
+ D_k=\partial_z-k\partial_z\phi,\qquad
+ \overline D_k=\partial_{\bar z}+k\partial_{\bar z}\phi.
+\end{equation}
+Here \(\Delta\phi=2b\),
+\(D_k^*=-\overline D_k\), and
+\([-\overline D_k,D_k]=kb\).
+The physical derivative-contact annihilator
+\(\Qraw=(D_1\alpha)\alpha\) is holomorphic as a charge-two section,
+since \(\overline D_2\Qraw=-b\alpha^2=0\).
+Define
+\begin{equation}\label{eq:model}
+ Q=\pi b^{-3/2}\Qraw,\qquad
+ d\nu_k=\frac{kb}{\pi}\,dA,\qquad
+ H=\int_Y Q^\dagger Q\,d\nu_2
+   =2\pi\int_Y b^{-2}\Qraw^\dagger\Qraw\,dA .
+\end{equation}
+In the constant planar field \(b=1\), this normalization gives unit
+coefficient for each pair projector onto relative angular momentum
+one. The deformed model is defined by the local contact form
+\eqref{eq:model}, not by a relative angular-momentum decomposition
+in the nonconstant field.
+
+\begin{theorem}\label{thm:main}
+Set
+\[
+ \gamma_0=\frac{6366432211029130151}{10^{20}}.
+\]
+For each \(0<\gamma<\gamma_0\) there exists \(m_\gamma\), depending on
+the base profile and base torus but not on the cover or on \(F\), such
+that for \(m\geq m_\gamma\)
+\begin{equation}\label{eq:main}
+ H^2\geq \gamma H\qquad\text{on }\bigwedge\nolimits^\bullet\LLL .
+\end{equation}
+In particular the gap above the full kernel is at least \(1/20\) for
+all sufficiently large \(m\). The fixed-weight contact
+\(H_{\mathrm{bare}}=2\pi\int_Y\Qraw^\dagger\Qraw\,dA\) has the same
+kernel and a gap at least \(b_*^2/20\). At flux
+\(q=md\deg(\pi)=3N\) the kernel in \(\bigwedge^N\LLL\) has dimension
+three and consists of the generalized torus Laughlin states.
+\end{theorem}
+
+The cover can grow at fixed \(m\ge m_\gamma\): the result is not
+limited to a single magnetic profile stretched with the full sample.
+The theorem concerns a neutral gap of a projected derivative-contact
+parent, not a charge gap or the spectrum of a Coulomb Hamiltonian.
+It does not address fields that vanish or change sign, or modulation
+with one flux quantum per cell.
+
+The fermionic Laughlin gap on the sphere and plane was proved in
+\cite{OpenAI}, and Gao improved its constants through an exact
+semidefinite certificate \cite{Gao}. The thin torus involves a
+different limit \cite{Lemm}. Scheer and Khalaf describe the
+inhomogeneous derivative-contact formulation and the difficulty
+of transporting the spherical normal-order argument without its
+rotation symmetry \cite[Sec.~IV.2]{ScheerKhalaf}. Liu and Zhu
+already prove a planar gap criterion for inhomogeneous
+scalar-envelope bands, including substantial short-wave modulation
+and some nodal envelopes \cite{LiuZhu}; their result is not a
+small-pointwise-amplitude statement. The regime here is distinct:
+Section~\ref{sec:prior} shows that their projected normalization
+spread tends to its worst value for every nonconstant profile of the
+present slow form. Throughout the proof the finite matrix
+certificate is Gao's; the new step is its transport to the
+nonconstant field.
+
+\section{Local kernels and center derivatives}\label{sec:tools}
+For the rest of the proof fix a Fock vector \(\psi\) and put
+\(\Epsi=\ip{\psi}{H\psi}\). Unless a subscript specifies a cutoff
+radius or derivative order, \(o(1)\) tends to zero as \(m\to\infty\)
+uniformly in \(Y\), \(F\), and the Fock sector. Expressions of size
+\(o(1)\Epsi\) denote scalar quadratic-form errors uniform in \(\psi\).
+
+\begin{lemma}[Bergman estimates]\label{lem:bergman}
+In physical coordinates on \(Y\), the reproducing projector for \(E\)
+and its charge-two analogue satisfy, for each fixed derivative order,
+\[
+  \abs{\nabla^\ell P(z,w)}\leq C_\ell e^{-c\,\dist(z,w)}.
+\]
+On a fixed physical disk about any \(x\) their kernels, with every
+fixed number of rescaled physical derivatives, tend uniformly to the
+constant-field Bargmann kernels at \(b(x)\) and \(2b(x)\),
+respectively, in a local symmetric gauge.
+\end{lemma}
+
+\begin{proof}
+Apply the bounded-geometry estimates in
+\cite[Thms.~1.2 and 4.3]{KMM} in the unscaled metrics, with
+\(L\) pulled back and auxiliary flat bundle \(F\).
+The curvature and its derivatives and the positive injectivity
+radius bound are uniform over the covers and flat twists. In the
+flat complex metric the curvature subtraction in the renormalized
+Bochner Laplacian gives \(4\overline D_1^*\overline D_1\).
+Its low cluster is exactly the holomorphic kernel for large \(m\):
+on the complementary part the commutator in \eqref{eq:D}, in
+unscaled units, gives an order-\(m\) gap. This also applies to the
+charge-two bundle, using \(L^{2m}\) and \(F^2\).
+The rescaling divides the kernel density by \(m\) and each physical
+derivative by \(m^{1/2}\). At the base point the model kernel has
+density \(b(x)/\pi\) in charge one and \(2b(x)/\pi\) in charge two.
+The fixed-radius convergence follows by keeping the leading term of
+the local expansion with the requested finite derivatives.
+Uniformity can equivalently be obtained by taking the universal-cover
+kernel and periodizing as in \cite[Thm.~1.3]{KMM}: nonlocal image
+terms are exponentially small on each fixed physical disk. The
+shortest lattice vector is bounded below by a positive base
+constant times \(m^{1/2}\).
+\end{proof}
+
+On a fixed physical disk about \(x\) one can take the local
+potential \(\phi_x(t)=b(x)|t|^2/2+o(1)\) in any prescribed finite
+\(C^\ell\) norm and impose
+\(\partial_t^j\phi_x(0)=0\) through any prescribed finite order
+(including \(\phi_x(0)=0\)). Indeed solve the Poisson equation for
+\(b(x+t)-b(x)\) on a larger fixed disk and remove the finite pure
+harmonic jet by a holomorphic change of frame. Interior estimates
+give the asserted errors. In the associated unitary frame the
+connection differs from the constant symmetric connection by
+\(o(1)\) on the fixed disk, so after matching its value at the
+center the radial-gauge phase change is also \(o(1)\).
+Thus Lemma~\ref{lem:bergman} holds in this gauge. We always fix
+the disk radius and the finite orders before increasing \(m\).
+
+Define the normalized single and pair-center jets
+\begin{equation}\label{eq:jets}
+ c_j=(\pi/b)^{1/2}\frac{D_1^j\alpha}{\sqrt{j!b^j}},
+ \qquad
+ B_p=\frac{\pi b^{-(3+p)/2}}{\sqrt{2^p p!}}D_2^p\Qraw .
+\end{equation}
+In particular \(Q=c_1c_0=B_0\).
+For fixed indices, Lemma~\ref{lem:bergman} gives
+\(\{c_j,c_l^\dagger\}=\delta_{jl}+o(1)\) pointwise and hence
+\(\nn{c_j}^2\leq1+o(1)\). By the Leibniz rule the expression of
+\(B_p\) in the \(c_j\) is exactly the planar normalized pair-center
+polynomial: the powers of \(b\) in \eqref{eq:jets} are multiplied
+only after differentiating.
+
+\begin{lemma}[Weighted center integration]\label{lem:center}
+For each fixed \(p\),
+\begin{equation}\label{eq:Banchor}
+ \int_Y\nn{B_p\psi}^2\,d\nu_2=(1+o(1))\Epsi.
+\end{equation}
+Every fixed mixed derivative word on \(\Qraw\psi\) has \(L^2\)
+norm \(O(\Epsi^{1/2})\).
+For a product of one pair field and one or two single fields,
+apply fixed relative Jacobi derivatives before restricting
+all positions to the diagonal. In physical coordinates, a
+relative derivative means \(\sum_i r_iD_{k_i,z_i}\) with
+\(\sum_i k_i r_i=0\), where the charges are \(k_i=2,1\) or
+\(2,1,1\), and the center has charge \(K=\sum_i k_i\).
+The resulting raw relative fields, applied to \(\psi\), have
+\(L^2\) norm \(O(\Epsi^{1/2})\) after every fixed mixed word;
+every such word on their \(\overline D_K\)-derivative is
+\(o(1)\Epsi^{1/2}\) in \(L^2\). Integrated inner products of
+two such fields with center raises of orders \(p,p'\), each
+divided by \(\sqrt{p!(Kb)^p}\) after differentiation, equal
+\(\delta_{pp'}\) times the inner product of the unraised
+normalized fields, up to \(o(1)\Epsi\). This holds with weights
+\(b^\ell dA\) and with fixed powers of \(b\) in the relative
+normalizations.
+\end{lemma}
+
+\begin{proof}
+Use \(D_k^*=-\overline D_k\) and commute lowering operators
+past raising operators with \eqref{eq:D}. For a holomorphic
+field, terms whose terminal lowering operator acts on the field
+vanish. For \(p\) raises and \(p\) lowers the leading term is
+\(p!(kb)^p\); all other surviving terms have a derivative of a
+curvature or weight coefficient. Normal-ordering the squared
+\(L^2\) norm of \(D_2^p\Qraw\psi\) gives terms with at most
+\(p-1\) remaining raises in addition to the leading term.
+Induction and Cauchy--Schwarz give the fixed-order bounds;
+mixed words reduce by the same commutator. With weight
+\(b^{-2-p}\) and the normalization in \eqref{eq:jets}, the
+leading term gives exactly \eqref{eq:Banchor}. Errors have a
+factor \(O(m^{-1/2})\). In a finite polynomial of annihilators
+containing a pair factor, that even factor can be moved to the
+right and the remaining factors bounded by the pointwise
+single-jet norms. This gives the needed \(O(\Epsi^{1/2})\)
+bounds for such field products.
+
+For relative fields, the center derivatives on the diagonal
+are the sums of the individual derivatives. Before
+restriction commute the sum of the \(\overline D_{k_i,z_i}\)
+through all relative derivatives. The undifferentiated
+commutator is \(-\sum_i k_i r_i b(z_i)\) and vanishes on the
+diagonal. Every surviving differentiated version contains a
+positive-order derivative of \(b\), multiplying a finite
+product still containing a pair field or one of its
+derivatives. This proves the \(o(1)\) assertion, including
+fixed mixed words applied to it. The same integration by parts
+as above gives the center inner-product identity:
+if \(p=p'\) the factor \(p!(Kb)^p\) cancels the two
+normalizations, and if \(p\ne p'\) the leftover derivative can
+be moved to act as a terminal lowering operator on the other
+field, up to derivatives of the weights. Those terms are all
+\(o(1)\Epsi\). The argument is for vector-valued fields;
+it uses no dimension-dependent norm estimate.
+\end{proof}
+
+\section{The two- and three-body terms}\label{sec:normal}
+Set \(a=c_0(z),\,b_1=c_1(z),\,c=c_0(w),\,d_1=c_1(w)\) and
+let \(A=\{a,c^\dagger\}\), \(B=\{a,d_1^\dagger\}\),
+\(C_1=\{b_1,c^\dagger\}\), \(D=\{b_1,d_1^\dagger\}\).
+The anticommutation relations give
+\begin{align}\label{eq:car}
+ b_1a c^\dagger d_1^\dagger={}&AD-C_1B
+  -A d_1^\dagger b_1+C_1d_1^\dagger a
+  +B c^\dagger b_1-D c^\dagger a
+  +c^\dagger d_1^\dagger b_1a .
+\end{align}
+After multiplication by \(Q_z^\dagger\) and \(Q_w\) and
+integration with \(d\nu_2(z)d\nu_2(w)\), these groups give
+\(H^2=\Tcal_2+\Tcal_3+\Tcal_4\), ordered by body number.
+In the constant rescaled field the four contractions are
+\(K,-sK,\bar sK,(1-|s|^2)K\), where \(s=w-z\) in magnetic
+units and \(K\) is the normalized single Bargmann kernel.
+
+\begin{lemma}\label{lem:two}
+ \(\ip{\psi}{\Tcal_2\psi}=\Epsi+o(1)\Epsi\).
+\end{lemma}
+\begin{proof}
+Put \(u=(2b/\pi)^{1/2}Q\psi=\sqrt{2\pi}b^{-1}\Qraw\psi\).
+On the \(dA\) space of charge-two sections,
+the determinant kernel of \(AD-C_1B\), with the square-root
+measure factors, differs by \(o(1)\) in Schur norm from the
+true charge-two reproducing projector \(P_2\).
+On fixed disks both have the same limit because the planar
+determinant is \(K^2\); away from them both have uniformly
+exponential Schur tails by Lemma~\ref{lem:bergman}.
+Metric balls in a flat torus have area at most that of the
+corresponding Euclidean disks, so all tails are uniform over
+covers. Moreover \((P_2-1)u=\sqrt{2\pi}[P_2,b^{-1}]\Qraw\psi\).
+The commutator has \(o(1)\) operator norm by the Lipschitz
+bound for \(b^{-1}\), the exponential kernel estimate, and
+Schur's test. This gives the claim since \(\nn{u}^2=\Epsi\).
+\end{proof}
+
+For the three-body part consider the pair-single generating
+product. With charge-two pair position \(z\) and single position
+\(w\), use the weighted center \(u=(2z+w)/3\) and the relative
+coordinate \(v=w-z\). Let \(U_n\) be the normalized relative
+field at coincidence: apply
+\[
+ \frac{(-D_{2,z}/3+2D_{1,w}/3)^n}{\sqrt{n!(2b/3)^n}}
+\]
+to \(\Qraw(z)\alpha(w)\) before restriction, and multiply by
+\((\pi b^{-3/2})(\pi/b)^{1/2}\).
+Let \(C_{p,n}\) denote its normalized \(p\)-center raise,
+with all curvature factors inserted after the derivatives.
+The orthogonal change to the pair-single Jacobi coordinates
+makes \(U_n\) a linear combination of
+\(B_a c_{n-a}\), \(0\leq a\leq n\), with coefficient
+vector of Euclidean norm one. This is the unitary change of
+variables in normalized Gaussian monomials. Therefore
+\begin{equation}\label{eq:Unbound}
+ \int_Y\nn{U_n\psi}^2\,d\nu_3
+ \leq \frac32(n+1)(1+o_n(1))\Epsi
+ \quad\text{for each fixed } n.
+\end{equation}
+The identity \(U_0=U_1=U_3=0\) is an exact exterior identity:
+a center-free alternating polynomial in three variables
+contains the degree-three Vandermonde, and the symmetric
+center-free factor in degree one is zero. The total degree
+here is \(n+1\). No orthogonality of the actual single jets
+is needed for this identity.
+
+\begin{lemma}[Local three-body coefficients]\label{lem:three}
+Let
+\begin{equation}\label{eq:qn}
+ q_n(R)=\frac{4}{3}\frac{(-1)^n(2/3)^n}{n!}
+  \int_0^{R^2}e^{-4x/3}x^n
+    \left(\frac{n^2}{x}+\frac43(n-1)+\frac49x\right)\dd x .
+\end{equation}
+For \(n=0\) the first term is zero. Then
+\(q_n(\infty)=(3n-1)(-1/2)^n\), and
+\(\abs{q_n(R)}\leq\abs{q_n(\infty)}\) for \(n\geq1\).
+For each \(\epsilon>0\), by choosing \(R\) sufficiently
+large and then \(m\) sufficiently large, one obtains
+\begin{equation}\label{eq:T3}
+ \ip{\psi}{\Tcal_3\psi}\geq
+ \sum_{n\leq15}q_n(R)\int_Y\nn{U_n\psi}^2\,d\nu_3
+ -\left(\frac{61}{4096}+\epsilon\right)\Epsi .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For a short pair of positions write \(x_0=(z+w)/2\) in the
+unique short lift and \(s=\sqrt{b(x_0)}(w-z)\).
+On \(\abs{s}\le R\), freeze the measure and gauge at \(x_0\).
+The double measure becomes \(d\nu_3(x_0)\,4d^2s/(3\pi)\),
+up to a relative \(o_R(1)\). The distant part of \(\Tcal_3\)
+costs at most \(C e^{-cR}\Epsi\): each term has one \(Q_z\)
+on the bra and \(Q_w\) on the ket, an additional single jet
+of bounded norm on each side, and a contraction with
+exponential decay. For the same reason the near
+contraction-kernel error costs \(o_R(1)\Epsi\).
+
+Here is the finite-cutoff justification for freezing and
+Taylor expansion of the field products. In the local
+holomorphic frame on a larger fixed disk the pair field and
+the single field are holomorphic after removing the metric
+factors. The supremum of the holomorphic pair field
+applied to \(\psi\), on a fixed disk of radius \(A\),
+is bounded by
+\[
+   C_A\left(\int_{B(x_0,A+1)}
+                  \nn{\Qraw(y)\psi}^2\,dA_y\right)^{1/2}
+\]
+by submean estimates on subdisks and boundedness of the local
+metric factor. The holomorphic single fields have uniformly
+bounded operator norm by Lemma~\ref{lem:bergman}; their
+derivatives on smaller disks are bounded by Cauchy's estimate.
+For the holomorphic generating product in \((u,v)\), take
+a polydisk larger by a fixed factor than the range used at
+\(\abs{s}\le R\). Cauchy's estimate bounds the remainder after
+degrees \(p\le P,n\le N\), also after one derivative, by
+\(C_R\rho_R^{\min(P,N)}\), \(0<\rho_R<1\), times the same
+local pair anchor. The gauge may be chosen to kill the
+required finite pure jets without increasing this bound
+once \(m\) is sufficiently large for those orders. This
+also controls replacing the true single covariant
+derivative by the frozen one, since the local metric and
+connection coefficients have \(o_R(1)\) errors.
+Integrating the squared anchors over \(x_0\) costs a bounded
+factor by Fubini. Thus these replacements have total
+quadratic-form error
+\((o_R(1)+\epsilon_{R,P,N})\Epsi\), with
+\(\epsilon_{R,P,N}\to0\) at fixed \(R\). The argument does
+not require bounds on arbitrarily high actual operator jets.
+
+In the dimensionless frozen chart with origin \(x_0\),
+the term \((p,n)\) in
+\(F_0=Q(z)c_0(w)\) is its normalized monomial
+\((\sqrt3\,u)^p(\sqrt{2/3}\,v)^n/\sqrt{p!n!}\),
+times \(C_{p,n}\) and the Gaussian
+\(e^{-3|u|^2/2-|v|^2/3}\).
+At the points \(u=-s/6,v=s\) write the monomial as
+\[
+ A_{pn}(s)=
+ \frac{(-s/\sqrt{12})^p(\sqrt{2/3}\,s)^n}{\sqrt{p!n!}} .
+\]
+In \(F_1=Q(z)c_1(w)\) the first covariant derivative is
+\(D_3^u/3+D_{2/3}^v\) in these coordinates; it
+multiplies the monomial by
+\[
+ M_{pn}(s)=\frac{n-2p}{s}-\frac{\bar s}{2}.
+\]
+This denotes the differentiated polynomial at \(s=0\).
+At the reversed points the monomial is
+\((-1)^{p+n}A_{pn}(s)\), and the derivative multiplier
+is \(-M_{pn}(s)\). Lemma~\ref{lem:center} removes the
+\(p\ne p'\) terms up to \(o(1)\Epsi\); the angular
+integral then removes \(n\ne n'\).
+For example, each derivative multiplier changes the
+angular phase by the same factor compensated by the
+corresponding contraction in \eqref{eq:car}. The four
+diagonal scalar terms in \eqref{eq:car}, including the
+reversed derivative sign, give
+\[
+ |M_{pn}|^2+\bar s\overline{M_{pn}}+s M_{pn}
+             -1+|s|^2
+   =\frac{(n-2p)^2}{x}+(n-2p)-1+\frac{x}{4},
+ \qquad x=|s|^2 .
+\]
+Their common Gaussian is \(e^{-5x/4}\), and the
+remaining factor is
+\[
+  \frac{(-1)^{p+n}(x/12)^p(2x/3)^n}{p!n!}.
+\]
+Sum over \(p\) using the exponential generating series
+for \(1,p,p^2\) at \(-x/12\). The angular measure
+gives \(4/3\) and the result is \eqref{eq:qn}.
+
+The integral at infinity is an elementary Gamma
+integral. For \(n\geq1\), under the Gamma law with
+shape \(n+1\) and rate \(4/3\), the bracket in
+\eqref{eq:qn} has mean \(3n-1\); the \(n=0\) case
+gives \(-1\). The bracket is nonnegative for \(n\geq1\).
+At fixed \(R\) the absolute \(p,n\)-coefficient series,
+also weighted by \(n+1\), converges by the displayed
+factorials; the \(1/x\) term occurs only with \(p+n\ge1\).
+Thus we may first use finite \(P,N\) to meet the Cauchy
+cutoff bound and complete the \(p\)-sum for \(n\leq N\)
+with arbitrarily small additional error, using
+\eqref{eq:Unbound} for those finitely many \(n\).
+The negative retained tail of the \(n\)-sum is bounded
+by \(\frac32 \sum_{n>15,\ n\ {\rm odd}}
+(3n-1)2^{-n}(n+1)=61/4096\) times \(\Epsi\).
+Combining these errors proves \eqref{eq:T3}.
+\end{proof}
+
+\section{Four-body compression and the certificate}\label{sec:cert}
+We use the ten exact rows of \cite[App.~A.2]{Gao}.
+In Gao's notation their degree bounds are \(15\) for the
+three-body part and \(23\) for the four-body part, and
+the four-body allowances all vanish. Write
+\(\eta=\sum_\rho\lambda_\rho^2\); the cited data give
+\(10^{20}\eta=92144309976470869849\).
+The numerical comparisons below are the exact matrix
+certificate, not an estimate from approximate entries.
+
+\Needspace{9\baselineskip}
+\begin{proposition}\label{prop:certificate}
+With
+\[
+ F_\rho=\lambda_\rho B_{t_\rho}
+       +\sum_{p,j}\alpha^\rho_{pj}
+          c_{p+j-t_\rho}^\dagger c_jB_p,\qquad
+ \Kcal=\int_Y\sum_\rho F_\rho^\dagger F_\rho\,d\nu_2 ,
+\]
+for every \(\epsilon>0\) and all sufficiently large \(m\),
+\begin{equation}\label{eq:assembled}
+ H^2\geq \Kcal+(1-\eta-61/4096-\epsilon)H .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For the product of a pair at \(z_0\) and two singles at
+\(z_1,z_2\), use the weighted center
+\((2z_0+z_1+z_2)/4\), the relative position
+\(v=(z_1+z_2)/2-z_0\) of charge \(1\), and the
+single-single coordinate \(\xi=z_2-z_1\) of charge \(1/2\).
+Normalize the two-single tensor product by \(1/\sqrt2\)
+in passing to its antisymmetric exterior convention.
+Denote the normalized relative wedge fields by \(W_{D,r}\),
+with \(v\) degree \(D-r\) and odd \(\xi\) degree \(r\).
+The substitutions for this product and for the pair-single
+product are orthogonal in the charge-scaled oscillator
+coordinates. They therefore give respectively the same
+normalized coefficient arrays \(S\) and \(s\) as in
+\cite[Sec.~2.2]{Gao}, including the planar \(u=1/\sqrt3\)
+in the pair-single coefficients. This is a finite
+polynomial identity for the jets at each point; it does
+not assume that their actual Gram matrix is the identity.
+
+Normal-order \(\Kcal\) pointwise, replacing its single-jet
+Gram factors by their canonical values. Each error
+has a pair factor on each side, hence costs \(o(1)H\)
+by Lemma~\ref{lem:center}. The two-body part is
+\(\eta H+o(1)H\).
+In the three- and four-body parts express each monomial
+in relative and center derivatives. The row shift fixes
+equal total degree on both sides; weighted center
+integration removes unequal center raises and hence
+unequal relative degrees, up to \(o(1)H\).
+A matching normalized center raise contributes one.
+The remaining trace over center degree is exactly the
+finite sum in Gao's equations (2.4) and (2.5).
+The measure ratios \(d\nu_2/d\nu_3=2/3\) and
+\(d\nu_2/d\nu_4=1/2\) give the respective quadratic forms
+\begin{align}\label{eq:auxforms}
+  &\frac23\sum_{n\leq15} e_n\int_Y\nn{U_n\psi}^2\,d\nu_3,
+  \\
+  &\frac12\sum_{D\leq23}\int_Y
+    \sum_{r,s}(E_D)_{rs}\ip{W_{D,r}\psi}{W_{D,s}\psi}\,d\nu_4.
+  \notag
+\end{align}
+Here \(e_n\) and \(E_D\) are exactly the arrays in the
+cited certificate. In particular there is no use of a
+magnetic translation or rotation symmetry of the varying
+field. The strict inequalities
+\(e_n<\frac32 q_n(\infty)\) at the nonzero retained
+indices remain true with \(q_n(R)\) for sufficiently
+large \(R\). Lemma~\ref{lem:three} thus supplies the first
+line of \eqref{eq:auxforms} up to its stated tail and error.
+
+The uncontracted four-body term is positive:
+\[
+ \ip{\psi}{\Tcal_4\psi}
+    =\iint\nn{Q_zQ_w\psi}^2\,d\nu_2(z)d\nu_2(w).
+\]
+Restrict to \(\abs{s}\le R\) where the physical midpoint
+is \(x_0\) and \(s=\sqrt{b(x_0)}(w-z)\), and freeze
+the metric weights in the local holomorphic frame.
+This is a multiplicative lower comparison on the
+positive integrand, with factor \(1-o_R(1)\).
+Both pair factors have charge two. After angular
+Parseval of the holomorphic relative expansion, the
+coefficient of relative degree \(n\) is
+\(\theta_n(R)=\int_0^{R^2} e^{-x}x^n\,dx/n!\).
+Here the measure is \(d\nu_4(x_0)d^2s/\pi\), with no
+extra center factor. Retain \(n=0,\dots,22\).
+These finite relative jets have bounded integrated
+norms relative to \(H\) by Lemma~\ref{lem:center}.
+Replacing their \(\theta_n(R)\) by \(1\) thus loses
+\(o_{R\to\infty}(1)H\), and the multiplicative freezing
+cost on just these retained entries is \(o_m(1)H\).
+No estimate of the distant disconnected four-body
+contribution is required.
+
+The retained pair-pair jet is \(W_{D,1}\), up to its
+fixed convention sign, with \(D=n+1\), not \(n+2\).
+The total polynomial degree in the four oscillator
+coordinates is \(n+2\); \(D\) excludes the original
+pair's internal degree. In the two-single generator
+the normalized first \(\xi\)-derivative produces
+the second pair: the factor \(\sqrt2\) from the
+antisymmetric tensor contraction is canceled by the
+exterior normalization. The remaining \(v\) coordinate
+has charge one, as in the pair-pair compression.
+This accounts for every \(D\leq23\).
+
+Let \(G_D\) be the Gram matrix of the abstract planar
+wedged relative vectors and \(\chi_{rs}=\mathbf1_{r=s=1}\).
+Gao's zero-allowance inequality is
+\(G_D(2\chi-E_D)G_D\geq0\).
+If \(W\) is the abstract matrix of those wedge columns,
+then \(\operatorname{ran}(W^\dagger)=\operatorname{ran}(G_D)\);
+the matrix inequality is precisely
+\(W(2\chi-E_D)W^\dagger\geq0\).
+The pointwise exterior linear map sending each
+abstract single jet to its physical jet preserves
+this order by congruence, whether or not it preserves
+the Gram matrix. Thus the retained four-body target
+dominates the second line of \eqref{eq:auxforms} up
+to the small errors just described. Add
+Lemma~\ref{lem:two}, and take the fixed-radius and
+finite polynomial cutoffs before increasing \(m\).
+This proves \eqref{eq:assembled}.
+\end{proof}
+
+Since \(\Kcal\geq0\), Proposition~\ref{prop:certificate}
+gives \eqref{eq:main} with
+\(1-\eta-61/4096=\gamma_0\). Spectral mapping gives
+the stated positive gap. The bare form and normalized
+form have identical kernels, and the bare form is
+at least \(b_*^2 H\). This proves the gap statements
+in Theorem~\ref{thm:main}.
+
+\section{The exact torus zero space}\label{sec:zero}
+In the \(N\)-particle sector, \(H\psi=0\) is equivalent
+to vanishing of the holomorphic first relative derivative
+at every pair coincidence. Because the section is
+antisymmetric, this means vanishing to order at least
+three along each pair diagonal. On a uniformization
+\(Y=\mathbb C/(\mathbb Z+\tau\mathbb Z)\), divide its
+holomorphic factor by
+\[
+  J(z_1,\ldots,z_N)=
+  \prod_{1\leq i<j\leq N}\vartheta_1(z_i-z_j;\tau)^3 .
+\]
+Divisibility at intersections follows in the local
+holomorphic ring because the individual pair equations
+are nonassociate linear factors. At \(q=3N\), use the
+standard degree-\(q\) multiplier, in which shifting
+\(z_i\) by \(\tau\) contributes a constant times
+\(e^{-i\pi q(2 z_i+\tau)}\).
+The corresponding factor for \(J\) is a constant
+times \(e^{-3i\pi(N-1)\tau}
+e^{-6\pi i(Nz_i-\sum_j z_j)}\).
+Their quotient consequently has the degree-three
+multiplier at the sum \(\sum_j z_j\);
+the \(1\)-shift also gives a constant independent
+of \(i\). It is a section pulled back by the sum map
+from a degree-three line on \(Y\). Connected compact
+fibers of the sum map force constancy along the
+fibers after trivializing that line. Conversely
+every such degree-three theta section pulls back
+and multiplies by \(J\) to a valid zero mode.
+Riemann--Roch on the torus gives dimension three.
+This is the usual torus theta construction
+\cite{HaldaneRezayi}; changing the Hermitian metric
+does not alter this holomorphic argument.
+Theorem~\ref{thm:main} follows.
+
+\section{Separation from a global envelope criterion}\label{sec:prior}
+Liu and Zhu's scalar-envelope criterion has a
+particle-number-uniform lower bound proportional to
+\(\Delta_0-8\sqrt3\,\delta-\delta^2\), where
+\(\delta=1-g_-/g_+\) measures the spread of the
+compressed orbital Gram
+\(G=P_0|f|^2P_0\) \cite[Eq.~(9)]{LiuZhu}.
+Their positive examples can include substantial
+short-wave modulation; they distinguish their
+planar periodic envelopes from finite-torus
+boundary conditions in \cite[Supplement~S1]{LiuZhu}.
+
+For any nonconstant \(b_X\) in Theorem~\ref{thm:main},
+solve \(\Delta_X\varphi=2(b_X-\overline b_X)\) with
+\(\min\varphi=0\). The comparison envelope to the
+mean-field Landau level is \(f_m=e^{-m\varphi}\)
+in coordinates of the fixed base cell. Its
+optimal relative orbital bounds satisfy
+\begin{equation}\label{eq:Gram}
+ g_+\geq c>0,\qquad
+ g_-\leq C e^{-c' m},
+\end{equation}
+and hence \(\delta\to1\). Indeed take a normalized
+mean-field coherent probe at a minimum of
+\(\varphi\). In a fixed physical disk the envelope
+is bounded below by \(e^{-C|x|^2}\), so its Gram
+Rayleigh quotient is bounded below uniformly.
+At a maximum of \(\varphi\), there is a fixed
+base disk on which \(\varphi\) is bounded below
+by a strictly positive constant. In the
+corresponding physical disk of radius \(c\sqrt m\),
+the envelope weight is exponentially small.
+Outside that disk the coherent probe has
+exponentially small squared mass. On every
+cover these estimates follow from the
+constant-field periodized Gaussian and a
+uniform lattice-packing bound; the nonidentity
+images of the normalized diagonal kernel are
+exponentially small. They also hold on the
+plane using its single Gaussian. This proves
+\eqref{eq:Gram} independently of flat twists.
+
+Even the optimal spread consequently makes
+the cited sufficient bracket negative, since
+in the planar pair-projector normalization
+\(\Delta_0\leq1\) on the all-sector space.
+This does not give a gap-closing criterion.
+It shows that the local proof here applies
+where that particular global sufficient
+bound is ineffective. A sinusoidal profile
+\(b_X(\xi)=\overline b_X(1+\frac12\cos(2\pi\xi_1))\)
+on the unit square already has this property.
+The positive slow regime also does not
+contradict the confined-solenoid analysis of
+Moitra and Sodemann Villadiego
+\cite{MoitraSodemann}: their specified model has
+zero field outside the solenoids, and does not
+meet our uniform positivity assumption.
+
+\clearpage
+\begin{thebibliography}{99}
+\bibitem{Gao}
+Q.~Gao, \emph{Improving the lower bound on the Laughlin gap:
+An SDP search}, arXiv:2610.12700v1, 2026.
+
+\bibitem{HaldaneRezayi}
+F.~D.~M. Haldane and E.~H. Rezayi,
+\emph{Periodic Laughlin--Jastrow wave functions for the
+fractional quantized Hall effect},
+Phys. Rev. B \textbf{31} (1985), 2529--2531,
+\href{https://doi.org/10.1103/PhysRevB.31.2529}{doi:10.1103/PhysRevB.31.2529}.
+
+\bibitem{KMM}
+Y.~A. Kordyukov, X.~Ma, and G.~Marinescu,
+\emph{Generalized Bergman kernels on symplectic manifolds
+of bounded geometry}, arXiv:1806.06401v2, 2019.
+
+\bibitem{Lemm}
+M.~Lemm, B.~Nachtergaele, S.~Schraven, S.~Warzel, and
+A.~Young, \emph{The neutral gap and topological triviality
+of the Laughlin state on a thin torus}, arXiv:2612.19449,
+2026.
+
+\bibitem{LiuZhu}
+Y.~Liu and Z.~Zhu, \emph{Evaluate Laughlin spectral gap
+lower bound in vortexable bands}, arXiv:2611.17871v1,
+2026.
+
+\bibitem{MoitraSodemann}
+S.~Moitra and I.~Sodemann Villadiego,
+\emph{Instability of Laughlin fractional quantum Hall
+liquids into gapless power-law correlated states with
+continuous exponents in ideal Chern bands: Rigorous results
+from plasma mapping}, Phys. Rev. B \textbf{113} (2026),
+L161102.
+
+\bibitem{OpenAI}
+OpenAI, \emph{A Fock-space inequality and the Laughlin
+spectral gap}, OpenAI Math preprint dated September 24, 2026,
+\href{https://github.com/openai/math/tree/main/preprints/A-Fock-space-inequality-and-the-Laughlin-spectral-gap-September-24-2026}{source repository}.
+
+\bibitem{ScheerKhalaf}
+M.~G. Scheer and E.~Khalaf,
+\emph{A hierarchy of exact lower bounds on the Laughlin
+spectral gap}, arXiv:2610.18854v2, 2026.
+\end{thebibliography}
+\end{document}
+
