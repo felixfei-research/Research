@@ -1,0 +1,7 @@
+import GranularPartIIIWholeSequence
+#check GranularLocal.actual_shell_bump_exists
+#print axioms GranularLocal.actual_shell_bump_exists
+#check GranularLocal.actual_partIII_cartesian_sobolev
+#print axioms GranularLocal.actual_partIII_cartesian_sobolev
+#check GranularLocal.actual_partIII_same_thermostat_sequence
+#print axioms GranularLocal.actual_partIII_same_thermostat_sequence
