@@ -1,0 +1,636 @@
+\documentclass[10pt]{amsart}
+
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Extreme spatial winding in the one-dimensional Bose--Hubbard model},
+  pdfauthor={Felix Dongting Fei},
+  pdfsubject={Fixed-temperature winding asymptotics and conditional particle density}
+}
+
+\addtolength{\textheight}{2\baselineskip}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dd}{\mathrm d}
+
+\title[Extreme spatial winding in a Bose--Hubbard ring]
+  {Extreme spatial winding in the one-dimensional Bose--Hubbard model}
+\author{Felix Dongting Fei}
+\date{Manuscript draft, 19 December 2026}
+\keywords{Bose--Hubbard model, spatial winding, large deviations,
+  thermal worldlines, conditional particle density}
+
+\begin{document}
+
+\begin{abstract}
+We determine the large-spatial-winding asymptotics of the repulsive one-dimensional
+Bose--Hubbard ring at fixed positive temperature. First taking the thermodynamic
+limit in each fixed winding sector \(q\), the grand-canonical partition factor
+per site has logarithm
+\[
+ -\tfrac12 |q|\log|q|
+ +\tfrac12 |q|\bigl[1+\log(\beta J^2/U)\bigr]+o(|q|),
+\]
+where \(\beta\) is the inverse temperature, \(J\) the hopping, and \(U\) the
+on-site repulsion. At fixed positive particle density the leading
+logarithmic winding cost per site instead has coefficient one.
+Conditioning the grand-canonical law on large winding selects a spatially
+averaged particle density asymptotic to \(\sqrt{|q|/(\beta U)}\), with an
+exponential bound on deviations in the ordered limits. The upper bound uses a
+trace comparison for tilted hopping; the lower bound uses a set of synchronized
+bond histories with its full factorial weight. Consequences for the biased
+winding pressure and the finite-ring real-flux response are also given.
+\end{abstract}
+
+\maketitle
+
+\section{Model and results}\label{sec:results}
+
+Spatial winding in a path-integral representation describes the net motion of
+thermal paths around a periodic system. Its distribution determines the free
+energy's dependence on a real twist \cite{PollockCeperley}. For the
+one-dimensional Bose--Hubbard model, Kiely and Mueller \cite{KielyMueller}
+study the helicity modulus and the distinction between the low-temperature
+and large-size limits. Here the temperature is held fixed and we ask a
+different question: how much Gibbs weight is carried by paths with a very
+large specified spatial winding, and what particle density do those paths
+select?
+
+Fix \(\beta,J,U>0\) and \(\mu\in\R\). On a ring of \(L\geq3\) sites, let
+\(a_i^\dagger,a_i\) be the usual creation and annihilation operators and
+let \(n_i=a_i^\dagger a_i\). With indices taken modulo \(L\), set
+\begin{equation}\label{eq:ham}
+ H_L=\sum_{i=1}^L V(n_i)
+       -J\sum_{i=1}^L(a_{i+1}^\dagger a_i+a_i^\dagger a_{i+1}),
+ \qquad
+ V(n)=\tfrac U2 n(n-1)-\mu n .
+\end{equation}
+The Hamiltonian preserves \(N_L=\sum_i n_i\), so its finite-volume trace
+can be defined by summing the traces on
+\(\Sym^N\mathbb C^L\), \(N\geq0\). In the occupation-basis imaginary-time
+expansion at zero flux, every closed hopping history has nonnegative weight.
+Give a hop from \(i\) to \(i+1\) sign \(+1\) and a reverse hop sign \(-1\).
+At each site the initial and final occupations agree, so the net signed count
+on the incoming bond equals the net signed count on the outgoing bond. Their
+common integer is the spatial winding \(W\). It is not \(N_L\), an
+imaginary-time permutation-cycle length, or a real-time current.
+
+Let \(Z_{L,q}\) be the grand-canonical trace weight of \(W=q\), and let
+\(Z^{\mathrm{can}}_{L,N,q}\) be its fixed-\(N\) counterpart with the term
+\(-\mu N\) omitted. Write \(\PP_L\) for the normalized zero-flux
+grand-canonical path law, and use \(o_L(1)\) for a quantity tending to zero
+at fixed \(q,\beta,J,U,\mu\).
+
+\begin{theorem}[Winding cost and conditional density]\label{thm:main}
+For every \(q\in\Z\), there is \(r_q=r_{-q}>0\) such that
+\begin{equation}\label{eq:sector}
+ Z_{L,q}=r_q^L(1+o_L(1)).
+\end{equation}
+At fixed \(\beta,J,U,\mu\), as \(|q|\to\infty\),
+\begin{equation}\label{eq:largeq}
+ \boxed{\displaystyle
+ \log r_q=-\tfrac{|q|}{2}\log |q|
+          +\tfrac{|q|}{2}\bigl[1+\log(\beta J^2/U)\bigr]+o(|q|).}
+\end{equation}
+If \(N(L)/L\to\rho>0\) is a fixed sequence of canonical particle numbers, then
+\begin{equation}\label{eq:canonical}
+ -\frac1L\log\frac{Z^{\mathrm{can}}_{L,N(L),q}}
+                    {Z^{\mathrm{can}}_{L,N(L),0}}
+   = |q|\log |q|+O_\rho(|q|).
+\end{equation}
+The error in \eqref{eq:canonical} is uniform for all sufficiently large \(L\)
+along the sequence and all \(|q|\geq2\), with \(\beta,J,U\) fixed. No
+limit of the canonical fixed-winding free energy is assumed.
+
+In the grand-canonical law, for each \(\epsilon>0\),
+\begin{equation}\label{eq:conditional}
+ \begin{split}
+ \limsup_{|q|\to\infty}\frac1{|q|}
+    \limsup_{L\to\infty}\frac1L
+       \log\PP_L\!\left(
+       \left|\frac{N_L}{L\sqrt{|q|}}-\frac1{\sqrt{\beta U}}\right|
+           \geq\epsilon\ \middle|\ W=q\right)
+ \leq -\frac{\beta U\epsilon^2}{32}.
+ \end{split}
+\end{equation}
+Here \(N_L\) inside the probability denotes the conserved but random total
+particle number of the grand-canonical history.
+\end{theorem}
+
+The limits in \eqref{eq:largeq} and \eqref{eq:conditional} take \(L\to\infty\)
+first, with \(q\) fixed. The cost relative to zero winding in the
+grand-canonical system is \(\log r_0-\log r_q\), so the first term of
+\eqref{eq:largeq} is half the corresponding cost in \eqref{eq:canonical}.
+This difference concerns a rare nonlocal observable. It is not an assertion
+of ensemble inequivalence for ordinary equilibrium observables.
+In \eqref{eq:conditional} no particles are created along a path:
+conditioning selects sectors with more particles already present. The larger
+occupations increase the bosonic hopping matrix elements and make rapid
+winding less costly. The exact linear term in \eqref{eq:largeq} is independent
+of \(\mu\).
+
+Two different uses of the weights should be distinguished. A real bias \(h\)
+of the \emph{signed count} multiplies every forward and reverse hop by
+\(e^h\) and \(e^{-h}\), respectively. It gives the positive generating sum
+\begin{equation}\label{eq:tilt}
+ \widetilde Z_L(h)=\sum_{q\in\Z} e^{hLq}Z_{L,q}.
+\end{equation}
+This is a non-Hermitian hopping tilt, or a formal imaginary vector
+potential, not a real flux or dynamical probe.
+Hamazaki, Kawabata, and Ueda \cite{HamazakiKawabataUeda} use asymmetric
+hopping to study spectral transitions with disorder. Zheng et al.\
+\cite{ZhengQiaoWangCaoChen} solve the strictly unidirectional
+Bose--Hubbard model by Bethe ansatz and identify a ground-state
+transition. The fixed-temperature problem here has two nonzero hopping
+amplitudes at every finite \(h\) and concerns the positive spatial-winding
+weights, not the non-Hermitian spectrum.
+
+\begin{corollary}[Real winding bias]\label{cor:tilt}
+The dimensionless biased pressure satisfies
+\begin{equation}\label{eq:pressure}
+ p(h)=\lim_{L\to\infty}L^{-1}\log\widetilde Z_L(h)
+      =\max_{q\in\Z}\{\log r_q+hq\},\qquad h\in\R.
+\end{equation}
+On compact intervals the maximum is over finitely many affine functions.
+The biased winding law converges to the uniform law on the finite set of
+maximizers at each fixed \(h\). With \(v(h)=(\beta J^2/U)e^{2h}\),
+\begin{equation}\label{eq:largeh}
+ p(h)\sim \tfrac12 v(h),\qquad q(h)\sim v(h)
+ \quad(h\to+\infty)
+\end{equation}
+for every choice of maximizing winding \(q(h)\). Thus \(p(h)\) has infinitely
+many slope jumps.
+\end{corollary}
+
+By contrast, a real physical twist \(\theta\) multiplies a forward
+hop on one bond by \(e^{i\theta}\) and its reverse by \(e^{-i\theta}\).
+Let \(\widehat Z_L(\theta)\) be the resulting Hermitian Gibbs trace and
+\(F_L(\theta)=-\beta^{-1}\log\widehat Z_L(\theta)\).
+
+\begin{corollary}[Physical flux]\label{cor:flux}
+The Fourier coefficients of \(\widehat Z_L(\theta)/\widehat Z_L(0)\)
+are exactly \(\PP_L(W=q)\), and \(F_L''(0)=\beta^{-1}\EE_L[W^2]\).
+Define
+\[
+ r_*=\max_{q\ne0}r_q,\qquad
+ \mathcal M_*=\{q\in\Z\setminus\{0\}:r_q=r_*\}.
+\]
+Then \(r_*<r_0\), \(\mathcal M_*\) is finite and nonempty, and
+\begin{equation}\label{eq:curvature}
+ F_L''(0)\sim
+ \beta^{-1}\Bigl(\sum_{q\in\mathcal M_*}q^2\Bigr)(r_*/r_0)^L
+ \qquad (L\to\infty).
+\end{equation}
+The result does not identify the maximizing nonzero sectors.
+\end{corollary}
+
+\section{A finite-volume trace bound}\label{sec:trace}
+
+Let \(H_{L,N}(h)\) be the matrix on \(\Sym^N\mathbb C^L\) obtained by
+inserting the real hopping weights of \eqref{eq:tilt} in \eqref{eq:ham}.
+The usual ordered Dyson expansion with diagonal part \(\sum_i V(n_i)\)
+and rescaled times \(t\in[0,1]\) has a factor \(\beta J\) at each hop,
+the ladder matrix elements, and the diagonal factor
+\(\exp[-\beta\int_0^1\sum_i V(n_i(t))\,\dd t]\).
+The integrated signed count across all bonds of a closed history is \(LW\).
+Thus summing \(\Tr e^{-\beta H_{L,N}(h)}\) over \(N\) gives
+\eqref{eq:tilt}, by nonnegativity. On an individual fixed-\(N\) subspace
+the same identity holds with sector weights \(e^{\beta\mu N}
+Z^{\mathrm{can}}_{L,N,q}\).
+
+\begin{lemma}\label{lem:trace}
+Set
+\[
+ \begin{gathered}
+ c(h)=\mu+\tfrac U2+2J\cosh h,\qquad
+ B_J(h)=\frac{\beta c(h)^2}{2U}+\log C_{\beta,U},\\
+ C_{\beta,U}=\sup_{v\in\R}\sum_{n\geq0}e^{-\beta U(n-v)^2/2}.
+ \end{gathered}
+\]
+Then \(C_{\beta,U}<\infty\), and for every \(q\) and real \(h\),
+\begin{equation}\label{eq:trace}
+ Z_{L,q}\leq e^{-hLq}\widetilde Z_L(h)
+          \leq e^{L(B_J(h)-hq)}.
+\end{equation}
+Moreover \(\widetilde Z_L(h)\) is bounded above by the zero-flux Gibbs
+trace at hopping \(J\cosh h\) and the same \(\beta,U,\mu\).
+\end{lemma}
+
+\begin{proof}
+In a fixed particle sector write \(H_{L,N}(h)=S+A\), where \(S\) is
+Hermitian and \(A\) skew-Hermitian. The Lie product formula and Schatten
+H\"older give
+\begin{equation}\label{eq:skew}
+ \|e^{-\beta(S+A)}\|_1
+ \leq \limsup_{m\to\infty}
+       \|(e^{-\beta S/m}e^{-\beta A/m})^m\|_1
+ \leq \Tr e^{-\beta S}.
+\end{equation}
+Indeed \(e^{-\beta A/m}\) is unitary, and using \(m\) factors of
+Schatten exponent \(m\) gives
+\(\|e^{-\beta S/m}\|_m^m=\Tr e^{-\beta S}\). The
+positive Dyson trace is bounded by this trace norm.
+The Hermitian part \(S\) is precisely the zero-flux Hamiltonian at
+\(J\cosh h\); summing proves the last assertion, once finiteness has
+been established.
+
+On each bond \(a_{i+1}^\dagger a_i+a_i^\dagger a_{i+1}\leq n_i+n_{i+1}\)
+in form sense. Hence \(S\geq\sum_i(Un_i^2/2-c(h)n_i)\).
+By min--max, the trace is at most the sum of the diagonal Gibbs
+weights of this lower bound on the same particle subspace. We can
+now sum over particle numbers and use the product of the unrestricted
+single-site sums. Completing the square yields
+\[
+ \widetilde Z_L(h)
+ \leq
+ \left(\sum_{n\geq0} e^{-\beta(Un^2/2-c(h)n)}\right)^L
+ \leq e^{L B_J(h)}.
+\]
+The lattice Gaussian is bounded uniformly in the center, by extending the
+sum to \(n\in\Z\) and reducing the center modulo one.
+Finally the first inequality in \eqref{eq:trace} uses the nonnegative
+sector weights. In particular the sum over \(N\) and removal of any
+particle-number cutoff are justified by nonnegativity and the displayed
+finite bound.
+\end{proof}
+
+\section{The winding-sector transfer operator}\label{sec:transfer}
+
+A bond history \(a\) consists of an ordered list of times in \((0,1)\)
+with signs in \(\{+1,-1\}\). Denote its length by \(|a|\), its signed
+count by \(w(a)\), and the set with \(w(a)=q\) by \(E_q\).
+The measure \(\nu\) on histories is Lebesgue measure on each ordered
+simplex and counting measure on its marks; the empty history has unit
+mass. At a site between left history \(a\) and right history \(b\),
+the marks of \(a\) change occupation by their indicated signs and
+the marks of \(b\) by the opposite signs. For each starting occupation
+\(n\) with an admissible closed path, write \(n(t)\) for this path and
+\(\mathcal A_n(a,b)\) for the product of its local square-root ladder
+factors. Define
+\begin{equation}\label{eq:kernel}
+ K(a,b)=(\beta J)^{(|a|+|b|)/2}
+       \sum_{\substack{n\geq0\\ \text{admissible, closed}}}
+          \mathcal A_n(a,b)\,
+          \exp\!\left[-\beta\int_0^1 V(n(t))\,\dd t\right].
+\end{equation}
+Coincident times of distinct events can be discarded as a null set.
+The kernel vanishes unless \(w(a)=w(b)\). When the signed counts agree,
+a sufficiently large starting occupation gives a positive contribution,
+so \(K\) is strictly positive almost everywhere on each \(E_q\times E_q\).
+
+\begin{lemma}\label{lem:transfer}
+The integral operator \(K\) on \(L^2(\nu)\) is Hilbert--Schmidt. For its
+restriction \(K_q\) to \(L^2(E_q,\nu)\),
+\begin{equation}\label{eq:cyclic}
+ Z_{L,q}=\Tr K_q^L\qquad(L\geq3).
+\end{equation}
+The spectral radius \(r_q\) of \(K_q\) is positive and satisfies
+\eqref{eq:sector}.
+\end{lemma}
+
+\begin{proof}
+Impose a local occupation cutoff \(m\) in \eqref{eq:kernel}, giving \(K^{(m)}\).
+Squaring the kernel doubles the site's occupation path while keeping the
+two incident histories common to the copies. Each common event either
+raises both occupations or lowers both. Each of the two history channels
+supplies both kinds of event. After time integration this is exactly the
+two-oscillator Dyson trace
+\[
+ \|K^{(m)}\|_2^2
+ =\Tr\exp\!\left[
+ -\beta\left\{V(n_1)+V(n_2)-2J
+       \bigl(b_1^\dagger b_2^\dagger+b_1b_2\bigr)\right\}\right],
+\]
+where \(b_j\) denotes the truncated annihilation operator on copy \(j\).
+This is a pair creation and annihilation term, not ordinary hopping.
+The equality follows by merging the two ordered simplex measures according
+to the total chronological order of their event times.
+For any state in the finite two-copy space, Cauchy--Schwarz gives
+\[
+ \big|\langle b_1^\dagger b_2^\dagger+b_1b_2\rangle\big|
+ \leq \langle n_1+n_2+1\rangle.
+\]
+Consequently the trace is bounded, uniformly in \(m\), by the
+confining diagonal Gibbs sum
+\[
+ \sum_{n_1,n_2\geq0}e^{-\beta[V(n_1)+V(n_2)-2J(n_1+n_2+1)]}.
+\]
+Monotone convergence on the nonnegative kernels gives \(K\in L^2(\nu^2)\)
+and \(K^{(m)}\to K\) in Hilbert--Schmidt norm.
+
+For the physical ring, the product of the site kernels gives each
+physical event its full factor \(\beta J\), the two ladder elements at its
+endpoints, and the product of the on-site path weights. Integrating the
+history on every bond partitions the full Dyson simplex according to its
+interleavings of ordered bond events; there is no additional factorial.
+This proves the identity first with the local cutoff, with the trace
+equal to the cyclic integral of the kernels. For a Hilbert--Schmidt
+kernel the cyclic identity follows by composing kernels and using
+\(\Tr(AB)=\int A(a,b)B(b,a)\,\dd\nu(a)\dd\nu(b)\) for
+Hilbert--Schmidt factors; the nonnegative compositions also permit
+Tonelli's theorem. Removing the cutoff in the path sum by monotone
+convergence gives the full physical trace: every finite history
+eventually appears. On the operator side the convergence of
+\((K_q^{(m)})^L\) is in trace norm, since two Hilbert--Schmidt
+factors suffice for trace class. This proves \eqref{eq:cyclic}.
+
+On the set of histories consisting of exactly \(|q|\) events of the
+sign of \(q\) (the empty history for \(q=0\)), the kernel is bounded
+below by a positive constant using an initial occupation \(|q|+1\).
+This rank-one lower bound on a set of positive measure implies \(r_q>0\).
+By the Perron--Jentzsch theorem for compact positive integral operators
+with strictly positive kernel \cite[Theorem V.6.6]{Schaefer}, \(r_q\) is
+an algebraically simple eigenvalue with strictly positive left and right
+eigenvectors. There is no other peripheral eigenvalue: if \(K_q f=\lambda f\)
+with \(|\lambda|=r_q\), test \(K_q|f|\geq r_q|f|\) against the positive left
+eigenvector. Equality and strict kernel positivity force \(f\) to have
+constant phase, hence \(\lambda=r_q\).
+Write \(K_q=r_qP_q+R_q\), where \(P_q\) has
+rank one and \(P_qR_q=R_qP_q=0\). Since \(R_q^2\) is trace class,
+\(\Tr R_q^L=O((\eta_qr_q)^L)\) for some \(\eta_q<1\), by applying
+the spectral-radius formula to \(R_q^{L-2}\). This yields
+\eqref{eq:sector}. Reflection of the ring exchanges \(q\) and \(-q\).
+\end{proof}
+
+\section{Sharp grand-canonical winding asymptotics}\label{sec:asym}
+
+By reflection it suffices to take \(q>0\).
+Taking \(L\)-th roots in \eqref{eq:trace} and using
+Lemma~\ref{lem:transfer} yields
+\begin{equation}\label{eq:rq-upper}
+ \log r_q\leq B_J(h)-hq .
+\end{equation}
+Choose \(h=h_q=\tfrac12\log(qU/(\beta J^2))\). Since
+\(J e^{h_q}=\sqrt{qU/\beta}\), one has
+\(c(h_q)=\sqrt{qU/\beta}+O(1)\) and
+\(\beta c(h_q)^2/(2U)=q/2+O(\sqrt q)\).
+Substitution proves the upper bound in \eqref{eq:largeq},
+including the linear coefficient.
+
+For the lower bound, let \(M=\lfloor q^{3/4}\rfloor\) and divide the
+unit interval into \(M\) equal bins. Let \(\mathcal A_q\subset E_q\)
+be the histories of exactly \(q\) positive marks with
+\[
+ m_j=\lfloor jq/M\rfloor-\lfloor (j-1)q/M\rfloor
+ \quad\text{marks in bin }j,\qquad j=1,\ldots,M.
+\]
+At a bin boundary the count differs from \(qt\) by at most one.
+Inside a bin both the count and \(qt\) range between their boundary
+values, so the deviation is at most \(1+\lceil q/M\rceil\).
+In particular the count difference for any pair of histories in
+\(\mathcal A_q\) is uniformly bounded by
+\(d_q=2(1+\lceil q/M\rceil)=o(\sqrt q)\).
+
+The history measure of this entire synchronized set is
+\begin{equation}\label{eq:measure}
+ \nu(\mathcal A_q)=\frac{M^{-q}}{\prod_{j=1}^M m_j!}
+                =\frac{\pi_q}{q!},
+ \qquad
+ \pi_q=\frac{q!}{\prod_j m_j!} M^{-q}.
+\end{equation}
+Here \(\pi_q\) is the multinomial probability of the specified bin
+counts. Since \(m_j\leq q/M+1\), Stirling bounds give
+\[
+ \log\pi_q
+ \geq -q\log(1+M/q)-O(M\log(q+1))=-o(q).
+\]
+The first error arises by bounding \(\sum_j m_j\log m_j\) by
+\(q\log(q/M+1)\); the second is the sum of Stirling remainders.
+Thus the synchronized subset has measure \(e^{-o(q)}/q!\).
+
+Use \(n_q=\lfloor\sqrt{q/(\beta U)}\rfloor\) as the initial occupation
+for \emph{every} pair of histories in \(\mathcal A_q\times\mathcal A_q\).
+All occupations then lie in \([n_q-d_q,n_q+d_q]\), and the
+\(2q\) local ladder factors have product at least \((n_q-d_q)^q\).
+For large \(q\) the interval starts at a positive integer, and the
+on-site Boltzmann factor is bounded below by
+\[
+ \exp\!\left[-\frac{\beta U}{2}(n_q+d_q)^2
+             -\beta|\mu+U/2|(n_q+d_q)\right]
+ =\exp[-q/2+o(q)].
+\]
+With the exact hopping weight in \eqref{eq:kernel}, this gives a uniform
+lower bound for \(K_q(a,b)\) on \(\mathcal A_q\times\mathcal A_q\).
+Restrict every bond in the cyclic integral \eqref{eq:cyclic} to
+\(\mathcal A_q\). After taking \(L\)-th roots the result is
+\[
+ r_q\ \geq\ \nu(\mathcal A_q)(\beta J)^q
+               (n_q-d_q)^q e^{-q/2+o(q)}.
+\]
+Using \eqref{eq:measure},
+\(\log(n_q-d_q)=\tfrac12\log q-\tfrac12\log(\beta U)+o(1)\), and
+\(\log q!=q\log q-q+o(q)\) proves the matching lower bound in
+\eqref{eq:largeq}.
+
+\section{Fixed particle density and the conditional density}\label{sec:density}
+
+\subsection{Fixed-density winding cost}
+
+At fixed \(N\) and without the chemical term, the Hermitian part of
+the tilted Hamiltonian is bounded below by \(-2J N\cosh h\), since the
+on-site interaction is nonnegative. By \eqref{eq:skew}, for \(h\) real
+\[
+ Z^{\mathrm{can}}_{L,N,q}
+ \leq \binom{N+L-1}{L-1}
+       \exp\!\left[2\beta J N\cosh h-hLq\right].
+\]
+For \(N/L\) in a bounded interval the dimension factor is
+\(\exp[O_\rho(L)]\). Taking \(h=\log q\) for \(q\geq2\) gives
+\(L^{-1}\log Z^{\mathrm{can}}_{L,N,q}\leq-q\log q+O_\rho(q)\).
+
+For a lower bound use the balanced periodic occupation
+\begin{equation}\label{eq:balanced}
+ n_i^0=\lfloor iN/L\rfloor-\lfloor (i-1)N/L\rfloor .
+\end{equation}
+Its sum is \(N\), and its entries are bounded uniformly at fixed
+\(\rho\). For all sufficiently large \(L\), \(N/L\geq\rho/2\) and every
+block of \(G=\lceil2/\rho\rceil+1\) consecutive sites contains an
+occupied site: the block sum is at least \(\lfloor GN/L\rfloor\).
+Divide the time interval into \(q\) equal bins and require exactly
+one forward hop on each bond in every bin. In each bin assign phase
+zero to the outgoing hops of occupied sites and assign an empty site's
+outgoing hop the phase given by its distance from the preceding
+occupied site. There are at most \(G\) phases. Place its hop time
+anywhere in the corresponding ordered interval of length \(1/(Gq)\)
+inside the bin.
+An empty site receives before it sends; an initially occupied site
+can send regardless of whether it has received. Hence every site is
+back at \(n_i^0\) at the end of each bin and never exceeds \(n_i^0+1\).
+Each ladder contribution is at least one. This yields
+\[
+ Z^{\mathrm{can}}_{L,N,q}
+ \geq e^{-O_\rho(L)}\left(\frac{\beta J}{Gq}\right)^{qL}.
+\]
+For \(q=0\) the static path at \eqref{eq:balanced} gives a lower bound
+\(e^{-O_\rho(L)}\), and the finite-dimensional trace upper bound at
+\(h=0\) gives \(e^{O_\rho(L)}\). These estimates prove
+\eqref{eq:canonical} by reflection.
+
+\subsection{Conditioned density}
+
+Write \(n=N/L\) and \(Z^\mu_{L,N,q}=e^{\beta\mu N}Z^{\mathrm{can}}_{L,N,q}\). At \(h=h_q\) keep the total particle number in
+the proof of Lemma~\ref{lem:trace}: on this subspace
+\(\sum_i n_i^2\geq N^2/L\). Also
+\[
+ \binom{N+L-1}{L-1}\leq e^{L s(n)},\qquad
+ s(n)=(1+n)\log(1+n)-n\log n\leq 1+\log(1+n),
+\]
+where \(s(0)=0\). The dimension bound follows by bounding a coefficient of
+\((1-z)^{-L}\) at \(z=n/(1+n)\) for \(n>0\).
+With \(c_q=c(h_q)\) and \(n_q^*=c_q/U\), the completed square yields
+\begin{equation}\label{eq:densitybound}
+ L^{-1}\log Z^\mu_{L,N,q}
+ \leq \frac{\beta c_q^2}{2U}-h_q q
+      -\frac{\beta U}{2}(n-n_q^*)^2+s(n).
+\end{equation}
+Here \(n_q^*/\sqrt q\to 1/\sqrt{\beta U}\) and \(n_q^*>0\) for
+large \(q\). The function \(\log(1+n)\) is 1-Lipschitz on \(n\geq0\);
+bounding \(|n-n_q^*|\) by a quadratic plus a constant thus gives
+\[
+ s(n)\leq O(\log q)+\frac{\beta U}{4}(n-n_q^*)^2 .
+\]
+If \(|n/\sqrt q-1/\sqrt{\beta U}|\geq\epsilon\), then for all sufficiently
+large \(q\), \(|n-n_q^*|\geq\tfrac\epsilon2\sqrt q\). Use half of the
+remaining negative quadratic in \eqref{eq:densitybound} to get the
+cost \(\beta U\epsilon^2 q/32\) on the bad set. The other half controls
+the sum over \(N\):
+\[
+ \sum_{N\geq0}\exp\!\left[-\frac{\beta U}{8L}(N-Ln_q^*)^2\right]
+ =O(1+\sqrt L)
+\]
+uniformly in the center. Therefore the logarithm of the restricted
+numerator, divided by \(L\) and with \(L\to\infty\), has upper limit
+\(\beta c_q^2/(2U)-h_qq+O(\log q)-\beta U\epsilon^2q/32\).
+The denominator for the conditional probability is \(Z_{L,q}\),
+whose logarithm per site tends to \(\log r_q\).
+By \eqref{eq:largeq},
+\(\log r_q=\beta c_q^2/(2U)-h_qq+o(q)\), as needed to subtract
+the denominator. Dividing by \(q\) and taking the outer limit proves
+\eqref{eq:conditional} for \(q>0\), and reflection proves it for \(q<0\).
+This is a statement about the spatial average, not the distribution
+of an individual site's occupation.
+
+\section{Winding bias and real twist}\label{sec:flux}
+
+\begin{proof}[Proof of Corollary~\ref{cor:tilt}]
+For \(q>0\), apply \eqref{eq:trace} at \(h+1\) to obtain
+\[
+ e^{hLq}Z_{L,q}\leq e^{L(B_J(h+1)-q)}.
+\]
+For \(q<0\) use \(h-1\). On compact sets of \(h\) this
+controls the sum over large \(|q|\) exponentially in \(L\),
+even after a fixed polynomial weight in \(q\).
+The \(q=0\) term has positive per-site factor \(r_0\), so by taking
+the cutoff large enough the tail is strictly below the leading
+exponent. On the finite remainder, \eqref{eq:sector} proves
+\eqref{eq:pressure} and the limiting equal weights at ties.
+The maximum is over finitely many affine functions locally, also
+by \eqref{eq:largeq}.
+
+For \(q>0\), \eqref{eq:largeq} gives
+\begin{equation}\label{eq:tiltlarge}
+ \log r_q+hq=\frac q2[1+\log(v(h)/q)]+o(q).
+\end{equation}
+The negative and zero sectors are uniformly bounded above for \(h\geq0\);
+a positive integer nearest \(v(h)\) gives \(\tfrac12v(h)+o(v(h))\).
+An optimizing \(q\) cannot have \(q/v(h)\to\infty\), since
+\eqref{eq:tiltlarge} would be negative. Nor can \(q/v(h)\to0\):
+a bounded \(q\) gives \(O(h)\), and an unbounded \(q=o(v(h))\)
+gives \(o(v(h))\) by \eqref{eq:tiltlarge}. On compact intervals of
+positive \(q/v(h)\), the function \(t(1-\log t)\) has its
+unique maximum at \(t=1\); comparison to the integer nearest \(v(h)\)
+proves \eqref{eq:largeh}. As the optimizing slopes are unbounded and
+the set of participating lines is locally finite, there are
+infinitely many slope jumps.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:flux}]
+The Dyson series for the Hermitian twist on a single bond is
+\begin{equation}\label{eq:phys}
+ \widehat Z_L(\theta)=\sum_{q\in\Z} e^{iq\theta} Z_{L,q},
+ \qquad \widehat Z_L(0)=\widetilde Z_L(0).
+\end{equation}
+The tails in \eqref{eq:trace} at \(h=\pm1\) justify differentiating twice.
+The trace is strictly positive for real \(\theta\); reflection gives
+\(\EE_L[W]=0\). Dividing \eqref{eq:phys} by its value at zero
+and differentiating \(-\beta^{-1}\log\widehat Z_L\) prove the
+Fourier and curvature identities.
+
+We next show that \(q=0\) is the only sector attaining \(p(0)\).
+For \(j\geq0\), write \(Z_L^{(j)}(0)\) for the zero-flux Gibbs
+trace at hopping \(j\). With a finite total-particle cutoff,
+\(j\mapsto\log Z_L^{(j)}(0)\) is convex by the Gibbs variational
+principle. It is nonnegative by the vacuum and has the uniform
+upper bound \(LB_{2J}(0)\) at \(j=2J\) by Lemma~\ref{lem:trace}.
+Taking the secant between \(J\) and \(2J\) gives, for \(\cosh h\leq2\),
+\[
+ \log Z_L^{(J\cosh h)}(0)-\log Z_L^{(J)}(0)
+ \leq LB_{2J}(0)(\cosh h-1).
+\]
+This remains true after taking off the cutoff. By the last assertion
+of Lemma~\ref{lem:trace}, \(e^{hLq} Z_{L,q}\leq Z_L^{(J\cosh h)}(0)\).
+Take \(L\to\infty\) and choose \(h=\operatorname{sgn}(q)h_0\), with
+\(h_0>0\) so small that \(\cosh h_0\leq2\) and
+\(B_{2J}(0)(\cosh h_0-1)\leq h_0/2\).
+Then for \(q\ne0\),
+\[
+ \log r_q\leq p(0)-h_0|q|+h_0/2\leq p(0)-h_0/2.
+\]
+Equation~\eqref{eq:pressure} now gives \(p(0)=\log r_0\) and the
+strict separation \(r_*<r_0\).
+
+The denominator in \(\EE_L[W^2]\) is \(r_0^L(1+o(1))\) by
+this separation and the same tail bound used for \(p(0)\).
+In the numerator, choose a fixed winding cutoff large enough that
+\(\sum_{|q|\text{ above cutoff}}q^2 Z_{L,q}=o(r_*^L)\),
+using \eqref{eq:trace} again at \(h=\pm1\). For the finitely many
+remaining terms, \eqref{eq:sector} leaves exactly the contributions
+\(q^2r_*^L(1+o(1))\) with \(q\in\mathcal M_*\). This proves
+\eqref{eq:curvature}.
+\end{proof}
+
+\begin{thebibliography}{9}
+
+\bibitem{HamazakiKawabataUeda}
+R.~Hamazaki, K.~Kawabata, and M.~Ueda,
+\emph{Non-Hermitian many-body localization},
+Phys.\ Rev.\ Lett.\ \textbf{123} (2019), 090603.
+\href{https://doi.org/10.1103/PhysRevLett.123.090603}{DOI: 10.1103/PhysRevLett.123.090603}.
+
+\bibitem{KielyMueller}
+T.~G.~Kiely and E.~J.~Mueller,
+\emph{Superfluidity in the one-dimensional Bose-Hubbard model},
+Phys.\ Rev.\ B \textbf{105} (2022), 134502.
+\href{https://doi.org/10.1103/PhysRevB.105.134502}{DOI: 10.1103/PhysRevB.105.134502}.
+
+\bibitem{PollockCeperley}
+E.~L.~Pollock and D.~M.~Ceperley,
+\emph{Path-integral computation of superfluid densities},
+Phys.\ Rev.\ B \textbf{36} (1987), 8343--8352.
+\href{https://doi.org/10.1103/PhysRevB.36.8343}{DOI: 10.1103/PhysRevB.36.8343}.
+
+\bibitem{Schaefer}
+H.~H.~Schaefer,
+\emph{Banach Lattices and Positive Operators},
+Grundlehren der mathematischen Wissenschaften, vol.~215,
+Springer-Verlag, Berlin, 1974.
+\href{https://doi.org/10.1007/978-3-642-65970-6}{DOI: 10.1007/978-3-642-65970-6}.
+
+\bibitem{ZhengQiaoWangCaoChen}
+M.~Zheng, Y.~Qiao, Y.~Wang, J.~Cao, and S.~Chen,
+\emph{Exact solution of the Bose-Hubbard model with unidirectional hopping},
+Phys.\ Rev.\ Lett.\ \textbf{132} (2024), 086502.
+\href{https://doi.org/10.1103/PhysRevLett.132.086502}{DOI: 10.1103/PhysRevLett.132.086502}.
+
+\end{thebibliography}
+
+\end{document}
