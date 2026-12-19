@@ -1,0 +1,6 @@
+import GinibreEdgeWeakConvergence
+
+#print axioms GinibreWall.edgeActual_strip_Laplace_to_actual_marked_Airy
+#print axioms GinibreWall.edgeActual_and_reference_count_tight
+#print axioms GinibreWall.edgeActual_weakLaws_common_compact
+#print axioms GinibreWall.edgeActual_ginibre_marked_Airy_strip_weak
