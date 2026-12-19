@@ -1,0 +1,7 @@
+import GinibreBulkDppWeak
+
+#print axioms GinibreWall.bulkWallPhysicalFeature_isometry
+#print axioms GinibreWall.bulkWallPhysicalFeature_local_trace
+#print axioms GinibreWall.bulkPrintedKernel_eq_physical_feature_Gram
+#print axioms GinibreWall.bulkActual_projection_dpp_reference
+#print axioms GinibreWall.bulkActual_ginibre_converges_on_compact_windows
