@@ -1,0 +1,18 @@
+import OverhauserFermi
+
+#check OverhauserActual.exact_tangent_sine_gain
+#print axioms OverhauserActual.exact_tangent_sine_gain
+#check OverhauserActual.bounded_interior_trial_gain
+#print axioms OverhauserActual.bounded_interior_trial_gain
+#check OverhauserActual.rotation_orthogonal
+#print axioms OverhauserActual.rotation_orthogonal
+#check OverhauserActual.selected_rotation_exchange_exact
+#print axioms OverhauserActual.selected_rotation_exchange_exact
+#check OverhauserActual.actual_tangent_disk_normalized
+#print axioms OverhauserActual.actual_tangent_disk_normalized
+#check OverhauserActual.rotated_gain_tendsto
+#print axioms OverhauserActual.rotated_gain_tendsto
+#check OverhauserActual.actual_superthreshold_tangent_gain
+#print axioms OverhauserActual.actual_superthreshold_tangent_gain
+#check OverhauserActual.superthreshold_strict_gain_from_physical_dispersion
+#print axioms OverhauserActual.superthreshold_strict_gain_from_physical_dispersion
