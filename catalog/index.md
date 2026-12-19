@@ -113,6 +113,7 @@
 - [Finite-flux classification of anomalous acoustic interfaces](../physics/mathematical-physics/finite-flux-anomalous-acoustic-interfaces/) · December 19, 2026
 - [Macroscopic electrostatic screening in unconfined quantum jellium](../physics/mathematical-physics/macroscopic-screening-unconfined-jellium/) · December 19, 2026
 - [Extreme spatial winding in the one-dimensional Bose–Hubbard model](../physics/mathematical-physics/bose-hubbard-extreme-spatial-winding/) · December 19, 2026
+- [Strong lifting of spinless fermionic densities and continuity of the Levy–Lieb and Lieb functionals](../physics/mathematical-physics/spinless-fermionic-density-lifting/) · December 19, 2026
 - [A sharp quantum gap from the spectral width of signed transverse-field Ising couplings](../physics/mathematical-physics/signed-tfim-spectral-width-quantum-gap/) · December 17, 2026
 - [The weak-coupling energy cost of spin-separated fermion signs](../physics/mathematical-physics/weak-coupling-spin-separated-fermion-signs/) · December 17, 2026
 - [Integer-power asymptotics at the critical charge of a two-electron atom](../physics/mathematical-physics/two-electron-critical-charge-bound-branch/) · December 17, 2026
