@@ -1,0 +1,6 @@
+import MZUnrestrictedObservedH4
+
+#check MZFeedbackUnrestricted.original_unrestricted_H4
+#check MZFeedbackUnrestricted.original_unrestricted_H5
+#print axioms MZFeedbackUnrestricted.original_unrestricted_H4
+#print axioms MZFeedbackUnrestricted.original_unrestricted_H5
