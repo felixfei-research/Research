@@ -1,0 +1,14 @@
+import CaflischScalarMain
+
+#check CaflischScalar.actual_scalar_conductor_palm_rates
+#print axioms CaflischScalar.actual_scalar_conductor_palm_rates
+#check CaflischScalar.scalar_shell_uniform_eventual
+#print axioms CaflischScalar.scalar_shell_uniform_eventual
+#check CaflischScalar.physical_coarse_green_lower
+#print axioms CaflischScalar.physical_coarse_green_lower
+#check CaflischScalar.erased_branch_in_original_law
+#print axioms CaflischScalar.erased_branch_in_original_law
+#check CaflischScalar.ScalarConductorInputs.campbell
+#print axioms CaflischScalar.ScalarConductorInputs.campbell
+#check CaflischScalar.isolated_mark_exact_insertion
+#print axioms CaflischScalar.isolated_mark_exact_insertion
