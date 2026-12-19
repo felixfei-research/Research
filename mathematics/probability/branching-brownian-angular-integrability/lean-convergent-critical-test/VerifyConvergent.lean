@@ -1,0 +1,13 @@
+import BBMConvergentTheorem
+
+#check BBMConvergent.killed_endpoint_density_comparison
+#check BBMConvergent.actual_finite_killed_moment
+#check BBMConvergent.actual_single_barrier_critical_angular
+#check BBMConvergent.actual_recover_at_no_crossing
+#check BBMConvergent.actual_bbm_critical_convergent
+
+#print axioms BBMConvergent.killed_endpoint_density_comparison
+#print axioms BBMConvergent.actual_finite_killed_moment
+#print axioms BBMConvergent.actual_single_barrier_critical_angular
+#print axioms BBMConvergent.actual_recover_at_no_crossing
+#print axioms BBMConvergent.actual_bbm_critical_convergent
