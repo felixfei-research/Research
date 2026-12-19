@@ -1,0 +1,13 @@
+import WaveOriginalTheorem
+
+#check CriticalWave.actual_truncation_pairing
+#check CriticalWave.physical_noise_energy_scale
+#check CriticalWave.actual_positive_wave_growth
+#check CriticalWave.actual_growing_tilt_divergence
+#check CriticalWave.actual_critical_wave_superthreshold
+
+#print axioms CriticalWave.actual_truncation_pairing
+#print axioms CriticalWave.physical_noise_energy_scale
+#print axioms CriticalWave.actual_positive_wave_growth
+#print axioms CriticalWave.actual_growing_tilt_divergence
+#print axioms CriticalWave.actual_critical_wave_superthreshold
