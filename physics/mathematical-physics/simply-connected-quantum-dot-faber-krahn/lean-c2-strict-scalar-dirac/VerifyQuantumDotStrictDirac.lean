@@ -1,0 +1,11 @@
+import QuantumDotC2StrictDirac
+
+#check QuantumDotRigidity.disk_of_regular_latitudes
+#check QuantumDotRigidity.bottom_ratio_antitone
+#check QuantumDotRigidity.dirac_comparison_with_equal_area_scalar
+#check QuantumDotRigidity.original_c2_scalar_and_dirac_strict_faber_krahn
+
+#print axioms QuantumDotRigidity.disk_of_regular_latitudes
+#print axioms QuantumDotRigidity.bottom_ratio_antitone
+#print axioms QuantumDotRigidity.dirac_comparison_with_equal_area_scalar
+#print axioms QuantumDotRigidity.original_c2_scalar_and_dirac_strict_faber_krahn
