@@ -1,0 +1,265 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{microtype}
+\usepackage[letterpaper,hmargin=1.1in,vmargin=1.08in,includehead,includefoot]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Nuclear-contact instability in the complete Coulomb dispersion hierarchy},
+  pdfauthor={Felix Dongting Fei},
+  pdfsubject={Uniformly calibrated dispersion and nuclear-contact instability in the clamped molecular-hydrogen united-atom limit},
+  pdfkeywords={Coulomb Hamiltonian, van der Waals interaction, nuclear contact, united-atom limit}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\He}{\mathrm{He}}
+\newcommand{\Id}{\mathrm I}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ip}[2]{\left\langle #1,#2\right\rangle}
+\numberwithin{equation}{section}
+
+\title[Nuclear-contact instability in Coulomb dispersion]{Nuclear-contact instability in the complete\\ Coulomb dispersion hierarchy}
+\author{Felix Dongting Fei}
+\date{19 December 2026 (manuscript date)}
+\subjclass[2020]{81V55, 81V45, 81Q10}
+\keywords{Coulomb Hamiltonian, van der Waals interaction, nuclear contact, united-atom limit}
+
+\begin{document}
+\begin{abstract}
+Can long-range ground-state interaction energies stably determine electronic contact at nuclei? For a neutral clamped hydrogen molecule with proton separation \(d\), its complete hierarchy of leading connected dispersion coefficients against hydrogen reference atoms converges to that of helium. The convergence is uniform over fragment order and molecular orientation after normalization by the all-hydrogen coefficients. The contact, however, approaches half the helium value. Thus any positive deterministic noise allowance in this calibrated data norm leaves a nonvanishing worst-case contact error. The proof extracts the connected coefficients from unrestricted-spin Coulomb ground energies without assuming a radial target or assigning electrons to fragments in advance.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+
+Pair dispersion depends on dynamic dipole polarizabilities. Products of these polarizabilities also enter the many-fragment dispersion terms \cite{PowerThirunamachandran}. Anisotropy and bond-length dependence are already present in pair coefficients for molecular hydrogen \cite{ThakkarEtAl}; see also \cite{AnapolitanosLewin} for a rigorous treatment of multipoles and dispersion in molecular dissociation. The question here is inverse: can the entire hierarchy stably recover an observable at the nuclei, even in a family with just two target electrons?
+
+Use nonrelativistic atomic units and clamp the nuclei. For \(d>0\), let \(X_d\) be neutral molecular hydrogen with proton positions \(\pm d u/2\), where \(u\in\mathbb S^2\). Let \(X_0\) be neutral helium at the origin. Write \(\psi_d\) for its normalized electronic ground state, including spin. The nuclear contact and helium electron density at the nucleus are
+\begin{equation}\label{eq:contact}
+\begin{split}
+ Q_d &= \sum_{i=1}^{2}\sum_{\pm}
+         \norm{\psi_d(x_i=\pm d u/2,\,\cdot)}_2^2
+         \qquad (d>0),\\
+ \rho_0(0)&=\sum_{i=1}^{2}\norm{\psi_0(x_i=0,\,\cdot)}_2^2,
+ \qquad Q_0=4\rho_0(0).
+\end{split}
+\end{equation}
+The general weight is the square of the nuclear charge. The norms integrate spectator positions and sum over spin. For a fixed target, the coefficient of \(\omega^{-9/2}\) in the imaginary-frequency dipole polarizability is \((8\pi/3)Q_d\) in any unit polarization; Appendix~\ref{sec:contact-normalization} gives the normalization.
+
+For each \(n\ge 2\), fix \(n\) distinct real numbers \(t_0,\ldots,t_{n-1}\) and a unit vector \(e\). At the points \(Rt_j e\), place \(X_d\) at \(j=0\) and an H atom at every other site. For \(S\subseteq\{0,\ldots,n-1\}\), let \(E_S(R,d,u)\) be the unrestricted-spin fermionic ground energy of the included fragments, with electron count equal to their total nuclear charge and with nuclear repulsion included. Set \(E_\varnothing=0\). The two protons of \(X_d\) constitute one fragment. Define
+\begin{equation}\label{eq:data}
+ C_{n,u}(d)=\lim_{R\to\infty}R^{3n}
+             \sum_{S\subseteq\{0,\ldots,n-1\}}
+             (-1)^{n-|S|} E_S(R,d,u).
+\end{equation}
+Let \(C_n^{\HH}\) be the same coefficient in the same geometry with \(X_d\) replaced by H.
+
+\begin{theorem}\label{thm:main}
+For some \(d_*>0\), the limits \eqref{eq:data} exist for all \(d\in[0,d_*]\) and each fixed \(n\ge 2\), and \(C_n^{\HH}\ne0\). There is a constant \(c\) such that
+\begin{equation}\label{eq:uniform}
+ \sup_{\substack{n\ge2\\u\in\mathbb S^2}}
+ \frac{|C_{n,u}(d)-C_{n,u}(0)|}{|C_n^{\HH}|}\le c\sqrt d,
+ \qquad
+ \lim_{d\downarrow0}Q_d=2\rho_0(0),\qquad Q_0=4\rho_0(0)>0.
+\end{equation}
+For every \(\epsilon>0\), any estimator from the entire coefficient array observed with additive error bounded by \(\epsilon\) in the norm
+\[
+ \norm{\Delta C}_{\rm ref}
+ =\sup_{\substack{n\ge2\\u\in\mathbb S^2}}
+       |\Delta C_{n,u}|/|C_n^{\HH}|
+\]
+has worst-case absolute contact error at least \(\rho_0(0)\) on this target family.
+\end{theorem}
+
+The uniform bound concerns the extracted coefficients, not the rate of the large-\(R\) limit as \(n\) grows. The inverse statement concerns the stated collinear array, with all target orientations. It does not treat measurements supplemented by the exact identity or nuclear geometry of the target, or optimize the nuclear geometry.
+
+\section{The united-atom limit and dipole response}
+
+Let \(h_{d,k}\) be the \(k\)-electron Hamiltonian of the target, omitting its internal nuclear repulsion \(1/d\) for \(d>0\), and let \(e_d(k)=\inf\sigma(h_{d,k})\). The constant omitted from \(h_{d,k}\) cancels identically in \eqref{eq:data}. All operators have the \(H^2\) domain in their respective spin and permutation spaces. Hardy's inequality for each active Coulomb coordinate and \(H^2\) interpolation give a uniform graph norm for every fixed \(k\). The shift estimate
+\begin{equation}\label{eq:translate}
+ \norm{|\,\cdot-b\,|^{-1}-|\,\cdot\,|^{-1}}_{L^2(\R^3)}
+   =c_1 |b|^{1/2}
+\end{equation}
+follows from scaling: at unit displacement the two poles are locally square integrable and their difference decays as \(O(|x|^{-2})\). In an active coordinate \(x_i\), this \(L^2\) norm multiplies the \(L^\infty_{x_i}(L^2_{\rm spectators})\) norm of the test function. Partial Fourier transform and the Hilbert-valued \(H^2(\R^3)\) embedding therefore give
+\[
+ \norm{h_{d,k}-h_{0,k}}_{H^2\to L^2}\le c_k\sqrt d
+\]
+uniformly in \(u\). The resolvent identity gives the same rate in operator norm at a common sufficiently negative parameter, and on fixed contours in the resolvent set of \(h_{0,k}\). At a common parameter \(-b\) below the spectra, \(\norm{(h_{d,k}+b)^{-1}}=(e_d(k)+b)^{-1}\); thus \(e_d(k)-e_0(k)=O_k(\sqrt d)\).
+
+For helium the usual product trial with both \(1s\) orbitals of exponent \(27/16\) gives \(e_0(2)\le-729/256<-2=e_0(1)\). By the HVZ theorem the ground state is isolated in the unrestricted spatial space. The Coulomb heat semigroup is positivity improving by Feynman--Kac: each singular term lies in the Kato class in its three-dimensional active coordinate. Thus the spatial ground is simple and positive. It is symmetric under exchange, hence admissible with the spin singlet, and even under simultaneous inversion. The same symmetries and positivity hold at sufficiently small \(d\). To see the uniform gap, apply the resolvent estimate on a fixed contour around \(e_0(2)\) to preserve its rank-one projection. Moreover the odd inversion space is invariant at every \(d\), and its spectral bottom converges to the odd spectral bottom at \(d=0\). Consequently on that space
+\begin{equation}\label{eq:oddgap}
+ A_d=h_{d,2}^{\rm odd}-e_d(2)\ge\gamma>0
+\end{equation}
+with \(\gamma\) independent of small \(d\) and \(u\). The normalized ground vectors differ by \(O(\sqrt d)\) in \(L^2\), by their Riesz projections. Subtracting their eigenvalue equations through \(h_{0,2}\) and using the uniform graph norms gives the same estimate in \(H^2\).
+
+Hilbert-valued \(H^2(\R^3)\) embeds into \(C^{0,\beta}\) for \(0<\beta<1/2\). It follows that both traces at \(x_i=\pm du/2\) converge in spectator \(L^2\) to the trace at zero of the helium ground. The latter trace is nonzero. For a direct proof, use the positive spatial helium ground on two small product balls about \(x_1=0\) and \(x_2=y\ne0\), with disjoint closures. The potential \(V\) is bounded above there. Pick \(b\) with \(b-V\ge1\) and \(b-e_0(2)>0\). For a nonzero bounded \(f\) supported in the interior away from \(x_1=0\), with \(0\le f\le (b-V)\psi_0\), the Dirichlet solution of \((-\Delta/2+b-e_0(2))w=f\) is strictly positive in the interior. Weak comparison gives \(\psi_0\ge w\). Since \(w\) is smooth near that part of \(x_1=0\), taking the partial continuous \(L^2\) trace proves its positivity in \eqref{eq:contact}. This proves the contact limits.
+
+To bound the dipole response, let \(D_a=\sum_i a\cdot x_i\) for a unit vector \(a\). The bound ground is exponentially localized: an exterior partition with at least one electron far from the nuclei gives a lower bound \(e_d(1)-O(L^{-1})\) outside a configuration ball of radius \(L\), and the positive ionization gap gives the Agmon estimate. In particular \(D_a\psi_d\in L^2\) and is odd. Testing on the Coulomb operator core yields
+\[
+ A_d D_a\psi_d=g_{d,a}:=-\sum_i a\cdot\nabla_i\psi_d .
+\]
+The commutator contains no contributions from multiplication potentials. By self-adjointness on the core this identity puts \(D_a\psi_d\) in the domain of \(A_d\). The scalar dynamic polarizability is therefore
+\begin{equation}\label{eq:response}
+ \alpha_{d,a}(\mathrm i\omega)
+ =2\ip{g_{d,a}}{A_d^{-1}(A_d^2+\omega^2)^{-1}g_{d,a}} .
+\end{equation}
+Let \(\boldsymbol\alpha_{d,u}\) be the real symmetric tensor obtained by polarization and write \(\boldsymbol\alpha_{0}=\alpha_{\He}\Id\) by rotational symmetry.
+
+For \(R_d(z)=(A_d-z)^{-1}\), the odd-sector gap and uniform graph norms give
+\[
+ \norm{R_d(\pm\mathrm i\omega)}_{L^2\to L^2}\le \frac{c}{1+\omega},
+ \qquad
+ \norm{R_d(\pm\mathrm i\omega)}_{L^2\to H^2}\le c .
+\]
+The resolvent identity then bounds the operator-norm difference between \(R_d\) and \(R_0\), at either parameter, by \(c\sqrt d/(1+\omega)\). For \(0\le\omega\le1\), express \((A_d^2+\omega^2)^{-1}\) as the product of these two resolvents. For \(\omega\ge1\), use their difference divided by \(2\mathrm i\omega\). This proves a uniform \(O(\sqrt d)\) difference of the squared resolvents after multiplication by \(1+\omega^2\). Since \(g_{d,a}-g_{0,a}=O(\sqrt d)\) uniformly in \(a\), \eqref{eq:response} gives
+\begin{equation}\label{eq:response-bound}
+ \sup_{\omega\ge0}(1+\omega^2)
+ \norm{\boldsymbol\alpha_{d,u}(\mathrm i\omega)-\alpha_{\He}(\mathrm i\omega)\Id}
+ \le c\sqrt d .
+\end{equation}
+The hydrogen reference \(a(\omega)=\alpha_{\HH}(\mathrm i\omega)\) obeys
+\begin{equation}\label{eq:H}
+ c_2(1+\omega^2)^{-1}\le a(\omega)\le c_3(1+\omega^2)^{-1}.
+\end{equation}
+Indeed its positive oscillator-strength measure has finite mass, a gap, and positive mass in some finite interval. This gives both bounds in its representation as an integral of \((\lambda^2+\omega^2)^{-1}\).
+
+\section{Connected coefficients of the unrestricted Coulomb ground energies}
+
+\subsection{Neutral localization}
+A common strict chemical margin is needed to use local neutral factors without restricting the true spinful ground state. For a fragment \(j\) of charge \(Z_j\), let \(e_j(k)\) be its \(k\)-electron electronic infimum. For all small \(d\) there is \(\delta>0\) such that
+\begin{equation}\label{eq:margin}
+ e_j(k)-e_j(Z_j)-\mu(k-Z_j)\ge\delta|k-Z_j|,
+ \qquad j\in\{\HH,X_d\},\qquad \mu=-0.49 .
+\end{equation}
+In atomic units the bounds in \cite[Eqs.~(28), (29), (32), (33)]{AnapolitanosHofacker} give \(e_{\HH}(2)\ge-0.5774\), \(e_0(2)\le-729/256\), \(e_0(3)\ge-3.3144\), and \(e_0(4)\ge-3.4196\). Their \(-\Delta\) convention gives half the energy in the current convention by \(x_{\rm there}=2x_{\rm here}\). Use \(e_{\HH}(1)=-1/2\), \(e_0(1)=-2\), and the zero-electron value zero. The atomic energies plateau for \(k\ge2\) for H and \(k\ge4\) for He, and \(e_d(k)\) plateaus for \(k\ge5\) when \(d>0\). This follows from HVZ and Lieb's strict bound \(N_c<2Z+K\) for \(K\) fixed nuclei of total charge \(Z\) \cite{LiebIon}. The displayed estimates give strict margins at \(d=0\) for \(k\le5\); continuity of these infima preserves \eqref{eq:margin}, for example with \(\delta=0.005\), after reducing \(d_*\). Beyond the plateaus the left side increases with slope \(-\mu>\delta\).
+
+Fix a subset of fragments and a large radius \(M\), then take \(R\) large. Use an IMS partition in each electron variable with disjoint near-fragment windows of radius \(2M\) and an exterior part outside the radius-\(M\) balls. In each tensor partition term, electrons assigned to the same window remain antisymmetric within that group, because their localization factors are identical. Drop positive intergroup electron repulsion and positive interfragment nuclear repulsion for a lower bound. The omitted cross attractions cost \(O(R^{-1})\) for near electrons and \(O(M^{-1})\) for exterior electrons, and the IMS error is \(O(M^{-2})\). If \(k_j\) electrons are assigned to fragment \(j\) and \(k_{\rm out}\) outside, the margin over the sum of neutral energies is at least
+\[
+ -\mu k_{\rm out}+\delta\sum_j |k_j-Z_j|
+   -O(M^{-1}+R^{-1}),
+\]
+since \(\sum_j(k_j-Z_j)=-k_{\rm out}\). Away from the union of neutral assignment boxes of radius \(3M\), the neutral tensor terms vanish, giving a positive exterior form gap for \(M\) and then \(R\) large. Localized product trials tend to the sum of neutral energies. By exterior coercivity and local Rellich compactness the ground is below the essential threshold for large \(R\).
+
+Let \(b(X)\) be the distance in configuration space to the union of neutral boxes. It is permutation invariant and \(1\)-Lipschitz. An exterior cut in \(b\) combined with the Agmon identity for \(e^{\kappa\min(b,L)}\) gives \(\norm{e^{\kappa b}\Psi_R}_2\le c\), for small \(\kappa>0\), uniformly as \(R\) increases with the subset fixed. Indeed the exterior gap absorbs the gradient cost \(\kappa^2/2\), while the partition errors are supported on a fixed bounded \(b\)-band. Taking \(L\to\infty\) yields the estimate. Set \(\ell=B\log R\). A cutoff of the ground supported in neutral boxes of radius \(\ell\) has excess Rayleigh energy \(O(e^{-c\ell})\) by the eigenfunction IMS identity; its cutoff derivatives lie at \(b\ge\ell/2-3M\). The neutral-box space is the antisymmetric extension of a tensor product of local neutral Dirichlet spaces, with separate spin factors per fragment. Hence the exact ground energies differ from the pinned tensor ground energies by \(o(R^{-3n})\) when \(B\) is chosen sufficiently large for this fixed \(n\). Use the same radius for every subset.
+
+\subsection{Spanning graphs and the target's multipoles}
+Each complete interfragment interaction \(W_{ij}\) couples two point-charge configurations of zero net charge, including their nuclear terms. Put \(r_{ij}=|t_i-t_j|\), \(T=\Id-3ee^{\mathsf T}\), and \(T_{ij}=r_{ij}^{-3}T\). Taylor expansion with the two neutral cancellations gives
+\[
+ \norm{W_{ij}}=O(\ell^2R^{-3}),\qquad
+ W_{ij}=R^{-3}D_i^{\mathsf T}T_{ij}D_j+O(\ell^3R^{-4})
+\]
+in multiplication norm. Here \(D_i\) is the complete charge dipole about the fragment center, with zero nuclear dipole for each chosen fragment. The fragment ground gaps persist in the balls by Dirichlet minmax and cutoff approximation. Reference H spin is an exact spectator for every interaction, so one can factor it out before using the simple isolated product eigenbranch.
+
+Introduce an independent multiplier on each \(W_{ij}\) and expand the pinned energy to degree \(n\). Bounded perturbation and Cauchy's inequality give a remainder \(O((\ell^2R^{-3})^{n+1})\). A Taylor monomial corresponds to an edge multigraph. If it omits a fragment, it cancels by inclusion--exclusion; if its support is disconnected the corresponding mixed coefficient vanishes by tensor additivity. If an H vertex has degree one, turn off all other incident edges. Its isolated Dirichlet ground is radial and its total charge is neutral. Newton's theorem makes its expected interaction exactly zero on the other fragment, because all points of that fragment lie outside the H ball. Thus the first derivative in the sole incident edge is identically zero for all remaining multipliers.
+
+Every spanning connected graph that survives must consequently have degree at least two at each of the \(n-1\) H vertices and degree at least one at the target. It has at least \(n\) edges, counted with multiplicity. At degree \(n\), replacing the interfragment interactions by their dipoles changes the coefficient by \(O(R^{-3n-1}\operatorname{polylog}R)\), by multilinearity and the estimates above. A target leaf at this order also vanishes, now because inversion makes its isolated dipole expectation zero. All remaining degrees are two. The contributors are precisely the unoriented Hamilton cycles for \(n\ge3\), or a doubled edge for \(n=2\). In particular, permanent even multipoles of the dimer do not enter the leading connected coefficient.
+
+\subsection{Evaluating a cycle}
+For a pinned fragment, the two dipole insertions at a vertex produce the tensor with entries \(\ip{D_a\psi}{e^{-|s|(h-E)}D_b\psi}\) at time difference \(s\). It is even and real symmetric; its Fourier transform is the tensor \(\boldsymbol\alpha(\mathrm i\omega)\).
+
+For completeness, the energy coefficient can be extracted by taking minus the logarithm per unit time of the vacuum matrix element of the imaginary-time evolution in the unperturbed product ground. The isolated Riesz projection gives the energy limit locally uniformly in the complex edge multipliers, so Cauchy's formula allows the Taylor coefficient to pass to the limit. To justify the uniform decay of the complementary term, the similarity
+\[
+ P(\lambda)P(0)+(1-P(\lambda))(1-P(0))
+\]
+is close to the identity and identifies the perturbed and base projections. Its commutator with the base Hamiltonian is bounded and small, since \(P(\lambda)\) commutes with the perturbed Hamiltonian. Thus on the fixed complement the similar generator differs from the base one by a small bounded operator and retains exponential decay after the ground shift.
+
+The log coefficient of a cycle is its full time-ordered expectation: every proper nonempty subset of the edges has a singly marked vertex and its expectation vanishes. The double-edge coefficient has the factor \(1/2\) from the second Taylor derivative. Divide the integral over insertion times by the time horizon, fix one time at zero, and let the horizon go to infinity. The gap gives an integrable bound in the remaining time differences, by keeping a spanning tree of exponential factors. The cyclic Fourier convolution gives a factor \(1/\pi\) on \([0,\infty)\), with sign \((-1)^{n+1}\). The Cartesian contractions form a matrix trace around each cycle; reversing the orientation gives the same trace by symmetry. The reference tensors are scalar, so in a collinear geometry the contraction is \(a(\omega)^{n-1}\Tr(T^n\boldsymbol\alpha_{d,u}(\mathrm i\omega))\) times the product of the inverse-cube edge distances. Dirichlet strong resolvent convergence replaces the local factors by the true monomer factors as \(\ell\to\infty\). Ground energies and vectors converge by cutoff trials and the local gap. The local exterior ionization-gap estimate gives uniform Agmon tails in the balls, so the dipole vectors also converge after cutting the dipole at a fixed large radius. The gap then gives dominated convergence of the time integrals.
+
+In particular, with
+\[
+ b_2=\tfrac12 r_{01}^{-6},\qquad
+ b_n=\sum_{\text{unoriented Hamilton cycles}}
+             \ \prod_{\{i,j\}\ {\rm in\ the\ cycle}}r_{ij}^{-3}\quad(n\ge3),
+\]
+the exact ground-energy coefficient is
+\begin{equation}\label{eq:cycle}
+ C_{n,u}(d)=\frac{(-1)^{n+1}b_n}{\pi}
+    \int_0^\infty a(\omega)^{n-1}
+       \Tr\!\left(T^n\boldsymbol\alpha_{d,u}(\mathrm i\omega)\right)\,d\omega.
+\end{equation}
+For the all-hydrogen reference this reduces to
+\begin{equation}\label{eq:reference}
+ C_n^{\HH}=\frac{(-1)^{n+1} b_n}{\pi}
+          \big(2+(-2)^n\big)\int_0^\infty a(\omega)^n\,d\omega\ne0 .
+\end{equation}
+
+\section{Uniform calibration and the inverse obstruction}
+
+For a real symmetric matrix \(B\), the eigenvalues \(1,1,-2\) of \(T\) give
+\[
+ \frac{|\Tr(T^n B)|}{|2+(-2)^n|}
+ \le \frac{2+2^n}{|2+(-2)^n|}\norm B
+ \le \tfrac53\norm B,\qquad n\ge2.
+\]
+By \eqref{eq:response-bound} and \eqref{eq:H}, the difference of the target tensors is bounded by \(c\sqrt d\,a(\omega)\). Substituting in \eqref{eq:cycle} and dividing by \eqref{eq:reference} gives the claimed uniform estimate. The constant does not depend on the collinear geometry chosen at a given order. The proof uses the fixed-\(n\) large-distance limit before making the comparison across orders.
+
+Given \(\epsilon>0\), choose \(d>0\) small enough that the midpoint of the two data arrays is within \(\epsilon\) of each in the reference norm. At that single observation, any estimator errs on at least one of the targets by at least \(|Q_d-Q_0|/2\). Taking the supremum over such \(d\) and then \(d\downarrow0\) gives \(\rho_0(0)\). This proves Theorem~\ref{thm:main}.
+
+\begin{remark}
+The obstruction is to stability, not to identification from exact data. Averaging over three orthogonal target axes makes the tensor in \eqref{eq:cycle} scalar, with value \(\overline\alpha_d=\Tr(\boldsymbol\alpha_d)/3\). The calibrated exact data then determine all moments of the pushforward of \(a(\omega)\overline\alpha_d(\mathrm i\omega)\,d\omega\) under \(a\). This is a finite measure with compact support. Since \(a\) is strictly decreasing, compact moment determinacy identifies \(\overline\alpha_d\), and thus its contact coefficient. The midpoint construction explains why that exact argument provides no uniform protection against noise.
+\end{remark}
+
+\appendix
+\section{Normalization of the contact observable}\label{sec:contact-normalization}
+
+We include the fixed-nuclei normalization to specify what the contact measures. Nonanalytic response from Coulomb cusps is known; see, for example, \cite{YangBurke}. Work at a fixed target with distinct nuclei of charges \(Z_A\) at \(R_A\) (or the one He nucleus), and put \(L=h-E\). For unit \(a\), write \(\mu_a\) for the spectral measure of \(D_a\psi\) under \(L\). A second commutator in distributions gives
+\[
+ F=L^2D_a\psi=\sum_{i,A} Z_A
+       \frac{a\cdot(x_i-R_A)}{|x_i-R_A|^3}\,\psi.
+\]
+The electron--electron terms cancel under the common translation derivative. Put \(d\nu=\lambda^4\,d\mu_a\). The resolvent form of \(F\) is \(\ip{F}{(L+U)^{-1}F}=\int(\lambda+U)^{-1}\,d\nu\) for \(U>0\). This identity follows by testing on the operator core and then on bounded spectral windows.
+
+For each summand of \(F\), replace \(\psi\) by its spectator \(L^2\) trace \(\eta_{i,A}\) at \(x_i=R_A\). The remainder is \(H^{-s}\) for some \(s<1/2\): locally in \(x_i\) its spectator norm is \(O(|x_i-R_A|^{-2+\beta})\) by the partial Hölder estimate, giving an \(L^p_{x_i}\) bound for a \(p>3/2\), followed by the dual Sobolev embedding. The change outside a local cutoff is \(L^2\). The singular tensors lie in \(H^{-1}\). Hardy's inequality gives a sandwiched \(O(U^{-1/2})\) form bound for \(V-E\) relative to \(K+U\), where \(K=-\sum_i\Delta_i/2\). Thus \(L+U\) can be replaced by \(K+U\) in this scalar resolvent form with relative error \(O(U^{-1/2})\). For the remainder \(F_{\rm rem}\), the squared free norm \(\norm{(K+U)^{-1/2}F_{\rm rem}}^2\) is \(O(U^{s-1})=o(U^{-1/2})\).
+
+The unitary Fourier multiplier of the singular factor is
+\(-4\pi\mathrm i(2\pi)^{-3/2}(a\cdot p)|p|^{-2}\), with the translation phase. With \(p=\sqrt U\,q\), the diagonal contributes \(U^{-1/2}(4\sqrt2\pi/3)Z_A^2\norm{\eta_{i,A}}^2\): the angular integral is \(4\pi/3\) and the radial integral is \(\int_0^\infty (1+s^2/2)^{-1}\,ds=\pi/\sqrt2\). Distinct nuclei in the same electron variable give a vanishing cross term at this scale by the Riemann--Lebesgue lemma and dominated convergence in spectator momentum. For different electron variables, truncate the spectator momenta in each tensor. Then both active momenta are bounded on the common support and the cross term is \(O(U^{-1})\); remove the truncation by the diagonal bounds and Cauchy--Schwarz. Consequently
+\[
+ \int\frac{d\nu(\lambda)}{\lambda+U}
+   =\left(\frac{4\sqrt2\pi}{3}Q+o(1)\right)U^{-1/2}.
+\]
+Positivity gives \(\nu([0,U])=O(\sqrt U)\). Rescale \(\nu\) to \(U^{-1/2}\nu(U\,dt)\); the Stieltjes transforms converge to those of \((4\sqrt2/3)Q\,t^{-1/2}dt\). The same growth bound gives uniform tail control against \((1+t)^{-1}\), so local compactness and uniqueness of the Stieltjes transform give vague convergence.
+
+The moments \(M_j=\int\lambda^j\,d\mu_a\), \(j=1,3\), are finite by this bound and the spectral gap. After subtracting \(2M_1\omega^{-2}-2M_3\omega^{-4}\) from the polarizability, the exact remainder is \(2\omega^{-4}\int \lambda(\lambda^2+\omega^2)^{-1}\,d\nu\). With \(U=\omega\), apply the scaled measure limit; the kernel \(t/(1+t^2)\) has uniform tail control by the same growth bound. Since \(\int_0^\infty t^{1/2}/(1+t^2)\,dt=\pi/\sqrt2\), the remainder is \((8\pi/3)Q\,\omega^{-9/2}+o(\omega^{-9/2})\). No limit with moving nuclei is used in this appendix.
+
+\begin{thebibliography}{9}
+
+\bibitem{AnapolitanosHofacker}
+I.~Anapolitanos and M.~Hofacker,
+\emph{Energy and radius estimates for molecules},
+\href{https://arxiv.org/abs/2611.20206v1}{arXiv:2611.20206v1} (2026).
+
+\bibitem{AnapolitanosLewin}
+I.~Anapolitanos and M.~Lewin,
+\emph{Compactness of molecular reaction paths in quantum mechanics},
+\href{https://arxiv.org/abs/1809.06110}{arXiv:1809.06110} (2018).
+
+\bibitem{LiebIon}
+E.~H. Lieb,
+\emph{Bound on the maximum negative ionization of atoms and molecules},
+Phys. Rev. A \textbf{29} (1984), 3018--3028,
+\href{https://doi.org/10.1103/PhysRevA.29.3018}{doi:10.1103/PhysRevA.29.3018}.
+
+\bibitem{PowerThirunamachandran}
+E.~A. Power and T.~Thirunamachandran,
+\emph{Zero-point energy differences and many-body dispersion forces},
+Phys. Rev. A \textbf{50} (1994), 3929--3939,
+\href{https://doi.org/10.1103/PhysRevA.50.3929}{doi:10.1103/PhysRevA.50.3929}.
+
+\bibitem{ThakkarEtAl}
+A.~J. Thakkar, Z.-M. Hu, C.~E. Chuaqui, J.~S. Carley, and R.~J. LeRoy,
+\emph{Angle and bond-length dependent \(C_6\) coefficients for \(\mathrm H_2\) interacting with H, Li, Be and rare gas atoms},
+Theoret. Chim. Acta \textbf{82} (1992), 57--73,
+\href{https://doi.org/10.1007/BF01113130}{doi:10.1007/BF01113130}.
+
+\bibitem{YangBurke}
+Z.-h. Yang and K.~Burke,
+\emph{Nonexistence of a Taylor expansion in time due to cusps},
+Phys. Rev. A \textbf{88} (2013), 042514,
+\href{https://doi.org/10.1103/PhysRevA.88.042514}{doi:10.1103/PhysRevA.88.042514}.
+
+\end{thebibliography}
+\end{document}
