@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+set -euo pipefail
+here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+old=${CHK_REFERENCE_DIR:-"$here/../lean-higher-dimensional-compact-clock"}
+mathlib=$(cd "${MATHLIB_ROOT:?Set MATHLIB_ROOT to the pinned Mathlib checkout}" && pwd)
+rev=$(cat "$here/mathlib-revision")
+test "$(git -C "$mathlib" rev-parse HEAD)" = "$rev"
+test "$(git -C "$mathlib" status --porcelain --untracked-files=no)" = ""
+bin=${LEAN_BIN:-lean}
+case "$("$bin" --version)" in
+  *"version 4.24.0"*"797c613eb9b6"*) ;;
+  *) echo 'Expected exact Lean 4.24.0 release' >&2; exit 1;;
+esac
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+libdirs="$mathlib/.lake/build/lib/lean"
+packages=${LEAN_PACKAGES_DIR:-"$mathlib/.lake/packages"}
+for d in "$packages"/*; do
+  if [ -d "$d/.lake/build/lib/lean" ]; then libdirs="$libdirs:$d/.lake/build/lib/lean"; fi
+done
+cd "$tmp"
+export LEAN_PATH="$tmp:$libdirs"
+while read -r sha file; do
+  test "$(git hash-object "$old/$file")" = "$sha"
+  cp "$old/$file" .
+  "$bin" -j1 -s65536 -o "${file%.lean}.olean" "$file"
+done < "$here/PROVIDER-GIT-BLOBS.txt"
+while read -r module; do
+  cp "$here/$module.lean" .
+  "$bin" -j1 -s65536 -o "$module.olean" "$module.lean"
+done < "$here/MODULES.txt"
+cp "$here/VerifyCHKPlanar.lean" .
+"$bin" -j1 -s65536 VerifyCHKPlanar.lean

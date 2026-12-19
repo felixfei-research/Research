@@ -1,0 +1,9 @@
+import CHKPlanarClock
+#check CHKClock.compact_cell_clock_planar
+#print axioms CHKClock.compact_cell_clock_planar
+#check CHKClock.actual_planar_capacity_asymptotic
+#print axioms CHKClock.actual_planar_capacity_asymptotic
+#check CHKClock.full_planar_energy_identity
+#print axioms CHKClock.full_planar_energy_identity
+#check CHKClock.planar_capacity_two_bounds
+#print axioms CHKClock.planar_capacity_two_bounds
