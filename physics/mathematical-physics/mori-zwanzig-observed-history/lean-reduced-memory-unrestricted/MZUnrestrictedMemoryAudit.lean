@@ -1,0 +1,8 @@
+import MZUnrestrictedDatumEvolve
+
+#check MZFeedbackUnrestricted.actual_reduced_memory_maximal_accretive
+#check MZFeedbackUnrestricted.memory_observed_evolution
+#check MZFeedbackUnrestricted.actual_reduced_memory_causal_graph
+#print axioms MZFeedbackUnrestricted.actual_reduced_memory_maximal_accretive
+#print axioms MZFeedbackUnrestricted.memory_observed_evolution
+#print axioms MZFeedbackUnrestricted.actual_reduced_memory_causal_graph
