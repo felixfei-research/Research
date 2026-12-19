@@ -1,0 +1,16 @@
+import GranularThirdMomentMain
+import GranularLocalCoolingContinuity
+#check GranularLocal.local_granular_third_moment_S2
+#print axioms GranularLocal.local_granular_third_moment_S2
+#check GranularLocal.repaired_trial_third_bound
+#print axioms GranularLocal.repaired_trial_third_bound
+#check GranularLocal.repaired_trial_entropy_tendsto
+#print axioms GranularLocal.repaired_trial_entropy_tendsto
+#check GranularLocal.seed_entropy_small
+#print axioms GranularLocal.seed_entropy_small
+#check GranularLocal.smooth_repaired_radial
+#print axioms GranularLocal.smooth_repaired_radial
+#check GranularLocal.radial_zero_momentum
+#print axioms GranularLocal.radial_zero_momentum
+#check GranularLocal.physical_cooling_third_lipschitz
+#print axioms GranularLocal.physical_cooling_third_lipschitz
