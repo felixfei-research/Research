@@ -1,0 +1,285 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{microtype}
+\usepackage[letterpaper,hmargin=1.1in,vmargin=1.08in,includehead,includefoot]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Macroscopic electrostatic screening in unconfined quantum jellium},
+  pdfauthor={Felix Dongting Fei},
+  pdfsubject={Finite-field conductor screening in quantum jellium},
+  pdfkeywords={quantum jellium, electrostatic screening, Coulomb energy, conductor response, ground state}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{\mathcal D}
+\newcommand{\X}{\mathbf X}
+\newcommand{\diver}{\operatorname{div}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\numberwithin{equation}{section}
+
+\title[Macroscopic screening in unconfined quantum jellium]{Macroscopic electrostatic screening\\ in unconfined quantum jellium}
+\author{Felix Dongting Fei}
+\date{19 December 2026 (manuscript date)}
+\subjclass[2020]{81V70, 82B21, 35J05}
+\keywords{jellium, perfect screening, Coulomb energy, conductor boundary, ground state}
+
+\begin{document}
+\begin{abstract}
+We prove an electrostatic screening law for the ground energies of a finite, neutral quantum jellium droplet at fixed density. The electrons are not confined to the support of the background. For a smooth macroscopic field with a neutral harmonic continuation outside the droplet, the leading finite-field energy agrees with classical conductor electrostatics. The same coefficient is recovered by field increments tending to zero more slowly than the inverse droplet size. We also identify the induced charge in weak electrostatic tests. A transport estimate for the neutralized Coulomb energy controls the quantum error and does not require a spectral gap or spatial clustering.
+\end{abstract}
+\maketitle
+
+\section{Setting and result}
+
+Perfect screening is a familiar property of a macroscopic conductor. Martin and Oguey \cite{MartinOguey} derive quantum screening sum rules under spatial clustering hypotheses. Jancovici and \v{S}amaj \cite{JancoviciSamajEllipsoid} obtain shape-dependent linear susceptibilities for thermal ellipsoidal Coulomb systems assumed to be conducting; their half-space analysis \cite{JancoviciSamaj} treats boundary correlations in a two-dimensional one-component plasma. These limits differ from the finite, fully interacting electronic ground-state problem considered here. We obtain the classical conductor energy and its associated weak response directly from ground infima, with quantitative control of the field scale.
+
+Let \(\Omega\subset\R^3\) be a bounded smooth connected domain with connected exterior. Fix a density \(n_0>0\). At size \(R\), set
+\[
+ b_R=n_0\,\mathbf 1_{R\Omega},\qquad N=n_0|R\Omega|\in\mathbb N.
+\]
+Use atomic units. The \(N\) spin-\(1/2\) electrons move throughout \(\R^3\). For a background \(\beta\) let \(E(\beta)\) be the fermionic ground infimum of
+\begin{equation}\label{eq:ham}
+\begin{split}
+ H_{\beta}&=-\frac12\sum_i\Delta_i+
+        \sum_{i<j}\frac1{|x_i-x_j|}
+        -\sum_i v_\beta(x_i)+\D(\beta),\\
+ v_\rho&=|\cdot|^{-1}*\rho,\qquad
+ \D(\rho)=\frac12\int \rho\,v_\rho .
+\end{split}
+\end{equation}
+We sometimes use a signed background as an algebraic device. For the physical perturbations below, the background remains \(b_R\); the perturbation is an added scalar potential. The integrals defining \(\D\) are understood in the electric-energy sense for surface measures.
+
+Given \(f\in C^\infty(\overline\Omega)\), let \(F\) agree with \(f\) up to an additive constant in \(\Omega\), and with the decaying harmonic continuation of its boundary value in the exterior. Choose the constant so that the continuation has zero monopole. This choice is unique: the decaying extension of the constant boundary value one has a positive monopole coefficient by positivity of electrostatic capacity. Write
+\begin{equation}\label{eq:source}
+ F_R(x)=R F(x/R),\qquad
+ \rho_R=-\frac1{4\pi}\Delta F_R,\qquad v_{\rho_R}=F_R .
+\end{equation}
+The source \(\rho_R\) is neutral. It can contain both a bulk density and a boundary measure. If \(f\) is smooth and compactly supported in \(\Omega\), then \(F=f\) extended by zero and there is no boundary term. Write \(E_R(t)\) for the ground infimum of \(H_{b_R}-t\sum_iF_R(x_i)\).
+
+\begin{theorem}\label{thm:main}
+For each \(T>0\), uniformly for \(|t|\le T\) and all sufficiently large \(R\),
+\begin{equation}\label{eq:estimate}
+ \left|E_R(t)-E_R(0)+t\int b_R F_R
+      +\frac{t^2 R^3}{8\pi}\int_{\R^3}|\nabla F|^2\right|
+ \le C_{T,F}\bigl(|t|R^2+|t|^{3/2}R^{5/2}\bigr).
+\end{equation}
+For compactly supported bulk profiles the right side can be replaced by \(C_{T,F}|t|R^2\). In particular, if \(t_R\to0\) and \(R|t_R|\to\infty\), then
+\begin{equation}\label{eq:diff}
+ \frac{E_R(t_R)+E_R(-t_R)-2E_R(0)}{R^3t_R^2}
+ \longrightarrow -\frac1{4\pi}\int_{\R^3}|\nabla F|^2 .
+\end{equation}
+
+Let \(G\) be another profile of the same class, \(G_R(x)=R G(x/R)\), and let \(n_{R,t}\) be the number density of any ground state in the \(F_R\) field. For bounded fixed \(t\),
+\begin{equation}\label{eq:density}
+ R^{-3}\int G_R(n_{R,t}-b_R)
+ =\frac{t}{4\pi}\int_{\R^3}\nabla F\cdot\nabla G+O_{T,F,G}(R^{-1/4}).
+\end{equation}
+If both profiles are compactly supported in the bulk, the error in \eqref{eq:density} is \(O_{T,F,G}(R^{-1})\). For any sequence \(|t_R|\le T\) with \(R|t_R|\to\infty\), the error in \eqref{eq:density} is \(o(|t_R|)\).
+\end{theorem}
+
+The order of limits in \eqref{eq:diff} is part of the assertion. The theorem does not identify the second derivative at zero field taken at fixed \(R\). The field is bounded at each fixed \(R\) and decays outside the sample; it is not a globally uniform Stark field. The density statement concerns the specified electrostatic tests and not a pointwise description of a surface layer.
+
+\section{Stability of a neutral background under transport}
+
+\subsection{An extensive upper bound}
+We first note that \(E(b_R)\le CN\). Tile space with cubes of volume \(1/n_0\), and choose every cube contained in \(R\Omega\) and enough additional cubes meeting \(R\Omega\) to reach exactly \(N\). Use one fixed translated, compactly supported orbital per cube. The Slater determinant has kinetic energy \(O(N)\), and its pair energy is at most its Hartree energy. In every full interior cube the difference of orbital and background densities has zero mass and bounded \(L^2\) norm. A Neumann divergence field on the cube has bounded \(L^2\) norm by the cube Poincar\'e inequality. Extend by zero and sum the fields; the sum has squared norm \(O(N)\) and bounds the electric energy of the interior discrepancy. The remaining discrepancy has bounded density in a boundary layer of uniformly bounded thickness. The layer has volume \(O(R^2)\) and its absolute Coulomb potential is \(O(R)\): for balls of radii from one to \(O(R)\) its volume in the ball is bounded by a constant times the square of the radius. Integration against the Coulomb kernel gives the potential bound. Its electric energy is therefore \(O(R^3)\). Coulomb Cauchy--Schwarz combines the two discrepancies.
+
+\subsection{A transport estimate}
+\begin{lemma}\label{lem:transport}
+Suppose \(b\ge0\) has mass \(N\), bounded density, and \(E(b)\le C_0N\). Let \(T\) be a \(C^2\) diffeomorphism of \(\R^3\), with
+\[
+ \eta=\norm{DT-\mathrm I}_{\infty}+\norm{D^2T}_{\infty}
+\]
+sufficiently small. If \(b'=T_\# b\), then
+\[
+ |E(b')-E(b)|\le C\eta N .
+\]
+The constant depends on \(C_0\) and a bound on the density of \(b\), not on \(N\) or the displacement of a constant translation.
+\end{lemma}
+
+\begin{proof}
+Choose a smooth radial probability density \(\chi\) supported in the unit ball, and put
+\[
+ w_\ell=|\cdot|^{-1}*\chi_\ell*\chi_\ell,\quad
+ s_\ell=|\cdot|^{-1}-w_\ell,\quad
+ \chi_\ell(x)=\ell^{-3}\chi(x/\ell).
+\]
+By Newton's theorem, \(s_\ell\) is nonnegative and supported in the ball of radius \(2\ell\), \(w_\ell\le C/\ell\), and \(\norm{s_\ell}_1\le C\ell^2\). Let \(\rho_{\X}=\sum_i\delta_{x_i}-b\). The Coulomb part of the configuration energy is exactly
+\begin{equation}\label{eq:split}
+ U_b(\X)=
+ \D(\chi_\ell*\rho_{\X})-\frac{N}{2}w_\ell(0)
+ +\sum_{i<j}s_\ell(x_i-x_j)-\sum_i (s_\ell*b)(x_i)+D_{s_\ell}(b),
+\end{equation}
+where \(D_{s_\ell}(b)=\frac12\int b(s_\ell*b)\). In states with energy at most \((C_0+1)N\), the kinetic energy, the expected long-range term, and the expected short-range pair term are separately \(O_\ell(N)\): the other negative contributions in \eqref{eq:split} are bounded below by \(-C_\ell N\). Taking \(\ell\) sufficiently large for any fixed \(M\) gives
+\begin{equation}\label{eq:pairs}
+ \mathbb E\sum_{i<j}\frac{\mathbf 1_{\{|x_i-x_j|\le M\}}}{|x_i-x_j|}
+ \le C_M N ,
+\end{equation}
+because \(s_\ell(x)\ge (2|x|)^{-1}\) there. In particular the expected number of such pairs is \(O_M(N)\).
+
+Transport a near-minimizer by \(T\) in each electron variable, with the unitary Jacobian factors and unchanged spin. The result is still antisymmetric. If \(J=\det DT\), the transported kinetic form is computed from
+\[
+ DT(x_i)^{-\mathsf T}\!
+ \left(\nabla_i\Psi-\tfrac12(\nabla\log J)(x_i)\Psi\right).
+\]
+The change is \(O(\eta)(\mathcal T_\Psi+N)=O(\eta N)\), where \(\mathcal T_\Psi\) is the original kinetic energy. We now use \eqref{eq:split} at \(\ell=1\). Since
+\[
+ |Tx-Ty-(x-y)|\le\eta|x-y|,
+\]
+the short-kernel change is bounded by \(C\eta\,\mathbf1_{\{|x-y|\le3\}}/|x-y|\). The short pair change costs \(O(\eta N)\) by \eqref{eq:pairs}; integrating the same bound against \(b\) controls the electron--background and background--background short terms. The self term in \eqref{eq:split} does not change.
+
+For the long term, Coulomb duality gives \(\D(\mu)=2\pi\norm{\mu}_{\dot H^{-1}}^2\), using the dual of the gradient norm. Pulling test functions back by \(T\), and also using the inverse transformation, proves
+\[
+ \D(T_\#\mu)=(1+O(\eta))\D(\mu).
+\]
+We must still compare the two orders of smearing and transport. For a point \(y\), connect \(Ty+z\) to \(T(y+z)\) by
+\[
+ q_{\theta,y}(z)=Ty+z+\theta\bigl(T(y+z)-Ty-z\bigr),
+ \qquad 0\le\theta\le1.
+\]
+On the support of \(\chi\) the velocity is \(O(\eta)\), the reciprocal Jacobian is bounded, and the image lies in \(B(Ty,2)\). Integrating the associated density flux gives a vector field \(j_y\), supported in that ball, with \(\norm{j_y}_\infty\le C\eta\), and
+\[
+ T_\#(\chi*\delta_y)-\chi*\delta_{Ty}=-\diver j_y .
+\]
+Thus the difference between \(T_\#(\chi*\rho_{\X})\) and \(\chi*(T_\#\rho_{\X})\) is the divergence, up to sign, of \(\sum_i j_{x_i}-\int b(y)j_y\,dy\). Overlap of two particle fluxes requires \(|x_i-x_j|\le6\), so the expected squared \(L^2\) norm of their sum is \(O(\eta^2N)\) by \eqref{eq:pairs}. The background flux has \(L^\infty\) norm \(O(\eta)\) and \(L^1\) norm \(O(\eta N)\), hence the same squared \(L^2\) bound. This controls the commutator's expected electric energy by \(O(\eta^2N)\). Its cross term with the transported smeared charge is \(O(\eta N)\), by Cauchy--Schwarz and the \(O(N)\) estimate for the smeared energy. The full long-energy change is \(O(\eta N)\).
+
+We have proved the upper comparison using near-minimizers. It gives \(E(b')\le C'N\), and \(b'\) has uniformly bounded density. The same argument with \(T^{-1}\) proves the reverse comparison.
+\end{proof}
+
+Transport estimates for classical modulated Coulomb energies have a broader literature; see, in particular, Rosenzweig and Serfaty \cite{RosenzweigSerfaty}. Here the fixed smearing scale allows the estimate to be used directly on the kinetic and neutralized Coulomb parts of a fermionic state, without estimating the large bare pair terms separately.
+
+\section{Transporting a screening charge}
+
+\subsection{Bulk sources}
+If \(F\in C_c^\infty(\Omega)\), then \(\rho_R(x)=q(x/R)/R\), with \(q=-\Delta F/(4\pi)\). The intermediate positive backgrounds \(b_\theta=b_R+\theta t\rho_R\), \(0\le\theta\le1\), obey a continuity equation with the flux
+\[
+ J(x)=\frac{t}{4\pi}\nabla F(x/R)
+\]
+because \(\partial_\theta b_\theta+\diver J=0\). On the support of \(J\), \(b_\theta\) is bounded away from zero for large \(R\); the flux vanishes near the boundary. The velocity \(J/b_\theta\), continued by zero off its support, is \(O_T(|t|)\), with first and second derivatives \(O_T(|t|/R)\) and \(O_T(|t|/R^2)\). Its flow transports \(b_R\) exactly to \(b_R+t\rho_R\) with \(\eta=O_T(|t|/R)\). Lemma~\ref{lem:transport} yields
+\begin{equation}\label{eq:bulk}
+ E(b_R+t\rho_R)-E(b_R)=O_{T,F}(|t|R^2).
+\end{equation}
+The same construction between \(b_R+t\rho_R\) and \(b_R+t\rho_R+s\tau_R\), when \(\tau_R=-(4\pi)^{-1}\Delta G_R\) is another bulk source, gives \(O_{T,F,G}(|s|R^2)\) for the energy difference.
+
+\subsection{Boundary sources}
+For general \(F\) write \(\rho=-(4\pi)^{-1}\Delta F=q\,\mathbf1_\Omega+\sigma\,dS_{\partial\Omega}\), where \(q=-(4\pi)^{-1}\Delta f\) and
+\[
+ \sigma=\frac1{4\pi}\bigl(\partial_n^- F-\partial_n^+ F\bigr)
+\]
+with the same outward normal in the two derivatives. The charge is zero overall. By compatibility of the Neumann problem, solve
+\[
+ \Delta u=-q/n_0\text{ in }\Omega,\qquad
+ \partial_n u=\sigma/n_0\text{ on }\partial\Omega.
+\]
+Extend \(V=\nabla u\) smoothly to a compactly supported field on \(\R^3\). Then \(-\diver(b_R V(\cdot/R))=\rho_R\) distributionally. For bounded \(s\), \(T_s(x)=x+sV(x/R)\) is a global diffeomorphism at large \(R\) with \(\eta=O_T(|s|/R)\).
+
+Let \(J_s=(T_s)_\#[b_R V(\cdot/R)]\), with the components pushed forward as scalar densities. By differentiating test integrals,
+\[
+ \partial_s(T_s)_\# b_R=-\diver J_s .
+\]
+On \(R\Omega\cap T_s(R\Omega)\) the density \(J_s\) differs from \(J_0\) by \(O_T(|s|/R)\), using \(V\) smooth and a \(1+O_T(|s|/R)\) Jacobian. The symmetric difference lies in a layer of thickness \(O_T(|s|)\) at \(\partial(R\Omega)\); its volume is \(O_T(R^2|s|)\) and the densities are bounded. Hence
+\begin{equation}\label{eq:sheet}
+ \begin{split}
+ \norm{J_s-J_0}_2 &\le C_T\bigl(|s|R^{1/2}+|s|^{1/2}R\bigr),\\
+ \D\bigl(b_R+t\rho_R-(T_t)_\# b_R\bigr)^{1/2}
+    &\le C_T\bigl(t^2R^{1/2}+|t|^{3/2}R\bigr).
+ \end{split}
+\end{equation}
+The second bound integrates the difference of fluxes, uses Coulomb duality, and retains the exact sheet in \(\rho_R\).
+
+Put \(b_T=(T_t)_\# b_R\) and \(g=b_R+t\rho_R-b_T\). For any normalized electronic state of density \(n_\Psi\), the exact signed-background difference in its energy is
+\begin{equation}\label{eq:signed}
+ \mathcal E_{b_T+g}[\Psi]-\mathcal E_{b_T}[\Psi]
+     =-\int(n_\Psi-b_T)v_g+\D(g).
+\end{equation}
+The Lieb--Oxford and Lieb--Thirring inequalities \cite{LiebOxford,LiebThirring} give
+\[
+ \mathcal E_\beta[\Psi]
+ \ge \tfrac12\mathcal T_\Psi+\D(n_\Psi-\beta)-CN
+\]
+for either background \(\beta\) here, by completing the Coulomb square and absorbing the \(n_\Psi^{4/3}\) term into kinetic energy and \(CN\). This argument allows signed \(\beta\) of finite electric energy. The sheet potentials are bounded at fixed \(R\), so the forms are well defined. Lemma~\ref{lem:transport} gives \(E(b_T)\le CN\). A near-minimizer for \(b_T\), inserted in \eqref{eq:signed} and estimated by Coulomb Cauchy--Schwarz, gives \(E(b_T+g)\le C_TN\) because \(\D(g)=O_T(R^2)\). Near-minimizers for either background then have \(\D(n_\Psi-b_T)=O_T(N)\). The two variational comparisons in \eqref{eq:signed} and \eqref{eq:sheet} give
+\[
+ |E(b_T+g)-E(b_T)|\le C_T\bigl(\sqrt{N\D(g)}+\D(g)\bigr).
+\]
+Combining with the transport estimate yields
+\begin{equation}\label{eq:surface}
+ |E(b_R+t\rho_R)-E(b_R)|
+    \le C_{T,F}\bigl(|t|R^2+|t|^{3/2}R^{5/2}\bigr).
+\end{equation}
+
+\section{Energy and density response}
+
+Since \(v_{\rho_R}=F_R\), there is an exact identity between ground infima,
+\[
+ E_R(t)=E(b_R+t\rho_R)+\D(b_R)-\D(b_R+t\rho_R).
+\]
+Expanding the last self-energy, the linear term is \(t\int b_R F_R\), and the quadratic coefficient is
+\[
+ \D(\rho_R)=\frac1{8\pi}\int |\nabla F_R|^2
+           =\frac{R^3}{8\pi}\int |\nabla F|^2 .
+\]
+Equations \eqref{eq:bulk} and \eqref{eq:surface} give \eqref{eq:estimate}. In the centered difference the errors divided by \(R^3t_R^2\) are \(O((R|t_R|)^{-1}+(R|t_R|)^{-1/2})\), proving \eqref{eq:diff}.
+
+For the weak density assertion, insert the two profiles with amplitudes \(t,s\) and denote the ground infimum \(E_R(t,s)\). The field is bounded for fixed \(R\) and decays; the total attracting potential has a monopole \(-N/r\) at infinity. The usual distant-electron trial below the HVZ threshold gives a bound state at each electron count up to \(N\). In fact each electron can be added to a localized state of the preceding count by a far orbital with kinetic energy \(O(L^{-2})\) and attractive net monopole of order \(L^{-1}\). The neutral continuation of the field changes no monopole.
+
+Define
+\[
+ \Phi_R(t,s)=R^{-3}\left[E_R(t,s)-E_R(0,0)
+                         +\int b_R(tF_R+sG_R)\right].
+\]
+The source and the Neumann displacement field are linear in the two input profiles. The transport bounds thus hold uniformly on bounded \(t,s\), with the general normalized error bounded by
+\[
+ C_{T,F,G}\left(\frac{|t|+|s|}{R}
+              +\frac{(|t|+|s|)^{3/2}}{\sqrt R}\right)
+\]
+relative to the quadratic \(-\frac1{8\pi}\int|t\nabla F+s\nabla G|^2\). At \(s=0\), the quantity
+\(-R^{-3}\int G_R(n_{R,t}-b_R)\) is a supergradient of the concave function \(\Phi_R(t,\cdot)\) for any ground state, by using that state as a trial under a changed field. Bracket it with the two difference quotients at \(s=\pm h\). For fixed bounded \(t\), take \(h=R^{-1/4}\); both the quadratic slope error and the energy errors divided by \(h\) are then \(O(R^{-1/4})\). This yields \eqref{eq:density}. For \(|t_R|\le T\) and \(R|t_R|\to\infty\), take \(h=|t_R|(R|t_R|)^{-1/4}\). The same error bounds divided by \(h|t_R|\), and the quadratic slope error divided by \(|t_R|\), tend to zero. This proves the stated joint density limit.
+
+For compact bulk profiles, apply the direct comparison of backgrounds with an \(s\)-increment from Section~3.1 instead of taking a difference of two separate energy errors. After normalizing by \(R^3\) the remainder is \(O(|s|/R)\) at any bounded \(t\). The difference quotient may then tend to zero at fixed \(R\), giving the \(O(R^{-1})\) weak error. This does not concern second derivatives of the ground energy at fixed \(R\).
+
+\begin{remark}
+For the unit ball, take \(f(r,\vartheta)=r^\ell Y_\ell(\vartheta)\), \(\ell\ge1\), with \(\norm{Y_\ell}_{L^2(\mathbb S^2)}=1\). Its continuation is \(r^{-\ell-1}Y_\ell\) outside the ball, and the interior and exterior Dirichlet energies are \(\ell\) and \(\ell+1\). The centered energy coefficient is therefore \(-(2\ell+1)/(8\pi)\) per \(R^3t^2\). In the specified weak tests the electron-excess response is equivalent to the ideal sheet with density \(t(2\ell+1)Y_\ell/(4\pi)\) per physical surface area. This is not a pointwise claim about the microscopic layer.
+\end{remark}
+
+\begin{thebibliography}{9}
+
+\bibitem{JancoviciSamajEllipsoid}
+B.~Jancovici and L.~\v{S}amaj,
+\emph{Microscopic calculation of the dielectric susceptibility tensor for Coulomb fluids II},
+J. Stat. Phys. \textbf{114} (2004), 1211--1234,
+\href{https://doi.org/10.1023/B:JOSS.0000013972.61656.65}{doi:10.1023/B:JOSS.0000013972.61656.65}.
+
+\bibitem{JancoviciSamaj}
+B.~Jancovici and L.~\v{S}amaj,
+\emph{Correlations and sum rules in a half-space for a quantum two-dimensional one-component plasma},
+J. Stat. Mech. (2007), P05009,
+\href{https://doi.org/10.1088/1742-5468/2007/05/P05009}{doi:10.1088/1742-5468/2007/05/P05009}.
+
+\bibitem{LiebOxford}
+E.~H. Lieb and S.~Oxford,
+\emph{Improved lower bound on the indirect Coulomb energy},
+Int. J. Quantum Chem. \textbf{19} (1981), 427--439,
+\href{https://doi.org/10.1002/qua.560190306}{doi:10.1002/qua.560190306}.
+
+\bibitem{LiebThirring}
+E.~H. Lieb and W.~E. Thirring,
+\emph{Bound for the kinetic energy of fermions which proves the stability of matter},
+Phys. Rev. Lett. \textbf{35} (1975), 687--689,
+\href{https://doi.org/10.1103/PhysRevLett.35.687}{doi:10.1103/PhysRevLett.35.687}.
+
+\bibitem{MartinOguey}
+P.~A. Martin and Ch.~Oguey,
+\emph{Screening of classical charges in quantum Coulomb systems},
+Phys. Rev. A \textbf{33} (1986), 4191--4198,
+\href{https://doi.org/10.1103/PhysRevA.33.4191}{doi:10.1103/PhysRevA.33.4191}.
+
+\bibitem{RosenzweigSerfaty}
+M.~Rosenzweig and S.~Serfaty,
+\emph{Sharp commutator estimates of all order for Coulomb and Riesz modulated energies},
+Comm. Pure Appl. Math. \textbf{79} (2026), 207--292,
+\href{https://doi.org/10.1002/cpa.70010}{doi:10.1002/cpa.70010};
+\href{https://arxiv.org/abs/2407.15650}{arXiv:2407.15650}.
+
+\end{thebibliography}
+\end{document}
