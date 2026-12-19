@@ -1,0 +1,16 @@
+import NonMongeSearch
+
+#check NonMongeCoulomb.exact_branch_observable
+#print axioms NonMongeCoulomb.exact_branch_observable
+#check NonMongeCoulomb.physical_wave_square
+#print axioms NonMongeCoulomb.physical_wave_square
+#check NonMongeCoulomb.normal_root_divergence_from_raw_jets
+#print axioms NonMongeCoulomb.normal_root_divergence_from_raw_jets
+#check NonMongeCoulomb.actual_tubular_vector_floor
+#print axioms NonMongeCoulomb.actual_tubular_vector_floor
+#check NonMongeCoulomb.actual_nonmonge_lower_for_wave
+#print axioms NonMongeCoulomb.actual_nonmonge_lower_for_wave
+#check NonMongeCoulomb.actual_nonmonge_search_quantitative_lower
+#print axioms NonMongeCoulomb.actual_nonmonge_search_quantitative_lower
+#check NonMongeCoulomb.smooth_bump_nonmonge_boson_and_pure_spin_lower
+#print axioms NonMongeCoulomb.smooth_bump_nonmonge_boson_and_pure_spin_lower
