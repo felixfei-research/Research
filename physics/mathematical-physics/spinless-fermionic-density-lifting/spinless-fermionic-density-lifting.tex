@@ -1,0 +1,542 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[letterpaper,hmargin=1.02in,vmargin=0.92in]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\hypersetup{
+  pdftitle={Strong lifting of spinless fermionic densities and continuity of the Levy-Lieb and Lieb functionals},
+  pdfauthor={Felix Dongting Fei},
+  pdfsubject={Spinless fermionic marginal lifting and continuity of ground-state density functionals},
+  pdfkeywords={density functional theory; Levy-Lieb functional; Lieb functional; spinless fermions; Sobolev continuity}
+}
+
+\title[Strong lifting of spinless fermionic densities]{Strong lifting of spinless fermionic densities\\
+and continuity of the Levy--Lieb and Lieb functionals}
+\author{Felix Dongting Fei}
+\date{}
+\subjclass[2020]{81V45, 46E35, 35Q40}
+\keywords{Density functional theory, Levy--Lieb functional, fermionic density, marginal constraint, Sobolev continuity}
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\Tr}{\operatorname{Tr}}
+
+\begin{document}
+\begin{abstract}
+We prove that the one-body density map for complex spinless fermionic
+wavefunctions is open in the square-root \(H^1\) topology when there
+are at least two particles. In particular, every nearby target density
+can be matched exactly by a nearby wavefunction through any prescribed
+initial state. The proof preserves the initial phase away from a
+shrinking common-collision region and repairs the missing density by
+one pure antisymmetric state supported inside that region. The lifting
+also gives continuity of the pure Levy--Lieb and mixed Lieb ground-state
+functionals on their finite-energy domain, as conjectured by Garrigue.
+\end{abstract}
+\maketitle
+
+\section{Introduction and statements}
+
+A density retains neither the phase nor the correlations of a
+wavefunction. Lieb \cite[Question~2]{Lieb} asked whether a small
+change in density can be realized by a small change in an arbitrarily
+prescribed wavefunction. Bindini and De Pascale
+\cite[Theorems~1.1 and~1.2]{BD} proved such recovery for nonnegative
+and real-valued symmetric inputs, respectively. We consider complex
+antisymmetric inputs, for which both phase and particle exchange
+must be respected.
+
+We match the missing density in a negligible common-collision
+region. To do so we use Harriman orbitals \cite{Harriman} on small
+cells. Centering the orbital phases gives a common ordering sign,
+so the cell densities can be combined into one pure antisymmetric
+state without interference.
+
+\medskip
+Let \(d\geq 1\), and let \(\Omega=\R^d\) or be an open connected
+Lipschitz domain with homogeneous Dirichlet conditions. Write
+\(H^1_0(\R^d)=H^1(\R^d)\) in the whole space. For a separable Hilbert
+space \(K\), write \(H^1_{\mathrm a,0}(\Omega^N;K)\) for the antisymmetric
+subspace of \(H^1_0(\Omega^N;K)\). Antisymmetry acts on the \(N\)
+spatial coordinates; it acts trivially on the index in \(K\).
+For a possibly unnormalized state define
+\begin{equation}\label{eq:density}
+ \rho_\Psi(x)=N\int_{\Omega^{N-1}}\|\Psi(x,x_2,\ldots,x_N)\|_K^2\,
+                 dx_2\cdots dx_N .
+\end{equation}
+In particular, \(\int \rho_\Psi=N\|\Psi\|_2^2\). The finite-energy
+density class is
+\begin{equation}\label{eq:domain}
+ \DD_N(\Omega)=
+ \left\{\rho\geq0:\ \int_\Omega\rho=N,\quad
+                         \sqrt{\rho}\in H^1_0(\Omega)\right\}.
+\end{equation}
+The norm inequality for Hilbert-valued Sobolev functions shows that
+\(\sqrt{\rho_\Psi}\) is in \(H^1\). With Dirichlet conditions,
+extend the state by zero and apply the same inequality: the resulting
+root vanishes outside \(\Omega\), so has zero trace.
+
+\begin{theorem}[Strong marginal lifting]\label{thm:lift}
+Let \(N\geq2\) and let \(\Psi\in H^1_{\mathrm a,0}(\Omega^N;K)\) be
+normalized. If \(\rho_n\in\DD_N(\Omega)\) and
+\(\sqrt{\rho_n}\to\sqrt{\rho_\Psi}\) strongly in \(H^1(\Omega)\),
+there exist normalized \(\Psi_n\in H^1_{\mathrm a,0}(\Omega^N;K)\)
+with \(\rho_{\Psi_n}=\rho_n\) and \(\Psi_n\to\Psi\) strongly in
+\(H^1(\Omega^N;K)\). In particular, the scalar complex density map is
+open onto \(\DD_N(\Omega)\) equipped with the square-root \(H^1\) metric.
+\end{theorem}
+
+For the energy statement, let \(w:\R^d\to[0,\infty)\) be even with
+\[
+ w\in L^p(\R^d)+L^\infty(\R^d),\qquad
+ p=1\ (d=1),\quad p>1\ (d=2),\quad p=d/2\ (d\geq3).
+\]
+Set
+\begin{equation}\label{eq:form}
+ Q[\Psi]=\sum_{i=1}^N\int_{\Omega^N}|\nabla_i\Psi|^2+
+         \sum_{i<j}\int_{\Omega^N}w(x_i-x_j)|\Psi|^2 .
+\end{equation}
+Let \(F_{\rm p}\) be its constrained infimum over normalized scalar
+antisymmetric states with density \(\rho\). Let \(F_{\rm m}\) be the
+corresponding constrained infimum over positive trace-one density
+operators \(\Gamma\) on the antisymmetric space, with finite kinetic
+trace and density \(\rho\). For a decomposition
+\(\Gamma=\sum_\ell |u_\ell\rangle\langle u_\ell|\), these are
+\(\rho_\Gamma=\sum_\ell\rho_{u_\ell}\) and
+\(Q[\Gamma]=\sum_\ell Q[u_\ell]\). We use unit kinetic prefactor;
+the statements also hold with any fixed positive prefactor.
+
+\begin{theorem}[Continuity of the ground functionals]\label{thm:continuity}
+Let \(N\geq1\) and \(w\) be as above. If \(\rho_n,\rho\in\DD_N(\Omega)\)
+and \(\sqrt{\rho_n}\to\sqrt{\rho}\) strongly in \(H^1(\Omega)\), then
+\[
+ F_{\rm p}(\rho_n)\longrightarrow F_{\rm p}(\rho),
+ \qquad
+ F_{\rm m}(\rho_n)\longrightarrow F_{\rm m}(\rho).
+\]
+\end{theorem}
+
+This is the continuity in \cite[Conjecture~3.8]{Garrigue} on the
+finite-energy domain of the pure and mixed ground functionals.
+The whole-space root space is \(H^1\). On a proper Dirichlet
+domain the root must instead lie in \(H^1_0\); a root with nonzero
+trace does not belong to the finite-energy density class for those
+boundary conditions. No assertion about excited-state functionals or
+exact representation by a local Kohn--Sham potential is made.
+
+\section{A pure localized density correction}
+
+Write \(X=(x_1,\ldots,x_N)\) and
+\[
+ D(X)=\left(\sum_{i<j}|x_i-x_j|^2\right)^{1/2}.
+\]
+Throughout the constructive proof we extend Dirichlet inputs by zero
+and work on the whole space. Restriction back to \(\Omega\) or
+\(\Omega^N\) preserves the zero-trace condition: on these Lipschitz
+sets the zero-extension characterization of \(H^1_0\) applies.
+Products of Lipschitz domains are locally Lipschitz, as is seen by
+writing the active boundary graphs over a common inward direction.
+
+\begin{lemma}[Pure localized correction]\label{lem:patch}
+Let \(N\geq2\), \(\delta>0\), and \(r\geq0\) with \(\sqrt r\in H^1(\R^d)\).
+There is a real antisymmetric \(V\in H^1((\R^d)^N)\), supported
+in \(D\leq\delta/2\), such that
+\begin{equation}\label{eq:patch}
+ \rho_V=r,\qquad
+ \|V\|_2^2=\frac1N\int r,\qquad
+ \|\nabla V\|_2^2\leq C_{d,N}
+       \left(\|\nabla\sqrt r\|_2^2+\delta^{-2}\int r\right).
+\end{equation}
+If \(r=0\) off \(\Omega\) then \(V=0\) off \(\Omega^N\), up to null sets.
+\end{lemma}
+
+\begin{proof}
+Take a smooth nonnegative square partition of unity
+\(\sum_k\chi_k^2=1\), with \(\sum_k|\nabla\chi_k|^2\leq C_{d,N}\delta^{-2}\)
+and each support lying in a cell of diameter at most
+\(\delta/(2\sqrt{\binom{N}{2}})\). Such a partition is obtained by
+rescaling a locally finite family of translated bumps and dividing by
+the square root of the sum of their squares. Write
+\[
+ r_k=\chi_k^2 r,\qquad m_k=\frac1N\int r_k,\qquad
+ b_k=\frac{\chi_k\sqrt r}{\sqrt{\int r_k}},
+\]
+omitting zero-mass cells. Put \(x=(t,y)\) and set
+\(g_k(t)=\int b_k(t,y)^2\,dy\) and
+\(P_k(t)=\int_{-\infty}^t g_k(s)\,ds\). For \(d=1\) take \(g_k=b_k^2\).
+The norm of the Hilbert-valued slice \(b_k(t,\cdot)\) gives
+\[
+ \|\sqrt{g_k}\|_2=1,\qquad
+ \|(\sqrt{g_k})'\|_2\leq\|\partial_1 b_k\|_2.
+\]
+The one-dimensional estimate
+\(\|u\|_\infty^2\leq2\|u\|_2\|u'\|_2\)
+implies \(\int g_k^3\leq4\|\partial_1 b_k\|_2^2\); in particular
+\(P_k\) is Lipschitz. The orbitals
+\[
+ \phi_{k,j}(x)=b_k(x)\exp\!\bigl(2\pi i(j-(N-1)/2)P_k(t)\bigr),
+ \qquad j=0,\ldots,N-1 ,
+\]
+are orthonormal. Indeed, the continuous cumulative distribution \(P_k\)
+pushes \(g_k(t)\,dt\) to the uniform law on \([0,1]\), as also follows
+by integrating the primitive of each relevant exponential against
+\(P_k'(t)\). The kinetic contribution of the phase in \(\phi_{k,j}\)
+is \((2\pi(j-(N-1)/2))^2\int g_k^3\). Thus the normalized Slater
+determinant \(V_k\) of these orbitals satisfies
+\[
+ \rho_{V_k}=Nb_k^2,\qquad
+ \|\nabla V_k\|_2^2=\sum_j\|\nabla\phi_{k,j}\|_2^2
+                        \leq C_N\|\nabla b_k\|_2^2 .
+\]
+
+The determinant factors into a product of the \(b_k(x_i)\) and a
+Vandermonde determinant in \(e^{2\pi iP_k(t_i)}\).
+The centering cancels the variable complex phase. After a constant
+phase choice, the determinant is a positive constant times
+\[
+ \prod_i b_k(x_i)\prod_{i<j}\sin\!\bigl(\pi(P_k(t_j)-P_k(t_i))\bigr).
+\]
+Since \(P_k\) is nondecreasing with range \([0,1]\), the sign where
+this expression is nonzero is the same for every cell:
+\(S(X)=\prod_{i<j}\operatorname{sgn}(t_j-t_i)\).
+Each \(V_k\) has zero \(H^1\) trace on each plane \(t_i=t_j\).
+For this trace assertion, approximate \(b_k\) in \(H^1\) by smooth
+compactly supported amplitudes while keeping its Lipschitz \(P_k\)
+fixed. The resulting determinants are continuous, vanish on the
+plane, and converge in \(H^1\) by continuity of finite tensor products
+in this product-space norm. Apply continuity of the hyperplane trace.
+
+Let \(G=(\sum_k m_k |V_k|^2)^{1/2}\). The sum of the gradient
+energies in this Hilbert-vector norm is bounded by
+\begin{equation}\label{eq:imspatch}
+ \sum_k m_k\|\nabla V_k\|_2^2
+ \leq \frac{C_N}{N}
+   \left(\|\nabla\sqrt r\|_2^2+
+           \int r\sum_k|\nabla\chi_k|^2\right).
+\end{equation}
+Here the partition cross terms cancel by \(\sum_k\chi_k\nabla\chi_k=0\).
+The norm inequality gives the same bound for \(\|\nabla G\|_2^2\).
+Finite partial norms have zero trace on each ordering plane, and
+their strong \(L^2\) convergence and bounded \(H^1\) norms pass zero
+trace to \(G\). On each ordering chamber put \(V=SG\). The zero
+traces allow Sobolev gluing across its finitely many interfaces, with
+\(|\nabla V|=|\nabla G|\) almost everywhere. The modulus is symmetric
+and the ordering sign is antisymmetric. In particular \(V\) is one
+real antisymmetric state. Its density is
+\(\sum_km_k\rho_{V_k}=\sum_kr_k=r\).
+Each determinant is supported with all its coordinates in a common
+cell, giving \(D\leq \delta/2\). This also proves the assertion about
+\(\Omega^N\), and \eqref{eq:imspatch} gives \eqref{eq:patch}.
+\end{proof}
+
+\section{Lifting through a fixed state}
+
+\subsection{Removing a small region}
+Antisymmetry gives the relative Hardy estimate
+\begin{equation}\label{eq:hardy}
+ \int \frac{\|\Psi(X)\|_K^2}{|x_1-x_2|^2}\,dX
+                  \leq C_d\|\nabla\Psi\|_2^2.
+\end{equation}
+In the orthogonal relative variable \(z=(x_1-x_2)/\sqrt2\), the
+section of \(\Psi\) at fixed other variables is odd. In \(d=1\)
+it has trace zero at the origin; use the half-line Hardy inequality
+on both sides. In \(d\geq2\), the section on each sphere has zero mean
+by oddness. Applying angular Poincar\'e on the unit sphere and
+integrating radially bounds its \(1/|z|^2\) integral by the angular
+part of the gradient. The argument extends from smooth odd sections
+by \(H^1\) approximation and Fatou, and summing over a Hilbert basis
+gives \eqref{eq:hardy} for \(K\)-valued states.
+
+Choose nonnegative Lipschitz cutoffs \(q_\delta,s_\delta\) that depend
+on \(D/\delta\), satisfy \(q_\delta^2+s_\delta^2=1\), have
+\(q_\delta=0\) when \(D\leq\delta\), \(s_\delta=0\) when
+\(D\geq2\delta\), and gradient bounds \(C_N/\delta\). For example,
+use the sine and cosine of a smooth transition between \(0\) and
+\(\pi/2\). The support of the cutoff error lies within
+\(|x_1-x_2|\leq2\delta\). On this set
+\(\delta^{-2}\leq4/|x_1-x_2|^2\) off the diagonal. By \eqref{eq:hardy}
+and dominated convergence,
+\begin{equation}\label{eq:cutoff}
+ \delta^{-2}\|s_\delta\Psi\|_2^2\longrightarrow0,\qquad
+ \|s_\delta\Psi\|_{H^1}\longrightarrow0,\qquad
+ \|q_\delta\Psi-\Psi\|_{H^1}\longrightarrow0 .
+\end{equation}
+For the gradient terms, the original gradient on the shrinking set
+tends to zero in \(L^2\), and the differentiated cutoffs are
+controlled by the same weighted mass.
+
+\subsection{An exact density deficit}
+
+Put \(a=\sqrt{\rho_\Psi}\), \(a_n=\sqrt{\rho_n}\), and first fix
+\(\delta>0\) and \(0<\varepsilon<1\). Define
+\begin{equation}\label{eq:weights}
+ c=\sqrt{1-\varepsilon},\qquad
+ m_n=c\min(1,a_n/a),\qquad z_n=\sqrt{1-m_n^2},
+ \qquad d_n=\sqrt{a_n^2-m_n^2a^2}.
+\end{equation}
+Use \(m_n=0\) where \(a=0\). Set
+\begin{equation}\label{eq:base}
+ U_n(X)=q_\delta(X)\Psi(X)\prod_i m_n(x_i).
+\end{equation}
+This retains antisymmetry and its density is bounded by \(a_n^2\).
+The slack \(\varepsilon\) lets us control the gradient of the
+square root of the deficit even where the target density changes
+its zero set.
+
+We give the weighted derivative details. Temporarily replace \(a\)
+in the denominator by \(a+\eta\), with \(\eta>0\).
+The capped ratio is a bounded locally Sobolev multiplier, with
+\begin{equation}\label{eq:eta}
+ a|\nabla m_{n,\eta}|
+                   \leq c\bigl(|\nabla a_n|+|\nabla a|\bigr).
+\end{equation}
+In the variable \(x_i\), its differentiated term times \(\Psi\)
+is square integrable by \eqref{eq:density}; thus the weak product
+rule applies. To justify the product rule directly, first truncate
+the norm of \(\Psi\), use bounded local Sobolev multiplication,
+and pass to the limit by the differentiated-term bound.
+The same applies to \(\sqrt{1-m_{n,\eta}^2}\), which is bounded
+below by \(\sqrt{\varepsilon}\). Letting \(\eta\) decrease to zero
+in the product formulas uses \eqref{eq:eta} and dominated convergence
+of the weighted derivatives. On \(a>0\) this follows from the capped
+ratio formula, including the matching set \(a_n=a\), where
+\(\nabla a_n=\nabla a\) almost everywhere. On \(a(x_i)=0\) the
+corresponding sections of \(\Psi\) vanish; the weak gradients of
+\(\Psi\) also vanish almost everywhere there by the Sobolev
+zero-level-set property. Consequently the defined values on this
+set cause no extra derivative. These arguments apply to a finite
+product of weights on distinct coordinates and to \(K\)-valued inputs.
+
+For fixed \(\varepsilon\), along any subsequence with \(a_n\to a\)
+pointwise almost everywhere the weights on \(a>0\) tend to \(c\)
+and \(\sqrt{\varepsilon}\). Moreover,
+\[
+ a\nabla m_n=c\,\mathbf 1_{\{a_n<a,\ a>0\}}
+               \bigl(\nabla a_n-(a_n/a)\nabla a\bigr),\qquad
+ \|a\nabla m_n\|_2\longrightarrow0,\qquad
+ \|a\nabla z_n\|_2\leq\varepsilon^{-1/2}\|a\nabla m_n\|_2 .
+\]
+For the limit use strong convergence of the gradients and dominated
+convergence of \((1-a_n/a)_+\nabla a\) on \(a>0\). In each
+configuration derivative falling on a weight, the derivative's
+norm after multiplying by \(\Psi\) is at most
+\(N^{-1/2}\|a\nabla m_n\|_2\) or \(N^{-1/2}\|a\nabla z_n\|_2\),
+times the bounds of the other factors. Terms with derivatives
+falling on \(\Psi\) or a fixed cutoff converge by dominated
+convergence. The subsequence criterion therefore gives strong
+\(H^1\) convergence of such products with \(\Psi\) to their
+constant-weight limits. In particular,
+\(U_n\to c^N q_\delta\Psi\) strongly in \(H^1\).
+
+We also have \(d_n\to\sqrt{\varepsilon}\,a\) strongly in \(H^1\).
+The two elementary expressions for \(d_n\) are
+\(\sqrt{\varepsilon}\,a_n\) on \(a_n\leq a\), and
+\(\sqrt{a_n^2-c^2a^2}\) on \(a_n>a\). Together these are a Lipschitz
+function of the two amplitudes at fixed \(\varepsilon\), giving
+\(L^2\) convergence. In the second region, \(d_n\geq
+\sqrt{\varepsilon}\,a_n\), and
+\[
+ \nabla d_n=
+ \frac{a_n}{d_n}(\nabla a_n-\nabla a)
+ +\frac{a_n-c^2 a}{d_n}\nabla a .
+\]
+The first term tends to zero in \(L^2\); the second coefficient is
+bounded at fixed \(\varepsilon\) and tends to \(\sqrt{\varepsilon}\)
+on \(a>0\). The gradient of \(a\) is zero almost everywhere on \(a=0\).
+Together with the first region this proves the assertion.
+
+Write \(r_n=a_n^2-\rho_{U_n}\). This is not estimated by
+differentiating a difference of square roots. Rather, the following
+exact sum of squares comes from telescoping the missing factors:
+\begin{equation}\label{eq:tel}
+ \begin{split}
+ r_n(x_1)&=d_n(x_1)^2+N\int
+       \left(\|A_0(X)\|_K^2+\sum_{j=2}^N\|A_j(X)\|_K^2\right)
+          \,dx_2\cdots dx_N,\\
+ A_0&=\Psi\,m_n(x_1)s_\delta,\qquad
+ A_j=\Psi\,m_n(x_1)q_\delta z_n(x_j)
+                          \prod_{i=2}^{j-1}m_n(x_i).
+ \end{split}
+\end{equation}
+Indeed, \(1-q_\delta^2\prod_{i=2}^N m_n(x_i)^2\) equals
+\(s_\delta^2+q_\delta^2\sum_{j=2}^N
+ z_n(x_j)^2\prod_{i=2}^{j-1}m_n(x_i)^2\).
+Thus \(\sqrt{r_n}\) is the norm of a Sobolev Hilbert-valued function
+of \(x_1\). Its squared gradient norm is bounded by
+\(\|\nabla d_n\|_2^2+N\|\nabla_1 A_0\|_2^2+
+N\sum_{j\geq2}\|\nabla_1 A_j\|_2^2\). The established product
+limits and \(\int \rho_{U_n}=N\|U_n\|_2^2\) give
+\begin{align}
+ \limsup_n\|\nabla\sqrt{r_n}\|_2^2
+ &\leq C_N\!\left[\varepsilon\!
+       \left(\|\nabla a\|_2^2+\|q_\delta\Psi\|_{H^1}^2\right)
+                        +\|s_\delta\Psi\|_{H^1}^2\right],
+                 \label{eq:fisherlimit}\\
+ \lim_n\int r_n
+ &=N\bigl(1-c^{2N}\|q_\delta\Psi\|_2^2\bigr)
+   \leq N^2\varepsilon+N\|s_\delta\Psi\|_2^2 .
+                 \label{eq:masslimit}
+\end{align}
+
+\subsection{Completing the lift}
+Apply Lemma~\ref{lem:patch} to \(r_n\) at scale \(\delta\), obtaining
+\(V_n\). If \(K\) is not scalar, view \(V_n\) in any fixed unit
+fiber. The supports of \(U_n\) and \(V_n\) are disjoint: \(U_n=0\)
+on \(D\leq\delta\), and \(V_n=0\) on \(D>\delta/2\).
+Thus the sum is antisymmetric and has exactly density
+\(\rho_{U_n}+r_n=\rho_n\); its norm is one. By
+\eqref{eq:patch}, \eqref{eq:fisherlimit}, and \eqref{eq:masslimit},
+at fixed \(\varepsilon,\delta\) the limit superior of
+\(\|V_n\|_{H^1}^2\) is at most
+\[
+ C_{d,N}\left[
+   \varepsilon\!\left(1+\delta^{-2}+\|\nabla a\|_2^2+
+                              \|q_\delta\Psi\|_{H^1}^2\right)
+   +\|s_\delta\Psi\|_{H^1}^2+\delta^{-2}\|s_\delta\Psi\|_2^2
+                                                          \right].
+\]
+Take \(\varepsilon=\delta^4\) and then let \(\delta\) decrease to zero.
+The bound vanishes by \eqref{eq:cutoff}, and
+\(c^N q_\delta\Psi\to\Psi\) in \(H^1\). Choosing \(\delta\) along a
+sufficiently slow diagonal as \(n\to\infty\) gives the required
+entire sequence, with exact density at every stage. Any finitely
+many initial terms can be supplied by Lemma~\ref{lem:patch}.
+The supports in the zero-extended construction remain in
+\(\Omega^N\). This proves the lifting assertion of
+Theorem~\ref{thm:lift}. The same lemma gives surjectivity.
+If an open neighborhood of a state did not map onto a
+neighborhood of its density, a sequence converging to that
+density while avoiding the image would contradict the lift.
+
+\section{The ground-state density functionals}
+
+We first record continuity of the interaction form under strong
+\(H^1\) convergence. In the relative coordinate,
+H\"older and Sobolev with exponent \(2p/(p-1)\) bound
+\(\int |w_p(z)|\,|u(z)|^2\,dz\) by
+\(C\|w_p\|_p\|u\|_{H^1}^2\).
+This uses the critical embedding when \(d\geq3\) and the
+finite-exponent embeddings when \(d=2\). For \(d=1,p=1\), use
+the \(H^1\) bound into \(L^\infty\); the bounded part of \(w\)
+costs the \(L^2\) norm. Orthogonal relative coordinates and
+integration over the other variables give the same form bound
+on configuration space, and it holds componentwise for
+Hilbert-valued states. By Cauchy--Schwarz for the nonnegative
+interaction, the difference of its expectations at two states
+is bounded by a constant times their \(H^1\) distance multiplied
+by the sum of their \(H^1\) norms. It follows that \(Q\) is
+continuous under strong \(H^1\) convergence.
+
+For the pure limit superior, start from any state of density
+\(\rho\) whose energy is within a prescribed error of
+\(F_{\rm p}(\rho)\). Lift it by Theorem~\ref{thm:lift} and use form
+continuity. Letting the initial error vanish proves the upper
+bound. For the mixed limit superior, take any finite-energy
+near-minimizing positive ensemble
+\(\Gamma=\sum_\ell|u_\ell\rangle\langle u_\ell|\) at \(\rho\).
+The purification \((u_\ell)_\ell\) lies in
+\(H^1_{\mathrm a,0}(\Omega^N;\ell^2)\), has unit norm and density
+\(\rho\); particle exchanges do not act on its \(\ell^2\) index.
+Apply the construction to this vector, putting the scalar
+correction into an extra orthogonal fiber. The new ensemble is
+\[
+ \Gamma_n=\sum_\ell |(U_n)_\ell\rangle\langle (U_n)_\ell|
+                    +|V_n\rangle\langle V_n|.
+\]
+It is positive, trace one, and has density \(\rho_n\) exactly.
+The padded purifications converge strongly in \(H^1\), so
+\(Q[\Gamma_n]\to Q[\Gamma]\) by the componentwise form bound.
+Taking the initial energy error to zero gives the mixed upper
+bound. This argument does not replace an ensemble by a pure
+minimizer. Lemma~\ref{lem:patch} ensures the existence of
+finite-energy competitors at all the densities in question.
+
+For completeness, consider the lower bounds. Pure almost
+minimizers with bounded energy have bounded \(H^1\) norms by
+nonnegativity of \(w\), and their configuration mass is tight,
+since
+\[
+ \int_{\{\max_i |x_i|>L\}}|\Psi_n(X)|^2\,dX
+                       \leq \int_{\{|x|>L\}}\rho_n(x)\,dx .
+\]
+The right-hand side is uniformly small for large \(L\) because
+\(a_n\to a\) in \(L^2\). Local Rellich compactness and tightness
+give a subsequence converging strongly in \(L^2\) and weakly
+in \(H^1\). The antisymmetric Dirichlet class is closed, and
+the densities converge in \(L^1\) by the difference-of-squares
+bound. The limit therefore has density \(\rho\).
+Weak lower semicontinuity of the kinetic energy and Fatou for
+the nonnegative interaction give the pure lower bound.
+
+For mixed almost minimizers the same tightness holds for the
+aggregate configuration mass, and the kinetic traces are
+uniformly bounded. A smooth cutoff in a large configuration
+cube discards arbitrarily small total \(L^2\) mass across the
+purification vectors. For the cutoff vectors the total gradient
+energy is bounded; projecting them on the first finitely many
+Dirichlet Laplacian modes of a larger cube bounds the discarded
+squared norm by that energy divided by the next eigenvalue.
+Thus for every error tolerance there is a finite-rank orthogonal
+projection \(P\) with \(\Tr((1-P)\Gamma_n)\) uniformly small.
+For positive trace-one \(\Gamma_n\),
+\[
+ \|\Gamma_n-P\Gamma_nP\|_1
+              \leq 2\sqrt{\Tr((1-P)\Gamma_n)}
+\]
+by factoring through \(\Gamma_n^{1/2}\) and applying
+Hilbert--Schmidt Cauchy--Schwarz. Compactness of the bounded
+finite-dimensional truncations yields a trace-norm subsequential
+limit. Positivity and trace one pass to the limit; so does
+\(P_{\rm a}\Gamma_nP_{\rm a}=\Gamma_n\) for the antisymmetric
+projection \(P_{\rm a}\). Pairing with bounded density tests
+\(\sum_i f(x_i)\) identifies its density with \(\rho\).
+The expectation of the nonnegative self-adjoint operator associated
+with \eqref{eq:form} is lower semicontinuous under trace-norm
+convergence, by taking its bounded spectral truncations.
+This proves the mixed lower bound.
+
+Finally, \(N=1\) requires no lifting assertion. The norm-gradient
+inequality bounds both kinetic constrained searches below by
+\(\|\nabla\sqrt{\rho}\|_2^2\), and the single scalar state
+\(\sqrt{\rho}\) attains that value. This is the von Weizs\"acker
+term with the kinetic convention in \eqref{eq:form}, and it is
+continuous in the stated topology. The proof of
+Theorem~\ref{thm:continuity} is complete.
+
+\begin{thebibliography}{4}
+\raggedright
+\bibitem{BD}
+U.~Bindini and L.~De Pascale,
+\textit{From wave-functions to single boson densities},
+Arch. Ration. Mech. Anal. \textbf{250} (2026), article 44,
+\href{https://doi.org/10.1007/s00205-026-02207-2}
+     {doi:10.1007/s00205-026-02207-2}.
+
+\bibitem{Garrigue}
+L.~Garrigue,
+\textit{Building Kohn--Sham potentials for ground and excited states},
+Arch. Ration. Mech. Anal. \textbf{245} (2022), 949--1003,
+\href{https://doi.org/10.1007/s00205-022-01804-1}
+     {doi:10.1007/s00205-022-01804-1};
+\href{https://arxiv.org/abs/2101.01127v2}{arXiv:2101.01127v2}.
+
+\bibitem{Harriman}
+J.~E.~Harriman,
+\textit{Orthonormal orbitals for the representation of an arbitrary density},
+Phys. Rev. A \textbf{24} (1981), 680--682,
+\href{https://doi.org/10.1103/PhysRevA.24.680}{doi:10.1103/PhysRevA.24.680}.
+
+\bibitem{Lieb}
+E.~H.~Lieb,
+\textit{Density functionals for Coulomb systems},
+Int. J. Quantum Chem. \textbf{24} (1983), 243--277,
+\href{https://doi.org/10.1002/qua.560240302}{doi:10.1002/qua.560240302}.
+\end{thebibliography}
+\end{document}

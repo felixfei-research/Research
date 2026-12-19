@@ -1,0 +1,11 @@
+# Strong lifting of spinless fermionic densities and continuity of the Levy–Lieb and Lieb functionals
+
+**Felix Dongting Fei**
+
+The manuscript proves exact H¹ lifting of scalar densities for spinless fermions with N ≥ 2 at fixed ancillary fibers. It derives finite-energy continuity of the pure and mixed ground-state (k = 0) Levy–Lieb and Lieb functionals in the original interaction, exponent and dimension classes, on the whole space and for H¹₀ Dirichlet states. For N = 1 it uses the von Weizsäcker identity only. It does not address arbitrary spin, all of Lieb’s Question 2, L¹ density, exact Kohn–Sham v-representability, or excited states.
+
+[Manuscript PDF](spinless-fermionic-density-lifting.pdf) · [LaTeX source](spinless-fermionic-density-lifting.tex)
+
+## Citation
+
+Felix Dongting Fei. “Strong lifting of spinless fermionic densities and continuity of the Levy–Lieb and Lieb functionals.” Research manuscript, released 2026-12-19 UTC. [Public record](https://github.com/felixfei-research/Research/tree/main/physics/mathematical-physics/spinless-fermionic-density-lifting).
