@@ -1,0 +1,1022 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb}
+\usepackage[letterpaper,margin=1.18in,includehead,headheight=14pt]{geometry}
+\usepackage{booktabs,needspace}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Finite-flux classification of anomalous acoustic interfaces},
+ pdfauthor={Felix Dongting Fei},
+ pdfsubject={Kinetic limits for acoustic heat transport},
+ pdfkeywords={acoustic phonons, kinetic interface, fractional diffusion, Mosco convergence}}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Rp}{\mathbb R_+}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\DeclareMathOperator{\supp}{supp}
+\title[Finite-flux anomalous acoustic interfaces]{Finite-flux classification of anomalous acoustic interfaces}
+\author{Felix Dongting Fei}
+\date{19 December 2026 (manuscript date)}
+\subjclass[2020]{Primary 35Q20, 35R11; Secondary 60J46, 82C70}
+\keywords{acoustic phonons, kinetic interface, fractional diffusion, Mosco convergence, weak thermal contact}
+\begin{document}
+\begin{abstract}
+A weak acoustic contact can have the same one-sided equilibrium crossing
+intensity as another contact and still induce a different macroscopic
+law. For two identical acoustic half-lines, at space--time scaling
+$(\eps,\eps^{3/2})$, we classify all even measurable transmission and
+absorption profiles whose one-sided equilibrium intensities are $O(\sqrt\eps)$.
+The complete invariant is a pair of measures on the compactified
+frequency scale $q=|k|/\sqrt\eps$. Finite $q$ produces an explicit
+nonlocal crossing kernel or killing potential; mass at infinity produces
+a point trace term. All admissible pairs are attainable in the kinetic
+model, and distinct pairs determine distinct limit semigroups. The
+classification holds both for independent collision resets and for the
+rank-two conservative-noise Boltzmann kernel, with its second collision
+mode controlled by a positive Schur complement.
+A soft harmonic bond and an exactly intensity-matched gray contact
+have, respectively, an extended and a purely local transfer law.
+For the soft bond, a fraction $1/\sqrt{\pi}$ of the limiting transfer
+measure lies beyond a specified positive summed distance. These are
+kinetic limit results, not a joint limit of a microscopic noisy chain.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+In a one-dimensional acoustic kinetic model, long-lived modes near zero
+frequency generate a stable, rather than diffusive, spatial scale. An
+interface introduces a different question: in the regime where the
+total one-sided equilibrium crossing intensity tends to zero, which
+contact information survives the anomalous rescaling? A scalar
+intensity cannot distinguish transmission concentrated in modes whose
+flights are macroscopically long from equally weak transmission spread
+across the band.
+
+Fractional kinetic limits with an interface have been obtained for fixed
+reflection, transmission, and absorption laws \cite{KOR}. The fixed,
+frequency-degenerate thermostat of \cite{BKM} leads to killing upon
+hitting the limiting interface. The specular fractional half-space
+limit is related to the folded bulk form used below \cite{Cesbron}.
+Critical local fractional Robin couplings also occur in a different
+model, the regional long-jump exclusion process \cite{CGJ}. In a
+microscopic open harmonic chain with fixed boundary baths,
+Komorowski and Olla \cite{KO26} derive boundary laws in a setting
+different from the two-sided weak kinetic contacts considered here.
+We do not claim novelty for the critical exponent or for the abstract
+possibility of a fractional point coupling.
+
+The qualitative distinction between equal conductance and equal
+transient response has experimental context. Hua, Chen, Ravichandran,
+and Minnich \cite[Fig.~2]{HCRM} designed two artificial Al/Si
+transmission profiles with identical conductance. Their simulated
+thermoreflectance signals were nearly equal with artificially shortened
+mean free paths and differed with the physical quasiballistic substrate
+model. Neither artificial profile reproduced the measured trace. This is
+neither an experimental realization of two intensity-matched contacts
+nor a test of the singular scaling considered here.
+
+Our contribution is a necessary and sufficient classification at finite
+normalized intensity, allowing arbitrary even measurable
+$\eps$-dependent transmission and bath profiles. The proof retains flight
+times, distinguishes a nonlocal limit from a trace term, proves
+attainability and identifiability, and covers the actual shape of
+the conservative-noise collision kernel up to its time prefactor. The
+one-bond scattering law used in the example is known
+\cite[Eqs.~(13)--(14)]{ZKWL}; the new calculation is its macroscopic
+kinetic transfer law and its quantitative contrast with the matched
+constant-probability contact.
+
+\section{Kinetic setting and statement}
+
+Let $\mathbb T=(-\pi,\pi)$ with endpoints identified and
+$\nu(\dd k)=\dd k/(2\pi)$. Values on the zero-speed or zero-rate null sets
+can be fixed arbitrarily. The velocity is
+$v(k)=\operatorname{sgn}(k)\cos(k/2)$.
+Two copies of $\Rp=(0,\infty)$ are labeled $+$ and $-$, with $x$ on
+either copy denoting distance to the origin. Equivalently use the signed
+coordinate $X=\pm x$ for kinetic motion. Set
+$Y=L^2(\Rp)^2$, $\HH=L^2(\R\times\mathbb T,\dd X\,\nu(\dd k))$,
+and let $I:Y\to\HH$ lift a function to a mode-independent one.
+Write $\Pi=I^*$ for its $\nu$-average. We use real Hilbert spaces in
+the form computations; all conclusions extend by complexification.
+
+At each interface hit a new choice is made conditional on the incoming mode.
+The particle transmits with probability
+$p_{\mathrm T,\eps}(k)$, is killed with probability
+$p_{\mathrm A,\eps}(k)$, and otherwise reflects specularly. The
+profiles are even and measurable and satisfy
+\begin{equation}\label{eq:prob}
+ p_{\mathrm T,\eps},p_{\mathrm A,\eps}\geq 0,\qquad
+ p_{\mathrm T,\eps}+p_{\mathrm A,\eps}\leq 1.
+\end{equation}
+Killing represents a reset after subtracting the constant bath
+temperature. The random holding time at a current mode $k$ is
+$\tau(k)\operatorname{Exp}(1)$. A surviving crossing leaves $|k|$ and
+the collision clock unchanged. The next mode is drawn from
+$P(k,\cdot)$ at a collision. For each $\eps>0$ the kinetic
+semigroup $T_\eps(t)$ uses positions multiplied by $\eps$ and time
+multiplied by $\eps^{3/2}$.
+
+We consider two choices of $\tau,P$. In both, $\mu$ is the stationary
+law for modes at collisions, $m=\int \tau\,\dd\mu$, and
+\begin{equation}\label{eq:balance}
+ \nu(\dd k)=\frac{\tau(k)}{m}\mu(\dd k).
+\end{equation}
+\begin{enumerate}
+\item[{\rm (R1)}] \emph{Independent resets.}
+\[
+ \tau(k)=\frac{1}{4\sin^2(k/2)},\qquad
+ P(k,\dd k')=\mu(\dd k')=\sin^2(k'/2)\,\frac{\dd k'}{\pi},
+ \qquad m=\frac12 .
+\]
+Here $r_0=1$, where $r_0$ is defined by
+$\tau(k)^{-1}\sim r_0 k^2$ as $k\to0$.
+
+\item[{\rm (R2)}] \emph{Conservative-noise kernel.}
+Write $a(k)=\sin^4(k/2)$ and
+$b(k)=\sin^2(k/2)\cos^2(k/2)$. For a constant $C>0$ put
+\begin{gather}
+ W(k,k')=8\bigl(a(k)b(k')+b(k)a(k')\bigr),\qquad
+ R(k)=a(k)+3b(k), \label{eq:kernel}\\
+ P(k,\dd k')=\frac{W(k,k')}{R(k)}\,\nu(\dd k'),\qquad
+ \mu(\dd k)=\frac{4}{3}R(k)\,\nu(\dd k), \label{eq:kernelP}\\
+ \tau(k)=\frac{1}{CR(k)},\qquad m=\frac{4}{3C},\qquad
+ r_0=\frac{3C}{4}. \notag
+\end{gather}
+The kernel $W$ is proportional to the collision kernel of
+Komorowski--Olla \cite[Sec.~2.6.1]{KO}. The constant $C$ specifies
+our time normalization. The interface profiles are model inputs,
+not asserted to be the microscopic thermostat probabilities
+of \cite{KO}.
+\end{enumerate}
+For (R2), $\int a\,\dd\nu=3/8$ and $\int b\,\dd\nu=1/8$ give
+$R(k)=\int W(k,k')\,\nu(\dd k')$ and verify \eqref{eq:balance}. In either model, $P$ is reversible
+under $\mu$, is even separately in the incoming and outgoing signs,
+and $\tau$ is bounded below by a positive constant. In (R2)
+the physical collision operator is
+$C\int W(k,k')[g(k')-g(k)]\nu(\dd k')$.
+
+Let $\overline{\Rp}=[0,\infty]$ be the compactified positive half-line.
+For $i\in\{\mathrm T,\mathrm A\}$ define the normalized intensity and
+mode measure by
+\begin{align}
+ F_{i,\eps}
+  &=\eps^{-1/2}\int_0^\pi v(k)p_{i,\eps}(k)\,\nu(\dd k),
+   \label{eq:flux}\\
+ \sigma_{i,\eps}(\dd q)
+  &=\frac{1}{2\pi}\cos(\sqrt\eps q/2)\,
+        p_{i,\eps}(\sqrt\eps q)\,
+        \one_{\{0<q<\pi/\sqrt\eps\}}\,\dd q .
+   \label{eq:sigma}
+\end{align}
+The total mass of $\sigma_{i,\eps}$ is $F_{i,\eps}$. The unnormalized
+quantity $\sqrt\eps F_{i,\eps}$ is the one-sided equilibrium intensity
+of transmitted or absorbed incident flights in channel $i$, not an
+equilibrium net heat current.
+
+For nonnegative integrable functions $\beta_i$ on $\Rp$ and constants
+$\gamma_i\geq 0$ satisfying $\beta_{\mathrm T}+\beta_{\mathrm A}
+\leq (2\pi)^{-1}$ almost everywhere, set
+\begin{align}
+ K(z)&=r_0^{-1/2}\frac{3}{16\sqrt\pi}\,z^{-5/2}, \notag\\
+ K_i(z)&=\int_0^\infty (r_0q^2)^2 e^{-r_0q^2z}\beta_i(q)\,\dd q,
+ \label{eq:K}\\
+ V_{\mathrm A}(x)&=\int_0^\infty K_{\mathrm A}(x+y)\,\dd y
+               =\int_0^\infty r_0q^2 e^{-r_0q^2x}\beta_{\mathrm A}(q)\,\dd q.
+ \label{eq:V}
+\end{align}
+All double integrals below are over $\Rp^2$. Let $H_\sigma$ denote
+the self-adjoint operator of the following form on $H^{3/4}(\Rp)^2$:
+\begin{align}
+ \EE_\sigma[f]
+ &=\frac12\sum_{\pm}\iint
+    \bigl[K(|x-y|)+(K-K_{\mathrm T}-K_{\mathrm A})(x+y)\bigr]
+             |f_\pm(x)-f_\pm(y)|^2\,\dd x\,\dd y \notag\\
+ &\quad+\iint K_{\mathrm T}(x+y)|f_+(x)-f_-(y)|^2\,\dd x\,\dd y
+       \notag\\
+ &\quad+\sum_{\pm}\int_0^\infty V_{\mathrm A}(x)|f_\pm(x)|^2\,\dd x
+       \notag\\
+ &\quad+\gamma_{\mathrm T}|f_+(0)-f_-(0)|^2
+       +\gamma_{\mathrm A}\bigl(|f_+(0)|^2+|f_-(0)|^2\bigr).
+ \label{eq:form}
+\end{align}
+The two traces need not agree. The unmodified bulk form has both
+$K(|x-y|)$ and $K(x+y)$ on each half-line; it is the spectral Neumann
+form with Fourier coefficient $D=r_0^{-1/2}/(2\sqrt{2})$, not the
+regional fractional form. In \eqref{eq:form}, contact events divert or
+remove exactly their share of the reflected jump kernel.
+
+\Needspace{15\baselineskip}
+\begin{theorem}[Complete finite-flux classification]\label{thm:main}
+Suppose the profiles are even and satisfy \eqref{eq:prob}, the bulk is {\rm (R1)} or {\rm (R2)},
+and $\sup_{0<\eps<\eps_0} F_{i,\eps}<\infty$ for each channel and some $\eps_0>0$.
+Along every sequence $\eps\downarrow0$ the measures
+$(\sigma_{\mathrm T,\eps},\sigma_{\mathrm A,\eps})$ admit a weakly
+convergent subsequence on $\overline{\Rp}$. Every joint limit is of
+the form
+\begin{equation}\label{eq:limitmeasure}
+ \begin{gathered}
+ \sigma_i=\beta_i(q)\,\dd q+\gamma_i\delta_\infty,\qquad
+ 0\leq\gamma_i<\infty,\\
+ \beta_i\geq0,\qquad
+ \beta_{\mathrm T}+\beta_{\mathrm A}\leq \frac{1}{2\pi},\qquad
+ \int_0^\infty\beta_i(q)\,\dd q<\infty .
+ \end{gathered}
+\end{equation}
+In particular there is no atom at $0$. Conversely every pair
+\eqref{eq:limitmeasure} is realized by kinetic contact profiles obeying
+\eqref{eq:prob} and the same bound.
+
+On each subsequence with spectral limit $\sigma$, the form
+\eqref{eq:form} is closed and nonnegative and, for each $t_*>0$,
+\begin{align}
+ &\sup_{0\leq t\leq t_*}
+   \norm{T_\eps(t)If-Ie^{-tH_\sigma}f}_{\HH}\longrightarrow0
+      &&(f\in Y), \label{eq:strong}\\
+ &\sup_{0\leq t\leq t_*}
+   \left|\ip{h}{\Pi T_\eps(t)g-e^{-tH_\sigma}\Pi g}_Y\right|
+       \longrightarrow0 &&(g\in\HH,\ h\in Y). \label{eq:weak}
+\end{align}
+Distinct pairs \eqref{eq:limitmeasure} yield distinct spatial
+operators. Thus the limit spatial evolution is unique if and only if
+the pair of spectral measures has a unique weak limit.
+\end{theorem}
+
+We first prove the common spatial form limit, then account for the
+second collision mode and pass from the exact kinetic resolvent to
+time evolution. Realization and identifiability are proved after the
+convergence argument. The result assumes bounded normalized intensity
+and does not describe contacts outside that regime.
+
+\section{Scalar flight forms}
+
+Fix $\lambda>0$ and omit it from operator subscripts where no ambiguity
+arises. With $k>0$ write $L(k)=v(k)\tau(k)$ and
+$w(k)=\dd\mu/\dd k$. Equilibrium weighting and the acoustic rates give
+\begin{equation}\label{eq:WL}
+ w(k)L(k)=\frac{m}{2\pi}v(k),\qquad
+ \frac{1}{L(k)}\sim r_0 k^2\quad(k\to0),\qquad
+ \frac{1}{L(k)}\geq c k^2\quad(0<k<\pi)
+\end{equation}
+for a fixed $c>0$. For the last bound, use $v\leq1$,
+$\sin(k/2)\geq k/\pi$, and, in (R2),
+$R=\sin^2(k/2)(1+2\cos^2(k/2))$.
+
+\subsection{Discounted endpoints and their marks}
+
+Conditioned on $|k|$, average the two starting velocity signs with
+equal weights and take the discounted endpoint of a single
+flight, killed if necessary. Let $Q_k$ be the resulting operator
+on $Y$. Put
+\[
+ d_k=(1+\lambda\eps^{3/2}\tau(k))^{-1},\qquad
+ r_k=\frac{1}{d_k\eps L(k)}.
+\]
+The direct and reflected kernels on $\Rp^2$ are
+\[
+ A_k(x,y)=d_k(r_k/2)e^{-r_k|x-y|},\qquad
+ B_k(x,y)=d_k(r_k/2)e^{-r_k(x+y)} .
+\]
+In the $(+,-)$ basis,
+\begin{equation}\label{eq:Qk}
+ Q_k=
+ \begin{pmatrix}
+ A_k+(1-p_{\mathrm T,\eps}-p_{\mathrm A,\eps})B_k &p_{\mathrm T,\eps}B_k\\
+ p_{\mathrm T,\eps}B_k&A_k+(1-p_{\mathrm T,\eps}-p_{\mathrm A,\eps})B_k
+ \end{pmatrix}.
+\end{equation}
+Here and below $Q_k$ denotes the same operator for both signs of $k$.
+Its kernels are nonnegative, symmetric, and have row mass at most
+$d_k$, so its operator norm is at most $1$. It is also nonnegative
+as a self-adjoint operator: in the symmetric and antisymmetric
+channels its blocks are
+$A_k+(1-p_{\mathrm T,\eps}-p_{\mathrm A,\eps}\pm p_{\mathrm T,\eps})B_k$.
+Both coefficients are at least $-1$. The rank-one operator $B_k$
+is nonnegative, and $A_k-B_k$ is the odd half-line restriction of full
+exponential convolution with Fourier symbol $d_kr_k^2/(r_k^2+\xi^2)$.
+This proves $0\leq Q_k\leq I_Y$.
+
+Write $Q_{00}=\int Q_k\,\mu(\dd k)$ and
+$A^{(0)}_\eps=\eps^{-3/2}(I_Y-Q_{00})$. For $z>0$ define
+\begin{equation}\label{eq:rawkernel}
+ J_{\eps,\lambda}(z)=\eps^{-5/2}\int_0^\pi
+   \frac{w(k)}{L(k)}
+   \exp\left(-\frac{z}{\eps L(k)}-\frac{\lambda\sqrt\eps z}{v(k)}\right)\dd k .
+\end{equation}
+The \emph{folded} form $\BB_{\eps,\lambda}$ has the kernel
+$J_{\eps,\lambda}(|x-y|)+J_{\eps,\lambda}(x+y)$ on each half-line,
+with the factor $1/2$ multiplying its two double integrals of
+squared differences. Define marked pair measures by
+\begin{equation}\label{eq:pair}
+ M_{i,\eps}^{\lambda}(\dd x\,\dd y)
+  =\left(\int_{\Rp}
+   r_\eps(q)^2\exp\left(-r_\eps(q)(x+y)
+           -\frac{\lambda\sqrt\eps(x+y)}{v(\sqrt\eps q)}\right)
+          \sigma_{i,\eps}(\dd q)\right)\dd x\,\dd y .
+\end{equation}
+Here $r_\eps(q)=1/(\eps L(\sqrt\eps q))$, and the integrand
+outside the support of \eqref{eq:sigma} is taken as zero.
+Formula \eqref{eq:pair} follows from \eqref{eq:WL}:
+the marked analogue of \eqref{eq:rawkernel}, divided by $m$, is exactly
+the density in \eqref{eq:pair}. In particular, at $\lambda=0$ a mode $q$
+contributes the product law of two exponentials of rate $r_\eps(q)$,
+with weight $\sigma_{i,\eps}(\dd q)$. Let $N_{i,\eps}^{\lambda}$ be its
+one-coordinate marginal. Write
+\begin{equation}\label{eq:clock}
+ d_{\eps,\lambda}=\eps^{-3/2}\int(1-d_k)\,\mu(\dd k)
+        \ \longrightarrow\ \lambda m .
+\end{equation}
+The limit is dominated by $\lambda\int\tau\,\dd\mu$.
+Expanding the form of $I_Y-Q_{00}$ gives
+\begin{align}
+ \ip{f}{A^{(0)}_\eps f}
+ &=\BB_{\eps,\lambda}[f]+d_{\eps,\lambda}\norm{f}_Y^2 \notag\\
+ &\quad +m\iint |f_+(x)-f_-(y)|^2\,M_{\mathrm T,\eps}^{\lambda}(\dd x\,\dd y)
+       +m\sum_\pm\int |f_\pm|^2\,\dd N_{\mathrm A,\eps}^{\lambda}
+       \notag\\
+ &\quad-\frac{m}{2}\sum_{\pm,i}\iint |f_\pm(x)-f_\pm(y)|^2\,
+                  M_{i,\eps}^{\lambda}(\dd x\,\dd y).
+ \label{eq:discreteform}
+\end{align}
+Before the subtraction convention in \eqref{eq:discreteform}, the
+same-side kernel is direct plus the nonnegative remaining mirror
+kernel. The bath term comes from row deficit due to absorption after
+discount; \eqref{eq:clock} is the unspent mass due to discount itself.
+Thus the exact form bounds the direct same-side energy and is at least
+$d_{\eps,\lambda}\norm{f}_Y^2$.
+
+\subsection{Limits of the marked measures}
+
+Bounded masses on $\overline{\Rp}$ give joint weak subsequential
+compactness. The sum of the densities on finite $q$ is bounded by
+$(2\pi)^{-1}$ by \eqref{eq:prob}; testing with nonnegative continuous
+functions supported in finite intervals preserves this bound, including
+intervals starting at $0$. Thus the finite part of any limit is
+absolutely continuous with the stated joint cap and has no atom at $0$.
+Only at $\infty$ can there be a concentration.
+
+Fix a joint limit as in \eqref{eq:limitmeasure}. For $0<\delta<M<\infty$,
+$r_\eps(q)\to r_0q^2$ uniformly on $[\delta,M]$.
+Also $r_\eps(q)\geq c q^2$ by \eqref{eq:WL}; the probability
+that either of the two exponential endpoints is greater than
+$a>0$ is at most $2e^{-c q^2 a}$. For $q\leq\delta$, the
+$\sigma_{i,\eps}$ mass is at most $\delta/(2\pi)$. These estimates
+control both the large-$q$ limit at $(0,0)$ and tightness of
+the pair measures on $[0,\infty)^2$. More explicitly, the expectation
+of any bounded continuous pair test under the product law converges
+uniformly on $[\delta,M]$ by rate convergence. For large $q$ it is
+uniformly close to the test value at $(0,0)$ by continuity there and
+the exponential tail. Insert a continuous cutoff vanishing near
+$q=0$, use weak convergence on the compactification, and then remove
+the cutoff.
+
+The Laplace discount changes the total mass conditionally by the
+factor $(1+\lambda\eps^{3/2}\tau(\sqrt\eps q))^{-2}$. This tends
+to $1$ uniformly on $q\geq\delta$ in the support: in both models
+$\tau(k)\leq C_1/k^2$, so $\eps^{3/2}\tau(\sqrt\eps q)
+\leq C_1\sqrt\eps/\delta^2$. The loss on $q\leq\delta$ is at most
+$\delta/(2\pi)$. Since the discount only reduces the density, its
+total variation effect tends to zero. This proves
+\begin{equation}\label{eq:Mlimit}
+ M_{i,\eps}^{\lambda}\ \Longrightarrow\
+ \gamma_i\delta_{(0,0)}+K_i(x+y)\,\dd x\,\dd y
+ \quad\text{on }[0,\infty)^2 .
+\end{equation}
+Marginals converge by testing a single coordinate. Integrating a
+product of exponentials shows that $K_i(x+y)\,\dd x\,\dd y$ has
+mass $\int\beta_i(q)\,\dd q$. The joint cap and the Gaussian integral
+give $K_{\mathrm T}+K_{\mathrm A}\leq K$.
+
+There is also a uniform-density estimate for the actual thin layers:
+\begin{equation}\label{eq:thin}
+ \left\lVert \frac{\dd N_{i,\eps}^{\lambda}}{\dd x}\right\rVert_\infty
+ \leq \frac{\eps^{-3/2}}{m}\int p_{i,\eps}\,\dd\mu,
+ \qquad
+ \int p_{i,\eps}\,\dd\mu=o(1).
+\end{equation}
+To see the bound, ignore the discount, integrate the endpoint density
+over one coordinate, and use $e^{-x/(\eps L(k))}\leq 1$.
+For the convergence, \eqref{eq:WL} and \eqref{eq:flux} give
+$\int_0^\pi Lp_{i,\eps}\,\dd\mu=m\sqrt\eps F_{i,\eps}$.
+On $(0,\pi-\delta]$, $L$ has a positive lower bound. On
+$(\pi-\delta,\pi)$, $\mu$ has bounded density and $p_{i,\eps}\leq1$.
+First send $\eps\to0$, then $\delta\downarrow0$, and use evenness.
+No uniform smallness in $k$ is needed.
+
+\subsection{Bulk multiplier and trace control}
+
+The unmarked kernel satisfies, for each $z>0$,
+\begin{equation}\label{eq:tail}
+ J_{\eps,0}(z)\longrightarrow mK(z),\qquad
+ J_{\eps,0}(z)\leq C_2 z^{-5/2}.
+\end{equation}
+Indeed \eqref{eq:pair} with $p=1$ and zero discount, multiplied by $m$,
+is exactly $J_{\eps,0}(z)$. In this integral the bound
+$r_\eps^2e^{-r_\eps z}\leq C z^{-2}e^{-c q^2 z/2}$,
+from $r_\eps\geq c q^2$, proves domination and the uniform estimate.
+The limit is the integral of $(r_0q^2)^2e^{-r_0q^2z}/(2\pi)$,
+which is $K(z)$.
+
+For the even extension $F$ of a half-line function, the folded
+form is one half of its full-line convolution form. The corresponding
+full-line Fourier multiplier before that factor $1/2$ is
+\[
+ a_{\eps,\lambda}(\xi)
+   =\eps^{-3/2}\E\bigl[e^{-\lambda\eps^{3/2}T}
+                           (1-\cos(\eps\xi Z))\bigr],
+\]
+where $k$ has law $\mu$, $T=\tau(k)\operatorname{Exp}(1)$ is its
+microscopic duration, and $Z=v(k)T$. By \eqref{eq:tail} and
+dominated convergence this tends for $\lambda=0$, locally uniformly
+in $\xi$, to
+\[
+ 2m\int_0^\infty K(z)(1-\cos(\xi z))\,\dd z
+   =mD|\xi|^{3/2},
+ \qquad D=\frac{r_0^{-1/2}}{2\sqrt{2}}.
+\]
+For the last equality one can use
+$\int_0^\infty(1-\cos z)z^{-5/2}\dd z=\frac43\sqrt{\pi/2}$.
+The upper bound $a_{\eps,0}(\xi)\leq C_3|\xi|^{3/2}$ follows
+in the same way. For the lower bound, $a_{\eps,0}(\xi)
+=\eps^{-3/2}(1-\E\cos(\eps\xi Z))$ and the small-argument
+asymptotic of the characteristic function follows from the
+preceding limit at $\xi=1$. Away from zero, $1-\E\cos(\zeta Z)$
+has a positive lower bound: use absolute continuity of $Z$ on
+compact regions excluding zero, and Riemann--Lebesgue at infinity.
+Therefore
+\begin{equation}\label{eq:multlower}
+ a_{\eps,0}(\xi)\geq c_3\min(|\xi|^{3/2},\eps^{-3/2}).
+\end{equation}
+The discount error is between $0$ and $2\lambda m$ for all $\xi$
+and tends to zero uniformly on bounded $\xi$ sets. For the latter,
+dominate the error on $|\xi|\leq R$ by
+$\lambda\E[T\sup_{|\xi|\leq R}(1-\cos(\eps\xi Z))]$ and use
+$\E T=m<\infty$. The folded forms consequently have the weak
+liminf given by the folded stable form, by Fourier restriction
+to compact frequencies, and converge on each fixed
+$H^{3/4}(\Rp)^2$ function by Fourier domination.
+
+The kernel $J_{\eps,\lambda}$ is decreasing in distance, being a
+positive mixture of decaying exponentials. Since $|x-y|\leq x+y$,
+the direct part of the actual form controls at least one half of
+the \emph{unmodified} discounted folded form. This comparison
+holds even when the contact probabilities are not uniformly small.
+
+In particular, if $f_\eps\rightharpoonup f$ in $Y$ and
+$\ip{f_\eps}{A^{(0)}_\eps f_\eps}$ is bounded, low-pass filter each
+even extension at $|\xi|\leq\eps^{-1}$. The resulting decomposition
+on both half-lines is $f_\eps=g_\eps+h_\eps$ with
+\begin{equation}\label{eq:cutoff}
+ \sup_\eps\norm{g_\eps}_{H^{3/4}(\Rp)^2}<\infty,\qquad
+ \norm{h_\eps}_Y^2=O(\eps^{3/2}) .
+\end{equation}
+Indeed the preceding comparison, the bounded discount error and
+\eqref{eq:multlower} give the required frequency weights.
+The $g_\eps$ are globally bounded and locally equicontinuous up
+to $0$ by the one-dimensional Sobolev embedding. Their locally
+uniform limits are the continuous representatives of $f$: every
+locally uniform subsequential limit has that weak $L^2$ limit
+by \eqref{eq:cutoff}. The same argument shows $f$ is in
+$H^{3/4}(\Rp)^2$.
+
+The weighted squared error of replacing $f_\eps$ by $g_\eps$
+in either variable of a marked integral is $o(1)$ by
+\eqref{eq:thin}--\eqref{eq:cutoff}; its cross error is $o(1)$ by
+Cauchy--Schwarz and bounded marked mass. Use local uniform convergence
+and tightness in \eqref{eq:Mlimit} to pass all marked terms for
+$g_\eps$ to their limits. This applies to the \emph{negative}
+mirror deficits as well as the positive transfer and absorption
+terms. A deficit atom at $(0,0)$ contributes zero because its two
+arguments have the same trace. For fixed $f\in H^{3/4}(\Rp)^2$,
+convergence of the marked terms follows directly from bounded
+continuity of the representatives. Bare $L^2$ convergence would not
+give these layer or trace conclusions.
+
+\begin{lemma}[Scalar form limit]\label{lem:scalar}
+Along the spectral subsequence, the forms of $A^{(0)}_\eps$ converge
+in the Mosco sense on $Y$ to
+$m(\EE_\sigma+\lambda\norm{\cdot}_Y^2)$ and are uniformly coercive
+for small $\eps$.
+\end{lemma}
+\begin{proof}
+For the weak lower bound, take a subsequence of bounded forms unless
+the lower bound is automatic. Use the folded liminf, \eqref{eq:clock},
+and the convergence of all marked terms just proved. For recovery
+take a fixed representative in $H^{3/4}(\Rp)^2$ and use
+\eqref{eq:discreteform}. The direct fractional seminorm controls the
+$H^{3/4}$ norm with its $L^2$ part. Conversely the mirror kernel is
+bounded by the direct kernel, and every finite marked measure and
+trace term is controlled by Sobolev embedding. Thus
+\eqref{eq:form} is nonnegative and closed with exactly the stated
+domain. Finally \eqref{eq:clock} bounds $A^{(0)}_\eps$ below by
+$\lambda m I_Y/2$ for small $\eps$.
+\end{proof}
+
+\section{Exact kinetic resolvent and time convergence}
+
+Let $R_\eps^{\rm kin}(\lambda)$ denote the Laplace resolvent of
+$T_\eps(t)$ and $U=R_\eps^{\rm kin}(\lambda)g$. The source
+$s_k$ is the discounted integral of the input $g$ up to the first
+collision or earlier death, conditional on the initial mode $k$.
+Let $Q_k^{\rm dir}$ be the signed-direction version of the
+discounted endpoint operator, acting on a spatial function with no
+mode dependence. With $V=PU$ at the collision position, conditioning
+at the first actual bulk collision gives
+\begin{equation}\label{eq:renewal}
+ U(\cdot,k)=s_k+Q_k^{\rm dir}V(\cdot,k).
+\end{equation}
+This formula uses $V(\cdot,-k)=V(\cdot,k)$ after a reflection,
+by evenness of the incoming collision kernel. No operational
+time substitution has been made. Averaging the two signs at fixed
+$|k|$ gives the operator $Q_k$ above and the source
+$s_k^{\rm ev}=(s_k+s_{-k})/2$.
+
+\subsection{The two projected modes}
+
+For (R1), $V=u$ and \eqref{eq:renewal} gives
+$A^{(0)}_\eps u=\eps^{-3/2}s_0$ with
+$s_0=\int s_k^{\rm ev}\,\mu(\dd k)$.
+For (R2) the range of $P$ on $L^2(\mu)$ is
+$\operatorname{span}\{1,a/R\}$. Reversibility follows from
+$W(k,k')=W(k',k)$. The nonconstant mode is $\psi$, the
+$L^2(\mu)$ normalization of $a/R-1/2$, since
+$\int (a/R)\,\dd\mu=1/2$. It is bounded and even. The corresponding
+eigenvalue is
+\begin{equation}\label{eq:theta}
+ \theta=10-6\sqrt3\in(-1,0).
+\end{equation}
+To calculate it, use
+$\operatorname{Tr}P=16\int ab/R\,\dd\nu$.
+If $z=\cos^2(k/2)$ under $\nu$, then
+\[
+ \frac{ab}{R}=\frac{z(1-z)^2}{1+2z}
+   =\frac12 z^2-\frac54z+\frac98-\frac{9}{8(1+2z)} .
+\]
+The expectations of $z$, $z^2$ and $(1+2z)^{-1}$ are
+$1/2$, $3/8$ and $1/\sqrt3$, respectively. The last integral
+follows by the tangent half-angle substitution in
+$\int (2+\cos k)^{-1}\nu(\dd k)$. Thus the trace is
+$11-6\sqrt3$; subtract the constant-mode eigenvalue $1$.
+
+Write $V=u+\psi w_1$, set $\psi_0=1$, $\psi_1=\psi$, and define
+\[
+ s_i=\int \psi_i(k)s_k^{\rm ev}\,\mu(\dd k),\qquad
+ Q_{ij}=\int\psi_i(k)\psi_j(k)Q_k\,\mu(\dd k).
+\]
+Projecting \eqref{eq:renewal} gives
+\[
+ u=s_0+Q_{00}u+Q_{01}w_1,\qquad
+ w_1=\theta(s_1+Q_{10}u+Q_{11}w_1).
+\]
+With $B_\eps=I_Y-\theta Q_{11}$ the resulting scalar equation is
+\begin{align}
+ A_\eps^{\mathrm{eff}}
+  &= A^{(0)}_\eps-\eps^{-3/2}\theta Q_{01}B_\eps^{-1}Q_{10},
+       \label{eq:schur}\\
+ A_\eps^{\mathrm{eff}}u
+  &=\eps^{-3/2}s_0+\theta Q_{01}B_\eps^{-1}\eps^{-3/2}s_1 .
+       \label{eq:effsource}
+\end{align}
+Since $0\leq Q_k\leq I_Y$, we have $0\leq Q_{11}\leq I_Y$ and
+$Q_{01}=Q_{10}^*$; hence $B_\eps\geq I_Y$. The correction
+in \eqref{eq:schur} is nonnegative because $\theta<0$.
+This is an estimate on the sign-symmetrized collision projection.
+It does not claim that a single directional flight is self-adjoint.
+
+\begin{lemma}[Recovery through the second mode]\label{lem:ranktwo}
+In {\rm (R2)} the effective forms of \eqref{eq:schur} have the same
+Mosco limit and coercivity as in Lemma~\ref{lem:scalar}.
+\end{lemma}
+\begin{proof}
+The positivity just proved implies the scalar liminf and coercivity.
+Take $f$ smooth and compactly supported on both closed half-lines,
+with independent traces. Since $\int\psi\,\dd\mu=0$,
+\[
+ Q_{10}f=\int\psi(k)(Q_k-I_Y)f\,\mu(\dd k).
+\]
+For the undiscounted specular operator, translation of the even
+$H^1$ extensions bounds $\norm{(Q_k-I_Y)f}_Y$ by
+$C_f\eps L(k)$ in the absence of marks. Its $\mu$ average is
+$O(\eps)$ because $\int L\,\dd\mu\leq m$, using $L=|v|\tau$
+on the signed mode space. The cost of discounting a specular
+flight is at most $C_f\lambda\eps^{3/2}\tau(k)$, averaged
+$O(\eps^{3/2})$. Given $k$ and distance $x$, changing a reflected
+outcome to transmission or absorption affects only flights reaching
+the interface, with probability at most $e^{-x/(\eps L(k))}$.
+The resulting norm for channel $i$ is at most
+$C_f\sqrt{\eps L(k)}p_{i,\eps}(k)$. Its $\mu$ average is
+bounded, using \eqref{eq:thin} and \eqref{eq:flux}, by
+\[
+ C_f\sqrt\eps
+     \left(\int Lp_{i,\eps}\,\dd\mu\right)^{1/2}
+     \left(\int p_{i,\eps}\,\dd\mu\right)^{1/2}
+  =o(\eps^{3/4}).
+\]
+Each mark is controlled by its own intensity; discount can only
+reduce this crossing bound. Boundedness of $\psi$ now gives
+$\norm{Q_{10}f}_Y=o(\eps^{3/4})$. As $\norm{B_\eps^{-1}}\leq1$,
+the correction in \eqref{eq:schur} vanishes on these recovery
+functions. They are dense in the form domain with its
+$H^{3/4}$ form norm, so a diagonal choice of smooth recoveries
+gives the full claim.
+\end{proof}
+
+\begin{remark}[Normalization of the noise kernel]
+For the specific comparison with \cite{KO}, write
+$s=\sin(k/2)$ and $c=\cos(k/2)$ after translating from their torus
+coordinate. Substituting their trigonometric coupling from Sec.~2.4
+into the defining half-sum of squared amplitudes in
+arXiv:1910.00342v2, Eq.~(2.33), gives
+$8s(k)^2s(k')^2\bigl(s(k+k')^2+s(k-k')^2\bigr)$, which is $2W$.
+This agrees with their integrated rate in Eq.~(2.34). The expanded
+right-hand side printed in Eq.~(2.33) instead has the prefactor
+of $W$. With the defining half-sum convention, their $\gamma_0$
+times the collision operator in Eq.~(2.32) corresponds to
+$C=4\gamma_0$ here. The proportionality, and not this choice
+of time unit, is all that is required in the proof.
+\end{remark}
+
+\subsection{The source and the limiting resolvent}
+
+For a fixed mode $k$ and elapsed microscopic time $r$, surviving
+translations are by distance at most $\eps|v(k)|r$.
+Any reflection or killing contribution to the difference from free
+translation is restricted to initial and evaluation positions in
+a strip of that width at the origin. Translation continuity and
+the absolute continuity of $L^2$ integrals on shrinking intervals
+show convergence to identity for fixed $k,r$. All such operators
+on the pair of signed mode profiles have a uniform numerical norm
+bound: the deterministic alternatives are restrictions of translations
+or reflections with unit Jacobian. This also gives
+$\norm{Q_k^{\rm dir}}_{Y\to Y}\leq C_4$ uniformly in $k,\eps$.
+
+Substitute $t=\eps^{3/2}r$ in the source. For each projected coefficient
+$\eps^{-3/2}s_i$ the unscaled elapsed time integral is dominated
+in $Y$ by integration of
+\[
+ C_5\,\tau(k)\,|\psi_i(k)|
+         \bigl(\norm{g(\cdot,k)}_Y+\norm{g(\cdot,-k)}_Y\bigr)
+ \quad\text{against }\mu(\dd k).
+\]
+It is integrable by \eqref{eq:balance}, boundedness of $\psi_i$,
+and Cauchy--Schwarz with respect to $\nu$. Dominated convergence
+yields
+\begin{equation}\label{eq:sourcelimit}
+ \eps^{-3/2}s_0\to m\Pi g,\qquad
+ \eps^{-3/2}s_1\to m\int\psi(k)g(\cdot,k)\,\nu(\dd k)
+ \quad\text{in }Y ,
+\end{equation}
+with $s_1$ needed only in (R2).
+For each fixed $k$, $Q_k\to I_Y$ strongly, using the same
+translation and strip estimate, with uniform bounds independent
+of the $\eps$-dependent marks. Therefore $Q_{01},Q_{10}\to0$ and
+$Q_{11}\to I_Y$ strongly, and
+$B_\eps^{-1}\to(1-\theta)^{-1}I_Y$ strongly by the inverse identity.
+The second term in \eqref{eq:effsource} tends to zero, and the
+scalar source limit is unchanged.
+
+Mosco convergence with uniform coercivity implies that the inverses
+of the scalar operators converge strongly to
+$m^{-1}(\lambda+H_\sigma)^{-1}$. For this implication, minimize the
+coercive forms minus twice the pairing with the source.
+The weak lower bound and a recovery sequence give convergence
+of the minima and identify their unique limiting minimizer.
+The energy excess of any recovery over the minimizer bounds their
+squared distance by uniform coercivity. This gives strong
+convergence of the minimizers and handles strongly varying sources
+as well. In particular
+\[
+ u\to(\lambda+H_\sigma)^{-1}\Pi g,\qquad
+ w_1=\theta B_\eps^{-1}(s_1+Q_{10}u)\to0
+ \quad\text{in }Y ,
+\]
+where the second identity is for (R2).
+
+Finally $s_k\to0$ for each fixed mode. For strong vanishing in
+$\HH$, dominate its $Y$ norm by
+$C_6\lambda^{-1}(\norm{g(\cdot,k)}_Y+\norm{g(\cdot,-k)}_Y)$
+using the discount, rather than by the unscaled clock bound.
+Its square is integrable in $\nu$. In particular there is no
+$\int \tau^2\,\dd\mu$ requirement. The uniform norm estimate and
+pointwise strong convergence of $Q_k^{\rm dir}$ now imply from
+\eqref{eq:renewal} that
+\begin{equation}\label{eq:Rstrong}
+ R_\eps^{\rm kin}(\lambda)g\longrightarrow
+    I(\lambda+H_\sigma)^{-1}\Pi g
+ \qquad\text{strongly in }\HH .
+\end{equation}
+
+\subsection{Convergence at physical times}
+
+We first verify the symmetry in the correct measure. Free streaming
+acts on each mode pair $(k,-k)$ in $\HH$ as a mixture of the
+measure-preserving full-transmission propagation, measure-preserving
+specular propagation, and propagation restricted to paths that do
+not hit. There is at most one hit during a free-streaming interval.
+The choice of weights depends only on $|k|$. The resulting strongly
+continuous semigroup is a contraction, and its adjoint is obtained
+by conjugation with $Jg(X,k)=g(X,-k)$. The bounded collision generator
+for fixed $\eps$ is self-adjoint and nonpositive in $\HH$ by
+\eqref{eq:balance} and reversibility of $P$ in $\mu$, and commutes
+with $J$. The bounded perturbation and product formula give the
+contraction semigroup of the process and
+\begin{equation}\label{eq:J}
+ T_\eps(t)^*=JT_\eps(t)J .
+\end{equation}
+In applying the adjoint to the product formula, the two factor
+orders have the same strong limit.
+
+For completeness, \eqref{eq:Rstrong} need not be interpreted
+as a dense-domain limiting generator on all of $\HH$.
+For $h\in Y$ prepare $x_\eps=R_\eps^{\rm kin}(\lambda)Ih$.
+Then $x_\eps\to I(\lambda+H_\sigma)^{-1}h$ and, for the kinetic
+generator $G_\eps$, $\norm{G_\eps x_\eps}\leq2\norm{h}$.
+For a contraction semigroup $S$ with generator $G$, the $n$-fold
+resolvent Euler approximation at time $t$ averages $S$ against a
+gamma clock of mean $t$ and variance $t^2/n$. At $x\in D(G)$
+the error is at most $t\norm{Gx}/\sqrt n$, by Lipschitz continuity
+of $S(t)x$. Apply this estimate to the prepared inputs and to
+the corresponding limit input. For fixed $n$ and $t>0$,
+\eqref{eq:Rstrong} implies convergence of the resolvent powers.
+Then let $n\to\infty$. Uniformity on compact time intervals
+follows from equicontinuity on prepared inputs, including at $0$,
+and contraction and density of the range of $(\lambda+H_\sigma)^{-1}$
+extend it to all inputs $If$. This proves \eqref{eq:strong}.
+For $h\in Y$, \eqref{eq:J} gives
+$\ip{Ih}{T_\eps(t)g}_{\HH}=\ip{JT_\eps(t)Ih}{g}_{\HH}$.
+The strong limit of $T_\eps(t)Ih$ is fixed by $J$, so the
+self-adjointness of $e^{-tH_\sigma}$ gives \eqref{eq:weak}.
+This is weak convergence of spatial averages for general kinetic
+data, not full $\HH$ convergence of non-equilibrium trajectories.
+
+\section{Attainability and identification}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
+For any admissible pair choose measurable representatives of
+$P_i(q)=2\pi\beta_i(q)$ with values satisfying \eqref{eq:prob}
+for their sum. Put $c_{i,\eps}=\pi\gamma_i\sqrt\eps$ and for small
+$\eps$ take
+\begin{equation}\label{eq:realize}
+ p_{i,\eps}(k)=(1-c_{\mathrm T,\eps}-c_{\mathrm A,\eps})
+              P_i(|k|/\sqrt\eps)+c_{i,\eps}.
+\end{equation}
+This satisfies \eqref{eq:prob}; for larger $\eps$ the profiles
+can be set to zero. The first term gives $\beta_i(q)\dd q$ by
+dominated convergence in $L^1$. The second term has total mass
+$\gamma_i$ because $\int_0^\pi v\,\dd\nu=1/\pi$,
+and its density tends to zero on compact $q$ intervals. It converges
+to $\gamma_i\delta_\infty$. The bounds are thus compatible for
+both channels jointly. This is realization by stochastic contact
+profiles, not by arbitrary engineered microscopic interfaces.
+
+For identification, polarize the closed form using smooth test
+functions supported away from the origin. On opposite sides the
+off-diagonal pairing is minus the pairing with the kernel
+$K_{\mathrm T}(x+y)$. Localized tests recover this continuous
+kernel at every positive summed distance. Next use test functions
+with disjoint supports on one side. The killing and trace pairings
+vanish, and subtracting the known direct, folded and transmission
+parts isolates $K_{\mathrm A}(x+y)$. Every $z>0$ can be written
+as a sum of two different positive points, so disjoint localized
+supports recover $K_{\mathrm A}(z)$ everywhere.
+
+The Laplace transforms \eqref{eq:K} are injective. To see this, put
+$s=r_0q^2$, push forward $(r_0q^2)^2\beta_i(q)\dd q$ by this map,
+and weight by $e^{-s}$ to get a finite measure. Equality of
+$K_i(z)$ for $z=n+1$, $n\geq0$, gives equality of all moments of its
+pushforward under $u=e^{-s}$ in $[0,1]$. Polynomial density determines
+that finite measure. Dividing by the positive weight for $q>0$ gives
+equality of the $\beta_i(q)\dd q$. Choose two equal nonzero traces
+in the remaining form to recover $\gamma_{\mathrm A}$,
+then only one nonzero trace to recover $\gamma_{\mathrm T}$.
+There is no stability claim for inversion from noisy observations.
+
+The nonnegative self-adjoint operator determines its closed form
+and its semigroup, and the semigroup determines the operator.
+If the spectral measures had two different subsequential limits,
+the corresponding spatial semigroups would be different.
+Conversely a unique weak limit, together with joint compactness,
+gives convergence by the results above. This proves all the claims.
+\end{proof}
+
+\begin{corollary}[Uniformly weak profiles]\label{cor:local}
+For fixed bounded even $a_i\geq0$, let $p_{i,\eps}=\sqrt\eps\,a_i$
+for sufficiently small $\eps$ that \eqref{eq:prob} holds. The
+limiting spatial form is the unmodified folded stable form plus
+the two trace terms in \eqref{eq:form}, with
+\[
+ \gamma_i=\frac12\int_{\mathbb T}|v(k)|a_i(k)\,\nu(\dd k).
+\]
+\end{corollary}
+\begin{proof}
+The densities \eqref{eq:sigma} vanish on each bounded window of
+$q$ while the masses are the displayed constants; thus all
+normalized mass escapes to $q=\infty$.
+\end{proof}
+
+\section{An exactly matched soft-bond and gray contact}
+
+Take two otherwise identical uniform harmonic leads with unit masses,
+bulk stiffness and spacing, joined by a spring $\kappa\in(0,1)$
+between sites $0$ and $1$. For incidence with $0<k<\pi$, use
+the wave $e^{ikn}+r e^{-ikn}$ on the left and $t e^{ikn}$ on
+the right, with $\omega^2=2-2\cos k$. Extrapolating the
+undisturbed equations to the two sites adjacent to the defect
+gives $t=1-r e^{-ik}$ and
+$\kappa(u_1-u_0)=t(e^{ik}-1)$. Hence
+\[
+ t=\frac{\kappa(1+e^{ik})}{1+(2\kappa-1)e^{ik}},\qquad
+ p_\kappa(k)=|t|^2
+ =\frac{\kappa^2}{\kappa^2+(1-\kappa)^2\tan^2(k/2)} .
+\]
+The common flux per unit squared amplitude for the two leads
+justifies $|t|^2$. This is the equal-lead specialization of the
+single-junction scattering law in \cite{ZKWL}. We use $p_\kappa$
+as a kinetic transmission probability and set absorption to zero.
+
+\begin{proposition}[Identical one-sided intensity, different operators]
+\label{prop:spring}
+Fix $\rho>0$ and use $\kappa_\eps=\rho\sqrt\eps/(1+\rho\sqrt\eps)$.
+Put $f_\eps=\int_0^\pi v(k)p_{\kappa_\eps}(k)\nu(\dd k)$.
+The frequency-independent contact with transmission probability
+$\pi f_\eps$ has the same one-sided equilibrium crossing intensity
+as the spring, at every $\eps$. In either bulk model the spring
+spectral limit is purely finite, with
+\begin{equation}\label{eq:springbeta}
+ \beta_{\mathrm T}(q)=\frac{1}{2\pi}\frac{4\rho^2}{4\rho^2+q^2},
+ \qquad \gamma_{\mathrm T}=0 .
+\end{equation}
+The gray contact instead has $\beta_{\mathrm T}=0$ and
+$\gamma_{\mathrm T}=\rho/2$. Both have zero absorption.
+Thus the first has extended transfer and the second a pure point
+bridge. For $d=(4\rho^2r_0)^{-1}$ the spring transfer measure
+has mass $\rho/(2\sqrt\pi)$ on $\{x+y\geq d\}$, a fraction
+$1/\sqrt\pi$ of its total mass; the gray transfer measure has
+zero mass there.
+\end{proposition}
+
+\begin{proof}
+The probability $\pi f_\eps$ is in $[0,1]$ and matches the
+intensity because $\int_0^\pi v\,\dd\nu=1/\pi$. For fixed $q>0$,
+\[
+ p_{\kappa_\eps}(\sqrt\eps q)
+   \longrightarrow \frac{4\rho^2}{4\rho^2+q^2},
+ \qquad
+ p_{\kappa_\eps}(\sqrt\eps q)\leq \frac{4\rho^2}{4\rho^2+q^2}
+\]
+in the support of \eqref{eq:sigma}, using $\tan u\geq u$.
+This gives $L^1$ convergence of the spring densities to
+\eqref{eq:springbeta}, whose integral is $\rho/2$. In particular
+$\eps^{-1/2} f_\eps\to\rho/2$. The gray density tends to zero on
+bounded $q$ sets, and the two masses are exactly equal at each
+$\eps$. The gray measure therefore converges to
+$(\rho/2)\delta_\infty$. Notice that for every $\eps$ the spring
+probability tends to $1$ as $k\to0$; the formulation does not
+replace it by a uniformly weak profile.
+
+Let $M_\rho$ denote the limiting spring pair measure. The sum of
+the two independent exponential endpoints has tail
+$e^{-r_0q^2d}(1+r_0q^2d)$ at $d$. With the chosen $d$,
+\begin{align*}
+ M_\rho\{x+y\geq d\}
+  &=\frac{1}{2\pi}\int_0^\infty
+      \frac{4\rho^2}{4\rho^2+q^2} e^{-q^2/(4\rho^2)}
+                  \left(1+\frac{q^2}{4\rho^2}\right)\dd q\\
+  &=\frac{1}{2\pi}\int_0^\infty e^{-q^2/(4\rho^2)}\,\dd q
+   =\frac{\rho}{2\sqrt\pi}.
+\end{align*}
+The gray measure is concentrated at $(0,0)$. The ratio is a
+fraction of the limiting transfer measure, not a time-trajectory
+probability. To see the operator distinction directly, take
+nonzero nonnegative functions $\phi,\psi$ supported in $[1,2]$
+on the two sides. The polarized gray form on $(\phi,0)$ and
+$(0,\psi)$ is zero. The spring pairing is
+$-\iint K_{\mathrm T}(x+y)\phi(x)\psi(y)\,\dd x\,\dd y<0$.
+\end{proof}
+
+\subsection{A finite-flight check}
+Take (R1), $\rho=1/2$ and the tent
+$\phi(x)=(x-1)_+-2(x-3/2)_++(x-2)_+$ on each side.
+Its Laplace transform is
+$L_\phi(s)=e^{-s}(1-e^{-s/2})^2/s^2$, with $L_\phi(0)=1/4$.
+The magnitude of the limiting spring off-diagonal form pairing
+is $\int q^4 L_\phi(q^2)^2\beta_{\mathrm T}(q)\dd q$;
+it is strictly positive even when the integral is restricted to
+$[1/2,1]$. In the gray limit it is zero.
+
+For a finite-size check consider the undiscounted pair integral,
+not a numerical time evolution. Its magnitude for each
+contact in this test is
+\[
+ \int_0^{\pi/\sqrt\eps} r_\eps(q)^2
+           L_\phi(r_\eps(q))^2\,\sigma_{\mathrm T,\eps}(\dd q).
+\]
+Table~\ref{tab:check} shows deterministic quadrature values,
+using composite Simpson quadrature with $48{,}000$ subintervals
+on $q\in[0,\min(12,\pi/\sqrt\eps)]$ for the two pair integrals.
+The common intensity is computed with the exact same flux
+formula for both contacts; the identity of flux is algebraic,
+not inferred from the rounded values. For $\rho=1/2$ the limit
+spring magnitude by the same quadrature is about
+$2.56085\cdot 10^{-4}$. This check illustrates the analytic result
+and is not a convergence or experimental certificate.
+
+\begin{table}[htbp]
+\caption{Finite-flight off-diagonal form magnitudes, (R1) with
+$\rho=1/2$, and common normalized one-sided intensity.}
+\label{tab:check}
+\centering
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+$\eps$ & Spring & Gray & $\eps^{-1/2} f_\eps$\\
+\midrule
+$1/16$    & $2.53230\cdot10^{-4}$ & $7.40464\cdot10^{-5}$ & $0.215342$\\
+$1/256$   & $2.55905\cdot10^{-4}$ & $2.08631\cdot10^{-5}$ & $0.240407$\\
+$1/16384$ & $2.56082\cdot10^{-4}$ & $2.70021\cdot10^{-6}$ & $0.248762$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Scope}
+
+The scaled mode measures determine what a single equilibrium
+number omits: how much of the contact acts on flights comparable
+to the macroscopic length, and how much collapses to a point.
+The theorem covers two identical acoustic leads, the specified
+linear kinetic collision models and all even contacts in the bounded
+normalized-intensity regime. The realization is for ideal kinetic
+probabilities. The soft-bond example combines known deterministic
+harmonic scattering with a proved limit of the resulting kinetic
+model; it does not derive that model under a simultaneous
+weak-bond scaling in a stochastic lattice. No laboratory
+realization or test of the limiting constants is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{BKM}
+K. Bogdan, T. Komorowski, and L. Marino,
+\emph{Anomalous diffusion limit for a kinetic equation with a thermostatted interface},
+Probab. Theory Related Fields \textbf{189} (2024), 721--769.
+\href{https://doi.org/10.1007/s00440-023-01251-3}{doi:10.1007/s00440-023-01251-3}.
+
+\bibitem{CGJ}
+P. Cardoso, P. Gon\c{c}alves, and B. Jim\'enez-Oviedo,
+\emph{Hydrodynamic behavior of long-range symmetric exclusion with a slow barrier:
+superdiffusive regime},
+Ann. Sc. Norm. Super. Pisa Cl. Sci. (5) \textbf{25} (2024), 1813--1876.
+\href{https://arxiv.org/abs/2201.10540}{arXiv:2201.10540}.
+
+\bibitem{Cesbron}
+L. Cesbron,
+\emph{Fractional diffusion limit of a linear Boltzmann model with reflective
+boundaries in a half-space},
+Kinet. Relat. Models \textbf{17} (2024), 577--605.
+\href{https://doi.org/10.3934/krm.2023033}{doi:10.3934/krm.2023033}.
+
+\bibitem{HCRM}
+C. Hua, X. Chen, N. K. Ravichandran, and A. J. Minnich,
+\emph{Experimental metrology to obtain thermal phonon transmission coefficients at solid
+interfaces},
+Phys. Rev. B \textbf{95} (2017), 205423.
+\href{https://doi.org/10.1103/PhysRevB.95.205423}{doi:10.1103/PhysRevB.95.205423}.
+
+\bibitem{KO}
+T. Komorowski and S. Olla,
+\emph{Kinetic limit for a chain of harmonic oscillators with a point Langevin thermostat},
+J. Funct. Anal. \textbf{279} (2020), 108764.
+\href{https://doi.org/10.1016/j.jfa.2020.108764}{doi:10.1016/j.jfa.2020.108764};
+equation numbers here refer to
+\href{https://arxiv.org/abs/1910.00342v2}{arXiv:1910.00342v2}.
+
+\bibitem{KO26}
+T. Komorowski and S. Olla,
+\emph{Boundary thermalization in superdiffusive energy transport},
+Math. Phys. Anal. Geom. \textbf{29} (2026), 45.
+\href{https://doi.org/10.1007/s11040-026-09586-8}{doi:10.1007/s11040-026-09586-8}.
+
+\bibitem{KOR}
+T. Komorowski, S. Olla, and L. Ryzhik,
+\emph{Fractional diffusion limit for a kinetic equation with an interface},
+Ann. Probab. \textbf{48} (2020), 2290--2322.
+\href{https://doi.org/10.1214/20-AOP1423}{doi:10.1214/20-AOP1423}.
+
+\bibitem{ZKWL}
+L. Zhang, P. Keblinski, J.-S. Wang, and B. Li,
+\emph{Interfacial thermal transport in atomic junctions},
+Phys. Rev. B \textbf{83} (2011), 064303.
+\href{https://doi.org/10.1103/PhysRevB.83.064303}{doi:10.1103/PhysRevB.83.064303}.
+\end{thebibliography}
+\end{document}
