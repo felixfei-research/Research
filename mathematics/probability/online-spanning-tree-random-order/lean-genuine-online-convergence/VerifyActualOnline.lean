@@ -1,0 +1,21 @@
+import AABRepairOnlineEnclosure
+
+#check AABFluid.actualOnlineSpanning_convergence_and_enclosure
+#check AABFluid.actualOnline_brackets_arbitrarily_narrow
+#check AABFluid.actualOnlineSpanningValue_converges
+#check AABFluid.trueSpanning_repair_upper
+#check AABFluid.actual_spanning_inf_lower_comparison
+#check AABFluid.actualControl_time_compression
+#check AABFluid.actualSafeguardDecision_measurable
+#check AABFluid.exactSafeguard_fullReplay
+#check AABFluid.safeguardSpend_chronological_equals_shadow
+
+#print axioms AABFluid.actualOnlineSpanning_convergence_and_enclosure
+#print axioms AABFluid.actualOnline_brackets_arbitrarily_narrow
+#print axioms AABFluid.actualOnlineSpanningValue_converges
+#print axioms AABFluid.trueSpanning_repair_upper
+#print axioms AABFluid.actual_spanning_inf_lower_comparison
+#print axioms AABFluid.actualControl_time_compression
+#print axioms AABFluid.actualSafeguardDecision_measurable
+#print axioms AABFluid.exactSafeguard_fullReplay
+#print axioms AABFluid.safeguardSpend_chronological_equals_shadow
