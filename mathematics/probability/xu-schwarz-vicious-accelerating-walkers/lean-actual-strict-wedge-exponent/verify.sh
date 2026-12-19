@@ -15,8 +15,11 @@ while read -r name pin; do
     [ "$(git -C "$checkout" rev-parse HEAD)" = "$pin" ]
     [ -z "$(git -C "$checkout" status --porcelain --untracked-files=no)" ]
     lib="$checkout/.lake/build/lib/lean"
-    [ -d "$lib" ]
-    libpath="$libpath:$lib"
+    if [ -d "$lib" ]; then
+        libpath="$libpath:$lib"
+    else
+        [ "$name" = Cli ]
+    fi
 done < "$here/DEPS-PINS.txt"
 export LEAN_PATH="$scratch$libpath"
 while IFS=$'\t' read -r name sha; do
