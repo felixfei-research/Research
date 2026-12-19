@@ -1,0 +1,6 @@
+import GinibreEdgeMaxMarkJoint
+
+#print axioms GinibreWall.edgeAiryMarked_reference_box
+#print axioms GinibreWall.edgeAiryReference_top_joint
+#print axioms GinibreWall.edge_compact_selected_mark_limit
+#print axioms GinibreWall.edgeActual_ginibre_joint_max_mark
