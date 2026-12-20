@@ -1,0 +1,14 @@
+import FermionicReservoir.LocalizedPureReservoir
+
+/- This harness displays the literal theorem and its transitive axioms.
+   It adds no definitions, assumptions, or proofs. -/
+#check @FermionicReservoir.literal_localized_pure_spinless_reservoir
+#check @FermionicReservoir.latticeReservoir_actual_weak_coordinate_kinetic
+#print axioms FermionicReservoir.latticeReservoir_permute
+#print axioms FermionicReservoir.latticeReservoir_eq_zero_of_collisionDistance_gt
+#print axioms FermionicReservoir.latticeReservoir_exact_euclidean_density_of_input_weakDerivative
+#print axioms FermionicReservoir.latticeReservoir_sq_integrable_and_norm_of_root
+#print axioms FermionicReservoir.latticeReservoir_coordinate_positive_shift_sq_le
+#print axioms FermionicReservoir.compact_test_pairing_of_actual_positive_differences
+#print axioms FermionicReservoir.latticeReservoir_actual_weak_coordinate_kinetic
+#print axioms FermionicReservoir.literal_localized_pure_spinless_reservoir
