@@ -1,8 +1,0 @@
-import SylvesterFlatFloorPartI
-#check SylvesterTriangle.original_flat_floor_sharp
-#check SylvesterTriangle.actual_highest_recurrence_iid
-#print axioms SylvesterTriangle.original_flat_floor_sharp
-#print axioms SylvesterTriangle.original_flat_floor_lower
-#print axioms SylvesterTriangle.normalized_flat_floor_strict
-#print axioms SylvesterTriangle.normalized_triangle_probability
-#print axioms SylvesterTriangle.actual_highest_recurrence_iid

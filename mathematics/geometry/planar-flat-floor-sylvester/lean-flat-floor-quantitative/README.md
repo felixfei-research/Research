@@ -1,7 +1,0 @@
-# Exact quantitative flat-floor Sylvester counterexample
-
-This companion verifies the numerical bound in [Part II of the paper](https://github.com/felixfei-research/Research/blob/a913ab57db1a1fc167eabfc3b1939c1e83059d9e/mathematics/geometry/planar-flat-floor-sylvester/proof.md#part-ii-a-five-vertex-counterexample-to-the-printed-flat-floor-upper-bound). For the normalized five-vertex pentagon and three independent uniform samples, the measurable event that all three points lie on the boundary of their convex hull with the floor adjoined has probability at least **1644157209101 / 7881787089701**.
-
-The proof verifies the five-vertex hull identity, the area-one normalization and exact floor, and Borel measurability of the whole event using compact-simplex witnesses. It checks 18,557 disjointly encoded horizontal runs in an 11×11 grid, expanding these to 63,478 distinct certified cell triples. The orientation tests transfer from enclosing rectangles to every sampled position, and all six label permutations give disjoint measurable boxes. The proof gives a lower bound, not the exact probability or the triangle lower bound in Part I.
-
-Run `bash verify.sh` with Lean 4.24.0 and the locked Mathlib dependencies. The script builds sequentially in a temporary directory. With an installed Lake cache it reads the search path from `lake env`; with a prepared pinned cache, set `MATHLIB_LEAN_PATH` to its colon-separated Mathlib and dependency build directories.

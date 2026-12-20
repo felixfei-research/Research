@@ -8,7 +8,6 @@
 
 - [Hartree–Fock kinetic-energy counterexample](../chemistry/hartree-fock-kinetic-energy/) — In a four-centre Coulomb system, Hartree–Fock kinetic energy exceeds the exact value without symmetry breaking.
 - [The London law for separated hydrogen atoms, uniformly in the number of atoms](../physics/mathematical-physics/uniform-exact-london-law/) — For neutral hydrogen with fixed protons, London pair terms are asymptotically exact at large minimum separation, with an error bound uniform in the number and arrangement of atoms.
-- [The 3D Coulomb Levy–Lieb zero-point coefficient](../physics/mathematical-physics/coulomb-levy-lieb-zero-point-coefficient/) — For fixed particle number and density with √ρ in H¹, identifies the leading strong-coupling correction in three dimensions for spinless bosons and pure spin-½ fermions.
 - [A sharp quantum gap from the spectral width of signed transverse-field Ising couplings](../physics/mathematical-physics/signed-tfim-spectral-width-quantum-gap/) — Bounds the full gap for finite signed couplings and arbitrary longitudinal fields when spectral width is below the smallest transverse field; a collective-spin sequence attains the bound asymptotically.
 - [Baran metrics and Jordan state spaces](../mathematics/approximation-and-potential-theory/baran-jordan-classification/) — Classifies full-dimensional compact convex bodies with a Riemannian Baran metric as affine copies of Euclidean Jordan state spaces.
 - [Joint bulk limits and folding for polynomials of Wigner matrices](../mathematics/probability/joint-bulk-wigner-polynomial-folding/) — For the stated admissible Wigner polynomials, proves joint bulk limits at separated regular energies and identifies the real-skew case’s reflection and doubled atoms under even folding.
@@ -40,7 +39,6 @@
 - [Escape and finite-range laws for all push orders on the Bethe lattice](../mathematics/probability/klinger-pushy-bethe/) · December 20, 2026
 - [Finite-density hydrodynamics of asymmetric maximal-entropy exclusion](../mathematics/probability/asymmetric-metasep-hydrodynamics/) · December 20, 2026
 - [Sharp tail asymptotics and the conditional path law for Brownian wedge occupation](../mathematics/probability/brownian-wedge-occupation/) · December 19, 2026
-- [Sharp persistence for fractional Brownian motion with Hurst index above one half](../mathematics/probability/sharp-persistence-fbm-positive-hurst/) · December 19, 2026 — Partial Lean supplement: the continuous closed unit-wall sharp equivalent for fixed 1/2 < H < 1 with the classical Molchan log-slope input; the power remainder is not formalized.
 - [Unscaled cell limits and exact clock constants for high-level Sierpiński gaskets](../mathematics/probability/chk-unscaled-gasket-cell-limit-clock/) · December 17, 2026
 - [Expected signatures determine stopped Brownian signature laws](../mathematics/probability/lyons-ni-stopped-brownian-signature-determinacy/) · December 17, 2026
 - [Sharp moment blowup for the critical stochastic wave equation](../mathematics/probability/critical-stochastic-wave-moment-blowup/) · December 17, 2026
@@ -59,7 +57,6 @@
 - [Spatial Averages at the Hardy Threshold for the Stochastic Heat Equation](../mathematics/probability/hardy-critical-stochastic-heat-averages/) · December 17, 2026
 - [Free Energy and Marked Microscopic Limits at a Fully Collapsed Ginibre Wall](../mathematics/probability/fully-collapsed-ginibre-wall/) · December 17, 2026
 - [Cover-Time Moments of Critical Galton–Watson Trees with Finite Variance](../mathematics/probability/critical-gw-cover-time-moments/) · December 17, 2026
-- [The optimal cost of an online spanning tree in random order](../mathematics/probability/online-spanning-tree-random-order/) · December 17, 2026
 - [Cover times and strictly positive local times on compact real trees](../mathematics/probability/compact-real-tree-cover-local-times/) · December 17, 2026
 - [Sharp angular integrability for the derivative martingale of branching Brownian motion](../mathematics/probability/branching-brownian-angular-integrability/) · December 17, 2026
 - [Sharp Wasserstein central limit coefficients at every lattice rank](../mathematics/probability/sharp-wasserstein-clt-coefficients/) · December 17, 2026
@@ -81,7 +78,6 @@
 - [The Robin Fundamental Gap on Convex Domains: a Planar Lower Bound and Higher-Dimensional Collapse](../mathematics/geometry/robin-fundamental-gap-dimension-dichotomy/) · December 17, 2026
 - [The Lu–Rowlett conjecture on signed mean curvature at infinity](../mathematics/geometry/lu-rowlett-quantum-layer-conjecture/) · December 17, 2026
 - [Regular nonorientable covers of compact hyperbolic 2-orbifolds](../mathematics/geometry/regular-nonorientable-orbifold-covers/) · December 17, 2026
-- [Sharp lower bound and a square-bound counterexample for the planar flat-floor Sylvester problem](../mathematics/geometry/planar-flat-floor-sylvester/) · December 17, 2026
 
 #### Partial differential equations
 
@@ -105,7 +101,6 @@
 
 #### Statistical mechanics
 
-- [A Natural Boundary for the Full Susceptibility of the Square-Lattice Ising Model](../physics/statistical-mechanics/ising-susceptibility-natural-boundary/) · December 20, 2026
 - [Algebraic decay of correlations in the two-dimensional XY model with inverse-fourth interactions](../physics/statistical-mechanics/marginal-xy-algebraic-decay/) · December 17, 2026
 - [Exponential clustering and analytic pressure in the one-dimensional repulsive Bose–Hubbard model](../physics/statistical-mechanics/bose-hubbard-chain-all-temperatures/) · December 17, 2026
 - [Low-temperature order and quenched coexistence on the long-range Gaussian Nishimori line](../physics/statistical-mechanics/long-range-gaussian-nishimori-coexistence/) · December 17, 2026
@@ -141,7 +136,6 @@
 - [The equilibrium relaxation threshold in the Hairer–Mattingly heat chain](../physics/mathematical-physics/hairer-mattingly-equilibrium-relaxation/) · December 17, 2026
 - [Lifshitz tails and Poisson edge statistics for the continuum random displacement model](../physics/mathematical-physics/random-displacement-lifshitz-edge/) · December 17, 2026
 - [Caflisch–Luke variance growth in scalar conductor and periodic Stokes models](../physics/mathematical-physics/caflisch-luke-variance-growth/) · December 17, 2026 — matching typical-particle variance orders for the infinite scalar model, and directional lower bounds for fully interacting periodic Stokes flow in dimensions three and four.
-- [Exact zero-point coefficient for the three-dimensional Coulomb Levy–Lieb functional](../physics/mathematical-physics/coulomb-levy-lieb-zero-point-coefficient/) · December 17, 2026 · [DOI, typeset v2](https://doi.org/10.5281/zenodo.25314241)
 - [Quantitative remainder on genuinely non-Monge three-electron Coulomb data](../physics/mathematical-physics/non-monge-coulomb-quantitative-remainder/) · December 17, 2026
 - [The next coefficient for a smooth nodal three-dimensional Coulomb density](../physics/mathematical-physics/coulomb-zero-point-nodal-remainder-counterexample/) · December 17, 2026 · version 3
 - [An additive ε^(2/3) correction for radial support gaps in the two-electron Coulomb problem](../physics/mathematical-physics/coulomb-radial-support-gap-correction/) · December 17, 2026

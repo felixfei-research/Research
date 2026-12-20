@@ -1,6 +1,0 @@
-import FBMOriginalSharpPrefactor
-
-#check PositiveHurstFBM.continuousOrdinaryFBM_unitWall_sharp_of_molchan
-#print axioms PositiveHurstFBM.actualOrdinaryUnitSurvival_sharp_of_molchan
-#print axioms PositiveHurstFBM.referenceOrdinaryUnitSurvival_sharp_of_molchan
-#print axioms PositiveHurstFBM.continuousOrdinaryFBM_unitWall_sharp_of_molchan

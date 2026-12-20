@@ -1,6 +1,0 @@
-import FamilyTheorem
-#check SylvesterFamily.all_small_floor_pentagons
-#print axioms SylvesterFamily.all_small_floor_pentagons
-#print axioms SylvesterFamily.uniform_raw_bound
-#print axioms SylvesterFamily.rawEvent_measurable
-#print axioms SylvesterFamily.push_iid

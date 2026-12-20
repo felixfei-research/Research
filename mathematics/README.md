@@ -13,7 +13,6 @@
 - [Escape and finite-range laws for all push orders on the Bethe lattice](probability/klinger-pushy-bethe/) · December 20, 2026
 - [Finite-density hydrodynamics of asymmetric maximal-entropy exclusion](probability/asymmetric-metasep-hydrodynamics/) · December 20, 2026
 - [Sharp tail asymptotics and the conditional path law for Brownian wedge occupation](probability/brownian-wedge-occupation/) · December 19, 2026
-- [Sharp persistence for fractional Brownian motion with Hurst index above one half](probability/sharp-persistence-fbm-positive-hurst/) · December 19, 2026 — Partial Lean supplement: the continuous closed unit-wall sharp equivalent for fixed 1/2 < H < 1 with the classical Molchan log-slope input; the power remainder is not formalized.
 - [Unscaled cell limits and exact clock constants for high-level Sierpiński gaskets](probability/chk-unscaled-gasket-cell-limit-clock/) · December 17, 2026
 - [Expected signatures determine stopped Brownian signature laws](probability/lyons-ni-stopped-brownian-signature-determinacy/) · December 17, 2026
 - [Sharp moment blowup for the critical stochastic wave equation](probability/critical-stochastic-wave-moment-blowup/) · December 17, 2026
@@ -32,7 +31,6 @@
 - [Spatial Averages at the Hardy Threshold for the Stochastic Heat Equation](probability/hardy-critical-stochastic-heat-averages/) · December 17, 2026
 - [Free Energy and Marked Microscopic Limits at a Fully Collapsed Ginibre Wall](probability/fully-collapsed-ginibre-wall/) · December 17, 2026
 - [Cover-Time Moments of Critical Galton–Watson Trees with Finite Variance](probability/critical-gw-cover-time-moments/) · December 17, 2026
-- [The optimal cost of an online spanning tree in random order](probability/online-spanning-tree-random-order/) · December 17, 2026
 - [Cover times and strictly positive local times on compact real trees](probability/compact-real-tree-cover-local-times/) · December 17, 2026
 - [Sharp angular integrability for the derivative martingale of branching Brownian motion](probability/branching-brownian-angular-integrability/) · December 17, 2026
 - [Sharp Wasserstein central limit coefficients at every lattice rank](probability/sharp-wasserstein-clt-coefficients/) · December 17, 2026
@@ -54,7 +52,6 @@
 - [The Robin Fundamental Gap on Convex Domains: a Planar Lower Bound and Higher-Dimensional Collapse](geometry/robin-fundamental-gap-dimension-dichotomy/) · December 17, 2026
 - [The Lu–Rowlett conjecture on signed mean curvature at infinity](geometry/lu-rowlett-quantum-layer-conjecture/) · December 17, 2026
 - [Regular nonorientable covers of compact hyperbolic 2-orbifolds](geometry/regular-nonorientable-orbifold-covers/) · December 17, 2026
-- [Sharp lower bound and a square-bound counterexample for the planar flat-floor Sylvester problem](geometry/planar-flat-floor-sylvester/) · December 17, 2026
 
 ## Partial differential equations
 

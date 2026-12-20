@@ -12,7 +12,6 @@
 
 ## Statistical mechanics
 
-- [A Natural Boundary for the Full Susceptibility of the Square-Lattice Ising Model](statistical-mechanics/ising-susceptibility-natural-boundary/) · December 20, 2026
 - [Algebraic decay of correlations in the two-dimensional XY model with inverse-fourth interactions](statistical-mechanics/marginal-xy-algebraic-decay/) · December 17, 2026
 - [Exponential clustering and analytic pressure in the one-dimensional repulsive Bose–Hubbard model](statistical-mechanics/bose-hubbard-chain-all-temperatures/) · December 17, 2026
 - [Low-temperature order and quenched coexistence on the long-range Gaussian Nishimori line](statistical-mechanics/long-range-gaussian-nishimori-coexistence/) · December 17, 2026
@@ -48,7 +47,6 @@
 - [The equilibrium relaxation threshold in the Hairer–Mattingly heat chain](mathematical-physics/hairer-mattingly-equilibrium-relaxation/) · December 17, 2026
 - [Lifshitz tails and Poisson edge statistics for the continuum random displacement model](mathematical-physics/random-displacement-lifshitz-edge/) · December 17, 2026
 - [Caflisch–Luke variance growth in scalar conductor and periodic Stokes models](mathematical-physics/caflisch-luke-variance-growth/) · December 17, 2026 — matching typical-particle variance orders for the infinite scalar model, and directional lower bounds for fully interacting periodic Stokes flow in dimensions three and four.
-- [Exact zero-point coefficient for the three-dimensional Coulomb Levy–Lieb functional](mathematical-physics/coulomb-levy-lieb-zero-point-coefficient/) · December 17, 2026 · [DOI, typeset v2](https://doi.org/10.5281/zenodo.25314241)
 - [Quantitative remainder on genuinely non-Monge three-electron Coulomb data](mathematical-physics/non-monge-coulomb-quantitative-remainder/) · December 17, 2026
 - [The next coefficient for a smooth nodal three-dimensional Coulomb density](mathematical-physics/coulomb-zero-point-nodal-remainder-counterexample/) · December 17, 2026 · version 3
 - [An additive ε^(2/3) correction for radial support gaps in the two-electron Coulomb problem](mathematical-physics/coulomb-radial-support-gap-correction/) · December 17, 2026
