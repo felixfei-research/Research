@@ -115,6 +115,7 @@
 - [The sharp logarithmic bound for steady planar wall-to-wall heat transport](../physics/mathematical-physics/steady-planar-wall-to-wall-optimal-heat-transport/) · December 20, 2026
 - [Rigidity of exponential-tail limits for Brownian coagulation](../physics/mathematical-physics/smoluchowski-brownian-tail-rigidity/) · December 20, 2026
 - [Annular counterexamples to Baur’s magnetic Dirichlet eigenvalue conjecture on bounded open sets](../physics/mathematical-physics/baur-magnetic-dirichlet-annulus-counterexample/) · December 20, 2026
+- [Bond dimerization at positive phonon frequency in the spinless Su–Schrieffer–Heeger chain](../physics/mathematical-physics/ssh-spinless-quantum-bond-peierls/) · December 20, 2026
 - [Nuclear-contact instability in the complete Coulomb dispersion hierarchy](../physics/mathematical-physics/nuclear-contact-instability-coulomb-dispersion/) · December 19, 2026
 - [A uniform Laughlin gap in slowly varying positive magnetic fields](../physics/mathematical-physics/laughlin-gap-slow-positive-magnetic-fields/) · December 19, 2026
 - [Finite-flux classification of anomalous acoustic interfaces](../physics/mathematical-physics/finite-flux-anomalous-acoustic-interfaces/) · December 19, 2026
