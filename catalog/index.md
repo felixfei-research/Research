@@ -40,7 +40,7 @@
 - [Escape and finite-range laws for all push orders on the Bethe lattice](../mathematics/probability/klinger-pushy-bethe/) · December 20, 2026
 - [Finite-density hydrodynamics of asymmetric maximal-entropy exclusion](../mathematics/probability/asymmetric-metasep-hydrodynamics/) · December 20, 2026
 - [Sharp tail asymptotics and the conditional path law for Brownian wedge occupation](../mathematics/probability/brownian-wedge-occupation/) · December 19, 2026
-- [Sharp persistence for fractional Brownian motion with Hurst index above one half](../mathematics/probability/sharp-persistence-fbm-positive-hurst/) · December 19, 2026
+- [Sharp persistence for fractional Brownian motion with Hurst index above one half](../mathematics/probability/sharp-persistence-fbm-positive-hurst/) · December 19, 2026 — Partial Lean supplement: the continuous closed unit-wall sharp equivalent for fixed 1/2 < H < 1 with the classical Molchan log-slope input; the power remainder is not formalized.
 - [Unscaled cell limits and exact clock constants for high-level Sierpiński gaskets](../mathematics/probability/chk-unscaled-gasket-cell-limit-clock/) · December 17, 2026
 - [Expected signatures determine stopped Brownian signature laws](../mathematics/probability/lyons-ni-stopped-brownian-signature-determinacy/) · December 17, 2026
 - [Sharp moment blowup for the critical stochastic wave equation](../mathematics/probability/critical-stochastic-wave-moment-blowup/) · December 17, 2026
