@@ -1,0 +1,236 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Pushy random walks of every order on the Bethe lattice},pdfauthor={Felix Dongting Fei}}
+\allowdisplaybreaks[2]
+\raggedbottom
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\Exp}{\mathbb{E}}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Bin}{Bin}
+
+\title[Pushy random walks of every order]{Pushy random walks of every order on the Bethe lattice}
+\author{Felix Dongting Fei}
+\date{December 20, 2026 (manuscript date)}
+\keywords{Bethe lattice, pushy random walk, Galton--Watson process, escape probability, range}
+
+\begin{document}
+
+\begin{abstract}
+We prove the conjectured escape threshold \(1-(z-1)^{-(k+1)}\) for a pushy walk of any fixed finite order \(k\) on the \(z\)-regular Bethe lattice, \(z\geq 3\). The proof counts vacant sites rather than configurations of obstacles. Each first visit consumes one previously revealed vacancy and tests a fresh layer of \((z-1)^{k+1}\) sites. The resulting one-type Galton--Watson genealogy carries a finite-energy flow that can be routed into the actual walkable tree, so that survival implies almost-sure escape of the walker. We determine the escape probability by a scalar equation and obtain the exact distribution of the finite range, including its exponential rate and critical power law. We also prove the previously conjectured near-critical slope for two-obstacle pushing.
+\end{abstract}
+
+\maketitle
+
+\section{Model and results}
+
+A pushy random walk can shift obstacles that would otherwise prevent it from entering a neighboring site. Bonomo, Shitrit, and Reuveni~\cite{BSR} determined the escape probability and critical slope for single-obstacle pushing. Klinger~\cite[Sections~I, VI]{Klinger} stated the threshold \(1-(z-1)^{-(k+1)}\) for order \(k\), proved it for \(k=2\) using a four-type process, and left \(k\geq3\) open. We start from the static walkable-tree representation in \cite[Section~III.1]{Klinger}. The change is to follow individual vacancies rather than types of physical vertices. This gives one scalar branching law for every \(k\) and an explicit finite-range distribution in place of the implicit volume equations in \cite[Section~V.2]{Klinger}.
+
+Fix integers \(z\geq3\) and \(k\geq0\), and let \(T\) be the infinite \(z\)-regular tree rooted at \(o\). Except at \(o\), independently put an obstacle at each vertex with probability \(\rho\in[0,1]\), and write \(p=1-\rho\) for the vacancy probability. The walker starts at the clear root. It can enter a free neighbor. To enter an occupied neighbor \(v\), it must be able to shift a chain of \emph{at most} \(k\) consecutive obstacles, starting at \(v\) and ending just before a vacancy. The chain is a simple path that does not pass through the walker's present vertex. Each obstacle on the chain is moved one edge towards the vacancy. The walk cannot enter that neighbor if no such path exists. On a tree, a push into an unvisited child can only proceed down its descendant cone; by the proof below a move back toward the root is always to a clear vertex.
+
+For route choices, the nested rule that chooses uniformly among children admitting a continuation gives the model of \cite[Section~IV]{Klinger}. More generally, we allow any fixed vertex-local rule using only the available occupancy labels in this search neighborhood and independent, preassigned randomness at the vertex. Its selection is always an admissible chain if one exists. Neighbor selections are made with independent randomness. The walker can choose uniformly among feasible neighbors~\cite{BSR} or attempt a uniformly chosen neighbor and hold on failure~\cite{Klinger}; an isolated walker stays put. We write \(X_t\) for the walk in either convention, with \(t\) a discrete time, and denote its range size, including \(o\), by \(V\in\mathbb N\cup\{\infty\}\).
+
+\begin{theorem}\label{thm:main}
+Set
+\[
+ b=z-1,\qquad D=b^{k+1},\qquad
+ C=z\sum_{j=0}^k b^j=\frac{z(D-1)}{b-1}.
+\]
+Let \(u\) be the least solution in \([0,1]\) of
+\begin{equation}\label{eq:root}
+ u=\rho+p u^D.
+\end{equation}
+Then the escape probability of the actual walker is
+\begin{equation}\label{eq:escape}
+ \Prob[d(o,X_t)\longrightarrow\infty]=1-u^C.
+\end{equation}
+This probability is positive exactly for \(\rho<\rho_c=1-1/D\). At \(\rho=\rho_c\) the walker stays in a finite tree almost surely.
+
+For \(0<\rho<1\) and each integer \(m\geq0\), the unconditional finite-range mass is
+\begin{equation}\label{eq:law}
+ \Prob[V=m+1]
+ =\frac{C}{C+Dm}\binom{C+Dm}{m}p^m\rho^{C+(D-1)m}.
+\end{equation}
+Its total mass is \(u^C\). As \(m\to\infty\),
+\begin{equation}\label{eq:tail}
+ \begin{split}
+ \Prob[V=m+1]&\sim A m^{-3/2}r^m,\\
+ A&=\frac{C}{D}\sqrt{\frac{D}{2\pi(D-1)}}
+           \left(\frac{D\rho}{D-1}\right)^C,\\
+ r&=\frac{D^D}{(D-1)^{D-1}}\,p\rho^{D-1}.
+ \end{split}
+\end{equation}
+Here \(r\leq1\), with equality exactly at \(\rho_c\). Conditioning on \(V<\infty\) divides \eqref{eq:law} and its asymptotic mass by \(u^C\).
+
+For fixed \(z,k\), the left critical expansion is
+\begin{equation}\label{eq:slope}
+ \Prob[d(o,X_t)\longrightarrow\infty]
+   =\frac{2zD}{b-1}(\rho_c-\rho)+O((\rho_c-\rho)^2)
+   \qquad(\rho\uparrow\rho_c).
+\end{equation}
+As \(\rho\downarrow0\) the trapping probability is asymptotic to \(\rho^C\).
+\end{theorem}
+
+At \(\rho=1\) the walker stays at \(o\); at \(\rho=0\) it is ordinary transient tree walk (with infinite range). In a finite walkable tree the walker visits every vertex almost surely. On escape there are infinitely many visited vertices, but no assertion that the walk visits every accessible vertex. The statements concern the given regular tree, not Euclidean lattices, and do not give an escape speed or a description of the spatial shape of an infinite trace.
+
+\section{The walkable tree and the vacancy genealogy}
+
+\subsection{The static representation}
+
+We give the coupling in \cite[Section~III.1]{Klinger} with the local choice convention above. Fix the original occupancy and the independent route randomness, one choice at each vertex for its possible first successful entry. Starting at \(o\), test the children of included vertices in breadth-first order with a fixed order within each level. If a child can be entered, perform the corresponding push and include the child. Otherwise remove its cone from consideration. This uses the current occupancy of the cone, not its original occupancy.
+
+Every visited vertex remains empty. Indeed its ancestors are already visited, an attempted step that requires a push is necessarily into an unvisited child, and no displacement can leave that child's descendant cone. Before an unvisited child is first tested from its visited parent, its cone has been modified only by the first-entry pushes of ancestors, in the forced order along the path from \(o\). Tests of other cones do not modify it; waiting or returning to the parent does not change a failed test. Thus, using the same local choice at each successful test, breadth-first exploration and the actual walk find the same feasible neighbors and make the same displacement at a given first entry, whenever the walk makes that entry. Conditional on the occupancy and route randomness, the successive moves of the actual walker are therefore those of simple random walk on this static rooted tree. In the attempted-neighbor convention, a nonisolated vertex has success probability at least \(1/z\) per attempt, so inserted holds are almost surely finite and do not alter the embedded walk.
+
+\subsection{Vacancies as tokens}
+
+The frontier consists of untested children of the revealed connected prefix. The lookahead at a frontier child \(v\) comprises \(v\) and its descendants within \(k\) edges below it. At the start reveal generations \(1,\ldots,k+1\) from \(o\), precisely the \(z\) lookaheads at the root's children. Put one token at every vacant site in these lookaheads. The initial number of tokens is \(\Bin(C,p)\).
+
+A test succeeds precisely when the lookahead contains a token. If \(v\) is free, entry consumes the token at \(v\). If \(v\) is occupied, a path to a vacancy in its lookahead has a first vacancy. A legal push of the initial occupied chain fills its terminal vacancy and leaves all intermediate sites occupied. The site \(v\) becomes clear but is now visited. Either way, entry consumes exactly one token and changes no other vacancy status among unvisited sites. In a failed test the cone has no tokens and can be dropped without changing the count.
+
+On successful entry to \(v\), replace it in the frontier by its \(b\) children. The surviving tokens lie in their lookaheads, and completing those lookaheads reveals exactly the \(D=b^{k+1}\) sites at depth \(k+1\) below \(v\). These sites were never examined: strictly ancestral tests and expansions expose sites no farther than depth \(k\) below \(v\), and expansions in incomparable cones are disjoint. The entering push stops within depth \(k\) and does not modify this new layer. The new sites therefore have independent Bernoulli-\(p\) vacancy labels conditional on the past, including the decision as to which live token is consumed.
+
+Give each newborn token the consumed token as its parent. At every successful test the count changes by \(-1+Y\), where \(Y\) has law \(\Bin(D,p)\), independent of prior revelations. An equivalent construction preassigns independent offspring counts to abstract token labels (and independently uses uniformly chosen placements conditional on each count in its fresh layer). A choice of the next already live token can depend on its location and the exposed history but not its unseen offspring. This construction has the same law of the revealed occupancies. It gives a forest of independent one-type Galton--Watson trees, one for each initial token. The physical walkable tree itself need not have a one-type branching law.
+
+There is no pending token left forever in breadth-first exploration. If a token at a site \(y\) survives an activation on its ancestral line, it makes the next child on that line admissible. Every fixed level of tests ends after finitely many tests. By the time \(y\) is tested, that token has been consumed at some earlier vertex on the line or is consumed at \(y\). Thus every successful entry away from \(o\) consumes exactly one token, and every token is eventually consumed in the exploration. In extended integers,
+\begin{equation}\label{eq:cardinality}
+ \#\{\text{walkable vertices}\}
+  =1+\text{total progeny of the initial token forest}.
+\end{equation}
+Moreover, if a token is born at an activation \(v\), its consumption vertex lies on the downward path from \(v\) to its site at depth \(k+1\). In particular it lies between one and \(k+1\) edges below \(v\). The consumption vertex of an initial token lies at distance at most \(k+1\) from \(o\). The cardinality law thus does not require geometric equality of the static trees obtained under different permitted tie choices.
+
+\section{Survival implies escape of the walker}
+
+A finite forest in \eqref{eq:cardinality} gives a finite walkable tree. By irreducibility of the embedded walk on that tree, the actual walker visits each of its vertices almost surely; this is immediate for a singleton. We show that a surviving token forest forces transience, not only an infinite accessible tree.
+
+\begin{lemma}\label{lem:flow}
+Suppose \(\mu=Dp>1\). A token tree with offspring law \(\Bin(D,p)\) then admits, almost surely on survival, a unit flow to infinity of finite energy on its unit-conductance edges.
+\end{lemma}
+
+\begin{proof}
+For a tree from one token let \(Z_\ell\) count generation \(\ell\). The martingale \(Z_\ell/\mu^\ell\) has expectation one. Its successive variance increments have expectations \(\Var(Y)\mu^{-\ell-2}\), since, given generation \(\ell\), the lineages produce \(\sum_{i=1}^{Z_\ell}Y_i\) children independently. The increments are summable, hence the martingale has a nonnegative almost-sure and \(L^2\) limit \(W\), with \(\Exp W=1\). At each token \(a\), denote the corresponding limit of its descendant tree by \(W_a\). Almost surely, at every token,
+\[
+ W_a=\mu^{-1}\sum_{c:\,c\text{ child of }a}W_c.
+\]
+For \(0<p<1\), independence of descendant trees makes \(\Prob(W=0)\) a fixed point of the strictly convex offspring generating function \((\rho+p s)^D\). Because \(\Exp W=1\), this fixed point is less than one. It is thus the smaller fixed point, the extinction probability, and \(W>0\) almost surely on survival. For \(p=1\) the process is deterministic and \(W=1\).
+
+On survival, the current into token \(a\) in generation \(\ell\geq1\) is \(\mu^{-\ell}W_a/W\). These currents are conserved and sum to one leaving the root. The expected squared-current numerator is
+\[
+ \Exp\left[\sum_{\ell\geq1}\mu^{-2\ell}
+                    \sum_{|a|=\ell}W_a^2\right]
+      =(\Exp W^2)\sum_{\ell\geq1}\mu^{-\ell}<\infty.
+\]
+Indeed, conditional on the first \(\ell\) generations, the limits of the subtrees rooted at generation \(\ell\) have the same second moment as \(W\). Dividing by \(W^2>0\) on survival gives finite energy there.
+\end{proof}
+
+Choose one surviving token root, and associate each token in its descendant tree to its unique physical consumption vertex. Route an abstract edge along the physical path from the parent's consumption vertex to the child's. By the construction, this path consists of walkable vertices, points away from \(o\), and has length at most \(k+1\). If a physical edge \(x\to x'\) is used, the parent token was consumed at \(x\) or at one of its \(k\) nearest ancestors. Each such vertex consumes at most one token, which has at most \(D\) children. Thus each physical edge is used by at most \((k+1)D\) abstract edges. If \(I\) is the flow of Lemma~\ref{lem:flow}, the sum of the squared routed currents is bounded by
+\[
+ \sum_{e\ {\rm physical}}\bigg(\sum_{a:\,e\in{\rm path}(a)} I(a)\bigg)^2
+ \leq (k+1)^2D\sum_{a\ {\rm abstract}}I(a)^2.
+\]
+This is Cauchy--Schwarz using the congestion bound and then the path-length bound. Conservation holds at transit vertices by cancellation along paths and at consumption vertices by the token flow identities. A finite initial path carries unit current from \(o\) to the selected root token's consumption vertex, so the routed current gives a finite-energy unit flow from \(o\).
+
+The electrical transience criterion \cite[Theorem~2.11]{LyonsPeres} makes the simple walk on this physical tree transient. Each ball about \(o\) is finite, so it is almost surely eventually left for good. Holds of finite duration have no effect on this conclusion. This holds conditionally for almost every realization on survival. Thus, up to null events, token survival coincides with \(d(o,X_t)\to\infty\); on that event \(V=\infty\). On extinction, \(V\) equals the left hand side of \eqref{eq:cardinality}.
+
+\section{Escape and finite-range formulas}
+
+\subsection{Fixed point and critical expansion}
+
+The extinction probability \(s\) of one token is the least fixed point of \(f(s)=(\rho+p s)^D\). For \(0<p<1\), strict convexity, \(f(1)=1\), and \(f'(1)=Dp\) give \(s=1\) when \(Dp\leq1\) and \(s<1\) when \(Dp>1\). Independence of the initial \(\Bin(C,p)\) trees makes the forest extinction probability \((\rho+p s)^C\). Writing \(u=\rho+p s\) identifies \(u\) with the least root of \eqref{eq:root} (also at \(\rho=0,1\)), and proves \eqref{eq:escape}.
+
+As \(p\downarrow p_c=1/D\) on the surviving side, \(s\uparrow1\): any limiting root at \(p_c\) must be its unique root in \([0,1]\). Put \(s=1-h\). Taylor expansion of \(s=(1-p h)^D\), divided by \(h>0\), gives
+\[
+ Dp-1=\frac{D(D-1)p^2}{2}h+O(h^2).
+\]
+Equivalently the divided polynomial has nonzero derivative with respect to \(h\) at \(h=0,p=p_c\). Thus
+\[
+ h=\frac{2D^2}{D-1}(p-p_c)+O((p-p_c)^2).
+\]
+Inserting \(u=1-p h\) in \(1-u^C\), and using \(C=z(D-1)/(b-1)\), gives \eqref{eq:slope}. Likewise the small branch of \eqref{eq:root} at \(\rho=0\) satisfies \(u=\rho+O(\rho^D)\), by the implicit function theorem and the equation itself. Hence trapping has probability asymptotic to \(\rho^C\).
+
+\subsection{Coefficients and tail}
+
+For \(0\leq w<1\), use \(w^\infty=0\). The total progeny of one token has probability generating function \(F(w)\), which satisfies
+\begin{equation}\label{eq:pgf}
+ F(w)=w(\rho+pF(w))^D,\qquad
+ \Exp[w^V]=w(\rho+pF(w))^C.
+\end{equation}
+The first identity follows by recursion on child subtrees. The second uses \eqref{eq:cardinality}, the finite/infinite walk conclusions, and the distribution of the initial tokens. The branch with \(F(0)=0\) is uniquely analytic near zero. For \(m\geq1\), Lagrange inversion gives
+\begin{align*}
+ [w^m](\rho+pF(w))^C
+ &= \frac{Cp}{m}\,[v^{m-1}](\rho+p v)^{C-1+Dm}\\
+ &= \frac{C}{C+Dm}\binom{C+Dm}{m}p^m\rho^{C+(D-1)m}.
+\end{align*}
+The same expression at \(m=0\) is \(\rho^C\), when there are no initial tokens. This proves \eqref{eq:law}.
+
+For fixed \(C,D\),
+\begin{align*}
+ \frac{\binom{Dm+C}{m}}{\binom{Dm}{m}}
+ &\longrightarrow \left(\frac{D}{D-1}\right)^C,\\
+ \binom{Dm}{m}
+ &\sim \sqrt{\frac{D}{2\pi(D-1)m}}
+           \left(\frac{D^D}{(D-1)^{D-1}}\right)^m.
+\end{align*}
+The first limit is the product of \(C\) factorial ratios and the second is Stirling's formula. Substitution gives \eqref{eq:tail}, including the factor \(C/D\) from \(C/(C+Dm)\). The function \((1-\rho)\rho^{D-1}\) is maximized uniquely at \((D-1)/D\), which proves the stated characterization of \(r=1\).
+
+\section{Comparison with the single- and double-push cases}
+
+When \(k=0\), the parameters are \(C=z\) and \(D=z-1\), and \eqref{eq:pgf} is the usual rooted site-percolation range formula with the root conditioned to be free. When \(k=1\), they are \(C=z^2\) and \(D=(z-1)^2\). With \(u=(1-P_{\rm Full})^{1/b}\) in \cite[Eq.~(13)]{BSR}, the right-hand ratio there becomes \((1-u)/(1-u^{b^2})\), giving \eqref{eq:root} on the nontrivial branch. The root escape probability is the same. The slope \eqref{eq:slope} agrees with \cite[Eq.~(17)]{BSR} and \cite[Eq.~(29)]{Klinger}. For the two-type finite-volume equations \cite[Eqs.~(11), (18), (51)]{Klinger}, substitute \(U=\rho+pF(w)\), \(N_s=F(w)U^b\), and \(N_m=U^b\). The binomial child product gives the free type, and removing the all-occupied contribution before a push, then restoring its dead mass, gives the occupied type. The resulting root generating function is \(wU^{z(b+1)}\), as in \eqref{eq:pgf}.
+
+For \(k=2\), \(C=z(z^2-z+1)\) and \(D=(z-1)^3\). The dilute limit agrees with \cite[Eq.~(41)]{Klinger}. The slope is the left-hand derivative conjectured in \cite[Eq.~(42)]{Klinger}. The threshold at \(k=2\) was already proved in \cite[Section~IV]{Klinger}; the new threshold cases are \(k\geq3\).
+
+\subsection{Four-type generating functions}
+The scalar finite-range law can also be checked directly against the four-type equations of \cite[Eqs.~(30)--(33), (51)]{Klinger}. Let \(n=b,\ R=\rho^n,\ U=\rho+pF(w)\), so \(F(w)=wU^{n^3}\). For \(0<\rho<1,\ 0<w<1\), the four typed volume functions are
+\[
+ H_s=F(w)U^{n^2+n},\qquad H_b=U^{n^2},\qquad
+ H_f=H_b\frac{U^n-R}{1-R},\qquad H_d=\frac{H_f}{F(w)}.
+\]
+Here a dead branch has volume zero. The weighted factor of a child's initial type is
+\[
+ A_0=pH_s+\rho[(1-R)H_f+RH_b]=U^{n^2+n+1},
+\]
+with nonfree contribution \(B_0=\rho U^{n^2+n}\). Each allowed push replaces a factor \(H_s\) in expectation by \((1-R)H_f+RH_b\), or \(H_f\) by \(H_d\). Both ratios are \(1/F(w)\), independent of the chosen child.
+
+The free type gives \(H_s=wA_0^n\). The blocked type uses the product \(\big((1-R)H_f+RH_b\big)^n\) of occupied child factors; excluding the all-blocked contribution before shifting and adding back its zero-volume mass gives
+\[
+ \frac{w}{F(w)}
+   \left[\big((1-R)H_f+RH_b\big)^n-(RH_b)^n\right]+R^n=H_b.
+\]
+The \(f\) type uses the product \((A_0^n-B_0^n)/(1-R)\) conditioned to have at least one free child, followed by the \(w/F(w)\) factor for entry.
+
+\begin{samepage}
+For the \(d\) type the conditional product already has one average \(1/F(w)\) shift. The probability of no eligible child after that first shift is
+\[
+ q_d=\frac{np(\rho R)^{n-1}R}{1-R}.
+\]
+There is precisely one initially free child, which becomes blocked, and all other children are blocked. Removing the term \(q_dH_b^n\) before the second shift and adding back \(q_d\) gives no net correction, since \(wH_b^n/F(w)=1\). This yields \(H_d\) as displayed.
+\end{samepage}
+ The root has \(z\) children and generating function \(wA_0^z=wU^{z(1+n+n^2)}\), exactly \eqref{eq:pgf}. This comparison does not enter the proof for general \(k\).
+
+\begin{thebibliography}{9}
+
+\bibitem{BSR}
+Ofek Lauber Bonomo, Itamar Shitrit, and Shlomi Reuveni,
+\emph{Sokoban percolation on the Bethe lattice},
+J.~Phys.~A: Math.~Theor. \textbf{57} (2024), no.~33, 33LT01.
+\href{https://doi.org/10.1088/1751-8121/ad6380}{doi:10.1088/1751-8121/ad6380};
+\href{https://arxiv.org/html/2405.03072}{arXiv:2405.03072}.
+
+\bibitem{Klinger}
+J\'er\'emie Klinger,
+\emph{Pushy Random Walk on the Bethe lattice: a Galton--Watson perspective},
+\href{https://arxiv.org/html/2611.27386v2}{arXiv:2611.27386v2},
+23 November 2026.
+
+\bibitem{LyonsPeres}
+Russell Lyons and Yuval Peres,
+\emph{Probability on Trees and Networks},
+Cambridge Series in Statistical and Probabilistic Mathematics, vol.~42,
+Cambridge University Press, 2016.
+\href{https://doi.org/10.1017/9781316672815}{doi:10.1017/9781316672815}.
+
+\end{thebibliography}
+
+\end{document}
