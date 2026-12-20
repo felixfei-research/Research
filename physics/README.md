@@ -12,6 +12,7 @@
 
 ## Statistical mechanics
 
+- [A Natural Boundary for the Full Susceptibility of the Square-Lattice Ising Model](statistical-mechanics/ising-susceptibility-natural-boundary/) · December 20, 2026
 - [Algebraic decay of correlations in the two-dimensional XY model with inverse-fourth interactions](statistical-mechanics/marginal-xy-algebraic-decay/) · December 17, 2026
 - [Exponential clustering and analytic pressure in the one-dimensional repulsive Bose–Hubbard model](statistical-mechanics/bose-hubbard-chain-all-temperatures/) · December 17, 2026
 - [Low-temperature order and quenched coexistence on the long-range Gaussian Nishimori line](statistical-mechanics/long-range-gaussian-nishimori-coexistence/) · December 17, 2026
