@@ -8,6 +8,8 @@ The manuscript proves exact H¹ lifting of scalar densities for spinless fermion
 
 [Lean supplement: localized reservoir](lean-localized-reservoir/) formalizes only the real whole-space construction in §2: density, norm, support, weak H¹ derivatives, and kinetic energy. It does not formalize the strong lift, Dirichlet case, or continuity theorem.
 
+[Lean supplement: pure whole-space lower semicontinuity](lean-pure-whole-space-liminf/) proves the lower direction of the literal pure Levy–Lieb search for complex spinless states with strong density-root L² convergence and an actual nonnegative measurable pair interaction. It does not cover upper recovery, mixed states, Dirichlet domains, or the whole paper.
+
 ## Citation
 
 Felix Dongting Fei. “Strong lifting of spinless fermionic densities and continuity of the Levy–Lieb and Lieb functionals.” Research manuscript, released 2026-12-19 UTC. [Public record](https://github.com/felixfei-research/Research/tree/main/physics/mathematical-physics/spinless-fermionic-density-lifting).

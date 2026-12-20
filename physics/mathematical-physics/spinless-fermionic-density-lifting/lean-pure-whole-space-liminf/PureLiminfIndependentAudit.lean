@@ -1,0 +1,10 @@
+import FermionicCompactness.PureConstrainedLiminf
+
+#print FermionicCompactness.ExactPureCompetitor
+#print FermionicCompactness.exactPureConstrainedSearch
+#print FermionicCompactness.actualPureCost
+#print FermionicCompactness.physicalPairInteraction
+#check @FermionicCompactness.pure_complex_exact_density_energy_closed_at_finite_limit
+#check @FermionicCompactness.literal_pure_LevyLieb_whole_space_liminf
+#print axioms FermionicCompactness.pure_complex_exact_density_energy_closed_at_finite_limit
+#print axioms FermionicCompactness.literal_pure_LevyLieb_whole_space_liminf

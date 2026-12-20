@@ -1,0 +1,220 @@
+{
+  "scope": "Pure complex spinless whole-space constrained-search liminf at strong L\u00b2 convergence of density roots, using the scaled first marginal, Cartesian weak derivatives and a nonnegative measurable real pair potential. Not upper recovery, Dirichlet or ensembles.",
+  "base_section2_source_targz_sha256": "91e5090aaa11f3fa738f0c8f1e86b19c53172f621e47f05c1ba2795a14c2c1e2",
+  "lean_toolchain": "leanprover/lean4:v4.24.0",
+  "mathlib_public_commit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "original_paper_commit": "fc7df03b4d5104bf6a3dd2705b7cdde6e4bf197f",
+  "source_modules": [
+    {
+      "module": "FermionicCompactness.ConfigurationCartesianChart",
+      "source": "FermionicCompactness/ConfigurationCartesianChart.lean",
+      "sha256": "dc4bbe55379151758c94a45031bae94339c36a9ce45ade675ab1b5ad6a6b087d",
+      "imports": [
+        "FermionicReservoir.EuclideanWeakTranslation",
+        "FermionicReservoir.LatticeConfigurationShiftEnergy",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Sigma",
+        "Mathlib.Logic.Equiv.Fin.Basic"
+      ]
+    },
+    {
+      "module": "FermionicCompactness.ConcreteConfigurationBoxes",
+      "source": "FermionicCompactness/ConcreteConfigurationBoxes.lean",
+      "sha256": "9f8df3ef571a0663251f103d67b27985530f500e05485d77ef6c11368241341f",
+      "imports": [
+        "FermionicCompactness.ConfigurationCartesianChart",
+        "Mathlib.Algebra.Order.Floor.Semiring"
+      ]
+    },
+    {
+      "module": "FermionicCompactness.PhysicalWeakCoordinateShifts",
+      "source": "FermionicCompactness/PhysicalWeakCoordinateShifts.lean",
+      "sha256": "167913a0877a4c56325c8a4c79a30a93329c465fda30a919a6dfc312f812921e",
+      "imports": [
+        "FermionicCompactness.ConfigurationCartesianChart",
+        "FermionicReservoir.WeakKineticFromPairing",
+        "FermionicReservoir.LatticeAllParticleShift"
+      ]
+    },
+    {
+      "module": "FermionicCompactness.PhysicalCubeTranslationEnergy",
+      "source": "FermionicCompactness/PhysicalCubeTranslationEnergy.lean",
+      "sha256": "771ef4f168903b567c4aa169095438c74e7352b51c8374d24233e1ebfca6c043",
+      "imports": [
+        "FermionicCompactness.ConcreteConfigurationBoxes",
+        "FermionicCompactness.PhysicalWeakCoordinateShifts"
+      ]
+    },
+    {
+      "module": "FermionicCompactness.FiniteCellApproximation",
+      "source": "FermionicCompactness/FiniteCellApproximation.lean",
+      "sha256": "22fb8aeb6540441fc9857feb762bbea1291e2b68e0f213b3edccdd07754a79aa",
+      "imports": [
+        "Mathlib.MeasureTheory.Integral.Bochner.Set",
+        "Mathlib.MeasureTheory.Integral.Prod"
+      ]
+    },
+    {
+      "module": "FermionicCompactness.CellTranslationShear",
+      "source": "FermionicCompactness/CellTranslationShear.lean",
+      "sha256": "2cff2af76d6fab0458f2798328c3169994ae087ffe2c0b32837d4b0d72605b05",
+      "imports": [
+        "Mathlib.MeasureTheory.Group.Prod"
+      ]
+    },
+    {
+      "module": "FermionicCompactness.GenuineFiniteRankBound",
+      "source": "FermionicCompactness/GenuineFiniteRankBound.lean",
+      "sha256": "87e4b14def766664ae5ea5bf84ba35732fb5fe132de9a3bf1d822b9ce14f40ff",
+      "imports": [
+        "FermionicCompactness.FiniteCellApproximation",
+        "FermionicCompactness.CellTranslationShear",
+        "FermionicReservoir.Providers.RealL2"
+      ]
+    },
+    {
+      "module": "FermionicCompactness.PureL2FiniteRankClosure",
+      "source": "FermionicCompactness/PureL2FiniteRankClosure.lean",
+      "sha256": "3e56517249fc24b4f13a2feb5386f53e3cfc0f49c7d41e7de418e09819898b80",
+      "imports": [
+        "FermionicCompactness.GenuineFiniteRankBound",
+        "Mathlib.MeasureTheory.Function.LpSpace.Indicator",
+        "Mathlib.Topology.Sequences",
+        "Mathlib.Topology.MetricSpace.Pseudo.Basic",
+        "Mathlib.MeasureTheory.Function.LpSpace.Complete"
+      ]
+    },
+    {
+      "module": "FermionicCompactness.PhysicalPureL2Compactness",
+      "source": "FermionicCompactness/PhysicalPureL2Compactness.lean",
+      "sha256": "203945ef883fb0ec381dd828ab4252d9de9f3e8a16c89aead26f5604b59d3953",
+      "imports": [
+        "FermionicCompactness.GenuineFiniteRankBound",
+        "FermionicCompactness.PureL2FiniteRankClosure",
+        "FermionicCompactness.PhysicalCubeTranslationEnergy",
+        "Mathlib.Algebra.Order.Archimedean.Basic"
+      ]
+    },
+    {
+      "module": "FermionicCompactness.ActualDensityTightness",
+      "source": "FermionicCompactness/ActualDensityTightness.lean",
+      "sha256": "acd2f9547195c96e6c47cdc91fe9ba94822f801306000d530295fe072c7fa9f1",
+      "imports": [
+        "Mathlib.MeasureTheory.Integral.Bochner.Set",
+        "Mathlib.MeasureTheory.Integral.Prod",
+        "Mathlib.MeasureTheory.Constructions.Pi",
+        "FermionicReservoir.Providers.RealL2"
+      ]
+    },
+    {
+      "module": "FermionicCompactness.RootConvergenceTightensConfiguration",
+      "source": "FermionicCompactness/RootConvergenceTightensConfiguration.lean",
+      "sha256": "6a6bd1ed37633e0a52b3cd62a6c99386a672789e23b4b4bf19f19de8e764019a",
+      "imports": [
+        "FermionicCompactness.ActualDensityTightness",
+        "FermionicCompactness.ConcreteConfigurationBoxes",
+        "Mathlib.Order.Filter.Finite"
+      ]
+    },
+    {
+      "module": "FermionicCompactness.ActualComplexPureCompactness",
+      "source": "FermionicCompactness/ActualComplexPureCompactness.lean",
+      "sha256": "ea84cc2402c58cbff6d2dab7867e21e1a68cd5bd6b9a72c9bfb64a653815ab3c",
+      "imports": [
+        "FermionicCompactness.PhysicalPureL2Compactness",
+        "FermionicCompactness.RootConvergenceTightensConfiguration",
+        "Mathlib.Analysis.Complex.Basic"
+      ]
+    },
+    {
+      "module": "FermionicCompactness.WeakEnergyClosedUnderActualL2",
+      "source": "FermionicCompactness/WeakEnergyClosedUnderActualL2.lean",
+      "sha256": "6ee91f5b12a586b404163fc97cb1d419d21bcb4dc3cc5310f07de6870812012d",
+      "imports": [
+        "FermionicReservoir.WeakKineticFromPairing",
+        "Mathlib.Topology.Sequences",
+        "Mathlib.Topology.Order.OrderClosed"
+      ]
+    },
+    {
+      "module": "FermionicCompactness.StrongPowerAndAEClosure",
+      "source": "FermionicCompactness/StrongPowerAndAEClosure.lean",
+      "sha256": "2d3edaef7683cec7e88d275682e81577fd186c451d7506d26808ec3d57070592",
+      "imports": [
+        "FermionicCompactness.WeakEnergyClosedUnderActualL2",
+        "Mathlib.MeasureTheory.Function.ConvergenceInMeasure"
+      ]
+    },
+    {
+      "module": "FermionicCompactness.PureComplexLimitConstraints",
+      "source": "FermionicCompactness/PureComplexLimitConstraints.lean",
+      "sha256": "d3867e71963f96524008dd83b06ca0286c651dfef78a12da4bd8b67d85d70c42",
+      "imports": [
+        "FermionicCompactness.ActualComplexPureCompactness",
+        "FermionicCompactness.StrongPowerAndAEClosure"
+      ]
+    },
+    {
+      "module": "FermionicCompactness.PurePotentialEnergyFatou",
+      "source": "FermionicCompactness/PurePotentialEnergyFatou.lean",
+      "sha256": "0108a70c9e1a8cf8026e0037ed585daf7cd4b7d6e65decfe3b4ac3d947bee5b4",
+      "imports": [
+        "FermionicCompactness.ActualComplexPureCompactness",
+        "Mathlib.Topology.Order.LiminfLimsup"
+      ]
+    },
+    {
+      "module": "FermionicCompactness.PureComplexEnergyClosure",
+      "source": "FermionicCompactness/PureComplexEnergyClosure.lean",
+      "sha256": "b67b868391e62ec554af444a8ae9fabdc2bb350b5e8a1d114645fc06a9d47c2f",
+      "imports": [
+        "FermionicCompactness.PureComplexLimitConstraints",
+        "FermionicCompactness.PurePotentialEnergyFatou"
+      ]
+    },
+    {
+      "module": "FermionicCompactness.PureConstrainedLiminf",
+      "source": "FermionicCompactness/PureConstrainedLiminf.lean",
+      "sha256": "b0fc616fc5e00c892ee478653c43a513e4967e97543e36dff815c5bcf3943ee9",
+      "imports": [
+        "FermionicCompactness.PureComplexEnergyClosure",
+        "Mathlib.Order.Filter.AtTopBot.Basic"
+      ]
+    }
+  ],
+  "base_import_pins": [
+    {
+      "module": "FermionicReservoir.EuclideanWeakTranslation",
+      "path": "FermionicReservoir/EuclideanWeakTranslation.lean",
+      "sha256": "ec5076b2f28fbae229c4f9fc5bdf615ad6bf318c00a9edacb813082c1b0abee3",
+      "origin": "included"
+    },
+    {
+      "module": "FermionicReservoir.LatticeAllParticleShift",
+      "path": "FermionicReservoir/LatticeAllParticleShift.lean",
+      "sha256": "5809b1baf0632057d5100c2b5698f473b375a0b2a226dbdc24a962b5ee9c21da",
+      "origin": "included"
+    },
+    {
+      "module": "FermionicReservoir.LatticeConfigurationShiftEnergy",
+      "path": "FermionicReservoir/LatticeConfigurationShiftEnergy.lean",
+      "sha256": "da382284d9f2217ff2cc088a93c009c77b57736d4caded5f206e280ab0a8d5e5",
+      "origin": "included"
+    },
+    {
+      "module": "FermionicReservoir.Providers.RealL2",
+      "path": "FermionicReservoir/Providers/RealL2.lean",
+      "sha256": "5c4cdc7d8a28ea756ed25e14a3951d9c096089e0b0733725b9d5cae133759d30",
+      "origin": "generated_mathlib_alias"
+    },
+    {
+      "module": "FermionicReservoir.WeakKineticFromPairing",
+      "path": "FermionicReservoir/WeakKineticFromPairing.lean",
+      "sha256": "36feb02bc001de97d87ab9b05bdefff27c40d2a0b2082b2352b076d61a0369d8",
+      "origin": "included"
+    }
+  ],
+  "audit_source": {
+    "path": "PureLiminfIndependentAudit.lean",
+    "sha256": "15a6d9d8744c55c62ae1d51fb30bc9c86b323393a1c1145f9db2e8bfd59131d7"
+  }
+}
