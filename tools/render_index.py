@@ -63,8 +63,8 @@ def validate(catalog):
         raise ValueError("Each featured work must refer to a distinct catalog project")
 
 
-def anchor(title):
-    return '<a name="' + re.sub(r"[^a-z0-9 -]", "", title.lower()).replace(" ", "-") + '"></a>'
+def fragment(title):
+    return re.sub(r"[^a-z0-9 -]", "", title.lower()).replace(" ", "-")
 
 
 def render(catalog):
@@ -93,7 +93,14 @@ def render(catalog):
         sections = discipline["sections"]
         # Keep links to headings from earlier versions of the repository homepage.
         aliases = [title, *(section["title"] for section in sections if "title" in section)]
-        home.append("- " + "".join(map(anchor, aliases)) + link(title, slug + "/"))
+        anchors = "".join(f'<a name="{fragment(name)}"></a>' for name in aliases)
+        count = sum(len(section["works"]) for section in sections)
+        home.append(f"- {anchors}{link(title, slug + '/')} ({count})")
+        topics = " · ".join(
+            link(name, slug + "/README.md#" + fragment(name)) for name in aliases[1:]
+        )
+        if topics:
+            home.append("  - " + topics)
         index.extend([f"### {title}", "", *section_text(sections, "####", prefix="../")])
         subject = [
             GENERATED, "", f"# {title}", "", link("Research home", "../README.md"), "",
