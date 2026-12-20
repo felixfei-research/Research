@@ -36,6 +36,7 @@
 #### Probability and stochastic analysis
 
 - [Strict persistence comparisons for integrated fractional Brownian motion](../mathematics/probability/integrated-fbm-strict-persistence/) · December 20, 2026
+- [The exact Hausdorff gauge of critical fractional Brownian ranges](../mathematics/probability/critical-fbm-exact-hausdorff-gauge/) · December 20, 2026
 - [Sharp tail asymptotics and the conditional path law for Brownian wedge occupation](../mathematics/probability/brownian-wedge-occupation/) · December 19, 2026
 - [Sharp persistence for fractional Brownian motion with Hurst index above one half](../mathematics/probability/sharp-persistence-fbm-positive-hurst/) · December 19, 2026
 - [Unscaled cell limits and exact clock constants for high-level Sierpiński gaskets](../mathematics/probability/chk-unscaled-gasket-cell-limit-clock/) · December 17, 2026
