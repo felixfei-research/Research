@@ -1,0 +1,307 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The Morse index upper bound for planar nonmagnetic Ginzburg--Landau vortices},pdfauthor={Felix Dongting Fei}}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ind}{\operatorname{ind}_{\R}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\pos}[1]{(#1)_+}
+\title[An all-degree Morse index upper bound]{The Morse Index Upper Bound for Planar Nonmagnetic Ginzburg--Landau Vortices}
+\author{Felix Dongting Fei}
+\date{December 20, 2026}
+\subjclass[2020]{35J20, 35J61, 34L15, 35P15}
+\keywords{Ginzburg--Landau vortex, Morse index, variational bracketing, interval certificate}
+\begin{document}
+\begin{abstract}
+We prove that the full real Morse index of the standard degree-\(n\) nonmagnetic Ginzburg--Landau vortex on \(\R^2\) is at most \(n(n-1)\) for every integer \(n\geq 1\). This is the upper-bound conjecture of del Pino, Liu, Musso, Wei, and Yang. We use a uniform profile comparison and variational bracketing for \(n\geq180\), a reproducible interval certificate for \(9\leq n\leq179\), and the known small-degree bounds. The finite certificate bounds the entire radial form in each channel, not just its restriction to a trial space.
+\end{abstract}
+\maketitle
+
+\section{Statement and Fourier reduction}\label{sec:model}
+
+Let \(u_n(r,\theta)=f_n(r)e^{in\theta}\) be the standard vortex, with \(0<f_n<1\), \(f_n\) increasing, \(f_n(r)\sim c_n r^n\) at zero and \(f_n(r)\to1\) at infinity. The profile is the regular positive solution of
+\begin{equation}\label{eq:profile}
+ f_n''+\frac{f_n'}r+\left(1-\frac{n^2}{r^2}-f_n^2\right)f_n=0 .
+\end{equation}
+We use the classical profile theory of Herv\'e and Herv\'e~\cite{Herve}. The Hessian is the real quadratic form on \(H^1(\R^2;\C)\)
+\[
+ \mathcal{Q}_n[\psi]=\int_{\R^2}\left\{
+ \abs{\nabla\psi}^2+(f_n^2-1)\abs{\psi}^2
+       +2\bigl(\operatorname{Re}(\overline{u_n}\psi)\bigr)^2
+ \right\}\,dx .
+\]
+The index is the maximal real dimension of a subspace on which this form is strictly negative, or, equivalently, the multiplicity count of strictly negative eigenvalues. Null directions do not enter the count.
+
+\begin{theorem}\label{thm:main}
+For every integer \(n\geq1\), \(\ind(\mathcal{Q}_n)\leq n(n-1)\).
+\end{theorem}
+
+Theorem~\ref{thm:main} is the inequality proposed after Theorem~1.2 of~\cite{dP}. It does not give exact indices at all degrees or a kernel classification. The related computation at degrees \(8\) and \(9\) used in~\cite[Section~5]{Chen} is in a reflection subspace, rather than the full real space in this theorem. Results for a gauge-fixed magnetic Hessian, such as~\cite{Wang}, concern a different operator. Earlier work on the Dirichlet disk reported quadratic-order index growth~\cite[Section~4.1]{Bethuel}; our estimate is for the entire-plane vortex.
+
+For \(m\geq1\) use the pair of harmonics \(n-m,n+m\). It has two orthogonal real copies, with the same form after a sign change in the second coefficient in one copy. Set \(s=r/n\), \(t=\log s\), and \(F(s)=f_n(ns)\). For \(v=(a,b)^\top\) and \(P=\bigl(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\bigr)\), one copy, up to positive normalization, is
+\begin{equation}\label{eq:block}
+ \begin{split}
+ Q_m[v]&=\int_{\R}\bigl(\abs{v_t}^2+v^\top M_m v\bigr)\,dt,\\
+ M_m&=\diag((n-m)^2,(n+m)^2)-n^2s^2 I+n^2s^2F^2P.
+ %
+ \end{split}
+\end{equation}
+The phase part of \(m=0\) is nonnegative by the ground-state transform with \(f_n\); the amplitude part has the additional nonnegative potential \(2f_n^2\). For \(m=1\), put \(q=f_n'+nf_n/r\) and \(p=nf_n/r-f_n'\). Both are positive. Indeed \(z=rf_n'/f_n\) starts below \(n\) by the regular origin expansion, and
+\[
+ rz'=n^2-z^2-r^2(1-f_n^2)
+\]
+forbids a first contact with \(n\). After changing the sign of the second coefficient, the translation identity gives the density of \(Q_1\), with respect to \(r\,dr\), as a sum of squares after integration by parts:
+\[
+ q^2\abs{(a/q)'}^2+p^2\abs{(b/p)'}^2
+        +f_n^2pq\abs{a/q-b/p}^2 .
+\]
+This is the translation comparison of~\cite[Eq.~(3.6)]{dP}; see also~\cite[Appendix~G]{Rens}. In the \(r\,dr\) form the difference \(Q_m-Q_1\) has diagonal coefficients
+\[
+ r^{-2}(m-1)(m-2n+1),\qquad
+ r^{-2}(m-1)(m+2n+1).
+\]
+They are nonnegative for \(m\geq2n-1\). Hence only \(2\leq m\leq2n-2\) can contribute, and their indices are doubled. The identities hold first on smooth tests supported away from zero and then on the form domain: a point has zero \(H^1\)-capacity in dimension two, using logarithmic cutoffs, and Fourier truncations converge in the form norm. In particular we are not prescribing an extra zero trace at the origin of a zero-angular-momentum component. Traces at finite \(t\) are continuous on the local form domain.
+
+\section{Profile and exterior comparisons}\label{sec:profile}
+
+\subsection{A uniform lower profile}\label{sec:base}
+Set \(h=1/n\), \(x=s^2-1\) and \(e=10/n^2\). Define \(g(s)=0\) for \(s\leq1\) and
+\begin{equation}\label{eq:baseprofile}
+ g(s)=\frac{x^2}{\sqrt{(1+x)\{x^3+e(1+x)\}}}\qquad(s>1).
+\end{equation}
+It is \(C^1\) at the joining point and tends to one. Let
+\(E_h(g)=h^2(g''+s^{-1}g')+(1-s^{-2}-g^2)g\), with \(s\)-derivatives.
+Using \(\partial_s^2+s^{-1}\partial_s=4[(1+x)\partial_x^2+\partial_x]\), we have
+\begin{equation}\label{eq:basepoly}
+ \begin{split}
+ \frac{E_h(g)}{h^2g}
+ &=\frac{x^6 D(z)}{x^2(1+x)\{x^3+e(1+x)\}^2},\qquad z=\frac{e}{x^3},\\
+ D(z)&=8x+9-8e-(28x^2+30x+10)z\\
+     &\qquad +(4x^4+16x^3+28x^2+24x+8)z^2 .
+ \end{split}
+\end{equation}
+For positivity, replace \(8e\) by \(80/81\) in the numerator and denote the three quadratic coefficients by \(C_0,-C_1,C_2\). The polynomial \(81(4C_0C_2-C_1^2)\) has strictly positive coefficients after substituting \(x=2+w\), or \(x=2w/(1+w)\) and multiplying by \((1+w)^5\). The precise coefficient lists are given in Appendix~\ref{sec:arithmetic}. Thus \(E_h(g)>0\) when \(s>1\). If \(g/F\) exceeded one, its limit one at infinity and its zero values on the left would give an interior maximum \(v_0>1\). Writing \(g=Fv\) at that point gives
+\[
+ E_h(g)=h^2 Fv''+F^3v_0(1-v_0^2)<0 ,
+\]
+a contradiction. Consequently \(F^2\geq g^2\). The radial lower coefficient
+\[
+ B_n(s)=s^2g(s)^2=\frac{x^4}{x^3+e(1+x)}
+\]
+for \(s>1\), extended by zero, is nondecreasing in \(s\) and in \(n\). For the former property, the denominator has nonnegative coefficients and degree three.
+
+\subsection{A true exterior Robin bound}\label{sec:exterior}
+On \(t\geq \log R\), put \(v=F w\), then take the orthogonal amplitude and phase coordinates for \(w\) given by its sum and difference. The exterior ground-state transform of~\eqref{eq:block} leaves derivative term \(F^2\abs{w_t}^2\), matrix potential
+\begin{equation}\label{eq:exteriorMatrix}
+ F^2\begin{pmatrix} m^2+2n^2s^2F^2 & -2nm\\ -2nm & m^2\end{pmatrix},
+\end{equation}
+and boundary contribution \(-q_R\abs{v(\log R)}^2\), where \(q_R=RF'(R)/F(R)\).
+Indeed the integration by parts gives \([F_tF\abs{w}^2]\) at the two endpoints; the equation for \(F\) eliminates the scalar part. One can first take tests compact at the outer end, then use form approximation. If \(R^2F(R)^2\geq2/(1-\sigma)\) for \(0\leq\sigma<1\), the matrix after factoring \(F^2\) dominates \(\sigma m^2 I\): the diagonals of the difference are nonnegative and its determinant is nonnegative by \(2n^2s^2F^2(1-\sigma)\geq4n^2\). Monotonicity of \(F\) and completing a square on a half-line now give
+\begin{equation}\label{eq:robin}
+ Q_{m,[\log R,\infty)}[v]\ \geq\
+           (\sqrt{\sigma}\,m-q_R)\abs{v(\log R)}^2 .
+\end{equation}
+Here \(\int(\abs{w'}^2+\sigma m^2\abs{w}^2)\geq
+\sqrt{\sigma}\,m\abs{w(\log R)}^2\), and the factor \(F(R)^2\) converts the trace of \(w\) into that of \(v\). If \(\sigma=0\), zero trace suffices.
+
+For the explicit estimate, \eqref{eq:baseprofile} yields
+\[
+ (1-s^{-2})-F^2\leq \frac{e}{(s^2-1)^2},\qquad
+ (sF')'\geq-\frac{10s}{(s^2-1)^2}\quad(s>1).
+\]
+Integrating from \(R\) bounds \(RF'(R)\leq5/(R^2-1)\): a larger value would force \(sF'(s)\) to stay bounded below by a positive constant, contradicting boundedness of \(F\). At \(R=3\), \(n\geq9\), the base profile gives \(R^2g(R)^2\geq50/9\) and \(F(R)\geq25/28\) by direct rational substitution. Thus \eqref{eq:robin} with \(\sigma=16/25\) gives the positive lower boundary coefficient \(4m/5-7/10\) for all contributing \(m\). At \(R=7/4\), \(n\geq180\), \(R^2F(R)^2\geq128/63\), \(F(R)\geq13/16\), and \(q_R<3\); the rational verification is in Appendix~\ref{sec:arithmetic}. Use \(\sigma=1/64\) at this cut.
+
+\section{A uniform estimate from degree 180}\label{sec:tail}
+
+At \(R=7/4\), \eqref{eq:robin} is nonnegative if \(m\geq24\). At the remaining contributing \(m\) impose two real zero traces per copy, of total codimension at most \(88\). Drop the matching conditions at \(s=1,R\) after this restriction. The exterior then contributes no negative dimension.
+
+In the inner disk \(s\leq1\), discard \(n^2s^2F^2P\). The component with angular momentum \(n+m\) is nonnegative by its angular energy alone. Impose zero trace at \(r=n\) for the other component, costing at most \(4n\) real dimensions in total. For a given \(k=\abs{n-m}>0\), at most two \(m\)'s occur; for \(k=0\) at most one occurs. Accounting for the two real angular copies, the remaining count is at most twice the number of Dirichlet eigenvalues less than \(1\) in the disk of radius \(n\). By the proved Dirichlet disk case of P\'olya's conjecture~\cite[Theorem~1.2]{Polya}, this is at most \(n^2/2\). No Neumann counting inequality on a disk is used.
+
+For the middle radial range write \(\mu=m/n\), \(E=10/180^2\). Split \([1,R]\) into \(K=6\) equal intervals \([a,b]\); allow free endpoints at each cut. Let \(x=a^2-1\), \(y=b^2-1\), \(D=E(1+y)\) and choose a rational \(W\) not smaller than the supremum of
+\[
+ \frac{Ez(1+z)}{z^3+E(1+z)}\qquad(x\leq z\leq y).
+\]
+One may take the minimum of \(y\), \(D/x^2\) if \(x>0\), and an upper bound for \((4D/27)^{1/3}\), the maximum of \(Dz/(z^3+D)\) on \(z\geq0\). The profile estimate gives \(s^2F^2\geq s^2-1-W\). On the two fixed eigendirections of \(P\), the radial part of the divided potential is bounded below by \(-1-W\) and \(2a^2-3-3W\), respectively. Thus the full divided matrix is bounded below by the constant matrix
+\begin{equation}\label{eq:tailmatrix}
+ \diag((1-\mu)^2,(1+\mu)^2)
+      +(a^2-2-2W)I+(a^2-1-W)\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\end{equation}
+For either eigenvalue \(\lambda_\pm(\mu)\) of this matrix, the Neumann eigenvalues on the \(t\)-interval have the form \((j\pi/\log(b/a))^2+n^2\lambda_\pm(\mu)\), \(j=0,1,\ldots\). With \(d=(b-a)/a\) their negative count is at most
+\[
+ \frac{nd}{\pi}\sqrt{\pos{-\lambda_\pm(\mu)}}+
+                           {\boldsymbol 1}_{\{\lambda_\pm(\mu)<0\}} .
+\]
+
+Write \(G_\pm=\sqrt{\pos{-\lambda_\pm}}\), \(J_\pm=\{\mu\in[0,2]:\lambda_\pm(\mu)<0\}\). For \(A=a^2-2-2W\), \(B=a^2-1-W\), the eigenvalues are \(1+\mu^2+A\pm\sqrt{4\mu^2+B^2}\). The larger one is increasing and the smaller decreases then increases, allowing either monotone case. This follows from the derivative \(2\mu(1-2/\sqrt{4\mu^2+B^2})\) for the smaller one, with the \(B=0\) case obtained directly. Thus each \(G_\pm\) has total variation at most \(2\sup G_\pm\), and each \(J_\pm\) is an interval or empty. On the \(\mu=m/n\) grid the sums of \(G_\pm\) are bounded by \(n\int_0^2G_\pm+2\sup G_\pm\) and the counts of \(J_\pm\) by \(n\abs{J_\pm}+2\). The first bound follows by summing the variation errors over the partition of mesh \(1/n\); unused nonnegative grid terms can be included. Including the two real copies gives
+\begin{equation}\label{eq:tally}
+ \begin{split}
+ \ind(\mathcal{Q}_n)&\leq c_0n^2+c_1n+c_2,\\
+ c_0&=\frac12+\sum_{[a,b]}\frac{2d}{\pi}\int_0^2(G_-+G_+)\,d\mu,\\
+ c_1&=4+\sum_{[a,b]}
+ \left(\frac{4d}{\pi}(\sup G_-+\sup G_+)+2(\abs{J_-}+\abs{J_+})\right),\\
+ c_2&=88+8K ,
+ \end{split}
+\end{equation}
+or the same inequality with the coefficients replaced by upper bounds.
+Appendix~\ref{sec:arithmetic} gives the rational enclosures, including
+\(c_0<0.844200\), \(c_1<23.011430\) and \(c_2=136\), and verifies \(c_0+(c_1+1)/180+c_2/180^2<1\) with the rational upper coefficients. Since all three coefficients are nonnegative, the same strict comparison holds for every \(n\geq180\).
+
+\section{The finite interval certificate}\label{sec:finite}
+
+\subsection{Shifted profiles}\label{sec:shift}
+For degrees \(9\) and \(10\), take \((d,A)=(7/20,5)\) and \((d,A)=(3/10,7)\), respectively. Put
+\[
+ U=1+(s^2-1)/d,\qquad S=s^2=1+d(U-1),\qquad
+ H=U^3+U^2+U+1+AS .
+\]
+In addition to~\eqref{eq:baseprofile}, use \(\widetilde g=\sqrt d\, U^2/\sqrt{SH}\) for \(U>0\), and zero otherwise. It is \(C^1\) at the cut and tends to one. The radial coefficient \(s^2\widetilde g^2=dU^4/H\) is increasing on the positive part because \(H\) has nonnegative coefficients and degree three in \(U\). With \(L=2/U-d/(2S)-H'/(2H)\), derivatives now in \(U\),
+\begin{equation}\label{eq:shiftedpoly}
+ \frac{E_h(\widetilde g)}{d\widetilde g}
+ =\frac{4\{S(L'+L^2)+dL\}}{n^2d^3}
+  +\frac{AS(U-1)-1}{SH}.
+\end{equation}
+The numerator after multiplying by \(U^2SH^2\) is positive on \(U>0\) by the rational checks in Appendix~\ref{sec:arithmetic}. The ratio maximum argument of Section~\ref{sec:base} then gives \(\widetilde g\leq F\).
+At these two degrees take the pointwise maximum of the two radial lower coefficients; elsewhere use \(B_n\) from~\eqref{eq:baseprofile}. All the lower coefficients so used are nondecreasing in radius.
+
+\subsection{A lower form on the whole radial domain}\label{sec:finiteform}
+Split \(9,\ldots,179\) consecutively into bands \(L_0\leq n\leq N\), with upper endpoint \(N=L_0\) for \(L_0<22\) and \(N=\min(179,L_0+\lfloor L_0/10\rfloor)\) otherwise. A singleton uses the exact \(\mu=m/n\); in any other band take a cell
+\([u,v]=[i/80,(i+1)/80]\) for each occupied bin, with an actual \(\mu\) assigned to the bin by \(\lfloor80m/n\rfloor\).
+Multiply~\eqref{eq:block} by \((N/n)^2\) and use \(\rho=Ns\), preserving \(t\)-length. The kinetic coefficient is at least \(1\). For \(k=N\min_{\mu\in[u,v]}\abs{1-\mu}\) and \(j=N(1+u)\), the angular coefficients are at least \(k^2,j^2\). In a cell \([\rho_a,\rho_b]\) a constant lower potential is therefore
+\begin{equation}\label{eq:finiteV}
+ V=\diag(k^2,j^2)-\rho_b^2 I+N^2B_{L_0}(\rho_a/N)P .
+\end{equation}
+Here \(B_{L_0}\) uses the improved coefficient at a singleton \(9\) or \(10\).
+For other bands the base profile is monotone in \(n\), and \(P\) has positive eigenvalues \(1,3\), so the coefficient minima give the matrix lower bound. For the actual certificate use downward dyadic bounds on \(k,j,N^2B_{L_0}\) and an upward dyadic bound on \(\rho_b^2\) in \eqref{eq:finiteV}. This only makes the form smaller.
+
+Use the grid \(\rho=i/28\) from \(1/2\) to \(3N\). On the origin part \(\rho\leq1/2\) discard the nonnegative profile matrix. With \(x=\rho^2\) and \(q=k\) or \(j\) (or the corresponding lower dyadic value), a positive supersolution for the scalar potential \(q^2-x\) is
+\[
+ H_q=x^{q/2}\exp[-x/(2(q+1))],\qquad
+ q^2-x-\frac{\partial_t^2 H_q}{H_q}
+         =x-\frac{x^2}{(q+1)^2}\geq0 .
+\]
+Its origin-part form is at least
+\((q-1/(4(q+1)))\abs{v(\log(1/(2N)))}^2\) in that scalar component, by the ground-state transform from the left. This is the origin comparison in~\cite[Appendix~J.1]{Rens}, here applied to possibly nonintegral \(q\). The coefficient may be negative, notably for \(k=0\); no boundary value at zero is imposed. At \(\rho=3N\), \(s=3\), the exterior bound in Section~\ref{sec:exterior} supplies the positive coefficient \(4m/5-7/10\) on the Euclidean trace norm. Multiplication by \((N/n)^2\geq1\) preserves this lower bound. The certificate uses \(m\geq\max(2,L_0u)\), rounding down the argument if needed. This uses the true exterior form, not a truncation with a Dirichlet condition.
+
+In one grid cell let \(\ell=\log(\rho_b/\rho_a)\) be its \(t\)-length. The positive series for \(2\operatorname{atanh}z\), \(z=(\rho_b-\rho_a)/(\rho_b+\rho_a)\), bounds \(\ell\) by its first five terms plus a remainder in \([0,2z^{11}/(11(1-z^2))]\). Write \(\ell_+\) for an upward enclosure and choose a positive dyadic \(\Gamma\leq9/\ell_+^2\). The calculation verifies that \(\Gamma\) is strictly larger than the upper bound used for \(\rho_b^2\), hence \(\Gamma I+V>0\). If the two vector traces are \(a,b\), write the test as the affine chord \(l\) in \(t\), plus a remainder \(w\) vanishing at both ends. The derivative cross term integrates to zero and the Dirichlet Poincar\'e inequality gives \(\int\abs{w'}^2\geq\Gamma\int\abs w^2\). Complete the square in \(w\) pointwise in the potential and this last lower bound. The whole cell form is bounded below by
+\begin{equation}\label{eq:chord}
+ \frac{\abs{b-a}^2}{\ell}+\frac{\ell}{3}
+      (a^\top W a+a^\top W b+b^\top Wb).
+\end{equation}
+Here \(W=V-V(\Gamma I+V)^{-1}V=\Gamma V(\Gamma I+V)^{-1}\).
+The inequality is for every form-domain test, not just piecewise affine tests.
+
+The diagonal and off-diagonal block contributions in~\eqref{eq:chord} are \(\ell^{-1}I+(\ell/3)W\) and \(-\ell^{-1}I+(\ell/6)W\), respectively. Include the two endpoint contributions to form the symmetric block tridiagonal lower trace matrix \(T\). A negative subspace of the original form maps injectively to a negative subspace for \(T\) via the trace map: a nonzero vector of zero trace could not have negative form. Thus \(\ind(T)\) bounds the negative index in one angular copy.
+
+\subsection{A posteriori inertia and the finite sum}\label{sec:inertia}
+The verifier encloses entries of \(T\) by NumPy binary64 intervals. Each elementary operation is rounded outwards by one adjacent representable value; no fused matrix operation is used in these enclosures. From the midpoint and a small positive diagonal shift, the program proposes factors for \(L D L^\top\) with unit lower block-bidiagonal \(L\) and symmetric block-diagonal \(D\) of block size two. This proposal is not accepted on the basis of the forward elimination. Its stored entries are treated as exact dyadic numbers in the verification.
+
+For every block of \(D\), intervals give the sign of the determinant and, when the determinant is positive, the sign of the trace. Unresolved signs are rejected. The program independently verifies strict row diagonal dominance with positive diagonal for the full symmetric residual \(T-L D L^\top\). The row sum includes the other scalar in the diagonal block and entries from both adjacent block rows. Thus the residual is positive definite and \(\ind(T)\leq\ind(D)\), with the latter count given by the certified block signs. One of the shifts \(2^{-19},2^{-16},2^{-13}\) must pass the same residual test; failing to pass is not a certificate.
+
+For each \(n\), the program sums over its actual \(m=2,\ldots,2n-2\), looking up the relevant band bin and multiplying the sum by two. On \(9\leq n\leq179\), the complete replay certifies the bound \(n(n-1)\) for every degree. For example it gives certified upper bounds \(68,84,106\) at \(n=9,10,11\), where the required caps are \(72,90,110\). These are upper bounds, not exact eigenvalue counts. Appendix~\ref{sec:arithmetic} identifies the three replay components.
+
+\section{Small degrees and completion}\label{sec:small}
+Degree \(1\) follows directly from the phase and translation comparison in Section~\ref{sec:model}. For \(n=2,3\) use the full real indices \(2,6\) from~\cite[Theorems~1.1--1.2]{dP}.
+
+At \(n=4\) use Rens~\cite[Appendix~D, Proposition~5 and Lemma~6]{Rens}, with the relevant analytic inputs stated in his Appendix~B. In the five active channels the upper counts \(1,1,2,1,1\) in one copy give the upper bound \(12\). Only the upper form argument is needed. In particular, the separate claim about bounded regular zero modes lying in \(L^2\) is not an input to this upper conclusion: the negative index is bounded by the dimension estimate for nonpositive spaces in the upper argument. The scalar trace-zero comparison at an infinite end with zero limiting potential is justified by cutoff approximation using \(\abs{\eta(t)}^2/\abs{t}\to0\) when \(\eta'\in L^2\); this follows from Cauchy--Schwarz with arbitrarily small tail derivative norm.
+
+For \(5\leq n\leq8\) use only the upper-index part of~\cite[Theorem~2, Appendices~G--J]{Rens}, giving \(20,30,36,48\), respectively. We verify the analytic identifications used by these small-degree upper bounds. The positive monotone regular profile and its origin behavior are classical~\cite{Herve}; the tail remainder and the ordering of the particular algebraic comparison functions are given by~\cite[Lemma~8 and Appendix~H]{Rens}. For a lower barrier \(g\), the relative profile equation gives
+\((r f_n^2(g/f_n)')'>0\) on any interval where \(g/f_n>1\) and its residual is nonnegative. At a finite upward crossing the flux is nonnegative, or at a regular origin comparison the flux tends to zero. The flux inequality then prevents a return to one or a limiting ratio at most one. This yields the required lower profile comparison.
+
+The phase, translation, high-mode and form-closure statements used in the small-degree argument are those of Section~\ref{sec:model}. For each fixed \(n\), including these small degrees, take \(R\) large enough that \(R^2F(R)^2\geq2\) and use~\eqref{eq:robin} on zero-trace vectors. Only finitely many angular channels need matching traces; the interior bounded-domain form has finite negative index. This rules out negative essential spectrum. For each \(\lambda\geq0\), take normalized cutoff plane waves of frequency \(\sqrt\lambda\) in the local phase polarization, in boxes moving to infinity with width tending to infinity but small compared with their distance to the origin. The potential converges uniformly on each box to the constant local amplitude/phase matrix with zero phase eigenvalue, so these are Weyl sequences. Hence the essential spectrum begins at zero and is \([0,\infty)\). These facts supply the spectral and form assumptions relevant to the cited upper estimates; no assertion about higher-degree bounded kernels or end-to-end formalization is used. The low-degree certificates are credited to the cited works, not to our replay.
+
+The bounds through degree \(8\), the finite replay in Section~\ref{sec:finite}, and the uniform estimate in Section~\ref{sec:tail} establish Theorem~\ref{thm:main}.
+
+\appendix
+\section{Arithmetic and replay specification}\label{sec:arithmetic}
+
+\subsection{Profile signs and the exterior constants}
+For~\eqref{eq:basepoly}, the descending coefficient lists for the discriminant expressions described in Section~\ref{sec:base} are, in the order \(x=2w/(1+w)\) and \(x=2+w\),
+\[
+ \begin{gathered}
+ (117756,636,563848,468744,132220,12668),\\
+ (10368,92032,299568,434716,294072,117756).
+ \end{gathered}
+\]
+For~\eqref{eq:shiftedpoly}, multiply by \(U^2SH^2\) and clear a positive rational denominator. The descending coefficient lists at degrees \(9,10\) are
+{\small\[
+ \begin{gathered}
+ (688324,828396,-2014361,-2845949,-4794515,272713,13472160,7814560),\\
+ (25350,44590,-73865,-106967,-219707,-8869,943292,682276).
+ \end{gathered}
+\]}
+For an interval \([a,b]\), substitute \(U=(a+bw)/(1+w)\) and multiply by \((1+w)^7\). The coefficients are positive on the partitions with endpoints \(0,1,3/2,2\) and \(0,2\), respectively, in the sense that each transformed polynomial has positive coefficients. The final substitution \(U=2+w\) verifies positivity for \(U\geq2\) in both cases. This proves the stated profile inequalities by rational arithmetic.
+
+At \(R=7/4\), using \(x=R^2-1\) and \(e_0=10/180^2\), the exact tests are
+\[
+ \frac{x^4}{x^3+e_0(1+x)}
+  >\max\left\{\frac{128}{63},\left(R\frac{13}{16}\right)^2\right\},
+ \qquad \frac{5}{x(13/16)}<3 .
+\]
+They imply the constants in Section~\ref{sec:exterior} by monotonicity in \(n\).
+
+\subsection{Rational upper coefficients in the uniform count}
+In each of the six radial intervals, compute \(W\) from the bounds used in~\eqref{eq:tailmatrix}, using a rational upper cube root. Split \([0,2]\) into \(128\) equal angular bins. In a bin, take the separate minima of \((1-\mu)^2\) and \((1+\mu)^2\) for the diagonal in~\eqref{eq:tailmatrix}. By the matrix order the two eigenvalues of the resulting constant matrix are lower bounds for the corresponding ordered eigenvalues throughout the bin. For a two-by-two symmetric matrix with diagonal entries \(\alpha,\gamma\) and off-diagonal entry \(\beta\), they are
+\[
+ \frac{\alpha+\gamma}{2}\ \pm\
+     \sqrt{((\alpha-\gamma)/2)^2+\beta^2}.
+\]
+Use an upward square root in the minus value and a downward square root in the plus value to obtain rational lower bounds for both. Use an upward square root of the negative part for the upper bounds on \(G_\pm\), and charge the entire bin to \(J_\pm\) whenever the corresponding lower eigenvalue is negative. This gives the integrals, suprema and lengths in~\eqref{eq:tally} with the correct upper signs.
+
+Square-root endpoints for rational \(x\geq0\) are consecutive grid values \(q/10^{11},(q+1)/10^{11}\), computed by integer square root. The upper cube root uses the same grid by integer bisection, and \(\pi\) in denominators is bounded below by \(314159/100000\). The resulting upper coefficients are approximately \(0.8441994291131\), \(23.0114291881626\), and exactly \(136\). The comparison at \(n=180\) is tested in exact fractions and is strictly less than one; rounded decimals are not acceptance criteria.
+
+\subsection{Certificate files}
+The package includes three checkers: exact base-profile and uniform bounds, exact shifted-profile signs, and outward-interval finite inertia. The README specifies the replay commands and arithmetic assumptions. The cited small-degree bounds are not part of the replay.
+
+\begin{thebibliography}{9}
+
+\bibitem{Bethuel}
+F. Bethuel,
+\emph{Vortices in Ginzburg--Landau equations},
+Doc. Math. Extra Vol. ICM 1998, Vol.~III (1998), 11--19.
+\href{https://ems.press/content/book-chapter-files/27215}{Publisher PDF}.
+
+\bibitem{Chen}
+H.-G. Chen, Y. Liu, J. Wei, and W. Yang,
+\emph{On Brezis' open problem 2.4},
+\href{https://arxiv.org/abs/2610.34979v1}{arXiv:2610.34979v1} (2026).
+
+\bibitem{dP}
+M. del Pino, Y. Liu, M. Musso, J. Wei, and W. Yang,
+\emph{Nondegeneracy and Morse index of Ginzburg--Landau vortices},
+\href{https://arxiv.org/abs/2608.04976v1}{arXiv:2608.04976v1} (2026).
+
+\bibitem{Polya}
+N. Filonov, M. Levitin, I. Polterovich, and D. A. Sher,
+\emph{P\'olya's conjecture for Euclidean balls},
+Invent. Math. \textbf{234} (2023), 129--169.
+\href{https://doi.org/10.1007/s00222-023-01198-1}{doi:10.1007/s00222-023-01198-1}.
+
+\bibitem{Herve}
+R.-M. Herv\'e and M. Herv\'e,
+\emph{\'Etude qualitative des solutions r\'eelles d'une \'equation
+diff\'erentielle li\'ee \`a l'\'equation de Ginzburg--Landau},
+Ann. Inst. H. Poincar\'e Anal. Non Lin\'eaire \textbf{11} (1994), 427--440.
+\href{https://www.numdam.org/item/AIHPC_1994__11_4_427_0/}{Numdam}.
+
+\bibitem{Rens}
+D. Rens,
+\emph{Computer-assisted Morse indices of nonmagnetic Ginzburg--Landau
+vortices of degrees four through eight},
+\href{https://arxiv.org/abs/2612.04434v1}{arXiv:2612.04434v1} (2026).
+
+\bibitem{Wang}
+S. Wang, J. Wei, and Z. Ye,
+\emph{Nondegeneracy of the degree-two magnetic Ginzburg--Landau vortex},
+\href{https://arxiv.org/abs/2612.07059v1}{arXiv:2612.07059v1} (2026).
+
+\end{thebibliography}
+\end{document}
