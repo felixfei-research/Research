@@ -1,0 +1,427 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks,pdfencoding=auto]{hyperref}
+\hypersetup{
+  pdftitle={Strict persistence comparisons for integrated fractional Brownian motion},
+  pdfauthor={Felix Dongting Fei},
+  pdfsubject={One-sided persistence and the Molchan--Khokhlov conjecture}
+}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Ee}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+
+\title[Strict comparisons for integrated fractional Brownian motion]{Strict persistence comparisons for integrated fractional Brownian motion}
+\author{Felix Dongting Fei}
+\date{19 December 2026 (manuscript date)}
+\subjclass[2020]{60G15, 60G22}
+\keywords{integrated fractional Brownian motion, Gaussian persistence,
+Lamperti transform, spectral comparison, Molchan--Khokhlov conjecture}
+
+\begin{document}
+\begin{abstract}
+The one-sided persistence exponent of integrated fractional Brownian
+motion is strictly larger at \(H\) than at \(1-H\) for every
+\(0<H<1/2\). This disproves the symmetric formula conjectured by
+Molchan and Khokhlov. More generally, the exponent in Molchan's
+fractionally integrated noise family is strictly decreasing in the
+integration order. The proof uses Molchan's explicit Lamperti
+spectrum and the comparison theorem of Feldheim, Feldheim, and
+Mukherjee, with a time dilation that makes the comparison strict.
+We also give a direct time-domain proof for the pair \(1/4,3/4\).
+\end{abstract}
+\maketitle
+
+\section{Statements}
+
+Let \(B_H\) be standard fractional Brownian motion, with covariance
+\[
+ \Ee[B_H(t)B_H(s)]
+   =\tfrac12(t^{2H}+s^{2H}-\abs{t-s}^{2H}),\qquad t,s\ge0 .
+\]
+For \(I_H(t)=\int_0^t B_H(u)\,du\) define the one-sided exponent
+\begin{equation}\label{eq:ordinary}
+ \theta_I(H)=\lim_{T\to\infty}
+   -\frac{\log \Pp\bigl(\sup_{0\le t\le T} I_H(t)\le1\bigr)}
+          {\log T}.
+\end{equation}
+This process starts with zero displacement and zero velocity.
+Molchan and Khokhlov \cite[\S 5]{MK} conjectured a small-value law for
+the maximum of \(I_H\); by self-similarity its one-sided power
+consequence is \(\theta_I(H)=H(1-H)\). See also their simulation study
+\cite{MKnum} and the formulation in \cite[eqs. (1), (3)]{AK}.
+
+\begin{theorem}\label{thm:asym}
+The exponent in \eqref{eq:ordinary} satisfies
+\[
+ \theta_I(H)>\theta_I(1-H)\qquad (0<H<1/2).
+\]
+In particular, the one-sided Molchan--Khokhlov formula is false.
+\end{theorem}
+
+The theorem gives strict inequalities, not individual exponent values.
+It does not concern persistence on two-sided intervals.
+
+For comparison in the larger family, let \(\alpha\) be finite and
+\(\kappa=\alpha+H-1>0\). Use Molchan's definition
+\begin{equation}\label{eq:frac}
+ J_{\alpha,H}(t)=\frac{1}{\Gamma(\alpha)}
+                    \int_0^t(t-u)^{\alpha-1}\,dB_H(u)
+\end{equation}
+as an \(L^2\) integral \cite[eq. (1)]{M2026}. The process is
+\(\kappa\)-self-similar. Integration by parts gives
+\(J_{2,H}(t)=I_H(t)\). Write \(\theta_{\alpha,H}\) for its
+one-sided exponent at the strict unit wall, with the denominator
+\(\log T\) as in \eqref{eq:ordinary}.
+
+\begin{theorem}\label{thm:frac}
+For each \(0<H<1\), the function \(\alpha\mapsto\theta_{\alpha,H}\)
+is strictly decreasing on \(\alpha>1-H\).
+\end{theorem}
+
+Molchan \cite[Propositions 1(a) and 2(a)]{M2018} proved the
+nonstrict comparison for complementary Hurst indices.
+In the fractional family, \cite[Statement 1.3 and eq. (26)]{M2026}
+gives the nonstrict
+monotonicity in \(\alpha\); its Consequence 1.4(a) explains how
+strictness would rule out \(H(1-H)\). We prove strictness by
+combining the same paper's explicit spectrum with the
+zero-frequency comparison of Feldheim, Feldheim, and Mukherjee
+\cite[Theorem 3(II)]{FFM}. A pointwise comparison without the
+time dilation would give only a nonstrict inequality.
+
+\section{The spectral comparison}\label{sec:spectral}
+
+Let \(U_{\alpha,H}(u)=
+(\Var J_{\alpha,H}(1))^{-1/2} e^{-\kappa u}J_{\alpha,H}(e^u)\)
+be the unit-variance stationary Lamperti process.
+We use the convention \(r(t)=\int_{\R}e^{-it\xi}f(\xi)\,d\xi\).
+Molchan's spectrum \cite[Lemma 1.1, eq. (6)]{M2026} is
+\begin{equation}\label{eq:molchan}
+  f_{\alpha,H}(\xi)
+   = C_{\alpha,H}
+       \frac{K_H(\xi)}{\abs{\Gamma(1+\kappa+i\xi)}^2},
+ \qquad
+ K_H(\xi)=\frac{\cosh(\pi\xi)}
+                 {\sinh^2(\pi\xi)+\sin^2(\pi H)},
+\end{equation}
+where \(C_{\alpha,H}>0\). In particular the density is positive
+and continuous at zero and, by Stirling's formula, has a
+positive multiple of \(\abs{\xi}^{-1-2\kappa}\) as its
+large-frequency equivalent.
+
+Consider two parameter pairs \((\alpha_i,H_i)\), \(i=1,2\), with
+\(H_2\in\{H_1,1-H_1\}\) and \(0<\kappa_1<\kappa_2\).
+Abbreviate their densities by \(f_i\), and write \(A_i=f_i/f_i(0)\).
+The gamma product shows
+\begin{equation}\label{eq:product}
+ A_i(\xi)=
+  \frac{K_{H_i}(\xi)}{K_{H_i}(0)}
+    \prod_{j=0}^{\infty}
+          \left(1+\frac{\xi^2}{(1+\kappa_i+j)^2}\right).
+\end{equation}
+Indeed, this product is the squared absolute ratio
+\(\abs{\Gamma(1+\kappa_i)/\Gamma(1+\kappa_i+i\xi)}^2\);
+it also follows by taking the modulus in Euler's limit formula
+for \(\Gamma\). The products converge locally uniformly.
+Since \(K_{1-H}=K_H\), \eqref{eq:product} gives
+\(A_1(\xi)>A_2(\xi)\) for \(\xi\ne0\). Moreover,
+\(A_i(\xi)=1+a_i\xi^2+O(\xi^4)\) near zero, where
+\[
+ a_1-a_2=\sum_{j=0}^{\infty}
+   \left(\frac{1}{(1+\kappa_1+j)^2}
+             -\frac{1}{(1+\kappa_2+j)^2}\right)>0.
+\]
+
+There is an \(s>1\) for which
+\begin{equation}\label{eq:dilated}
+ A_1(\xi)\ge A_2(\xi/s)\qquad(\xi\in\R).
+\end{equation}
+Here are the three parts of the uniform comparison. At small frequencies,
+\[
+ A_1(\xi)-A_2(\xi/s)=(a_1-a_2/s^2)\xi^2+O(\xi^4)
+\]
+uniformly for \(1\le s\le2\); choose \(s\) close enough to 1 that
+the quadratic coefficient stays bounded below by a positive constant,
+then choose a fixed small radius. At large frequencies, put
+\(p_i=1+2\kappa_i\) and \(A_i(\xi)\sim c_i\abs{\xi}^{-p_i}\),
+\(c_i>0\). Uniformly for \(1\le s\le2\), for sufficiently large
+\(\abs{\xi}\) we have
+\[
+ A_1(\xi)\ge \tfrac12 c_1\abs{\xi}^{-p_1},
+ \qquad A_2(\xi/s)\le 2^{p_2+1} c_2\abs{\xi}^{-p_2}.
+\]
+Since \(p_2>p_1\), a fixed large radius suffices.
+On the remaining compact annulus the strict inequality at \(s=1\)
+persists by continuity for \(s>1\) sufficiently close to 1.
+This proves \eqref{eq:dilated}.
+
+Define measures \(\rho,\nu\) by
+\[
+ d\rho(\xi)= f_1(0)A_2(\xi/s)\,d\xi,\qquad
+ d\nu(\xi)= f_1(0)\bigl(A_1(\xi)-A_2(\xi/s)\bigr)\,d\xi.
+\]
+They are finite, nonnegative and symmetric, with
+\(\rho+\nu=f_1(\xi)\,d\xi\). The power tails give finite
+logarithmic moments of every finite order, as required in
+\cite{FFM}. Their local spectral densities at zero, defined there
+by the limit of the mass of \([-\varepsilon,\varepsilon]\)
+divided by \(2\varepsilon\), are \(\rho'(0)=f_1(0)>0\)
+and \(\nu'(0)=0\). The process with spectrum \(\rho\) has the
+law of \(\sqrt{s f_1(0)/f_2(0)}\,U_{\alpha_2,H_2}(s\,\cdot)\).
+The amplitude factor does not change a zero-wall event.
+Time dilation multiplies the stationary logarithmic rate by \(s\).
+
+Write \(\vartheta_i\) for the stationary strict zero-wall exponent
+of \(U_{\alpha_i,H_i}\). Gaussian symmetry allows either sign in
+this event. By \cite[Theorem 1]{FFM}, \(\vartheta_2\) is finite
+and strictly positive, since \(f_2(0)\) is positive and finite
+and the spectrum is absolutely continuous. By
+\cite[Theorem 3(II)]{FFM},
+\begin{equation}\label{eq:strict}
+ \vartheta_1=\theta^0_{\rho+\nu}
+     \ \ge\ \theta^0_\rho=s\vartheta_2>\vartheta_2 .
+\end{equation}
+Molchan's Lamperti rate identity \cite[Statement 1.3(a)]{M2026}
+identifies \(\vartheta_i=\theta_{\alpha_i,H_i}\). This is an
+equality of asymptotic rates, not an equality of the unit-wall
+and sign events at finite horizons. The choice \(H_1=H_2\)
+proves Theorem~\ref{thm:frac}. With \(\alpha_1=\alpha_2=2\)
+and \(H_1=H<1/2\), one has \(H_2=1-H\) and
+\(\kappa_1=1+H<2-H=\kappa_2\), giving the desired asymmetry
+at the strict unit wall.
+
+For \eqref{eq:ordinary}, put \(M_H(T)=\sup_{0\le t\le T}I_H(t)\).
+One can use the closed time interval for the strict unit wall:
+the process is continuous, \(I_H(0)=0\), and the nondegenerate
+Gaussian \(I_H(T)\) equals \(1\) with probability zero.
+By self-similarity,
+\[
+ \Pp(M_H(T)<1)
+ \le \Pp(M_H(T)\le1)
+ \le \Pp\bigl(M_H(2^{-1/(1+H)}T)<1\bigr).
+\]
+The time rescaling leaves the logarithmic rate unchanged, proving
+Theorem~\ref{thm:asym} for the weak unit wall as stated.
+For this integrated case the Lamperti rate identity is also
+given explicitly in \cite[eq. (8) and the discussion following
+it]{AK}, using \cite[Theorem 1]{M2008}.
+
+\appendix
+\section{A time-domain proof for one complementary pair}
+
+We give a second argument for \(H=1/4,3/4\), based on a local
+gap in time covariances. For strict comparisons by Markov-chain
+methods in discrete time see \cite[Theorem 2.7]{AMZ}. The stationary processes \(X=U_{2,1/4}\) and
+\(Y=U_{2,3/4}\) have continuous paths. For a process \(V\), put
+\(p_V(S)=\Pp(V(t)\le0\text{ for all }t\in[0,S])\).
+
+For \(\tau\ge0\), set \(x=e^{-\tau}\).
+Direct integration of the fBM covariance, with
+\(\Var I_H(1)=1/(2+2H)\), gives
+\begin{equation}\label{eq:cov}
+ r_H(\tau)=\frac{1+H}{1+2H}(x^H+x^{-H})
+   +\frac{x^{-(1+H)}\bigl((1-x)^{2+2H}-1\bigr)-x^{1+H}}
+          {2(1+2H)}
+\end{equation}
+for \(U_{2,H}\), as in \cite[Lemma 2]{M2008}, \cite[\S 2]{AK}.
+For \(\tau>0\) use \(a=\sqrt{x}=2z/(1+z^2)\),
+\(b=\sqrt{1-x}=(1-z^2)/(1+z^2)\), \(0<z<1\).
+Substitution in \eqref{eq:cov} gives
+\begin{align*}
+ &30x^{7/4}\bigl(r_{3/4}(\tau)-r_{1/4}(\tau)\bigr)\\
+ &\quad=21(a^5+a^2)-25(a^4+a^3)
+       +6(b^7-1-a^7)-10a(b^5-1-a^5)\\
+ &\quad=\frac{4z^4(1-z)^4(1+z)^2
+                (5+28z+26z^2+4z^3-3z^4)}{(1+z^2)^7}>0 .
+\end{align*}
+The covariances are even, and the difference has a positive
+minimum \(g_0\) on some compact interval about lag 1.
+
+Here are the bounds on \(X\) needed for a continuous-time
+comparison. The raw Lamperti process \(Z_H(u)=e^{-Hu}B_H(e^u)\)
+for \(H<1/2\) has covariance
+\[
+ \tfrac12 e^{-H\abs{\tau}}+
+ \tfrac12\sum_{m\ge1}(-1)^{m+1}\binom{2H}{m}e^{-(m-H)\abs{\tau}}.
+\]
+The coefficients in the sum are positive and add to one, by
+the binomial series. This covariance is at most
+\(e^{-H\abs{\tau}}\), and its first term gives a spectral
+density lower bound of the form \(c/(1+\xi^2)\).
+A change of variables gives
+\[
+ U_{2,H}(u)=\sqrt{2+2H}\int_0^\infty e^{-(1+H)v} Z_H(u-v)\,dv .
+\]
+Thus the density of \(X\) is bounded
+below by \(c/(1+\xi^2)^2\) and its covariance by
+\(C e^{-\abs{\tau}/4}\). The latter follows by using
+\(\abs{\tau-v+w}\ge\abs{\tau}-v-w\) in the filtered
+covariance. The paths of \(X\) are continuously differentiable,
+with stationary derivative of finite second moment, so
+\(\Ee\abs{X(t)-X(u)}^2\le C\abs{t-u}^2\).
+
+Choose a smooth bump \(h\), with \(0\le h\le1\), \(h(0)=1\),
+supported on \([-d,d]\). For fixed \(L>4\), let
+\(N=\lfloor S/L\rfloor\), and place paired translates \(h_i\)
+at \(1+kL,2+kL\) for \(0\le k<N\). Choose \(d\) small
+enough that the supports are disjoint and within \([0,S]\),
+and that paired cross lags lie within the gap interval.
+For any finite sum of point masses \(\mu\), the density
+lower bound and Cauchy--Schwarz in Fourier variables give
+\[
+ \abs{\langle\mu,g\rangle}^2
+    \le C\Var\Bigl(\int X\,d\mu\Bigr)
+            \bigl(\|g\|_2^2+2\|g'\|_2^2+\|g''\|_2^2\bigr).
+\]
+For \(g=\sum_i b_i h_i\), the parenthesis is a constant times
+\(\sum_i b_i^2\), by disjoint support. Dualizing in \(b\)
+allows a fixed \(\sigma>0\) independent of \(N\) such that
+the kernel \(r_{1/4}(t-u)-\sigma^2\sum_i h_i(t)h_i(u)\)
+is positive semidefinite. Its centered Gaussian process
+\(Z\) has continuous paths by the increment bound of \(X\)
+and Gaussian fourth moments. Adding \(\sigma\sum_i \xi_i h_i\)
+with independent standard normals \(\xi_i\), independent of
+\(Z\), recovers \(X\) in law as a continuous process.
+
+Now correlate the two coefficients in each pair by a fixed
+\(0<\eta<1\), keeping pairs independent. Denote the new
+process by \(W\). This preserves marginal variances and
+raises covariances only within the paired cross lags, by
+at most \(\sigma^2\eta\). Choose \(\sigma^2\eta<g_0\).
+Slepian's inequality \cite{Slepian}, on finite grids and
+then by continuity, yields \(p_Y(S)\ge p_W(S)\).
+
+Conditioned on \(Z\), survival requires \(Z\le0\) off the open
+bump supports and requires each coefficient to be at most
+\(A_i=\inf_{h_i(t)>0}[-Z(t)/(\sigma h_i(t))]\).
+These thresholds are measurable by continuity on each open
+support; a value of \(-\infty\) gives zero conditional
+probability. Conditional survival for \(X\) multiplies the
+two independent normal CDFs in each pair, and for \(W\)
+it uses the bivariate CDF with correlation \(\eta\).
+The latter is always at least the independent product
+and is at least \(1+\delta_M\) times that product on
+\([-M,M]^2\), for some \(\delta_M>0\). This follows from
+the positive derivative of the bivariate CDF in its
+correlation parameter and compactness. To see the derivative
+identity, differentiate the density in the correlation parameter
+and integrate its mixed space derivative over two half-lines.
+
+We need a linear number of such bounded pairs \emph{under
+survival}. Put \(k_0=\lceil N/4\rceil\).
+Survival with at least \(k_0\) thresholds below \(-M\)
+forces at least \(k_0\) independent coefficients below
+\(-M\), an event of probability at most
+\(2^{2N}e^{-k_0M^2/2}\).
+If at least \(k_0\) thresholds exceed \(M\), their \(Z\)
+values at the bump centers are all below \(-\sigma M\).
+The variance of the sum over any specified \(k_0\)
+centers is at most \(K_0k_0\), by covariance subtraction
+and the summable covariance bound for \(X\) at separated
+centers. The Gaussian tail and a union bound give an
+upper bound \(2^{2N}e^{-k_0\sigma^2M^2/(2K_0)}\),
+also for the joint event with survival.
+
+The denominator satisfies \(p_X(S)\ge p_X(1)^{\lceil S\rceil}\)
+by Slepian's inequality with independent adjacent time
+blocks (the time covariances are nonnegative).
+Here \(p_X(1)>0\): regress on \(X(0)\), whose covariance
+with \(X(t)\) is positive with a positive minimum on
+\([0,1]\); conditioned on the residual, a finite scalar
+threshold ensures survival. Taking \(M\) large and fixed
+makes both joint tail bounds \(o(p_X(S))\), since
+\(S<L(N+1)\). Except on these tails, at least \(N/2\)
+pairs have both thresholds in \([-M,M]\). Integrating
+the conditional comparison yields
+\[
+ p_Y(S)\ge p_W(S)
+      \ge (1+\delta_M)^{N/2}(1-o(1))p_X(S).
+\]
+At each finite horizon the zero-wall weak and strict
+events agree in probability: the same scalar regression
+works for both processes, since their covariances are
+strictly positive at finite lags by the integrated fBM
+covariance. A touch on survival requires the independent
+normal to equal a single residual-measurable threshold.
+The stationary rates exist by supermultiplicativity for both
+processes and differ by at least \(\log(1+\delta_M)/(2L)>0\).
+The rate identity and unit-wall sandwich in Section~\ref{sec:spectral}
+give the asserted
+strict inequality at \(1/4,3/4\) by this second route.
+
+\begin{thebibliography}{99}
+
+\bibitem{AK}
+F.~Aurzada and M.~Kilian,
+\emph{Asymptotics of the persistence exponent of integrated fractional
+Brownian motion and fractionally integrated Brownian motion},
+Theory Probab. Appl. \textbf{67} (2022), no.~1, 77--88;
+\href{https://doi.org/10.1137/S0040585X97T990769}{doi:10.1137/S0040585X97T990769},
+\href{https://arxiv.org/abs/2007.01254v2}{arXiv:2007.01254v2}.
+
+\bibitem{AMZ}
+F.~Aurzada, S.~Mukherjee, and O.~Zeitouni,
+\emph{Persistence exponents in Markov chains},
+Ann. Inst. Henri Poincar\'e Probab. Stat. \textbf{57} (2021),
+no.~3, 1411--1441;
+\href{https://doi.org/10.1214/20-AIHP1114}{doi:10.1214/20-AIHP1114}.
+
+\bibitem{FFM}
+N.~D.~Feldheim, O.~N.~Feldheim, and S.~Mukherjee,
+\emph{Persistence and ball exponents for Gaussian stationary processes},
+Comm. Pure Appl. Math. \textbf{78} (2025), no.~10, 1949--2000;
+\href{https://doi.org/10.1002/cpa.22255}{doi:10.1002/cpa.22255},
+\href{https://arxiv.org/abs/2112.04820v3}{arXiv:2112.04820v3}.
+
+\bibitem{M2008}
+G.~Molchan,
+\emph{Unilateral small deviations of processes related to the
+fractional Brownian motion},
+Stochastic Process. Appl. \textbf{118} (2008), no.~11, 2085--2097;
+\href{https://doi.org/10.1016/j.spa.2007.12.001}{doi:10.1016/j.spa.2007.12.001}.
+
+\bibitem{M2018}
+G.~Molchan,
+\emph{Integrated fractional Brownian motion: persistence probabilities
+and their estimates},
+\href{https://arxiv.org/abs/1806.04949}{arXiv:1806.04949} (2018).
+
+\bibitem{M2026}
+G.~Molchan,
+\emph{Persistence probabilities for fractionally integrated fractional
+Brownian noise},
+\href{https://arxiv.org/abs/2509.10265v12}{arXiv:2509.10265v12} (2026).
+
+\bibitem{MK}
+G.~Molchan and A.~Khokhlov,
+\emph{Small values of the maximum for the integral of fractional
+Brownian motion},
+J. Stat. Phys. \textbf{114} (2004), nos.~3--4, 923--946;
+\href{https://doi.org/10.1023/B:JOSS.0000012512.18060.a5}
+  {doi:10.1023/B:JOSS.0000012512.18060.a5},
+\href{https://arxiv.org/abs/math/0212281}{arXiv:math/0212281}.
+
+\bibitem{MKnum}
+G.~Molchan and A.~Khokhlov,
+\emph{Unilateral small deviations for the integral of fractional
+Brownian motion},
+\href{https://arxiv.org/abs/math/0310413}{arXiv:math/0310413} (2003).
+
+\bibitem{Slepian}
+D.~Slepian,
+\emph{The one-sided barrier problem for Gaussian noise},
+Bell System Tech. J. \textbf{41} (1962), no.~2, 463--501;
+\href{https://doi.org/10.1002/j.1538-7305.1962.tb02419.x}
+  {doi:10.1002/j.1538-7305.1962.tb02419.x}.
+
+\end{thebibliography}
+
+\end{document}
