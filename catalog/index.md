@@ -73,6 +73,7 @@
 
 #### Geometry
 
+- [The sharp capillary Blaschke–Santaló inequality for acute contact angles](../mathematics/geometry/capillary-santalo-all-acute/) · December 20, 2026
 - [Sharp high-index Steklov isodiametric asymptotics for planar convex domains](../mathematics/geometry/sharp-high-index-steklov-isodiametric-asymptotics/) · December 19, 2026
 - [Two thresholds for fractional Sobolev distance on the Virasoro–Bott circle group](../mathematics/geometry/virasoro-bott-fractional-distance-two-thresholds/) · December 17, 2026
 - [The Semidisk Maximizes Peak Heat Flux on Convex Planar Domains](../mathematics/geometry/semidisk-sharp-peak-heat-flux/) · December 17, 2026
