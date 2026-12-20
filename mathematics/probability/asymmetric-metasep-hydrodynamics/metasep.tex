@@ -1,0 +1,531 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb}
+\usepackage[letterpaper,margin=1.18in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\TT}{\mathbb{T}}
+\newcommand{\DD}{\mathbb{D}}
+\newcommand{\HH}{\mathcal{H}}
+\title[Hydrodynamics of asymmetric maximal-entropy exclusion]
+  {Finite-density hydrodynamics of asymmetric maximal-entropy exclusion}
+\author{Felix Dongting Fei}
+\date{December 20, 2026}
+\subjclass[2020]{60K35, 82C22, 35Q35}
+\keywords{Maximal-entropy exclusion, hydrodynamic limit, Doob transform, directional current}
+\hypersetup{pdftitle={Finite-density hydrodynamics of asymmetric maximal-entropy exclusion},
+  pdfauthor={Felix Dongting Fei}}
+\begin{document}
+\raggedbottom
+
+\begin{abstract}
+We prove a finite-filling hydrodynamic limit for maximal-entropy exclusion
+on the ring with two fixed directional jump coefficients, including the
+totally asymmetric case. For every admissible initial profile, the empirical
+density is governed by a scalar holomorphic transport equation. We identify
+the two limiting directional rate measures and the associated jump counts,
+and show that their densities are bounded at each positive time. For a
+smooth half-filled initial profile, the right-only dynamics generates a second
+Fourier mode that is absent at all times in the symmetric dynamics. Thus the
+two evolutions cannot be identified by translations of the circle, even
+with a change of clock.
+\end{abstract}
+
+\maketitle
+
+\section{The centering question and the limit}
+
+Offret~\cite[Section~1.2, item~1]{Offret} asks whether, at fixed positive filling,
+the density evolution of the maximal-entropy totally asymmetric simple
+exclusion process (METASEP) agrees, after centering, with that of the
+maximal-entropy simple symmetric exclusion process (MESSEP).
+The symmetric finite-density law is already proved in
+\cite[Theorem~4.1]{Offret}. We show that the proposed agreement fails and
+identify the limiting density and directional rates for the biased process.
+This comparison concerns the Doob-transformed lattice walks, not
+ordinary TASEP or SSEP or the fixed-particle dilute limit.
+
+Let $\TT=\mathbb{R}/\mathbb{Z}$, let $L\geq3$, and take $1\leq N<L$.
+A configuration $\eta$ is an $N$-element subset of the discrete ring.
+For its ordered representatives $0\leq k_1<\cdots<k_N<L$, put
+\[
+ h(\eta)=\prod_{i<j}\sin\!\left(\frac{\pi(k_j-k_i)}{L}\right),
+ \qquad S_L=\frac{\sin(\pi N/L)}{\sin(\pi/L)}.
+\]
+Fix $p,q\geq0$ with $p+q>0$. A move of a particle from $k$ to $k+1$
+modulo $L$ into an empty site has rate $p\,h(\eta')/h(\eta)$, where
+$\eta'$ is the new configuration, and a move to $k-1$ has rate
+$q\,h(\eta')/h(\eta)$. Write $r_{k,\pm}(\eta)$ for these rates, with
+value zero if the site is unoccupied or the move is blocked.
+Let $\eta(s)$ be the chain in microscopic continuous time. We observe
+the empirical density and departure rate measures in accelerated time:
+\[
+ \mu_L(t)=\frac{1}{L}\sum_{k\in\eta(Lt)}\delta_{k/L},
+ \qquad
+ \sigma_L^\pm(t)=\frac{1}{L}\sum_{k=0}^{L-1}
+                 r_{k,\pm}(\eta(Lt))\delta_{k/L}.
+\]
+For a density $\rho$ on $\TT$, write
+$m_n=\int_{\TT}\ee^{-2\pi\ii nx}\rho(x)\dd x$.
+The circular Hilbert transform $\HH$ has multiplier
+$-\ii\operatorname{sgn}(n)$ on $\ee^{2\pi\ii nx}$, including zero
+multiplier at $n=0$.
+
+\begin{theorem}\label{thm:limit}
+Suppose $N/L\to\alpha\in(0,1)$ and $\mu_L(0)$ converges weakly
+in probability to $\rho_0(x)\dd x$. The limiting profile may be random
+on the same probability space. Necessarily $0\leq \rho_0\leq1$ almost
+everywhere and $\int_{\TT}\rho_0\dd x=\alpha$.
+
+There is a weakly continuous density evolution $\rho(t,x)\dd x$ with
+$0\leq\rho(t,\cdot)\leq1$ almost everywhere and mass $\alpha$.
+The measures $\mu_L$ converge to it in probability, uniformly on
+bounded time intervals against each continuous test function.
+It is uniquely characterized by the analytic transform
+\[
+ A=\pi\alpha,\qquad
+ P(t,z)=A+2\pi\sum_{n\geq1}m_n(t)z^n,\qquad
+ V(P)=2\pi\ii\bigl(p\ee^{-\ii P}-q\ee^{\ii P}\bigr).
+\]
+For $z\in\DD$, this transform satisfies
+\begin{equation}\label{eq:transport}
+ \partial_tP+zV(P)\,\partial_zP=0
+\end{equation}
+with the transform of $\rho_0$ as initial data.
+
+The $\sigma_L^\pm$ converge in the same sense to weakly continuous
+positive measures $\sigma^\pm$, with masses
+$p\sin A/\pi$ and $q\sin A/\pi$, respectively. For every $t>0$ these
+measures have densities
+\begin{equation}\label{eq:directional}
+  j_+(t,x)=\frac{p}{\pi}\sin(\pi\rho(t,x))\ee^{\pi\HH\rho(t,x)},\qquad
+  j_-(t,x)=\frac{q}{\pi}\sin(\pi\rho(t,x))\ee^{-\pi\HH\rho(t,x)}.
+\end{equation}
+The sum $j_++j_-$ has a spatial $L^\infty$ bound locally integrable
+down to $t=0$. At time zero the limits are specified as measures,
+without an assertion of absolute continuity. The net current is
+\begin{equation}\label{eq:current}
+ J_{p,q}[\rho]=j_+-j_-=
+ \frac{\sin(\pi\rho)}{\pi}
+ \bigl(p\ee^{\pi\HH\rho}-q\ee^{-\pi\HH\rho}\bigr),
+ \qquad \partial_t\rho+\partial_x J_{p,q}[\rho]=0
+\end{equation}
+in distributions, with initial profile $\rho_0$. For a continuous
+spatial test $\varphi$, the sum that assigns weight
+$L^{-2}\varphi(k/L)$ to each directional jump departing from $k$
+up to time $Lt$ converges uniformly on bounded time intervals in
+probability to $\int_0^t\langle \varphi,\sigma^\pm(s)\rangle\dd s$.
+\end{theorem}
+
+\section{Finite determinant identity and the clock}
+
+Let $\theta=2\pi/L$, $\chi=\ee^{\ii\theta}$, and $A_L=\pi(N+1)/L$.
+Write $A_\pm$ for the backward adjacency operators, each summing
+over unweighted allowed moves in the indicated direction.
+For any $N$ distinct momenta $b_i$ modulo $L$ in
+$\mathbb{Z}+(N-1)/2$, the determinant
+$D_{\mathbf b}(\eta)=\det[\ee^{\ii\theta b_i k_j}]_{i,j=1}^{N}$
+is an eigenfunction of $A_\pm$ with eigenvalue
+$\sum_i\ee^{\pm\ii\theta b_i}$.
+Indeed, summing the single-coordinate shifts of each monomial in the
+determinant expansion multiplies it by that sum. A collision gives
+equal or proportional columns and contributes zero. At an allowed
+seam move, shifting the coordinate to its representative multiplies
+its column by $(-1)^{N-1}$, since
+$\ee^{\ii\theta b_i L}=(-1)^{N-1}$ for each $i$. Sorting the
+representatives contributes the same sign from $N-1$ transpositions,
+so the determinant gives exactly the value at the sorted configuration.
+This verifies both directions with no restriction on the parity of $N$.
+
+For $b_i=i-1-(N-1)/2$, the Vandermonde identity gives
+$D_{\mathbf b}=(2\ii)^{N(N-1)/2}h$ and both adjacency eigenvalues are
+$S_L$. Thus the generator is
+\begin{equation}\label{eq:generator}
+ G_L f=p\{h^{-1}A_+(hf)-S_Lf\}
+       +q\{h^{-1}A_-(hf)-S_Lf\}.
+\end{equation}
+In particular, the total right and left rates in every configuration
+are $pS_L$ and $qS_L$.
+
+The normalized right-only embedded kernel is $h^{-1}A_+h/S_L$, where
+$h$ denotes multiplication. This is the directed graph walk of
+Guilhot, Lecouvey, and Tarrago~\cite[Sections~2.1--2.2 and 4.1]{GLT},
+and the METASEP in \cite[Section~1.2]{Offret}. The one-sided continuous-time
+rates with $p=1$ also appear in Popkov and Sch\"utz~\cite[(6)]{PS}
+and in Johnston's bead model~\cite[Theorem~1.11]{Johnston}.
+For both directional coefficients, the same microscopic generator
+is given by Johnston and Shiatis~\cite[Section~8.1]{JS}; their
+Theorem~3.3 gives direction-tagged jump statistics at stationarity.
+Shiatis~\cite[Section~1.1]{Shiatis} discusses the exact change of measure
+relating right-only noncolliding dynamics to ordinary exclusion.
+For $p=q=1/2$, the embedded kernel is
+$h^{-1}(A_++A_-)h/(2S_L)$, which is Offret's MESSEP
+\cite[Definition~2.1 and (2.4)]{Offret}; more generally,
+$p=q=w/2$ gives the symmetric continuous-time rate convention
+in \cite[(4), (16)]{ZDS}.
+
+Since the total rate is constant, the clock is an independent Poisson
+process of rate $(p+q)S_L$ applied to the embedded chain. For $p+q=1$,
+the jump count at microscopic time $Lt$ has mean
+$LtS_L\sim L^2 t\sin A/\pi$. One jump changes the integral of a
+Lipschitz test against the empirical measure by at most
+$\operatorname{Lip}(\varphi)/L^2$. The maximal martingale bound for
+the Poisson process therefore gives a uniform $O_{\mathbb P}(L^{-1})$
+error on bounded time windows when replacing its count by the integer
+part of its mean. Replacing the latter by $\lfloor L^2t\sin A/\pi\rfloor$
+adds $o(1)$. Continuous tests follow by uniform approximation.
+Thus the deterministic-step clock $L^2 s$ of Offret corresponds to
+$t=\pi s/\sin A$ here. With angle $\vartheta=2\pi x$ and probability
+density $f(s,\vartheta)=\rho(\pi s/\sin A,\vartheta/(2\pi))/(2\pi\alpha)$,
+the symmetric specialization of \eqref{eq:current} agrees with
+\cite[(4.53)]{Offret}, using the Fourier convention above; its
+holomorphic version agrees with \cite[(4.54)]{Offret}.
+
+For $|z|<1$ let $F_\eta(z)=\prod_{k\in\eta}(1-z\ee^{-\ii\theta k})$.
+Multiplying $D_{\mathbf b}$ for the consecutive ground-state momenta
+by $F_\eta$ multiplies each determinant column by its corresponding
+factor. Expanding by multilinearity in the rows reduces by one the
+momentum of each selected row. A selection other than the first $j$
+consecutive rows has a reduced row coinciding with the unreduced row
+immediately below its momentum, so gives zero. Reducing the $j$
+smallest momenta removes $j-(N+1)/2$ and inserts $-(N+1)/2$.
+The coefficient is $(-z)^j$ with no additional sign because the new
+momenta are still in increasing order. With $G_{\pm,L}$ denoting the
+two respective summands of \eqref{eq:generator}, this gives the exact
+identities
+\begin{equation}\label{eq:det}
+ \begin{aligned}
+ G_{+,L}F_\eta(z)&=p\ee^{-\ii A_L}
+                  \bigl(F_\eta(z)-F_\eta(\chi z)\bigr),\\
+ G_{-,L}F_\eta(z)&=q\ee^{\ii A_L}
+                  \bigl(F_\eta(z)-F_\eta(\chi^{-1}z)\bigr).
+ \end{aligned}
+\end{equation}
+The determinant calculation here uses only the elementary
+single-column case of the finite Schur spectral structure.
+
+\section{Convergence of the analytic density transform}
+
+Use the analytic logarithm normalized to zero at $z=0$, given by the
+sum of the logarithms of the factors of $F_\eta$. Let
+$U_L(t,z)=L^{-1}\log F_{\eta(Lt)}(z)$, put $\alpha_L=N/L$,
+and let $m_{n,L}$ be the $n$th Fourier coefficient of $\mu_L$.
+Then
+\begin{equation}\label{eq:transforms}
+ U_L=-\sum_{n\geq1}\frac{m_{n,L}z^n}{n},\qquad
+ P_L=\pi\alpha_L-2\pi z\partial_zU_L
+     =\pi\alpha_L+2\pi\sum_{n\geq1}m_{n,L}z^n.
+\end{equation}
+Fix $0<r<1$. A single move changes $\log F_\eta$ by $O_r(L^{-1})$,
+uniformly in the configuration and in $|z|\leq r$, by differentiating
+the logarithm of its affected factor along a lattice step.
+Writing $d=\Delta\log F_\eta$, expanding $\ee^d-1=d+O_r(d^2)$,
+and using the total rate $O(L)$ gives
+\begin{equation}\label{eq:logdrift}
+ L G_L U_L=G_L\log F_\eta=\frac{G_LF_\eta}{F_\eta}+O_r(L^{-1}).
+\end{equation}
+The accelerated martingale for $U_L$ has jumps $O_r(L^{-2})$, and
+for each $z$ its expected predictable squared variation up to
+accelerated time $T$ is at most $C_r TL^{-2}$, summed over the real
+and imaginary parts.
+
+The bound $|m_{n,L}|\leq1$ in \eqref{eq:transforms} gives uniform
+analytic derivative bounds on compact disks. In particular,
+\begin{equation}\label{eq:ratio}
+ \begin{aligned}
+  \frac{F_\eta(\chi^{\pm1}z)}{F_\eta(z)}
+      &=\exp\{L[U_L(\chi^{\pm1}z)-U_L(z)]\}\\
+      &=\exp\{\pm2\pi\ii z\partial_z U_L+O_r(L^{-1})\}.
+ \end{aligned}
+\end{equation}
+Using \eqref{eq:det}, \eqref{eq:logdrift}, and \eqref{eq:ratio},
+with $A_L=\pi\alpha_L+\pi/L$, gives the semimartingale equation
+\begin{equation}\label{eq:semimart}
+ \begin{aligned}
+ U_L(t,z)&=U_L(0,z)+\int_0^t[C_L-B(P_L(s,z))]\dd s
+                     +M_L(t,z)+R_L(t,z),\\
+ B(P)&=p\ee^{-\ii P}+q\ee^{\ii P},\qquad
+ C_L=p\ee^{-\ii\pi\alpha_L}+q\ee^{\ii\pi\alpha_L},\\
+ \sup_{0\leq s\leq T,\ |z|\leq r}|R_L(s,z)|&\leq C_r T/L.
+ \end{aligned}
+\end{equation}
+For a fixed Taylor coefficient $[z^n]$, apply the Cauchy integral
+on $|z|=r$ to the martingale in \eqref{eq:semimart}.
+The supremum in time of its absolute value is bounded by the
+integral of the pointwise absolute suprema, multiplied by $r^{-n}$.
+Jensen's inequality and Doob's maximal inequality thus bound the
+expected squared supremum of that coefficient by $C_{r,n,T}L^{-2}$.
+
+In the limit, the drift of $m_n=-n[z^n]U$ is $n[z^n]B(P)$.
+Its dependence on $m_n$ is exactly $2\pi nB'(A)m_n$; the rest is a
+polynomial in $m_1,\ldots,m_{n-1}$. The resulting triangular system
+is solved recursively by linear ordinary differential equations.
+The same induction, with Gr\"onwall's inequality in the finite
+coefficient equations, yields convergence in probability uniformly
+on bounded time intervals. The initial coefficients converge by
+hypothesis, coefficient martingales and remainders vanish, and
+$\alpha_L\to\alpha$. The finite polynomials are uniformly Lipschitz
+on the bounded coefficient sets that occur here, and the limiting
+coefficients inherit $|m_n|\leq1$. This gives convergence against
+trigonometric polynomials and then against every continuous test
+by the mass bound and uniform approximation.
+
+At any time the empirical measure paired with a nonnegative
+continuous test is bounded by the same pairing for the full grid.
+The grid measures converge to Lebesgue measure. Taking this comparison
+and positivity first on rational times and a countable dense set of
+nonnegative tests, then using continuity of the limiting coefficients,
+gives a weakly continuous limit bounded between zero and Lebesgue
+measure at every time. In particular it is a density satisfying the
+cap in the theorem, with mass $\alpha$. The argument works with random
+initial limits, since each finite limiting coefficient is a measurable
+function of the initial coefficients. Conversely, any measurable
+$\rho_0$ with that cap and mass can be realized: the successive
+differences of the cumulative floors
+$\lfloor L\int_0^{k/L}\rho_0(x)\dd x\rfloor$ give occupations on the
+grid. This gives $\lfloor\alpha L\rfloor$ occupied sites, and
+changing $o(L)$ occupations accommodates any prescribed sequence
+$N/L\to\alpha$ without changing the weak limit.
+
+The bounded coefficients give convergence of the series on compact
+disks, uniformly in time. The coefficient limits in
+\eqref{eq:semimart} give $\partial_tU=B(A)-B(P)$ and then
+\[
+ \partial_tP=2\pi z\partial_z B(P)=-zV(P)\partial_zP.
+\]
+This proves the density claim and uniqueness in the stated
+analytic-transform class, not uniqueness for an unspecified notion
+of weak solution.
+
+\section{Directional rate measures and the boundary current}
+
+For a right jump at $k$, the relative change of $F_\eta(z)$ is
+$(1-\chi^{-1})z\ee^{-\ii\theta k}/(1-z\ee^{-\ii\theta k})$, and for
+a left jump the same formula uses $1-\chi$. Consequently,
+\begin{equation}\label{eq:rate}
+ L(1-\chi^{\mp1})\int_{\TT}
+       \frac{z\ee^{-2\pi\ii x}}{1-z\ee^{-2\pi\ii x}}\dd\sigma_L^\pm(t,x)
+ =\frac{G_{\pm,L}F_\eta(z)}{F_\eta(z)} .
+\end{equation}
+Each left prefactor converges to the corresponding sign of
+$2\pi\ii$. The right sides converge to
+$p(\ee^{-\ii A}-\ee^{-\ii P})$ and
+$q(\ee^{\ii A}-\ee^{\ii P})$, respectively.
+Indeed, coefficient convergence for $P_L$ and the uniform bound
+on its coefficient tails give convergence on compact disks,
+uniformly in time in probability, and then
+\eqref{eq:det} and \eqref{eq:ratio} apply. Cauchy integration in
+\eqref{eq:rate} gives uniform-in-time convergence of the Fourier
+coefficients of the rate measures. Their exact masses
+$pS_L/L$ and $qS_L/L$ allow continuous tests by uniform approximation.
+The limiting measures are weakly continuous and positive;
+again these facts can first be obtained on rational times and a
+countable dense family of tests.
+
+Use the total mass as the constant coefficient of each Herglotz
+transform, and twice the positive-frequency coefficients for the
+nonconstant part. For the two limiting rate measures the transforms
+are
+\begin{equation}\label{eq:herglotz}
+ S_+(t,z)=\frac{\ii p}{\pi}\bigl(\ee^{-\ii P(t,z)}-\cos A\bigr),
+ \qquad
+ S_-(t,z)=-\frac{\ii q}{\pi}\bigl(\ee^{\ii P(t,z)}-\cos A\bigr).
+\end{equation}
+Their real parts are nonnegative Poisson extensions, and
+$\operatorname{Re}(S_++S_-)=\operatorname{Re}V(P)/(2\pi^2)$.
+
+It remains to identify the trace for $t>0$, including initial
+profiles with packed intervals or voids. As the analytic transform
+of a density between zero and one of mass $\alpha$,
+$P$ satisfies $0<\operatorname{Re}P<\pi$ in $\DD$ by the Poisson
+representation. Therefore $\operatorname{Re}V(P)>0$.
+For fixed $(t,z)$ with $z\in\DD$, solve
+$Z'(s)=Z(s)V(P(s,Z(s)))$ backwards from $Z(t)=z$.
+The modulus does not increase backwards, so the trajectory stays
+in $|Z|\leq|z|<1$. Time continuity and the uniform bounds on the
+analytic functions and their derivatives on that disk give existence
+through time zero. Along the trajectory, \eqref{eq:transport} makes
+$P(s,Z(s))$ constant. Thus
+\begin{equation}\label{eq:char}
+ \zeta=Z(0)=z\exp[-tV(P(t,z))],\qquad
+ V(P(t,z))=V(P(0,\zeta)).
+\end{equation}
+Define the positive quantities
+\[
+ a=2\pi(p+q)\sin A,\qquad A_t(z)=\operatorname{Re}V(P(t,z)).
+\]
+The positive harmonic function $\operatorname{Re}V(P(0,\cdot))$
+has value $a$ at the origin. Harnack's inequality at $\zeta$ and the bound
+$|\zeta|\leq\exp(-tA_t(z))$ give
+\[
+ A_t(z)\leq a\,\frac{1+|\zeta|}{1-|\zeta|}
+      \leq a\coth(tA_t(z)/2)\leq a+\frac{2a}{tA_t(z)}.
+\]
+Consequently,
+\begin{equation}\label{eq:harnack}
+ \sup_{|z|<1}\operatorname{Re}V(P(t,z))
+ \leq \frac{a+\sqrt{a^2+8a/t}}{2}\leq a+\sqrt{2a/t}.
+\end{equation}
+
+Pair the bounded Poisson extensions from \eqref{eq:herglotz} with
+a nonnegative continuous test and take the radial approximate-identity
+limit. This shows domination of the sum of the limiting rate
+measures, and hence of each, by
+$(a+\sqrt{2a/t})/(2\pi^2)$ times Lebesgue measure.
+By the $L^2$ Fourier and Poisson boundary theorem, the radial trace of
+$P$ is $\pi\rho+\ii\pi\HH\rho$ almost everywhere on $\TT$.
+Taking real parts in \eqref{eq:herglotz} now gives \eqref{eq:directional}.
+These densities can be chosen jointly measurable from their radial
+limits, and \eqref{eq:harnack} is integrable down to time zero.
+This reasoning does not assert that the initial rate measures
+have no singular part.
+
+For a smooth periodic test $\varphi$, the drift of the accelerated
+empirical density has the discrete gradients
+$L(\varphi(x+L^{-1})-\varphi(x))$ and
+$L(\varphi(x-L^{-1})-\varphi(x))$ paired with $\sigma_L^+$ and
+$\sigma_L^-$, respectively. The accelerated density martingale has
+maximal $L^2$ norm $O(L^{-1})$: its jumps are $O(L^{-2})$ and the
+total accelerated rate is $O(L^2)$. The gradients converge uniformly,
+the rate measures converge weakly uniformly in time, and their
+masses are bounded. Passing to the limit yields
+\eqref{eq:current} with its asserted time-zero trace.
+
+For the integrated directional jump counts, the compensator of the
+weighted sum in Theorem~\ref{thm:limit} is
+$\int_0^t\langle\varphi,\sigma_L^\pm(s)\rangle\dd s$.
+Its centered sum has maximal $L^2$ norm $O(L^{-1})$ by the same
+bounded-jump calculation. This proves the count convergence.
+Time-dependent smooth tests follow by uniform approximation in time,
+and moving a left-jump observation from its departure site to the
+adjacent bond label gives the same limit by uniform continuity.
+These are spatially weak limits, not claims of pointwise occupancy
+or individual bond-current convergence.
+
+\section{A counterexample to centering and reclocking}
+
+\begin{corollary}\label{cor:nocenter}
+The maximal-entropy totally asymmetric and symmetric density evolutions
+need not agree under any translations of the circle, even if their clocks
+are allowed to differ.
+\end{corollary}
+
+\begin{proof}
+Take $\alpha=1/2$ and the common initial profile
+$\rho_0(x)=1/2+\varepsilon\cos(2\pi x)$ with
+$0<\varepsilon<1/2$. Then $P_0=\pi/2+Ez$ with $E=\pi\varepsilon$.
+Compare $p=q=1/2$ with $p=1,q=0$. Their total rate coefficients agree,
+so the same deterministic step clock is available.
+
+In either model, $m_2'=2[z^2]B(P)$ by \eqref{eq:semimart}.
+For the symmetric model $B(P)=\cos P$. Since the constant term of
+$P$ is $\pi/2$, the quadratic contribution from $[z]P$ vanishes.
+Thus $m_2'=-4\pi m_2$ with $m_2(0)=0$, so $m_2$ is identically zero.
+For the right-only model $B(P)=\ee^{-\ii P}$ and
+$[z^2]\ee^{-\ii(\pi/2+Ez)}=\ii E^2/2$ at time zero.
+Consequently $m_2'(0)=\ii E^2\ne0$ in the $Lt$ clock
+(and is multiplied by $\pi$ in the $L^2s$ step clock at half filling).
+The right-only second Fourier mode is nonzero at all sufficiently small
+positive times. A translation cannot change its modulus, and the
+symmetric second mode remains zero at every clock value.
+\end{proof}
+
+This discrepancy is nonlinear. In the equal-clock normalization
+$p+q=1$, the difference between the net current and its symmetric
+value at the same profile is
+\[
+  \frac{p-q}{\pi}\sin(\pi\rho)\cosh(\pi\HH\rho).
+\]
+At the initial profile in the proof, this term has second cosine
+coefficient $-(p-q)E^2/(2\pi)$, which a constant multiple of $\rho_0$
+does not have. The modal argument needs only the density transform,
+not the positive-time current trace.
+
+\section{Relation to earlier results and finite check}
+
+The directed microscopic process, free-fermion spectrum, and linear
+ballistic relaxation are established in the earlier literature
+\cite{GLT,Johnston,PS}. In particular \cite[Section~ IV, (45)]{PS} already
+identifies the stationary linear drift phase. The
+finite-density statements here are instead about the nonlinear
+evolution from arbitrary admissible initial profiles on the ring.
+The large-particle discussion of \cite[Section~2.6]{GLT} concerns an
+approximation by free unitary motion, with a proved small-relative-size
+regime; it is not a finite-filling biased transient theorem.
+Ben-Hamou and Tarrago~\cite{BHT} develop cutoff results for a wider
+family of kernels on the same graph.
+
+Zahra, Dubail, and Sch\"utz~\cite[Section~3.1, (33)--(38)]{ZDS} propose the
+exponential directional splitting in the symmetric model, and their
+symmetric finite and block results are developed further
+in~\cite{ZDSBlock}. The directional statement here concerns actual
+nonstationary jump-rate measures, their positive-time boundary
+densities, and the law of large numbers for jump counts.
+The symmetric density law itself is prior by~\cite{Offret}.
+No assertion here concerns ordinary ASEP, weak-noise scaling, or an
+infinite-line hydrodynamic limit at fixed filling.
+
+The companion \texttt{cyclotomic-check.js} checks \eqref{eq:det}
+by exact arithmetic in $\mathbb{Z}[\zeta]/(\Phi_{2L})$ with
+$\zeta=\ee^{\ii\pi/L}$. It tests every configuration for
+$3\leq L\leq10$, every $1\leq N<L$, both directions and every
+elementary coefficient, using $(2\ii)^{N(N-1)/2}h$ so that
+no numerical divisions are needed. The totals are 2,024
+configurations, 22,368 equalities and 1,020 allowed seam moves.
+The proof does not use extrapolation from these checks.
+
+\begin{thebibliography}{10}
+
+\bibitem{BHT}
+A.~Ben-Hamou and P.~Tarrago,
+\emph{Universality of cutoff for independent random walks on the circle conditioned not to intersect},
+\href{https://arxiv.org/abs/2512.24307}{arXiv:2512.24307}, 2025.
+
+\bibitem{GLT}
+J.~Guilhot, C.~Lecouvey, and P.~Tarrago,
+\emph{Quantum cohomology of the Grassmannian and unitary Dyson Brownian motion},
+\href{https://arxiv.org/abs/2211.12836}{arXiv:2211.12836v2}, 2023.
+
+\bibitem{Johnston}
+S.~G.~G.~Johnston,
+\emph{Continuous Kasteleyn theory for the bead model},
+J. Eur. Math. Soc. (published online 2025),
+\href{https://doi.org/10.4171/JEMS/1728}{doi:10.4171/JEMS/1728}.
+
+\bibitem{JS}
+S.~G.~G.~Johnston and R.~Shiatis,
+\emph{The integrable snake model},
+\href{https://arxiv.org/abs/2501.15483}{arXiv:2501.15483v5}, 2026.
+
+\bibitem{Offret}
+Y.~Offret,
+\emph{From maximal entropy exclusion process to unitary Dyson Brownian motion and free unitary hydrodynamics},
+\href{https://arxiv.org/abs/2603.03910}{arXiv:2603.03910v1}, 2026.
+
+\bibitem{PS}
+V.~Popkov and G.~M.~Sch\"utz,
+\emph{Transition probabilities and dynamic structure factor in the ASEP conditioned on strong flux},
+\href{https://arxiv.org/abs/1011.3913}{arXiv:1011.3913}, 2010.
+
+\bibitem{Shiatis}
+R.~Shiatis,
+\emph{Exclusion vs noncolliding dynamics in Markov processes},
+\href{https://arxiv.org/abs/2610.00741}{arXiv:2610.00741v2}, 2026.
+
+\bibitem{ZDS}
+A.~Zahra, J.~Dubail, and G.~M.~Sch\"utz,
+\emph{Emergent hydrodynamics in an exclusion process with long-range interactions},
+SciPost Phys. \textbf{20} (2026), 141,
+\href{https://doi.org/10.21468/SciPostPhys.20.5.141}{doi:10.21468/SciPostPhys.20.5.141}.
+
+\bibitem{ZDSBlock}
+A.~Zahra, J.~Dubail, and G.~M.~Sch\"utz,
+\emph{Exact results for the symmetric Dyson exclusion process},
+\href{https://arxiv.org/abs/2607.28807}{arXiv:2607.28807}, 2026.
+
+\end{thebibliography}
+
+\end{document}
