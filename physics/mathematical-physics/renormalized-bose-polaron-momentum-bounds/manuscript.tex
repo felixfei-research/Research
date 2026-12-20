@@ -1,0 +1,615 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Ground-state momentum bounds for the renormalized Bose polaron},
+  pdfauthor={Felix Dongting Fei},pdfsubject={Mathematical physics},pdfkeywords={Bose polaron, ground states, ultraviolet renormalization, total momentum}}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}
+\DeclareMathOperator{\dG}{d\Gamma}
+\DeclareMathOperator{\ess}{ess}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\vp}{\varphi}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\ip}[2]{\left\langle #1,#2\right\rangle}
+
+\title[Ground-state momentum bounds for the Bose polaron]
+{Ground-state momentum bounds for the renormalized Bose polaron}
+\author{Felix Dongting Fei}
+\date{20 December 2026 (manuscript date)}
+\subjclass[2020]{81V73, 81Q10, 47A10}
+\keywords{Bose polaron, ground states, ultraviolet renormalization, total momentum}
+
+\begin{document}
+
+\begin{abstract}
+We study the bottom eigenvalue of the three-dimensional massless
+Bogoliubov--Fr\"ohlich Hamiltonian in a fixed total-momentum fiber, with its
+ultraviolet cutoff removed. For every nonzero coupling, this eigenvalue
+exists on a momentum ball strictly larger than the ball of radius equal to
+the bare impurity mass times the speed of sound. It is absent outside a
+finite momentum ball. The lower bound uses an odd Weyl displacement of
+the zero-momentum phonon cloud. For the upper bound, the leading
+ultraviolet contribution to the phonon momentum is even and cancels in
+symmetric shells; the remaining signed momentum of a putative ground state
+is too small to support arbitrarily large total momentum. These results
+do not determine whether there is a single transition or whether its
+endpoint carries an eigenvalue.
+\end{abstract}
+
+\maketitle
+
+\section{Model and result}
+
+We use the normalization of Hinrichs and Lampart~\cite{HL},
+with impurity mass one. Let $c,\xi>0$ and let $g\in\RR\setminus\{0\}$.
+On $\FF=\Gamma_s(L^2(\RR^3))$ put $P_f=\dG(k)$ and $N=\dG(1)$, and set
+\[
+ \omega(k)=\sqrt{c^2|k|^2+\xi^2|k|^4},\qquad
+ v(k)=g\,\frac{|k|}{\sqrt{\omega(k)}},\qquad
+ v_\Lambda=v\mathbf 1_{\{|k|<\Lambda\}} .
+\]
+Here $c$ is the speed of sound. The Segal field is
+$\vp(f)=a^\dagger(f)+a(f)$. We may take $g>0$ by a Fock-number phase
+change. For $\kappa\geq0$ and $\Lambda<\infty$ write
+\begin{equation}\label{eq:ham}
+ H_{\kappa,\Lambda}(P)
+  =\tfrac12(P-P_f)^2+\dG(\omega+\kappa)+\vp(v_\Lambda)-\Sigma_\Lambda .
+\end{equation}
+The $P$- and $\kappa$-independent counterterm $\Sigma_\Lambda$ is the sum
+in \cite[Eq.~(21)]{HL}. We use the norm-resolvent limit
+$H_{\kappa,\infty}(P)$ of \cite[Theorem~5]{HL}, and write
+$H(P)=H_{0,\infty}(P)$, $E_{\kappa,\Lambda}(P)=\inf\sigma(H_{\kappa,\Lambda}(P))$,
+and $E(P)=\inf\sigma(H(P))$. In particular, neither regulator in
+\eqref{eq:ham} is present in the asserted result.
+
+The massless spectral bottom is also the bottom of the essential
+spectrum \cite[Section~1]{HL}. The issue is a Fock eigenvector at this
+edge, not an isolated eigenvalue below a gap.
+Hinrichs and Lampart proved existence for $|P|<c$ and asked whether the
+critical radius is finite and whether there is a single transition
+\cite[Theorems~2 and~8, and Remark~3]{HL}.
+
+\begin{theorem}\label{thm:bounds}
+Let
+\[
+ \mathcal S=\{P\in\RR^3:E(P)\text{ is an eigenvalue of }H(P)\}.
+\]
+There are $d=d(g,c,\xi)\in(0,1/4]$ and
+$\overline p=\overline p(g,c,\xi)<\infty$ such that
+\[
+ \{P:|P|<c/(1-d)\}\ \subseteq\ \mathcal S\
+        \subseteq\ \{P:|P|\leq\overline p\}.
+\]
+In particular, $p_*=\sup_{P\in\mathcal S}|P|$ satisfies $c<p_*<\infty$.
+\end{theorem}
+
+The comparison with $c$ is a comparison of \emph{total momentum} with
+the bare acoustic momentum (the impurity mass is one). It is not a claim
+about the actual impurity speed or about an energy gap. The result is
+different from the large-momentum exclusion for the optical Fr\"ohlich
+model~\cite{Schmidt}: in that model the phonon dispersion is constant
+and the continuum threshold is a fixed energy above $E(0)$.
+
+\section{Energy bounds and exhaustion by the regulators}
+
+We use the following results of~\cite{HL}: convergence of the energy
+bottoms as $\Lambda\to\infty$ at fixed $\kappa$ and then as
+$\kappa\downarrow0$ (Lemma~9), the finite-cutoff massive HVZ theorem
+(Proposition~10, based on~\cite{Moller}), the global minimum at zero and
+the estimate
+\begin{equation}\label{eq:HLslope}
+ E_{\kappa,\Lambda}(P-k)-E_{\kappa,\Lambda}(P)\geq-|P|\,|k|
+\end{equation}
+(Lemma~11), and the operator-domain identity
+$H_{\kappa,\infty}(P)=H(P)+\kappa N$ for $\kappa>0$ (Lemma~6).
+In particular, the finite-cutoff massive fiber at $P=0$ has a ground
+state (Corollary~12). Rotations preserve the energies.
+
+The massless energy satisfies the global acoustic bound
+\begin{equation}\label{eq:acoustic}
+ |E(P)-E(Q)|\leq c|P-Q|.
+\end{equation}
+Indeed, at $\kappa>0$ and finite $\Lambda$, HVZ gives
+\[
+ E_{\kappa,\Lambda}(P)
+ \leq E_{\kappa,\Lambda}(Q)
+           +n\big(\omega((P-Q)/n)+\kappa\big)
+\]
+for every $n\geq1$. Take the cutoff limits at fixed $n$, then let
+$n\to\infty$, and reverse $P,Q$. We will also use the locally uniform
+version of the ordered energy convergence, proved from uniform
+Lipschitz bounds in the next section.
+
+\section{The inner momentum bound}
+
+\subsection{A strict variational improvement}
+
+For the moment take $0<\kappa\leq1$ and $\Lambda>2$. Write
+$E_0=E_{\kappa,\Lambda}(0)$ and choose a normalized ground vector
+$\psi_0$ of the zero fiber with definite parity under momentum
+inversion. In particular, $\langle P_f\rangle_{\psi_0}=0$.
+Choose a fixed nonzero nonnegative smooth radial function $\chi$
+supported in $S=\{k:1<|k|<2\}$. For $P=p e$, where $|e|=1$ and $p\geq0$,
+let $f(k)=-(e\cdot k)\chi(k)v(k)$ and $A_j=\vp(k_j f)$.
+
+Conjugation by $W(tf)=\exp(t(a^\dagger(f)-a(f)))$ shifts $a_k$ to
+$a_k+tf(k)$ and $P_f$ to $P_f+tA$; the term
+$t^2\int k|f(k)|^2\,{\rm d}k$ vanishes. The conjugation is valid on the
+finite-cutoff form domain: $f$, $k_j f$, and $(\omega+\kappa)^{1/2}f$
+are supported in a bounded annulus whose number operator is bounded
+by a multiple of $\dG(\omega+\kappa)$. The free phonon linear field
+is odd under inversion, $A_j$ is even, and $P_f$ is odd. Also
+$\langle v_\Lambda,f\rangle=0$. Consequently the expectation of
+$H_{\kappa,\Lambda}(P)$ in $W(tf)\psi_0$, minus $E_0+p^2/2$, is exactly
+\begin{align}
+ -tp B_{\kappa,\Lambda}+t^2 C_{\kappa,\Lambda},\quad
+ B_{\kappa,\Lambda}&=\ip{\psi_0}{\vp((e\cdot k)f)\psi_0},\label{eq:weyl}\\
+ C_{\kappa,\Lambda}&=\tfrac12\sum_j\norm{A_j\psi_0}^2+
+                 \int(\omega+\kappa)|f|^2\,{\rm d}k . \notag
+\end{align}
+
+The finite-cutoff pull-through formula~\cite[Eq.~(40)]{HL} at zero
+momentum is $a_k\psi_0=-v(k)R_0(k)\psi_0$ on $S$, where
+\[
+ R_0(k)=\big(H_{\kappa,\Lambda}(-k)-E_0+\omega(k)+\kappa\big)^{-1}.
+\]
+Positivity and Jensen's inequality give
+\[
+ \ip{\psi_0}{R_0(k)\psi_0}
+       \geq \big(\omega(k)+\kappa+|k|^2/2\big)^{-1}.
+\]
+Here the expectation of the kinetic difference is $|k|^2/2$ by
+inversion symmetry. In particular
+\[
+ B_{\kappa,\Lambda}\ \geq\
+ b:=2\int_S
+ \frac{(e\cdot k)^2\chi(k)|v(k)|^2}{\omega(k)+1+|k|^2/2}\,{\rm d}k>0 .
+\]
+Also $\norm{R_0(k)}\leq(\omega(k)+\kappa)^{-1}$ by the global minimum
+at zero. Define $M=\int_S |v|^2/\omega^2$. The same estimate
+bounds $\langle\dG(\mathbf 1_S)\rangle_{\psi_0}$ by $M$, hence
+$\norm{A_j\psi_0}\leq2\norm{k_j f}_2\sqrt{M+1}$.
+It follows that $C_{\kappa,\Lambda}\leq C_0$, where
+\[
+ C_0=2(M+1)\int_S |k|^2|f|^2\,{\rm d}k+
+                 \int_S(\omega+1)|f|^2\,{\rm d}k .
+\]
+The constants $b,C_0$ are independent of $e$ by radial integration.
+Choose $t=pb/(2C_0)$ in \eqref{eq:weyl} and put
+$d=\min\{1/4,b^2/(4C_0)\}>0$. We obtain
+\begin{equation}\label{eq:strictparabola}
+       0\leq E_{\kappa,\Lambda}(P)-E_0\leq(\tfrac12-d)|P|^2 .
+\end{equation}
+
+\subsection{Acoustic slack and a massive eigenvector}
+
+For $p\in\RR$ define $U(p)=E_{\kappa,\Lambda}(p e)-E_0$ and
+$F(p)=p^2/2-U(p)$. The variational principle shows that $F$ is even
+and convex. Equation \eqref{eq:strictparabola} gives
+$dp^2\leq F(p)\leq p^2/2$ and $F(0)=0$.
+At $p>0$ a subgradient $a$ of $F$ satisfies $a\geq dp$ by testing its
+supporting line at zero. Testing at $a$ against the upper parabola
+gives $(a-p)^2\leq2U(p)$. Thus both one-sided slopes of $U$
+lie between $-\sqrt{1-2d}\,p$ and $(1-d)p$. Since
+$\sqrt{1-2d}\leq1-d$, for $p,q\geq0$ we have
+\begin{equation}\label{eq:localslope}
+                 |U(p)-U(q)|\leq(1-d)\max(p,q)|p-q|.
+\end{equation}
+This bound is uniform in $\kappa,\Lambda$ and extends to vector
+momenta by radiality. Finite nets on compact momentum sets upgrade the
+pointwise energy convergence in Section~2 to uniform convergence there,
+first at fixed $\kappa$ as $\Lambda\to\infty$, and then as
+$\kappa\downarrow0$. Equations \eqref{eq:strictparabola} and
+\eqref{eq:localslope} pass to these limits.
+
+Fix $P$ with $p=|P|<c/(1-d)$ and choose $r_0>0$ with
+$L:=(1-d)(p+r_0)<c$. Put
+\[
+ D_{\kappa,\Lambda}(k)=E_{\kappa,\Lambda}(P-k)
+                    -E_{\kappa,\Lambda}(P)+\omega(k)+\kappa .
+\]
+For $|k|\leq r_0$, \eqref{eq:localslope} gives the lower bound
+$\kappa+(c-L)|k|$. For $|k|\geq R$, with fixed
+$R>\max(r_0,2p/\xi,1)$, \eqref{eq:HLslope} gives
+$\kappa+\xi|k|^2/2$. On $r_0\leq|k|\leq R$ the massless lower bound
+from \eqref{eq:acoustic} is
+$m_0=\min_{r_0\leq |k|\leq R}(\omega(k)-c|k|)>0$.
+Uniform energy convergence gives
+$D_{\kappa,\Lambda}(k)\geq\kappa+m_0/2$ on that annulus for
+all sufficiently small fixed $\kappa>0$ and sufficiently large
+$\Lambda$ depending on $\kappa$.
+
+The massive HVZ infimum over any number of phonons equals its
+one-phonon infimum. In fact HVZ itself gives
+$E_{\kappa,\Lambda}(Q)\leq E_{\kappa,\Lambda}(Q-k)+\omega(k)+\kappa$;
+iterating this for every phonon but the first bounds each multiphonon
+expression below by a one-phonon expression. The reverse inclusion is
+immediate. Our lower bounds for $D_{\kappa,\Lambda}$ therefore put
+the massive essential edge at least $\kappa$ above
+$E_{\kappa,\Lambda}(P)$. Let $\psi_{\kappa,\Lambda}$ be a normalized
+ground state at these regulators.
+
+\subsection{Compactness and the massless eigenvector}
+
+For this vector the finite-cutoff pull-through again applies:
+$a_k\psi_{\kappa,\Lambda}=-v_\Lambda(k)\mathcal A_k^{-1}\psi_{\kappa,\Lambda}$,
+where
+\[
+       \mathcal A_k=H_{\kappa,\Lambda}(P-k)
+                        -E_{\kappa,\Lambda}(P)+\omega(k)+\kappa .
+\]
+The proof is the same distributional commutator as
+\cite[Eq.~(41)]{HL}, tested on a common finite-cutoff core and inverted
+using the denominator just proved. The annihilator norm is bounded
+uniformly in the regulators by an $L^2({\rm d}k)$ envelope of order
+$|k|^{-1/2}$ at zero and $|k|^{-2}$ at infinity.
+
+For translation estimates on an annulus, put $Q=P-k$ and
+$X=H_{\kappa,\Lambda}(Q)-E_{\kappa,\Lambda}(0)+1$. Comparing the forms
+at $Q\pm e$ with the global minimum gives
+$-X\leq e\cdot(Q-P_f)\leq X$ for every unit $e$.
+On a fixed enlarged annulus the uniform lower bound for $\mathcal A_k$
+implies $X\leq C\mathcal A_k$, because the two operators differ by a
+uniformly bounded scalar. The exact form difference is
+\[
+ \mathcal A_{k+h}-\mathcal A_k
+   =-h\cdot(Q-P_f)+|h|^2/2+\omega(k+h)-\omega(k).
+\]
+Consequently $(1-C|h|)\mathcal A_k\leq\mathcal A_{k+h}
+\leq(1+C|h|)\mathcal A_k$ on the common form domain for small $h$.
+Inverting these inequalities gives a uniform Lipschitz estimate
+on $\mathcal A_{k+h}^{-1}-\mathcal A_k^{-1}$ on the annulus.
+The cutoff is outside the annulus for all sufficiently large $\Lambda$,
+so $v_\Lambda=v$ is smooth there. This yields uniform annular
+translation continuity of $a_k\psi_{\kappa,\Lambda}$, without a
+bare kinetic norm at large cutoff.
+
+The envelope and annular estimates give $L^2({\rm d}k;\FF)$ momentum
+tightness and translation continuity of the annihilator, and a uniform
+bound on $\langle N\rangle$. In sector $n\geq1$ the annihilator is
+$\sqrt n\,\psi^{(n)}(k,\cdot)$. By symmetry and telescoping translations
+the Kolmogorov--Riesz criterion applies in each fixed sector, and
+$\langle N\rangle$ controls the high sectors. Thus the vectors are
+Fock-precompact along the cutoff sequences. At fixed sufficiently
+small $\kappa$, a strongly convergent large-$\Lambda$ subsequence
+gives a normalized eigenvector $\psi_\kappa$ of $H_{\kappa,\infty}(P)$
+at its bottom by norm-resolvent and energy convergence. Sectorwise
+convergence and Fatou pass the integral tightness and translation
+estimates to $\psi_\kappa$, with the same uniformity, giving Fock
+precompactness as $\kappa\downarrow0$. Finally,
+\[
+ 0\leq\ip{\psi_\kappa}{(H(P)-E(P))\psi_\kappa}
+    \leq E_{\kappa,\infty}(P)-E(P)\longrightarrow0
+\]
+by \cite[Lemmas~6 and~9]{HL}. Closed-form lower semicontinuity on a
+strongly convergent subsequence gives a normalized eigenvector of $H(P)$.
+This establishes the inner inclusion in Theorem~\ref{thm:bounds}.
+
+\section{Ultraviolet control of signed phonon momentum}
+
+\subsection{Dressing and recovery in the ultraviolet domain}
+
+We now use only the massless family. Let
+$F_P=\tfrac12(P-P_f)^2+\dG(\omega)$ and $X_P=F_P+\mu$ with fixed
+$\mu\geq1$ sufficiently large.
+The interior-boundary-condition representation
+\cite[Eqs.~(13)--(21) and Theorem~5]{HL}, with the notation below,
+is
+\begin{align}
+ H_{0,\Lambda}(P)&=(1-\widetilde G_{P,\Lambda})^*
+      (X_P+T_{P,\Lambda})(1-\widetilde G_{P,\Lambda})
+        +S_{P,\Lambda}-\mu,\label{eq:IBC}\\
+ G_{P,\Lambda}&=-X_P^{-1}a^\dagger(v_\Lambda),\qquad
+ \widetilde G_{P,\Lambda}=-(X_P+T_{P,\Lambda})^{-1}a^\dagger(v_\Lambda).
+ \notag
+\end{align}
+Both $T,S$ preserve number, and the dressings raise it once.
+The symbol $S$ in \eqref{eq:IBC} denotes the sum of the second
+counterterm remainder and the bounded remainder.
+At $\Lambda=\infty$ the operator domain is
+$(1-\widetilde G_{P,\infty})^{-1}\DD(X_P)$.
+
+For any $0<\epsilon<1/4$ we use the uniform estimates
+\begin{gather}
+ \norm{T_{P,\Lambda}X_P^{-1/2}}\leq C,\qquad
+ \norm{S_{P,\Lambda}X_P^{-\epsilon}}+
+ \norm{X_P^\epsilon\widetilde G_{P,\Lambda}}\leq C_\epsilon,
+ \label{eq:IBCest}\\
+ X_P+T_{P,\Lambda}\geq X_P/2,\qquad
+ \norm{\widetilde G_{P,\Lambda}},\ \norm{G_{P,\Lambda}}\leq 1/2. \notag
+\end{gather}
+The estimates for the first line are the unfibered bounds
+of \cite[Lemmas~3--6]{Lampart}, transferred by the total-momentum
+direct integral. The normalization there agrees on setting
+$M=1$, the coherence length to $\sqrt2\,\xi/c$, and the coupling
+to $(2\pi)^{3/2}g/\sqrt\xi$. To pass from almost every fiber to every
+fiber, first work at finite cutoff. The diagonal and exchange
+kernels for $T$ depend continuously on $P$ on finite-sector,
+compact-momentum tests. Such tests can be taken in sectors with each
+momentum bounded by a common radius larger than the cutoff; the
+normal-form operator inverses preserve this support, and on it
+the same continuity holds for the expressions for $S$ and for the
+dressings. Thus the uniform full-space estimates hold at every
+finite-cutoff fiber. Fixed-fiber convergence in the proof of
+\cite[Theorem~5]{HL} then passes them to $\Lambda=\infty$.
+For the inverse and contraction statements use a sufficiently large
+$\mu$ and, for $3/4<\beta<1$,
+\begin{equation}\label{eq:Gfree}
+ \norm{a(v_\Lambda)(F_Q+\lambda)^{-1}}
+       \leq C_\beta\lambda^{\beta-1},\qquad
+       C_\beta\leq C\norm{v/\omega^\beta}_2,\quad \lambda\geq1 .
+\end{equation}
+Indeed Cauchy--Schwarz in the annihilated momentum and symmetrization
+give $\norm{a(v)\dG(\omega)^{-\beta}}\leq\norm{v/\omega^\beta}_2$,
+using $\sum\omega_j^{2\beta}\leq(\sum\omega_j)^{2\beta}$.
+Then use $F_Q\geq \dG(\omega)$. The integrability here holds also at
+zero in this massless model. The resolvent identity with $T$
+gives the corresponding small $\widetilde G$ norm.
+
+Symmetry of $T$ and \eqref{eq:IBCest} show that
+\begin{equation}\label{eq:dressdiff}
+ X_P^{1/2}(\widetilde G_{P,\Lambda}-G_{P,\Lambda})
+  =-[X_P^{1/2}(X_P+T_{P,\Lambda})^{-1}X_P^{1/2}]
+      (X_P^{-1/2}T_{P,\Lambda})G_{P,\Lambda}
+\end{equation}
+is bounded uniformly in $P,\Lambda$. It converges strongly at fixed
+$P$: the second factor converges on the free core by the weighted $T$
+bounds and on all vectors by uniform boundedness; the first is
+$(1+X_P^{-1/2}T_{P,\Lambda}X_P^{-1/2})^{-1}$ and converges strongly
+as well. Also $\norm{X_P^sG_{P,\Lambda}}\leq C$ for $s=1/8$, by
+the same estimate as \eqref{eq:Gfree} with $\beta=1-s$.
+
+For $\psi\in\DD(H(P))$, let
+$\phi=(1-\widetilde G_{P,\infty})\psi$ and take the recovery vectors
+$\psi_\Lambda=(1-\widetilde G_{P,\Lambda})^{-1}\phi$.
+They are in the finite-cutoff domain. In fact
+$\widetilde G_{P,\Lambda}$ maps into $\DD(X_P^{1/2})$ at finite
+cutoff by \eqref{eq:dressdiff} and $v_\Lambda/\sqrt\omega\in L^2$.
+The identity for $\psi_\Lambda$ then gives
+$a^\dagger(v_\Lambda)\psi_\Lambda\in\FF$ and
+$\widetilde G_{P,\Lambda}\psi_\Lambda\in\DD(X_P)$.
+The convergence estimates of~\cite[Theorem~5]{HL} in
+\eqref{eq:IBC}, with $\phi$ held fixed, give
+\begin{align}
+ &\psi_\Lambda\longrightarrow\psi,\qquad
+ H_{0,\Lambda}(P)\psi_\Lambda\longrightarrow H(P)\psi
+      &&\text{in }\FF,\label{eq:recover}\\
+ &w_\Lambda:=(1-G_{P,\Lambda})\psi_\Lambda
+          \longrightarrow w:=(1-G_{P,\infty})\psi
+      &&\text{in }\DD(X_P^{1/2}).\notag
+\end{align}
+For the second term of \eqref{eq:IBC} one uses its
+$\DD(X_P^\epsilon)$ estimate and the convergence of the dressings
+in that norm; the last line of \eqref{eq:recover} follows from
+$w_\Lambda=\phi+(\widetilde G-G)_{P,\Lambda}\psi_\Lambda$
+and \eqref{eq:dressdiff}.
+
+For a normalized atom at $E(P)$ write
+$B_\psi=\norm{X_P^{1/2}w}$ and
+$A_\psi=\norm{X_P^s\psi}+\norm{\psi}$, with $s=1/8$. Then
+\begin{equation}\label{eq:formsize}
+          B_\psi\leq C\sqrt{1+p},\qquad
+          A_\psi\leq C(1+p)^s,\quad p=|P|.
+\end{equation}
+To see this, the expectation of $S$ in \eqref{eq:IBC}
+is bounded in absolute value by
+$\tfrac14\norm{X_P^{1/2}\phi}^2+C$ using \eqref{eq:IBCest},
+$\psi=\phi+\widetilde G\psi$, and Young's inequality.
+Thus $\norm{X_P^{1/2}\phi}^2\leq4(E(P)+C)$.
+Combine \eqref{eq:acoustic}, \eqref{eq:dressdiff}, and interpolation
+between the norm and the free form norm of $w$, then add $G\psi$.
+
+\subsection{The even leading term and the signed limit}
+
+The free commutation identity, valid sectorwise also at
+$\Lambda=\infty$, is
+\begin{equation}\label{eq:freecomm}
+ (1-G_{P-k,\Lambda}(\mu+\omega(k)))a_k\psi
+       =a_k w-v_\Lambda(k)(F_{P-k}+\mu+\omega(k))^{-1}\psi .
+\end{equation}
+Here $w=(1-G_{P,\Lambda})\psi$ and
+$G_{Q,\Lambda}(\lambda)=-(F_Q+\lambda)^{-1}a^\dagger(v_\Lambda)$.
+It follows from commuting the free resolvent through $a_k$ and
+using $[a_k,a^\dagger(v_\Lambda)]=v_\Lambda(k)$.
+The contraction \eqref{eq:Gfree} identifies the right side with
+a Fock vector for almost every $k\ne0$ by the triangular recursion in
+particle number. In particular this does not assume
+$\psi\in\DD(N^{1/2})$. The last line of \eqref{eq:recover},
+\eqref{eq:freecomm}, and $\omega(k)\geq c|k|$ show
+$a_k\psi_\Lambda\to a_k\psi$ in $L^2$ on bounded annuli and in
+$L^2(|k|\,{\rm d}k;\FF)$ on bounded balls. The shifted free $G$
+converges in norm by \eqref{eq:Gfree} applied to the cutoff tail.
+
+For $r=|k|\geq1$ set $b(k)=\omega(k)+r^2/2$ and
+$Y_k=F_{P-k}+\mu+\omega(k)=X_P+b(k)-k\cdot(P-P_f)$.
+As free multipliers, $Y_k\geq\gamma(X_P+r^2)$ for some $\gamma>0$
+depending only on $\xi$: use
+$|P-P_f|^2\leq2|P-P_f-k|^2+2r^2$ and $\omega(k)\geq\xi r^2$.
+It follows for $0<s\leq1/2$ that
+\[
+ \norm{(Y_k^{-1}-b(k)^{-1})\psi}\leq C r^{-2-2s}\norm{X_P^s\psi}.
+\]
+Indeed $|P-P_f|\leq\sqrt{2X_P}$, and
+$(x+r\sqrt x)/(x+r^2)\leq C(x/r^2)^s$.
+With $s=1/8$, \eqref{eq:Gfree} and \eqref{eq:freecomm} therefore give
+\begin{gather*}
+ a_k\psi=y(k)+f_\Lambda(k)\psi+e(k),\qquad
+ f_\Lambda(k)=-v_\Lambda(k)/b(k),\\
+ \norm{y(k)}\leq2\norm{a_k w},\qquad
+ \norm{e(k)}\leq Cr^{-2-2s}A_\psi .
+\end{gather*}
+The $e$ bound includes the shifted inverse minus identity acting on
+the leading profile. Also
+$\int_{r\geq1}r^2\norm{y(k)}^2\,{\rm d}k\leq C B_\psi^2$.
+
+The integral of $k|f_\Lambda(k)|^2\norm{\psi}^2$ is zero on every
+symmetric shell by radiality. The other terms give, for $L>R\geq1$,
+\begin{equation}\label{eq:signedtail}
+ \left|\int_{R<|k|<L}k\norm{a_k\psi}^2\,{\rm d}k\right|
+  \leq C\left(\frac{B_\psi^2}{R}
+       +\frac{\norm{\psi}\,B_\psi}{\sqrt R}
+       +\frac{A_\psi^2}{R^{4s}}
+       +\frac{\norm{\psi}\,A_\psi}{R^{2s}}\right).
+\end{equation}
+For the $f_\Lambda y$ term use
+$\norm{f_\Lambda}_{L^2(r>R)}\norm{r y}_2\leq C R^{-1/2}B_\psi$.
+For the $f_\Lambda e$ term the radial integral is bounded by a
+multiple of $\int_R^\infty r^{-1-2s}\,{\rm d}r$; the remaining
+squares are directly integrable. Constants are uniform in $P,\Lambda$.
+
+For every ultraviolet-domain vector $\psi$ the symmetric radial limit
+\begin{equation}\label{eq:Pi}
+              \Pi(\psi)=\lim_{L\to\infty}
+                    \int_{|k|<L} k\norm{a_k\psi}^2\,{\rm d}k
+\end{equation}
+therefore exists. This is a signed momentum, not a claim that the
+integral is absolutely convergent or that $\psi\in\DD(P_f)$.
+For the graph recovery vectors in \eqref{eq:recover},
+\eqref{eq:signedtail} is uniform at each fixed $P$, since their
+$A,B$ and norms are bounded. The ball convergence following
+\eqref{eq:freecomm} and \eqref{eq:signedtail} show
+\begin{equation}\label{eq:momentumrecovery}
+             \ip{\psi_\Lambda}{P_f\psi_\Lambda}\longrightarrow\Pi(\psi).
+\end{equation}
+The finite-cutoff expectations here are ordinary absolutely
+convergent momentum integrals.
+
+\section{Exclusion at large total momentum}
+
+\subsection{Pull-through at an actual ultraviolet atom}
+
+Suppose $\psi$ is a normalized eigenvector at $E=E(P)$. We need
+\begin{equation}\label{eq:truepull}
+ a_k\psi=-v(k)\big(H(P-k)+\omega(k)-E\big)^{-1}\psi
+                  \qquad\text{for a.e. } k\ne0 .
+\end{equation}
+The inverse exists by \eqref{eq:acoustic} and $\omega(k)>c|k|$ for
+$k\ne0$. To justify the identity, use \eqref{eq:recover}, so
+$(H_{0,\Lambda}(P)-E)\psi_\Lambda\to0$ in $\FF$. On a compact momentum
+annulus with a scalar test $h(k)$, take a fixed finite-particle,
+compact-momentum free-core vector $\zeta$ and test with
+\[
+       \eta_{\Lambda,k}=(1-\widetilde G_{P-k,\Lambda})^{-1}\zeta .
+\]
+It is a graph recovery vector at $P-k$ with uniformly bounded graph
+norm on this annulus by \eqref{eq:IBC}--\eqref{eq:IBCest}.
+If $\zeta$ has sectors at most $m$, the Neumann expansion and
+number raising imply
+\[
+ \norm{(N+1)^{1/2}\eta_{\Lambda,k}}
+  \leq \norm{\zeta}\sum_{j\geq0}\sqrt{m+j+1}\,2^{-j}.
+\]
+
+At finite cutoff the creation commutator pairs
+$(H_{0,\Lambda}(P)-E)\psi_\Lambda$ with
+$\int a_k^\dagger\eta_{\Lambda,k}h(k)\,{\rm d}k$. To express it, write
+\[
+         B_{\Lambda,k}=H_{0,\Lambda}(P-k)+\omega(k)-E .
+\]
+The commutator gives the integral, with the same scalar test, of
+\[
+  \ip{B_{\Lambda,k}\eta_{\Lambda,k}}{a_k\psi_\Lambda}
+       +v_\Lambda(k)\ip{\eta_{\Lambda,k}}{\psi_\Lambda}.
+\]
+One may first project the test to finitely many Fock sectors, use
+the common free core there, and remove that projection at fixed
+$\Lambda$ in free graph norm. The number projection commutes with the free operator. At each finite
+cutoff, the field norm on a vector $\eta$ is bounded by
+$C_\Lambda\norm{X_{P-k}^{1/2}\eta}$, so the passage also holds in the
+fiber graph norm. The creation integral is bounded in norm by
+\[
+ \left(\int |h(k)|^2\norm{(N+1)^{1/2}\eta_{\Lambda,k}}^2\,
+                            {\rm d}k\right)^{1/2}
+\]
+by sector symmetrization. Hence the left side goes to zero.
+On the right, graph convergence of the tests and the local $L^2$
+convergence from \eqref{eq:freecomm} pass the identity to the
+renormalized fibers. A countable such $\zeta$-core, mapped by
+$(1-\widetilde G_{P-k,\infty})^{-1}$, is a graph core of each
+$H(P-k)$; the free graph norms are equivalent on bounded momentum
+sets. The resulting weak identity implies \eqref{eq:truepull}.
+In particular no approximating finite-cutoff eigenvectors at large
+$P$ are required.
+
+\subsection{The finite-radius estimate}
+
+Fix $R\geq1$ and let $p=|P|\geq 2R$. For $0<r=|k|\leq R$ write
+$q=|P-k|$ and $t=(P\cdot k)/(pr)$. Since
+\[
+ q-(p-r)=\frac{2pr(1-t)}{q+p-r},\qquad
+ (p+r)-q=\frac{2pr(1+t)}{p+r+q},
+\]
+we have $r-|q-p|\geq \frac23 r(1-|t|)$. By radiality and
+\eqref{eq:acoustic},
+\[
+ \omega(k)+E(P-k)-E(P)\geq\omega(k)-c\,|q-p|
+                 \geq C_R^{-1}\big(r(1-|t|)+r^3\big).
+\]
+Here $\min_{0<r\leq R}(\omega(r)-cr)/r^3>0$. Also
+$|v(k)|^2\leq (g^2/c)r$. Using \eqref{eq:truepull} and integrating
+in angle gives the uniform weighted infrared bound
+\begin{equation}\label{eq:IR}
+ \int_{|k|<R}|k|\norm{a_k\psi}^2\,{\rm d}k
+ \leq C_R\int_0^R r^2\,{\rm d}r\int_0^1\frac{{\rm d}u}{(u+r^2)^2}
+ \leq C_R'.
+\end{equation}
+It is a momentum bound, not a finite-number bound.
+
+For any unit $e$ the finite-cutoff form difference at $P+\delta e$
+is $\delta e\cdot(P-P_f)+\delta^2/2$. Apply it to the normalized
+Rayleigh quotients of the graph recovery vectors and pass to the
+limit by \eqref{eq:recover} and \eqref{eq:momentumrecovery}. This gives
+\[
+ E(P+\delta e)\leq E(P)+\delta e\cdot(P-\Pi(\psi))+\delta^2/2 .
+\]
+Using the acoustic lower bound for both signs of $\delta$ yields
+$|P-\Pi(\psi)|\leq c$, without any differentiability assumption.
+
+Combining \eqref{eq:formsize}, \eqref{eq:signedtail}, \eqref{eq:Pi},
+and \eqref{eq:IR}, a putative normalized atom for $p\geq2R$ satisfies
+\[
+ p-c\leq|\Pi(\psi)|\leq C_R'
+       +C\left(\frac{1+p}{R}+\sqrt{\frac{1+p}{R}}
+                +\frac{(1+p)^{2s}}{R^{4s}}
+                +\frac{(1+p)^s}{R^{2s}}\right).
+\]
+The constant $C$ is independent of $P$ and $R\geq1$. Fix
+$R>\max(1,4C)$. The right side is then bounded by $p/4+o(p)$ as
+$p\to\infty$, in contradiction with the left side for all sufficiently
+large $p$. This proves the outer inclusion in
+Theorem~\ref{thm:bounds} and the finiteness asked for in
+\cite[Remark~3]{HL}. The argument does not classify the atomic set
+between the two bounds.
+
+\begin{thebibliography}{9}
+
+\bibitem{HL}
+B. Hinrichs and J. Lampart,
+\textit{A lower bound on the critical momentum of an impurity in a
+Bose--Einstein condensate},
+C. R. Math. Acad. Sci. Paris \textbf{362} (2024), 1399--1411.
+\href{https://doi.org/10.5802/crmath.652}{doi:10.5802/crmath.652}.
+
+\bibitem{Lampart}
+J. Lampart,
+\textit{The renormalised Bogoliubov--Fr\"ohlich Hamiltonian},
+J. Math. Phys. \textbf{61} (2020), 101902.
+\href{https://doi.org/10.1063/5.0014217}{doi:10.1063/5.0014217}.
+
+\bibitem{Moller}
+J. S. M{\o}ller,
+\textit{The translation invariant massive Nelson model: I.
+The bottom of the spectrum},
+Ann. Henri Poincar\'e \textbf{6} (2005), 1091--1135.
+\href{https://doi.org/10.1007/s00023-005-0234-8}{doi:10.1007/s00023-005-0234-8}.
+
+\bibitem{Schmidt}
+T. Schmidt,
+\textit{The Fr\"ohlich polaron at large total momentum in $d=3$},
+\href{https://arxiv.org/abs/2610.16081}{arXiv:2610.16081} (2026).
+
+\end{thebibliography}
+\end{document}
