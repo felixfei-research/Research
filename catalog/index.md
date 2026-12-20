@@ -85,6 +85,7 @@
 
 #### Partial differential equations
 
+- [Nonexistence for the Born–Infeld equation with two point charges and a bounded background](../mathematics/partial-differential-equations/born-infeld-bounded-background/) · December 20, 2026
 - [A Minkowski-measurable Jordan drum with no second Weyl coefficient](../mathematics/analysis/minkowski-measurable-jordan-drum-no-second-weyl-coefficient/) · December 17, 2026
 - [Circumradius and Dirichlet eigenfunctions for the largest-Hessian operator](../mathematics/analysis/truncated-laplacian-circumradius-dirichlet/) · December 17, 2026
 - [Critical-regularity BGK waves for the periodic Vlasov–Poisson equation](../mathematics/partial-differential-equations/critical-regularity-bgk-waves/) · December 17, 2026

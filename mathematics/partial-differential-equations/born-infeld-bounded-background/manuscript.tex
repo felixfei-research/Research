@@ -1,0 +1,370 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,textwidth=6in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\hypersetup{pdftitle={Nonexistence for the Born--Infeld equation with two point charges and a bounded background},pdfauthor={Felix Dongting Fei},pdfsubject={Nonlinear elliptic equations and Lorentzian mean curvature}}
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\Haus}{\mathcal H}
+\newcommand{\M}{\mathcal M}
+\newcommand{\dif}{\mathrm d}
+\newcommand{\diver}{\operatorname{div}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\allowdisplaybreaks[2]
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title[Born--Infeld nonexistence with two point charges]{Nonexistence for the Born--Infeld equation\\ with two point charges and a bounded background}
+\author{Felix Dongting Fei}
+\date{December 20, 2026}
+\subjclass[2020]{35J62, 35R06, 53B30}
+\keywords{Born--Infeld equation, point charges, light segment, prescribed mean curvature, concentration}
+
+\begin{document}
+\begin{abstract}
+Byeon, Ikoma, Malchiodi and Mari asked whether the electrostatic Born--Infeld minimizer is a weak solution for finitely many point charges plus a density in \(L^q\), \(q>m-1\). For every spatial dimension \(m\geq3\), a counterexample uses two opposite point charges and a bounded, compactly supported density. It has zero Dirichlet data on a ball and also works in the decaying whole-space energy class. At the critical charge the minimizer is a weak solution with one interior light segment. Above it, the minimizer is unchanged and no weak solution exists in the stated class. In dimension three this disproves the proposed \(3+1\)-dimensional extension of Maniscalco and Mari's theorem even in flat spacetime. For this family, mollifying the actual source produces explicit arclength defects in displacement and tilt, with no endpoint atoms.
+\end{abstract}
+\maketitle
+
+\section{The mixed-source problem}
+We use the sign convention of \cite{BIMM}. With \(m\) denoting the spatial dimension, let
+\[
+ H(p)=1-\sqrt{1-|p|^2}\quad (|p|\leq1),\qquad
+ I_\rho(v)=\int H(\nabla v)\,\dif x-\la\rho,v\ra .
+\]
+For a weakly spacelike function \(v\), that is, \(|\nabla v|\leq1\) almost everywhere, write
+\[
+ w_v=(1-|\nabla v|^2)^{-1/2},\qquad D_v=w_v\nabla v .
+\]
+A weak solution in the sense of \cite[Proposition~3.17]{BIMM} has \(w_v\in L^1_{\rm loc}\) and satisfies
+\begin{equation}
+ -\diver D_v=\rho,\qquad
+ \int D_v\cdot\nabla\eta\,\dif x=\la\rho,\eta\ra
+ \quad(\eta\in\Lip_c).
+ \label{eq:weak}
+\end{equation}
+On a ball the admissible functions are \(W^{1,\infty}\) functions with zero trace and weak gradient bounded by one. On \(\R^m\), \(m\geq3\), we take the standard decaying finite Dirichlet-energy class: the elements of \(\cD^{1,2}(\R^m)\) with a globally \(1\)-Lipschitz representative. Such representatives vanish at infinity. Otherwise a sequence of points escaping to infinity with absolute height bounded below would, by the Lipschitz bound, give disjoint balls carrying uniformly positive \(L^{2m/(m-2)}\) mass, contrary to the Sobolev embedding. A \emph{light segment} is a line segment on which the function is affine with slope of magnitude one.
+
+Bartnik and Simon's anti-peeling theorem shows that a light segment cannot terminate at an interior point where the whole source is bounded \cite[Theorem~3.2]{BS}. Byeon, Ikoma, Malchiodi and Mari (BIMM) constructed a compact interior light segment with a diffuse source in \(L^q\) for \(q<m-1\). They proved that adding a correctly oriented dipole to an already saturated segment preserves the minimizer while destroying the weak equation \cite[Theorems~1.7 and~1.9 and Corollary~1.10]{BIMM}. Their Question~3 asks whether a diffuse part in \(L^q\), \(q>m-1\), rules out this failure when the remaining source consists of finitely many point charges. That is distinct from their Conjecture~1 and Question~2 about sources which are entirely densities. De Filippis and Mingione answered those density-only questions, with a sharp Lorentz-scale result and a weak-endpoint example which still solves the equation \cite[Theorems~1.1 and~1.3--1.5 and Corollary~1.6]{DFM}.
+
+Our construction cancels the singular part of the classical divergence along the open segment and matches that cancellation to two conical endpoint profiles. The endpoint fluxes are finite and the remainder is bounded. The dipole argument of BIMM then applies to a genuine bounded background. These are prescribed sources, not prescribed interior heights. The result does not address pure point charges: compare the separated-charge results of Bonheure, Colasuonno and F\"oldes \cite{BCF}, Kiessling's correction \cite{Kiessling}, and \cite[Theorem~1.17]{BIMM}. For geometric constructions with specified heights or singular sets, see Pryce's two-dimensional examples \cite{Pryce}, Klyachin's strictly spacelike prescribed heights \cite[Theorem~1.2]{Klyachin}, and Gibbons's discussion of fixed potentials and fixed charges \cite[\S4]{Gibbons}. BIMM's bounded-curvature example in \cite[Remark~1.8]{BIMM} instead has a segment reaching the boundary and does not have spacelike boundary data.
+
+Write \(x=(x',z)\), \(x_\pm=\pm e_m\), and \(\Gamma=[x_-,x_+]\). We denote Euclidean arclength restricted to \(\Gamma\) by \(\Haus^1\!\restriction_\Gamma\).
+
+\begin{theorem}\label{thm:main}
+For every \(m\geq3\) there exist compactly supported \(U,f\) and \(Q=Q_m>0\), with \(U\) globally \(1\)-Lipschitz and \(f\in L^\infty(\R^m)\), such that the following hold.
+\begin{enumerate}
+\item \(U(0,z)=z\) for \(-1\leq z\leq1\), \(U\) is smooth off \(x_\pm\), and \(|\nabla U|<1\) off \(\Gamma\). In particular \(\Gamma\) is its unique maximal nontrivial light segment. The tilt \(w=w_U\) is locally integrable and \(D=D_U\) is integrable and compactly supported. In distributions,
+\begin{equation}
+ -\diver D=f\,\dif x+Q(\delta_{x_+}-\delta_{x_-}).
+ \label{eq:source}
+\end{equation}
+\item For every \(\lambda\geq0\), define
+\begin{equation}
+ \rho_\lambda=f\,\dif x+(Q+\lambda)(\delta_{x_+}-\delta_{x_-}).
+ \label{eq:family}
+\end{equation}
+The function \(U\) is the unique minimizer for \(\rho_\lambda\) on \(\R^m\) and on any ball containing the supports of \(U\) and \(\rho_\lambda\) in its interior. It is a weak solution for \(\lambda=0\); for \(\lambda>0\) there is no weak solution in the stated admissible class. At fixed \(f,x_\pm\), \(Q\) is the sharp onset of saturation of the \emph{positive} voltage: for the source \(f\,\dif x+b(\delta_{x_+}-\delta_{x_-})\), the minimizing voltage \(v(x_+)-v(x_-)\) is strictly less than \(2\) if \(b<Q\) and equals \(2\) if \(b\geq Q\).
+\item Fix \(\lambda\geq0\) and work on \(\R^m\). Mollify \(\rho_\lambda\) by any nonnegative smooth unit-mass kernels supported in \(B_{\varepsilon_j}(0)\), with \(\varepsilon_j\to0\). If \(u_j\) are the smooth minimizers for the mollified sources, \(w_j=w_{u_j}\), and \(D_j=D_{u_j}\), then along the full sequence, locally weak-\(*\) as Radon measures,
+\begin{equation}
+ \begin{aligned}
+  D_j\,\dif x&\ \longrightarrow\
+      D\,\dif x+\lambda e_m\,\Haus^1\!\restriction_\Gamma,\\
+  w_j\,\dif x&\ \longrightarrow\
+      w\,\dif x+\lambda\,\Haus^1\!\restriction_\Gamma .
+ \end{aligned}
+ \label{eq:limits}
+\end{equation}
+The singular tilt measure has no endpoint atoms.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{cor:questions}
+The answer to BIMM's Question~3 \cite[\S1.5]{BIMM} is negative for every spatial dimension \(m\geq3\). The proposed extension of Maniscalco and Mari's Theorem~1.6 to ambient dimension \(3+1\) \cite[question following Remark~1.8]{MM} fails already in Minkowski spacetime, with a constant measure-valued source map and zero boundary height.
+\end{corollary}
+
+\section{Axial cancellation}
+Set \(r=|x'|\), \(d=2m-2\), and
+\[
+ J_d=\int_0^1(1-s^d)^{-1/2}\,\dif s,\qquad \beta=(m-1)J_d^2 .
+\]
+Let \(y\) be the even solution of
+\[
+ y''+\beta y^{d-1}=0,\qquad y(0)=1,\qquad y'(0)=0.
+\]
+The first integral \((y')^2=\beta(1-y^d)/(m-1)\) shows that \(y\) decreases strictly on its positive right hump and first reaches zero at \(1\): the travel length is \(\sqrt{(m-1)/\beta}\,J_d=1\). By symmetry the other first zero is at \(-1\). Put \(k=-y'(1)=\sqrt{\beta/(m-1)}>0\). On \((-1,1)\) let
+\begin{equation}
+ a=\frac{y'}{2y},\qquad
+ \kappa=-2a'-4a^2=-\frac{y''}{y}=\beta y^{d-2}>0,\qquad
+ \frac{\kappa'}{\kappa}=4(m-2)a .
+ \label{eq:oscillator-identities}
+\end{equation}
+The function \(a\) is odd. Consider any axially symmetric chart
+\begin{equation}
+ u(r,z)=z+a(z)r^2+r^4 b(r^2,z),\qquad b\ \text{smooth}.
+ \label{eq:axial-chart}
+\end{equation}
+On compact subintervals of \((-1,1)\),
+\(1-|\nabla u|^2=r^2(\kappa+O(r^2))\), with smooth remainder in \(r^2,z\). The chart is strictly spacelike off the axis on a sufficiently thin tube. Its axial and transverse radial displacement components are
+\[
+ (D_u)_z=\frac{\kappa^{-1/2}}{r}+O(r),\qquad
+ (D_u)_r=2a\kappa^{-1/2}+O(r^2).
+\]
+The remainders are respectively \(r\) and \(r^2\) times smooth functions of \(r^2,z\), so one may differentiate them in the divergence. The coefficient of \(1/r\) in
+\(\partial_z(D_u)_z+\partial_r(D_u)_r+(m-2)(D_u)_r/r\) vanishes:
+\begin{equation}
+ (\kappa^{-1/2})'+2(m-2)a\kappa^{-1/2}=0.
+ \label{eq:axial-cancel}
+\end{equation}
+The remaining divergence is \(O(r)\). Since \(m>2\), \(1/r\) is locally integrable in the transverse variables, and the bounded radial displacement through a cylinder of radius \(r\) has flux \(O(r^{m-2})\to0\). Thus integration by parts across shrinking cylinders gives no distributional line source on the open segment. In particular this applies to the interior chart \(u_0=z+a(z)r^2\).
+
+\section{The conical endpoints}
+Near \(x_+\), let \(R=|x-x_+|\) and \(\theta\) be the angle with the inward direction \(-e_m\). Put \(g=1-\cos\theta=1-(1-z)/R\). For \(R>0\) small define
+\begin{equation}
+ \begin{aligned}
+ K(R)&=\frac{2a(1-R)+1/R}{R^{d-1}},\\
+ u_+(x)&=1-R+R^{d+1}gK(R),\qquad u_+(x_+)=1 .
+ \end{aligned}
+ \label{eq:cap}
+\end{equation}
+To see the exact extent of the cancellation in \(K\), let \(Y(R)=y(1-R)\). The polynomial oscillator equation makes \(Y\) analytic, with \(Y(0)=0\), \(Y'(0)=k\). Integrating \(Y''=-\beta Y^{d-1}\) twice first gives \(Y=kR+O(R^{d+1})\). Substituting this into the equation and integrating again gives
+\[
+ Y=kR-\frac{\beta k^{d-1}}{d(d+1)}R^{d+1}+O(R^{2d+1}).
+\]
+As \(2a(1-R)=-Y'/Y\), \(K\) extends analytically to \(R=0\) and
+\begin{equation}
+ K_0=K(0)=\frac{\beta k^{d-2}}{d+1}>0,\qquad
+ K=K_0+O(R^d),\qquad K'=O(R^{d-1}).
+ \label{eq:cap-K}
+\end{equation}
+These analytic expansions can be differentiated to the required orders. On the inward axis away from the tip set \(s=1-z>0\). At fixed \(s\),
+\[
+ R=s+\frac{r^2}{2s}+O(r^4),\qquad
+ g=\frac{r^2}{2s^2}+O(r^4).
+\]
+Thus the quadratic coefficient of \eqref{eq:cap} is
+\(-1/(2s)+s^{d-1}K(s)/2=a(z)\); the cap has the exact form \eqref{eq:axial-chart} near each inward-axis point other than the tip.
+
+Set
+\[
+ \begin{aligned}
+ A(R)&=(d+1)K(R)+RK'(R),\\
+ L(R,g)&=2A(R)-R^d\{gA(R)^2+(2-g)K(R)^2\}.
+ \end{aligned}
+\]
+The radial and orthonormal polar derivatives of \(u_+\) are
+\(-1+R^dgA\) and \(R^dK\sin\theta\). Consequently
+\begin{equation}
+ 1-|\nabla u_+|^2=R^dgL(R,g).
+ \label{eq:cap-gap}
+\end{equation}
+For some \(R_*>0\), \(L\) is uniformly positive on \(0\leq R\leq R_*\), \(0\leq g\leq2\), by \eqref{eq:cap-K}. The cap is smooth on the punctured ball including the axis and strictly spacelike away from the inward axis, including the outward direction \(g=2\). It extends through the tip as a \(1\)-Lipschitz function by integrating the gradient bound along straight segments, splitting at the tip when necessary.
+
+For \(g>0\) the nonzero spherical components of the displacement are
+\[
+ (D_+)_R=R^{-(m-1)}\frac{-1+R^dgA}{\sqrt{gL}},\qquad
+ (D_+)_\theta=R^{m-1}\frac{K\sqrt{2-g}}{\sqrt L}.
+\]
+Put \(P(R,g)=(-1+R^dgA)/\sqrt L\). The divergence is
+\begin{equation}
+ \begin{aligned}
+ \diver D_+&=g^{-1/2}\Lambda(R,g),\\
+ \Lambda(R,g)&=R^{-(m-1)}P_R+R^{m-2}K
+ \left[\frac{(m-2)-(2m-3)g/2}{\sqrt L}
+ -\frac{g(2-g)L_g}{2L^{3/2}}\right].
+ \end{aligned}
+ \label{eq:cap-div}
+\end{equation}
+Indeed, the angular term is
+\(\partial_\theta(\sin^{m-2}\theta\,(D_+)_\theta)/(R\sin^{m-2}\theta)\);
+using \(\dif g/\dif\theta=\sin\theta\) gives \eqref{eq:cap-div}, with its continuous expression at \(g=2\). The analytic bounds on \(K\) give \(P_R,\partial_gP_R=O(R^{d-1})\) uniformly, hence
+\(|\Lambda|+|\partial_g\Lambda|\leq C R^{m-2}\). More importantly, \(\Lambda(R,0)=0\) at \emph{every} fixed \(R\in(0,R_*]\): approach the inward axis with \(R\) fixed, so \(r=R\sqrt{g(2-g)}\) and \(z\to1-R\). The exact quadratic match to \eqref{eq:axial-chart} and \eqref{eq:axial-cancel} give \(\diver D_+=O(r)\) there. Multiply \eqref{eq:cap-div} by \(\sqrt g\) and let \(g\downarrow0\). This yields the uniform off-axis bound
+\begin{equation}
+ |\diver D_+|\leq C R^{m-2}\sqrt{g}.
+ \label{eq:bounded-cap}
+\end{equation}
+
+By \eqref{eq:cap-gap} the tilt is \(R^{-(m-1)}g^{-1/2}L^{-1/2}\). The radial power cancels the spherical Jacobian, and the angular density is proportional to \([g(2-g)]^{(m-3)/2}\dif g\). The additional factor \(g^{-1/2}\) is integrable at zero precisely for \(m>2\). Thus both the tilt and the displacement are locally integrable. The limiting inward flux has positive strength
+\begin{equation}
+ Q=\frac{1}{\sqrt{2(d+1)K_0}}
+       \int_{\mathbb S^{m-1}}\frac{\dif\omega}{\sqrt{1-\cos\theta}}
+     \in(0,\infty).
+ \label{eq:flux}
+\end{equation}
+In fact \(-\int_{\partial B_R(x_+)}(D_+)_R\,\dif S\to Q\) by dominated convergence. For the distributional assertion, take a smooth test \(\eta\) supported in the cap and use \(\eta\zeta_\epsilon(R)\) on the punctured cap, where \(\zeta_\epsilon\) rises from zero to one on \([\epsilon,2\epsilon]\) with derivative of integral one. The open segment creates no measure by \eqref{eq:axial-cancel}. The shell term \(\int\eta\zeta_\epsilon'(R)(D_+)_R\,\dif x\) tends to \(-Q\eta(x_+)\) by the same angular domination and continuity of \(\eta\). It follows that
+\[
+ -\diver D_+=f_+\,\dif x+Q\delta_{x_+},\qquad
+ f_+=-\diver D_+\ \text{off the axis and tip},
+\]
+with \(f_+\) bounded by \eqref{eq:bounded-cap}. For \(m=3\), if \(\alpha=-a'(0)=\beta/2\), then \(K_0=2\alpha^2/5\) and \eqref{eq:flux} is \(Q=4\pi/(\sqrt2\,\alpha)\), since \(\dif\omega=2\pi\,\dif g\). Define the negative cap by \(u_-(x',z)=-u_+(x',-z)\). The oddness of \(a\) gives the same axial quadratic coefficient, and the reflected endpoint charge is \(-Q\delta_{x_-}\).
+
+\section{A strict extension and the variational threshold}
+
+Choose \(\eta>0\) with \(3\eta<R_*\) and \(3\eta<1\). On a sufficiently thin cylinder use \(u_0\) for
+\(-1+2\eta\leq z\leq1-2\eta\), and blend with \(u_+\) using a smooth cutoff of \(z\) alone on \(1-2\eta\leq z\leq1-\eta\). Blend with \(u_-\) on the reflected strip. Each cutoff is constant near the appropriate ends of its strip. Use the pure caps past the respective strips, through \(z=\pm(1+\eta)\). The transverse radius can be chosen uniformly small so that the caps are defined throughout the relevant slabs. The two profiles in each overlap have the same terms \(z+a(z)r^2\); the blend still has form \eqref{eq:axial-chart}. On the compact transition and interior \(z\)-ranges, \(\kappa\) has a positive lower bound and the smooth remainders are bounded. Shrinking the transverse radius if necessary gives strict spacelikeness off the axis and bounded divergence there, with no line source. The pure caps give the same properties in their portions, including their outward axes. This defines \(u\) on a small open convex cylinder \(G\) containing \(\Gamma\) compactly.
+
+Choose bounded convex smooth sets \(E_0\Subset E_1\Subset G\) with \(\Gamma\Subset E_0\), for example slender ellipsoids about the axis. The data on \(\mathcal A=\overline E_1\setminus E_0\) have a Euclidean Lipschitz constant \(c<1\). For sufficiently close pairs their connecting chords stay a uniformly positive distance from \(\Gamma\), where the gradient has a uniform strict bound. For pairs separated by at least a fixed positive distance, the quotient is continuous on a compact set and is strictly less than one at each pair: the chord stays in \(\overline E_1\), and has a nonempty subinterval near an endpoint with uniformly subunit gradient. The rest of the chord contributes at most its length, even if it passes through a tip, by continuity and piecewise integration. Enlarge \(c\) within \((0,1)\) if necessary. Prescribe also zero outside a large ball, compatible with the \(c\)-Lipschitz bound since \(\mathcal A\) is bounded. The real McShane extension of these closed-set data gives a compactly supported \(c\)-Lipschitz function \(V\). Smooth it by convolution at radius \(\epsilon\); the resulting \(V_\epsilon\) is smooth, compactly supported, still \(c\)-Lipschitz, and satisfies \(\norm{V_\epsilon-V}_\infty\leq c\epsilon\).
+
+Let \(\chi\) be smooth with \(0\leq\chi\leq1\), identically one near \(\overline E_0\), supported in \(E_1\). Set \(U=\chi u+(1-\chi)V_\epsilon\), using only \(V_\epsilon\) outside \(E_1\). On the transition \(\mathcal A\), \(u=V\), and \(|\nabla u|\leq c\). Thus
+\[
+ |\nabla U|\leq c+c\epsilon\norm{\nabla\chi}_\infty<1
+\]
+for sufficiently small \(\epsilon\). Elsewhere \(U\) either agrees with the local construction or is smooth and uniformly subunit. The global weak gradient bound makes it \(1\)-Lipschitz. Equality for two distinct points forces unit directional slope along their whole chord; no such chord can pass through the open strictly spacelike region. Therefore \(\Gamma\) is the unique maximal nontrivial light segment. The distributional computations of Sections~2--3 yield \eqref{eq:source}; away from that neighborhood the displacement is smooth with compact support. This proves all regularity and integrability assertions in Theorem~\ref{thm:main}(1).
+
+For the baseline source \(\rho_0\), the supporting-plane inequality for \(H\), at \(\nabla U\), has support vector \(D\) almost everywhere. For every admissible \(v\), \eqref{eq:source} can be tested with \(v-U\) after multiplying it by a smooth cutoff equal to one near the compact supports of \(D\) and \(\rho_0\). In a ball as in the theorem, the cutoff is supported in the ball. The Lipschitz test is justified by smoothing: the values converge uniformly, the gradients converge almost everywhere with a uniform bound, \(D\in L^1\), and the source is a finite measure. Integrating the supporting-plane inequality gives \(I_{\rho_0}(v)\geq I_{\rho_0}(U)\). The function \(H\) is strictly convex on the closed unit ball; hence equality requires the same gradient almost everywhere. The boundary or decay condition removes the additive constant.
+
+Now every admissible \(v\) satisfies \(v(x_+)-v(x_-)\leq2\), and \(U\) attains \(2\). For \(\lambda\geq0\), subtracting \(\lambda[v(x_+)-v(x_-)]\) from the baseline energy therefore preserves the unique minimizer. This is the dipole-saturation argument of \cite[Theorems~1.9 and~4.5]{BIMM}. Yet the weak displacement of \(U\) still has the negative divergence in \eqref{eq:source}. A smooth test taking different values at the tips distinguishes \(\rho_0\) and \(\rho_\lambda\) when \(\lambda>0\). Conversely, any weak solution is a local minimizer: apply the same supporting-plane inequality with its own locally integrable displacement and test compactly supported differences. In the zero-trace ball and on \(\R^m\) for \(m\geq3\), \cite[Proposition~3.17]{BIMM} makes it the unique global minimizer. Therefore no weak solution exists at positive overload in these classes.
+
+For \(b<Q\), write \(I_b=I_{f\,\dif x+b(\delta_{x_+}-\delta_{x_-})}\). The left derivative of \(I_b(tU)\) at \(t=1\) is \(2(Q-b)>0\): the kinetic derivative is \(\int D\cdot\nabla U\,\dif x\), by convexity of the radial slopes and integrability, and \eqref{eq:source} applies to \(U\). Thus \(U\) is not a minimizer at this \(b\). On the face \(v(x_+)-v(x_-)=2\), \(I_b\) and \(I_Q\) differ by a constant; a minimizer attaining that face would have to be \(U\) by uniqueness at \(Q\), a contradiction. Together with the overload argument, this proves Theorem~\ref{thm:main}(2).
+
+\begin{proof}[Proof of Corollary~\ref{cor:questions}]
+Take a ball containing both supports in its interior and \(\lambda>0\). The zero trace belongs to the spacelike boundary data class \(\mathcal S(\partial\Omega)\) of \cite{BIMM}. There are two interior point sources and \(f\in L^q(\Omega)\) for every finite \(q\), including \(q>m-1\). This is the precise setting of Question~3.
+
+For the \(3+1\) question, take \(m=3\) and \(\Sigma=\{0\}\times\overline{\Omega}\) in flat globally hyperbolic Minkowski spacetime. This is a smooth compact spacelike slice satisfying the precompact Cauchy-development hypothesis by \cite[Remark~1.1]{MM}. In the standard splitting take \(X=0\), boundary height zero, and the constant map \(v\mapsto-\rho_\lambda\) into finite signed Radon measures. The minus sign is required by their convention \cite[Remark~1.2 and Example~1.3]{MM}. The exceptional set \(E=\{x_+,x_-\}\) has \(\Haus^1(E)=0\) and the source is uniformly bounded in \(L^2\) on each relatively compact subset of the interior outside \(E\). In this flat case the admissible height classes and the weak equations coincide after the sign change. Thus the requested extension fails already in flat spacetime. For comparison, the later capillary problem in \cite[Eq.~(1.8) and Theorem~D]{Maniscalco} uses different boundary data, and its no-light-segment assertion assumes that the whole source is a density in \(L^{m-1}\).
+\end{proof}
+
+\section{The actual mollifier limits}
+
+Fix \(\mu=\rho_\lambda\) and let \(\mu_j\) be its mollifications in Theorem~\ref{thm:main}(3). They are smooth and compactly supported, with
+\(\norm{\mu_j}_1\leq|\mu|(\R^m)\). The global minimizers \(u_j\) are smooth and strictly spacelike by \cite[Proposition~21.1]{DFM}, which also gives
+\begin{equation}
+ \int D_j\cdot\nabla u_j\,\dif x\leq\int u_j\mu_j\,\dif x .
+ \label{eq:smooth-energy}
+\end{equation}
+Only the individual regularized sources need belong to \((\cD^{1,2})^*\); no uniform bound there is used. For each globally admissible \(v\), its Lipschitz bound gives the uniform comparison
+\[
+ |I_{\mu_j}(v)-I_\mu(v)|\leq\varepsilon_j|\mu|(\R^m).
+\]
+Therefore both \(I_\mu(u_j)-I_\mu(U)\) and
+\(I_{\mu_j}(U)-I_{\mu_j}(u_j)\) lie in \([0,2\varepsilon_j|\mu|(\R^m)]\). On the closed unit ball \(H(p)-|p|^2/2\) is convex, by the Hessian bound in the interior and continuity. Compare \(I_\mu((1-t)U+t u_j)\) to the minimum at \(U\) and let \(t\downarrow0\) to obtain
+\begin{equation}
+ \norm{\nabla u_j-\nabla U}_2^2\leq4\varepsilon_j|\mu|(\R^m).
+ \label{eq:gradient}
+\end{equation}
+The \(u_j\) are uniformly bounded. In fact a \(1\)-Lipschitz \(v\) with absolute value \(M>0\) at a point satisfies \(|v|\geq M/2\) on the ball of radius \(M/2\) there, so homogeneous Sobolev gives \(M^{m/2}\leq C_m\norm{\nabla v}_2\).
+
+Since \(w_j\leq 1+D_j\cdot\nabla u_j\), \eqref{eq:smooth-energy} gives
+\[
+ \int_{B_t(x)}w_j\,\dif x\leq |B_t|+
+       |\mu|(\R^m)\sup_j\norm{u_j}_\infty .
+\]
+This gives uniform local mass bounds for \(w_j\,\dif x\) and \(D_j\,\dif x\). More sharply, the ball-growth inequality of \cite[Lemma~4.4]{BIMM} applies to the smooth equations:
+\[
+ \int_{B_s(x)}w_j\,\dif x
+ \ \leq\ s\left[\frac{1}{t}\int_{B_t(x)}w_j\,\dif x+
+                         |\mu_j|(B_t(x))\right],
+ \qquad 0<s<t.
+\]
+For fixed \(t\) the bracket is uniformly bounded. Hence a subsequential tilt measure has no atoms, including at the tips.
+
+Write \(p_j=\nabla u_j\), \(p=\nabla U\) and define the nonnegative convexity defect
+\begin{equation}
+ B_j=H(p)-H(p_j)-D_j\cdot(p-p_j)
+     =w_j-D_j\cdot p-\sqrt{1-|p|^2}.
+ \label{eq:convexity-defect}
+\end{equation}
+The last identity uses \(D_j\cdot p_j=w_j-1/w_j\). The directional derivative of \(I_{\mu_j}\) from its minimizer \(u_j\) toward \(U\) is nonnegative, so
+\[
+ \int D_j\cdot(p-p_j)\,\dif x\geq\int (U-u_j)\mu_j\,\dif x .
+\]
+Indeed, the derivative of the integrand is integrable for fixed \(j\), since \(p\) has compact support, \(D_j\) is locally smooth, and \(D_j\cdot p_j\) is integrable by \eqref{eq:smooth-energy}. Convexity bounds the difference quotients between this derivative and the integrable difference \(H(p)-H(p_j)\). Consequently
+\begin{equation}
+ 0\leq\int B_j\,\dif x
+ \leq I_{\mu_j}(U)-I_{\mu_j}(u_j)
+ \leq2\varepsilon_j|\mu|(\R^m)\longrightarrow0 .
+ \label{eq:defect-vanishes}
+\end{equation}
+
+On a compact set off \(\Gamma\), \(|p|\leq1-\delta\) for some \(\delta>0\) and \eqref{eq:convexity-defect} yields \(B_j\geq\delta w_j-1\). The integral of \(w_j\) over the portion where \(w_j\geq2/\delta\) tends to zero there by \eqref{eq:defect-vanishes}. Below that threshold it is bounded. This gives uniform integrability, and convergence in measure of \(p_j\) to \(p\) from \eqref{eq:gradient} gives strong local \(L^1\) convergence of both fields off \(\Gamma\). Every local weak-\(*\) limit pair \(W',D'\) is consequently
+\[
+ W'=w\,\dif x+W_s,\qquad D'=D\,\dif x+D_s ,
+\]
+where \(W_s\geq0\), both defects are supported on \(\Gamma\), and
+\(|D_s|\leq W_s\), by passing \(|D_j|\leq w_j\) to the limit and restricting to the Lebesgue-null line. Neither defect has endpoint atoms.
+
+The gradient \(p\) is continuous away from the two endpoints, including on the interior of \(\Gamma\), where \(p=e_m\). Test \eqref{eq:convexity-defect} against functions supported away from the tips and pass to the limit using \eqref{eq:defect-vanishes}. This gives
+\(W'-p\cdot D'=\sqrt{1-|p|^2}\,\dif x\) there. Subtracting the same identity for \(w,D\) proves \(e_m\cdot D_s=W_s\). Equality in the norm bound forces \(D_s=e_m W_s\) on the open segment and hence on the full segment, since there are no endpoint atoms. The regularized weak equations and \eqref{eq:source} give
+\[
+ -\diver D_s=\lambda(\delta_{x_+}-\delta_{x_-}).
+\]
+Testing with a function of \(z\) supported in \((-1,1)\), times a transverse cutoff equal to one near the line, shows that the \(z\)-derivative of \(W_s\) there is zero. It follows that \(W_s=b\,\Haus^1\!\restriction_\Gamma\) for a constant \(b\geq0\), using again the absence of atoms. For arclength directed along \(e_m\) the distributional negative divergence is \(\delta_{x_+}-\delta_{x_-}\). Thus \(b=\lambda\). Local weak-\(*\) compactness and uniqueness of this limit give the full sequence in \eqref{eq:limits}.
+
+The resulting weak-equation defect for \(U\) is exactly \(\lambda(\delta_{x_+}-\delta_{x_-})\). This and \eqref{eq:limits} characterize the two defects for the family \eqref{eq:family}, as motivated by the paragraph immediately following Question~5 of \cite[\S1.5]{BIMM}. Question~5 itself concerns the size of the set of light segments for general measures; neither that question nor a general concentration law is asserted here.
+
+\begin{thebibliography}{99}
+\bibitem{BS}
+R.~Bartnik and L.~Simon,
+Spacelike hypersurfaces with prescribed boundary values and mean curvature,
+\emph{Comm. Math. Phys.} \textbf{87} (1982), 131--152.
+\href{https://doi.org/10.1007/BF01211061}{doi:10.1007/BF01211061}.
+
+\bibitem{BIMM}
+J.~Byeon, N.~Ikoma, A.~Malchiodi and L.~Mari,
+Existence and regularity for prescribed Lorentzian mean curvature hypersurfaces, and the Born--Infeld model,
+\emph{Ann. PDE} \textbf{10} (2024), Paper No.~4.
+\href{https://doi.org/10.1007/s40818-023-00167-4}{doi:10.1007/s40818-023-00167-4};
+\href{https://arxiv.org/abs/2112.11283v4}{arXiv:2112.11283v4}.
+
+\bibitem{BCF}
+D.~Bonheure, F.~Colasuonno and J.~F\"oldes,
+On the Born--Infeld equation for electrostatic fields with a superposition of point charges,
+\emph{Ann. Mat. Pura Appl.} \textbf{198} (2019), 749--772.
+\href{https://arxiv.org/abs/1707.07517}{arXiv:1707.07517}.
+
+\bibitem{DFM}
+C.~De Filippis and G.~Mingione,
+Light rays of Lorentzian graphs and the Born--Infeld model,
+\href{https://arxiv.org/abs/2609.25449v2}{arXiv:2609.25449v2}, 2026.
+
+\bibitem{Gibbons}
+G.~W.~Gibbons,
+Born--Infeld particles and Dirichlet \(p\)-branes,
+\emph{Nuclear Phys. B} \textbf{514} (1998), 603--639.
+\href{https://arxiv.org/abs/hep-th/9709027}{arXiv:hep-th/9709027}.
+
+\bibitem{Kiessling}
+M.~K.-H.~Kiessling,
+Correction to: On the quasi-linear elliptic PDE
+\(-\nabla\cdot(\nabla u/\sqrt{1-|\nabla u|^2})=4\pi\sum_k a_k\delta_{s_k}\)
+in physics and geometry,
+\emph{Comm. Math. Phys.} \textbf{364} (2018), 825--833.
+\href{https://doi.org/10.1007/s00220-018-3261-2}{doi:10.1007/s00220-018-3261-2}.
+
+\bibitem{Klyachin}
+A.~A.~Klyachin,
+Description of the set of singular entire solutions of the maximal surface equation,
+\emph{Sb. Math.} \textbf{194} (2003), 1035--1054.
+\href{https://doi.org/10.1070/SM2003v194n07ABEH000753}{doi:10.1070/SM2003v194n07ABEH000753}.
+
+\bibitem{Maniscalco}
+L.~Maniscalco,
+Spacelike graphs with prescribed mean curvature and capillary boundary datum,
+\href{https://arxiv.org/abs/2611.37745v1}{arXiv:2611.37745v1}, 2026.
+
+\bibitem{MM}
+L.~Maniscalco and L.~Mari,
+Prescribing the mean curvature of an achronal hypersurface as a measure: the case of \(3\mathrm D\) spacetimes,
+\href{https://arxiv.org/abs/2512.17670v2}{arXiv:2512.17670v2}, 2026.
+
+\bibitem{Pryce}
+M.~H.~L.~Pryce,
+The two-dimensional electrostatic solutions of Born's new field equations,
+\emph{Math. Proc. Cambridge Philos. Soc.} \textbf{31} (1935), 50--68.
+\end{thebibliography}
+
+\end{document}
