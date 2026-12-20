@@ -1,0 +1,135 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}
+\title[Brownian coagulation tail rigidity]{Rigidity of exponential-tail limits for Brownian coagulation}
+\author{Felix Dongting Fei}
+\date{20 December 2026 (manuscript date)}
+\begin{document}
+\begin{abstract}
+For the physical Brownian coagulation kernel, all macroscopic limits of the de-exponentiated tail of a continuous, admissible unit-mass similarity profile agree. The limits are constant multiples of Lebesgue measure. This gives a Ces\`aro asymptotic in terms of the profile's own rate. The proof compares the infimum and supremum of the slope of a reciprocal Laplace transform; it does not establish pointwise convergence or uniqueness of the full profile.
+\end{abstract}
+\maketitle
+\section{Model, normalization, and exact printed gap}
+
+The three-dimensional continuum Brownian collision kernel, with its common multiplicative time constant set to one, is
+\[
+  K(x,y)=(x^{1/3}+y^{1/3})(x^{-1/3}+y^{-1/3})
+     =2+(x/y)^{1/3}+(y/x)^{1/3},\quad x,y>0.
+\]
+It is continuous, symmetric and homogeneous of degree zero. For the tail result, fix a nonnegative continuous representative \(f\in C((0,\infty))\) in the explicit profile class of Niethammer--Velázquez (arXiv v1, p. 3), with \(\int xf(x)dx=1\) and satisfying the exact integrated equation
+\[
+   x^2 f(x)=\int_0^x\int_{x-y}^{\infty} y K(y,z) f(y)f(z)\,dz\,dy\quad\text{a.e.}
+\]
+The speed in size variable is \(1\): \(n(t,x)=t^{-2}f(x/t)\), after fixing the kernel's time normalization. No free dilation remains: \(f_c(x)=cf(cx)\) solves the same profile equation but its mass is \(1/c\). 
+
+We use the rate and extraction theory of Niethammer and Vel\'azquez \cite{NV}. Equation and lemma numbers refer to arXiv:1310.4732v1. For this continuous representative, Theorem 1.2 gives the pointwise exponential rate \(a_*=\lim_{x\to\infty}[-\log f(x)]/x\in(0,\infty)\); write \(u(x)=e^{a_*x}f(x)\) and \(u_R(x)=u(Rx)\). Theorem 1.3, Eq. (9), and Section 5.1 derive a nonlinear convolution equation for subsequential vague limits of \(u_R(x)\,dx\). Just after Eq. (9) the authors identify uniqueness of that limit as the desired step, and Theorem 1.4 gives the constant limit only for sufficiently small perturbations of \(K=2\). They explicitly exclude the original Brownian kernel from that last proven result. No source assumptions are imported from that small-perturbation theorem.
+
+\begin{theorem}
+For each admissible unit-mass profile \(f\) of the Brownian kernel above, let \(a_*\) be its own exponential rate. Then
+\[
+ e^{a_*Rx} f(Rx)\,dx \ \xrightarrow[R\to\infty]{\rm vague}\
+  \frac{a_*}{1+2\pi/(3\sqrt3)}\,dx
+  \quad\text{on }(0,\infty).
+\]
+In particular
+\[
+ \frac1R\int_1^R e^{a_*x} f(x)\,dx\ \longrightarrow\
+  \frac{a_*}{1+2\pi/(3\sqrt3)}.
+\]
+\end{theorem}
+This is a macroscopic weak/Ces\`aro prefactor, not \(\lim_{x\to\infty}e^{a_*x}f(x)\).
+
+\section{Certified class of limit measures, including both ends}
+
+We use the nonperturbative part of the cited paper, not an assumed density. With \(\alpha=1/3\), Brownian \(K\) obeys its (5) since \(2+r^\alpha+r^{-\alpha}\le2(r^\alpha+r^{-\alpha})\), (6) globally with \(\kappa=1\) since \(K\ge4\), and (7) since \(x\partial_x K=\alpha[(x/y)^\alpha-(y/x)^\alpha]\). This is the paper's equation (4), with total mass normalization (3). Theorem 1.2 thus applies, along with the extraction and limiting equation of Section 5.1.
+
+For any sequence \(R_j\to\infty\), Lemma 5.2 gives \(\frac1{R_j}\int_1^{A R_j}u(x)dx\le C_A\) for \(A\ge1\), which bounds the mass of \(u_{R_j}\) on each compact subset of \((0,\infty)\) and permits extraction by the same diagonal argument as Cor. 5.3. For every extracted limit \(\mu\), the upper bound (70) and the lower bound (71) of Lemma 5.4 give
+\[
+ 0<c\,r\le \mu((0,r])\le C r \qquad(r>0).
+\]
+These bounds come respectively from the estimate \(U(q)\le C/q\) in Lemma 5.2/Corollary 5.3 and the uniform large-\(R\) bound (88) in Lemma 5.4; neither depends on selecting a special subsequence with additional density or convergence. For the latter, for each fixed \(r>0\) apply (88) at \(R= r R_j/B\), with \(B\) the fixed number from (88), to lower bound \(R_j^{-1}\int_1^{rR_j}u\) by a uniform constant times \(r\). To pass to the limit one can restrict to \([\delta,r]\) at continuity points and then use the upper bound \(R_j^{-1}\int_1^{\delta R_j}u\le C\delta\), from Lemma 5.2 with \(A=1\) at scale \(\delta R_j\). This also excludes an atom forced at zero by the extracted tail measures. Extend to all \(r>0\) by one-sided approximation. Independently, the lower Laplace bound follows from this measure estimate, with no assumption that it has a pointwise density.
+
+Lemma 5.5 passes to exactly the Eq. (9) identity, written as (89) before division. Its proof (90)--(96) uses only the uniform estimates and the chosen vague convergence: the exponential boundary-layer integration tends to \(a_*^{-1}\phi(y+z)\) away from zeros, and the small-input pieces use (93), (96) and the uniform bounds from Lemma 5.2. Thus the result holds for any of the subsequences just extracted, not only a preassigned sequence in the theorem statement. In measure notation let \(\mu_\pm(dx)=x^{\pm\alpha}\mu(dx)\). Choose a nonnegative compact test \(\chi\) away from zero in (89), insert \(\phi(x)=\chi(x)/x\), and symmetrize \(y/(x+y)\) against \(x/(x+y)\). This gives
+\[
+  a_*\,x\,\mu(dx)= (\mu*\mu)(dx)+(\mu_+*\mu_-)(dx).
+\]
+The two asymmetric terms of \(K\) make equal convolution measures and the constant 2 cancels the \(1/2\). The uniform linear upper bound makes \(\mu_-\) locally finite also at zero: integration by parts yields \(\int_{(0,r]}x^{-\alpha}\mu(dx)\le C r^{1-\alpha}/(1-\alpha)\). The other factors are locally finite as well; all three Laplace transforms exist for every positive argument. Neither multiplication by \(1/x\) in the test nor a Laplace transform at \(s>0\) requires absolutely continuous \(\mu\).
+
+\section{Reciprocal-Laplace rigidity}
+
+Put \(a=a_*>0\) for this fixed profile, and
+\[
+ \begin{gathered}
+ L(s)=\int e^{-sx}\mu(dx),\qquad L_\pm(s)=\int x^{\pm\alpha}e^{-sx}\mu(dx),\\
+ H(s)=1/L(s),\qquad s>0.
+ \end{gathered}
+\]
+Tonelli gives \(L(s)=s\int_0^\infty e^{-sr}\mu((0,r])\,dr\), so \(c/s\le L(s)\le C/s\) for every \(s>0\). Applying the positive Laplace test to the measure equation (with cutoffs if needed) gives
+\[
+    -a L'(s)=L(s)^2+L_+(s)L_-(s),
+    \qquad a H'(s)=1+\frac{L_+(s)L_-(s)}{L(s)^2}. \tag{A}
+\]
+Derivative finiteness follows from the linear measure bound or from \(x e^{-sx/2}\) being bounded. Cauchy--Schwarz gives \(L_+L_-\ge L^2\), hence \(a H'(s)\ge2\). For the upper estimate on the slope, use
+\[
+ L_+(s)\le \sup_{x>0}(x^\alpha e^{-sx/2})L(s/2)\le C_+ s^{-1-\alpha}.
+\]
+Also
+\[
+ L_-(s)=\frac1{\Gamma(\alpha)}\int_0^\infty r^{\alpha-1}L(s+r)\,dr\le C_-s^{\alpha-1}.
+\]
+The equality is Tonelli for the positive representation of \(x^{-\alpha}\); the bound uses the known \(L(s+r)\le C/(s+r)\). The two bounds and \(L(s)\ge c/s\) show \(0<m:=\inf_{s>0}H'(s)\le M:=\sup_{s>0}H'(s)<\infty\). In particular there are no divergent inverse moments or limiting-slope assumptions in what follows.
+
+Fix any \(s>0\), put \(A=H(s)>0\), and integrate the derivative envelope:
+\[
+ A+mr\le H(s+r)\le A+Mr\quad(r>0).
+\]
+Taking reciprocals reverses direction. In the positive formula for \(L_-\) above it gives
+\[
+ \Gamma(1-\alpha)A^{\alpha-1}M^{-\alpha}
+ \le L_-(s)\le
+ \Gamma(1-\alpha)A^{\alpha-1}m^{-\alpha}.
+\]
+For the positive formula
+\[
+  L_+(s)=\frac{\alpha}{\Gamma(1-\alpha)}
+          \int_0^\infty [L(s)-L(s+r)]r^{-1-\alpha}\,dr ,
+\]
+obtained by Tonelli for \(x^\alpha\), the difference directions instead are
+\[
+ (A^{-1}-(A+mr)^{-1})\le L(s)-L(s+r)
+       \le (A^{-1}-(A+Mr)^{-1}).
+\]
+Integration gives
+\[
+ \Gamma(1+\alpha)\,m^\alpha A^{-1-\alpha}
+ \le L_+(s)\le
+ \Gamma(1+\alpha)\,M^\alpha A^{-1-\alpha}.
+\]
+Explicitly the first integral reduces to \(\int_0^\infty t^{\alpha-1}/(1+t)dt\) and the second, after taking the positive difference, to \(\int_0^\infty t^{-\alpha}/(1+t)dt\); each is the corresponding finite Beta integral, because \(0<\alpha<1\). In the second, the factor \(\alpha\) converts \(\Gamma(\alpha)\) to \(\Gamma(1+\alpha)\). This tracks both mixed moment comparisons without subtracting an uncontrolled divergent term.
+
+Let \(c_\alpha=\Gamma(1-\alpha)\Gamma(1+\alpha)>0\) and \(q=M/m\ge1\). With \(A^{-2}=L(s)^2\), (A) implies the exact two inequalities
+\[
+  a m\ \ge\ 1+c_\alpha q^{-\alpha},\qquad
+  a M\ \le\ 1+c_\alpha q^\alpha.
+\]
+If \(q>1\), then
+\[
+ q\le\frac{1+c_\alpha q^\alpha}{1+c_\alpha q^{-\alpha}}<q^{2\alpha}<q
+ \quad(\alpha=1/3),
+\]
+where the strict middle step follows on multiplication from \(1<q^{2\alpha}\). Thus \(H'\) is constant. As \(H(0+)=0\) by the lower Laplace bound, \(L(s)=D/s\); substitution into (A) fixes \(D=a/(1+c_\alpha)\). This is the constant-density coefficient already prescribed by \cite[Eq.~(9)]{NV}; our result is that it is forced for every admissible limit. Since \(c_{1/3}=2\pi/(3\sqrt3)\), this is the claimed constant. Laplace uniqueness requires no density assumption: tilt both measures by \(e^{-x}\) to make them finite, and equality at integer Laplace arguments makes all moments of their pushforwards under \(z=e^{-x}\) agree on \([0,1]\); polynomial approximation identifies the finite measures. Accordingly \(\mu=D\,dx\). The same reciprocal comparison would have a strict contradiction at \(\alpha=1/2\) also, but the claimed source problem here is only the exact \(\alpha=1/3\) Brownian model.
+
+The linear lower bound on the limit class is substantive. In its absence, the pure convolution Eq. (9) itself also admits \(\mu(dx)=D e^{-b x}dx\) for any \(b>0\), directly by the gain's multiplicative cancellation and the same constant \(D\); these are not admissible scaling limits with (71). This sanity check avoids presenting a classification of all formal solutions to Eq. (9).
+
+\section{Convergence of the whole family}
+
+Precompactness applies along every \(R_j\to\infty\) by Section 2, and all limit measures equal \(D\,dx\) for the same fixed \(f\) and its fixed \(a_*\). Thus the whole family converges vaguely (not only on a chosen subsequence). For any fixed \(x>0\), integrate first on \([\delta,x]\), at whose endpoints the limit measure has no atoms; the part \(R^{-1}\int_1^{\delta R}u\) is at most \(C\delta\) uniformly for sufficiently large \(R\), by Lemma 5.2 at \(\delta R\). Letting \(\delta\downarrow0\) yields \(R^{-1}\int_1^{R x}u\to D x\), which is the stated Ces\`aro result at \(x=1\). The vague statement does not justify removing the interval average, and does not show two different profiles have the same \(a_*\).
+
+
+\begin{thebibliography}{1}
+\bibitem{NV} B. Niethammer and J. J. L. Vel\'azquez, \emph{Exponential tail behavior of self-similar solutions to Smoluchowski's coagulation equation}, Comm. Partial Differential Equations \textbf{39} (2014), 2314--2350. \href{https://doi.org/10.1080/03605302.2014.918143}{doi:10.1080/03605302.2014.918143}; \href{https://arxiv.org/abs/1310.4732v1}{arXiv:1310.4732v1}.
+\end{thebibliography}
+\end{document}
+
