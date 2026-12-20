@@ -1,0 +1,235 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Felix Dongting Fei},pdftitle={The sharp capillary Blaschke-Santalo inequality for acute contact angles}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\Int}{int}
+\DeclareMathOperator{\len}{length}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Cplus}{C_+}
+
+\title[The sharp acute capillary Blaschke--Santal\'o inequality]{The sharp capillary Blaschke--Santal\'o\\ inequality for acute contact angles}
+\author{Felix Dongting Fei}
+\date{20 December 2026}
+\keywords{Capillary convex body, Blaschke--Santal\'o inequality, volume product, functional polarity}
+
+\begin{document}
+\begin{abstract}
+For every acute contact angle and every smooth convex capillary body in a Euclidean half-space, the volume product, minimized over centers in the interior of the contact base, is at most the squared volume of the standard spherical cap. Equality holds exactly for horizontal translates and positive dilates of that cap. No horizontal symmetry is assumed. The proof uses vertical section lengths of the body and its capillary polar to reduce the geometric product to a centered functional Blaschke--Santal\'o inequality on the wall.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+
+Let \(N\ge 2\), write \(m=N-1\), and let the closed upper half-space be \(\R^m\times[0,\infty)\), with upward unit vector \(e_N\). Fix \(0<\theta<\pi/2\) and set \(c=\cos\theta\), \(q=\sin^2\theta\). The filled reference cap is
+\[
+ \Cplus=\{(u,t):t\ge0,\ |u|^2+(t+c)^2\le1\}.
+\]
+Work in the smooth capillary convex class \(\mathcal K_\theta\) of Mei, Wang and Weng \cite[Section~2]{MWW}. Thus a body \(L=\widehat\Sigma\) of positive volume has a smooth convex capillary part \(\Sigma\) and a flat contact base \(D=L\cap\{t=0\}\), identified with a convex body in \(\R^m\). The capillary part meets the wall at the constant contact angle \(\theta\). For \(z\in\Int D\), we write \(L_z^*\) for the capillary polar with respect to \((z,0)\) in \cite[Definition~2.6]{MWW}. Volumes denoted by \(|\cdot|\) are \(N\)-dimensional.
+
+\begin{theorem}\label{thm:main}
+For every such \(L\),
+\begin{equation}\label{eq:main}
+ |L|\inf_{z\in\Int D}|L_z^*|\ \le\ |\Cplus|^2.
+\end{equation}
+Equality holds if and only if \(L=(z_0,0)+d\Cplus\) for some \(z_0\in\R^m\) and \(d>0\).
+\end{theorem}
+
+\begin{corollary}\label{cor:even}
+If \(L\) is invariant under \((u,t)\mapsto(-u,t)\), then the infimum in \eqref{eq:main} is attained at \(z=0\). Hence
+\(
+ |L|\,|L_0^*|\le|\Cplus|^2
+\),
+with equality exactly for the centered dilates \(d\Cplus\).
+\end{corollary}
+
+Theorem~\ref{thm:main} is the acute-angle part of \cite[Conjecture~2.13]{MWW}. Corollary~\ref{cor:even} is the even acute-angle statement in \cite[Eq.~(1.13)]{CHI}. Cabezas-Moreno, Hu and Ivaki proved the sharp inequality and equality classification in the unconditional class \cite[Theorem~1.1]{CHI}, where invariance under each horizontal coordinate reflection is imposed. Here evenness means only simultaneous reversal of the horizontal coordinates. No symmetry is used in Theorem~\ref{thm:main}.
+
+We use the reflected reference lens and its gauge-gradient description from \cite[Section~2.1]{CHI}. The change is to take actual vertical indicator fibers rather than exponential gauge densities. The first fiber is the roof of the body and therefore translates horizontally without altering its definition. A signed horizontal inner-product comparison for the second fiber permits the centering argument of Fradelizi and Meyer \cite[Proposition~3 and Lemma~7]{FM}.
+
+\section{The roof and the polar fibers}
+
+For \(u_0\in\partial D\), let \(n_D\) be the outward horizontal unit normal to \(D\). The outward supporting normal of \(L\) at \((u_0,0)\) along its capillary part is \((\sin\theta\,n_D,c)\), by the contact-angle condition. Thus every \((u,t)\in L\) satisfies
+\begin{equation}\label{eq:supporting}
+ \sin\theta\,n_D\cdot(u-u_0)+ct\le0 .
+\end{equation}
+These inequalities imply that the horizontal projection of \(L\) is contained in \(D\), since \(t\ge0\) and the supporting horizontal half-spaces cut out \(D\). At \(u=u_0\) they force \(t=0\). Since \(D\times\{0\}\subset L\) and \(L\) is convex, the fibers of \(L\) over \(D\) are intervals \([0,F(u)]\). The roof \(F\) is concave on \(D\) and positive on \(\Int D\): for an interior point of the base, join a point of \(L\) at positive height to a point in the base so that the horizontal projection of the segment reaches the given point before its base endpoint. Compactness gives upper semicontinuity, and \(F=0\) on \(\partial D\) by \eqref{eq:supporting}. Thus \(F\), extended by zero, is continuous on \(\R^m\) and log-concave.
+
+Let \(R(u,t)=(u,-t)\). For \(z\in\Int D\), reflection of the translated cap gives
+\[
+ K_z=(L-(z,0))\cup R(L-(z,0))
+     =\{(u,t):u+z\in D,\ |t|\le F(u+z)\}.
+\]
+The roof description makes \(K_z\) a convex body with \(0\) in its interior. We use its ordinary polar
+\(
+ K_z^\circ=\{y:x\cdot y\le1\text{ for every }x\in K_z\}
+\).
+If \(\omega\) is a unit vector with \(\omega_N\ge c\), then \(h_{K_z}(\omega)\) agrees with the support value \(h_z(\omega)\) on the translated capillary part: reflection does not increase the pairing relative to its upper-half counterpart, and the maximum there can be taken on the roof. Put
+\(
+ \xi=\omega-ce_N
+\)
+and
+\(
+ \ell(\omega)=\omega\cdot\xi=1-c\omega_N>0
+\).
+The capillary polar in coordinates relative to \((z,0)\) consists, above the wall, of the rays
+\begin{equation}\label{eq:radial}
+ x=r\xi,\qquad \omega_N>c,\qquad
+ 0<r\le \frac{\ell(\omega)}{h_{K_z}(\omega)} .
+\end{equation}
+This is \cite[Definition~2.6 and Proposition~2.8]{MWW}; see also \cite[Eqs.~(1.8)--(1.11)]{CHI}.
+
+Set \(C=\Cplus\cup R(\Cplus)\), let \(p_C\) be its Minkowski gauge, and put \(V=p_C^2/2\). This is the reference lens and potential of \cite[Eqs.~(2.5)--(2.7)]{CHI}. For \(x=r\xi\) above the wall, \(r=p_C(x)\). At \(\xi\) the outward unit normal is \(\omega\); the gauge gradient is parallel to it and has scalar product one with \(\xi\). By homogeneity,
+\[
+ DV(r\xi)=\frac{r\omega}{\ell(\omega)}.
+\]
+Thus \eqref{eq:radial} is exactly the membership condition
+\begin{equation}\label{eq:transfer}
+ x\in L_z^*-(z,0)\quad\Longleftrightarrow\quad DV(x)\in K_z^\circ
+ \qquad(x_N>0).
+\end{equation}
+Compare the gradient map and the polar change of variables in \cite[Lemmas~2.2--2.3 and Eq.~(2.24)]{CHI}.
+
+Define the two vertical lengths on the wall by
+\begin{equation}\label{eq:fibers}
+ f_z(u)=F(u+z),\qquad
+ g_z(v)=\len\{s>0:DV(v,s)\in K_z^\circ\}.
+\end{equation}
+These are measurable and satisfy, by Fubini and \eqref{eq:transfer},
+\begin{equation}\label{eq:volumes}
+ \int_{\R^m}f_z(u)\dd u=|L|,\qquad
+ \int_{\R^m}g_z(v)\dd v=|L_z^*|.
+\end{equation}
+The second identity needs no Jacobian, because the length is measured in the preimage variables. We also record that \(g_z\) is upper semicontinuous. On the open upper half-space, \(DV\) is continuous and
+\(
+ |DV(x)|\ge 2V(x)/|x|\ge b_0|x|
+\)
+for some \(b_0>0\), by Euler's identity and equivalence of the gauge with the Euclidean norm. The fiber indicator is upper semicontinuous there, since \(K_z^\circ\) is closed. Compactness of \(K_z^\circ\) bounds the support in \(s\) uniformly in \(v\), so the upper semicontinuity of the integral follows from reverse Fatou.
+
+\section{The signed horizontal comparison}
+
+By horizontal rotation invariance, \(V(v,s)=W(|v|^2,s^2)\) for \(s>0\). The expression
+\begin{equation}\label{eq:W}
+ W(X,Z)=\frac{(1+c^2)Z+qX+2c\sqrt{Z(Z+qX)}}{2q^2}
+ \qquad (X\ge0,\ Z>0)
+\end{equation}
+is \cite[Eq.~(2.7)]{CHI}. It also follows by solving
+\(
+ q p_C(v,s)^2-2cs\,p_C(v,s)-(|v|^2+s^2)=0
+\)
+for the positive root. The function \(W\) is positively one-homogeneous and concave: the non-linear term in \eqref{eq:W} is a geometric mean of two positive linear forms. Its tangent at a strictly positive point agrees with \(W\) at another strictly positive point only if the points lie on the same ray, by equality in the arithmetic--geometric mean inequality. This is also the null-direction condition of the Hessian in \cite[Eqs.~(2.8)--(2.10)]{CHI}.
+
+For \(u,v\in\R^m\) with \(Q=u\cdot v>0\) and for \(t,s>0\), the chain rule and the tangent inequality give
+\begin{align}
+ (u,t)\cdot DV(v,s)
+  &=2Q W_X(|v|^2,s^2)+2ts W_Z(|v|^2,s^2)\notag\\
+  &\ge 2W(Q,ts)=p_C(\sqrt Q,\sqrt{ts})^2 . \label{eq:comparison}
+\end{align}
+In the last expression the first argument of \(p_C\) denotes horizontal length. Equality holds if and only if
+\begin{equation}\label{eq:ray}
+ \frac{Q}{|v|^2}=\frac{t}{s}.
+\end{equation}
+The tangent inequality underlying \eqref{eq:comparison} is the capillary specialization of the orthant comparison in \cite[Eq.~(2.21)]{CHI} and \cite[Lemma~5.17, v1]{CKLR}. In \eqref{eq:comparison} only the actual signed horizontal inner product remains; no componentwise sign agreement is required.
+
+Define \(\rho(a)=(\sqrt{(1-a)_+}-c)_+\) for \(a\ge0\), where \(r_+=\max\{r,0\}\). Then \(u\mapsto\rho(|u|^2)\) is the roof of \(\Cplus\). To use \eqref{eq:comparison}, fix \(u,v\) with \(Q>0\). If \(t=f_z(u)>0\) and \(s\) lies in the second fiber of \eqref{eq:fibers}, then \((u,t)\in K_z\) and \(DV(v,s)\in K_z^\circ\), so
+\[
+ p_C(\sqrt Q,\sqrt{ts})^2\le (u,t)\cdot DV(v,s)\le1.
+\]
+Therefore \(\sqrt{ts}\le\rho(Q)\). Even if the second fiber is not an interval, it is contained in \((0,\rho(Q)^2/t]\). The case \(f_z(u)=0\) is immediate. We have proved
+\begin{equation}\label{eq:pointwise}
+ f_z(u)g_z(v)\le \rho(u\cdot v)^2
+ \qquad\text{whenever }u\cdot v>0.
+\end{equation}
+
+\section{Centering and the volume bound}
+
+Apply \cite[Lemma~7]{FM} to the log-concave roof \(F\). It supplies a translate \(z\) for which the convex Ball body
+\[
+ A_z=\left\{x\in\R^m:
+       \int_0^\infty r^{m-1}F(z+rx)\dd r\ge1\right\}
+\]
+has centroid zero. For \(m=1\), choose a median of the mass of \(F\); the two half-line integrals are equal and the Ball body is centered. The chosen center is admissible. If \(z\notin\Int D\), there is a nonzero horizontal \(n\) with \(n\cdot(u-z)\le0\) for all \(u\in D\), strictly for \(u\in\Int D\). No direction with \(n\cdot x>0\) contributes a point of \(A_z\), whereas \(A_z\) has positive volume on the other side. Its centroid would have a strictly negative \(n\)-component.
+
+The functions in \eqref{eq:pointwise} thus satisfy \cite[Proposition~3]{FM}, with the \emph{same} admissible \(z\) in both fibers. In view of \eqref{eq:volumes},
+\[
+ |L|\,|L_z^*|
+ \le \left(\int_{\R^m}\rho(|x|^2)\dd x\right)^2
+ =|\Cplus|^2.
+\]
+The proposition does not require the second fiber length to be log-concave. For its equality statement, \(\rho\) is continuous and positive at zero, and satisfies
+\(
+ \sqrt{\rho(a)\rho(b)}\le\rho(\sqrt{ab})
+\)
+for \(a,b\ge0\). Indeed on the positive support interval it is concave and nonincreasing, and outside that case the left side vanishes.
+
+\section{Equality and the even case}
+
+Suppose equality holds in \eqref{eq:main}. It holds at the \(z\) just chosen, since the product there is bounded above by the right side of \eqref{eq:main} and below by the infimum. For \(m\ge2\), the equality statement of \cite[Proposition~3]{FM} gives a symmetric positive definite matrix \(A\) and \(d>0\) such that
+\begin{equation}\label{eq:affeq}
+ f_z(u)=d\,\rho(|Au|^2),\qquad
+ g_z(v)=d^{-1}\rho(|A^{-1}v|^2)
+ \quad\text{almost everywhere}.
+\end{equation}
+
+For \(m=1\), apply \cite[Proposition~1]{FM} separately to the two half-lines. Put \(H(r)=\rho(r^2)\) for \(r\ge0\), \(I=\int_0^\infty H(r)\dd r\), and write
+\[
+ M=\int_0^\infty f_z(r)\dd r=\int_0^\infty f_z(-r)\dd r,\qquad
+ J_\pm=\int_0^\infty g_z(\pm r)\dd r.
+\]
+Here \(M>0\) by the median choice. On each half-line, \eqref{eq:pointwise} gives the multiplicative hypothesis of that proposition, using even extensions of the two restricted inputs and setting their values at zero to zero if necessary. Hence \(M J_\pm\le I^2\). The equality \((2M)(J_++J_-)=(2I)^2\) forces equality for each half-line, so that for some \(a_\pm,d_\pm>0\),
+\[
+ f_z(\pm r)=d_\pm H(a_\pm r),\qquad
+ g_z(\pm r)=d_\pm^{-1}H(r/a_\pm)
+ \quad\text{for almost every }r>0.
+\]
+Continuity extends the first relation to each open half-line and then to the common limit at zero. Since \(H(0)=1-c>0\), this implies \(d_+=d_-=d\). The two identities \(M=d_\pm I/a_\pm\) then give \(a_+=a_-=a\). This proves \eqref{eq:affeq} with \(A=a\) also in dimension one on the wall.
+
+By continuity the first relation in \eqref{eq:affeq} holds everywhere. Upper semicontinuity of \(g_z\) shows that it is everywhere at least its continuous model in the second relation. Take any \(w\) with \(0<|w|<\sin\theta\) and set
+\[
+ u=A^{-1}w,\quad v=Aw,\quad Q=u\cdot v=|w|^2,\quad t=d\,\rho(Q)>0.
+\]
+The upper bound \eqref{eq:pointwise} now gives \(g_z(v)=S:=d^{-1}\rho(Q)>0\). The fiber defining \(g_z(v)\) has length \(S\) and is contained in \((0,S]\), so it contains points approaching \(S\). By closedness at the positive height \(S\), \(DV(v,S)\in K_z^\circ\). Since \(tS=\rho(Q)^2\), the point \((\sqrt Q,\sqrt{tS})\) is on the reference cap boundary. Consequently there is equality throughout \eqref{eq:comparison} and the subsequent polar bound at \(s=S\). By \eqref{eq:ray},
+\[
+ \frac{|w|^2}{|Aw|^2}=\frac{t}{S}=d^2.
+\]
+By homogeneity this holds for all \(w\ne0\). Symmetric positive definiteness then gives \(A=d^{-1}\mathrm{Id}\). Thus \(f_z(u)=d\,\rho(|u|^2/d^2)\), exactly the roof of \(d\Cplus\), and \(L=(z,0)+d\Cplus\).
+
+Conversely, a cap \(L=(z_0,0)+d\Cplus\) has polar \((z_0,0)+d^{-1}\Cplus\) at its own center, by the self-polarity of the unit cap \cite[Remark~2.7]{MWW}. To see this is the minimizing center, use the polar volume formula \cite[Proposition~2.9]{MWW} in unit-normal coordinates:
+\begin{equation}\label{eq:convexity}
+ |L_z^*|=\frac{1}{N}\int_{\omega_N\ge c}
+                \frac{\ell(\omega)^{N+1}}{h_z(\omega)^N}\dd\sigma(\omega).
+\end{equation}
+The integral is over the unit sphere, and \(h_z(\omega)\) is positive for the admissible \(z\) and affine in \(z\). Thus \(z\mapsto|L_z^*|\) is convex. For a spherical cap it is even about \(z_0\), so the minimum is attained there. This proves the converse in Theorem~\ref{thm:main}. The existence and uniqueness of the minimizing capillary Santal\'o point for the acute class were already proved in \cite[Proposition~2.11]{MWW}; the Ball-body center above need not be identified with it. For a horizontally even body the same convexity and symmetry give a minimum at \(0\). Equality in that setting forces the center of the cap to be \(0\), proving Corollary~\ref{cor:even}.
+
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{CHI}
+C.~Cabezas-Moreno, Y.~Hu and M.~N.~Ivaki,
+\emph{On the conjectured capillary Blaschke--Santal\'o inequality},
+Mathematika \textbf{72} (2026), no.~3, e70109.
+\href{https://doi.org/10.1112/mtk.70109}{doi:10.1112/mtk.70109};
+\mbox{\href{https://arxiv.org/abs/2509.20257v3}{arXiv:2509.20257v3}}.
+
+\bibitem{CKLR}
+A.~Colesanti, A.~V.~Kolesnikov, G.~V.~Livshyts and L.~Rotem,
+\emph{On weighted Blaschke--Santal\'o and strong Brascamp--Lieb inequalities},
+\mbox{\href{https://arxiv.org/abs/2409.11503v1}{arXiv:2409.11503v1}}, 2024.
+The lemma number in the text refers to this version.
+
+\bibitem{FM}
+M.~Fradelizi and M.~Meyer,
+\emph{Some functional forms of Blaschke--Santal\'o inequality},
+Math.~Z.~\textbf{256} (2007), no.~2, 379--395.
+\href{https://doi.org/10.1007/s00209-006-0078-z}{doi:10.1007/s00209-006-0078-z}.
+
+\bibitem{MWW}
+X.~Mei, G.~Wang and L.~Weng,
+\emph{The capillary Gauss curvature flow},
+\mbox{\href{https://arxiv.org/abs/2506.09840v1}{arXiv:2506.09840v1}}, 2025.
+
+\end{thebibliography}
+\end{document}
