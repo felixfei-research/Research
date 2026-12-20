@@ -109,6 +109,7 @@
 
 #### Mathematical physics
 
+- [Ground-state momentum bounds for the renormalized Bose polaron](../physics/mathematical-physics/renormalized-bose-polaron-momentum-bounds/) · December 20, 2026
 - [Nuclear-contact instability in the complete Coulomb dispersion hierarchy](../physics/mathematical-physics/nuclear-contact-instability-coulomb-dispersion/) · December 19, 2026
 - [A uniform Laughlin gap in slowly varying positive magnetic fields](../physics/mathematical-physics/laughlin-gap-slow-positive-magnetic-fields/) · December 19, 2026
 - [Finite-flux classification of anomalous acoustic interfaces](../physics/mathematical-physics/finite-flux-anomalous-acoustic-interfaces/) · December 19, 2026
