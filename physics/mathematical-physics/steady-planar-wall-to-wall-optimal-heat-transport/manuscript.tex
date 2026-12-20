@@ -1,0 +1,184 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\allowdisplaybreaks[2]
+\title[Optimal steady planar heat transport]{The sharp logarithmic bound for steady planar wall-to-wall heat transport}
+\author{Felix Dongting Fei}
+\date{20 December 2026 (manuscript date)}
+\begin{document}
+\begin{abstract}
+We prove a matching upper bound for optimal steady planar heat transport between flat no-slip walls under an enstrophy constraint. The enhancement has order \(\mathrm{Pe}^{2/3}(\log\mathrm{Pe})^{-4/3}\) at each fixed horizontal period. Our upper bound is uniform in the period and permits nonzero horizontal through-flow. Its main ingredient is a family of dual tests localized by the streamfunction and by distance to one wall.
+\end{abstract}
+\maketitle
+\section{Model, theorem and exact prior scope}
+
+Let \(\Omega=\mathbb T_\ell\times(0,1)\), \(\ell>0\). The walls are flat, velocity is time independent and planar, and \(u=(u_x,w)\) is incompressible, horizontally periodic and no-slip at both walls. Use \(dx\,dz/\ell\), constant temperatures 1 and 0, diffusivity 1, and
+\[
+ u\cdot\nabla T=\Delta T,\qquad
+ \mathrm{Nu}(u)=\left\langle|\nabla T|^2\right\rangle,\qquad
+ \Big\langle|\nabla u|^2\Big\rangle\le \mathrm{Pe}^2.
+\]
+No constraint of zero horizontal through-flow is imposed. Let \(\mathrm{Nu}^s_{\max}\) denote the supremum in this class. Finite-energy velocities \(u\in H^1\) with the indicated trace are allowed, so the original bounded, finite-enstrophy class is included.
+
+\begin{theorem}
+For every fixed \(\ell>0\), as \(\mathrm{Pe}\to\infty\),
+\[
+ \mathrm{Nu}^s_{\max}(\mathrm{Pe})-1
+ \asymp \frac{\mathrm{Pe}^{2/3}}{(\log \mathrm{Pe})^{4/3}} .
+\]
+The upper bound has universal constants independent of \(\ell\). The existing lower construction applies for every fixed period and sufficiently large \(\mathrm{Pe}\). Here \(\asymp\) is two-sided comparison, not an asymptotic prefactor.
+\end{theorem} There is no claim for time-dependent flow, three dimensions, curved or rough walls, free slip, moderate-\(\mathrm{Pe}\) \(6/11\) power, optimal-design uniqueness, or actual buoyancy-driven realizability.
+
+The matching lower bound is due to Doering and Tobasco \cite[Section 5, Proposition 5.1]{DT}. The upper bound answers the large-P\'eclet-number question of Souza, Tobasco, and Doering \cite[Section 6(ii)]{STD} and establishes the logarithmic order in Kumar's conjecture \cite[Conjecture 1.4]{Kumar}.
+
+\section{Exact variational normalization}
+
+Write \(\bar f(z)=\ell^{-1}\int_{\mathbb T_\ell}f(x,z)dx\), \(\langle f\rangle=\int_0^1\bar f(z)dz\), and \(V=H^1(\Omega)\) with periodic horizontal variable and zero trace at both walls. Norms below use the normalized measure. The dual norm \(\|F\|_{-1}\) is the \(V^*\) norm when \(V\) is normed by \(\|\nabla\cdot\|_2\). In particular it is the Dirichlet inverse-Laplacian gradient norm.
+
+As in Doering--Tobasco's variational principle, for fixed \(u\) the flux is
+\[
+ \mathrm{Nu}(u)-1=\sup_{\xi\in V}\left\{2\langle w\xi\rangle-
+ \langle|\nabla\xi|^2\rangle-\|u\cdot\nabla\xi\|_{-1}^2\right\}. \tag{2.1}
+\]
+For completeness, writing \(T=1-z+\theta_+\), let \(D=-\Delta_D\) and \(K=u\cdot\nabla\). Then \((D+K)\theta_+=w\). The adjoint velocity defines \((D-K)\theta_-=w\). The forms are bounded by the two-dimensional \(H^1\) to \(L^4\) embedding, and \(K\) is skew by periodicity and impermeability, so coercivity gives both weak solutions. With \(b=(\theta_++\theta_-)/2\), \(h=(\theta_+-\theta_-)/2=-D^{-1}Kb\), one gets \((D-KD^{-1}K)b=w\). The right quadratic form is \(\langle|\nabla b|^2\rangle+\|Kb\|_{-1}^2\). The adjoint identities give \(\langle w\theta_+\rangle=\langle w\theta_-\rangle=\langle wb\rangle\). Also \(\mathrm{Nu}-1=\langle|\nabla\theta_+|^2\rangle=\langle w\theta_+\rangle\) by the conduction profile and skewness. Completing the square on the symmetric form gives (2.1).
+
+Maximizing (2.1) over multiples of a shape \(\xi\) gives the quotient
+\[
+ \frac{\langle w\xi\rangle^2}{\|\nabla\xi\|_2^2+\|K\xi\|_{-1}^2}.
+\] Thus one may set \(\langle w\xi\rangle=1\); if all pairings vanish the heat enhancement is zero. For a normalized pair put
+\[
+ J=u\cdot\nabla\xi,\qquad A=\|J\|_{-1}^2,\quad
+ E_u=\langle|\nabla u|^2\rangle,\quad E_\xi=\langle|\nabla\xi|^2\rangle,\quad B=E_u E_\xi.
+\]
+For the budget \(E_u\le\mathrm{Pe}^2\), the denominator of the quotient is at least \(A+\epsilon B\). Conversely in the pair formulation one may multiply \(u\) by \(\mathrm{Pe}/\sqrt{E_u}\) and divide \(\xi\) by the same factor; this leaves \(\langle w\xi\rangle\) and \(J\) unchanged and makes the denominator exactly \(A+\epsilon B\). Hence this is the same normalized pair problem as (5.2), with \(\epsilon=\mathrm{Pe}^{-2}\), including the inequality rather than equality budget. \(E_u,E_\xi>0\) for a normalized pair.
+
+\section{The multiscale estimate for all planar pairs}
+
+We prove that for some universal \(a_*>0\) and \(c_*>0\), every normalized pair with \(0<A\le a_*\) satisfies
+\[
+                   A\sqrt{E_uE_\xi}\ \ge c_*[\log(1/A)]^2. \tag{3.1}
+\]
+No Fourier structure, polarity condition on \(w\xi\), or near-optimal shape hypothesis is used.
+
+Construct
+\[
+ \psi(x,z)=-\int_0^z u_x(x,s)\,ds.
+\] The divergence equation and \(w(x,0)=0\) give \(\psi_x=w\), and \(\psi_z=-u_x\). In the Sobolev setting \(\psi\in H^2\), is periodic, and \(\psi=\psi_z=0\) at the bottom. At the top its value may be a different constant when there is nonzero horizontal throughput; nothing below sets that constant to zero. Moreover \(u\cdot\nabla\psi=0\) a.e. and \(e(z):=\overline{|D^2\psi|^2}(z)=\overline{|\nabla u|^2}(z)\).
+
+Let \(p(z)=\overline{w\xi}(z)\), whose mean is 1. The horizontal mean of \(J=\operatorname{div}(u\xi)\) is \(p'\) in distributions. If \(-\Delta_D\Phi=J\), the zero traces of \(\bar\Phi\) imply \(\bar\Phi'=1-p\). Jensen gives
+\[
+                         \int_0^1 (p-1)^2dz\le A. \tag{3.2}
+\]
+This is the previously known horizontal-mean lower bound. In particular \(A>0\): if \(A=0\), (3.2) gives \(p=1\) a.e., whereas zero lower wall traces give
+\[
+ |p(z)|\le \sqrt{z\int_0^z\overline{|w_z|^2}}\sqrt{z\int_0^z\overline{|\xi_z|^2}}\le z\sqrt{E_uE_\xi}
+\]
+for a.e. positive \(z\). This also checks the endpoint excluded in (3.1).
+
+Use \(L_0=16A\), \(L_j=16^jL_0\) for \(j=0,\ldots,m-1\) with \(m\) the number of such lengths at most \(1/2\). For \(A\) below a sufficiently small universal threshold, \(m\asymp\log(1/A)\) and \(m\) is as large as needed below. Set \(I_j=(L_j,2L_j)\); these intervals are disjoint. Let \(\eta_j=1\) up to height \(L_j\), then linearly decrease to zero on \(I_j\) and be zero above. Mark \(j\) as good if
+\[
+                  \int_{I_j}\overline{|\xi_x|^2}\,dz\le 4E_\xi/m.
+\]
+At least \(3m/4\) indices are good by disjointness. Choose even smooth \(q\) with \(0\le q\le1\), \(q=0\) on \([-1/2,1/2]\), \(q=1\) on the complement of \((-1,1)\), and set
+\[
+ \lambda_j=\frac1{16}\sqrt{\frac{mL_j}{E_\xi}},\qquad
+ F_j=\eta_j(z)q(\psi(x,z)/\lambda_j).
+\]
+Each \(F_j\in V\), because its bottom trace uses \(\psi=0\), its top trace uses \(\eta_j=0\) even when \(2L_j=1\), and the fields are periodic. Lipschitz cutoffs in \(z\) are sufficient. The derivatives of \(q\) live on mutually disjoint bands of \(|\psi|\), since successive thresholds have ratio 4.
+
+\subsection{A unit-order dual pairing on each good scale}
+
+Use the weak divergence identity with \(F_j\) and \(u\cdot\nabla\psi=0\). Periodicity contributes no lateral term, and \(F_j\) has zero wall traces:
+\[
+ \langle J,F_j\rangle_{V^*,V}
+   =-\langle u\xi\cdot\nabla F_j\rangle
+   =-\int_0^1\eta_j'(z)\overline{w\xi q(\psi/\lambda_j)}(z)dz. \tag{3.3}
+\]
+All products are well-defined by \(H^1\subset L^4\) and the Sobolev chain rule. The elementary primitive
+\[
+ H_\lambda(s)=\int_0^s(1-q(r/\lambda))dr,\qquad |H_\lambda|\le\lambda
+\]
+gives on a.e. periodic horizontal slice
+\[
+ \overline{w\xi(1-q(\psi/\lambda))}=-\overline{H_\lambda(\psi)\xi_x}.
+\]
+There is no signed-flux positivity assumption in this step. By (3.2) and Cauchy--Schwarz, on any good interval \(I_j\) the mean of \(p\) differs from 1 by at most \(\sqrt{A/L_j}\le1/4\), while the magnitude of the averaged low-label flux is at most
+\[
+ \lambda_j\left(L_j^{-1}\int_{I_j}\overline{|\xi_x|^2}\right)^{1/2}\le1/8 .
+\]
+Since \(-\eta_j'=1/L_j\) on \(I_j\), it follows from (3.3) that \(\langle J,F_j\rangle\ge5/8\ge1/2\).
+
+\subsection{Cost of one test and its cross terms}
+
+Write the exact gradient decomposition
+\[
+ \nabla F_j=R_j+S_j,\qquad R_j=\eta_j' q(\psi/\lambda_j)e_z,\qquad
+ S_j=\eta_j\nabla q(\psi/\lambda_j).
+\]
+Then \(\|R_j\|_2^2\le L_j^{-1}\). Let \(\chi(s)=\int_0^s|q'(r)|^2\,dr\), which is bounded and vanishes at zero. From the chain rule,
+\[
+ \|S_j\|_2^2=\lambda_j^{-1}
+   \left\langle\eta_j^2\nabla\chi(\psi/\lambda_j)\cdot\nabla\psi\right\rangle
+ =-\lambda_j^{-1}\left\langle\chi(\psi/\lambda_j)
+      \big(\eta_j^2\Delta\psi+2\eta_j\eta_j'\psi_z\big)\right\rangle .
+\]
+The integration-by-parts test \(\eta_j^2\chi(\psi/\lambda_j)\) also has zero trace at both walls. The first term is at most \(C\lambda_j^{-1}\int_0^{2L_j}\sqrt{e(z)}dz\). For the second, use \(\psi_z(x,0)=0\), and for each a.e. \(x\) use the one-dimensional Sobolev fundamental theorem in \(z\) to get
+\[
+ \overline{|\psi_z|}(z)\le\int_0^z\overline{|\psi_{zz}|}(s)\,ds
+ \le\int_0^z\sqrt{e(s)}\,ds .
+\]
+On the ramp \(I_j\), \(|\eta_j'|\le L_j^{-1}\) and its length is \(L_j\). Hence this term has the very same bound. Define
+\[
+ r_j=L_j^{-1/2}\int_0^{2L_j}\sqrt{e(z)}\,dz,\qquad
+ d_j=L_j^{-1}+\sqrt{E_\xi/m}\,r_j.
+\]
+The two individual gradient parts satisfy \(\|R_j\|_2^2+\|S_j\|_2^2\le C d_j\).
+
+For any finite coefficients \(c_j\), the \(R_j\)'s have pairwise disjoint support in \(z\). The \(S_j\)'s have pairwise disjoint support in the scalar label \(|\psi|\): open support bands lie in \((\lambda_j/2,\lambda_j)\), and \(\lambda_{j+1}=4\lambda_j\). Thus, despite possible overlap of an \(R_i\) with an \(S_j\), the cross terms are controlled explicitly by splitting the two families:
+\[
+ \left\|\nabla\sum_j c_j F_j\right\|_2^2
+ \le 2\sum_j c_j^2\|R_j\|_2^2+2\sum_j c_j^2\|S_j\|_2^2
+ \le 2C\sum_j c_j^2 d_j. \tag{3.4}
+\]
+No orthogonality between the two distinct families was asserted or needed.
+
+\subsection{Summing the costs}
+
+On the good indices \(G\), use \(c_j=d_j^{-1}\) in (3.4). The positive lower pairings in Section 3.1 give
+\[
+ A\ge c\sum_{j\in G}\frac1{d_j}\ge c\,\frac{|G|^2}{\sum_{j\in G}d_j}.
+ \tag{3.5}
+\]
+Indeed the squared pairing of the sum is at least \((\sum_{G}1/d_j)^2/4\) and its Dirichlet norm squared is at most \(2C\sum_G1/d_j\).
+
+The prefix integrals satisfy \(\sum_{j=0}^{m-1}r_j^2\le C E_u\). To prove this explicitly, put \(D_0=(0,2L_0)\), \(D_i=(2L_{i-1},2L_i)\) for \(i\ge1\), and \(a_i=(\int_{D_i}e)^{1/2}\). Then
+\[
+ r_j\le\sqrt2\sum_{i=0}^j4^{i-j}a_i ,
+\]
+using \(|D_i|\le2L_i\). Extend the sequence by zero and apply the \(\ell^1*\ell^2\) convolution bound to the geometric kernel. Since \(\sum L_j^{-1}\le (16/15)L_0^{-1}\) and \(\sum r_j\le \sqrt{m}(\sum r_j^2)^{1/2}\), the denominator in (3.5) is at most \(C(A^{-1}+\sqrt{E_uE_\xi})\). As \(|G|\ge3m/4\),
+\[
+                     1+A\sqrt{E_uE_\xi}\ge c\,m^2 .
+\]
+Reduce the universal threshold \(a_*\) so that \(cm^2\ge2\) when \(0<A\le a_*\). With \(m\ge c'\log(1/A)\) in this range, subtract 1 and obtain (3.1). All inequalities used only the lower-wall normalization for \(\psi\); a top-wall constant or mean horizontal velocity did not create an omitted boundary term.
+
+\section{Optimization, lower bound and exact scope}
+
+Put \(g_\epsilon=\epsilon^{1/3}[\log(1/\epsilon)]^{4/3}\), with sufficiently small \(\epsilon>0\). If \(A\ge g_\epsilon\), then \(A+\epsilon B\ge g_\epsilon\) including all moderate or large \(A\). Otherwise \(A<g_\epsilon\le a_*\), and for sufficiently small \(\epsilon\),
+\[
+ \log(1/A)\ge \tfrac13\log(1/\epsilon)-\tfrac43\log\log(1/\epsilon)
+             \ge \tfrac16\log(1/\epsilon).
+\]
+Then (3.1) gives \(\epsilon B\ge c\epsilon [\log(1/\epsilon)]^4/A^2\). Using either a two-term minimization or multiplying two \(A\) factors with the last lower bound, \(A+\epsilon B\ge c' g_\epsilon\). The endpoint \(A=0\) is impossible by (3.2) and the lower wall trace; \(E_u=0\) or \(E_\xi=0\) cannot support unit flux. Thus every normalized pair is covered.
+
+Invert the pair bound and put \(\epsilon=\mathrm{Pe}^{-2}\) to obtain the new universal \(\mathrm{Nu}-1\) upper. For the lower, Doering--Tobasco's steady planar construction cited in Section 1 is already admissible at fixed \(\ell\). Its thermal variational cost and our inverse normalization have the same enstrophy convention, homogeneous Dirichlet inverse, and conductive baseline. The apparently unused lateral coordinate in their notation can be any fixed period; the field, test and Poisson solution are independent of it. Their upper bound on the pair infimum gives the matching lower on \(\mathrm{Nu}^s_{\max}-1\). In Kumar's power convention the same statement is two-sided order \(\mathcal P^{1/3}/(\log\mathcal P)^{4/3}\) since \(\mathcal P=\mathrm{Pe}^2\), and the conductive additive 1 is negligible asymptotically. This does not estimate the prefactor.
+
+The mathematical distinction behind the improvement is that a single scalar streamfunction is an exact invariant of a steady planar velocity, making \(q(\psi/\lambda)\) eliminate the advective derivative of the cutoff. In the time-dependent variational expression a third term \(\partial_t\xi\) would produce an uncontrolled \(\partial_t q(\psi/\lambda)\) on integration by parts, and general 3D velocity has no comparable single scalar label tied to \(w=\psi_x\). Also \(\psi_z(0)=0\) was used in the derivative bound, so this proof does not extend by an inclusion argument to no-penetration or stress-free walls. Rank-one reparametrized Fourier curves can have increasing apparent spatial bandwidth with zero \(J\), but the actual invariant-label and mean-flux tests above do not assume visible branching or count Fourier modes.
+
+\begin{thebibliography}{9}
+\bibitem{DT} C. R. Doering and I. Tobasco, \emph{On the optimal design of wall-to-wall heat transport}, Comm. Pure Appl. Math. \textbf{72} (2019), 2385--2448. \href{https://doi.org/10.1002/cpa.21832}{doi:10.1002/cpa.21832}.
+\bibitem{STD} A. N. Souza, I. Tobasco, and C. R. Doering, \emph{Wall-to-wall optimal transport in two dimensions}, J. Fluid Mech. \textbf{889} (2020), A34. \href{https://arxiv.org/abs/1908.02896}{arXiv:1908.02896}; \href{https://doi.org/10.1017/jfm.2020.42}{doi:10.1017/jfm.2020.42}.
+\bibitem{Kumar} A. Kumar, \emph{Three dimensional branching pipe flows for optimal scalar transport between walls}, Nonlinearity \textbf{37} (2024), 115011. \href{https://arxiv.org/abs/2205.03367}{arXiv:2205.03367}; \href{https://doi.org/10.1088/1361-6544/ad789e}{doi:10.1088/1361-6544/ad789e}.
+\end{thebibliography}
+\end{document}
+
