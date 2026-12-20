@@ -1,0 +1,402 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Bond dimerization at positive phonon frequency in the spinless SSH chain},pdfauthor={Felix Dongting Fei}}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\title[Finite-frequency bond order in the spinless SSH chain]{Bond dimerization at positive phonon frequency in the spinless Su--Schrieffer--Heeger chain}
+\author{Felix Dongting Fei}
+\date{20 December 2026 (manuscript date)}
+\keywords{Su--Schrieffer--Heeger model, Peierls dimerization, quantum phonons, reflection positivity}
+\begin{document}
+\begin{abstract}
+We prove electronic bond dimerization at positive phonon frequency in the one-dimensional spinless Su--Schrieffer--Heeger model with independent optical bond phonons. At an explicit positive hopping and every fixed mass \(M\ge 2^{96}\), the canonical half-filled chain has two infinite-volume ground states with opposite staggered bond kinetic expectations. The proof obtains spatial reflection positivity after integrating the signs of the bond coordinates on the two reflection seams. A space-time contour bound then gives order in the magnitudes, and a ground-state commutator transfers signed coordinate order to electronic bond order. The zero-temperature limit is taken before the thermodynamic limit, with no infinite-mass limit.
+\end{abstract}
+\maketitle
+
+\section{The model and result}\label{sec:model}
+
+We use the spinless bond-phonon Hamiltonian of Weber, Parisen Toldin and Hohenadler \cite[Eq.~(1)]{WPH}, who obtained numerical evidence for bond order at finite frequency. The static dimerization theorem of Kennedy and Lieb \cite{KL} assumes infinitely massive nuclei. We prove order in an explicit regime of the quantum model, as in the existence formulation of the bond-phonon problem \cite[Problem~047]{Catalogue}.
+
+In units with spring constant \(K=1\) and displacement coupling \(g=1\), set \(x_j=t-Q_j\), where \(Q_j\) is the displacement on bond \(j\) from site \(j\) to \(j+1\). On the ring of length \(L=4k+2\ge6\), restrict to particle number \(N=L/2\). The Hamiltonian and the electronic bond observable are
+\begin{equation}\label{eq:model}
+ \begin{aligned}
+ H_L&=\sum_{j\in\mathbb Z/L\mathbb Z}
+       \left(\frac{P_j^2}{2M}+\frac{(x_j-t)^2}{2}-x_j B_j\right),\\
+ B_j&=c_{j+1}^{\dagger}c_j+c_j^{\dagger}c_{j+1},
+      \qquad P_j=-i\partial_{x_j}.
+ \end{aligned}
+\end{equation}
+The change of variable reverses the sign of the original phonon momentum without changing its square. In particular \(\omega=M^{-1/2}>0\) at every finite \(M\). Write
+\[
+ B_\pi=\frac1L\sum_j(-1)^jB_j,\qquad
+ \langle\,\cdot\,\rangle_{L,0}
+   =\lim_{\beta\to\infty}
+       \frac{\Tr_N((\,\cdot\,)e^{-\beta H_L})}{\Tr_N e^{-\beta H_L}}
+\]
+for the staggered observable and the normalized finite-ring ground trace. The trace includes the phonons.
+
+\begin{theorem}\label{thm:main}
+Put \(\delta=2^{-5}\), \(\kappa_0=\delta^2/12800\), and \(t=\kappa_0/8\).
+For every fixed finite \(M\ge2^{96}\), the half-filled spinless chain \eqref{eq:model} has two infinite-volume ground states invariant under two-site translation and exchanged by one-site translation. They arise along a common subsequence of the rings above and have opposite, nonzero expectations of \(B_{2j}-B_{2j+1}\). Moreover,
+\[
+ \liminf_{\substack{L\to\infty\\L=2\bmod 4}}
+      \langle B_\pi^2\rangle_{L,0}>0 .
+\]
+The states are on the local particle-number-preserving observable algebra, with mean density \(1/2\) averaged over their two-site period. The ground-state condition is the local energy-variation condition on the commutator core specified below.
+\end{theorem}
+
+In creation and annihilation coordinates \(Q_j=(b_j+b_j^\dagger)/\sqrt{2M\omega}\), the oscillator energy differs from \(\omega\sum_j b_j^\dagger b_j\) by \(L\omega/2\). Thus at \(M=2^{96}\) the parameters in the normal-ordered convention of \cite{Catalogue} are
+\[
+ (g_{\mathrm{osc}},\omega,t)
+   =\left(2^{-49/2},\,2^{-48},\,\frac{1}{104857600}\right),
+ \qquad g_{\mathrm{osc}}=(2M\omega)^{-1/2}.
+\]
+The theorem concerns existence of bond order, not a phase boundary or a spectral gap.
+
+In the ordered occupation basis the interior nearest-neighbor hoppings have nonnegative matrix entries. The sign of a hop across the periodic link is \((-1)^{N-1}=1\), because \(N\) is odd. The fixed-\(N\) electronic matrix is therefore the restriction of the spin matrix
+\[
+ B_j=S_j^+S_{j+1}^-+S_j^-S_{j+1}^+
+\]
+with no twist. Cyclic translation is the ordinary site permutation in this sector by the same sign calculation. We keep the canonical projection throughout.
+
+For fixed \(L\), the electronic space is finite dimensional and \(H_L\) is an oscillator sum with a matrix-valued perturbation linear in the coordinates. The perturbation is relatively oscillator bounded with relative bound zero. In particular \(H_L\) is self-adjoint on the oscillator domain, has compact resolvent, and has a trace-class heat semigroup: a lower form bound by a positive multiple of an oscillator sum minus a constant gives trace class by min--max. Ground vectors belong to every oscillator-power domain. In the Hermite basis, multiplication by \(x_j\) and differentiation in \(x_j\) are operators of order \(1/2\) in the oscillator number scale. The eigenvalue equation thus improves membership in the oscillator-power domains by \(1/2\) at each iteration. These facts, with the bounded derivatives of the coordinate cutoffs used below, justify the finite-volume commutators.
+
+\section{A static relative energy bound}
+
+For real \(x=(x_j)\), let \(E_{\mathrm e}(x)\) be the least eigenvalue of the canonical electronic matrix \(-\sum_j x_j B_j\), and let
+\[
+ E_{\mathrm{BO}}(x)=E_{\mathrm e}(x)+\sum_j(x_j-t)^2/2 .
+\]
+Taking occupation-basis absolute values of a trial vector shows \(E_{\mathrm e}(x)\ge E_{\mathrm e}(|x|)\), and \((x_j-t)^2\ge(|x_j|-t)^2\). Denote by \(f_L(a,b)\) the energy per site for the alternating nonnegative hopping \((a,b)\), including the elastic energy. Put \(e_L=\min_{a,b\ge0}f_L(a,b)\), which exists by continuity and coercivity. The zero-flux two-bond inequality of Lieb and Nachtergaele \cite[Lemma~10, Eq.~(4.1)]{LN} gives
+\begin{equation}\label{eq:static-chess}
+ E_{\mathrm{BO}}(x)\ge \sum_j f_L(|x_j|,|x_{j+1}|).
+\end{equation}
+Indeed their \(U=0\) spinful electronic energy at half filling is twice the present spinless energy, including at a Fermi degeneracy: the bipartite one-body spectrum has pairs of opposite eigenvalues and each spin fills the same lower half, with zero levels contributing zero. Apply their inequality with twice our elastic cost and divide by two. This use of the static inequality involves no imaginary-time extension.
+
+For \(t=0\) and \(r^2=a^2+b^2\), two-site Bloch diagonalization gives
+\[
+ f_L^0(a,b)=\frac{r^2}{4}-\frac12\operatorname{av}_k
+                      \sqrt{r^2+2ab\cos k},
+ \qquad k\in \frac{2\pi}{L/2}\{0,1,\ldots,L/2-1\}.
+\]
+The mean of \(\cos k\) is zero and its second moment is \(1/2\) since \(L/2\ge3\). Jensen's inequality gives \(f_L^0+1/4\ge(r-1)^2/4\). For \(r>0\), strong concavity of the square root on \([0,2r^2]\), using its second derivative and then continuity at zero, improves this bound by
+\[
+ \frac{a^2b^2}{8(2r^2)^{3/2}}.
+\]
+In particular this extra term is at least \(a^2b^2/200\) for \(r\le2\).
+
+Call a pair \emph{inner-good} if in either order its values belong to \([1-\delta,1+\delta]\) and \([0,\delta]\). If \(r\le2\) and the pair is not inner-good, either \(|r-1|\ge\delta/2\), or \(\min(a,b)>\delta/4\) and \(\max(a,b)\ge1/2\). In fact \(r-\max(a,b)\le\min(a,b)\), so a small minimum and \(|r-1|<\delta/2\) force an inner-good pair. The bounds above give \(f_L^0+1/4\ge\kappa_0\) on such inner-bad pairs. For \(r>2\) the radial term alone is at least \(r^2/16\).
+
+Since \(e_L\le f_L(1,0)=-1/4-t/2+t^2/2\), we have
+\[
+ f_L(a,b)-e_L\ge f_L^0(a,b)+\frac14-\frac{t(a+b-1)}2.
+\]
+For \(r\le2\) the subtracted term is at most \(2t\), so an inner-bad pair costs at least \(3\kappa_0/4\). For \(r>2\) this lower bound is at least \(r^2/32\), using \((a+b-1)/2\le r\) and \(t\le r/32\). All other deficits are nonnegative by the definition of \(e_L\). Set
+\[
+ \gamma=\frac{\kappa_0}{2},\qquad
+ \alpha=\min\left(\frac{\gamma}{128},\frac{\delta^2}{2048}\right).
+\]
+Each \(r>2\) pair can pay both \(\gamma\) and \(r^2/64\). On summing the pair bounds, retain at least \(\alpha\sum_{|x_j|>2}x_j^2\) from such tails. The omitted coordinates cost at most \(4\alpha L\). Thus \eqref{eq:static-chess} yields
+\begin{equation}\label{eq:relative-energy}
+ E_{\mathrm{BO}}(x)\ge L e_L+
+ \gamma\sum_j \one_{\mathrm{inner\text{-}bad}}(|x_j|,|x_{j+1}|)
+ +\alpha\sum_j x_j^2-4\alpha L.
+\end{equation}
+Comparison with \(e_L\) makes this estimate uniform even for sparse defects. Conversely, use the electronic minimizer at a minimizing alternating pair and product oscillator Gaussians centered at those hoppings. The electronic term is linear in \(x\), and the kinetic-plus-variance cost is \(\omega/2\) per site. This trial state gives
+\begin{equation}\label{eq:partition-lower}
+ E_0(L)\le L(e_L+\omega/2),\qquad
+ Z_{L,\beta}:=\Tr_Ne^{-\beta H_L}\ge e^{-\beta L(e_L+\omega/2)} .
+\end{equation}
+
+\section{Reflection positivity of the magnitude paths}\label{sec:fold}
+
+The matrix Feynman--Kac formula writes the canonical trace as an integral over the independent shifted harmonic loops, with electronic weight
+\begin{equation}\label{eq:w}
+ W_{\mathrm e}(x)
+   =\Tr_N\,\mathcal T\exp\left(\int_0^\beta\sum_j x_j(s) B_j\,ds\right).
+\end{equation}
+Here the trace in \eqref{eq:w} is electronic, and the harmonic measures carry their unnormalized trace weights. Equivalently, use free Wiener loops of diffusion variance \(1/M\), with the elastic action included. One may derive the representation by the oscillator/multiplication Trotter product. At fixed \(L,\beta\), products sampled on refined time meshes converge pathwise by continuity. They are dominated in absolute value by
+\(\dim\mathcal H_N\exp(\beta\sum_j\sup_s|x_j(s)|)\), which is integrable against the harmonic loop measures. Thus the signed path weights converge in total variation relative to the harmonic representation. The unfurled weight need not give the pointwise spatial reflection inequality.
+
+Set \(r_j(s)=|x_j(s)|\). On an equally spaced time mesh of step \(h\), fix the sampled radii and write \(x_{j,l}=s_{j,l}r_{j,l}\) with \(s_{j,l}\in\{-1,1\}\). For a single harmonic loop the Mehler kernel has exponent
+\[
+ -A[(x_l-t)^2+(x_{l+1}-t)^2]+D(x_l-t)(x_{l+1}-t),
+\]
+where \(A=\tfrac12 M\omega\coth(\omega h)\) and \(D=M\omega\operatorname{csch}(\omega h)\).
+Consequently the signs, conditional on the radii and before electronic weighting, form independent ferromagnetic Ising rings over the different bonds. Their time-link coupling and site field are
+\begin{equation}\label{eq:signs}
+ \begin{aligned}
+ J_l&=M\omega\operatorname{csch}(\omega h)r_l r_{l+1}\ge0,\\
+ h_l&=(4A-2D)t r_l=2M\omega t\tanh(\omega h/2)r_l\ge0.
+ \end{aligned}
+\end{equation}
+Their sign-product expectations and the covariances of any sign product with a single sign are nonnegative by the Griffiths inequalities \cite{Griffiths,KS}. The sampled electronic weight is an absolutely convergent power series in the sampled hoppings whose coefficients are nonnegative, since the \(B_j\) have nonnegative matrix entries in the occupation basis, and the trace of every resulting product is nonnegative. The average over signs is therefore nonnegative and has the strictly positive constant term \(\dim\mathcal H_N\).
+
+This proves positivity of the folded cylinder weights. At fixed \(L,\beta\), use a countable dense set of times that are rational multiples of \(\beta\). Every finite cylinder in those times fits mesh refinements. The domination just proved and a monotone-class argument extend positivity to a folded path probability \(\mu\) after normalization by \(Z_{L,\beta}\). Single-time multiplication expectations are the corresponding quantum traces.
+
+\subsection{Spatial reflection}
+Reflect through the centers of two opposite bonds so that those two bonds are the seams. Tests \(F\) on one spatial half may depend on both shared seam radius paths. On the electronic matrices take the identification of the other half to be spatial reflection followed by conjugation in the real occupation basis and a particle-hole spin flip, denoted by \(\theta\). Within-half bonds go to the corresponding reflected bonds. A crossing bond is
+\[
+ L_b^+\theta(L_b^+)+L_b^-\theta(L_b^-),
+\]
+with \(L_b^\pm\) the spin raising and lowering matrices at the seam's left endpoint and products interpreted as products on the tensor factors.
+
+At each sampled time split the electronic exponential by a further Trotter product into left, right, and seam factors. Expand the seam factors in their displayed two terms. For each resulting word the left and right products have the same order of seam labels, with the right product the reflected conjugate of the word on that side. Its coefficient is a nonnegative combinatorial number times powers of the seam radii and a product of seam signs. Integrate \emph{only the seam signs} conditional on their radii. The coefficient becomes nonnegative by Griffiths I, independently of the coordinates in the interiors of the halves. The remaining oscillator integrations on the two sides are independent and reflected copies.
+
+The canonical projection is important: each half has \(L/2\) sites, and \(\theta\) pairs left charge \(q\) with right charge \(L/2-q\). For left matrix words \(U,V\) the canonical trace factor is exactly
+\[
+ \Tr_N(U\theta(V))
+   =\sum_{q=0}^{L/2}\tr_q(U)\,\overline{\tr_q(V)} .
+\]
+This identity does not require the individual half-words to preserve charge; charge-changing blocks have zero diagonal trace. Each paired crossing term preserves total charge. Multiplying the left and right words by the reflected-conjugate tests, the contribution after the two interior integrations is a nonnegative sum of squares for each seam word at fixed seam radii. Integration over their shared radii preserves that inequality.
+
+The expansions and inner Trotter limit are absolutely dominated by \(\dim\mathcal H_N\exp(\beta\sum_j\sup_s|x_j(s)|)\) at fixed volume and time. Passing the outer mesh limit gives \(\mu(F\,\theta F)\ge0\), where on radius functions \(\theta F\) means reflected complex conjugation. Density and positivity extend this from cylinder tests to bounded measurable half-space tests, including tests of the shared boundary radii. Any opposite pair of seam bonds is allowed since the odd-\(N\) hopping has no twist.
+
+\subsection{Time reflection}
+Cut the time circle at opposite times, including both endpoints in both half-circle tests. Condition on the \emph{signed} oscillator positions at the two endpoints. The two half-circle harmonic bridges are independent, and reversing one gives the same harmonic bridge weight and takes the electronic propagator to its adjoint, since the instantaneous Hamiltonian matrices are self-adjoint. The conditional electronic trace with \(F\,\theta F\) is accordingly the canonical Hilbert--Schmidt norm squared of the averaged half-propagator with the test inserted. This proves time reflection positivity for radius tests, with the same extension to bounded measurable tests as in space. The full radius measure is invariant under translations in time by cyclicity and under lattice translations by the untwisted spin representation.
+
+For comparison, the unfurled pointwise spatial Cauchy--Schwarz inequality can fail even at half filling. In the open four-site, two-particle matrix, take two successive seam gates \(e^{bB_2}\) and \(e^{-bB_2}\). At each side put one pulse of size \(a\) in one of the two time slots. The two diagonal traces, with the left and right pulses in the same slot, coincide. The trace with pulses in opposite slots exceeds them by
+\[
+ 2\sinh^2(b)(\cosh(a)-1)^2 .
+\]
+This follows by multiplication in the six-dimensional two-particle occupation basis: the gate \(e^{vB_j}\) is the identity on equal occupations, and has diagonal \(\cosh v\) and off-diagonal \(\sinh v\) on different occupations. Thus the sign integration on the seams, not a pointwise inequality for fixed signed paths, gives the spatial argument used here.
+
+\section{Bad cells in space-time}
+
+Set \(T=\sqrt M\) and take \(\beta=K_\tau T\), with \(K_\tau\) an even positive integer. The cell \((j,k)\) uses the two bonds \(j,j+1\) on the \emph{closed} time slab \([kT,(k+1)T]\) of the time circle. A cell is good if one fixed assignment of \([1-2\delta,1+2\delta]\) (strong) and \([0,2\delta]\) (weak) to the two bonds holds throughout the slab; otherwise it is bad. The phase of a good cell is \(+\) if its strong bond is even and \(-\) otherwise. Nearest-neighbor good cells have the same phase because they share a bond path or the pair at a time endpoint.
+
+\subsection{Chessboard estimate for overlapping cells}
+For a set \(S\) of cells put \(P(S)=\mu(\text{all cells in }S\text{ are bad})\), with \(P(\varnothing)=1\). Reflect across the boundaries of a spatial or temporal half torus of cells. Both half-tests can depend on the seam radii, as already allowed. The unordered bad event is invariant under reflection of its pair or time interval. If \(S_+\) and \(S_-\) are obtained by reflecting each half of \(S\) into the other half, reflection Cauchy--Schwarz gives
+\[
+ P(S)^2\le P(S_+)P(S_-),\qquad |S_+|+|S_-|=2|S|.
+\]
+Among maximizers of \(P(S)^{1/|S|}\) for \(S\ne\varnothing\), choose one of largest cardinality and then of fewest nearest-neighbor membership transitions. If the maximum is positive, both nonempty reflected sets in any cut must also maximize, by the product inequality. A half containing more members than the other would produce a larger maximizing set. Thus the two reflected sets have equal cardinality to the chosen one. The sum of their membership-transition counts equals twice the original count minus twice the number across the two cut interfaces, because the reflected interfaces match. A cut through any transition contradicts the minimizing choice. The torus of cells is connected, so the chosen maximizer is the full torus. When the maximum is zero the estimate is immediate. This proves
+\begin{equation}\label{eq:chess}
+ P(S)\le P(\text{all cells bad})^{|S|/(LK_\tau)}.
+\end{equation}
+Neither disjointness of the underlying random variables nor lengths that are powers of two are required.
+
+\subsection{A continuum estimate on the full bad event}
+A bad cell either spends at least \(T/2\) outside the inner-good pairs, or has a coordinate excursion of oscillation at least \(\delta\) in one of its bonds in that slab. Indeed, in the second case choose a time when the pair is inner-good. Badness for that assignment means one radius leaves its wider window at some time in the slab. The radius change is at least \(\delta\) and bounds the size of the corresponding coordinate change from below. On the full bad event either at least \(LK_\tau/2\) cells pay the first cost, contributing at least \(\gamma T LK_\tau/4\) to the integral in \eqref{eq:relative-energy}, or there are at least \(LK_\tau/4\) distinct bond--slab excursions: one such excursion can witness at most two cells.
+
+Use the bosonic reference \(h_{\mathrm{ref}}=P^2/(2M)+\alpha x^2\). The positive symmetric kernel \(K_T\) of \(e^{-Th_{\mathrm{ref}}}\) has norm at most one and trace
+\[
+ C_\alpha=\frac1{2\sinh(\sqrt{2\alpha}/2)} .
+\]
+The kernel of the reference path measure restricted to a slab excursion of size \(\delta\) is nonnegative and symmetric. The integral of each of its rows, and of each column, is at most
+\[
+ q=4\exp\{-M\delta^2/(8T)\}.
+\]
+In fact the weight from \(\alpha x^2\) is at most one, and oscillation at least \(\delta\) forces displacement at least \(\delta/2\) from the starting point at some time. The Brownian reflection principle and a Gaussian tail bound give the display. The Schur test gives operator norm at most \(q\); positivity of the restricted kernel as an operator is not needed. If \(h_*\) slabs are prescribed on a particular bond loop, its constrained integral is at most \(C_\alpha q^{\max(h_*-1,0)}\) when \(q<1\). Reserve one unrestricted kernel for the trace, relaxing one restriction by nonnegativity if necessary, and split it as \(K_{T/2}^2\). Two Hilbert--Schmidt factors give \(C_\alpha\) and the other factors are bounded in operator norm. When the excursion alternative holds, a union bound uses at most \(2^{LK_\tau}\) choices of flagged bond--slabs; their remaining powers of \(q\) number at least \(LK_\tau/4-L\).
+
+For the path numerator, norm estimation of the electronic propagator at each sampled time and then passage to the limit give
+\[
+ |W_{\mathrm e}(x)|\le \dim\mathcal H_N \exp\left(-\int_0^\beta E_{\mathrm e}(x(s))\,ds\right)
+ \le 2^L\exp\left(-\int_0^\beta E_{\mathrm e}(x(s))\,ds\right).
+\]
+Apply \eqref{eq:relative-energy} together with the elastic action, leaving the product reference loops, and divide by \eqref{eq:partition-lower}. The two alternatives give
+\begin{align}\label{eq:allbad}
+ P(\text{all cells bad})
+ \le {}& (2\max(1,C_\alpha))^L
+              e^{(4\alpha+\omega/2)TLK_\tau} \notag\\
+       &{}\times\left[e^{-\gamma TLK_\tau/4}
+                  +2^{LK_\tau}q^{LK_\tau/4-L}\right].
+\end{align}
+The replacement by absolute electronic weights is an upper bound on the numerator of the positive folded measure, not a positivity assumption on \(W_{\mathrm e}\). Let \(K_\tau\to\infty\) at fixed \(L,M\). The upper limit of the \(1/(LK_\tau)\)-power in \eqref{eq:allbad} is at most
+\[
+ e^{(4\alpha+\omega/2)T}\max(e^{-\gamma T/4},\,2q^{1/4})
+       \le e^{\,2-T\min(\gamma/8,\delta^2/64)} .
+\]
+Here \(\alpha\le\gamma/128,\delta^2/2048\) and \(\omega T=1\). Since \(T\ge2^{48}\), \(\kappa_0>2^{-24}\), \(\gamma>2^{-25}\), and \(\min(\gamma/8,\delta^2/64)>2^{-28}\), the upper limit is strictly below \(p=2^{-1000}\). For all sufficiently large even \(K_\tau\), allowed to depend on \(L,M\), \eqref{eq:chess} therefore gives
+\begin{equation}\label{eq:p}
+ P(S)\le p^{|S|}.
+\end{equation}
+The constant is uniform in \(L\) after taking the zero-temperature limit first; no infinite-time path convergence is needed.
+
+\section{Phase coherence in the finite tori}
+
+Fix two cells in the same time row and take \(K_\tau\ge L\). The risk that either endpoint is bad is at most \(2p\). If both are good but disconnected by nearest-neighbor good cells, take the dual edge boundary of the first good component. The outside neighbor of every boundary edge is bad. The boundary is even at every dual vertex, so its edges decompose into simple closed dual loops. A path joining the endpoints along their row has length at most \(L\) and crosses the union of the loops oddly. At least one loop crosses it oddly. A contractible such loop encloses one endpoint; a length-\(r\) loop of this type can be anchored within distance \(r+1\) of the endpoint, with at most \(128r^2\) directed anchors for both endpoints. A noncontractible such loop has \(r\ge L\) and an anchor crossing the fixed path, with at most \(4L\) choices. Every loop of \(r\) edges requires at least \(r/4\) distinct adjacent bad cells. Allow at most \(2^r\) choices of bad side along the loop and \(4^r\) dual walks from each anchor. By \eqref{eq:p}, the total risk is at most
+\[
+ 2p+128\sum_{r\ge4} r^2(8p^{1/4})^r+
+   4L\sum_{r\ge L}(8p^{1/4})^r < \varepsilon_0:=2^{-100}.
+\]
+The last comparison follows from \(8p^{1/4}=2^{-247}\), \(r^2\le 2^r\) for \(r\ge4\), and \(L\le r\) in the final sum. Good cells on a connecting path have a common corrected phase.
+
+Choose \(0\le\chi\le1\) smooth on \([0,\infty)\), equal to zero for \(r\le1/4\) and to one for \(r\ge3/4\), and put \(f(x)=\chi(|x|)\). Thus \(f\) is smooth with compactly supported derivatives. At time zero write
+\[
+ F_L=\frac1L\sum_j(-1)^j\chi(r_j(0)),\qquad F_+=\max(F_L,0).
+\]
+Let \(\sigma\in\{-1,1\}\) be the phase of the reference cell \((0,0)\), assigned arbitrarily if it is bad. For each \(j\), outside an event of probability at most \(\varepsilon_0\), the reference cell and \((j,0)\) are good and connected, in which case
+\(\chi(r_j(0))=(1+\sigma(-1)^j)/2\). Averaging gives
+\begin{equation}\label{eq:phase}
+ \E_\mu|F_L-\sigma/2|\le\varepsilon_0,\qquad
+ u:=\langle F_+\rangle_{L,\beta}\ge 1/4-\varepsilon_0/2,\qquad
+ \E_\mu[F_+\one_{\{\sigma=-1\}}]\le\varepsilon_0 .
+\end{equation}
+Indeed one-site translation flips \(F_L\) and preserves the measure, so \(u=\E_\mu|F_L|/2\), and \(0\le F_+\le 1/2\). Here and below \(\langle\cdot\rangle_{L,\beta}\) denotes the normalized canonical Gibbs trace at inverse temperature \(\beta\).
+
+\section{From bond magnitudes to the kinetic order parameter}
+
+\subsection{Signed coordinates}
+At fixed sampled radii let \(\E_I\) be the expectation of the bare signs in \eqref{eq:signs}. The sampled electronic weight is a sum of sign products with nonnegative coefficients. Griffiths II therefore gives
+\begin{equation}\label{eq:gks}
+ \E_I[s_j(0)W_{\mathrm e}]\ge \E_I[s_j(0)]\,\E_I[W_{\mathrm e}],
+ \qquad \E_I[s_j(0)]\ge0 .
+\end{equation}
+This is an insertion inequality, not a claim that the electronically weighted unfurled signs give a conditional probability.
+
+Let \(a_s=1-2\delta\). On a slab \([0,T]\) where \(r_j(s)\ge a_s\) throughout, the bare endpoint magnetization obeys in the mesh limit
+\begin{equation}\label{eq:magnetization}
+ \E_I[s_j(0)]\ge m(T):=\tanh(t a_s T/2).
+\end{equation}
+To see this, on a mesh remove the couplings to exterior times and decrease the interior coupling to \(J_0=M a_s^2/(2h)\) and field to \(h_0=t a_s h/2\), permissible for all sufficiently small \(h\) by \eqref{eq:signs}. Griffiths II gives the comparison. In the resulting chain with \(O(T/h)\) sites, configurations with a broken link have total weight relative to the aligned configurations bounded by
+\[
+ e^{2h_0 K'}\big[(1+e^{-2J_0})^{K'}-1\big],
+\]
+where \(K'\) may be taken as the number of sites. This follows by classifying configurations by their number of broken links; it tends to zero, since \(h_0K'\) stays bounded and \(J_0\) grows as \(h^{-1}\). The two aligned configurations have endpoint magnetization equal to the hyperbolic tangent of the total field, which tends to the expression in \eqref{eq:magnetization}. On nested meshes the sampled strong-slab event decreases to the actual continuous-time constraint. The fixed-volume domination in Section~\ref{sec:fold} applies to \eqref{eq:gks} with the nonnegative multiplier \(r_j(0)F_+\) and passes it to the continuum.
+
+When \(j\) is even, \(\sigma=+1\) and connection-goodness for \((j,0)\) imply a strong slab for bond \(j\). The part of \(u\) excluded by these events is at most \(2\varepsilon_0\) by \eqref{eq:phase} and \(F_+\le1/2\). Inserting \eqref{eq:magnetization} into \eqref{eq:gks} gives
+\begin{equation}\label{eq:even}
+ \langle x_j F_+\rangle_{L,\beta}
+   \ge a_s m(T)(u-2\varepsilon_0)\qquad(j\ \text{even}).
+\end{equation}
+The omitted conditional insertions are nonnegative. When \(j\) is odd, the same event implies \(r_j(0)\le b_w:=2\delta\). The single-time position distribution in the quantum trace is genuinely positive, and after folding the radius measure is positive for the full paths. Thus
+\begin{equation}\label{eq:odd}
+ \langle x_j F_+\rangle_{L,\beta}
+ \le \E_\mu[r_j(0)F_+]
+ \le b_wu+6\sqrt{\varepsilon_0}\qquad(j\ \text{odd}).
+\end{equation}
+For the last estimate use Cauchy--Schwarz off the event and \(F_+^2\le F_+/2\). For fixed \(L,M\) and all sufficiently large \(\beta\),
+\[
+ H_L\ge\sum_j\big(P_j^2/(2M)+x_j^2/4-4\big),\qquad
+ \langle H_L\rangle_{L,\beta}\le2L ,
+\]
+by \(\|B_j\|\le1\), \(t<1\), \eqref{eq:partition-lower}, and thermal convergence to \(E_0(L)\). Spatial translation then gives \(\langle x_j^2\rangle_{L,\beta}\le24\), sufficient for \eqref{eq:odd}.
+
+Put \(X_\pi=L^{-1}\sum_j(-1)^j x_j\). For the specified mass, \(m(T)\ge1/2\). With \(u\ge1/5\) and \(a_s/2-b_w=13/32\), \eqref{eq:even}--\eqref{eq:odd} give \(\langle X_\pi F_+\rangle_{L,\beta}\ge1/100\). Translation reverses both \(X_\pi\) and \(F_L\), hence
+\begin{equation}\label{eq:xf}
+ \langle X_\pi F_L\rangle_{L,\beta}
+     =2\langle X_\pi F_+\rangle_{L,\beta}\ge1/50 .
+\end{equation}
+Take \(\beta=K_\tau T\to\infty\) at each fixed \(L,M\). Position second moments are controlled in form by \(H_L+4L\), and the trace-class heat semigroup bounds the high-energy tails of the single-time traces with one \(x_j\) insertion. For example, its matrix element with the bounded \(F_L\) in an energy eigenvector of energy \(E\) is bounded by \(C_L\sqrt{1+E+4L}\). Hence \eqref{eq:xf} passes to the normalized ground trace.
+
+\subsection{Electronic bond order}
+Let \(P_\pi=L^{-1}\sum_j(-1)^jP_j\) and \(E=H_L-E_0(L)\) on the canonical sector. The constant \(t\) has no staggered part, so
+\[
+ [H_L,P_\pi]=i(X_\pi-B_\pi).
+\]
+For a normalized ground vector \(\psi\), this gives
+\begin{align*}
+ \big|\langle\psi,(X_\pi-B_\pi)F_L\psi\rangle\big|
+ &=\big|\langle P_\pi\psi,E F_L\psi\rangle\big|\\
+ &\le\|E^{1/2}P_\pi\psi\|\,\|E^{1/2}F_L\psi\|
+   \le\frac{\|f'\|_\infty}{2\sqrt M\,L}.
+\end{align*}
+For the final step, twice the relevant energy-form norms squared are ground-state expectations of the double commutators. They are bounded using
+\[
+ [P_\pi,[H_L,P_\pi]]=1/L,\qquad
+ [F_L,[H_L,F_L]]=M^{-1}\sum_j(\partial_jF_L)^2
+                       \le\frac{\|f'\|_\infty^2}{ML}.
+\]
+This gives an energy-form pairing estimate without using norms of extensive current operators. Averaging the estimate in the ground trace and applying \eqref{eq:xf} yields \(\langle B_\pi F_L\rangle_{L,0}\ge1/100\) for all sufficiently large \(L\). Since \(F_L\) commutes with \(B_\pi\) and \(\|F_L\|\le1/2\), Cauchy--Schwarz gives the positive lower limit for \(\langle B_\pi^2\rangle_{L,0}\).
+
+\section{Symmetry-broken thermodynamic ground states}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
+Choose a one-site translation eigenvector \(\psi_L\) in the canonical ground space with
+\(\langle\psi_L,B_\pi F_L\psi_L\rangle\ge1/100\), possible by taking a translation eigenbasis in the ground trace. Set \(s_L=\|F_L\psi_L\|\ge1/100\), and form
+\[
+ \phi_L^\pm=\frac{\psi_L\pm F_L\psi_L/s_L}{\sqrt2}.
+\]
+The two summands are orthogonal because \(F_L\) reverses the translation eigenvalue. Both vectors are two-site translation eigenvectors, and a one-site translation interchanges them up to a scalar. Odd expectations in \(\psi_L\) vanish, in particular those of \(B_\pi\) and \(F_LB_\pi F_L\). Thus
+\[
+ \langle\phi_L^\pm,B_\pi\phi_L^\pm\rangle
+   =\pm \frac{\langle\psi_L,B_\pi F_L\psi_L\rangle}{s_L},
+\]
+with magnitude bounded away from zero. The use of nearly degenerate finite-volume vectors to select broken-symmetry states is related to \cite{KT}.
+
+We show a vanishing ground-energy residual in norm; a small excess energy alone is not used as the infinite-volume ground-state criterion. For \(G=i[H_L,F_L]\) write
+\[
+ \begin{gathered}
+ G=\frac1L\sum_j(-1)^j A_j,\qquad
+ A_j=\frac{P_jf'(x_j)+f'(x_j)P_j}{2M},\\
+ H_j=\frac{P_j^2}{2M}+\frac{(x_j-t)^2}{2}-x_j B_j .
+ \end{gathered}
+\]
+Only the same oscillator contributes to the next commutator:
+\[
+ [G,[H_L,G]]=L^{-2}\sum_j[A_j,[H_j,A_j]].
+\]
+Each term is a differential expression of order at most two with bounded coefficients and derivatives, including bounded electronic coefficients. Indeed the commutator of a first-order expression with \(\partial^2\) is of order at most two, and its commutator with the multiplication potential is of order zero. The derivatives of \(f\) have compact support, so the at-most-linear potential derivatives cause no growth. Integration by parts bounds its quadratic form by \(C(M,t,f)\langle 1+P_j^2\rangle\). The oscillator regularity in Section~\ref{sec:model} justifies all these identities. The coercive form bound above and the upper trial bound imply \(\sum_j\langle P_j^2\rangle_{\psi_L}\le CML\). The double commutators thus give
+\[
+ \langle G\psi_L,E G\psi_L\rangle=O(L^{-1}),\qquad
+ \langle F_L\psi_L,E F_L\psi_L\rangle=O(L^{-1}).
+\]
+Since \(G\psi_L=iE F_L\psi_L\), these are the third and first spectral moments on \(F_L\psi_L\). Cauchy--Schwarz bounds the second moment by \(O(L^{-1})\), so \(\|E\phi_L^\pm\|\to0\).
+
+The \(\phi_L^\pm\) have uniformly bounded local oscillator kinetic and coordinate second moments, by their two-site translation symmetry, \(O(L)\) total energy, and the coercive lower bound. Compact resolvent on each finite set of oscillators makes the local density matrices tight and precompact in trace norm; the electronic local matrices are finite dimensional. Use a common diagonal subsequence for the two states.
+
+For the local commutator condition, use particle-number-preserving local tests \(A\) with smooth finite-Hermite-rank oscillator matrix operations and the identity. These preserve the canonical sector and form a local energy core. For large rings,
+\[
+ \langle\phi_L^\pm,A^\dagger[H_L,A]\phi_L^\pm\rangle
+ =\langle A\phi_L^\pm,E A\phi_L^\pm\rangle
+     -\langle A^\dagger A\phi_L^\pm,E\phi_L^\pm\rangle .
+\]
+The first term is nonnegative. The absolute value of the second is bounded by
+\(\|A\|^2\|E\phi_L^\pm\|\to0\).
+The local commutator expectations converge along the subsequence. Finite-rank oscillator pieces and their commutators are bounded. Decompose local oscillator operations into their finite-rank and identity parts; remaining unbounded terms are at most linear positions multiplied by bounded coefficients commuting with those positions. Truncation of these positions uses the uniform second-moment bounds. The limiting commutator expectations are therefore nonnegative, giving the stated canonical ground states. Their mean density per two sites is \(1/2\) because each finite state is canonical and two-site invariant. The opposite bond expectations persist because the finite-state \(B_\pi\) expectation is exactly half the expectation of the local difference \(B_{2j}-B_{2j+1}\).
+\end{proof}
+
+\begin{thebibliography}{9}
+
+\bibitem{WPH}
+M.~Weber, F.~Parisen Toldin, and M.~Hohenadler,
+\emph{Competing orders and unconventional criticality in the Su--Schrieffer--Heeger model},
+Phys. Rev. Research \textbf{2} (2020), 023013.
+\href{https://doi.org/10.1103/PhysRevResearch.2.023013}{doi:10.1103/PhysRevResearch.2.023013};
+\href{https://arxiv.org/abs/1905.05218v2}{arXiv:1905.05218v2}.
+
+\bibitem{KL}
+T.~Kennedy and E.~H.~Lieb,
+\emph{Proof of the Peierls instability in one dimension},
+Phys. Rev. Lett. \textbf{59} (1987), 1309--1312.
+\href{https://doi.org/10.1103/PhysRevLett.59.1309}{doi:10.1103/PhysRevLett.59.1309}.
+
+\bibitem{Catalogue}
+Physics Open Problems,
+\emph{Peierls dimerization with quantum phonons in the Su--Schrieffer--Heeger chain},
+\href{https://jgmcm.github.io/problems/#problem-047}{Problem 047}.
+
+\bibitem{LN}
+E.~H.~Lieb and B.~Nachtergaele,
+\emph{Stability of the Peierls instability for ring-shaped molecules},
+Phys. Rev. B \textbf{51} (1995), 4777--4791.
+\href{https://doi.org/10.1103/PhysRevB.51.4777}{DOI};
+\href{https://arxiv.org/abs/cond-mat/9410100}{arXiv:cond-mat/9410100}.
+
+\bibitem{Griffiths}
+R.~B.~Griffiths,
+\emph{Correlations in Ising ferromagnets. I},
+J. Math. Phys. \textbf{8} (1967), 478--483.
+
+\bibitem{KS}
+D.~G.~Kelly and S.~Sherman,
+\emph{General Griffiths' inequalities on correlations in Ising ferromagnets},
+J. Math. Phys. \textbf{9} (1968), 466--484.
+\href{https://doi.org/10.1063/1.1664600}{doi:10.1063/1.1664600}.
+
+\bibitem{KT}
+T.~Koma and H.~Tasaki,
+\emph{Symmetry breaking and finite-size effects in quantum many-body systems},
+J. Stat. Phys. \textbf{76} (1994), 745--803.
+\href{https://arxiv.org/abs/cond-mat/9708132}{arXiv:cond-mat/9708132}.
+
+\end{thebibliography}
+\end{document}
