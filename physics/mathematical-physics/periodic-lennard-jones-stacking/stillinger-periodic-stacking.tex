@@ -1,0 +1,1049 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,mathtools,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={No intermediate periodic stack near the Lennard--Jones HCP--FCC transition},
+  pdfauthor={Felix Dongting Fei},
+  pdfsubject={Untruncated 12--6 Lennard--Jones enthalpy for periodically stacked triangular planes}
+}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\mean}{mean}
+\DeclareMathOperator{\hull}{hull}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Hinf}{\mathcal H}
+\newcommand{\avg}[1]{\langle #1\rangle}
+\newcommand{\TT}{\mathrm T}
+\newcommand{\FF}{\mathrm F}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\given}{\,:\,}
+\numberwithin{equation}{section}
+\title[Periodic Lennard--Jones stacking]{No intermediate periodic stack near the Lennard--Jones HCP--FCC transition}
+\author{Felix Dongting Fei}
+\date{December 20, 2026 (manuscript date)}
+\subjclass[2020]{82B05, 49J40, 65G40}
+\keywords{Lennard--Jones potential, close-packed layers, stacking, pressure enthalpy, interval arithmetic}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+Stillinger asked whether the high-pressure competition between hexagonal close packing
+and face-centered cubic packing for the Lennard--Jones potential might conceal an
+intermediate stacking once adjacent planes can compress by different amounts.
+We rule out intermediate finite-period stackings in the triangular-layer ABC model
+for the full, untruncated \(12\)--\(6\) interaction and reduced pressures
+\(p\sigma^3/\epsilon\in[878,879]\). The common in-plane lattice spacing and every
+positive vertical gap are optimized, with no period cutoff. Each mixed period
+has strictly higher enthalpy than the lower of the separately optimized HCP
+and FCC branches. The proof uses a local block bound to exclude remote lattice
+scales and a pressure-stationary virial to localize the remaining minimizers.
+In the resulting narrow region, a uniform Hessian bound controls relaxation
+relative to the cost of changes in local stacking type. All computational
+sign tests use exact arithmetic with explicit bounds on omitted interactions.
+The result is a comparison within the stated layered class, not an unrestricted
+three-dimensional crystallization theorem.
+\end{abstract}
+\maketitle
+
+\section{Introduction and statement}\label{sec:model}
+
+Stillinger computed the pressure enthalpies of several classical Lennard--Jones
+crystals and identified a near degeneracy of HCP and FCC under strong
+compression. He asked whether an intervening planar sequence could be selected
+if distinct layer gaps were allowed to relax \cite[Sec.~IV]{stillinger}.
+The quoted transition values in the abstract and Table~I differ in their last
+reported digits. We work in the explicit window \([878,879]\), without using
+either value to set the relative energies of the branches.
+
+There are two obstructions to settling the question by direct comparison
+of a list of configurations. First, the count of distinct finite-period
+stacks is unbounded, and long periods can conceal a small number of changes
+of local stacking type. Second, a minimizer at unrestricted lattice spacing
+need not be perturbatively close to ideal close packing. In particular,
+body-centered cubic packing viewed down a \([111]\) axis is a permitted
+remote geometry in this model (its relative gap is \(1/(2\sqrt6)\)). It is excluded below by an enthalpy bound,
+not by assuming the relevant geometries lie in one strain basin.
+
+Exact lattice sums for ideal Barlow stacks were developed in \cite{cooper}.
+Loach and Ackland \cite{loach} use registry correlations to organize
+stacking energies, including energies of finite relaxed configurations.
+Robles-Navarro, Cooper, Travesset and Schwerdtfeger
+\cite[Case~3 and Appendix~E]{robles} optimize individual gaps for a finite
+family, initialized near close packing, and emphasize the possible role
+of near degeneracy. These are not bounds on all periods or all gaps and
+lattice scales. Stable intermediate polytypes for truncated potentials
+\cite{partay} do not contradict a result for the untruncated potential.
+
+\subsection{The model}
+Lengths are measured in \(r_e=2^{1/6}\sigma\) and energies in \(\epsilon\).
+The pair potential is
+\[
+                 V(r)=r^{-12}-2r^{-6}\qquad(r>0).
+\]
+Let \(\Lambda=\Z e_1+\Z e_2\), where \(e_1=(1,0)\) and
+\(e_2=(1/2,\sqrt3/2)\), and put \(v=(e_1+e_2)/3\).
+An admissible stacking word \(S=(s_i)\) is periodic of finite length \(N\),
+with entries in \(\Z/3\Z\) and \(s_i\ne s_{i+1}\), including at the seam.
+The \(i\)-th plane has point set \(a(\Lambda+s_i v)\) and height \(z_i\).
+Here \(a>0\) is the same in every plane, \(h_i=z_{i+1}-z_i>0\)
+is an arbitrary positive periodic sequence, and
+\[
+ \begin{gathered}
+ z_{i,m}:=z_{i+m}-z_i=\sum_{j=0}^{m-1}h_{i+j}, \qquad
+ \bar h:=N^{-1}\sum_{i=0}^{N-1}h_i,\\
+ e(i,m):=\boldsymbol1_{\{s_i\ne s_{i+m}\}} .
+ \end{gathered}
+\]
+We use the infinite periodic lift for every pair, also when \(m>N\).
+The two nonzero lateral offsets give identical sums by lattice inversion.
+Write \(\avg f=N^{-1}\sum_{i=0}^{N-1}f_i\) for a period average.
+
+For \(e=0,1\) and \(j,k\in\Z\), set
+\[
+ b_e(j,k)=(j+e/3)^2+(j+e/3)(k+e/3)+(k+e/3)^2.
+\]
+For positive layer distance, define
+\begin{align*}
+ Q_{s,e}(a,z)&=\sum_{j,k\in\Z}(a^2b_e(j,k)+z^2)^{-s},
+ &
+ \Phi_e(a,z)&=Q_{6,e}(a,z)-2Q_{3,e}(a,z).
+\end{align*}
+We allow \(z=0\) for \(\Phi_1\) and assign \(\Phi_0(a,0)=+\infty\).
+When using an in-plane sum at \(z=0\), we omit \((j,k)=(0,0)\).
+The reduced physical pressure is \(\Pi=p\sigma^3/\epsilon\).
+Since the dimensionless volume per atom is \(\sqrt3\,a^2\bar h/2\)
+and \(pr_e^3/\epsilon=\sqrt2\,\Pi\), the enthalpy per atom is
+\begin{equation}\label{eq:enthalpy}
+ H(a,h;S,\Pi)=E_{\rm pl}(a)+P(a)\bar h
+       +\avg{\sum_{m\ge1}\Phi_{e(i,m)}(a,z_{i,m})},
+\end{equation}
+where \(P(a)=\Pi\sqrt{3/2}\,a^2\) and
+\(E_{\rm pl}(a)=\tfrac12\sum_{\Lambda\setminus\{0\}}V(a|u|)\).
+Only the in-plane sum has a factor \(1/2\): each pair of
+distinct planes is counted once by its upward separation.
+The plane sums and the infinite period sum converge absolutely
+for every admissible configuration. The per-site energy also agrees
+with the thermodynamic limit of finite boxes, by summability of the
+interaction for a fixed periodic packing.
+
+Let
+\[
+ H_S^*(\Pi)=\inf_{a>0,\,h_i>0}H(a,h;S,\Pi)
+\]
+with the gaps subject only to the chosen period.
+The abbreviations \(H_{\HH}^*(\Pi)\) and \(H_{\FF}^*(\Pi)\) refer to the
+pure HCP and FCC branches with the same optimization.
+A relabeling of registries, a cyclic shift, or a reversed stacking sense
+does not change the corresponding pure branch.
+
+\begin{theorem}\label{thm:main}
+For every \(\Pi\in[878,879]\) and every admissible finite-period word
+that is not a pure HCP or FCC repeat,
+\[
+ H_S^*(\Pi)>\min\{H_{\HH}^*(\Pi),H_{\FF}^*(\Pi)\}.
+\]
+The minimum over the class is attained by a pure branch. The two pure
+enthalpies in the comparison are optimized separately over lattice spacing
+and gaps; no common-volume constraint is imposed.
+\end{theorem}
+
+The window, the triangular in-plane shape, the three registries and
+the periodic stacking hypothesis are part of the theorem. It makes
+no statement about aperiodic minimizers, isolated relaxed interfaces,
+or the location or uniqueness of a pure-branch crossing. In particular,
+we do not claim that all stationary configurations or metastable states
+are close packed.
+
+\section{Global bounds and existence}\label{sec:global}
+
+\subsection{A stability split and an FCC trial}
+
+Let \(S_{12}\) be the repulsive inverse-twelfth pair sum per atom with
+the same counting as in \eqref{eq:enthalpy}. By Yuhjtman's stability
+bound \cite{yuhjtman}, with \(B=14.316\), and
+\[
+ V(r)=\theta r^{-12}+(1-\theta)^{-1}
+                   V\bigl(r/(1-\theta)^{1/6}\bigr)
+       \qquad(0\le\theta<1),
+\]
+we have \(H\ge\theta S_{12}-B/(1-\theta)+P(a)\bar h\).
+Apply the finite-particle bound to larger boxes and pass to the per-atom
+limit; summability is only needed at each individual configuration,
+so no uniform density assumption is introduced. In-plane nearest
+neighbors contribute \(3a^{-12}\) to \(S_{12}\).
+In each registry of frequency \(p_u>0\), connect each plane to its
+next occurrence of that registry, with one aligned atom pair per
+lateral cell. The sum of lengths in that registry is one vertical
+period length. Jensen's inequality thus bounds this contribution
+by \(\sum_u p_u^{13}\bar h^{-12}\ge (3\bar h)^{-12}\).
+The contribution remains valid if a registry is absent.
+
+In particular
+\begin{equation}\label{eq:coercive}
+ \begin{gathered}
+ H\ge 3\theta a^{-12}+C(\theta,\Pi)a^{24/13}-B/(1-\theta),\\
+ C(\theta,\Pi)^{13}=13^{13}\theta
+                   \bigl(\Pi\sqrt{3/2}/36\bigr)^{12},
+ \end{gathered}
+\end{equation}
+by explicitly minimizing the pressure and aligned-pair bound in
+\(\bar h\). For any \(0<\theta<1\) this is coercive in \(a\).
+The exact rational tests in Appendix~\ref{sec:certificate} give
+\begin{equation}\label{eq:trial}
+          H_{\FF}^*(\Pi)\le H_{\rm FCC\ trial}(\Pi)<471.519994
+          \qquad (878\le\Pi\le879).
+\end{equation}
+The trial uses ordinary FCC at \(a=0.7721\) and \(h_i=a\sqrt{2/3}\).
+For transparency its lattice points in nearest-neighbor units are
+\((j,k,l)/\sqrt2\), \(j+k+l\) even. In the max-index cube of radius
+\(16\) the repulsive and attractive sums have exact positive rational
+coefficients \(32(j^2+k^2+l^2)^{-6}\) and
+\(4(j^2+k^2+l^2)^{-3}\) before the \(a^{-12}\) and \(-2a^{-6}\)
+factors. For the energy upper bound keep the negative terms in the
+cube and omit them outside. Bound the omitted repulsion by grouping
+complete cubic shells of \(24m^2+2\) possible points, using
+\(j^2+k^2+l^2\ge m^2\), and then integral upper bounds.
+The pressure uses \(\Pi=879\) and \(P(a)\bar h=\Pi a^3\).
+
+The bounds \eqref{eq:coercive} with \(\theta=5/6\) on the left and
+\(11/20\) on the right imply \(H>472\) whenever \(a\le0.65\) or
+\(a\ge1.37\). For the first test the lower function, using a rational
+lower value for \(C\), is decreasing up to \(0.65\); its value there
+is \(>486.73\). For the second, discarding \(3\theta a^{-12}\)
+already gives \(>478.85\) on \(a\ge1.37\).
+On the remaining \(a\)-range the pressure and stability alone exclude
+\(\bar h\ge1.10\) for \(H\le472\); the aligned repulsion with
+\(\theta=1/2\) excludes \(\bar h\le0.10\).
+
+\subsection{Two exterior pockets}
+Let \(F(y)=(1/3+y^2)^{-6}\). Use its convex decreasing minorant
+\(G\), which agrees with \(F\) on \(y\ge0.27\) and is its tangent
+at \(0.27\) below that point. Indeed \(F''\) switches sign at
+\(1/\sqrt{39}<0.27\); the endpoint inequality
+\(F(0.27)-0.27F'(0.27)\le F(0)\) follows by rational evaluation.
+Combining the convex part with the endpoints of the concave part
+proves the minorant property. The three closest projections between
+unlike adjacent planes contribute another \(3a^{-12}G(\bar h/a)\)
+by Jensen. They are disjoint from the previous terms. This gives a
+lower bound \(D\) for \(S_{12}\),
+\[
+       D=3a^{-12}+3a^{-12}G(\bar h/a)+(3\bar h)^{-12}.
+\]
+Optimizing the stability split as a function of \(D\) gives
+\begin{equation}\label{eq:stability}
+ H\ge P(a)\bar h+
+ \begin{cases}
+    D-2\sqrt{BD},&D\ge B,\\
+    -B,&D<B .
+ \end{cases}
+\end{equation}
+The right side is nondecreasing in \(D\). On a closed rectangle
+\([a_0,a_1]\times[h_0,h_1]\) it suffices to lower-bound \(D\)
+with \(a=a_1\), \(\bar h=h_1\), and argument \(h_1/a_0\) in
+\(G\), and to use \(878\cdot1.22474\,a_0^2 h_0\) for the pressure term.
+Rational upward rounding of the square root supplies lower
+enclosures over the whole rectangle. The original three certified
+\(a\)-slabs are reported in Table~\ref{tab:coarse}.
+
+A second cut uses a cyclic constraint rather than a larger
+grid of configurations. Define \(d_i=1\) for an all-different
+registry triple \((s_i,s_{i+1},s_{i+2})\) and \(d_i=0\) otherwise.
+Set \(f=\avg{d_i}\), \(y=\bar h/a\), and
+\(\ell=a^{-1}\avg{(h_i+h_{i+1})(1-d_i)}\).
+At most three registry-specific next-occurrence chains traverse
+one vertical period each. The \(d_i=0\) terms have next occurrence
+at lag two and contribute \(\ell\) to the total normalized
+next-occurrence length per layer; the complementary terms
+contribute at most \(3y-\ell\).
+Moreover the three nearest unlike lateral interactions at lag two
+exist on the \(d_i=1\) terms and are disjoint from the chosen
+same-registry pairs. This proves the following bound for \(a^{12}S_{12}\):
+\begin{equation}\label{eq:cycle}
+ 3+3G(y)
+   +\frac{(1-f)^{13}}{\ell^{12}}
+   +\frac{f^{13}}{(3y-\ell)^{12}}
+   +3fG\bigl((2y-\ell)/f\bigr).
+\end{equation}
+Zero weights are understood by the convex perspective convention.
+For a rational \(y_0>0\), put \(g=G(2y_0)\),
+\(d=G'(2y_0)\), and \(W_0=(3y_0)^{-12}\). Tangent cuts for
+the last three terms of \eqref{eq:cycle} are respectively
+\[
+ \begin{gathered}
+ 13k^{-12}(1-f)-12k^{-13}\ell,\quad
+ 13W_0 f-12(3y_0)^{-13}(3y-\ell),\\
+ 3(g-2y_0d)f+3d(2y-\ell).
+ \end{gathered}
+\]
+Here \(k>0\) is chosen by exact rational inequalities so that the
+combined \(f\)-coefficient is nonpositive and the
+\(\ell\)-coefficient nonnegative. Substituting \(f=1\), \(\ell=0\)
+in this lower affine function proves a lower bound for
+\eqref{eq:cycle} of
+\[
+ 3+3G(y)+W_0+3g+\bigl[-36(3y_0)^{-13}+6d\bigr](y-y_0).
+\]
+Taking the maximum over the certified tangents and the
+original aligned-pair bound retains monotonicity in \(y\).
+This reduces the second certificate to two scalar variables
+\(a,\bar h\), with no search over \(N\) or \(S\).
+Table~\ref{tab:coarse} records its slabs. Thus every configuration with
+\(H\le472\) has
+\begin{equation}\label{eq:pockets}
+            a\in(0.718,0.845)\ \cup\ (1.145,1.315).
+\end{equation}
+
+\begin{table}[tb]
+\caption{Closed scalar slabs on which the enthalpy exceeds \(472\).
+Each leaf verifies a rectangle of \(a,\bar h\), not a stacking word.}
+\label{tab:coarse}
+\centering
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Certified slabs in \(a\)&Leaves&Bound used\\
+\midrule
+\([0.65,0.715]\) &109& \eqref{eq:stability}\\
+\([0.86,1.11]\) &269& \eqref{eq:stability}\\
+\([1.34,1.37]\) &37& \eqref{eq:stability}\\
+\([0.715,0.718]\) &217& \eqref{eq:cycle}\\
+\([0.845,0.86]\) &535& \eqref{eq:cycle}\\
+\([1.11,1.14]\) &126& \eqref{eq:cycle}\\
+\([1.14,1.145]\) &148& \eqref{eq:cycle}\\
+\([1.315,1.34]\) &247& \eqref{eq:cycle}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Existence on a finite-period closure}
+We allow nonnegative gaps for compactness and assign \(+\infty\)
+to coincidence of two planes of the same registry. For any fixed
+period \(N\) and \(a\) in a fixed compact positive interval, the
+negative part of a plane sum is bounded by \(C\min(1,z^{-4})\),
+uniformly in \(e\). For \(z\le1\), separate finitely many nearby
+terms (each \(V\ge-1\)) and use the lateral tail; for \(z\ge1\)
+use the integral estimate in \eqref{eq:voronoi} below.
+Put \(T=N\bar h\). In the upward pair sum, all length-\(m\)
+steps span at least \(\lfloor m/N\rfloor T\). For \(T\to\infty\)
+the negative total remains bounded for fixed \(N\), so the
+pressure term diverges. For \(T\downarrow0\) the negative total is
+\(O_N(1+T^{-1})\), whereas the aligned image at distance \(T\)
+has energy \(T^{-12}-2T^{-6}\). On a fixed enthalpy sublevel
+the total period height therefore stays away from zero and infinity.
+Together with \eqref{eq:coercive}, this gives compactness in
+\(a\) and the closed gap variables for each word separately.
+The far-period tail is uniform there; the assigned infinite
+same-registry coincidences make the energy lower semicontinuous.
+Thus the closure has a finite minimizer whenever a competitive
+sublevel is nonempty. The estimates below show that such a
+minimizer in the remaining pocket has strictly positive gaps.
+We will also use this compactness at fixed \(a\).
+
+\section{Plane tails and force localization}\label{sec:forces}
+
+\subsection{Elementary infinite-sum controls}
+For a square-index cutoff \(K\), the discarded \(Q_{s,e}\) mass
+is at most
+\begin{equation}\label{eq:lattail}
+ T_s(a,K)=\frac{8}{(2s-2)K^{2s-2}}
+            \left(\frac{4}{3a^2}\right)^s
+            \left(1-\frac{1}{3(K+1)}\right)^{-2s}.
+\end{equation}
+A shell \(k\) has \(8k\) sites and \(b_e\ge \tfrac34(k-1/3)^2\);
+the displayed bound uses the integral for the resulting inverse
+power sum. For a second estimate, let \(R\) be a bound on the
+Voronoi radius and \(A\) the planar cell area. For every \(z>0\),
+\begin{equation}\label{eq:voronoi}
+ Q_{s,e}(a,z)\le
+   \frac{\pi}{(s-1)A}
+       \left(1+\frac{R}{z}+\frac{R^2}{z^2}\right)^s z^{2-2s}.
+\end{equation}
+In the cell of a site \(u\), any point \(x\) satisfies
+\(z^2+|x|^2\le(1+R/z+R^2/z^2)(z^2+|u|^2)\).
+Integrate the inverse power over all cells. These two bounds
+apply to the in-plane and interplane sums, and to derivatives
+by raising the power. In particular,
+\begin{align}
+ \partial_z\Phi_e&=12z(Q_{4,e}-Q_{7,e}),\label{eq:dz}\\
+ \partial_z^2\Phi_e&=12(Q_{4,e}-Q_{7,e})-96z^2 Q_{5,e}
+                        +168z^2 Q_{8,e}.\label{eq:ddz}
+\end{align}
+For \(z\) tending to infinity the first derivative is \(O(z^{-5})\).
+For each fixed positive total period the weighted sum of these
+bounds over intervals spanning a cut converges absolutely.
+
+\subsection{A unilateral packing argument}
+Write \(E=NH\) for the per-period enthalpy. Its gap derivative
+\(f_i=\partial E/\partial h_i\) is \(P(a)\) plus the sum of
+\(\partial_z\Phi_e\) over all layer pairs straddling one lifted cut
+at \(i\). Differentiation counts every occurrence of \(h_i\),
+including repeated occurrences in a wrapped window; pairs of the lift
+spanning the cut give this exact multiplicity. At a zero gap we use
+the right derivative of the finite-energy closure.
+
+For a prescribed length \(L>0\), let \(M\) be the most layers in
+a closed slab of length \(L\). Group layers on either side of
+any cut into half-open bins of width \(L\), starting from the
+nearest layer on that side. There are at most \(M\) layers per bin.
+An opposite pair in bins \(r,s\) has separation at least
+\((r+s)L\), and there are at most \((n+1)M^2\) such pairs
+with \(r+s=n\). If \(M\ge4\), some registry occurs at least
+\(\lceil M/3\rceil\) times in a slab attaining \(M\); a consecutive
+same-registry separation within that slab is \(0<z\le L/k\), with
+\(k=\lceil M/3\rceil-1\). The aligned atom of this pair contributes
+\(-12z^{-13}(1-z^6)\) to its plane force; bound the remaining
+positive terms by the off-axis inverse-eighth sum. With the
+bin bound on all positive crossing terms, the derivative at a
+cut through this pair is bounded above by
+\[
+                      P+C_{\rm cut}M^2-C_{\rm rep}k^{13}.
+\]
+The elementary inequality \(M^2\le36k^{13}\) makes the check
+independent of \(M\). The strict negative sign rules out such a
+slab at a minimizing gap profile, even if the selected gap
+is zero. Table~\ref{tab:packing} lists the three uses.
+In the last row we instead differentiate in relative gaps
+\(\gamma=h/a\), use \(P a\) in place of \(P\), and write
+\(\phi_e(a,y)=\Phi_e(a,ay)\). For example,
+\(\phi_e=a^{-12}F_6^e-2a^{-6}F_3^e\), with
+\(F_s^e(y)=\sum_{j,k}(b_e(j,k)+y^2)^{-s}\).
+All constants come from \eqref{eq:lattail}--\eqref{eq:dz}
+and the finite interval tests stated in Appendix~\ref{sec:certificate}.
+The rounded inequalities in the table are display bounds.
+
+\begin{table}[tb]
+\caption{Packing inputs at the gap minimizers. The rightmost inequality
+is verified with \(P\) replaced by \(aP\) in relative units.}
+\label{tab:packing}
+\centering
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+\(a\)-range & \(L\) & \(C_{\rm cut}\) upper & Packing check\\
+\midrule
+\([1.145,1.315]\)&\(0.645\)&\(37.349\)&\(P+36C_{\rm cut}<C_{\rm rep}\)\\
+\([0.718,0.845]\)&\(0.600\)&\(133.539\)&\(P+36C_{\rm cut}<C_{\rm rep}\)\\
+\([0.7720,0.7722]\)&\(0.75\) (relative)&\(221.397\)&
+\(aP+36C_{\rm cut}<C_{\rm rep}\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Gap bounds in the two pockets}\label{sec:gap-results}
+At high \(a\) the packing estimate gives \(M\le3\). Its same-registry
+force test also has \(P+9C_{\rm cut}<C_{\rm rep}\) for \(z\le L\);
+so any same-registry separation exceeds \(L\).
+Any three successive gaps span four layers and likewise have sum
+\(>L\). Every gap is \(<1\): above or at \(1\), each crossing
+radial distance is at least \(1\), so every force is nonnegative
+and the pressure is strictly positive. This conclusion does not
+assume all gaps positive; unlike zero gaps are allowed in the
+local energy bound of Section~\ref{sec:high}.
+
+For \(a\in[0.718,0.845]\), the same \(M\le3\) estimate first
+allows increasing any gap \(h\le0.10\) to \(0.30\). The packing count
+cannot increase during this operation. Compare the single
+nearest-plane potential values at \(h\) and \(0.30\), and bound the
+other positive force and the pressure by \(9C_{\rm cut}+P\).
+This gives a strictly negative energy change.
+The nearest-plane force plus this cap is negative on
+\([0.10,0.50]\), ruling out that interval.
+Once all gaps exceed \(0.50\), each nonnearest interval of length
+\(m\) has distance at least \(m/2\), giving the sharper bound
+used for \([0.50,0.55]\). At \(h\ge0.70\), all nonnearest
+crossing intervals have distance \(>1\), hence nonnegative forces,
+and the nearest force plus pressure is positive. The result is
+\begin{equation}\label{eq:physicalbox}
+    0.55<h_i<0.70
+       \quad\text{at every gap minimum for } a\in[0.718,0.845].
+\end{equation}
+
+Finally, for \(a\in[0.7720,0.7722]\), use relative coordinates
+in the last row of Table~\ref{tab:packing}. The positive
+relative-plane force is at most \(20\) globally and at most
+\(C_t y^{-5}\) for \(y\ge3\), with
+\(C_t=16(0.7720)^{-6}(13/9)^4\). The force is nonpositive
+for \(0\le y\le1\). For the latter, \(F_7^e/F_4^e\)
+decreases with \(y\) by log-convexity of \(F_s^e\) in \(s\)
+and the derivative formula \( (F_s^e)'=-2sy F_{s+1}^e\);
+its checked value at \(y=1\) exceeds \((0.7722)^6\).
+The short-gap comparison at \(0.10,0.30\) and the cut cap
+first yield \(\gamma>0.60\). The estimates then improve
+successively to \(0.77\) and \(0.80\).
+For the first improvement use the global cap for \(m=2,3,4\)
+and the tail \(C_t(0.60)^{-5}/(3\cdot4^3)\); for the second
+keep \(m=2,3\) and use \(C_t(0.77)^{-5}/(3\cdot3^3)\).
+When \(\gamma\ge0.83\), nonnearest intervals have
+relative length \(>\gamma+0.80>1/0.7720\), and are nonnegative
+in the derivative. The positive nearest derivative plus
+relative pressure excludes that range. Thus
+\begin{equation}\label{eq:relativebox}
+    0.80<\gamma_i<0.83
+      \quad\text{at every gap minimum for } a\in[0.7720,0.7722].
+\end{equation}
+The one-coordinate arguments exclude arbitrarily sparse bad gaps;
+none follows merely from an average bound.
+
+\section{Exclusion of the remote pocket}\label{sec:high}
+
+Fix \(a\in[1.145,1.315]\) and a word. Minimize the gaps on their
+closure. The first row of Table~\ref{tab:packing} and the
+consequences stated after it apply. We bound the enthalpy at this
+minimum without imposing any additional ansatz on the gaps.
+
+\subsection{The local energy with a zero-sum correction}
+Consider a block of four successive gaps \((u,v,w,x)\in[0,1]^4\),
+with its three flags \((f,g,h)\in\{0,1\}^3\) from the
+all-different triples. Every subinterval of at least three gaps,
+and every same-registry subinterval, has length at least
+\(L=0.645\). Write \(A=u+v+w\), \(B_*=v+w+x\).
+The lag-two tags are \(f,g,h\), and the lag-three tags are
+\[
+        e_3(f,g)=\boldsymbol1_{\{f+g\ne2\}},\qquad e_3(g,h).
+\]
+For lag four take the sign increments
+\((1,2f-1,(2f-1)(2g-1),(2f-1)(2g-1)(2h-1))\);
+\(e_4\) is one unless their sum is zero modulo three.
+Reversal reduces the eight flag triples to the six
+\(000,001,010,011,101,111\).
+
+Truncate each plane sum with square-index cutoff \(K=7\),
+denoting the truncated kernels by \(\Phi_e^K\) (with \(a\)
+implicit) and similarly \(E_{\rm pl}^K\).
+The local expression below uses \(c_0=35\) and \(c_1=12\):
+\begin{align}
+ \mathcal F={}& E_{\rm pl}^K+\frac{P(a)}6(A+B_*) \notag\\
+ &+\frac{\Phi_1^K(u)+2\Phi_1^K(v)+2\Phi_1^K(w)+\Phi_1^K(x)}6
+       \notag\\
+ &+\frac{\Phi_f^K(u+v)+2\Phi_g^K(v+w)+\Phi_h^K(w+x)}4
+       \notag\\
+ &+\frac{\Phi_{e_3(f,g)}^K(A)+\Phi_{e_3(g,h)}^K(B_*)}2
+       \notag\\
+ &+\Phi_{e_4}^K(u+v+w+x)
+      +\frac{c_h(w-x)-c_f(u-v)}2 .                 \label{eq:block}
+\end{align}
+The cyclic average counts each pressure term and each of the first
+four plane interactions once per layer. The final difference
+sums to zero: its positive term is its negative-state function shifted
+by two gaps. Thus its purpose is to improve the pointwise block
+lower bound, not to change the enthalpy. These identities hold
+for every finite period, including periods shorter than the block.
+
+\subsection{Adverse tails and integer bounds}
+The discarded horizontal interactions in the plane and first
+four layers contribute no less than \(-9T_3(a,7)>-0.011\),
+using only the attractive tail in \eqref{eq:lattail}; the factor
+nine comes from four full upward kernels and one half in-plane kernel.
+For lag \(m=5\) use \(z\ge L\), bound the closest lateral terms
+(one aligned or three shifted) below by \(-1\) each, and bound
+the remaining attractions by their inverse-sixth sum at \(L\).
+For \(m=3n,3n+1,3n+2\), \(n\ge2\), use \(z\ge nL\).
+Sum the negative bounds at \(n=2,\ldots,11\) using exact plane
+terms and \eqref{eq:lattail}, then use \eqref{eq:voronoi} and
+an integral \(n^{-4}\) bound beyond that. The resulting adverse
+magnitudes are \(<8.070\) for \(a\ge1.145\) and \(<7.476\) for
+\(a\ge1.205\).
+
+The block verifier lower-bounds \(\mathcal F\) on a union of
+closed scale intervals of length \(0.0005\), using rational
+fixed-point units \(10^{-9}\). In the pressure term it uses
+\(\Pi=878\) and \(\sqrt{3/2}>1.22474\) since the coefficient
+\(A+B_*\) is nonnegative. Each closed four-gap box is either
+disjoint from the admissible set (an upper length is strictly
+less than \(L\)), bounded below, or subdivided.
+A coarse bound takes the exact minimum over the radial interval
+enclosure (including \(q=1\) where appropriate). For a sharper
+bound, at an anchor \(z_*\) enclose each plane value and
+derivative for the whole scale interval. If \(d_-\le\Phi'(z_*)\le d_+\)
+and \(c\le\min(0,\Phi''\text{ on the traversed hull})\), then,
+for \(d_0\in[d_-,d_+]\) and \(|z-z_*|\le r_*\),
+\[
+ \Phi(z)\ge
+ \Phi_{\rm low}(z_*)+d_0(z-z_*)
+  -\max(d_+-d_0,d_0-d_-)\,r_*+\tfrac12 c r_*^2 .
+\]
+The affine slopes are combined in \(\mathcal F\) before bounding
+their box extrema. This is important near the remote cubic geometry:
+taking individual term minima would lose the slope cancellation.
+All powers, derivatives and endpoint enclosures use outward
+integer rounding. No box is dropped on reaching the depth limit;
+an unresolved cell is a verification failure.
+
+\begin{table}[tb]
+\caption{High-scale block certification and resulting enthalpy floors.
+The horizontal tail bound \(0.011\) is applied in each row.}
+\label{tab:high}
+\centering
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\(a\)-range & Slabs & \(\mathcal F\) floor & Axial loss at most & \(H\) floor\\
+\midrule
+\([1.145,1.205]\)&120&479.950&8.070&471.869\\
+\([1.205,1.315]\)&220&479.350&7.476&471.863\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:high} gives the bounds for all admissible blocks
+and hence all cyclic gap minima at these scales.
+The strict margins follow from strict upper bounds on the
+tail magnitudes. In particular,
+\begin{equation}\label{eq:highmargin}
+           H(a,h;S,\Pi)>471.863
+           \quad\text{at every minimum in the high pocket}.
+\end{equation}
+This finishes that entire pocket by \eqref{eq:trial}.
+It is not a template energy comparison: the test allows every
+admissible four-gap configuration after the force localization
+and counts the full omitted lattice interactions.
+
+\section{Localization by an axial-stationary virial}\label{sec:virial}
+
+It remains to localize the common \(a\) in the low pocket.
+At a fixed-\(a\) gap minimum use \eqref{eq:physicalbox}; the
+gap forces \(f_i=\partial(NH)/\partial h_i\) vanish.
+The following bounds hold on \(a\in[0.718,0.845]\):
+\begin{align}
+ \partial_z^2\Phi_1(a,z)&>2000 &&(0.55\le z\le0.70),
+          \label{eq:curvnear}\\
+ \sum_{m\ge2}m^2U_m&<525. \label{eq:hessrow}
+\end{align}
+Here \(U_m\) bounds \(|\partial_z^2\Phi_e(a,z)|\) for both
+registries and \(z\in[0.55m,0.70m]\). One may take \(U_2,\ldots,U_6=50,15,5,2,1\), and bound the
+remainder from \eqref{eq:voronoi}--\eqref{eq:ddz}.
+The pressure and registry intervals in the following
+calculations always enclose the entire pressure window
+and both shifts wherever applicable.
+
+Here is a useful maximum-norm consequence of stationarity.
+For a reference constant gap \(t\in[0.55,0.70]\), the exact
+reference force at any cut lies in an interval obtained by using
+\[
+ P(a)+\partial_z\Phi_1(a,t)
+      +\sum_{m=2}^{24}m\,\hull_e \partial_z\Phi_e(a,mt)
+      +[0,0.016].
+\]
+The last interval bounds the tail at \(m\ge25\).
+Let \(\rho\) be the largest absolute endpoint of this force
+interval and \(d_*=\max_i|h_i-t|\). At an index attaining \(d_*\),
+the nearest response has sign \(\operatorname{sgn}(h_i-t)\)
+and magnitude at least \(\kappa d_*\) for a nearest
+curvature lower bound \(\kappa\ge2000\).
+Each of the \(m\) nonnearest intervals crossing it changes
+length by at most \(md_*\), so \eqref{eq:hessrow} gives
+\begin{equation}\label{eq:tube}
+                   (\kappa-525)d_*\le\rho .
+\end{equation}
+Thus one first encloses every actual gap, then improves
+\(\kappa\) on the tube if useful. In the certificate \(t\)
+comes from a rounded interpolant; only its membership
+in \([0.55,0.70]\) and its verified force interval enter the proof.
+
+Differentiating in \(\log a\) holding every physical \(h_i\)
+fixed gives pressure \(2P\bar h\) and upward pair terms
+\(12\sum a^2 b_e(q^{-4}-q^{-7})\), where \(q=a^2b_e+z^2\).
+Subtract \(2\sum_i h_i\partial_{h_i}H=0\), then add
+\(\tfrac45\sum_i\partial_{h_i}H=0\). This yields the exact identity
+\begin{align}
+ \partial_{\log a}H
+   &=G_{\rm pl}+\tfrac45P(a)
+          +\avg{\sum_{m\ge1}W_{m,e(i,m)}(a,z_{i,m})},\label{eq:tilted}\\
+ G_{\rm pl}&=6\sum_{(j,k)\ne(0,0)}
+                    \bigl((a^2 b_0)^{-3}-(a^2 b_0)^{-6}\bigr),\notag\\
+ G_e(a,z)&=12\sum_{j,k}(q-3z^2)(q^{-4}-q^{-7}),\notag\\
+ W_{m,e}(a,z)&=G_e(a,z)+\tfrac45m\,\partial_z\Phi_e(a,z).
+       \notag
+\end{align}
+The cancellation of \(2P\bar h\) is exact.
+The incidence count in the first substitution adds each
+physical gap in a window with its occurrence multiplicity,
+so its weighted sum is \(z_{i,m}\), even for \(m>N\).
+The second uses the \(m\) occurrences in each window.
+There is no differentiated minimized envelope in
+\eqref{eq:tilted}; it is a stationary identity evaluated
+at a gap minimum.
+
+The verified tail and derivative bounds are
+\[
+ \begin{gathered}
+ \sum_{m\ge25}|W_{m,e}(a,z_{i,m})|<0.04,\\
+ \sum_{m\ge2}m\sup_{e,a,\,z\in[0.55m,0.70m]}
+                         |\partial_z W_{m,e}(a,z)|<2150 .
+ \end{gathered}
+\]
+For example \(|\partial_z G_e|\le12z(20Q_{4,e}+32Q_{7,e})\),
+using \(|q-3z^2|\le2q\); combine this with
+\eqref{eq:ddz} and \eqref{eq:voronoi}.
+Thus the expression in \eqref{eq:tilted} is enclosed by first
+evaluating its finite registry hull at \(t\)
+and adding the adverse \(0.04\) tail on each side, then widening
+by \((\sup|\partial_z W_{1,1}|+2150)d_*\) using
+\eqref{eq:tube}. The nearest derivative supremum uses only
+the certified tube. This encloses every mixture of registries
+and every minimizing gap vector, not just those found numerically.
+
+At scale \(10^{12}\) of exact fixed-point interval arithmetic, the
+result is
+\begin{equation}\label{eq:virialsign}
+ \begin{aligned}
+ \partial_{\log a}H&\le -0.178999133781
+             &&(0.718\le a\le0.7720),\\
+ \partial_{\log a}H&\ge 0.300263704488
+             &&(0.7722\le a\le0.845).
+ \end{aligned}
+\end{equation}
+The closed search uses 15 and 16 accepted panels respectively.
+A joint minimum in these strips is impossible, since the
+horizontal derivative at positive \(a\) holding its physical
+gap profile fixed must vanish. This leaves
+\([0.7720,0.7722]\), where \eqref{eq:relativebox} applies.
+
+\section{Comparison after axial relaxation}\label{sec:box}
+
+In this section \(a\in[0.7720,0.7722]\) is fixed. Use the relative
+gaps \(\gamma_i=h_i/a\), confined by \eqref{eq:relativebox} to
+\([0.80,0.83]\), and let \(\phi_e(a,z)=\Phi_e(a,az)\).
+Set
+\[
+ J(a,z)=\phi_0(a,z)-\phi_1(a,z),\qquad
+ D=\sum_{i=0}^{N-1}|d_{i+1}-d_i|,\qquad f=\avg{d_i}.
+\]
+For this section \(D\) is the number of changes of the triple flag,
+not the scalar repulsive estimate of Section~\ref{sec:global}.
+
+\subsection{Convexity and the coherent stacking estimate}
+The Hessian of \(NH\) in the \(N\) gap coordinates is bounded
+below by \(\kappa I\) with \(\kappa>4016\). Indeed the nearest
+curvature exceeds \(4128.2115\). For \(m\ge2\) take
+\(M_m\ge\sup|\phi_e''|\) on the full relative gap window
+\(z\in[0.80m,0.83m]\) and both registries.
+An \(m\)-window squared variation is bounded above by \(m\) times
+the sum of its individual squared variations; summing uses each
+coordinate \(m\) times, also when a periodic coordinate occurs
+more than once in a window. The adverse Hessian norm is
+therefore at most \(\sum_{m\ge2} m^2M_m<111.4462\).
+The same bounds give \(M_*:=\sum_{m\ge2}m^3M_m<307.6760\).
+For each pure registry, the derivative along the homogeneous gap
+has a root in \([0.8158,0.8172]\) for all \(a,\Pi\) in the box.
+By pure-stack symmetry this root makes every gap derivative
+zero, and strict convexity makes it the unique minimizing gap
+configuration in the box. Denote the pure gaps by
+\(\gamma_{\HH},\gamma_{\FF}\) and their enthalpies by
+\(H_{\HH}(a,\Pi),H_{\FF}(a,\Pi)\).
+By \eqref{eq:relativebox}, these are the unrestricted positive-gap
+minimum enthalpies at that fixed \(a\).
+
+For a uniform comparison gap \(\gamma\), let
+\(q_m=\avg{\boldsymbol1_{\{s_i=s_{i+m}\}}}\).
+The pure equality indicators are \(q_m^{\HH}=\boldsymbol1_{\{2\mid m\}}\)
+and \(q_m^{\FF}=\boldsymbol1_{\{3\mid m\}}\).
+The signs of the successive registry increments are in \(\{-1,+1\}\)
+and consecutive signs agree exactly when \(d_i=1\). Hence
+\[
+ \begin{gathered}
+ q_2=1-f,\qquad q_3=f-\frac{D}{2N},\\
+ \bigl|q_m-(1-f)q_m^{\HH}-f q_m^{\FF}\bigr|
+             \le(m-2)D/N\quad(m\ge4).
+ \end{gathered}
+\]
+For the last estimate use the symmetric reference
+\(q_m^{\HH}+(q_m^{\FF}-q_m^{\HH})(d_i+d_{i+m-2})/2\)
+on each window. It agrees with the actual indicator whenever
+\(d_i,\ldots,d_{i+m-2}\) is constant; otherwise the discrepancy
+is at most one. Sum the union bound over the \(m-2\) possible
+switches, with multiplicities for a wrapped period. At lag two
+the chord error is exactly zero. At lag three a same registry
+requires the two flags to be one, producing the exact deficit.
+
+Only the \(J\) terms depend on the stacking for a fixed
+uniform gap. At \(\gamma=\gamma_{\HH}\) the coherent enthalpy
+therefore exceeds the coherent pure chord by at least
+\(c_{\rm coh}D/N\), where the exact bounds give
+\begin{equation}\label{eq:coherent}
+ c_{\rm coh}=-\tfrac12 J(a,3\gamma_{\HH})
+        -\sum_{m\ge4}(m-2)|J(a,m\gamma_{\HH})|
+         >1.5850\,10^{-6}.
+\end{equation}
+
+\subsection{A reference with separately relaxed pure gaps}
+Put \(\delta=\gamma_{\FF}-\gamma_{\HH}\) and
+\(\gamma_i^0=\gamma_{\HH}+\delta d_i\).
+For \(m\ge2\), let \(R_m\) bound \(|J'(a,z)|\) on
+\(z\in m[0.8158,0.8172]\) and define
+\(J_*=\sum_{m\ge2}m(m-1)R_m\).
+The pure derivatives at a common gap differ by at most
+\(\sum_{m\ge2}mR_m\). Comparing their roots using the
+curvature bound gives \(|\delta|\le\kappa^{-1}\sum_{m\ge2} mR_m\).
+The exact enclosures yield
+\begin{equation}\label{eq:deltaj}
+                 |\delta|<6.112\,10^{-6},\qquad J_*<0.024690 .
+\end{equation}
+
+For a length-\(m\) window put \(w\) equal to the mean of its \(m\) flags,
+so its reference length is \(m(\gamma_{\HH}+w\delta)\) and
+\(\avg w=f\). In an unmixed window its reference energy
+equals the pure value for that window. In a mixed window the
+unlike-registry background differs from its linear chord by at
+most \(M_m(m\delta)^2/8\), by the two-endpoint Taylor bound.
+The registry part of the difference from that chord changes,
+relative to the common \(\gamma_{\HH}\) comparison,
+by at most \(2m|\delta|R_m\); bound separately the change of the
+actual \(J\) term and of the pure FCC comparison term.
+There are at most \((m-1)D\) mixed windows counted over a period.
+The pressure term is exactly linear. Using \eqref{eq:coherent},
+the reference energy per period thus exceeds the
+independently relaxed chord by at least
+\[
+             \left(c_{\rm coh}-|\delta|^2M_*/8-2|\delta|J_*\right)D.
+\]
+
+Let \(r=\nabla_\gamma(NH)(\gamma^0)\).
+At each gap subtract the zero gradient contribution of the
+pure branch of its flag. For length \(m\) only mixed windows
+contribute to the remaining difference. Each difference is
+bounded by \(m|\delta|M_m+2R_m\);
+there are at most \(m\) window incidences at a coordinate,
+and \(m\) incidences per mixed window. Cauchy--Schwarz gives
+\[
+ \|r_m\|_2\le m\sqrt{m-1}\,(m|\delta|M_m+2R_m)\sqrt D,
+ \qquad
+ \|r\|_2\le (|\delta|M_*+2J_*)\sqrt D .
+\]
+Strong convexity on the entire gap box bounds any relaxation
+decrease below the reference by \(\|r\|_2^2/(2\kappa)\).
+The two exact losses are bounded by \(3.033\,10^{-7}D\)
+and \(3.271\,10^{-7}D\), respectively. Combining the same
+rational enclosures, without rounding the differences in advance,
+gives
+\begin{equation}\label{eq:chord}
+ H(a,h;S,\Pi)\ge(1-f)H_{\HH}(a,\Pi)+fH_{\FF}(a,\Pi)
+                        +(9.5\,10^{-7})D/N
+\end{equation}
+for every gap profile in the relative box. This step controls
+the total relaxation of every gap without imposing that
+merely a neighborhood of a switch can deform.
+
+\subsection{Completing the global comparison}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Assume a word has infimum no greater than the lower of the
+two pure infima. By \eqref{eq:trial}, such an infimum lies
+below \(471.519994\). Compactness on its fixed-word sublevel
+from Section~\ref{sec:global} gives a minimizing configuration
+on the closure. Equation \eqref{eq:pockets} and
+\eqref{eq:highmargin} place its spacing in the low pocket.
+Equation \eqref{eq:physicalbox} makes all gaps strictly
+positive, and \eqref{eq:virialsign} places the spacing in
+\([0.7720,0.7722]\). By \eqref{eq:relativebox}, \eqref{eq:chord}
+is valid. Taking the separately optimized pure infimum in
+each chord term can only decrease the right side.
+A mixed cyclic word has \(D>0\), since constant flags
+mean either alternating sign increments (HCP) or
+constant sign increments (FCC). This is the desired
+contradiction. The lower pure infimum is attained by the
+same compactness and strict positivity argument, now applied
+to that pure word. No information about equality of the
+two pure infima at a specified pressure is needed.
+\end{proof}
+
+\appendix
+\section{Reproducibility of the bounds}\label{sec:certificate}
+
+In \texttt{certificate/} we provide the Python 3 and C++17
+sources, file checksums, and an exact replay script. Run
+\texttt{sh certificate/replay.sh} from the manuscript directory.
+The computations use no external data or numeric package.
+The C++ compiler must support signed 128-bit intermediates
+(as in GCC or Clang), and assertions must be enabled.
+The source for each check is identified in
+\texttt{certificate/README.md}. The decimal printouts are for
+orientation; the assertions check integers or rational numbers.
+We detail the remaining interval inputs here so the link from
+the formulas to the finite arithmetic can be checked independently.
+
+\subsection{Normal forces and branch localization}
+A retained term uses \(q=a^2 b_e+z^2\). Its positive force factor
+\(q^{-4}-q^{-7}\) is bounded at the endpoints of an interval and,
+where included, at \(q^3=7/4\), the unique positive maximum.
+Use \eqref{eq:lattail} for omitted positive terms and
+\eqref{eq:voronoi} for large \(z\).
+For the high pocket with \(L=0.645\), the positive plane
+force caps on \(z\ge nL\), \(n=0,\ldots,4\), are
+\((8,8,3,0.5,0.125)\); take \(R\le0.76\) in
+\eqref{eq:voronoi}. The negative aligned-pair bound is
+\(-3314.0568 k^{13}\), using
+\[
+ \partial_z\Phi_0(a,z)
+       \le-12z^{-13}\bigl(1-z^6-z^{14}T_0\bigr),
+       \qquad T_0\ge\sum_{b_0>0}(a^2b_0)^{-4}.
+\]
+The remainder of the cut uses
+\(\sum_{n\ge5}(n+1)n^{-5}\le(6/5)/(3\cdot4^3)\).
+In the low pocket with \(L=0.600\), the five caps are
+\((24,24,12,4,1)\) and \(R\le0.49\).
+The short-gap jump in physical units has upper energy change
+less than \(-9571.17\), and nearest-plus-cross force upper
+bounds in the two successive exclusion ranges are less than
+\(-404.06\) on \([0.10,0.50]\), and \(-364.63\) on
+\([0.50,0.55]\), respectively. In the last range the force
+caps at separations \(m/2\) for \(m=2,3,4\) are \(24,8,3\).
+For the upper exclusion the nearest force plus the lower
+pressure exceeds \(241.42\) on \([0.70,1]\).
+
+In the close-packing box use relative lengths. The cap
+\(C_{\rm cut}\) there follows from \(10\cdot20\) plus
+\(C_t(0.75)^{-5}(5/4)/(3\cdot3^3)\).
+Separating the aligned term and using
+\(\sum_{u\ne0}|u|^{-8}<10\) bounds the negative force by
+\(-C_{\rm rep} k^{13}\) with
+\[
+ C_{\rm rep}=L^{-13}
+    \left[12(0.7722)^{-12}
+       -12(0.7720)^{-6}(L^6+10L^{14})\right],
+\]
+where \(L=0.75\) and the expression is \(>10386.58\).
+The \(0.10\)-to-\(0.30\) relative-gap jump lowers the energy
+by more than \(28040\); the successive force upper bounds
+are \(-3241\), \(-167\), \(-3.84\) on the three tested
+intervals \([0.10,0.60]\), \([0.60,0.77]\),
+\([0.77,0.80]\). The nearest force plus pressure exceeds
+\(52.379\) on \([0.83,1.30]\).
+These margins are conservative decimal displays of the
+rational comparisons. They are independent of the period.
+
+\subsection{Local interval states}
+For the high-scale block, the program tests six flag types
+for each scale slab, bisecting closed gap boxes. Truncated
+plane values, derivatives, and curvature lower bounds are
+evaluated on outward \(q\)-intervals. A Taylor anchor
+outside the tested gap box is permitted only when the curvature
+is enclosed on its entire hull with the box. Interval invalidity
+tests use only the length conditions preceding \eqref{eq:block}.
+The replay checks all endpoints and expected node totals,
+including \(791670\) and \(3571224\) accepted cells for the two
+slab families.
+
+For the virial, the Fraction checks provide
+\eqref{eq:curvnear}--\eqref{eq:hessrow} and the adverse row
+bounds following \eqref{eq:tilted}.
+For \(m=2,\ldots,6\) evaluate on the physical gap
+enclosures; for \(m\ge7\) use
+\(\lvert\Phi''\rvert\le84Q_4+156Q_7\) and
+\eqref{eq:voronoi} with the summable power tails. For the
+\(m\ge25\) errors in force and virial,
+\(\Phi'\le12zQ_4\) and \(\lvert G_e\rvert\le24Q_3\)
+suffice since \(q\ge1\). The \(K=32\) horizontal remainder
+uppers for \(Q_3,\ldots,Q_8\) are
+\((35073000,60300,200,1,1,1)\) in units \(10^{-12}\).
+The exact interval check on the first \(24\) plane distances
+uses the full rational enclosure
+\([1.224744871391,1.224744871392]\) of \(\sqrt{3/2}\)
+and all of \(\Pi\in[878,879]\).
+It applies at most two curvature refinements in
+\eqref{eq:tube}; after the force tube, the virial grows by
+the nearest slope bound plus the certified cross-row bound
+times its radius. The strict signs in \eqref{eq:virialsign}
+are checked over the closed panels, including their endpoints.
+
+\subsection{Boxed coefficient and relaxation bounds}
+For the relative plane sums \(F_s^e\), differentiation gives
+\((F_s^e)'=-2szF_{s+1}^e\) and
+\((F_s^e)''=-2sF_{s+1}^e+4s(s+1)z^2F_{s+2}^e\).
+To control the differences \(D_s=F_s^0-F_s^1\), use Poisson
+summation on \(\Lambda\) with the transform convention
+\(e^{-2\pi i u\cdot g}\).
+For \(g\ne0\) the transform of \((|u|^2+z^2)^{-s}\) is
+\[
+ \frac{2\pi}{\Gamma(s)}
+       \left(\frac{\pi|g|}{z}\right)^{s-1}
+       K_{s-1}(2\pi z|g|).
+\]
+This follows by the Laplace integral for the inverse power
+and the Gaussian transform. In \(D_s\) the zero frequency cancels
+and the reciprocal terms have the nonnegative factor
+\(1-\cos(2\pi g\cdot v)\).
+The Bessel integral gives
+\(K_\nu(y+t)\le e^{-t}K_\nu(y)\) for \(t\ge0\) \cite[Sec.~10.32]{dlmf}.
+Thus \(D_s\) is positive decreasing and, above
+\(z=m\,0.8158\), its tails beyond a fixed \(m_0\) grow
+no faster than \(100^{-(m-m_0)}\) times the corresponding
+anchor at \(m_0\,0.8158\), even after the factor \(z^{1-s}\)
+is discarded. The minimum reciprocal length is \(2/\sqrt3\)
+and \(2\pi(2/\sqrt3)0.8158>5\), which suffices for this bound.
+Derivatives of \(D_s\) come from the same inverse-power
+identities. In the \(J'\) tail the extra factor \(z\)
+is bounded linearly in \(m\).
+
+For the retained \(F_s^e\), enclose individual rational terms
+with integer rounding at scale \(10^{17}\).
+For \(D_s\), symmetrize the shifted sum over a square so that
+it is a central difference away from the origin.
+With a square-index radius \(K\ge32\), the omitted mass of
+\(F_s^e\) is at most
+\(\frac{8}{2s-2}(5/4)^{2s}K^{2-2s}\).
+The absolute discarded central-difference sum for \(D_s\)
+is at most
+\(\frac43(2s+3)(5/4)^{2s+2}K^{-2s}\), from the
+second-derivative bound on the lateral radial kernel and
+\(|v|^2=1/3\).
+Use \(K=32\) for \(F_s^e\) and \(96\) for \(D_s\).
+The far tails for the pure force, Hessian, and \(M_*\)
+use \eqref{eq:voronoi} in unit planar coordinates,
+with factor at most \(6/5\) for \(z\ge0.80m,\ m\ge8\).
+For \(J'\), anchor the geometric bound at \(3\cdot0.8158\)
+with \(D_4,D_7\); for \(J\) use \(4\cdot0.8158\)
+with \(D_3,D_6\).
+These estimates yield the full infinite sums required in
+\eqref{eq:coherent} and \eqref{eq:deltaj}. The exact
+relaxation certificate brackets both pure roots, bounds
+the first curvature and adverse curvature rows, and checks
+the final residual margin after both losses.
+No floating-point lattice sum is used to prove a sign.
+
+\begin{thebibliography}{9}
+
+\bibitem{stillinger}
+F.~H. Stillinger, \emph{Lattice sums and their phase diagram
+implications for the classical Lennard--Jones model},
+J. Chem. Phys. \textbf{115} (2001), 5208--5212.
+\href{https://doi.org/10.1063/1.1394922}{doi:10.1063/1.1394922}.
+
+\bibitem{cooper}
+S. Cooper, A. Robles-Navarro, O.~R. Smits, and P. Schwerdtfeger,
+\emph{From hard to soft dense sphere packings: The cohesive energy
+of Barlow structures using exact lattice summations for a general
+Lennard--Jones potential},
+J. Phys. Chem. Lett. \textbf{15} (2024), 8387--8392.
+\href{https://doi.org/10.1021/acs.jpclett.4c01986}{doi:10.1021/acs.jpclett.4c01986}.
+
+\bibitem{loach}
+C.~H. Loach and G.~J. Ackland,
+\emph{Stacking characteristics of close packed materials},
+Phys. Rev. Lett. \textbf{119} (2017), 205701.
+\href{https://doi.org/10.1103/PhysRevLett.119.205701}{doi:10.1103/PhysRevLett.119.205701}.
+
+\bibitem{robles}
+A. Robles-Navarro, S. Cooper, A. Travesset, and P. Schwerdtfeger,
+\emph{Barlow packings all have maximum packing fraction:
+Why it is so hard to find Barlow structures other than fcc or hcp?},
+\href{https://arxiv.org/abs/2611.07197v1}{arXiv:2611.07197v1} (2026).
+
+\bibitem{partay}
+L.~B. P\'artay, C. Ortner, A.~P. Bart\'ok, C.~J. Pickard,
+and G. Cs\'anyi,
+\emph{Polytypism in the ground state structure of the Lennard-Jonesium},
+Phys. Chem. Chem. Phys. \textbf{19} (2017), 19369--19376.
+\href{https://doi.org/10.1039/C7CP02923C}{doi:10.1039/C7CP02923C}.
+
+\bibitem{yuhjtman}
+S.~A. Yuhjtman,
+\emph{A sensible estimate for the stability constant of the
+Lennard--Jones potential},
+\href{https://arxiv.org/abs/1501.05248v2}{arXiv:1501.05248v2} (2015).
+
+\bibitem{dlmf}
+NIST Digital Library of Mathematical Functions,
+\emph{Bessel functions}, Chapter~10.
+\href{https://dlmf.nist.gov/10}{\texttt{dlmf.nist.gov/10}}.
+
+\end{thebibliography}
+\end{document}
