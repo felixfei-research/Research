@@ -122,8 +122,7 @@ def render(catalog):
     formalization_count = sum(map(len, formalizations.values()))
     home = [
         GENERATED, "", "# Research", "",
-        "Research by **Felix Fei** and collaborators. **Astra**, an AI research partner, "
-        "supports problem exploration, proof development, counterexample search, and review.", "",
+        "Research by Felix Fei and Astra.", "",
         f"{len(all_works)} public projects · " + link("Full index", "catalog/index.md") + " · "
         + link(f"Formalization ({len(formalizations)})", "catalog/formalization.md"), "",
         "## Featured research", "",

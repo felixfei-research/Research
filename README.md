@@ -2,7 +2,7 @@
 
 # Research
 
-Research by **Felix Fei** and collaborators. **Astra**, an AI research partner, supports problem exploration, proof development, counterexample search, and review.
+Research by Felix Fei and Astra.
 
 102 public projects · [Full index](catalog/index.md) · [Formalization (67)](catalog/formalization.md)
 
