@@ -4,7 +4,7 @@
 
 [Research home](../README.md) · [Full research index](index.md)
 
-77 projects with 285 Lean or formalization directories.
+80 projects with 288 Lean or formalization directories.
 
 This is an inventory of available materials, not a count of fully formalized papers. See each project and package README for its scope and replay instructions.
 
@@ -62,6 +62,8 @@ This is an inventory of available materials, not a count of fully formalized pap
   - [lean](../mathematics/probability/one-dimensional-long-jump-tagged-exclusion/lean/) · [lean-stationary-alpha-two](../mathematics/probability/one-dimensional-long-jump-tagged-exclusion/lean-stationary-alpha-two/) · [lean-stationary-stable-compensator](../mathematics/probability/one-dimensional-long-jump-tagged-exclusion/lean-stationary-stable-compensator/)
 - <a name="mathematics--probability--brownian-span-gaps"></a>[Brownian span set: boundary dimension 1/2 and ranked-gap exponent −2](../mathematics/probability/brownian-span-gaps/)
   - [lean](../mathematics/probability/brownian-span-gaps/lean/) · [lean-all-window-localization](../mathematics/probability/brownian-span-gaps/lean-all-window-localization/) · [lean-global-upper-exponents](../mathematics/probability/brownian-span-gaps/lean-global-upper-exponents/) · [lean-local-lower-exponents](../mathematics/probability/brownian-span-gaps/lean-local-lower-exponents/) · [lean-partii-all-windows-and-ranks](../mathematics/probability/brownian-span-gaps/lean-partii-all-windows-and-ranks/) · [lean-ranked-length-tauberian](../mathematics/probability/brownian-span-gaps/lean-ranked-length-tauberian/)
+- <a name="mathematics--probability--integrated-fbm-strict-persistence"></a>[Strict persistence asymmetry of integrated fractional Brownian motion](../mathematics/probability/integrated-fbm-strict-persistence/)
+  - [lean](../mathematics/probability/integrated-fbm-strict-persistence/lean/)
 - <a name="mathematics--probability--critical-fbm-exact-hausdorff-gauge"></a>[Exact Hausdorff measure of critical fractional Brownian ranges](../mathematics/probability/critical-fbm-exact-hausdorff-gauge/)
   - [lean](../mathematics/probability/critical-fbm-exact-hausdorff-gauge/lean/)
 - <a name="mathematics--approximation-and-potential-theory--baran-jordan-classification"></a>[Classification of Riemannian Baran metrics by Euclidean Jordan state spaces](../mathematics/approximation-and-potential-theory/baran-jordan-classification/)
@@ -121,6 +123,10 @@ This is an inventory of available materials, not a count of fully formalized pap
   - [lean](../physics/statistical-mechanics/exact-gibbs-fit-divergence/lean/) · [lean-dlr-dobrushin-comparison](../physics/statistical-mechanics/exact-gibbs-fit-divergence/lean-dlr-dobrushin-comparison/) · [lean-finite-range-optimizer](../physics/statistical-mechanics/exact-gibbs-fit-divergence/lean-finite-range-optimizer/) · [lean-finite-range-uniqueness](../physics/statistical-mechanics/exact-gibbs-fit-divergence/lean-finite-range-uniqueness/) · [lean-full-divergence](../physics/statistical-mechanics/exact-gibbs-fit-divergence/lean-full-divergence/) · [lean-one-stage-exclusion](../physics/statistical-mechanics/exact-gibbs-fit-divergence/lean-one-stage-exclusion/) · [lean-stationary-neighborhood](../physics/statistical-mechanics/exact-gibbs-fit-divergence/lean-stationary-neighborhood/)
 - <a name="physics--statistical-mechanics--mobile-dipole-thermodynamics"></a>[Hard-core dipoles in an applied field: bulk and shape-dependent thermodynamics](../physics/statistical-mechanics/mobile-dipole-thermodynamics/)
   - [lean](../physics/statistical-mechanics/mobile-dipole-thermodynamics/lean/) · [lean-ellipsoid-response](../physics/statistical-mechanics/mobile-dipole-thermodynamics/lean-ellipsoid-response/) · [lean-spheroid-shape](../physics/statistical-mechanics/mobile-dipole-thermodynamics/lean-spheroid-shape/)
+- <a name="physics--statistical-mechanics--sk-pankov-sharp-zero-temp-endpoint-order-linear-pseudogap"></a>[Linear-order pseudogap in the zero-temperature Sherrington–Kirkpatrick model](../physics/statistical-mechanics/sk-pankov-sharp-zero-temp-endpoint-order-linear-pseudogap/)
+  - [lean](../physics/statistical-mechanics/sk-pankov-sharp-zero-temp-endpoint-order-linear-pseudogap/lean/)
+- <a name="physics--statistical-mechanics--rubinstein-duke-zero-field-renewal-gap"></a>[Exact cubic spectral-gap asymptotics of the zero-field Rubinstein–Duke model](../physics/statistical-mechanics/rubinstein-duke-zero-field-renewal-gap/)
+  - [lean](../physics/statistical-mechanics/rubinstein-duke-zero-field-renewal-gap/lean/)
 - <a name="physics--mathematical-physics--signed-tfim-spectral-width-quantum-gap"></a>[Sharp quantum gap bound for signed transverse-field Ising couplings](../physics/mathematical-physics/signed-tfim-spectral-width-quantum-gap/)
   - [lean](../physics/mathematical-physics/signed-tfim-spectral-width-quantum-gap/lean/) · [lean-effective-dipole](../physics/mathematical-physics/signed-tfim-spectral-width-quantum-gap/lean-effective-dipole/)
 - <a name="physics--mathematical-physics--weak-coupling-spin-separated-fermion-signs"></a>[Weak-coupling energy cost of spin-separated fermion signs](../physics/mathematical-physics/weak-coupling-spin-separated-fermion-signs/)
