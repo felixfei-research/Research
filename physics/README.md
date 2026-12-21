@@ -21,6 +21,7 @@
 
 ## Mathematical physics
 
+- [Stability of the Fermionic Fröhlich Hamiltonian at Exactly Neutral Coupling](mathematical-physics/fermionic-frohlich-critical-neutral-stability/) · December 21, 2026
 - [Ground-state momentum bounds for the renormalized Bose polaron](mathematical-physics/renormalized-bose-polaron-momentum-bounds/) · December 20, 2026
 - [No intermediate periodic stack near the Lennard–Jones HCP–FCC transition](mathematical-physics/periodic-lennard-jones-stacking/) · December 20, 2026
 - [The sharp logarithmic bound for steady planar wall-to-wall heat transport](mathematical-physics/steady-planar-wall-to-wall-optimal-heat-transport/) · December 20, 2026

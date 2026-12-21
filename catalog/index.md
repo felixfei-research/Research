@@ -82,6 +82,8 @@
 #### Partial differential equations
 
 - [The sharp norm of the Euclidean Hodge reflection](../mathematics/analysis/iwaniec-martin-all-form-sharp-norm/) · December 21, 2026
+- [Lifting a Prescribed One-Particle Density through an Arbitrary Fermionic Wave Function](../mathematics/analysis/lieb-density-openness/) · December 21, 2026
+- [The Free-Plate Isoperimetric Inequality at Every Admissible Poisson Ratio](../mathematics/analysis/chasman-free-plate-isoperimetric/) · December 21, 2026
 - [Nonexistence for the Born–Infeld equation with two point charges and a bounded background](../mathematics/partial-differential-equations/born-infeld-bounded-background/) · December 20, 2026
 - [A Minkowski-measurable Jordan drum with no second Weyl coefficient](../mathematics/analysis/minkowski-measurable-jordan-drum-no-second-weyl-coefficient/) · December 17, 2026
 - [Circumradius and Dirichlet eigenfunctions for the largest-Hessian operator](../mathematics/analysis/truncated-laplacian-circumradius-dirichlet/) · December 17, 2026
@@ -111,6 +113,7 @@
 
 #### Mathematical physics
 
+- [Stability of the Fermionic Fröhlich Hamiltonian at Exactly Neutral Coupling](../physics/mathematical-physics/fermionic-frohlich-critical-neutral-stability/) · December 21, 2026
 - [Ground-state momentum bounds for the renormalized Bose polaron](../physics/mathematical-physics/renormalized-bose-polaron-momentum-bounds/) · December 20, 2026
 - [No intermediate periodic stack near the Lennard–Jones HCP–FCC transition](../physics/mathematical-physics/periodic-lennard-jones-stacking/) · December 20, 2026
 - [The sharp logarithmic bound for steady planar wall-to-wall heat transport](../physics/mathematical-physics/steady-planar-wall-to-wall-optimal-heat-transport/) · December 20, 2026
