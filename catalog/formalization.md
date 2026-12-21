@@ -4,7 +4,7 @@
 
 [Research home](../README.md) · [Full research index](index.md)
 
-71 projects with 279 Lean or formalization directories.
+76 projects with 284 Lean or formalization directories.
 
 This is an inventory of available materials, not a count of fully formalized papers. See each project and package README for its scope and replay instructions.
 
@@ -84,10 +84,18 @@ This is an inventory of available materials, not a count of fully formalized pap
   - [lean](../mathematics/partial-differential-equations/critical-regularity-bgk-waves/lean/) · [lean-classical-prescribed-period](../mathematics/partial-differential-equations/critical-regularity-bgk-waves/lean-classical-prescribed-period/) · [lean-period-cell-W2p](../mathematics/partial-differential-equations/critical-regularity-bgk-waves/lean-period-cell-W2p/) · [lean-weighted-L1-wave-family](../mathematics/partial-differential-equations/critical-regularity-bgk-waves/lean-weighted-L1-wave-family/)
 - <a name="mathematics--partial-differential-equations--planar-sloshing-nodal-count"></a>[Simple spectrum and exact free-surface nodal counts for planar sloshing](../mathematics/partial-differential-equations/planar-sloshing-nodal-count/)
   - [lean](../mathematics/partial-differential-equations/planar-sloshing-nodal-count/lean/) · [lean-contact-nonvanishing-simplicity](../mathematics/partial-differential-equations/planar-sloshing-nodal-count/lean-contact-nonvanishing-simplicity/) · [lean-partI-joined-weak-half-plane](../mathematics/partial-differential-equations/planar-sloshing-nodal-count/lean-partI-joined-weak-half-plane/)
+- <a name="mathematics--analysis--iwaniec-martin-all-form-sharp-norm"></a>[Proof of the Iwaniec–Martin conjecture (1993) on the sharp Hodge reflection norm](../mathematics/analysis/iwaniec-martin-all-form-sharp-norm/)
+  - [lean](../mathematics/analysis/iwaniec-martin-all-form-sharp-norm/lean/)
 - <a name="mathematics--analysis--lieb-density-openness"></a>[Lieb’s 1983 question: continuous fermionic density lifting](../mathematics/analysis/lieb-density-openness/)
   - [lean](../mathematics/analysis/lieb-density-openness/lean/)
 - <a name="mathematics--analysis--chasman-free-plate-isoperimetric"></a>[Proof of Chasman’s free-plate conjecture at positive tension](../mathematics/analysis/chasman-free-plate-isoperimetric/)
   - [lean](../mathematics/analysis/chasman-free-plate-isoperimetric/lean/)
+- <a name="mathematics--analysis--conical-thin-sheets-position-only"></a>[Sharp logarithmic energy scaling for conical thin sheets with position-only boundary data](../mathematics/analysis/conical-thin-sheets-position-only/)
+  - [lean](../mathematics/analysis/conical-thin-sheets-position-only/lean/)
+- <a name="mathematics--analysis--schrodinger-strichartz-gaussian-all-five-thresholds"></a>[Gaussian Schrödinger Strichartz thresholds: strict quartic local stability in dimensions 1–4](../mathematics/analysis/schrodinger-strichartz-gaussian-all-five-thresholds/)
+  - [lean](../mathematics/analysis/schrodinger-strichartz-gaussian-all-five-thresholds/lean/)
+- <a name="mathematics--analysis--klein-gordon-stokes-series-pure-cubic"></a>[Proof of the Klein–Gordon Stokes-series conjecture](../mathematics/analysis/klein-gordon-stokes-series-pure-cubic/)
+  - [lean](../mathematics/analysis/klein-gordon-stokes-series-pure-cubic/lean/)
 - <a name="mathematics--numerical-analysis--explicit-runge-kutta-energy-stability"></a>[Runge–Kutta energy stability: unbounded pointwise autonomous order and sharp uniform order-four barrier](../mathematics/numerical-analysis/explicit-runge-kutta-energy-stability/)
   - [lean](../mathematics/numerical-analysis/explicit-runge-kutta-energy-stability/lean/) · [lean-energy-stability](../mathematics/numerical-analysis/explicit-runge-kutta-energy-stability/lean-energy-stability/) · [lean-fixed-field](../mathematics/numerical-analysis/explicit-runge-kutta-energy-stability/lean-fixed-field/) · [lean-fixed-step-autonomous](../mathematics/numerical-analysis/explicit-runge-kutta-energy-stability/lean-fixed-step-autonomous/) · [lean-pointwise-unbounded-order](../mathematics/numerical-analysis/explicit-runge-kutta-energy-stability/lean-pointwise-unbounded-order/) · [lean-uniform-certificate](../mathematics/numerical-analysis/explicit-runge-kutta-energy-stability/lean-uniform-certificate/)
 
@@ -151,6 +159,8 @@ This is an inventory of available materials, not a count of fully formalized pap
   - [lean-fixed-state-whole-space-pure-lift](../physics/mathematical-physics/spinless-fermionic-density-lifting/lean-fixed-state-whole-space-pure-lift/) · [lean-localized-reservoir](../physics/mathematical-physics/spinless-fermionic-density-lifting/lean-localized-reservoir/) · [lean-pure-whole-space-coulomb-continuity](../physics/mathematical-physics/spinless-fermionic-density-lifting/lean-pure-whole-space-coulomb-continuity/) · [lean-pure-whole-space-liminf](../physics/mathematical-physics/spinless-fermionic-density-lifting/lean-pure-whole-space-liminf/)
 - <a name="physics--mathematical-physics--fermionic-frohlich-critical-neutral-stability"></a>[Proof of critical-coupling stability for fermionic Fröhlich polarons (U = 2α)](../physics/mathematical-physics/fermionic-frohlich-critical-neutral-stability/)
   - [lean](../physics/mathematical-physics/fermionic-frohlich-critical-neutral-stability/lean/)
+- <a name="physics--mathematical-physics--bose-gas-zero-restricted-spectral-critical-velocity"></a>[Zero restricted spectral Landau critical velocity for homogeneous Bose gases](../physics/mathematical-physics/bose-gas-zero-restricted-spectral-critical-velocity/)
+  - [lean](../physics/mathematical-physics/bose-gas-zero-restricted-spectral-critical-velocity/lean/)
 
 ## Chemistry
 
