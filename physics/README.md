@@ -27,6 +27,7 @@
 - [Tangency at the minimal mass-shell edge of the Fröhlich polaron](mathematical-physics/froehlich-polaron-minimal-mass-shell-edge/) · December 21, 2026
 - [Zero restricted Landau critical velocity for homogeneous Bose gases](mathematical-physics/bose-gas-zero-restricted-spectral-critical-velocity/) · December 21, 2026
 - [Conditional sign changes of Coulomb eigenfunctions and the lithium fixed-node wall](mathematical-physics/coulomb-conditional-sign-lithium-fixed-node/) · December 21, 2026
+- [Certified quadrupole instability of the Osipkov–Merritt Plummer sphere at unit anisotropy radius](mathematical-physics/om-plummer-quadrupole-linear-instability/) · December 21, 2026
 - [Ground-state momentum bounds for the renormalized Bose polaron](mathematical-physics/renormalized-bose-polaron-momentum-bounds/) · December 20, 2026
 - [No intermediate periodic stack near the Lennard–Jones HCP–FCC transition](mathematical-physics/periodic-lennard-jones-stacking/) · December 20, 2026
 - [The sharp logarithmic bound for steady planar wall-to-wall heat transport](mathematical-physics/steady-planar-wall-to-wall-optimal-heat-transport/) · December 20, 2026

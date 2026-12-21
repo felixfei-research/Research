@@ -1,0 +1,331 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{unicode-math}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\usepackage[hidelinks,breaklinks]{hyperref}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{0.22em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\cH}{\mathcal H}
+\title{Certified quadrupole instability of the Osipkov--Merritt\\ Plummer sphere at unit anisotropy radius}
+\author{Felix Dongting Fei}
+\date{21 December 2026}
+\hypersetup{pdftitle={Certified quadrupole instability of the Osipkov--Merritt Plummer sphere at unit anisotropy radius},pdfauthor={Felix Dongting Fei},pdfsubject={A computer-assisted sign proof for a growing nonradial mode of the gravitational Vlasov--Poisson equation},pdfkeywords={radial-orbit instability, Plummer sphere, Osipkov--Merritt, Vlasov--Poisson, quadrupole, interval arithmetic, collisionless stellar dynamics}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that the collisionless Osipkov--Merritt Plummer equilibrium at \(r_a/b_c=1\) has a purely growing degree-two mode of the linearized gravitational Vlasov--Poisson system. At the rational test parameter \(\lambda_0=1/1000\), the certified Rayleigh quotient of a compact response operator is at least \(1.020199845184\). This bound retains every signed orbital harmonic in the paired azimuthal response and discards only a nonnegative part. Directed integration on two regular action charts, together with analytic bounds on the omitted actions, gives the strict inequality. A compact-operator crossing then gives a real growth exponent larger than \(\lambda_0\) in the units of the proof. This establishes linear instability for one fixed equilibrium rather than locating its growth exponent or an anisotropy threshold.
+\end{abstract}
+
+\section{Equilibrium and result}
+
+We use the units \(G_{\mathrm N}=M=b_c=1\) for the gravitational constant, total mass and Plummer length. Fix the anisotropy radius \(r_a=1\) in the Osipkov--Merritt family~\cite{Osipkov,Merritt}. For \(r=|x|\), set
+\begin{equation}\label{eq:eqb}
+ \Psi(r)=(1+r^2)^{-1/2},\qquad
+ E=\tfrac12|v|^2-\Psi(r),\qquad L=|x\times v|,\qquad Q=E+\tfrac12L^2.
+\end{equation}
+The phase density and its energy-derivative weight are
+\begin{equation}\label{eq:weight}
+ F(Q)=\frac{3}{\sqrt{2}\pi^3}(-Q)_+^{3/2},\qquad
+ w=-F'(Q)=\frac{9}{2\sqrt{2}\pi^3}(-Q)_+^{1/2}.
+\end{equation}
+To integrate \(F\) in velocity, multiply the two tangential velocity coordinates by \(\sqrt{1+r^2}\). The transformed \(Q\) is one half of the squared transformed speed minus \(\Psi\), and the Jacobian is \((1+r^2)^{-1}\). The beta integral \(B(3/2,5/2)=\pi/16\) gives \(\int F\,\dd v=3(1+r^2)^{-5/2}/(4\pi)\). This is the Poisson source of potential \(-\Psi\); \(F(Q)\) is invariant under its unperturbed flow. The same integration for \(w\) gives \(\int w\,\dd v\) equal to a positive constant times \((1+r^2)^{-2}\).
+
+\begin{theorem}\label{thm:main}
+For the equilibrium~\eqref{eq:eqb}--\eqref{eq:weight}, the linearized gravitational Vlasov--Poisson system admits a nonzero real solution \((g,\phi)e^{\lambda_* t}\) with \(g\in L^1(\mathbb R^6)\), \(\phi\) of spherical degree two and \(\nabla\phi\in L^2(\mathbb R^3)\), and \(\lambda_*>1/1000\). Here \(t\) is time in the normalization \(G_{\mathrm N}=M=b_c=1\).
+\end{theorem}
+
+Dejonghe and Merritt~\cite[Sec.~III(d), Fig.~3]{DM} investigated the nonradial instability of anisotropic Plummer systems with a harmonic-expansion particle code, including the case \(r_a/b_c=1\). Breen, Varri and Heggie~\cite[Secs.~2.1.1 and~4.1, Fig.~9]{BVH} identify the same model as the Dejonghe \(q=2\) model and did not detect its instability in direct \(N\)-body experiments. Petersen, Roule, Fouvry, Pichon and Tep~\cite[Sec.~3.1, Fig.~1 and App.~D]{PRF} predict the degree-two branch with a finite response matrix and place the numerical threshold near \(1.035\); their \(N\)-body runs also did not detect growth at \(r_a/b_c=1\)~\cite[Sec.~3.3.1]{PRF}. Theorem~\ref{thm:main} concerns the collisionless linearized equations. It uses a certified sign for the full response of a single trial potential, not a finite response-matrix eigenvalue extrapolation or a particle simulation.
+
+The self-adjoint continuation argument follows the Vlasov dispersion-operator method of Guo and Lin~\cite[Theorem~1.1 and Remark~2]{GL}. Their isotropic criterion and their anisotropic radial criterion do not incorporate the nonradial angular momentum derivative used here. Wang, Guo, Lin and Zhang~\cite[Theorem~1 and Secs.~2--3]{WGLZ} use an orbit-integral sign computation to obtain radial instability for other equilibria, nonmonotone in the energy variable. Our signed comparison is for the degree-two channel of the energy-decreasing equilibrium~\eqref{eq:weight}.
+
+\section{Compact response and the crossing}\label{sec:operator}
+
+Write \(X=L^2(w\,\dd x\,\dd v)\). The canonical Poisson bracket defines \(T=\{\cdot,E\}\) and \(S=\{\cdot,L\}\). Their Hamiltonian flows preserve \(E,L,w\) and phase volume and commute. The set \(L=0\) is null and can be ignored in the angular flow. The induced unitary flow generators on the complexification of \(X\) are skew-adjoint and strongly commute. All operators defining the weak equation below preserve real functions. Let \(\cH_2\) be the real homogeneous Dirichlet space of degree-two potentials with norm \(\|\phi\|_{\cH_2}^2=\int|\nabla\phi|^2\,\dd x\); let \(I\phi(x,v)=\phi(x)\).
+
+The lift \(I:\cH_2\to X\) is compact. On bounded spatial sets this follows by local Rellich compactness, since \(\int w\,\dd v\) is bounded. On the complement, Hölder and the Sobolev embedding into \(L^6\) bound its norm by a constant times the square root of the \(L^{3/2}\) tail norm of \(\int w\,\dd v\), which tends to zero. Both \(TI\) and \(LSI\) extend boundedly to \(\cH_2\). In fact \(|v|\leq\sqrt 2\) on the support, \(|S I\phi|\leq r|\nabla\phi|\), \(L\leq1\) there, and \(r^2\int w\,\dd v\) is bounded.
+
+For \(\lambda>0\), the linearized transport equation with growing-time factor \(e^{\lambda t}\) has phase component
+\begin{equation}\label{eq:mode}
+ g=-w(\lambda+T)^{-1}(T+LS)I\phi.
+\end{equation}
+In the weak Poisson equation the sign from \(\Delta\phi=4\pi\int g\,\dd v\) cancels the minus sign in~\eqref{eq:mode}. Velocity reversal fixes \(I\phi,w\) and negates \(T,S\); hence the odd contribution from the \(\lambda\) term of \((\lambda+T)^{-1}=(\lambda-T)(\lambda^2-T^2)^{-1}\) vanishes. With \(I^*\) taken in the Dirichlet norm, the resulting equation is
+\begin{equation}\label{eq:response}
+ \phi=R_\lambda\phi,\qquad
+ R_\lambda=4\pi I^*\bigl[-T(\lambda^2-T^2)^{-1}\bigr](T+LS)I .
+\end{equation}
+The response is rotation equivariant, so its projection to \(\cH_2\) tests the full weak Poisson equation for degree-two data. The real operator is compact by the lift and bounded compositions; self-adjointness follows from the commuting-generator formula first on smooth vectors and then by density and the bounds above. Its norm is continuous in \(\lambda>0\). In the \(T^2\) part the multiplier is bounded and tends strongly to zero as \(\lambda\to\infty\); the compact lift gives convergence of the compressed operator in norm. The mixed part is \(O(1/\lambda)\) by \(\|T(\lambda^2-T^2)^{-1}\|\leq1/(2\lambda)\).
+
+It follows that a Rayleigh quotient strictly greater than one at \(\lambda_0>0\) forces \(\sup\sigma(R_{\lambda_*})=1\) at some \(\lambda_*>\lambda_0\). Compactness gives a nonzero eigenvector at that value. Equation~\eqref{eq:mode} then gives the corresponding weak phase density; it is in \(L^1\) by Cauchy--Schwarz in \(X\) and \(\int w\,\dd x\,\dd v<\infty\). It remains to certify the claimed Rayleigh quotient at \(\lambda_0=1/1000\).
+
+\section{The signed orbital response}\label{sec:orbits}
+
+For a real unit \(L^2(S^2)\)-norm spherical harmonic \(Y\) of degree two, fix the trial potential \(\phi(r,\widehat x)=U(r)Y(\widehat x)\), where
+\begin{equation}\label{eq:trial}
+\begin{split}
+ U(r)&=\sum_{j=1}^4 c_j\,g_{d_j}(r),\qquad
+ g_d(r)=\frac{r^2}{(r^2+d^2)^{5/2}},\\
+ (d_1,d_2,d_3,d_4)&=(7/10,\,5/4,\,2,\,33/10),\\
+ (c_1,c_2,c_3,c_4)&=(-3/500,\,19/200,\,1/1000,\,1).
+\end{split}
+\end{equation}
+The denominator of the Rayleigh quotient is
+\(N=\int_0^\infty (r^2U'(r)^2+6U(r)^2)\,\dd r\).
+The phase-volume factor after orientation averaging and integration over one radial period \(T_r\) is \(8\pi^2 L T_r\,\dd E\,\dd L\). Indeed \(4\pi r^2\) from spatial spheres and \(2\pi L/r^2\) from tangential velocities yield \(8\pi^2 L\,\dd r\,\dd v_r\,\dd L\). Replacing \(v_r\) by energy on both radial branches gives exactly the period factor. The squared orbital-plane azimuthal weights are \(|Y_{2m}(\pi/2,0)|^2/5\) in the orthonormal complex harmonic basis, by Haar averaging. They are \(1/(16\pi)\) at \(m=0\), \(3/(32\pi)\) at each of \(m=\pm2\), and zero at \(m=\pm1\). After the \(4\pi\) in~\eqref{eq:response}, the corresponding coefficients, with the period included in each orbital response rather than in the measure, are \(2\pi^2\) and \(6\pi^2\) for \(m=0\) and the paired \(m=\pm2\). The \(m=0\) response has Fourier multiplier \(\omega^2/(\lambda^2+\omega^2)\geq0\). We omit only this part.
+
+\subsection{Turning-point coordinates}
+Set \(p=(1+r^2)^{-1/2}\) and take \(a=p_{\mathrm{apo}}\), \(b=p_{\mathrm{peri}}\), \(0<a<b<1\). Put \(s=a+b\), \(P=ab\), and \(c=-(1+P)/s<-1\). The energy, angular momentum, populated part of phase space, and measure are
+\begin{equation}\label{eq:actions}
+ e=-E=\frac{P(1+P)}{s},\qquad
+ L^2=\frac{2(1-a^2)(1-b^2)}s,\qquad
+ q=-Q=\frac{a^2+ab+b^2-1}s .
+\end{equation}
+\begin{equation}\label{eq:jac}
+ L\,|\dd E\,\dd L|=J\,\dd a\,\dd b,\qquad
+ J=(b-a)\left(\frac{1+2P}{s}+\frac{(1+P)^2}{s^3}\right).
+\end{equation}
+These identities follow by factoring
+\[
+ 2(p-e)(1-p^2)-L^2p^2=-2(p-a)(p-b)(p-c)
+\]
+and differentiating \(e,q\) in \(s,P\). The integral uses \(q>0\); boundary orbits have measure zero. Parametrize the orbit by
+\[
+ p=\tfrac12\bigl(a+b+(b-a)\cos\theta\bigr),\qquad
+ u=\sqrt{2(p-c)},\qquad u_1=\sqrt{2(1-c)},\qquad 0\leq\theta\leq2\pi .
+\]
+If \(t\) is orbital time and \(\varphi\) is the planar angle with \(t(0)=\varphi(0)=0\), then
+\begin{equation}\label{eq:tp}
+ \frac{\dd t}{\dd\theta}=\frac{1}{p^2u},\qquad
+ \frac{\dd\varphi}{\dd\theta}=\frac{L}{(1-p^2)u}.
+\end{equation}
+For the singular part with derivative \(L/[2u_1(1-p)]\), the continuous primitive \(\varphi_{\mathrm{sing}}\) advances by \(\pi\) in one radial period and satisfies
+\begin{equation}\label{eq:singular}
+ (1-p)e^{2\ii\varphi_{\mathrm{sing}}}
+ =\bigl(\sqrt{1-b}\cos(\theta/2)+\ii\sqrt{1-a}\sin(\theta/2)\bigr)^2.
+\end{equation}
+Subtracting its derivative from~\eqref{eq:tp} leaves \(LD\), where
+\begin{equation}\label{eq:residual}
+ D=\frac{1}{2(1+p)u}+\frac{1}{u_1u(u+u_1)},\quad
+ R(\theta)=\int_0^\theta LD\,\dd\theta',\quad
+ \Phi=\varphi(2\pi)=\pi+R(2\pi).
+\end{equation}
+Here \(D,p,u\) in the integral are evaluated at \(\theta'\). The algebraic cancellation~\eqref{eq:singular} removes the turning-point angular denominator from the product actually integrated: \(U(\sqrt{1-p^2}/p)\) has a factor \(1-p\). No inversion at an endpoint is used.
+
+\subsection{Floquet identity without a harmonic cutoff}
+For one orbit write \(V(t)=U(r(t))e^{2\ii\varphi(t)}\), \(\chi=e^{2\ii\Phi}\) and \(z=e^{-\lambda T_r}\chi\). Use the following integrals, with \(0\leq t\leq T_r\):
+\begin{equation}\label{eq:ABC}
+\begin{aligned}
+ A(t)&=\int_0^t e^{-\lambda u}V(u)\,\dd u,&
+ B&=\int_0^{T_r} e^{\lambda t}\overline{V(t)}\,\dd t,\\
+ C&=\int_0^{T_r} e^{\lambda t}\overline{V(t)}A(t)\,\dd t,&
+ H&=\frac{A(T_r)B}{1-z}-C .
+\end{aligned}
+\end{equation}
+The twisted extension is \(V(t+T_r)=\chi V(t)\). In the integral of \(\overline{V(t)}\int_0^\infty e^{-\lambda s}V(t+s)\,\dd s\) over a period, splitting at the forward endpoint and summing later periods gives \(H\) in~\eqref{eq:ABC}. Its orthogonal Floquet expansion is therefore
+\begin{equation}\label{eq:floquet}
+ H=T_r\sum_{n\in\mathbb Z}\frac{|V_n|^2}{\lambda-\ii\omega_n},\qquad
+ \omega_n=\frac{2\pi n+2\Phi}{T_r}.
+\end{equation}
+Since \(S\) contributes the azimuthal frequency \(2\), the spectral multiplier in \(R_\lambda\) for \(m=2\) is the signed quantity
+\(\omega_n(\omega_n+2L)/(\lambda^2+\omega_n^2)\). The \(m=-2\) sector is its paired conjugate. Using Parseval in~\eqref{eq:floquet}, the paired response with the angular weights already accounted for is
+\begin{equation}\label{eq:sorb}
+ S_{\rm orb}=\int_0^{T_r} U(r(t))^2\,\dd t-\lambda\operatorname{Re}H
+                      +2L\operatorname{Im}H .
+\end{equation}
+Every \(n\in\mathbb Z\), including the adverse signs, occurs in this identity. Combining the paired coefficient \(6\pi^2\) with~\eqref{eq:weight} and~\eqref{eq:jac} gives the numerator lower bound
+\begin{equation}\label{eq:integrand}
+ \langle\phi,R_\lambda\phi\rangle_{\cH_2}
+ \ \geq\int_{\{0<a<b<1,\ q>0\}}
+       \frac{27}{\sqrt 2\,\pi}\sqrt q\,J\,S_{\rm orb}\,\dd a\,\dd b .
+\end{equation}
+
+\section{Norm and omitted actions}\label{sec:tails}
+
+Let \(-\Delta_2\) denote the degree-two radial Laplacian with sign reversed. Direct differentiation gives
+\[
+ -\Delta_2 g_d(r)=\frac{35d^2r^2}{(r^2+d^2)^{9/2}} .
+\]
+For two summands let \(d_{\max}=D_0\) and \(h=1-(d_{\min}/D_0)^2\). The Dirichlet cross term is
+\begin{equation}\label{eq:cross}
+ \frac{175\pi}{2048 D_0^5}
+ \sum_{k\geq0}\frac{(5/2)_k(7/2)_k}{(7)_k\,k!}\,h^k ,
+\end{equation}
+where \((x)_k\) is the rising factorial. This follows by integrating \(g_{d_{\min}}(-\Delta_2g_{D_0})r^2\) and making the beta substitution \(r^2/D_0^2=x/(1-x)\). The term ratio is at most \(h\) for \(k\geq1\). The sum through 420 recurrence steps and a geometric tail, with rational Machin bounds for \(\pi\), give the upper bound for \(N\) in Table~\ref{tab:sign} using the signs of the \(c_i c_j\).
+
+A separate check on \(4\,096\) equal rational boxes of \(p^2\in[0,1]\) gives
+\[
+ \frac{|U(r)|}{p}<M_0,\qquad M_0=\frac{237}{10^{4}}.
+\]
+For this check \(g_d(r)/p=p^2(1-p^2)/[1+(d^2-1)p^2]^{5/2}\); interval products and monotone bounds on the positive denominators enclose each basis function, treating the negative coefficient separately. Then \(\int_0^{T_r} U(r(t))^2\,\dd t\leq\sqrt 2\,\pi M_0^2\) by~\eqref{eq:tp} and \(u>\sqrt 2\).
+
+For \(q>0\) one has \(L^2<4/(3\sqrt 3)\), by maximizing \(2r^2/(1+r^2)^{3/2}\); also \(D<1/2\). Consequently \(\omega_n\geq0\) for \(n\geq-1\), and \(|\omega_n|\geq 2\pi(1-L)/T_r\) for \(n\leq-2\). Every multiplier is at least \(-L/\lambda\), and only \(-2L<\omega_n<0\) can give a negative sign. This permits the following subtractions when restricting~\eqref{eq:integrand} to the action charts.
+
+\paragraph{Weak binding.}
+If \(a<a_0=1/64\), then \(e\leq a<a_0\) and \(q=e-L^2/2\). With the bound above on the time integral of \(U^2\), the entire adverse contribution is at most
+\begin{equation}\label{eq:weak}
+ \frac{27 M_0^2}{\lambda_0}\int_0^{a_0}\int_0^{\sqrt{2e}}
+          L^2\sqrt{e-L^2/2}\,\dd L\,\dd e
+ =\frac{9\sqrt2\,\pi M_0^2a_0^3}{8\lambda_0}.
+\end{equation}
+Here the \(L\)-integral is \(\sqrt 2\,\pi e^2/8\).
+
+\paragraph{Nearly radial actions.}
+If \(b>B_0=4095/4096\), then \(L\leq2\sqrt{1-b}\leq1/32\), and
+\[
+ T_r\leq\frac{\pi(a+b)}{\sqrt2\,(ab)^{3/2}}
+     \leq\frac{\sqrt2\,\pi}{(eB_0)^{3/2}}.
+\]
+The first inequality integrates \(1/p^2\) in~\eqref{eq:tp} with \(u>\sqrt 2\). Negativity requires \(2L>2\pi(1-L)/T_r\); it can occur only for \(e<E_{\rm cut}\), where \(E_{\rm cut}^{3/2}=(283/200)/(31B_0^2)\). Using \(\sqrt q\leq\sqrt e\), and integrating the adverse bound over \(0\leq L\leq 2\sqrt{1-B_0}\) and \(0\leq e\leq E_{\rm cut}\), gives the upper bound
+\begin{equation}\label{eq:radial}
+ \frac{48 M_0^2(1-B_0)^{3/2}E_{\rm cut}^{3/2}}{\lambda_0}.
+\end{equation}
+
+\paragraph{High \(a\).}
+For \(a\geq 5/6\), the turning-point formulas give \(L\leq17/50\) and \(T_r/\pi\leq144/95\). For the latter use \(p\geq a\) and \(u\geq\sqrt{2(a+1)}\). Thus \(L(1+T_r/\pi)<1\), which excludes all adverse harmonics. No subtraction is needed here. The two bounds~\eqref{eq:weak} and~\eqref{eq:radial} can be added even if the omitted regions overlap, since they bound the integral of the negative part. Applying \(\sqrt2<283/200\) and \(\pi<22/7\) gives the indicated rational tail bounds.
+
+\section{Directed sign certificate}\label{sec:certificate}
+
+We integrate~\eqref{eq:integrand} on the core \(a_0\leq a\leq5/6\), \(a\leq b\leq B_0\), \(q\geq0\) using two regular square charts described in Appendix~\ref{app:charts}. There are \(4\,114\) dyadic tiles in the two unit squares, \(71\,683\) outer quadrature nodes, and \(27\) ordered batches. Both coordinate errors and all orbit-integral contributions are enclosed. The real and complex interval evaluations and the replay procedure are specified in Appendices~\ref{app:charts}--\ref{app:replay}; the finite code and tabulated inputs are in the companion certificate.
+
+The table below uses integer bounds in units of \(10^{-18}\). The quadrature weights are positive, but the response at a node is not required to be positive. The raw sum is over the \(71\,683\) directed point intervals. The outer error in the table is the upward-rounded exact dyadic sum of the local area times error bounds, not a floating-point estimate of their accumulation. All \(27\) ordered batches were reproduced on a separate run of the frozen kernels, with identical row digests, counts and aggregate point interval.
+
+\begin{table}[htb]
+\centering
+\begin{tabular}{@{}lr@{}}
+\hline
+Quantity and enclosure direction & Integer in units of \(10^{-18}\)\\
+\hline
+Raw directed quadrature sum, lower & \(1961645388376360\)\\
+Raw directed quadrature sum, upper & \(1962026516293700\)\\
+Outer action quadrature error, upper & \(5624079113011\)\\
+Core numerator, lower & \(1956021309263349\)\\
+Omitted adverse weak-binding part, upper & \(10719891091756\)\\
+Omitted adverse nearly radial part, upper & \(4696829955346\)\\
+Paired numerator after both cuts, lower & \(1940604588216247\)\\
+Trial Dirichlet norm \(N\), upper & \(1902180829937943\)\\
+Paired numerator minus \(N\), lower & \(38423758278304\)\\
+\hline
+\end{tabular}
+\caption{Outward enclosures for the full sign comparison at \(\lambda_0=1/1000\).}
+\label{tab:sign}
+\end{table}
+
+The gap is positive without any contribution from \(m=0\). In particular, integer division gives the certified comparison
+\begin{equation}\label{eq:certified}
+ \frac{\langle\phi,R_{\lambda_0}\phi\rangle_{\cH_2}}{\|\phi\|_{\cH_2}^2}
+ \ \geq\frac{1940604588216247}{1902180829937943}
+ \ \geq 1.020199845184>1 .
+\end{equation}
+Section~\ref{sec:operator} now gives the eigenmode of Theorem~\ref{thm:main}.
+
+\appendix
+\section{Action charts and outer error}\label{app:charts}
+
+Write \(a_c=1/\sqrt3\) and use \((x,y)\in[0,1]^2\). In the low chart let
+\[
+ a=a_0+(a_c-a_0)x,\qquad
+ b_0=\tfrac12(-a+\sqrt{4-3a^2}),\qquad v_{\max}=\sqrt{1-b_0}.
+\]
+Set \(v=v_{\max}-(v_{\max}-1/64)y^2\) and \(b=1-v^2\). At \(y=0\), \(q=0\) and \(b=b_0\); the square root is evaluated without division by \(y\):
+\begin{equation}\label{eq:lowchart}
+ \sqrt q=y\sqrt{(v_{\max}-1/64)(v_{\max}+v)\frac{a+b+b_0}{a+b}} .
+\end{equation}
+In the high chart, set \(a=a_c+(5/6-a_c)x^2\) and put
+\begin{equation}\label{eq:highchart}
+\begin{split}
+ w_{\min}&=x\sqrt{\frac{3(5/6-a_c)(a+a_c)}{2a}},\qquad
+ w_{\max}=\sqrt{q(a,B_0)},\\
+ \sqrt q&=w_{\min}+(w_{\max}-w_{\min})y,\qquad
+ b=\tfrac12\bigl(q-a+\sqrt{(a+q)^2+4(1-a^2)}\bigr).
+\end{split}
+\end{equation}
+Here \(b=a\) when \(y=0\) and \(b=B_0\) when \(y=1\). For near-endpoint evaluations the code uses the exact identities
+\begin{equation}\label{eq:rationalize}
+\begin{split}
+ q(a,B_0)-q(a,a)&=\frac{(B_0-a)(2aB_0+a^2+1)}{2a(a+B_0)},\\
+ q(a,B_0)-q(a,b)&=\frac{(B_0-b)(1+a B_0+(a+B_0)b)}{(a+B_0)(a+b)} .
+\end{split}
+\end{equation}
+The chart integrand includes the corresponding absolute Jacobian. The common edge and degenerate boundaries are measure zero; the tiles cover both squares exactly up to their boundaries.
+
+For each tile and each action coordinate, extend that coordinate alone to a complex disk about the tile center with radius \(r\) times its halfwidth, \(r>1\); the other coordinate ranges over its entire real tile interval. The center is bounded by a real interval and the complex radius is propagated separately. Each inverse and square root in the chart and orbital coefficients is checked on a positive-real-centered disk disjoint from zero. At real angles the coefficient formulas are analytic in the extended coordinate. The half-angle range has 16 integration subintervals for the outer majorants, doubled by symmetry. For the conjugate factors in~\eqref{eq:ABC}, replace \(\ii\) by \(-\ii\) in the algebraic expressions, not the complex-valued parameters by their conjugates. This gives holomorphic extensions of both signs; in particular the real and imaginary parts in~\eqref{eq:sorb} are formed by their sum and difference. The absolute bounds on \(A\) and \(B\) use their integrated envelopes, and the bound on \(C\) uses their product. Each \(1-z\) denominator has a lower bound given by the real-center distance minus the exponential-radius perturbation. These operations give a majorant \(M_{\rm tile}\) for each complex-coordinate disk, with failure rather than omission if a required check fails.
+
+For \(n\)-point Gauss--Legendre integration on the canonical \([-1,1]\), the resulting average error for one coordinate is at most \(M_{\rm tile} C_n(r)\), where
+\begin{equation}\label{eq:gauss}
+ C_n(r)=\frac{1}{(2n+1)\kappa_n^2(r-1)^{2n}},\qquad
+ \kappa_n=2^{-n}\binom{2n}{n}.
+\end{equation}
+Indeed Hermite interpolation at the doubled Gauss nodes is exact for the polynomial part. Cauchy's estimate on each disk of radius \(r-1\) centered in \([-1,1]\) bounds the divided difference of order \(2n\), and the integral of the squared monic Legendre polynomial, divided by two, is \(1/((2n+1)\kappa_n^2)\). Positivity of the quadrature weights allows summing the two directional errors. The companion tile rows record both disk bounds and the quadrature orders. Dyadic coverage, the sorted abscissae, and the exact weighted error, including both directional bounds on every tile, are checked separately.
+
+\section{Directed orbit integration}\label{app:angular}
+
+At an actual Gauss node all endpoint quantities are real intervals. On each angular cell of halfwidth \(h\), the primitive integration uses polynomial interpolation of degree \(K-1\), with \(K\leq16\), at checked dyadic near-Chebyshev roots. The Lagrange weights are exact rationals before outward enclosure. They integrate the interpolation polynomial both to the right endpoint and to every interior node, since the nested primitives enter later integrands. In a complex angular disk of radius \(4h\) about a real center \(\theta_0\), for \(4h\leq0.4\), a convenient bound is
+\begin{equation}\label{eq:angular-disk}
+ |p-p(\theta_0)|
+ \leq\frac{b-a}{2}\left(1.03|\sin\theta_0|\,4h+0.51(4h)^2\right).
+\end{equation}
+Scale, sector and reciprocal checks ensure the required analytic disks. Cauchy's estimate and the monic Chebyshev product give the normalized interpolation-width factor \(2.02/6^K\); the dyadic node offsets are \(<2^{-42}\) and their product perturbation is included at that factor. More explicitly, for the interval scaled to \([-1,1]\), the absolute monic product at the exact roots is at most \(2^{1-K}\), the derivative bound uses distance at least three from any point in \([-1,1]\) to the disk boundary of radius four, and the verified offset margin changes the coefficient \(2\) to \(2.02\). Multiplication by the cell length gives a bound on the integrated primitive error to any interior or terminal point in the cell.
+
+The order of evaluation is first \(t\) and \(R\), then \(A,B\), then \(C\) and \(\int U^2\,\dd t\). For the analytic bound on \(C'\), the factor \(A\) is bounded by its value at the left endpoint plus \(5/4\) times the disk radius times a bound on \(A'\). The same left-end distance bound is used for both exponential signs; the angle phase uses a real center. The endpoint arithmetic is outward. The fast trigonometric polynomials use degree \(13\) for sine and \(14\) for cosine after quadrant reduction to \(|x|\leq0.8\), with error padding \(2\cdot10^{-13}\) including rounding and reduction error. The degree-\(12\) exponential polynomial uses \(|x|\leq1/8\) with padding \(2\cdot10^{-14}\), followed by directed repeated squaring. Square-root bounds are verified by directed squares. If an analytic check or interval-width target fails, the verifier does not silently omit the node. The accepted action-integrand intervals all have width at most \(2\cdot10^{-6}\).
+
+\section{Reproduction specification}\label{app:replay}
+
+The companion artifact preserves the two frozen kernel files, 13 ordered tile shards, the input manifest, the final cursor ledger and the author numerical receipt. A verifier can evaluate the pure functions without the historical checkpoint-writing wrapper. The following specifies the core replay in an IEEE binary64 JavaScript engine.
+
+\begin{enumerate}
+ \item Verify the byte counts and SHA-256 digests in the archive manifest. Parse and concatenate the tile shards in order \(00,\ldots,12\). The compact JSON serialization of the resulting array \(P\), without a trailing newline, must have the tile-array digest in the input manifest.
+ \item Load the fixed function definitions from the verified \path{action-and-threshold-code.json} and \path{angle-and-orbit-code.json}. Regenerate \(\mathrm{GL}[n]=\operatorname{gauss}(n)\) for \(2\leq n\leq9\) and \(W[k]=\operatorname{cheb}(\operatorname{Number}(k),\mathrm{keys}[k])\). Hash the compact JSON serialization of each table, without a trailing newline, and compare with the corresponding kernel pin.
+ \item For each ordered \([l,h)\) tile range in \path{final-cursor.json}, use
+ \begin{quote}\small
+ \ttfamily
+ point(P.slice(lo, hi), major, angle, W, GL,\\
+ \hspace*{2em}\{max: 2700, pointTol: 2e-6\})
+ \end{quote}
+ with \texttt{lo} and \texttt{hi} the range endpoints. Require the exact tile and node counts, no failed or missing row, and the saved hash of the compact JSON serialization of \texttt{result.receipts}. Match each directed point-sum interval and then accumulate the intervals in ledger order with outward rounding.
+ \item Independently check the exact dyadic partition of each square and the one-coordinate disk enclosures with the frozen majorant arguments. Interpret the stored binary64 quantities as exact dyadic fractions for the sum of tile area times row error from~\eqref{eq:gauss}, then round upward to \(10^{-18}\). Check the near-Chebyshev offsets and integral weights against the rationals defining them. The final comparison uses Table~\ref{tab:sign}, not a floating-point running error total or a partial sum.
+\end{enumerate}
+
+The point intervals and row digests in~\S\ref{sec:certificate} were reproduced from those fixed inputs on a separate deterministic execution of the same kernels. The outer partition and error bounds admit the separate exact checks just described. This does not assume a different numerical solver or a finite matrix approximation.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\setlength{\parsep}{0pt}
+\bibitem{Osipkov}
+L.~P. Osipkov, \emph{Spherical systems of gravitating bodies with an ellipsoidal velocity distribution},
+Soviet Astron. Lett. \textbf{5} (1979), 42--44.
+\bibitem{Merritt}
+D. Merritt,
+\href{https://doi.org/10.1086/113810}{\emph{Spherical stellar systems with spheroidal velocity distributions}},
+Astron. J. \textbf{90} (1985), 1027--1037.
+\bibitem{DM}
+H. Dejonghe and D. Merritt,
+\href{https://doi.org/10.1086/166271}{\emph{Radial and nonradial stability of spherical stellar systems}},
+Astrophys. J. \textbf{328} (1988), 93--102.
+\bibitem{BVH}
+P.~G. Breen, A.~L. Varri, and D.~C. Heggie,
+\href{https://doi.org/10.1093/mnras/stx1750}{\emph{The kinematic richness of star clusters -- I. Isolated spherical models with primordial anisotropy}},
+Mon. Not. R. Astron. Soc. \textbf{471} (2017), 2778--2789.
+\bibitem{PRF}
+M.~S. Petersen, M. Roule, J.-B. Fouvry, C. Pichon, and K. Tep,
+\href{https://doi.org/10.1093/mnras/stae732}{\emph{Predicting the linear response of self-gravitating stellar spheres and discs with LinearResponse.jl}},
+Mon. Not. R. Astron. Soc. \textbf{530} (2024), 4378--4394.
+\bibitem{GL}
+Y. Guo and Z. Lin,
+\href{https://doi.org/10.1007/s00220-008-0439-z}{\emph{Unstable and stable galaxy models}},
+Comm. Math. Phys. \textbf{279} (2008), 789--813.
+\href{https://arxiv.org/abs/0704.1012}{Author version}.
+\bibitem{WGLZ}
+Z. Wang, Y. Guo, Z. Lin, and P. Zhang,
+\href{https://doi.org/10.3934/krm.2013.6.701}{\emph{Unstable galaxy models}},
+Kinet. Relat. Models \textbf{6} (2013), 701--714.
+\end{thebibliography}
+\endgroup
+\end{document}
