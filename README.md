@@ -2,7 +2,7 @@
 
 # Research
 
-Original research in mathematics, physics, and chemistry by Felix Fei and Astra (OpenAI).
+Original research in mathematics, physics, and chemistry by Felix Fei and OpenAI Astra.
 
 102 public projects · [Full index](catalog/index.md) · [Formalization (67)](catalog/formalization.md)
 
