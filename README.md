@@ -2,32 +2,28 @@
 
 # Research
 
-Research by Felix Dongting Fei and collaborators.
+Research by **Felix Fei** and collaborators. **Astra**, an AI research partner, supports problem exploration, proof development, counterexample search, and review.
 
-102 public research projects: manuscripts, proofs, and reproducibility materials.
+102 public projects · [Full index](catalog/index.md) · [Formalization (67)](catalog/formalization.md)
+
+## Featured research
+
+- [Answer to Lieb’s 1983 density-lifting question for fermions](mathematics/analysis/lieb-density-openness/)
+- [Proof of the Iwaniec–Martin conjecture (1993) on the sharp Hodge reflection norm](mathematics/analysis/iwaniec-martin-all-form-sharp-norm/)
+- [Proof of stability for fermionic Fröhlich polarons at U = 2α](physics/mathematical-physics/fermionic-frohlich-critical-neutral-stability/)
+- [Exact Hausdorff measure of critical fractional Brownian ranges](mathematics/probability/critical-fbm-exact-hausdorff-gauge/)
+- [Linear pseudogap in the zero-temperature Sherrington–Kirkpatrick model](physics/statistical-mechanics/sk-pankov-sharp-zero-temp-endpoint-order-linear-pseudogap/)
+- [Uniform proof of the London dispersion law for finite hydrogen arrays](physics/mathematical-physics/uniform-exact-london-law/)
+- [Proof of the averaged Mott–Berezinskii law for a class of 1D Anderson models](physics/mathematical-physics/one-dimensional-anderson-averaged-mott-law/)
+- [Proof of Chasman’s free-plate conjecture at positive tension](mathematics/analysis/chasman-free-plate-isoperimetric/)
+- [Exact criterion for finite polynomial tests of quantum separability](physics/quantum-information/finite-polynomial-separability/)
+- [Equality of projective and POVM steering thresholds for high-dimensional isotropic states](physics/quantum-information/isotropic-steering/)
+- [Classification of Riemannian Baran metrics by Euclidean Jordan state spaces](mathematics/approximation-and-potential-theory/baran-jordan-classification/)
+- [Zero restricted spectral Landau critical velocity for homogeneous Bose gases](physics/mathematical-physics/bose-gas-zero-restricted-spectral-critical-velocity/)
+- [Counterexample to the Crisostomo–Levy–Burke kinetic-energy conjecture](chemistry/hartree-fock-kinetic-energy/)
 
 ## Research by discipline
 
 - <a name="chemistry"></a>[Chemistry](chemistry/) (2)
 - <a name="mathematics"></a><a name="algebra-and-combinatorics"></a><a name="probability-and-stochastic-analysis"></a><a name="approximation-theory-and-pluripotential-theory"></a><a name="geometry"></a><a name="analysis-and-partial-differential-equations"></a><a name="numerical-analysis"></a><a name="partial-differential-equations"></a>[Mathematics](mathematics/) (53)
-  - [Algebra and combinatorics](mathematics/README.md#algebra-and-combinatorics) · [Probability and stochastic analysis](mathematics/README.md#probability-and-stochastic-analysis) · [Approximation theory and pluripotential theory](mathematics/README.md#approximation-theory-and-pluripotential-theory) · [Geometry](mathematics/README.md#geometry) · [Analysis and partial differential equations](mathematics/README.md#analysis-and-partial-differential-equations) · [Numerical analysis](mathematics/README.md#numerical-analysis)
 - <a name="physics-and-quantum-information"></a><a name="quantum-information"></a><a name="statistical-mechanics"></a><a name="mathematical-physics"></a>[Physics and quantum information](physics/) (47)
-  - [Quantum information](physics/README.md#quantum-information) · [Statistical mechanics](physics/README.md#statistical-mechanics) · [Mathematical physics](physics/README.md#mathematical-physics)
-
-[Full research index](catalog/index.md) · [Formalization index (67 projects)](catalog/formalization.md)
-
-## Featured research
-
-- [Fermionic density lifting — Lieb’s 1983 question](mathematics/analysis/lieb-density-openness/)
-- [Iwaniec–Martin conjecture: sharp Euclidean Hodge reflection norm](mathematics/analysis/iwaniec-martin-all-form-sharp-norm/)
-- [Critical stability of the fermionic Fröhlich Hamiltonian](physics/mathematical-physics/fermionic-frohlich-critical-neutral-stability/)
-- [Exact Hausdorff measure of critical fractional Brownian ranges](mathematics/probability/critical-fbm-exact-hausdorff-gauge/)
-- [Zero-temperature Sherrington–Kirkpatrick model: linear pseudogap and sharp endpoint orders](physics/statistical-mechanics/sk-pankov-sharp-zero-temp-endpoint-order-linear-pseudogap/)
-- [The London law for separated hydrogen atoms, uniformly in the number of atoms](physics/mathematical-physics/uniform-exact-london-law/)
-- [The averaged Mott–Berezinskii law for the one-dimensional Anderson model](physics/mathematical-physics/one-dimensional-anderson-averaged-mott-law/)
-- [Chasman’s free-plate isoperimetric conjecture](mathematics/analysis/chasman-free-plate-isoperimetric/)
-- [Finite polynomial tests for quantum separability](physics/quantum-information/finite-polynomial-separability/)
-- [Isotropic Quantum Steering Thresholds for Projective Measurements and All POVMs](physics/quantum-information/isotropic-steering/)
-- [Baran metrics and Jordan state spaces](mathematics/approximation-and-potential-theory/baran-jordan-classification/)
-- [Zero restricted spectral Landau critical velocity for homogeneous Bose gases](physics/mathematical-physics/bose-gas-zero-restricted-spectral-critical-velocity/)
-- [Hartree–Fock kinetic-energy counterexample](chemistry/hartree-fock-kinetic-energy/)

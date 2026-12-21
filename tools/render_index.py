@@ -122,10 +122,14 @@ def render(catalog):
     formalization_count = sum(map(len, formalizations.values()))
     home = [
         GENERATED, "", "# Research", "",
-        "Research by Felix Dongting Fei and collaborators.", "",
-        f"{len(all_works)} public research projects: manuscripts, proofs, and reproducibility materials.", "",
-        "## Research by discipline", "",
+        "Research by **Felix Fei** and collaborators. **Astra**, an AI research partner, "
+        "supports problem exploration, proof development, counterexample search, and review.", "",
+        f"{len(all_works)} public projects · " + link("Full index", "catalog/index.md") + " · "
+        + link(f"Formalization ({len(formalizations)})", "catalog/formalization.md"), "",
+        "## Featured research", "",
     ]
+    home.extend(f"- {link(work['title'], work['path'] + '/')}" for work in catalog["featured"])
+    home.extend(["", "## Research by discipline", ""])
     index = [
         GENERATED, "", "# Research index", "",
         link("Research home", "../README.md") + " · " + link("Formalization index", "formalization.md"), "",
@@ -156,11 +160,6 @@ def render(catalog):
         anchors = "".join(f'<a name="{fragment(name)}"></a>' for name in aliases)
         count = sum(len(section["works"]) for section in sections)
         home.append(f"- {anchors}{link(title, slug + '/')} ({count})")
-        topics = " · ".join(
-            link(name, slug + "/README.md#" + fragment(name)) for name in topic_names
-        )
-        if topics:
-            home.append("  - " + topics)
         index.extend([f"### {title}", "", *section_text(sections, "####", prefix="../", formalizations=formalizations)])
         discipline_works = [work for section in sections for work in section["works"] if work["path"] in formalizations]
         if discipline_works:
@@ -177,12 +176,6 @@ def render(catalog):
         ]
         pages[Path(slug) / "README.md"] = "\n".join(subject).rstrip() + "\n"
 
-    home.extend([
-        "", link("Full research index", "catalog/index.md") + " · "
-        + link(f"Formalization index ({len(formalizations)} projects)", "catalog/formalization.md"),
-        "", "## Featured research", "",
-    ])
-    home.extend(f"- {link(work['title'], work['path'] + '/')}" for work in catalog["featured"])
     pages[Path("README.md")] = "\n".join(home).rstrip() + "\n"
     pages[Path("catalog/index.md")] = "\n".join(index).rstrip() + "\n"
     pages[Path("catalog/formalization.md")] = "\n".join(formal).rstrip() + "\n"
