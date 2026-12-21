@@ -4,7 +4,7 @@
 
 For clamped electronic ground states, the leading connected dispersion coefficients of hydrogen molecules approaching the united-atom limit converge to helium’s after normalization at each order, uniformly over orders and orientations. The nuclear contact does not converge to the helium value. The instability concerns the normalized order-by-order observables, not raw interaction energies at finite separation.
 
-[Manuscript PDF](manuscript.pdf) · [LaTeX source](manuscript.tex)
+[Manuscript PDF](manuscript.pdf) · [LaTeX source](manuscript.tex) · [BibTeX](citation.bib)
 
 ## Citation
 

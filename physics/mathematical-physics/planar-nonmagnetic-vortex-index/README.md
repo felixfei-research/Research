@@ -1,6 +1,10 @@
 # Planar nonmagnetic vortex Morse index: reproduction
 
+Felix Dongting Fei · Manuscript dated December 20, 2026
+
 The manuscript proves `ind_R(u_n) <= n(n-1)` for every positive integer winding number of the standard vortex on the whole plane. It uses the real Hessian and counts strictly negative directions. The package does not assert exact indices for the certified finite band, any kernel theorem, or any result for a magnetic vortex or a vortex on a bounded sample.
+
+[Paper (PDF)](manuscript.pdf) · [LaTeX source](manuscript.tex) · [BibTeX](citation.bib)
 
 ## Contents
 

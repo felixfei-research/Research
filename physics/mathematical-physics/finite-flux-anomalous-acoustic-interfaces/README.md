@@ -4,7 +4,7 @@
 
 The manuscript classifies finite-flux interfaces in the stated even, measurable two-channel acoustic kinetic model, including the rank-two Boltzmann case. Matching the one-sided crossing intensity does not determine the full interface kernel. This is not a discrete noisy-chain limit, an experimental result, or a claim of nonzero net heat current.
 
-[Manuscript PDF](finite-flux-acoustic-interfaces.pdf) · [LaTeX source](finite-flux-acoustic-interfaces.tex)
+[Manuscript PDF](finite-flux-acoustic-interfaces.pdf) · [LaTeX source](finite-flux-acoustic-interfaces.tex) · [BibTeX](citation.bib)
 
 ## Citation
 

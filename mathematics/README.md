@@ -4,7 +4,9 @@
 
 [Research home](../README.md)
 
-- [Proof of the quantum Pascal conjecture](quantum-pascal-conjecture/) · [Original release · 28 November 2026](https://github.com/felixfei-research/quantum-pascal-conjecture/releases/tag/v1.0.0) · [DOI](https://doi.org/10.5281/zenodo.24681495) · [Downloads](https://github.com/felixfei-research/Research/releases/tag/quantum-pascal-conjecture/v1.0.0)
+## Algebra and combinatorics
+
+- [Proof of the quantum Pascal conjecture](quantum-pascal-conjecture/) · [Original release · 28 November 2026](https://github.com/felixfei-research/quantum-pascal-conjecture/releases/tag/v1.0.0) · [DOI](https://doi.org/10.5281/zenodo.24681495) · [Downloads](https://github.com/felixfei-research/Research/releases/tag/quantum-pascal-conjecture/v1.0.0) · [Formalization](../catalog/formalization.md#mathematics--quantum-pascal-conjecture)
 
 ## Probability and stochastic analysis
 
@@ -14,47 +16,49 @@
 - [Escape and finite-range laws for all push orders on the Bethe lattice](probability/klinger-pushy-bethe/) · December 20, 2026
 - [Finite-density hydrodynamics of asymmetric maximal-entropy exclusion](probability/asymmetric-metasep-hydrodynamics/) · December 20, 2026
 - [Sharp tail asymptotics and the conditional path law for Brownian wedge occupation](probability/brownian-wedge-occupation/) · December 19, 2026
-- [Unscaled cell limits and exact clock constants for high-level Sierpiński gaskets](probability/chk-unscaled-gasket-cell-limit-clock/) · December 17, 2026
-- [Expected signatures determine stopped Brownian signature laws](probability/lyons-ni-stopped-brownian-signature-determinacy/) · December 17, 2026
-- [Sharp moment blowup for the critical stochastic wave equation](probability/critical-stochastic-wave-moment-blowup/) · December 17, 2026
-- [Joint bulk limits and folding for polynomials of Wigner matrices](probability/joint-bulk-wigner-polynomial-folding/) · December 17, 2026
-- [Failure of the heavy-traffic process limit for a fixed symmetric queue](probability/zwart-problem-2-fixed-annular-counterexample/) · December 17, 2026
-- [The heavy-traffic process limit for symmetric queues with finite service variance](probability/zwart-symmetric-queues-heavy-traffic-problem-1/) · December 17, 2026
-- [The local limit of random spanning trees at critical disorder](probability/makowiec-critical-disorder-spanning-tree-local-limit/) · December 17, 2026
-- [First-order harmonic measure for rotated ordinary and nonbacktracking lattice walks](probability/kennedy-rotated-lattice-harmonic-measure/) · December 17, 2026
-- [Local equilibration for the one-dimensional FA-1f model at every vacancy density](probability/fa1f-local-equilibrium-all-densities/) · December 17, 2026
-- [Persistence and the Meander of Integrated Random Walks in Stable Domains of Attraction](probability/profeta-simon-discrete-stable-persistence-and-meander/) · December 17, 2026
-- [Persistence of Vicious Accelerating Walkers: the Xu–Schwarz Bound and Cone Exponents](probability/xu-schwarz-vicious-accelerating-walkers/) · December 17, 2026
-- [Exact Strict Persistence of Integrated Random Walks under Finite Variance](probability/integrated-random-walk-finite-variance/) · December 17, 2026
-- [Uniform Fixed-Shape Fisher–Hartwig Fusion and Negative-Power Gaussian Multiplicative Chaos for the Spherical Ensemble](probability/spherical-fisher-hartwig-fusion-and-chaos/) · December 17, 2026
-- [Existence and Uniqueness at the Mueller–Tribe Boundary and Nonexistence Beyond Hardy](probability/mueller-tribe-second-moment-boundary/) · December 17, 2026
-- [Absence of Quenched Absolutely Continuous Spectrum on Near-Critical Poisson Galton–Watson Trees](probability/near-critical-poisson-gw-no-ac-spectrum/) · December 17, 2026
-- [Spatial Averages at the Hardy Threshold for the Stochastic Heat Equation](probability/hardy-critical-stochastic-heat-averages/) · December 17, 2026
-- [Free Energy and Marked Microscopic Limits at a Fully Collapsed Ginibre Wall](probability/fully-collapsed-ginibre-wall/) · December 17, 2026
-- [Cover-Time Moments of Critical Galton–Watson Trees with Finite Variance](probability/critical-gw-cover-time-moments/) · December 17, 2026
-- [Cover times and strictly positive local times on compact real trees](probability/compact-real-tree-cover-local-times/) · December 17, 2026
-- [Sharp angular integrability for the derivative martingale of branching Brownian motion](probability/branching-brownian-angular-integrability/) · December 17, 2026
-- [Sharp Wasserstein central limit coefficients at every lattice rank](probability/sharp-wasserstein-clt-coefficients/) · December 17, 2026
-- [Brownian Membranes without Strong Solutions: Atar–Budhiraja Problems 1a and 1b](probability/brownian-membranes/) · December 17, 2026 · [Flat-membrane DOI](https://doi.org/10.5281/zenodo.25314550) · [Circular-membrane DOI](https://doi.org/10.5281/zenodo.25314551)
-- [Diffusive invariance principle for the ordinary tagged particle in two-dimensional finite-range asymmetric exclusion](probability/axis-biased-tagged-exclusion/) · December 17, 2026 · version 2
-- [Invariance principles for a tagged particle in one-dimensional long-range asymmetric exclusion](probability/one-dimensional-long-jump-tagged-exclusion/) · December 17, 2026
-- [Accumulation, Boundary Dimension and Ranked Gaps in the Brownian Span Set](probability/brownian-span-gaps/) · December 17, 2026
+- [Unscaled cell limits and exact clock constants for high-level Sierpiński gaskets](probability/chk-unscaled-gasket-cell-limit-clock/) · December 17, 2026 · [Formalization](../catalog/formalization.md#mathematics--probability--chk-unscaled-gasket-cell-limit-clock)
+- [Expected signatures determine stopped Brownian signature laws](probability/lyons-ni-stopped-brownian-signature-determinacy/) · December 17, 2026 · [Formalization](../catalog/formalization.md#mathematics--probability--lyons-ni-stopped-brownian-signature-determinacy)
+- [Sharp moment blowup for the critical stochastic wave equation](probability/critical-stochastic-wave-moment-blowup/) · December 17, 2026 · [Formalization](../catalog/formalization.md#mathematics--probability--critical-stochastic-wave-moment-blowup)
+- [Joint bulk limits and folding for polynomials of Wigner matrices](probability/joint-bulk-wigner-polynomial-folding/) · December 17, 2026 · [Formalization](../catalog/formalization.md#mathematics--probability--joint-bulk-wigner-polynomial-folding)
+- [Failure of the heavy-traffic process limit for a fixed symmetric queue](probability/zwart-problem-2-fixed-annular-counterexample/) · December 17, 2026 · [Formalization](../catalog/formalization.md#mathematics--probability--zwart-problem-2-fixed-annular-counterexample)
+- [The heavy-traffic process limit for symmetric queues with finite service variance](probability/zwart-symmetric-queues-heavy-traffic-problem-1/) · December 17, 2026 · [Formalization](../catalog/formalization.md#mathematics--probability--zwart-symmetric-queues-heavy-traffic-problem-1)
+- [The local limit of random spanning trees at critical disorder](probability/makowiec-critical-disorder-spanning-tree-local-limit/) · December 17, 2026 · [Formalization](../catalog/formalization.md#mathematics--probability--makowiec-critical-disorder-spanning-tree-local-limit)
+- [First-order harmonic measure for rotated ordinary and nonbacktracking lattice walks](probability/kennedy-rotated-lattice-harmonic-measure/) · December 17, 2026 · [Formalization](../catalog/formalization.md#mathematics--probability--kennedy-rotated-lattice-harmonic-measure)
+- [Local equilibration for the one-dimensional FA-1f model at every vacancy density](probability/fa1f-local-equilibrium-all-densities/) · December 17, 2026 · [Formalization](../catalog/formalization.md#mathematics--probability--fa1f-local-equilibrium-all-densities)
+- [Persistence and the Meander of Integrated Random Walks in Stable Domains of Attraction](probability/profeta-simon-discrete-stable-persistence-and-meander/) · December 17, 2026 · [Formalization](../catalog/formalization.md#mathematics--probability--profeta-simon-discrete-stable-persistence-and-meander)
+- [Persistence of Vicious Accelerating Walkers: the Xu–Schwarz Bound and Cone Exponents](probability/xu-schwarz-vicious-accelerating-walkers/) · December 17, 2026 · [Formalization](../catalog/formalization.md#mathematics--probability--xu-schwarz-vicious-accelerating-walkers)
+- [Exact Strict Persistence of Integrated Random Walks under Finite Variance](probability/integrated-random-walk-finite-variance/) · December 17, 2026 · [Formalization](../catalog/formalization.md#mathematics--probability--integrated-random-walk-finite-variance)
+- [Uniform Fixed-Shape Fisher–Hartwig Fusion and Negative-Power Gaussian Multiplicative Chaos for the Spherical Ensemble](probability/spherical-fisher-hartwig-fusion-and-chaos/) · December 17, 2026 · [Formalization](../catalog/formalization.md#mathematics--probability--spherical-fisher-hartwig-fusion-and-chaos)
+- [Existence and Uniqueness at the Mueller–Tribe Boundary and Nonexistence Beyond Hardy](probability/mueller-tribe-second-moment-boundary/) · December 17, 2026 · [Formalization](../catalog/formalization.md#mathematics--probability--mueller-tribe-second-moment-boundary)
+- [Absence of Quenched Absolutely Continuous Spectrum on Near-Critical Poisson Galton–Watson Trees](probability/near-critical-poisson-gw-no-ac-spectrum/) · December 17, 2026 · [Formalization](../catalog/formalization.md#mathematics--probability--near-critical-poisson-gw-no-ac-spectrum)
+- [Spatial Averages at the Hardy Threshold for the Stochastic Heat Equation](probability/hardy-critical-stochastic-heat-averages/) · December 17, 2026 · [Formalization](../catalog/formalization.md#mathematics--probability--hardy-critical-stochastic-heat-averages)
+- [Free Energy and Marked Microscopic Limits at a Fully Collapsed Ginibre Wall](probability/fully-collapsed-ginibre-wall/) · December 17, 2026 · [Formalization](../catalog/formalization.md#mathematics--probability--fully-collapsed-ginibre-wall)
+- [Cover-Time Moments of Critical Galton–Watson Trees with Finite Variance](probability/critical-gw-cover-time-moments/) · December 17, 2026 · [Formalization](../catalog/formalization.md#mathematics--probability--critical-gw-cover-time-moments)
+- [Cover times and strictly positive local times on compact real trees](probability/compact-real-tree-cover-local-times/) · December 17, 2026 · [Formalization](../catalog/formalization.md#mathematics--probability--compact-real-tree-cover-local-times)
+- [Sharp angular integrability for the derivative martingale of branching Brownian motion](probability/branching-brownian-angular-integrability/) · December 17, 2026 · [Formalization](../catalog/formalization.md#mathematics--probability--branching-brownian-angular-integrability)
+- [Sharp Wasserstein central limit coefficients at every lattice rank](probability/sharp-wasserstein-clt-coefficients/) · December 17, 2026 · [Formalization](../catalog/formalization.md#mathematics--probability--sharp-wasserstein-clt-coefficients)
+- [Brownian Membranes without Strong Solutions: Atar–Budhiraja Problems 1a and 1b](probability/brownian-membranes/) · December 17, 2026 · [Flat-membrane DOI](https://doi.org/10.5281/zenodo.25314550) · [Circular-membrane DOI](https://doi.org/10.5281/zenodo.25314551) · [Formalization](../catalog/formalization.md#mathematics--probability--brownian-membranes)
+- [Diffusive invariance principle for the ordinary tagged particle in two-dimensional finite-range asymmetric exclusion](probability/axis-biased-tagged-exclusion/) · December 17, 2026 · version 2 · [Formalization](../catalog/formalization.md#mathematics--probability--axis-biased-tagged-exclusion)
+- [Invariance principles for a tagged particle in one-dimensional long-range asymmetric exclusion](probability/one-dimensional-long-jump-tagged-exclusion/) · December 17, 2026 · [Formalization](../catalog/formalization.md#mathematics--probability--one-dimensional-long-jump-tagged-exclusion)
+- [Accumulation, Boundary Dimension and Ranked Gaps in the Brownian Span Set](probability/brownian-span-gaps/) · December 17, 2026 · [Formalization](../catalog/formalization.md#mathematics--probability--brownian-span-gaps)
 
 ## Approximation theory and pluripotential theory
 
-- [Baran Metric Classification and Piazzon’s Convex-Body Questions](approximation-and-potential-theory/baran-jordan-classification/) · December 17, 2026 · [DOI](https://doi.org/10.5281/zenodo.25314680)
+- [Baran Metric Classification and Piazzon’s Convex-Body Questions](approximation-and-potential-theory/baran-jordan-classification/) · December 17, 2026 · [DOI](https://doi.org/10.5281/zenodo.25314680) · [Formalization](../catalog/formalization.md#mathematics--approximation-and-potential-theory--baran-jordan-classification)
 
 ## Geometry
 
 - [The sharp capillary Blaschke–Santaló inequality for acute contact angles](geometry/capillary-santalo-all-acute/) · December 20, 2026
 - [Sharp high-index Steklov isodiametric asymptotics for planar convex domains](geometry/sharp-high-index-steklov-isodiametric-asymptotics/) · December 19, 2026
-- [Two thresholds for fractional Sobolev distance on the Virasoro–Bott circle group](geometry/virasoro-bott-fractional-distance-two-thresholds/) · December 17, 2026
-- [The Semidisk Maximizes Peak Heat Flux on Convex Planar Domains](geometry/semidisk-sharp-peak-heat-flux/) · December 17, 2026
-- [The Robin Fundamental Gap on Convex Domains: a Planar Lower Bound and Higher-Dimensional Collapse](geometry/robin-fundamental-gap-dimension-dichotomy/) · December 17, 2026
-- [The Lu–Rowlett conjecture on signed mean curvature at infinity](geometry/lu-rowlett-quantum-layer-conjecture/) · December 17, 2026
-- [Regular nonorientable covers of compact hyperbolic 2-orbifolds](geometry/regular-nonorientable-orbifold-covers/) · December 17, 2026
+- [Two thresholds for fractional Sobolev distance on the Virasoro–Bott circle group](geometry/virasoro-bott-fractional-distance-two-thresholds/) · December 17, 2026 · [Formalization](../catalog/formalization.md#mathematics--geometry--virasoro-bott-fractional-distance-two-thresholds)
+- [The Semidisk Maximizes Peak Heat Flux on Convex Planar Domains](geometry/semidisk-sharp-peak-heat-flux/) · December 17, 2026 · [Formalization](../catalog/formalization.md#mathematics--geometry--semidisk-sharp-peak-heat-flux)
+- [The Robin Fundamental Gap on Convex Domains: a Planar Lower Bound and Higher-Dimensional Collapse](geometry/robin-fundamental-gap-dimension-dichotomy/) · December 17, 2026 · [Formalization](../catalog/formalization.md#mathematics--geometry--robin-fundamental-gap-dimension-dichotomy)
+- [The Lu–Rowlett conjecture on signed mean curvature at infinity](geometry/lu-rowlett-quantum-layer-conjecture/) · December 17, 2026 · [Formalization](../catalog/formalization.md#mathematics--geometry--lu-rowlett-quantum-layer-conjecture)
+- [Regular nonorientable covers of compact hyperbolic 2-orbifolds](geometry/regular-nonorientable-orbifold-covers/) · December 17, 2026 · [Formalization](../catalog/formalization.md#mathematics--geometry--regular-nonorientable-orbifold-covers)
 
-## Partial differential equations
+<a name="partial-differential-equations"></a>
+
+## Analysis and partial differential equations
 
 - [The sharp norm of the Euclidean Hodge reflection](analysis/iwaniec-martin-all-form-sharp-norm/) · December 21, 2026
 - [Lifting a Prescribed One-Particle Density through an Arbitrary Fermionic Wave Function](analysis/lieb-density-openness/) · December 21, 2026
@@ -63,11 +67,11 @@
 - [A logarithmic lower bound for conical thin sheets with position-only boundary data](analysis/conical-thin-sheets-position-only/) · December 21, 2026
 - [Complete local threshold classification for Gaussian Schrödinger Strichartz data](analysis/schrodinger-strichartz-gaussian-all-five-thresholds/) · December 21, 2026
 - [Nonexistence for the Born–Infeld equation with two point charges and a bounded background](partial-differential-equations/born-infeld-bounded-background/) · December 20, 2026
-- [A Minkowski-measurable Jordan drum with no second Weyl coefficient](analysis/minkowski-measurable-jordan-drum-no-second-weyl-coefficient/) · December 17, 2026
-- [Circumradius and Dirichlet eigenfunctions for the largest-Hessian operator](analysis/truncated-laplacian-circumradius-dirichlet/) · December 17, 2026
-- [Critical-regularity BGK waves for the periodic Vlasov–Poisson equation](partial-differential-equations/critical-regularity-bgk-waves/) · December 17, 2026
-- [Simplicity and exact free-surface nodal counts for planar sloshing](partial-differential-equations/planar-sloshing-nodal-count/) · December 17, 2026
+- [A Minkowski-measurable Jordan drum with no second Weyl coefficient](analysis/minkowski-measurable-jordan-drum-no-second-weyl-coefficient/) · December 17, 2026 · [Formalization](../catalog/formalization.md#mathematics--analysis--minkowski-measurable-jordan-drum-no-second-weyl-coefficient)
+- [Circumradius and Dirichlet eigenfunctions for the largest-Hessian operator](analysis/truncated-laplacian-circumradius-dirichlet/) · December 17, 2026 · [Formalization](../catalog/formalization.md#mathematics--analysis--truncated-laplacian-circumradius-dirichlet)
+- [Critical-regularity BGK waves for the periodic Vlasov–Poisson equation](partial-differential-equations/critical-regularity-bgk-waves/) · December 17, 2026 · [Formalization](../catalog/formalization.md#mathematics--partial-differential-equations--critical-regularity-bgk-waves)
+- [Simplicity and exact free-surface nodal counts for planar sloshing](partial-differential-equations/planar-sloshing-nodal-count/) · December 17, 2026 · [Formalization](../catalog/formalization.md#mathematics--partial-differential-equations--planar-sloshing-nodal-count)
 
 ## Numerical analysis
 
-- [Energy stability and the order of explicit Runge–Kutta methods](numerical-analysis/explicit-runge-kutta-energy-stability/) · December 17, 2026
+- [Energy stability and the order of explicit Runge–Kutta methods](numerical-analysis/explicit-runge-kutta-energy-stability/) · December 17, 2026 · [Formalization](../catalog/formalization.md#mathematics--numerical-analysis--explicit-runge-kutta-energy-stability)

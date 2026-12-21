@@ -4,5 +4,5 @@
 
 [Research home](../README.md)
 
-- [Molecular Coulomb energy need not be convex for eighteen fixed protons](all-proton-molecular-coulomb-nonconvexity/) · December 17, 2026
-- [Hartree–Fock kinetic-energy counterexample](hartree-fock-kinetic-energy/) · [Original release · 28 November 2026](https://github.com/felixfei-research/hartree-fock-kinetic-energy/releases/tag/v1.0.0) · [DOI](https://doi.org/10.5281/zenodo.24751095) · [Downloads](https://github.com/felixfei-research/Research/releases/tag/hartree-fock-kinetic-energy/v1.0.1)
+- [Molecular Coulomb energy need not be convex for eighteen fixed protons](all-proton-molecular-coulomb-nonconvexity/) · December 17, 2026 · [Formalization](../catalog/formalization.md#chemistry--all-proton-molecular-coulomb-nonconvexity)
+- [Hartree–Fock kinetic-energy counterexample](hartree-fock-kinetic-energy/) · [Original release · 28 November 2026](https://github.com/felixfei-research/hartree-fock-kinetic-energy/releases/tag/v1.0.0) · [DOI](https://doi.org/10.5281/zenodo.24751095) · [Downloads](https://github.com/felixfei-research/Research/releases/tag/hartree-fock-kinetic-energy/v1.0.1) · [Formalization](../catalog/formalization.md#chemistry--hartree-fock-kinetic-energy)

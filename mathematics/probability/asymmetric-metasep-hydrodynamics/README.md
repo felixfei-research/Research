@@ -4,6 +4,8 @@
 
 This package contains the TeX source, compiled PDF, and finite cyclotomic check for the manuscript. The result concerns maximal-entropy exclusion on a finite ring in the regime `N/L → α ∈ (0,1)`, with fixed directional coefficients. The symmetric density law is prior. The package does not claim a hydrodynamic limit for ordinary ASEP or an infinite line.
 
+[Paper (PDF)](metasep.pdf) · [LaTeX source](metasep.tex) · [BibTeX](citation.bib)
+
 ## Build the manuscript
 
 A standard TeX Live installation with the AMS classes, AMS fonts and math packages, and hyperref is sufficient. No BibTeX step, shell escape, external figure, or network access is needed.

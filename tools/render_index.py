@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import re
 import subprocess
+from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "catalog/research.json"
@@ -17,7 +18,22 @@ def link(title, target):
     return f"[{title}]({target})"
 
 
-def work_line(work, discipline_path="", prefix=""):
+def formalization_dirs(path):
+    return sorted(
+        child.name for child in (ROOT / path).iterdir()
+        if child.is_dir() and (
+            child.name == "formalization"
+            or child.name == "lean"
+            or child.name.startswith("lean-")
+        )
+    )
+
+
+def project_anchor(path):
+    return path.replace("/", "--")
+
+
+def work_line(work, discipline_path="", prefix="", formalizations=None):
     parts = [link(work["title"], prefix + work["path"].removeprefix(discipline_path) + "/")]
     if "date" in work:
         published = date.fromisoformat(work["date"])
@@ -25,19 +41,42 @@ def work_line(work, discipline_path="", prefix=""):
     if "version" in work:
         parts.append(f"version {work['version']}")
     parts.extend(link(label, url) for label, url in work.get("links", {}).items())
+    if formalizations and formalizations.get(work["path"]):
+        page = "../catalog/formalization.md" if discipline_path else "formalization.md"
+        parts.append(link("Formalization", page + "#" + project_anchor(work["path"])))
     summary = f" — {work['summary']}" if work.get("summary") else ""
     return "- " + " · ".join(parts) + summary
 
 
-def section_text(sections, heading, discipline_path="", prefix=""):
+def section_text(sections, heading, discipline_path="", prefix="", formalizations=None):
     lines = []
     for section in sections:
         if section.get("title"):
+            for alias in section.get("aliases", []):
+                lines.extend([f'<a name="{fragment(alias)}"></a>', ""])
             lines.extend([f"{heading} {section['title']}", ""])
         works = sorted(section["works"], key=lambda work: work.get("date", ""), reverse=True)
-        lines.extend(work_line(work, discipline_path, prefix) for work in works)
+        lines.extend(work_line(work, discipline_path, prefix, formalizations) for work in works)
         lines.append("")
     return lines
+
+
+def validate_project_links(path):
+    project = ROOT / path
+    readme = project / "README.md"
+    # Check ordinary inline Markdown links, not fenced command examples or remote URLs.
+    body = re.sub(r"(?ms)^ *(```|~~~)[^\n]*\n.*?^ *\1[^\n]*$", "", readme.read_text(encoding="utf-8"))
+    linked_pdf = False
+    for match in re.finditer(r'\]\(\s*(?:<([^>]+)>|([^\s)]+))(?:\s+"[^"]*")?\s*\)', body):
+        target = urlsplit(match.group(1) or match.group(2))
+        if target.scheme or target.netloc or not target.path:
+            continue
+        resolved = (project / unquote(target.path)).resolve()
+        if not resolved.is_relative_to(ROOT) or not resolved.exists():
+            raise ValueError(f"Broken local link in {readme.relative_to(ROOT)}: {target.path}")
+        linked_pdf |= resolved.is_file() and resolved.suffix.lower() == ".pdf"
+    if any(project.glob("*.pdf")) and not linked_pdf:
+        raise ValueError(f"Missing direct PDF link in {readme.relative_to(ROOT)}")
 
 
 def validate(catalog):
@@ -53,6 +92,7 @@ def validate(catalog):
                 if path in paths or not (ROOT / path / "README.md").is_file():
                     raise ValueError(f"Duplicate project or missing project README: {path}")
                 paths.add(path)
+                validate_project_links(path)
                 for url in work.get("links", {}).values():
                     if not re.fullmatch(r"https://[^()\s<>]+", url):
                         raise ValueError(f"Invalid public link for {path}: {url}")
@@ -70,13 +110,25 @@ def fragment(title):
 def render(catalog):
     disciplines = catalog["disciplines"]
     pages = {}
+    all_works = [
+        work for discipline in disciplines.values()
+        for section in discipline["sections"] for work in section["works"]
+    ]
+    formalizations = {
+        work["path"]: folders
+        for work in all_works
+        if (folders := formalization_dirs(work["path"]))
+    }
+    formalization_count = sum(map(len, formalizations.values()))
     home = [
         GENERATED, "", "# Research", "",
-        "Papers, proofs, and reproducibility materials.", "",
+        "Research by Felix Dongting Fei and collaborators.", "",
+        f"{len(all_works)} public research projects: manuscripts, proofs, and reproducibility materials.", "",
         "## Research by discipline", "",
     ]
     index = [
-        GENERATED, "", "# Research index", "", link("Research home", "../README.md"), "",
+        GENERATED, "", "# Research index", "",
+        link("Research home", "../README.md") + " · " + link("Formalization index", "formalization.md"), "",
         "## Featured research", "",
     ]
     index.extend(
@@ -88,32 +140,52 @@ def render(catalog):
         " · ".join(link(discipline["title"], "../" + slug + "/") for slug, discipline in disciplines.items()),
         "",
     ])
+    formal = [
+        GENERATED, "", "# Formalization materials", "",
+        link("Research home", "../README.md") + " · " + link("Full research index", "index.md"), "",
+        f"{len(formalizations)} projects with {formalization_count} Lean or formalization directories.", "",
+        "This is an inventory of available materials, not a count of fully formalized papers. "
+        "See each project and package README for its scope and replay instructions.", "",
+    ]
     for slug, discipline in disciplines.items():
         title = discipline["title"]
         sections = discipline["sections"]
         # Keep links to headings from earlier versions of the repository homepage.
-        aliases = [title, *(section["title"] for section in sections if "title" in section)]
+        topic_names = [section["title"] for section in sections if section.get("title")]
+        aliases = [title, *topic_names, *(alias for section in sections for alias in section.get("aliases", []))]
         anchors = "".join(f'<a name="{fragment(name)}"></a>' for name in aliases)
         count = sum(len(section["works"]) for section in sections)
         home.append(f"- {anchors}{link(title, slug + '/')} ({count})")
         topics = " · ".join(
-            link(name, slug + "/README.md#" + fragment(name)) for name in aliases[1:]
+            link(name, slug + "/README.md#" + fragment(name)) for name in topic_names
         )
         if topics:
             home.append("  - " + topics)
-        index.extend([f"### {title}", "", *section_text(sections, "####", prefix="../")])
+        index.extend([f"### {title}", "", *section_text(sections, "####", prefix="../", formalizations=formalizations)])
+        discipline_works = [work for section in sections for work in section["works"] if work["path"] in formalizations]
+        if discipline_works:
+            formal.extend([f"## {title}", ""])
+            for work in discipline_works:
+                path = work["path"]
+                formal.append(f'- <a name="{project_anchor(path)}"></a>**{link(work["title"], "../" + path + "/")}**')
+                packages = [link(folder, "../" + path + "/" + folder + "/") for folder in formalizations[path]]
+                formal.append("  - " + " · ".join(packages))
+            formal.append("")
         subject = [
             GENERATED, "", f"# {title}", "", link("Research home", "../README.md"), "",
-            *section_text(sections, "##", slug + "/"),
+            *section_text(sections, "##", slug + "/", formalizations=formalizations),
         ]
         pages[Path(slug) / "README.md"] = "\n".join(subject).rstrip() + "\n"
 
     home.extend([
-        "", link("Full research index", "catalog/index.md"), "", "## Featured research", "",
+        "", link("Full research index", "catalog/index.md") + " · "
+        + link(f"Formalization index ({len(formalizations)} projects)", "catalog/formalization.md"),
+        "", "## Featured research", "",
     ])
     home.extend(f"- {link(work['title'], work['path'] + '/')}" for work in catalog["featured"])
     pages[Path("README.md")] = "\n".join(home).rstrip() + "\n"
     pages[Path("catalog/index.md")] = "\n".join(index).rstrip() + "\n"
+    pages[Path("catalog/formalization.md")] = "\n".join(formal).rstrip() + "\n"
     return pages
 
 

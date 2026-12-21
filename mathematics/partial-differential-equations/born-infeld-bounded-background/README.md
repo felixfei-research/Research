@@ -4,6 +4,8 @@ Felix Dongting Fei · Manuscript dated December 20, 2026
 
 The manuscript gives a bounded-diffuse-background counterexample to Byeon–Ikoma–Malchiodi–Mari Question 3 in every spatial dimension at least three. It also shows that extending Maniscalco–Mari Theorem 1.6 to spacetime dimension 3+1 fails already in flat spacetime. It identifies the exact vector displacement and scalar tilt limits for this one family under whole-space mollification. It does not address pure point sources, a general concentration law, or the validity of the theorem in its original dimension.
 
+[Paper (PDF)](manuscript.pdf) · [LaTeX source](manuscript.tex) · [BibTeX](citation.bib)
+
 ## Files
 
 - `manuscript.pdf`: typeset paper.

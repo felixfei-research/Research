@@ -6,19 +6,19 @@
 
 ## Quantum information
 
-- [Isotropic Quantum Steering Thresholds for Projective Measurements and All POVMs](quantum-information/isotropic-steering/) · December 17, 2026 · [DOI](https://doi.org/10.5281/zenodo.25312903)
-- [When finite polynomial inequalities characterize quantum separability](quantum-information/finite-polynomial-separability/) · December 17, 2026
-- [Sharp Schatten norms and extremizers for products of phase-insensitive bosonic Gaussian channels](quantum-information/thermal-gaussian-schatten-norms/) · December 17, 2026
+- [Isotropic Quantum Steering Thresholds for Projective Measurements and All POVMs](quantum-information/isotropic-steering/) · December 17, 2026 · [DOI](https://doi.org/10.5281/zenodo.25312903) · [Formalization](../catalog/formalization.md#physics--quantum-information--isotropic-steering)
+- [When finite polynomial inequalities characterize quantum separability](quantum-information/finite-polynomial-separability/) · December 17, 2026 · [Formalization](../catalog/formalization.md#physics--quantum-information--finite-polynomial-separability)
+- [Sharp Schatten norms and extremizers for products of phase-insensitive bosonic Gaussian channels](quantum-information/thermal-gaussian-schatten-norms/) · December 17, 2026 · [Formalization](../catalog/formalization.md#physics--quantum-information--thermal-gaussian-schatten-norms)
 
 ## Statistical mechanics
 
 - [Sharp endpoint orders and a linear cavity-field pseudogap in the zero-temperature Sherrington–Kirkpatrick model](statistical-mechanics/sk-pankov-sharp-zero-temp-endpoint-order-linear-pseudogap/) · December 21, 2026
-- [Algebraic decay of correlations in the two-dimensional XY model with inverse-fourth interactions](statistical-mechanics/marginal-xy-algebraic-decay/) · December 17, 2026
-- [Exponential clustering and analytic pressure in the one-dimensional repulsive Bose–Hubbard model](statistical-mechanics/bose-hubbard-chain-all-temperatures/) · December 17, 2026
-- [Low-temperature order and quenched coexistence on the long-range Gaussian Nishimori line](statistical-mechanics/long-range-gaussian-nishimori-coexistence/) · December 17, 2026
-- [Relative entropy can increase in homogeneous inelastic hard-sphere gases](statistical-mechanics/granular-hcs-relative-entropy/) · December 17, 2026
-- [Exact Gibbs interaction fits can diverge at any prescribed rate](statistical-mechanics/exact-gibbs-fit-divergence/) · December 17, 2026
-- [Thermodynamics of Hard-Core Dipoles in an Applied Field: A Local Bulk Law and the Nonlocal Shape Term](statistical-mechanics/mobile-dipole-thermodynamics/) · December 17, 2026 · [DOI](https://doi.org/10.5281/zenodo.25312912)
+- [Algebraic decay of correlations in the two-dimensional XY model with inverse-fourth interactions](statistical-mechanics/marginal-xy-algebraic-decay/) · December 17, 2026 · [Formalization](../catalog/formalization.md#physics--statistical-mechanics--marginal-xy-algebraic-decay)
+- [Exponential clustering and analytic pressure in the one-dimensional repulsive Bose–Hubbard model](statistical-mechanics/bose-hubbard-chain-all-temperatures/) · December 17, 2026 · [Formalization](../catalog/formalization.md#physics--statistical-mechanics--bose-hubbard-chain-all-temperatures)
+- [Low-temperature order and quenched coexistence on the long-range Gaussian Nishimori line](statistical-mechanics/long-range-gaussian-nishimori-coexistence/) · December 17, 2026 · [Formalization](../catalog/formalization.md#physics--statistical-mechanics--long-range-gaussian-nishimori-coexistence)
+- [Relative entropy can increase in homogeneous inelastic hard-sphere gases](statistical-mechanics/granular-hcs-relative-entropy/) · December 17, 2026 · [Formalization](../catalog/formalization.md#physics--statistical-mechanics--granular-hcs-relative-entropy)
+- [Exact Gibbs interaction fits can diverge at any prescribed rate](statistical-mechanics/exact-gibbs-fit-divergence/) · December 17, 2026 · [Formalization](../catalog/formalization.md#physics--statistical-mechanics--exact-gibbs-fit-divergence)
+- [Thermodynamics of Hard-Core Dipoles in an Applied Field: A Local Bulk Law and the Nonlocal Shape Term](statistical-mechanics/mobile-dipole-thermodynamics/) · December 17, 2026 · [DOI](https://doi.org/10.5281/zenodo.25312912) · [Formalization](../catalog/formalization.md#physics--statistical-mechanics--mobile-dipole-thermodynamics)
 
 ## Mathematical physics
 
@@ -37,22 +37,22 @@
 - [Finite-flux classification of anomalous acoustic interfaces](mathematical-physics/finite-flux-anomalous-acoustic-interfaces/) · December 19, 2026
 - [Macroscopic electrostatic screening in unconfined quantum jellium](mathematical-physics/macroscopic-screening-unconfined-jellium/) · December 19, 2026
 - [Extreme spatial winding in the one-dimensional Bose–Hubbard model](mathematical-physics/bose-hubbard-extreme-spatial-winding/) · December 19, 2026
-- [Strong lifting of spinless fermionic densities and continuity of the Levy–Lieb and Lieb functionals](mathematical-physics/spinless-fermionic-density-lifting/) · December 19, 2026
-- [A sharp quantum gap from the spectral width of signed transverse-field Ising couplings](mathematical-physics/signed-tfim-spectral-width-quantum-gap/) · December 17, 2026
-- [The weak-coupling energy cost of spin-separated fermion signs](mathematical-physics/weak-coupling-spin-separated-fermion-signs/) · December 17, 2026
-- [Integer-power asymptotics at the critical charge of a two-electron atom](mathematical-physics/two-electron-critical-charge-bound-branch/) · December 17, 2026
-- [The quantum-dot Faber–Krahn inequality on simply connected domains](mathematical-physics/simply-connected-quantum-dot-faber-krahn/) · December 17, 2026
-- [The averaged Mott–Berezinskii law for the one-dimensional Anderson model](mathematical-physics/one-dimensional-anderson-averaged-mott-law/) · December 17, 2026
-- [The Exact Gauge-Invariant Poincaré Exponent for Two-Dimensional Wilson U(1)](mathematical-physics/wilson-u1-exact-arrhenius-exponent/) · December 17, 2026
-- [The Sharp Logarithmic Overhauser Threshold in High-Density Coulomb Hartree–Fock Jellium](mathematical-physics/sharp-overhauser-hartree-fock-threshold/) · December 17, 2026
-- [The Axilrod–Teller–Muto law for separated hydrogen atoms uniformly in their number](mathematical-physics/uniform-electronic-axilrod-teller/) · December 17, 2026
-- [The London law for separated hydrogen atoms, uniformly in the number of atoms](mathematical-physics/uniform-exact-london-law/) · December 17, 2026
-- [A uniform charge gap for the spinful filling-one Coulomb lowest Landau level](mathematical-physics/spinful-filling-one-coulomb-charge-gap/) · December 17, 2026
-- [The equilibrium relaxation threshold in the Hairer–Mattingly heat chain](mathematical-physics/hairer-mattingly-equilibrium-relaxation/) · December 17, 2026
-- [Lifshitz tails and Poisson edge statistics for the continuum random displacement model](mathematical-physics/random-displacement-lifshitz-edge/) · December 17, 2026
-- [Caflisch–Luke variance growth in scalar conductor and periodic Stokes models](mathematical-physics/caflisch-luke-variance-growth/) · December 17, 2026 — matching typical-particle variance orders for the infinite scalar model, and directional lower bounds for fully interacting periodic Stokes flow in dimensions three and four.
-- [Quantitative remainder on genuinely non-Monge three-electron Coulomb data](mathematical-physics/non-monge-coulomb-quantitative-remainder/) · December 17, 2026
-- [The next coefficient for a smooth nodal three-dimensional Coulomb density](mathematical-physics/coulomb-zero-point-nodal-remainder-counterexample/) · December 17, 2026 · version 3
-- [An additive ε^(2/3) correction for radial support gaps in the two-electron Coulomb problem](mathematical-physics/coulomb-radial-support-gap-correction/) · December 17, 2026
-- [Critical Wannier localization at full density and sparse topological obstructions](mathematical-physics/critical-wannier-localization/) · December 17, 2026
-- [Mori–Zwanzig reduction beyond an orthogonal generator](mathematical-physics/mori-zwanzig-observed-history/) · December 17, 2026
+- [Strong lifting of spinless fermionic densities and continuity of the Levy–Lieb and Lieb functionals](mathematical-physics/spinless-fermionic-density-lifting/) · December 19, 2026 · [Formalization](../catalog/formalization.md#physics--mathematical-physics--spinless-fermionic-density-lifting)
+- [A sharp quantum gap from the spectral width of signed transverse-field Ising couplings](mathematical-physics/signed-tfim-spectral-width-quantum-gap/) · December 17, 2026 · [Formalization](../catalog/formalization.md#physics--mathematical-physics--signed-tfim-spectral-width-quantum-gap)
+- [The weak-coupling energy cost of spin-separated fermion signs](mathematical-physics/weak-coupling-spin-separated-fermion-signs/) · December 17, 2026 · [Formalization](../catalog/formalization.md#physics--mathematical-physics--weak-coupling-spin-separated-fermion-signs)
+- [Integer-power asymptotics at the critical charge of a two-electron atom](mathematical-physics/two-electron-critical-charge-bound-branch/) · December 17, 2026 · [Formalization](../catalog/formalization.md#physics--mathematical-physics--two-electron-critical-charge-bound-branch)
+- [The quantum-dot Faber–Krahn inequality on simply connected domains](mathematical-physics/simply-connected-quantum-dot-faber-krahn/) · December 17, 2026 · [Formalization](../catalog/formalization.md#physics--mathematical-physics--simply-connected-quantum-dot-faber-krahn)
+- [The averaged Mott–Berezinskii law for the one-dimensional Anderson model](mathematical-physics/one-dimensional-anderson-averaged-mott-law/) · December 17, 2026 · [Formalization](../catalog/formalization.md#physics--mathematical-physics--one-dimensional-anderson-averaged-mott-law)
+- [The Exact Gauge-Invariant Poincaré Exponent for Two-Dimensional Wilson U(1)](mathematical-physics/wilson-u1-exact-arrhenius-exponent/) · December 17, 2026 · [Formalization](../catalog/formalization.md#physics--mathematical-physics--wilson-u1-exact-arrhenius-exponent)
+- [The Sharp Logarithmic Overhauser Threshold in High-Density Coulomb Hartree–Fock Jellium](mathematical-physics/sharp-overhauser-hartree-fock-threshold/) · December 17, 2026 · [Formalization](../catalog/formalization.md#physics--mathematical-physics--sharp-overhauser-hartree-fock-threshold)
+- [The Axilrod–Teller–Muto law for separated hydrogen atoms uniformly in their number](mathematical-physics/uniform-electronic-axilrod-teller/) · December 17, 2026 · [Formalization](../catalog/formalization.md#physics--mathematical-physics--uniform-electronic-axilrod-teller)
+- [The London law for separated hydrogen atoms, uniformly in the number of atoms](mathematical-physics/uniform-exact-london-law/) · December 17, 2026 · [Formalization](../catalog/formalization.md#physics--mathematical-physics--uniform-exact-london-law)
+- [A uniform charge gap for the spinful filling-one Coulomb lowest Landau level](mathematical-physics/spinful-filling-one-coulomb-charge-gap/) · December 17, 2026 · [Formalization](../catalog/formalization.md#physics--mathematical-physics--spinful-filling-one-coulomb-charge-gap)
+- [The equilibrium relaxation threshold in the Hairer–Mattingly heat chain](mathematical-physics/hairer-mattingly-equilibrium-relaxation/) · December 17, 2026 · [Formalization](../catalog/formalization.md#physics--mathematical-physics--hairer-mattingly-equilibrium-relaxation)
+- [Lifshitz tails and Poisson edge statistics for the continuum random displacement model](mathematical-physics/random-displacement-lifshitz-edge/) · December 17, 2026 · [Formalization](../catalog/formalization.md#physics--mathematical-physics--random-displacement-lifshitz-edge)
+- [Caflisch–Luke variance growth in scalar conductor and periodic Stokes models](mathematical-physics/caflisch-luke-variance-growth/) · December 17, 2026 · [Formalization](../catalog/formalization.md#physics--mathematical-physics--caflisch-luke-variance-growth) — matching typical-particle variance orders for the infinite scalar model, and directional lower bounds for fully interacting periodic Stokes flow in dimensions three and four.
+- [Quantitative remainder on genuinely non-Monge three-electron Coulomb data](mathematical-physics/non-monge-coulomb-quantitative-remainder/) · December 17, 2026 · [Formalization](../catalog/formalization.md#physics--mathematical-physics--non-monge-coulomb-quantitative-remainder)
+- [The next coefficient for a smooth nodal three-dimensional Coulomb density](mathematical-physics/coulomb-zero-point-nodal-remainder-counterexample/) · December 17, 2026 · version 3 · [Formalization](../catalog/formalization.md#physics--mathematical-physics--coulomb-zero-point-nodal-remainder-counterexample)
+- [An additive ε^(2/3) correction for radial support gaps in the two-electron Coulomb problem](mathematical-physics/coulomb-radial-support-gap-correction/) · December 17, 2026 · [Formalization](../catalog/formalization.md#physics--mathematical-physics--coulomb-radial-support-gap-correction)
+- [Critical Wannier localization at full density and sparse topological obstructions](mathematical-physics/critical-wannier-localization/) · December 17, 2026 · [Formalization](../catalog/formalization.md#physics--mathematical-physics--critical-wannier-localization)
+- [Mori–Zwanzig reduction beyond an orthogonal generator](mathematical-physics/mori-zwanzig-observed-history/) · December 17, 2026 · [Formalization](../catalog/formalization.md#physics--mathematical-physics--mori-zwanzig-observed-history)
