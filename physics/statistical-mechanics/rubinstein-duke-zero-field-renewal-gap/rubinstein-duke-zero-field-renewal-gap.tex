@@ -1,0 +1,433 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.04in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{unicode-math}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Sharp tube-renewal asymptotics in the zero-field Rubinstein-Duke model},pdfauthor={Felix Dongting Fei}}
+\newtheorem{theorem}{Theorem}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\id}{\mathrm{I}}
+\newcommand{\ind}{\mathbf{1}}
+\title{Sharp tube-renewal asymptotics in the zero-field Rubinstein--Duke model}
+\author{Felix Dongting Fei}
+\date{21 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the leading constant in the cubic tube-renewal time of the
+unmodified zero-field Rubinstein--Duke chain. If a vacant end accepts either
+sign at rate \(d>0\) per sign and both exchanges with vacancies and end
+removals have rate one, the full signed spectral gap \(\gamma_{N-1}\)
+satisfies \((N-1)^3\gamma_{N-1}\to\pi^2/(2d)\) for fixed \(d\).
+The slow signed mode reduces to the survival of one distinguished particle.
+An exact current martingale and separate survival estimates from arbitrary
+and stationary marked starts determine the principal killed eigenvalue.
+\end{abstract}
+
+\section{The model and its spectral gap}
+Take \(N\) reptons and \(L=N-1\) bond states \(\eta_i\in\{0,+,-\}\), \(1\le i\le L\),
+with \(L\ge2\). At zero field exchange \(0\) with either sign across an
+interior edge at rate one. The signs never exchange with each other.
+At either open end remove either sign at rate one; if empty, insert
+each sign at rate \(d>0\). There are no sideways or hernia moves.
+Let \(\gamma_L\) be the first strictly positive eigenvalue of minus the
+continuous-time generator on the entire signed bond configuration space,
+not just of its unsigned projection. Carlon, Drzewiński and van Leeuwen
+identify \(\tau(N)=1/\gamma_{N-1}\) with the tube-renewal time
+\cite[Sec.~IV.A]{CDL}.
+\begin{theorem}
+For each fixed real \(d>0\),
+\begin{equation}
+ \lim_{L\to\infty}L^3\gamma_L=\frac{\pi^2}{2d},
+ \qquad \frac{\tau(N)}{N^3}\longrightarrow\frac{2d}{\pi^2}.
+\tag{1}\label{eq:main}
+\end{equation}
+\end{theorem}
+This concerns the full microscopic zero-field generator with the above
+time convention. The discretized repton model is due to Rubinstein~\cite{Rubinstein}. The cubic scaling predicted for reptation by
+de Gennes~\cite{DG} and computed numerically in this chain in \cite{CDL,CDLcross}
+is prior; the sharp spectral limit is the object here.
+
+To separate signs from vacancies, write
+\(\eta_i^{\mathrm{occ}}=\ind_{\{\eta_i\ne0\}}\).
+Below \(\eta\) without a superscript denotes the occupancy configuration. Put
+\[
+ K(\eta)=\sum_i\eta_i,\quad a=2d,\quad b=1,\quad
+ \kappa=a+b,\quad \rho=\frac{a}{\kappa},\quad \chi=\rho(1-\rho).
+\]
+The occupancy process is symmetric simple exclusion on \(1,\ldots,L\),
+with rate-one exchanges and resetting each boundary site to \(1\) at
+rate \(a\) or to \(0\) at rate \(b\). The reversible measure \(\pi\) is
+product Bernoulli \(\rho\). Conditional on \(\eta\), the signs in particle
+order are independent and fair at equilibrium. End births have fresh
+fair signs, and no motion interchanges ordered particles. For detailed
+balance, bulk swapping retains product weight, and the birth/removal
+ratio is \(d\) for each individual sign. The signed chain is irreducible:
+remove successive leftmost particles by moving each to the left end
+through vacancies, and reverse the procedure to attain any state
+with any specified signs.
+
+\section{The slow spectrum is the killed one-mark sector}
+Use orthogonal products of the mean-zero sign observables
+\(\sigma_j\in\{-1,+1\}\), indexed by a subset \(J\) of particle ranks among
+\(\{1,\ldots,K(\eta)\}\). For \(j\ge0\), write the degree-\(j\) component under
+the orthogonal isometry
+\[
+ (F_j f)(\eta,\sigma)
+  =\sum_{\substack{J\subseteq\{1,\ldots,K(\eta)\}\\ |J|=j}}
+    f(\eta,J)\prod_{r\in J}\sigma_r ,
+\]
+where the coefficient Hilbert space has weights \(\mu_j(\eta,J)=\pi(\eta)\)
+for every pair, without normalizing. The conditional sign basis is
+complete and orthonormal for each of the finitely many occupations
+\(\eta\). For \(j=0\) this is the ordinary occupancy sector.
+
+For every \(j\ge1\) the coefficient generator is exactly that of the
+occupancy process with \(j\) distinguished ordered particles, killed
+at the first removal of a distinguished particle at either boundary.
+Under an interior update, carry all marks along with their particles.
+If a newborn sign appears in the product of signs, averaging that
+independent sign in the incoming term gives zero; all other incoming
+terms correspond to the old set \(J\). For deletion of an unmarked sign,
+the marked indices are transported to the new ranks; if a mark is
+deleted, there is no incoming term for the old product containing
+that sign, while the negative diagonal remains. These observations
+apply to the generator on observables, including its diagonal. Thus
+\(F_j\) intertwines the corresponding killed generator. The coefficient
+generators are selfadjoint in \(\mu_j\), also seen by reversing each
+nonkill move with its marks and using occupancy detailed balance.
+
+Write \(K_t^{(j)}\) for a killed semigroup and \(\lambda_L^{(j)}\) for the
+least eigenvalue of its negative generator on the nonempty degree-\(j\)
+space. At any start with \(j\) marks, survival of all implies survival
+of one chosen mark under the same trajectory; therefore
+\[
+ \bigl\|K_t^{(j)}\bigr\|_{\infty\to\infty}
+ \le\bigl\|K_t^{(1)}\bigr\|_{\infty\to\infty}.
+\]
+For each fixed \(L\) the exponential rate of either infinity norm
+is exactly \(-\lambda_L^{(j)}\) by finite-dimensional norm equivalence
+and selfadjointness, without irreducibility of the killed chain or
+uniform norm equivalence in \(L\). Thus
+\(\lambda_L^{(j)}\ge\lambda_L^{(1)}\).
+If \(\gamma_L^{\mathrm{occ}}\) denotes the occupancy gap, this proves
+\begin{equation}
+ \gamma_L=\min\bigl\{\gamma_L^{\mathrm{occ}},\lambda_L^{(1)}\bigr\}.
+\tag{2}\label{eq:gap}
+\end{equation}
+There are no other sectors. For \(L=2\) the one-mark killing rate is
+one everywhere, since a single marked particle is always at one of
+the two ends. In particular \(\lambda^{(1)}_2=1\), a direct normalization
+check on the killed diagonal, not used below.
+
+\section{Uniform fast occupancy mixing}
+Use rate-one swap clocks, even when the two site states agree, and
+independent reset-to-one/to-zero clocks of rates \(a,b\) at each end.
+These couple all initial occupations monotonically, since applying
+the same coordinate permutation or reset preserves sitewise order.
+In the coupling between the all-full and all-empty states, each site
+has discrepancy \(0\) or \(1\). Swaps move discrepancies; either reset
+kills a discrepancy at its end. Their expectation vector is therefore
+\(\exp(-tA_L)\ind\), where the symmetric killed-walk form on \(L\) sites is
+\[
+ \langle u,A_Lu\rangle=
+ \sum_{i=1}^{L-1}|u_{i+1}-u_i|^2+\kappa\bigl(|u_1|^2+|u_L|^2\bigr).
+\]
+The endpoint estimate
+\[
+ |u_i|^2\le2|u_1|^2+2(i-1)\sum_{j<i}|u_{j+1}-u_j|^2
+\]
+gives \(A_L\ge c_\kappa L^{-2}\id\). Hence the expected total discrepancy
+is at most \(L\exp(-c_\kappa t/L^2)\). In particular
+\begin{equation}
+ \sup_{\eta}\bigl\|\operatorname{Law}_{\eta}(\eta_t)-\pi\bigr\|_{\mathrm{TV}}
+ \le L\exp(-c_\kappa t/L^2).
+\tag{3}\label{eq:mix}
+\end{equation}
+A stationary occupancy start can use the same clocks because it is
+between the extrema. Applying the same bound to a mean-zero bounded
+eigenfunction of the finite reversible occupancy generator and taking
+\(t\to\infty\) at fixed \(L\) gives
+\(\gamma_L^{\mathrm{occ}}\ge c_\kappa/L^2\).
+There is an \(s_L=O_\kappa(L^2\log L)\) with worst-initial occupancy
+total variation error \(o(1)\). This is not a mixing claim for the
+slow marked chain.
+
+\section{Rank, current martingale, and the cubic scale}
+Define the integrated currents \(J_0,\ldots,J_L\) from time zero. At
+the left end \(J_0\) counts reservoir entries positively and removals
+negatively. Across interior edge \(i\), \(J_i\) counts jumps to the right
+positively. At the right end \(J_L\) counts removals positively and
+entries negatively. Conservation gives
+\(\eta_i(t)-\eta_i(0)=J_{i-1}(t)-J_i(t)\).
+
+Let \(l\) be the initial rank of the distinguished particle from the
+left, \(1\le l\le K(\eta_0)\). Define the formal rank for all times, even
+after death, by \(l+J_0(t)\). Until deletion this is the actual rank
+because no particle overtakes it. Its killing time is exactly the
+first exit of this formal rank from \([1,K(\eta_t)]\). During a left
+deletion of the mark, the rank becomes zero; during its right deletion,
+it stays at the old total \(K\) and thus becomes \(K(\eta_t)+1\).
+All moves which do not delete the mark preserve validity of the same
+rank formula, proving the stopping rule without a diffusion assumption.
+
+Put \(r_0=r_L=1/\kappa\), \(r_i=1\) for \(1\le i<L\), and
+\(R=\sum_{i=0}^L r_i=L-1+2/\kappa\). Define
+\[
+ \begin{split}
+ M(t)&=R^{-1}\sum_{i=0}^L r_iJ_i(t),\\
+ H(\eta)&=\sum_{j=1}^L h_j\eta_j,
+      \qquad h_j=R^{-1}\sum_{i=j}^L r_i .
+ \end{split}
+\]
+The weights \(h_j\) lie in \([0,1]\). Conservation gives
+\begin{equation}
+ J_0(t)=M(t)+H(\eta_t)-H(\eta_0).
+\tag{4}\label{eq:current}
+\end{equation}
+The instantaneous drifts of \(J_0,J_i,J_L\) for \(1\le i<L\) are,
+respectively, \(\kappa(\rho-\eta_1)\), \(\eta_i-\eta_{i+1}\) and
+\(\kappa(\eta_L-\rho)\). Their \(r\)-weighted sum vanishes. Consequently
+\(M\) is a square-integrable jump martingale of initial value zero in
+the unconditioned full occupancy path. Its predictable quadratic
+variation density is
+\begin{equation}
+\begin{split}
+ v_L(\eta)=R^{-2}\bigg[&
+ r_0^2\bigl(a(1-\eta_1)+b\eta_1\bigr)
+   +\sum_{i=1}^{L-1}\ind_{\{\eta_i\ne\eta_{i+1}\}}\\
+ &+r_L^2\bigl(a(1-\eta_L)+b\eta_L\bigr)\bigg].
+\end{split}
+\tag{5}\label{eq:bracket}
+\end{equation}
+Jump clocks are almost surely not simultaneous. Under \(\pi\) each
+interior indicator has mean \(2\chi\), each unweighted boundary
+activity has mean \(2\kappa\chi\), and so \(\E_\pi v_L=2\chi/R\).
+This agrees with Buhot's exact curvilinear diffusion coefficient
+\(D_c=\chi/R\) in unit step length~\cite[Eqs.~(10) and (12)]{Buhot}.
+The current identity is used here to control the simultaneous
+geometry and finite-time bracket; the raw endpoint jumps are not
+treated as independent.
+
+For fixed \(T>0\), start \(\eta\) under \(\pi\). In probability, uniformly
+for \(0\le t\le L^3T\),
+\begin{equation}
+ \frac{|K(\eta_t)-\rho L|}{L}
+ +\frac{|H(\eta_t)-\E_\pi H|}{L}
+ +\bigl|Rv_L(\eta_t)-2\chi\bigr|\longrightarrow0.
+\tag{6}\label{eq:concentrate}
+\end{equation}
+At a fixed configuration sampled from \(\pi\), \(K,H\) are sums of
+independent bounded variables. Split the bulk indicators in
+\eqref{eq:bracket} into odd and even \(i\); each sum uses pairwise
+disjoint independent pairs. Hoeffding's bound and the bounded
+endpoint terms give, for each fixed positive threshold in
+\eqref{eq:concentrate}, failure probability \(O(e^{-cL})\) for large \(L\),
+using \(R/L\to1\).
+For uniformity in time, use the same process with null attempts counted;
+the total attempt rate is \(\Lambda_L=(L-1)+2\kappa\), and the post-attempt
+chain is stationary under \(\pi\). Superposing independent Poisson clocks,
+the type chain is independent of the attempt-time process. The expected
+count of visits to a bad configuration through time \(L^3T\) is at most
+\(1+\Lambda_LL^3T\) times the one-time bad probability. No state changes
+off attempt times. This proves \eqref{eq:concentrate}, without independence
+over the visits.
+
+Let \(m_L(t)=M(L^3t)/L\). Its jumps are uniformly \(O(L^{-2})\) for fixed \(d\).
+By \eqref{eq:bracket}--\eqref{eq:concentrate}, its predictable bracket on
+\([0,T]\) converges in probability, uniformly, to \(2\chi t\):
+\[
+ L^{-2}\int_0^{L^3t}v_L(\eta_s)\,\dd s
+    =\frac{L}{R}\int_0^t Rv_L(\eta_{L^3u})\,\dd u .
+\]
+The martingale functional central limit theorem~\cite{Rebolledo} gives
+Skorokhod convergence to Brownian motion \(B\) with generator
+\(\chi\partial_x^2\), starting at zero. The vanishing bounded jumps imply
+Lindeberg and the bracket limit is deterministic and continuous.
+Therefore the suprema, infima and ranges on each fixed compact time
+interval converge in law. The occupancy law is stationary and
+unconditioned, not conditioned on unusually long survival of a mark.
+
+\section{Two survival estimates for the principal eigenvalue}
+In this section write \(\lambda_L=\lambda_L^{(1)}\) and
+\(K_t=K_t^{(1)}\); \(K(\eta)\) still denotes the occupancy count.
+The sub-Markov kernels are positive. The finite-\(L\) spectral radius gives
+\begin{equation}
+ e^{-\lambda_Lt}\le
+        \sup_{\eta,l}\Prob_{\eta,l}(\text{survival to }t).
+\tag{7}\label{eq:from-worst}
+\end{equation}
+The reversible spectral theorem also gives, for
+\(\widetilde\mu_L=\mu_1/\mu_1(1)\), the normalized one-mark coefficient measure,
+\begin{equation}
+ \Prob_{\widetilde\mu_L}(\text{survival to }t)
+   =\langle 1,K_t1\rangle_{\widetilde\mu_L}\le e^{-\lambda_Lt}.
+\tag{8}\label{eq:from-stationary}
+\end{equation}
+These have opposite uses: \eqref{eq:from-stationary} alone cannot
+exclude a rare slower mode.
+
+\subsection{Lower bound from arbitrary starts}
+Fix \(\delta>0,T>0\) and use the burn-in \(s_L\) from \eqref{eq:mix}.
+For every start \((\eta,l)\), survival over \(s_L+L^3T\) entails that
+at least one particle present at \(s_L\) survives the latter interval.
+Given the occupation at \(s_L\), the probability of this existence
+event is independent of label history: future occupancy clocks are
+fresh and every initial rank is allowed. By the Markov property and
+\eqref{eq:mix} the supremum over starts is bounded by the stationary
+probability that some initial rank survives \(L^3T\), plus \(o(1)\).
+This comparison is not conditioned on survival during the burn-in.
+
+On the event of \eqref{eq:concentrate} with \(K\le(\rho+\delta)L\) and
+\(|H-\E_\pi H|\le\delta L\), survival of any rank implies
+\(1\le l+J_0(t)\le K(\eta_t)\) throughout, so the range of \(J_0\) is at most
+\((\rho+\delta)L\). By \eqref{eq:current} the range of \(M\) is at most
+\((\rho+3\delta)L\). The limit of \(m_L\) and the closed-event
+Portmanteau inequality give
+\begin{equation}
+ \limsup_{L\to\infty}\sup_{\eta,l}\Prob_{\eta,l}
+    (\text{survival to }s_L+L^3T)
+ \le\Prob\bigl(\operatorname{range}_{[0,T]} B\le\rho+3\delta\bigr).
+\tag{9}\label{eq:range-upper}
+\end{equation}
+For Brownian generator \(\chi\partial_x^2\) and \(A>0\),
+\begin{equation}
+ \lim_{T\to\infty}-T^{-1}\log
+     \Prob\bigl(\operatorname{range}_{[0,T]} B\le A\bigr)
+    =\frac{\chi\pi^2}{A^2}.
+\tag{10}\label{eq:range-exponent}
+\end{equation}
+For rate at most \(\chi\pi^2/A^2\), keep \(B\) in the centered open
+interval of length \(A\); the first Dirichlet eigenfunction gives this
+survival exponent. In the other direction, on the range event the path
+lies in a closed interval \([x,x+A]\) with \(x\in[-A,0]\).
+Take a finite \(\varepsilon\)-grid for its left endpoint and enclose
+each interval in one of finitely many open intervals of common length
+\(A+3\varepsilon\), with extra room on both ends. From zero inside any
+such interval, survival up to \(T\ge1\) is bounded by
+\(C_{A,\varepsilon,\chi}\exp[-\chi\pi^2T/(A+3\varepsilon)^2]\)
+by the Dirichlet sine expansion. A finite union preserves the rate;
+send \(\varepsilon\downarrow0\). This proves \eqref{eq:range-exponent}.
+
+By \eqref{eq:from-worst} and \eqref{eq:range-upper}, since \(s_L/L^3\to0\)
+and the limiting event has positive probability,
+\[
+ \liminf_{L\to\infty}L^3\lambda_L
+ \ge -T^{-1}\log\Prob(\operatorname{range}_{[0,T]} B\le\rho+3\delta).
+\]
+Send \(T\to\infty\) by \eqref{eq:range-exponent}, then \(\delta\downarrow0\),
+to get \(\liminf L^3\lambda_L\ge\chi\pi^2/\rho^2\).
+
+\subsection{Upper bound from the normalized one-mark law}
+Under \(\widetilde\mu_L\) the initial occupancy law is
+\(K(\eta)\pi(\eta)/(\rho L)\), and conditional on \(\eta\), the initial rank
+is uniform on \(1,\ldots,K(\eta)\). The occupancy law differs in total
+variation from \(\pi\) by at most \(\sqrt{L\chi}/(2\rho L)\) by the
+Bernoulli variance. Realize the mark by \(l=\lceil U K(\eta_0)\rceil\)
+with \(U\) uniform on \((0,1)\) and independent of the occupancy path
+and clocks. At \(\pi\) starts with \(K(\eta_0)=0\) declare no survivor.
+They are covered by the same total variation comparison and
+also have exponentially small probability. We may calculate lower
+bounds under \(\pi\) and independent \(U\) at a cost \(o(1)\).
+
+By \eqref{eq:current} and \eqref{eq:concentrate}, with probability
+tending to one uniformly for \(0\le t\le T\),
+\[
+ \left|\frac{l+J_0(L^3t)}{L}-(\rho U+m_L(t))\right|
+    \le3\delta+\frac1L,\qquad
+ \frac{K(\eta_{L^3t})}{L}\ge\rho-\delta ,
+\]
+for any fixed small \(\delta>0\); integer rounding changes \(l/L\)
+by at most \(1/L\). If \(\rho U+m_L(t)\) stays strictly between
+\(5\delta\) and \(\rho-5\delta\), then for large \(L\) the formal rank is
+valid throughout and the mark survives by the exact stopping rule.
+The limiting \(B\) is independent of \(U\), as the prelimit martingale
+uses only occupancy and its clocks. The open-event Portmanteau
+inequality gives
+\begin{equation}
+ \liminf_{L\to\infty}\Prob_{\widetilde\mu_L}(\text{survival to }L^3T)
+ \ge\Prob\bigl(\rho U+B_t\in(5\delta,\rho-5\delta)
+                     \text{ for all }t\in[0,T]\bigr).
+\tag{11}\label{eq:survival-lower}
+\end{equation}
+Take \(0<10\delta<\rho\). The right side is positive and has exponential
+rate \(\chi\pi^2/(\rho-10\delta)^2\) as \(T\to\infty\): it is \(1/\rho\)
+times the integral of the Dirichlet survival over starting points in
+that interval. The constant-one function has a nonzero inner product
+with the first sine eigenfunction. From \eqref{eq:from-stationary}
+and \eqref{eq:survival-lower}, for fixed \(T,\delta\), the upper bound
+on \(\limsup L^3\lambda_L\) is minus \(T^{-1}\) times the logarithm of
+this positive probability. Send \(T\to\infty\), then \(\delta\downarrow0\),
+to obtain \(\limsup L^3\lambda_L\le\chi\pi^2/\rho^2\).
+
+The two bounds yield
+\[
+ L^3\lambda_L\longrightarrow\frac{\chi\pi^2}{\rho^2}
+       =\frac{(1-\rho)\pi^2}{\rho}=\frac{\pi^2}{2d}.
+\]
+The occupancy gap is at least \(c_\kappa L^{-2}\), whereas \(\lambda_L\)
+is eventually of order \(L^{-3}\). Thus \eqref{eq:gap} gives
+\eqref{eq:main} with \(L=N-1\).
+
+\section{Scope and relation to the literature}
+Carlon, Drzewiński and van Leeuwen~\cite{CDL} give the same
+zero-field microscopic dynamics in their Sec.~II, the spectral
+definition and numerical results in Sec.~IV.A, and the classical cubic
+law with a contour-length correction in their Eq.~(5). The present
+theorem does not estimate the finite-size correction. The particle
+representation and diffusion calculations go back to
+Barkema and Newman~\cite{BN}. Center-of-mass diffusion as in Prähofer
+and Spohn~\cite{PS} is not the renewal gap. The curvilinear coefficient
+of Buhot~\cite{Buhot} and the equilibrium boundary-current variance
+of Derrida, Douçot and Roche~\cite[Sec.~2.4, Eq.~(2.27)]{DDR}
+agree with \eqref{eq:bracket} but do not identify the slowest full
+signed mode. Salez's exclusion result~\cite[Cor.~2]{Salez}
+addresses the binary occupancy gap; allowing full-content swaps
+between signed sites would instead let opposite signs pass.
+Drzewiński and van Leeuwen~\cite[Secs.~VII--IX]{DL} obtain an exact
+asymptotic for the necklace model and discuss a repton variant with
+hernia creation and annihilation, distinct from the no-passing chain.
+Here the conclusion is the exact leading constant for the full signed
+spectral gap at zero field, not a new law for driven chains or
+physical melt viscosity.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\bibitem{BN} G.~T.~Barkema and M.~E.~J.~Newman,
+\emph{The repton model of gel electrophoresis},
+\href{https://arxiv.org/abs/cond-mat/9612048}{arXiv:cond-mat/9612048};
+and M.~E.~J.~Newman and G.~T.~Barkema, \emph{Diffusion constant for the repton model of gel electrophoresis}, \href{https://arxiv.org/abs/cond-mat/9703096}{arXiv:cond-mat/9703096}.
+\bibitem{Buhot} A.~Buhot, \emph{Exact curvilinear diffusion coefficients in the repton model},
+\href{https://arxiv.org/abs/cond-mat/0505678v2}{arXiv:cond-mat/0505678v2}.
+\bibitem{CDL} E.~Carlon, A.~Drzewiński and J.~M.~J.~van Leeuwen,
+\emph{Reptation in the Rubinstein--Duke model: the influence of end-reptons dynamics},
+J. Chem. Phys. \textbf{117} (2002), 2425.
+\href{https://doi.org/10.1063/1.1488590}{doi:10.1063/1.1488590}.
+\bibitem{CDLcross} E.~Carlon, A.~Drzewiński and J.~M.~J.~van Leeuwen,
+Phys. Rev. E \textbf{64} (2001), 010801.
+\href{https://doi.org/10.1103/PhysRevE.64.010801}{doi:10.1103/PhysRevE.64.010801}.
+\bibitem{DG} P.-G.~de Gennes, \emph{Reptation of a polymer chain in the presence of fixed obstacles},
+J. Chem. Phys. \textbf{55} (1971), 572--579.
+\href{https://doi.org/10.1063/1.1675789}{doi:10.1063/1.1675789}.
+\bibitem{DDR} B.~Derrida, B.~Douçot and P.-E.~Roche, \emph{Current fluctuations in the one dimensional symmetric exclusion process with open boundaries},
+\href{https://arxiv.org/abs/cond-mat/0310453}{arXiv:cond-mat/0310453}.
+\bibitem{DL} A.~Drzewiński and J.~M.~J.~van Leeuwen, \emph{Exact solution for a one-dimensional model for reptation},
+\href{https://arxiv.org/abs/cond-mat/0602493}{arXiv:cond-mat/0602493}.
+\bibitem{PS} M.~Prähofer and H.~Spohn, \emph{Bounds on the diffusion constant for the Rubinstein--Duke model of electrophoresis}, 1996.
+\href{https://doi.org/10.1016/S0378-4371(96)00226-9}{doi:10.1016/S0378-4371(96)00226-9}.
+\bibitem{Rebolledo} R.~Rebolledo, \emph{Central limit theorems for local martingales},
+Z. Wahrscheinlichkeitstheorie verw. Gebiete \textbf{51} (1980), 269--286.
+\href{https://doi.org/10.1007/BF00587353}{doi:10.1007/BF00587353}.
+\bibitem{Rubinstein} M.~Rubinstein, \emph{Discretized model of entangled-polymer dynamics},
+Phys. Rev. Lett. \textbf{59} (1987), 1946.
+\href{https://doi.org/10.1103/PhysRevLett.59.1946}{doi:10.1103/PhysRevLett.59.1946}.
+\bibitem{Salez} J.~Salez, \emph{Universality of cutoff for exclusion with reservoirs},
+\href{https://arxiv.org/abs/2201.03463}{arXiv:2201.03463}.
+\end{thebibliography}
+\end{document}

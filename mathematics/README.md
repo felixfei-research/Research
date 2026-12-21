@@ -66,6 +66,7 @@
 - [Strict linear stability without minimality for the Oseen–Frank radial hedgehog](analysis/oseen-frank-radial-hedgehog/) · December 21, 2026
 - [A logarithmic lower bound for conical thin sheets with position-only boundary data](analysis/conical-thin-sheets-position-only/) · December 21, 2026
 - [Complete local threshold classification for Gaussian Schrödinger Strichartz data](analysis/schrodinger-strichartz-gaussian-all-five-thresholds/) · December 21, 2026
+- [The Klein–Gordon Stokes-series formula and small pure-cubic single-bump breathers](analysis/klein-gordon-stokes-series-pure-cubic/) · December 21, 2026
 - [Nonexistence for the Born–Infeld equation with two point charges and a bounded background](partial-differential-equations/born-infeld-bounded-background/) · December 20, 2026
 - [A Minkowski-measurable Jordan drum with no second Weyl coefficient](analysis/minkowski-measurable-jordan-drum-no-second-weyl-coefficient/) · December 17, 2026 · [Formalization](../catalog/formalization.md#mathematics--analysis--minkowski-measurable-jordan-drum-no-second-weyl-coefficient)
 - [Circumradius and Dirichlet eigenfunctions for the largest-Hessian operator](analysis/truncated-laplacian-circumradius-dirichlet/) · December 17, 2026 · [Formalization](../catalog/formalization.md#mathematics--analysis--truncated-laplacian-circumradius-dirichlet)

@@ -4,14 +4,14 @@
 
 Research by Felix Dongting Fei and collaborators.
 
-98 public research projects: manuscripts, proofs, and reproducibility materials.
+101 public research projects: manuscripts, proofs, and reproducibility materials.
 
 ## Research by discipline
 
 - <a name="chemistry"></a>[Chemistry](chemistry/) (2)
-- <a name="mathematics"></a><a name="algebra-and-combinatorics"></a><a name="probability-and-stochastic-analysis"></a><a name="approximation-theory-and-pluripotential-theory"></a><a name="geometry"></a><a name="analysis-and-partial-differential-equations"></a><a name="numerical-analysis"></a><a name="partial-differential-equations"></a>[Mathematics](mathematics/) (52)
+- <a name="mathematics"></a><a name="algebra-and-combinatorics"></a><a name="probability-and-stochastic-analysis"></a><a name="approximation-theory-and-pluripotential-theory"></a><a name="geometry"></a><a name="analysis-and-partial-differential-equations"></a><a name="numerical-analysis"></a><a name="partial-differential-equations"></a>[Mathematics](mathematics/) (53)
   - [Algebra and combinatorics](mathematics/README.md#algebra-and-combinatorics) · [Probability and stochastic analysis](mathematics/README.md#probability-and-stochastic-analysis) · [Approximation theory and pluripotential theory](mathematics/README.md#approximation-theory-and-pluripotential-theory) · [Geometry](mathematics/README.md#geometry) · [Analysis and partial differential equations](mathematics/README.md#analysis-and-partial-differential-equations) · [Numerical analysis](mathematics/README.md#numerical-analysis)
-- <a name="physics-and-quantum-information"></a><a name="quantum-information"></a><a name="statistical-mechanics"></a><a name="mathematical-physics"></a>[Physics and quantum information](physics/) (44)
+- <a name="physics-and-quantum-information"></a><a name="quantum-information"></a><a name="statistical-mechanics"></a><a name="mathematical-physics"></a>[Physics and quantum information](physics/) (46)
   - [Quantum information](physics/README.md#quantum-information) · [Statistical mechanics](physics/README.md#statistical-mechanics) · [Mathematical physics](physics/README.md#mathematical-physics)
 
 [Full research index](catalog/index.md) · [Formalization index (67 projects)](catalog/formalization.md)

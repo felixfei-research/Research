@@ -1,0 +1,376 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.96in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{unicode-math}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Conditional sign changes of Coulomb eigenfunctions and the lithium fixed-node wall},pdfauthor={Felix Dongting Fei}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\title{Conditional sign changes of Coulomb eigenfunctions and the lithium fixed-node wall}
+\author{Felix Dongting Fei}
+\date{21 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A nonzero real Coulomb eigenfunction with two antisymmetric spectators
+takes opposite signs in the distinguished coordinate for a common open
+set of spectator configurations in every spatial ball avoiding the nuclei.
+At an isolated physical ground energy this yields a strict energy
+penalty for making the distinguished coordinate one-signed up to a
+spectator-dependent phase. For neutral lithium, we use this obstruction
+to prove that the like-spin equal-radius Hartree--Fock wall is not an
+exact ground-state node and that imposing the wall strictly raises
+the Dirichlet ground energy.
+\end{abstract}
+
+\section{Statements}
+Use kinetic energy \(-\sum_i\Delta_i\) and electron--electron potential
+\(\sum_{i<j}|x_i-x_j|^{-1}\). There are finitely many fixed point nuclei,
+and \(N\ge3\). Use the continuous representative of a Coulomb
+eigenfunction~\cite[Theorem~1.1]{FOOS05}. In \(u(x,Y)\), \(x\)
+is a distinguished electron and \(Y\) contains its \(N-1\) spectators.
+
+\begin{theorem}\label{thm:sign}
+Let \(u\) be a nonzero real scalar Coulomb eigenfunction antisymmetric
+under exchange of two spectator coordinates. In every open spatial
+ball \(B\) avoiding the nuclei, there exist \(x_+,x_-\in B\) and
+a nonempty open set \(\mathcal O\subset B^{N-1}\) such that
+\(u(x_+,Y)>0>u(x_-,Y)\) for all \(Y\in\mathcal O\).
+The points can be chosen in the all-separated configuration locus.
+\end{theorem}
+
+In particular the minority-spin conditional coordinate of a nonzero
+real three-electron fixed-\(S_z=1/2\) eigenstate cannot be one-signed for
+all spectators. Theorem~\ref{thm:sign} does not assert an analogous
+statement in a prescribed tag cylinder with escaping spectators.
+
+\begin{theorem}\label{thm:gap}
+Restrict the physical operator \(H_{\mathrm{phys}}\) to a fixed spin
+projection, represented on its scalar spatial component, and choose
+a tag with two same-spin spectators. Suppose the bottom \(E\) is an
+isolated eigenvalue of finite multiplicity. For every such ball \(B\),
+there is a strictly positive variational energy gap above \(E\) for
+normalized form states whose tag fibre on \(B\) is, for almost every
+\(Y\in B^{N-1}\), a nonnegative real function multiplied by a phase
+depending on \(Y\).
+\end{theorem}
+
+\begin{corollary}\label{cor:lithium}
+For neutral lithium in the full physical fixed-\(S_z=1/2\) sector,
+no ground wavefunction vanishes on the entire hypersurface
+\(|y|=|z|\) of its two up-spin electrons. The Dirichlet infimum
+for \(D=\{|y|>|z|\}\), with unrestricted down-spin coordinate \(x\),
+is strictly above the true absolute ground energy.
+\end{corollary}
+
+The assertions concern the signed wavefunction and variational
+restrictions, not pointwise positivity of the spin-summed density.
+The energy comparison is for this fixed wall, with no numerical
+size or classification of the true node claimed.
+
+\section{A local obstruction at isolated pair coalescence}
+Write \(X=(x,Y)\), choose a spectator \(y\) in \(Y\), and let
+\(X_0=(x=y_0,Y_0)\), with all spectator positions at \(Y_0\) distinct
+and away from the nuclei. Assume a local analytic wall \(F(Y)=0\) with
+\(F(Y_0)=0\) and \(\nabla_yF(Y_0)\ne0\).
+For any nontrivial real eigenfunction the following two assumptions
+are incompatible: \(u=0\) on the whole local cylinder \(F=0\),
+including \(x\) in an open neighborhood of \(y_0\), and \(u\ge0\) on the
+\(F>0\) side in an entire configuration neighborhood of \(X_0\).
+Both signs may be reversed.
+
+Put \(r=x-y\), \(s=(x+y)/2\), and write \(Z\) for the other spectators.
+The potential near \(X_0\) is \(|r|^{-1}+U(X)\) with \(U\)
+real analytic. The isolated pair coalescence theorem~\cite[Theorem~1.4
+and molecular Remark~1.6]{FOOS09} gives
+\[
+ u=A+|r|B_1
+\]
+with \(A,B_1\) real analytic near \(X_0\). Here \(B_1\) is a coefficient,
+not the spatial ball \(B\). For nearby \(Y\) on \(F=0\), restrict to
+\(x=y+t\omega\); the analytic functions of \(t\) satisfy
+\(A(t)+|t|B_1(t)=0\). Continue from \(t>0\) and \(t<0\) separately to
+obtain the identities with \(+t\) and \(-t\) throughout, so both
+vanish identically. Varying \(\omega\) gives \(A=B_1=0\) on an open
+neighborhood in the full smooth cylinder. Use \(F\) as a coordinate
+in a real-analytic submersion chart and divide to get \(A=Fa,\ B_1=Fb\)
+with \(a,b\) analytic.
+
+With \(L_0=-\Delta_X+U-E\), multiplication of the eigenfunction equation
+by \(|r|\) off \(r=0\) gives
+\begin{equation}
+ |r|(L_0A+B_1)+|r|^2L_0 B_1
+       -4r\cdot\nabla_r B_1+A-4B_1=0.
+\tag{1}\label{eq:cusp}
+\end{equation}
+Indeed \(\Delta_X|r|=4/|r|\), and
+\(\nabla_X|r|\cdot\nabla_XB_1=2(r/|r|)\cdot\nabla_rB_1\)
+when \(s,Z\) are held fixed. The terms before and after the lone
+\(|r|\) factor have analytic coefficients. On signed \(r=t\omega\)
+lines with \(s,Z\) fixed the same analytic split gives both identities
+separately. In particular,
+\[
+ |r|^2L_0B_1-4r\cdot\nabla_r B_1+A-4B_1=0 ,
+\]
+including \(r=0\), where \(A=4B_1\). On \(F=0\) the latter identity becomes
+\begin{equation}
+ -|r|^2\bigl[(\Delta_X F)b+2\nabla_XF\cdot\nabla_Xb\bigr]
+       -4(r\cdot\nabla_rF)b=0.
+\tag{2}\label{eq:wall-cusp}
+\end{equation}
+At fixed \(Y=Y_0\), choose \(x=y_0+t\omega\). Since \(F\) does not depend
+on \(x\), one has \(\nabla_rF=-\nabla_yF/2\) at fixed \(s,Z\).
+Divide \eqref{eq:wall-cusp} by \(t\) and let \(t\to0\).
+Choosing \(\omega\cdot\nabla_yF(Y_0)\ne0\) forces \(b(X_0)=0\).
+On the pair-coincidence manifold \(r=0\) the identity \(A=4B_1\)
+gives \(a=4b\) wherever \(F\ne0\). On this manifold \(y=s\) and the
+same \(\nabla_yF(Y_0)\) is nonzero in the \(s\) direction, so such
+points accumulate at \(X_0\). Thus \(a(X_0)=0\) and
+\(u=F(a+|r|b)=O(|X-X_0|^2)\).
+
+To contradict nonnegativity, take \(J=|r|/4\) and \(v=e^{-J}u\).
+The weak equation is
+\begin{equation}
+ -\operatorname{div}(e^{2J}\nabla v)+e^{2J}cv=0,
+       \qquad c=U-E-\tfrac18 .
+\tag{3}\label{eq:weak}
+\end{equation}
+The factor \(1/8\) is \(|\nabla_XJ|^2\) off the pair diagonal.
+Distributionally \(\Delta_XJ=|r|^{-1}\) with no contact term, so the
+weak product identity follows by testing with \(e^J\) times a
+compactly supported test function, or by smoothing \(J\) in the
+distributional product formula. The weight is uniformly positive;
+\(J\) is Lipschitz and the lower-order coefficients are bounded.
+The nonnegative \(v\) is strictly positive at each regular interior
+point of the \(F>0\) side near \(X_0\). Otherwise the ordinary local
+strong maximum principle for the smooth scalar equation would
+force \(u\) to vanish on an open set. The all-separated
+configuration locus is connected (the excluded affine diagonals
+have codimension three), and \(u\) is real analytic there.
+
+For a Hopf comparison at the cusp, let \(n\) be the inward unit
+normal into \(F>0\) at \(X_0\). A small interior tangent ball of
+radius \(a_0\) has center \(C=X_0+a_0n\), at distance
+\(a_0|n_y|/\sqrt2>0\) from the only pair diagonal, since
+\(n_x=0\) and \(n_y\ne0\). Choose a smaller concentric sphere of
+radius \(b_0>0\) avoiding the diagonal. In the annulus compare \(v\)
+to \(\varepsilon w\), where
+\(w(X)=e^{-\lambda|X-C|^2}-e^{-\lambda a_0^2}\).
+Set \(c_+=\max(c,0)\). Equation \eqref{eq:weak} makes \(v\) a
+supersolution with \(c_+\).
+The weighted operator divided by \(e^{2J}\) is
+\(-\Delta_X-2\nabla J\cdot\nabla+c_+\).
+For \(b_0\le|X-C|\le a_0\) its application to \(w\) is at most
+\[
+ e^{-\lambda|X-C|^2}
+ \left[-4\lambda^2b_0^2+2\lambda(3N)+4\lambda a_0
+              \|\nabla J\|_\infty+\|c_+\|_\infty\right]\le0
+\]
+for large \(\lambda\). The inner sphere has \(\min v>0\), by regular
+positivity and continuity, so choose \(\varepsilon>0\) small enough;
+on the outer sphere \(v\ge0=w\). Test the difference with its negative
+part in the weighted divergence form, since \(c_+\ge0\), to get
+\(v\ge\varepsilon w\). Along \(X_0+tn\), \(t\downarrow0\), one has
+\(w/t\to2\lambda a_0e^{-\lambda a_0^2}>0\); instead \(v=O(t^2)\)
+by the cusp analysis. This proves the local obstruction.
+
+\section{Finding a wall without assuming a simple zero}
+Fix a ball \(B\) as in Theorem~\ref{thm:sign}.
+Analyticity and connectedness of the all-separated configuration
+locus give \(x_*\in B\) and pairwise distinct spectators
+\(Y_*\in B^{N-1}\), all different from \(x_*\), with \(u(x_*,Y_*)\ne0\).
+Let \(\Omega\) be the open spectator configuration space in \(B\)
+excluding the mutual diagonals and the collisions with \(x_*\).
+The excluded affine sets have codimension three; \(\Omega\) is
+path connected, since a broken line can avoid them.
+The space \(\Omega\) is invariant under the spectator exchange.
+Thus the real analytic \(f(Y)=u(x_*,Y)\) has both signs on \(\Omega\).
+
+Use a locally finite real-analytic semianalytic stratification
+compatible with the zero and sign sets of \(f\)
+\cite[Proposition~2.10 and Corollary~2.11]{BM}.
+Since \(f\) is nonzero analytic on connected \(\Omega\), the zero
+strata have dimension at most \(m-1\), where \(m=3(N-1)\).
+The union of their strata of dimensions at most \(m-2\) is relatively
+closed by local finiteness and the frontier condition. Its complement
+in \(\Omega\) is path connected: in a ball from a chain of overlapping
+interior balls, connect two chosen endpoints outside the exceptional
+set through an intermediate point outside the cones over the lower
+strata from either endpoint. Each cone is a countable union of images
+of smooth charts of dimension at most \(m-1\), hence null.
+This supplies the intermediate points. At a top-dimensional zero
+stratum, local finiteness and the frontier condition exclude other
+zero strata near each point of the stratum. Thus the local zero
+set is an analytic hypersurface with defining function \(F\),
+\(\nabla F\ne0\). If the sign of \(f\) were the same on both sides of
+every such patch, it would extend as a locally constant sign across
+all top zero strata. That contradicts connectedness of their union
+with \(\Omega\setminus\{f=0\}\). Some patch therefore separates a
+positive side from a negative side. This does not assume
+\(\nabla f\ne0\).
+
+If no spectator fibre has both signs on \(B\), then \(u(x,Y)\ge0\) on
+\(f>0\) and \(u(x,Y)\le0\) on \(f<0\) for every \(x\in B\).
+Continuity at the separating wall forces \(u(x,Y)=0\) on the
+full local cylinder. At a wall point \(Y_0\), some spectator \(y\)
+has \(\nabla_yF(Y_0)\ne0\); its location \(y_0\) is in \(B\), so \(x=y_0\)
+is an allowed isolated pair collision in that cylinder. The
+obstruction of Section~2 contradicts the nonnegative side.
+Strict signs persist under perturbing \(Y\) and the two \(x\) values,
+so the two configurations can be chosen off all collisions and the
+same signs hold on an open spectator set. This also rules out the
+one-signed assumption for merely almost every \(Y\) in the ball.
+
+\section{Strict variational separation}
+Let \(\mathcal C_B\) consist of scalar \(L^2\) functions whose fibres
+restricted to \(B\), for almost every \(Y\in B^{N-1}\), belong to
+\(\bigcup_{|\zeta|=1}\zeta L^2_+(B)\); there is no restriction elsewhere.
+This set is \(L^2\)-closed. From full \(L^2\) convergence select a
+subsequence converging in the fibre \(L^2\) norm for almost every \(Y\).
+The fibre cone is closed by compactness of the unit circle and
+closedness of \(L^2_+(B)\). The real and imaginary parts of a member
+are each one-signed, possibly zero, in each such fibre. The fixed
+projection operator is real; a nonzero ground vector in
+\(\mathcal C_B\) would have a nonzero real or imaginary part
+contradicting Theorem~\ref{thm:sign}. This includes degenerate
+eigenspaces.
+
+Let \(P\) be the ground projection of the fixed-projection operator
+and \(\Delta>0\) the gap above \(E\). Its normalized ground sphere is
+compact and disjoint from \(\mathcal C_B\), so
+\[
+ d=\operatorname{dist}\bigl(\{g\in\operatorname{Ran}P:\|g\|=1\},
+                                  \mathcal C_B\bigr)>0 .
+\]
+For normalized \(u\in\mathcal C_B\) in the form domain,
+\(d\|Pu\|\le\|(1-P)u\|\) by homogeneity, trivially if \(Pu=0\).
+Thus
+\begin{equation}
+ q_H(u)-E\ge\Delta\|(1-P)u\|^2
+      \ge\frac{\Delta d^2}{1+d^2}>0 .
+\tag{4}\label{eq:gap}
+\end{equation}
+This is a fixed-system energy penalty, not a claim about a point
+trace or density, and proves Theorem~\ref{thm:gap}.
+
+\section{Lithium and the equal-radius fixed node}
+The physical three-electron fixed-\(S_z=1/2\) space is unitarily
+represented by the scalar component with \(x\downarrow\) and
+\(y,z\uparrow\) (multiply that component by \(\sqrt3\)), antisymmetric
+under \(y\leftrightarrow z\). The kinetic and potential forms are
+unchanged. Every absolute ground in that sector minimizes on the
+entire scalar antisymmetric space. An absolute ground exists in
+the sector by \(SU(2)\) symmetry and half-integral total spin.
+For the neutral atom, the symmetry-resolved spectral and binding
+theorems of Zhislin and Sigalov~\cite[Theorems~I and~III and Sec.~1.6]{ZS}
+give isolation below the essential spectrum and finite multiplicity.
+They apply to the permutation-symmetry components of the scalar
+sector. No orbital label or uniqueness of the true ground is assumed.
+The bottom of the entire fixed spin-projection sector suffices;
+a bottom only in a narrower total-spin symmetry space is not used.
+
+Suppose a ground scalar component \(u\) vanished throughout
+\(F_L(Y)=|y|^2-|z|^2=0\). Pass to a nonzero real or imaginary part
+and normalize. Then \(w=\operatorname{sgn}(F_L)|u|\) vanishes on
+the wall, is antisymmetric under \(y\leftrightarrow z\), and belongs
+to \(H^1\) globally. For the last assertion use the characterization
+by absolute continuity on lines: for almost every coordinate line
+the continuous representative of \(u\) agrees with its absolutely
+continuous representative, \(F_L\) has at most two roots or is
+constant, and the signed modulus is glued at zero values. Its weak
+gradient is the signed gradient of the modulus with the same
+squared norm almost everywhere; the gradient of real \(u\) vanishes
+almost everywhere on \(\{u=0\}\). This includes the singular part
+\(y=z=0\) of the wall. Both norm and Coulomb energy are preserved.
+Thus \(q_H(w)=E\) and the spectral minimization principle makes \(w\)
+an eigenfunction at \(E\). The quadratic form of \(H-E\) on the scalar
+antisymmetric space is nonnegative, and a form zero is in the
+operator kernel. The distributional scalar equation against
+arbitrary tests follows by decomposing tests into the two exchange
+characters, as \(H\) commutes with \(y\leftrightarrow z\).
+But \(w\) is one-signed in \(x\) for every fixed \(Y\), contradicting
+Theorem~\ref{thm:sign}. Alternatively apply the one-sided local
+obstruction of Section~2 to \(w\) on \(F_L=0\), with nonzero distinct
+spectators of equal radii.
+
+For the Dirichlet statement let \(D=\{|y|>|z|\}\) in full
+configuration space. Any normalized \(h\in H^1_0(D)\) yields a
+normalized antisymmetric form test: \(|h|/\sqrt2\) on \(D\), negative
+of the exchanged \(|h|/\sqrt2\) on the opposite side, and zero on
+the wall, by zero extension of each half. Swapping preserves
+measure, potential and kinetic energy; taking modulus does not
+increase kinetic energy. The extension lies in \(\mathcal C_B\),
+so \eqref{eq:gap} gives strict Dirichlet bias at the exact continuum
+ground energy, without requiring a Dirichlet eigenfunction. This
+proves Corollary~\ref{cor:lithium}.
+
+\section{Relation to the lithium nodal literature}
+White and Stillinger~\cite[Secs.~V--VI, Eqs.~(102)--(107)]{WS}
+formulated the distortion of the equal-radius wall for the actual
+Coulomb atom, not just the harmonic models discussed earlier.
+Their near-nucleus Coulomb quadratic involves independent coefficients
+\(A,B\); their neutral-lithium ratio \(B/A\) was estimated from finite
+ansätze and does not certify a strict variational gap.
+Bressanini, Ceperley and Reynolds~\cite[Sec.~2]{BCR} explicitly compare
+the like-spin equal-radius Hartree--Fock wall with the Li ground state;
+their Hylleraas and fixed-node Monte Carlo evidence does not resolve
+the departure. Rasch and Mitas~\cite[Sec.~III.1 and Table~I]{RM}
+use this same neutral-atom wall and estimate a fixed-node bias of about
+\(0.05(1)\,\mathrm{mHa}\) by diffusion Monte Carlo, rather than a
+rigorous strict lower bound. Scott, Lüchow, Bressanini and Morgan~\cite{SLBM}
+study angular dependence in excited helium and discuss its possible
+weakness in lithium. This does not determine the latter wall.
+The topology of product or orbital nodes in
+\cite{BMorosi,Bressanini} does not resolve exact pointwise wall equality.
+The sign changes near atomic configuration-space zeros of
+\cite{HHS} allow the full configuration to vary; the sign changes
+here occur on a common spectator fibre. A fixed-node calculation
+involving molecular \(\mathrm{Li}_2\)~\cite{KK} is distinct from the
+neutral-atom inequality above. The result is consistent with two
+nodal domains and does not classify the true wall.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\bibitem{BM} E.~Bierstone and P.~D.~Milman, \emph{Semianalytic and subanalytic sets},
+Publ. Math. IHÉS \textbf{67} (1988), 5--42.
+\href{https://www.numdam.org/item/PMIHES_1988__67__5_0/}{Numdam}.
+\bibitem{Bressanini} D.~Bressanini, \emph{Implications of the two nodal domains conjecture for ground state fermionic wave functions}, Phys. Rev. B \textbf{86} (2012), 115120.
+\href{https://doi.org/10.1103/PhysRevB.86.115120}{doi:10.1103/PhysRevB.86.115120}.
+\bibitem{BCR} D.~Bressanini, D.~M.~Ceperley and P.~J.~Reynolds,
+\emph{What do we know about wave function nodes?},
+\href{https://people.physics.illinois.edu/Ceperley/papers/158.pdf}{author copy}.
+\bibitem{BMorosi} D.~Bressanini and G.~Morosi, \emph{On the nodal structure of single-particle approximation based atomic wave functions}, J. Chem. Phys. \textbf{129} (2008), 054103.
+\href{https://doi.org/10.1063/1.2963501}{doi:10.1063/1.2963501}.
+\bibitem{FOOS05} S.~Fournais, M.~Hoffmann-Ostenhof, T.~Hoffmann-Ostenhof and T.~Ø.~Sørensen,
+\emph{Sharp regularity results for many-electron wave functions},
+\href{https://arxiv.org/abs/math-ph/0312060}{arXiv:math-ph/0312060}.
+\bibitem{FOOS09} S.~Fournais, M.~Hoffmann-Ostenhof, T.~Hoffmann-Ostenhof and T.~Ø.~Sørensen,
+\emph{Analytic structure of many-body Coulombic wave functions},
+\href{https://arxiv.org/abs/0806.1004}{arXiv:0806.1004}.
+\bibitem{HHS} M.~Hoffmann-Ostenhof, T.~Hoffmann-Ostenhof and B.~Simon, \emph{On the nodal structure of atomic eigenfunctions},
+J. Phys. A \textbf{13} (1980), 1131.
+\href{https://doi.org/10.1088/0305-4470/13/4/010}{doi:10.1088/0305-4470/13/4/010}.
+\bibitem{KK} A.~Kaiser and S.~Kümmel, \emph{Accurate electron densities from quantum Monte Carlo calculations using real-space grids}, J. Chem. Phys. \textbf{162} (2025), 134108.
+\href{https://doi.org/10.1063/5.0250838}{doi:10.1063/5.0250838}.
+\bibitem{RM} K.~M.~Rasch and L.~Mitas, \emph{Fixed-node diffusion Monte
+Carlo method for lithium systems}, Phys. Rev. B \textbf{92} (2015), 045122.
+\href{https://doi.org/10.1103/PhysRevB.92.045122}{doi:10.1103/PhysRevB.92.045122}.
+\bibitem{SLBM} T.~C.~Scott, A.~Lüchow, D.~Bressanini and J.~D.~Morgan III,
+\emph{Nodal surfaces of helium atom eigenfunctions},
+Phys. Rev. A \textbf{75} (2007), 060101.
+\href{https://doi.org/10.1103/PhysRevA.75.060101}{doi:10.1103/PhysRevA.75.060101}.
+\bibitem{WS} R.~J.~White and F.~H.~Stillinger, \emph{Electron correlation in three-electron atoms and ions},
+Phys. Rev. A \textbf{3} (1971), 1521.
+\href{https://doi.org/10.1103/PhysRevA.3.1521}{doi:10.1103/PhysRevA.3.1521}.
+\bibitem{ZS} G.~M.~Zhislin and A.~G.~Sigalov,
+\emph{The spectrum of the energy operator for atoms with fixed nuclei on subspaces
+corresponding to irreducible representations of the group of permutations},
+Izv. Akad. Nauk SSSR Ser. Mat. \textbf{29} (1965), 835--860.
+\href{https://www.mathnet.ru/eng/im3076}{Math-Net.Ru}.
+\end{thebibliography}
+\end{document}

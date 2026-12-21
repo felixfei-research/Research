@@ -1,0 +1,586 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.03in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{unicode-math}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newcommand{\Ci}{C_{\mathrm{in}}}
+\newcommand{\Walg}{\mathcal A}
+\newcommand{\Salg}{\mathcal S}
+\newcommand{\odd}{\mathrm{odd}}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\hypersetup{pdftitle={The Klein-Gordon Stokes-series formula and small pure-cubic single-bump breathers},pdfauthor={Felix Dongting Fei}}
+\title{The Klein--Gordon Stokes-series formula and small pure-cubic single-bump breathers}
+\author{Felix Dongting Fei}
+\date{21 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove the Stokes-series formula conjectured by Gomide, Guardia, Seara
+and Zeng for odd analytic nonlinear Klein--Gordon equations. The full
+nonlinear Borel forcing has a common endpoint at the first resonance,
+where its Taylor series converges absolutely. The oriented jump
+identifies the coefficient of the actual inner solutions. In the pure
+focusing cubic model an all-mode coefficient estimate gives
+\(\operatorname{Im} C_{\mathrm{in}}(0)\ge 74\pi/135>0\). Their splitting
+criterion then excludes sufficiently small single-bump breathers in this
+model at every temporal frequency.
+\end{abstract}
+
+\section{The formula and the pure cubic consequence}
+Consider the one-dimensional equation
+\[
+ u_{tt}-u_{xx}+u-\tfrac13 u^3-f(u)=0,
+\]
+with \(f\in\mathcal F_R\) in the sense of Gomide, Guardia, Seara and
+Zeng~\cite[(1.7)]{GGSZ}: \(R>0\), \(f\) is odd with real Taylor
+coefficients \(f_j\) in \(f(u)=\sum_{j\ge2} f_j u^{2j+1}\), and
+\(\sum_{j\ge2}|f_j|R^{2j+1}<\infty\). The inner Stokes constant \(\Ci(f)\)
+uses the orientation of~\cite[(3.13)]{GGSZ}. Write \(\beta_{3,l}\) for
+the coefficients of \(z^{-l}\) in the formal expansion of the full
+third-mode forcing \(F_3\) in~\cite[(2.12)]{GGSZ}, with the leading term
+of the inner field prescribed by~\cite[(3.11)]{GGSZ}.
+
+\begin{theorem}\label{thm:formula}
+For every \(R>0\) and every \(f\in\mathcal F_R\), the series conjectured
+in~\cite[Sec.~11.2]{GGSZ} converges absolutely and gives the actual
+inner Stokes constant:
+\begin{equation}\label{eq:answer}
+ \Ci(f)=-\pi\sum_{l\ge3}
+ \frac{i^{l-1}\mu^{l-2}}{(l-1)!}\,\beta_{3,l},\qquad \mu=\sqrt 8 .
+\end{equation}
+\end{theorem}
+
+\begin{theorem}\label{thm:cubic}
+For the pure focusing cubic, \(f=0\), one has
+\(\operatorname{Im}\Ci(0)\ge 74\pi/135>0\) in the same sine normalization.
+\end{theorem}
+
+\begin{corollary}\label{cor:breather}
+For each fixed \(0<\sigma<1\) there is \(\rho_*>0\) such that
+\(u_{tt}-u_{xx}+u-\tfrac13u^3=0\) has no nonzero
+\(2\pi/\omega\)-periodic-in-time solution, for any \(\omega>0\), that is
+\(\sigma\)-single-bump in the sense of~\cite[Def.~1.1]{GGSZ} and satisfies
+\[
+ \begin{aligned}
+ \|u(x,\cdot)\|_{H_t^1(-\pi/\omega,\pi/\omega)}
+ +\|\partial_xu(x,\cdot)\|_{L_t^2(-\pi/\omega,\pi/\omega)}
+ &\longrightarrow 0 \quad (|x|\longrightarrow\infty),\\
+ \sup_x\|u(x,\cdot)\|_{\ell_1}
+ &<\min\{1,\rho_*\,\omega^{1/2}\}.
+ \end{aligned}
+\]
+Here \(\ell_1\) denotes the Fourier norm of~\cite[(1.6)]{GGSZ}.
+\end{corollary}
+
+The sine normalization is for the inner field, not a spatial-oddness
+hypothesis on the corollary. The conclusion is also valid after
+rescaling the field to cubic coefficient \(1\), with the corresponding
+smallness threshold. It does not assert multi-bump exclusion or
+scattering.
+
+\section{The exact Borel germ}\label{sec:germ}
+Use the complex Wiener algebra \(\Walg\) on \(2\pi\)-periodic functions
+of \(\tau\), with norm \(\sum_{n\in\mathbb Z}|a_n|\) in the
+\(e^{in\tau}\) basis. Pointwise multiplication is submultiplicative.
+Its closed subspace \(\Salg\) consists of odd functions anti-periodic
+under \(\tau\mapsto\tau+\pi\); the norm there equals the sum of
+absolute sine coefficients on positive odd indices. Let \(P_n\)
+denote the sine projection, retaining the sine when operator-valued.
+Let \(\Walg^2\) have norm \(\sum_n(1+n^2)|a_n|\).
+
+Put \(r=iz\), \(v(r,\tau)=\phi(-ir,\tau)\),
+\(N(u)=u^3/3+f(u)=\sum_{j\ \odd\ge3}c_j u^j\), and
+\(A_0(\tau)=2\sqrt2\sin\tau\). The inner equation and its normalization
+in~\cite[(3.9), (3.11)]{GGSZ} become
+\[
+ v_{rr}+v_{\tau\tau}+v=N(v),\qquad
+ (\partial_r^2-\mu_n^2)v_n=N(v)_n,\qquad \mu_n^2=n^2-1,\qquad
+ v=A_0/r+O(r^{-3}).
+\]
+For the Borel transform use \(r^{-l}\mapsto \xi^{l-1}/(l-1)!\).
+With straight-segment convolution in \(\xi\) and the diagonal
+multiplier \(D(\xi)_n=\xi^2-\mu_n^2\), the equation is
+\begin{equation}\label{eq:Borel}
+ G(\xi)=\mathcal N(U)(\xi):=\sum_{j\ \odd\ge3}c_j U^{*j}(\xi),
+ \qquad D(\xi)U(\xi)=G(\xi).
+\end{equation}
+Products are taken in \(\Walg\), and odd folds return to \(\Salg\).
+The simplex bound for \(j\) factors bounded by \(B\) on all required
+arguments is \(B^j|\xi|^{j-1}/(j-1)!\). In conjunction with the
+exponential coefficient bound from analyticity of \(f\), it gives
+normal convergence on compact sets, also for series with an extra
+factor \(j\).
+
+Here is a convergence argument at the germ. Write \(U=A_0+h\), and
+work on \(h=O(\xi^2)\) with norm
+\(\sup_{|\xi|\le\epsilon}\|h(\xi)\|_{\Walg}/|\xi|^2\). The apparent
+central-mode singularity cancels at \(h=0\):
+\(P_1(A_0^3/3)=2A_0\) and the convolution contributes \(\xi^2/2\).
+On a fixed-radius ball in this norm the leading cubic difference of
+outputs before projection and inversion is
+\[
+ A_0^2\int_0^\xi(\xi-s)(h-k)(s)\,ds .
+\]
+After projection onto mode \(1\), inversion by \(\xi^2\), and division
+by \(|\xi|^2\), its bound is \(8/12\) times the input difference norm:
+the integral with \(|s|^2\) is \(|\xi|^4/12\) and
+\(\|A_0\|_{\Walg}^2=8\). Other terms in the cubic difference and all
+\(f\)-terms gain \(O(\epsilon^2)\). The noncentral inverse is uniformly
+bounded and those outputs in the difference also gain \(O(\epsilon^2)\).
+The image at \(h=0\) is uniformly \(O(\xi^2)\) on small disks:
+the central \(f\)-terms begin at \(\xi^4\) before division, and the
+noncentral forcing is \(O(\xi^2)\). First choose a fixed ball larger
+than four times this bound (and of radius at least \(1\)); then take
+\(\epsilon\) small so the Lipschitz constant is at most \(3/4\).
+This gives the holomorphic germ. The high-mode bound on
+\(n^2D^{-1}\) yields \(U-A_0=O_{\Walg^2}(\xi^2)\).
+Uniqueness and odd-fold convolution preserve evenness in \(\xi\).
+
+The formal coefficients with this leading term and vanishing
+\(\xi^1\) term are unique. At Taylor degree \(m\ge2\) the noncentral
+coefficients use strictly lower degrees, since the nonlinear
+convolutions gain at least two degrees. In the central equation at
+degree \(m+2\) the coefficient multiplying the still unknown central
+Taylor coefficient on the right is
+\(6/[(m+1)(m+2)]<1\), because
+\(P_1(A_0^2\sin\tau)=6\sin\tau\). The other same-degree inputs are the
+already determined noncentral coefficients. Degree \(1\) is the
+excluded translation freedom. This identifies the germ with the
+normalized formal coefficients.
+
+\section{Nonreal continuation and growth}\label{sec:continuation}
+Fix a nonreal unit direction \(p_0\) and a small closed complex disk
+\(P\) about \(p_0\) disjoint from the real axis. Parametrize by \(\xi=pt\),
+\(p\in P\), \(t\ge0\). Pick \(t_0>0\) so the germ is defined there
+for \(0\le t\le t_0\). On \(t\ge t_0\), \(D(pt)^{-1}\) is uniformly
+bounded \(\Walg\to\Walg^2\): for \(n\ge3\) the denominator is bounded
+below in modulus by \(c_P(|p|^2t^2+\mu_n^2)\), and for \(n=1\) it is
+at least \(|p|^2t_0^2\). The multiplier is holomorphic in \(p\), with
+uniform bounds on smaller disks also for its derivatives. The bounded
+finite-interval version holds whenever the rays meet no nonzero pole
+on the segment, including disks \(P\) that meet the real axis.
+
+Use continuous functions of \(t\) with norm
+\[
+ \|Y\|_\nu=\max\left\{
+ \sup_{t\ge0}e^{-\nu t}\|Y(t)\|_{\Walg},\
+ \nu\int_0^\infty e^{-\nu t}\|Y(t)\|_{\Walg}\,dt\right\},
+\]
+truncated for a finite interval. Prescribe \(Y(t)=U_0(pt)\) for
+\(t\le t_0\), where \(U_0\) is the germ, and elsewhere iterate
+\begin{equation}\label{eq:volterra}
+ (T_pY)(t)=D(pt)^{-1}\sum_j c_jp^{j-1}Y^{*j}(t)
+\end{equation}
+with real-time convolution. The definitions agree at \(t_0\)
+by~\eqref{eq:Borel}. For \(\|Y\|_\nu\le B\), weighted Young estimates
+bound the \(j\)-fold output in this norm by \(B(B/\nu)^{j-1}\)
+before the multiplier. The sup estimate uses one \(L^\infty\) factor
+and \(j-1\) \(L^1\) factors; the integral estimate uses all \(L^1\)
+factors. Replacing one factor by a difference yields Lipschitz bound
+\[
+ M_P\sum_j j|c_j|
+ \left(\frac{\sup_{p\in P}|p|B}{\nu}\right)^{j-1}.
+\]
+The initial portion has norm at most a fixed \(A_*\) independent of
+\(\nu\). Pick \(B>4A_*+1\) and take \(\nu\) large so that the difference
+bound is less than \(1/2\) and the output bound is at most \(B\).
+One may start with the germ up to \(t_0\) and
+\(e^{-(t-t_0)}U_0(pt_0)\) thereafter. The splice and the operator
+preserve \(p\)-holomorphy by the operator Cauchy bounds, normal
+convergence, and continuity of the weighted convolution. Uniform
+contraction, followed by continuous evaluation at each \(t\), gives
+holomorphy of the solution in \(p\).
+
+Two continuous solutions on a bounded ray segment with the same germ
+coincide: use their maximum bounds on the finite segment and enlarge
+\(\nu\) in the same difference estimate. This uniqueness also
+gives compatibility under \(p\mapsto ap\), \(a>0\), using the convolution
+scaling in~\eqref{eq:volterra}. Thus evaluating at fixed \(t\) proves
+complex analyticity in \(\xi\). We have a single continuation in
+each open half-plane, agreeing with the germ and with the full disk
+\(|\xi|<\mu\) by the finite-interval version. The growth of \(U\) and
+\(G\) is at most \(C\exp(C|\xi|)\) uniformly on each closed angular
+subsector of a half-plane, by finite covering and the weighted
+convolution bounds. The same holds in \(\Walg^2\) for \(U\) away from
+the germ by~\eqref{eq:Borel} and the multiplier bound.
+
+\section{The full nonlinear source at the first resonance}\label{sec:endpoint}
+In each simplex representation of \(U^{*j}\) write its arguments
+as \(t_a\xi\) with \(t_a\ge0\) and \(\sum_a t_a=1\).
+The portion with every \(t_a\le3/4\) contributes a holomorphic
+\(H(\xi)\) on \(|\xi|<4\mu/3\), where all field inputs stay strictly
+inside the disk of analyticity. Otherwise exactly one \(t_a>3/4\),
+giving the factor \(j\). Thus, initially on \(|\xi|<\mu\),
+\begin{equation}\label{eq:split}
+ G(\xi)=H(\xi)+\int_{3\xi/4}^{\xi}K(\xi-s)U(s)\,ds,\qquad
+ K(w)=\sum_j j c_j U^{*(j-1)}(w).
+\end{equation}
+The kernel is \(\Walg\)-valued in the even time sector, holomorphic
+on \(|w|<\mu\), and \(K(0)=0\). The simplex bound controls it and its
+derivatives on smaller disks.
+
+Choose \(\eta>0\) small, put \(x_0=\mu-\eta\), and take the disk
+\(|\xi-\mu|<2\eta\) slit to the right from \(\mu\).
+The portion between \(3\xi/4\) and \(x_0\) is holomorphic through
+the whole disk: its \(U\)-arguments are inside \(|s|<\mu\)
+and its \(K\)-arguments have modulus strictly below \(\mu\).
+The split follows on the left-hand overlap by contour deformation.
+With \(B\) the sum of that portion and \(H\), the equation is
+\begin{equation}\label{eq:local}
+ G(\xi)=B(\xi)+\int_{x_0}^{\xi}K(\xi-s)D(s)^{-1}G(s)\,ds .
+\end{equation}
+The slit disk is simply connected, with no other zero of \(D\).
+For estimates put \(\rho=|\xi-\mu|\) and follow the negative radial
+segment from \(x_0\) to \(\mu-\rho\), then an arc of radius \(\rho\)
+at angle at most \(\pi\) to \(\xi\). On the segment
+\(|\xi-s|/|s-\mu|\le3\); on the arc it is at most \(2\).
+Since \(\|K(w)\|_{\Walg}\le C|w|\) and
+\(\|D(s)^{-1}\|\le C/|s-\mu|\), the integral operator in
+\eqref{eq:local} has norm at most \(C\eta\) on bounded holomorphic
+functions. Holomorphy and path independence allow these paths solely
+for the estimate. Taking \(\eta\) small gives a bounded holomorphic
+solution. Local Volterra uniqueness near \(x_0\), then the identity
+theorem on the connected overlaps, identify it with the disk
+germ continuation and both half-plane solutions.
+
+Differentiation of~\eqref{eq:local} has no endpoint term since \(K(0)=0\).
+The same paths, now integrating \(1/|s-\mu|\), give
+\begin{equation}\label{eq:log}
+ \begin{aligned}
+ \|G'(\xi)\|_{\Walg}&\le C(1+|\log|\xi-\mu||),\\
+ \|G(\xi)-G(\mu)\|_{\Walg}&\le C|\xi-\mu|(1+|\log|\xi-\mu||).
+ \end{aligned}
+\end{equation}
+For the second bound integrate first up to \(\mu\) from the left,
+then along an arc at radius \(\rho\). In particular the endpoint is
+common to both banks. Evenness gives the corresponding bounds at
+\(-\mu\). Elsewhere \(G\) is analytic across the circle \(|\xi|=\mu\)
+by Section~\ref{sec:continuation}.
+
+The scalar \(G_3'\) has bounded radial \(L^2\) means up to this
+circle. Near the two endpoints the logarithm is dominated on
+\(\mu/2\le|\xi|<\mu\) by a constant times one plus the absolute
+logarithm of angular distance to the endpoint, which is square
+integrable; the rest is compact. If \(g_m\) are the Taylor
+coefficients of \(G_3\), Parseval and increasing radii give
+\(\sum_{m\ge1}m^2|g_m|^2\mu^{2m}<\infty\).
+Cauchy--Schwarz with \(\sum_{m\ge1}m^{-2}<\infty\) proves
+\(\sum_m|g_m|\mu^m<\infty\). Therefore the series converges absolutely
+at \(\mu\) to \(G_3(\mu)\), not only in an Abel sense. In the same slit
+disk,~\eqref{eq:Borel} and~\eqref{eq:log} give
+\begin{equation}\label{eq:pole}
+ U(\xi)=\frac{G_3(\mu)}{2\mu(\xi-\mu)}\sin(3\tau)
+       +O_{\Walg}(1+|\log|\xi-\mu||).
+\end{equation}
+The inverses on all other modes are bounded there. This does not
+require \(U\) to be meromorphic.
+
+\section{Laplace sums and the oriented jump}\label{sec:laplace}
+For fixed nonreal direction \(\theta\) put
+\[
+ V_\theta(r)=\int_{0}^{e^{i\theta}\infty}e^{-r\xi}U(\xi)\,d\xi,
+ \qquad \operatorname{Re}(re^{i\theta})\ \text{sufficiently large}.
+\]
+The growth bound in Section~\ref{sec:continuation} makes this
+\(\Walg^2\)-valued and analytic. Differentiation and the convolution
+theorem yield the nonlinear inner equation from~\eqref{eq:Borel}.
+Indeed for sufficiently large \(\operatorname{Re}(re^{i\theta})\)
+the integral majorizing \(V_\theta\) is small enough that the powers
+of \(N\) are absolutely summable. Splitting the integral at a fixed
+small radius and using the germ gives
+\(V_\theta=A_0/r+O_{\Walg^2}(r^{-3})\) with the derivative of the
+correction \(O_{\Walg^2}(r^{-4})\) on closed inward sectors.
+Every fixed Taylor truncation gives its Laurent asymptotic. By
+deformation at infinity, transforms glue for rays in a closed
+subsector of each open \(\xi\)-half-plane on overlapping inward
+\(r\)-sectors for large \(|r|\): the intervening arcs decay by the
+uniform exponential-type estimate and positive
+\(\operatorname{Re}(re^{i\theta})\) throughout the angular interval.
+In particular the ray \(\theta=\pi/2\) can move toward a small
+positive angle as \(r\) moves from the negative imaginary axis to
+the positive real axis, and the opposite ray does the same on
+the other side.
+
+To identify the sums with the actual inner solutions of
+\cite[Theorem~3.3]{GGSZ}, first compare along the real \(z\)-rays:
+\(z<-R_0\) for the unstable branch and \(z>R_0\) for the stable
+branch. Both have the leading term
+\(-2\sqrt2 i\sin\tau/z\), and their difference \(d\) satisfies
+\(d=O_{\Walg}(|z|^{-3})\), \(d'=O_{\Walg}(|z|^{-4})\).
+Use \(\|d\|_3=\sup |z|^3\|d(z)\|_{\Walg}\) on the given ray and
+let \(d_\perp\) be the sum of the modes \(n\ge3\).
+The central equation has operator \(d_1''-6d_1/z^2\) because
+the cubic derivative in mode \(1\) about the leading term
+equals \(-6/z^2\). Its right side is bounded by
+\[
+ C\bigl(|z|^{-2}\|d_\perp(z)\|_{\Walg}
+      +|z|^{-4}\|d(z)\|_{\Walg}\bigr).
+\]
+The second term uses the \(O(z^{-3})\) corrections and
+\(f'=O(z^{-4})\). For the other modes, \(d_n''+\mu_n^2d_n\)
+is the projection of a source of norm at most
+\(C|z|^{-2}\|d(z)\|_{\Walg}\). Decay rules out homogeneous terms.
+Sine-kernel integration from the infinite end, bounded by
+\(1/\mu_n\), then gives
+\(\|d_\perp\|_3\le CR_0^{-1}\|d\|_3\).
+The fundamental Euler solutions are \(z^3,z^{-2}\), both ruled
+out by the \(O(|z|^{-3})\) decay. Variation of constants from the
+infinite end against \(O(|z|^{-5})\) maps to \(O(|z|^{-3})\)
+in weighted sup norm: the two integration weights are
+\(|s|^{-2}\) and \(|s|^3\), multiplied respectively by \(|z|^3\)
+and \(|z|^{-2}\). Consequently
+\(\|d_1\|_3\le C\|d_\perp\|_3+CR_0^{-2}\|d\|_3\), so \(d=0\)
+for \(R_0\) large. Analytic identity carries equality to
+\(z=-ir\), real \(r>0\) large. For instance, the sufficiently
+large lower-left \(z\)-quadrant is in the unstable domain
+of~\cite[(3.10)]{GGSZ}, and a finite sequence of positive-angle
+\(\xi\)-ray sectors covers a neighborhood of it. The stable
+lower-right quadrant uses negative angles.
+
+For real \(r\to+\infty\) the upper \(\xi\)-ray is therefore the
+unstable sum and the lower ray the stable sum. Take small fixed
+directions \(\pm\alpha\) and stop at a common radius \(T>\mu\)
+such that \(T\cos\alpha>\mu+\delta\) for some \(\delta>0\).
+Choose the wedge sufficiently small that its radius-\(T\)
+portion outside \(|\xi|<\mu\) stays in the slit neighborhood
+from Section~\ref{sec:endpoint}, except for the slit.
+The omitted tails and the short vertical connections to the
+two banks decay as \(O(e^{-(\mu+\delta)r})\). Deform the
+finite paths to a common portion to the left and opposite
+detours along the banks. Upper minus lower is clockwise
+about \(\mu\). The pole in~\eqref{eq:pole} contributes
+\(-2\pi i\,e^{-\mu r}G_3(\mu)\sin(3\tau)/(2\mu)\).
+For the logarithmic remainder the indentation arcs vanish and
+integration along the banks gives
+\(O(e^{-\mu r}(1+\log r)/r)\); use
+\(e^{-rx}(1+|\log x|)\) with \(0<x\le T\cos\alpha-\mu\).
+Bank limits away from \(\mu\) follow from~\eqref{eq:log} and
+\eqref{eq:Borel}, or by dominated approximation to the banks.
+This proves
+\begin{equation}\label{eq:jump}
+ \lim_{r\to+\infty} e^{\mu r}
+  \bigl(\phi^{0,u}(-ir,\tau)-\phi^{0,s}(-ir,\tau)\bigr)
+  =-\frac{\pi i}{\mu}G_3(\mu)\sin(3\tau).
+\end{equation}
+It is the actual difference of~\cite[(3.13)]{GGSZ}, not a
+formal lateral convention.
+
+In the authors' forcing notation \(F_3(\phi)=-N(\phi)_3\).
+Substitution \(z=-ir\) gives
+\(N(v)_3\sim-\sum_{l\ge3}i^l\beta_{3,l}r^{-l}\), so the
+Taylor expansion of \(G_3\) is
+\(-\sum_{l\ge3}i^l\beta_{3,l}\xi^{l-1}/(l-1)!\).
+Its absolute convergence at \(\mu\) and~\eqref{eq:jump} give
+\eqref{eq:answer}. The factorial is \((l-1)!\), the inverse
+Laplace normalization; the inner series includes the prescribed
+order-\(z^{-1}\) term of~\cite[(3.11)]{GGSZ}.
+This proves Theorem~\ref{thm:formula}.
+
+\section{An all-mode sign certificate for the pure cubic}\label{sec:cubic}
+Put \(s(\tau)=\sin\tau\) and \(W(x)=U(\mu x)/\mu\). All Taylor
+coefficients are real and
+\[
+ (x^2-d_n)W_n(x)=\tfrac83(W*W*W)_n(x),\qquad
+ d_n=(n^2-1)/8,\qquad W(x)=\sum_{k\ge0}w_k x^{2k},\quad w_0=s .
+\]
+Here convolution is in \(x\). The factor \(8/3\) results from
+rescaling the two convolution integrations and three fields,
+then dividing by \(\mu^3\). Use the same Wiener norm on the
+sine space and its submultiplicative ambient algebra. For \(m\ge1\)
+put
+\[
+ R_m=\sum_{\substack{i+j+l=m\\\max(i,j,l)<m}}
+ \frac{(2i)!(2j)!(2l)!}{(2m)!}\,w_iw_jw_l .
+\]
+The coefficient of degree \(2m+2\) in the triple convolution
+has the same factorial numerator and denominator \((2m+2)!\).
+Writing \(D_k=2k(2k-1)\) and \(x_k=(w_k)_3\), we obtain
+\[
+ \begin{aligned}
+ (w_k)_n
+ &=d_n^{-1}\left((w_{k-1})_n
+  -\frac{8}{3D_k}(3s^2w_{k-1}+R_{k-1})_n\right),
+       && n\ge3,\ k\ge2,\\
+ ((2k+1)(2k+2)-6)(w_k)_1
+ &=-2x_k+\tfrac83(R_k)_1, && k\ge1 .
+ \end{aligned}
+\]
+For the second equation use \(P_1(8s^2w_k)=(6(w_k)_1-2x_k)s\).
+Let \(c_k=(w_k)_1\) and \(g_k=\|P_{n\ge5}w_k\|_{\Walg}\).
+The third coefficient of \(s^2w\) is \(w_3/2-(w_1+w_5)/4\)
+when the subscripts denote sine modes; since \(d_3=1\),
+\begin{equation}\label{eq:third}
+ x_k=(1-4/D_k)x_{k-1}+e_k,\qquad
+ |e_k|\le\frac{2}{D_k}(|c_{k-1}|+g_{k-1})
+ +\frac{8}{3D_k}\|R_{k-1}\|_{\Walg}.
+\end{equation}
+In the high part \(d_n^{-1}\le1/3\); \(s^2\) sends the
+fundamental into modes \(1,3\) and sends the third mode into
+a high coefficient of absolute value \(1/4\) only in mode \(5\).
+Thus
+\begin{equation}\label{eq:high}
+ g_k\le\left(\tfrac13+\frac{8}{3D_k}\right)g_{k-1}
+  +\frac{2}{3D_k}|x_{k-1}|
+  +\frac{8}{9D_k}\|R_{k-1}\|_{\Walg}.
+\end{equation}
+
+\subsection{Convolution remainders and the finite base}
+Suppose \(\|w_j\|_{\Walg}\le4/9\) for \(1\le j<m\).
+Every term of \(R_m\), \(m\ge2\), has at least two positive
+indices. With \(S_m=\sum_{i=1}^{m-1}\binom{2m}{2i}^{-1}\),
+the weights of the terms with exactly two positive indices sum
+to \(3S_m\). The weights with three positive indices sum to
+at most \(S_m/6\), by grouping the first index and using
+\(S_j\le(j-1)/(j(2j-1))\le1/6\) for \(j\ge2\).
+Also \(S_m\le7/(5m^2)\), directly for \(m=2,3\) and
+for \(m\ge4\) by isolating the endpoints:
+\[
+ m^2 S_m\le \frac{2m}{2m-1}
+   +\frac{6m(m-3)}{(m-1)(2m-1)(2m-3)}
+ \le\frac87+\frac14<\frac75 .
+\]
+For the \(1/4\) bound, clearing the positive denominators
+gives \(4m^3-36m^2+83m-3\ge0\), equal to \(9\) at \(m=4\)
+and \(12+23t+24t^2+4t^3\) at \(m=5+t\). The norm of each
+product is at most \((4/9)^2\). Thus
+\(\|R_m\|_{\Walg}\le9/(10m^2)\), since
+\((4/9)^2(19/6)(7/5)=2128/2430<9/10\).
+Also \(R_2=\tfrac12s w_1^2\), so
+\(\|R_2\|_{\Walg}\le8/81\) when \(\|w_1\|_{\Walg}=4/9\).
+
+The first coefficients are
+\[
+ w_1=-\tfrac19\sin\tau+\tfrac13\sin3\tau,\qquad
+ w_2=-\tfrac1{81}\sin\tau+\tfrac{11}{54}\sin3\tau
+                               +\tfrac1{54}\sin5\tau .
+\]
+Indeed \(s^3=(3s-\sin3\tau)/4\) gives \(x_1=1/3\) and the
+central recurrence gives \(c_1=-1/9\); next
+\((3s^2w_1)_3=7/12\), \((3s^2w_1)_5=-1/4\),
+and \((R_2)_1=1/24\). At \(k=3\),
+\((3s^2w_2)_3=65/216\) and \((R_2)_3=-13/648\), giving
+\[
+ x_3=\tfrac{11}{54}-\tfrac{91}{3645}
+    =\tfrac{1303}{7290}\in(\tfrac3{20},\tfrac15).
+\]
+For the latter remainder \((s w_1^2)_3=-1/324-1/27=-13/324\).
+Equation~\eqref{eq:high} gives
+\[
+ g_3\le\tfrac{19}{45}\tfrac1{54}
+       +\tfrac1{45}\tfrac{11}{54}+\tfrac4{135}\tfrac8{81}
+       =\tfrac{334}{21870}<\tfrac1{36}.
+\]
+The central recurrence and \(\|R_3\|_{\Walg}\le1/10\)
+give \(|c_3|\le(2/5+4/15)/50<1/36\).
+The estimates on \(R_2,R_3\) use only the displayed earlier
+coefficients.
+
+\subsection{A barrier uniform in Taylor degree}
+We prove \(|x_k|\le1/4\) and \(|c_k|,g_k\le1/(4k^2)\)
+for \(k\ge2\); hence \(\|w_k\|_{\Walg}\le1/4+1/(2k^2)\le3/8<4/9\).
+The base \(k=2,3\) was just verified. Suppose the estimates
+hold through \(k-1\) for \(k\ge4\). Then
+\(\|R_{k-1}\|_{\Walg}\le9/[10(k-1)^2]\) and
+\[
+ |e_k|\le \frac{17}{5D_k(k-1)^2},\qquad
+ \sum_{k\ge4}\frac{17}{5D_k(k-1)^2}\le\frac{17}{540}.
+\]
+The sum follows from \(D_k\ge4k(k-1)\), \((k-1)^2\ge9\), and
+\(\sum_{k\ge4}1/[k(k-1)]=1/3\). We also have
+\(\sum_{k\ge4}4/D_k\le1/3\), so every partial product
+of the recurrence factors in~\eqref{eq:third} is at least \(2/3\).
+Iterating only through the established degrees and the current
+estimate gives
+\(37/540\le x_k\le125/540\), by
+\((2/3)(3/20)-17/540\) and \(1/5+17/540\), respectively.
+In particular \(|x_k|<1/4\).
+Multiplying the bound in~\eqref{eq:high} by \(k^2\) gives at most
+\[
+ \frac{k^2}{4(k-1)^2}\left(\tfrac13+\frac{8}{3D_k}\right)
+  +\frac{k^2}{6D_k}+\frac{4k^2}{5D_k(k-1)^2}.
+\]
+Each term decreases for integers \(k\ge4\), using
+\(k^2/D_k=k/[2(2k-1)]\); at \(4\) their sum is
+\(32/189+1/21+8/315=229/945<1/4\). The numerator of the central
+recurrence is bounded by \(1/2+12/(5k^2)<1\), because \(R_k\)
+uses only previous inputs, and its denominator is at least \(4k^2\).
+This closes the induction.
+
+The summable increment bound from~\eqref{eq:third} gives
+\(L=\lim_k x_k\ge37/540\). For real \(x\uparrow1\), the exact
+identity
+\[
+ G_3(\mu x)=8\mu(x^2-1)\sum_{k\ge0}x_k x^{2k},\qquad x_0=0,
+\]
+and elementary Abel averaging give \(G_3(\mu)=-8\mu L\).
+This is the actual common endpoint from
+Section~\ref{sec:endpoint}. Equation~\eqref{eq:jump} now gives
+\(\Ci(0)=8\pi iL\) and \(\operatorname{Im}\Ci(0)\ge74\pi/135\).
+This proves Theorem~\ref{thm:cubic}. Theorem~1.3 and the
+single-bump implication in~\cite[Sec.~1.2]{GGSZ}, with the
+nonzero coefficient just proved, give Corollary~\ref{cor:breather}.
+
+\section{Relation to the literature}
+Gomide, Guardia, Seara and Zeng~\cite[Sec.~11]{GGSZ} proved
+generic nonvanishing, gave the scalar prescribed-source formula
+in a toy equation, and conjectured the full nonlinear formula.
+The result here identifies the Stokes coefficient of the
+actual two inner solutions and evaluates its sign for one fixed
+nonlinearity. Segur and Kruskal~\cite{SK} developed the earlier
+beyond-all-orders mechanism for the shifted double-well
+\(\phi^4\) model, whose expansion at its vacuum includes a
+quadratic term. Baldomá, Capiński, Guardia and Seara~\cite{BCGS}
+validate a finite-dimensional Hopf--zero Stokes constant, not the
+nonlinear Borel endpoint for Klein--Gordon.
+
+For the same normalized pure cubic, Fodor, Forgács, Horváth and
+Mezei~\cite[Sec.~II.E, Table~IV]{FFHM} give formal and numerical
+third-harmonic radiation evidence, with factorial scaling and
+use of the first Borel singularity. Their displayed power-series
+calculation uses a mode truncation with asymptotic consideration
+of other modes; the sign certificate here bounds all modes
+and all Taylor degrees with exact inequalities. The two
+raw Stokes conventions are not identified. The broader
+breather question is discussed by Soffer and
+Weinstein~\cite[Eq.~(1.29)]{SW}. Kowalczyk, Martel and
+Muñoz~\cite[Theorem~1.1]{KMM} exclude small spatially odd
+breathers, a different restriction than the single-bump
+scope here. No conclusion for unrestricted multi-bump
+breathers follows from the present argument.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\bibitem{BCGS} I.~Baldomá, M.~J.~Capiński, M.~Guardia and T.~M.~Seara,
+\emph{Breakdown of heteroclinic connections in the analytic Hopf--zero
+singularity: rigorous computation of the Stokes constant},
+J. Nonlinear Sci. \textbf{33} (2023), 28.
+\href{https://doi.org/10.1007/s00332-022-09882-x}{doi:10.1007/s00332-022-09882-x}.
+\bibitem{FFHM} G.~Fodor, P.~Forgács, Z.~Horváth and M.~Mezei,
+\emph{Computation of the radiation amplitude of oscillons},
+Phys. Rev. D \textbf{79} (2009), 065002.
+\href{https://doi.org/10.1103/PhysRevD.79.065002}{doi:10.1103/PhysRevD.79.065002}.
+\bibitem{GGSZ} O.~M.~L.~Gomide, M.~Guardia, T.~M.~Seara and C.~Zeng,
+\emph{On small breathers of nonlinear Klein--Gordon equations via
+exponentially small homoclinic splitting},
+Invent. Math. \textbf{240} (2025), 661--777.
+\href{https://doi.org/10.1007/s00222-025-01327-y}{doi:10.1007/s00222-025-01327-y}.
+\bibitem{KMM} M.~Kowalczyk, Y.~Martel and C.~Muñoz,
+\emph{Nonexistence of small, odd breathers for a class of nonlinear wave equations},
+Lett. Math. Phys. \textbf{107} (2017), 921--931.
+\href{https://arxiv.org/abs/1607.06421}{arXiv:1607.06421}.
+\bibitem{SK} H.~Segur and M.~D.~Kruskal,
+\emph{Nonexistence of small-amplitude breather solutions in \(\phi^4\) theory},
+Phys. Rev. Lett. \textbf{58} (1987), 747--750.
+\href{https://doi.org/10.1103/PhysRevLett.58.747}{doi:10.1103/PhysRevLett.58.747}.
+\bibitem{SW} A.~Soffer and M.~I.~Weinstein,
+\emph{Resonances, radiation damping and instability in Hamiltonian nonlinear wave equations},
+Invent. Math. \textbf{136} (1999), 9--74.
+\href{https://arxiv.org/abs/chao-dyn/9807003}{arXiv:chao-dyn/9807003}.
+\end{thebibliography}
+\end{document}

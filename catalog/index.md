@@ -92,6 +92,7 @@
 - [Strict linear stability without minimality for the Oseen–Frank radial hedgehog](../mathematics/analysis/oseen-frank-radial-hedgehog/) · December 21, 2026
 - [A logarithmic lower bound for conical thin sheets with position-only boundary data](../mathematics/analysis/conical-thin-sheets-position-only/) · December 21, 2026
 - [Complete local threshold classification for Gaussian Schrödinger Strichartz data](../mathematics/analysis/schrodinger-strichartz-gaussian-all-five-thresholds/) · December 21, 2026
+- [The Klein–Gordon Stokes-series formula and small pure-cubic single-bump breathers](../mathematics/analysis/klein-gordon-stokes-series-pure-cubic/) · December 21, 2026
 - [Nonexistence for the Born–Infeld equation with two point charges and a bounded background](../mathematics/partial-differential-equations/born-infeld-bounded-background/) · December 20, 2026
 - [A Minkowski-measurable Jordan drum with no second Weyl coefficient](../mathematics/analysis/minkowski-measurable-jordan-drum-no-second-weyl-coefficient/) · December 17, 2026 · [Formalization](formalization.md#mathematics--analysis--minkowski-measurable-jordan-drum-no-second-weyl-coefficient)
 - [Circumradius and Dirichlet eigenfunctions for the largest-Hessian operator](../mathematics/analysis/truncated-laplacian-circumradius-dirichlet/) · December 17, 2026 · [Formalization](formalization.md#mathematics--analysis--truncated-laplacian-circumradius-dirichlet)
@@ -113,6 +114,7 @@
 #### Statistical mechanics
 
 - [Sharp endpoint orders and a linear cavity-field pseudogap in the zero-temperature Sherrington–Kirkpatrick model](../physics/statistical-mechanics/sk-pankov-sharp-zero-temp-endpoint-order-linear-pseudogap/) · December 21, 2026
+- [Sharp tube-renewal asymptotics in the zero-field Rubinstein–Duke model](../physics/statistical-mechanics/rubinstein-duke-zero-field-renewal-gap/) · December 21, 2026
 - [Algebraic decay of correlations in the two-dimensional XY model with inverse-fourth interactions](../physics/statistical-mechanics/marginal-xy-algebraic-decay/) · December 17, 2026 · [Formalization](formalization.md#physics--statistical-mechanics--marginal-xy-algebraic-decay)
 - [Exponential clustering and analytic pressure in the one-dimensional repulsive Bose–Hubbard model](../physics/statistical-mechanics/bose-hubbard-chain-all-temperatures/) · December 17, 2026 · [Formalization](formalization.md#physics--statistical-mechanics--bose-hubbard-chain-all-temperatures)
 - [Low-temperature order and quenched coexistence on the long-range Gaussian Nishimori line](../physics/statistical-mechanics/long-range-gaussian-nishimori-coexistence/) · December 17, 2026 · [Formalization](formalization.md#physics--statistical-mechanics--long-range-gaussian-nishimori-coexistence)
@@ -125,6 +127,7 @@
 - [Stability of the Fermionic Fröhlich Hamiltonian at Exactly Neutral Coupling](../physics/mathematical-physics/fermionic-frohlich-critical-neutral-stability/) · December 21, 2026
 - [Tangency at the minimal mass-shell edge of the Fröhlich polaron](../physics/mathematical-physics/froehlich-polaron-minimal-mass-shell-edge/) · December 21, 2026
 - [Zero restricted Landau critical velocity for homogeneous Bose gases](../physics/mathematical-physics/bose-gas-zero-restricted-spectral-critical-velocity/) · December 21, 2026
+- [Conditional sign changes of Coulomb eigenfunctions and the lithium fixed-node wall](../physics/mathematical-physics/coulomb-conditional-sign-lithium-fixed-node/) · December 21, 2026
 - [Ground-state momentum bounds for the renormalized Bose polaron](../physics/mathematical-physics/renormalized-bose-polaron-momentum-bounds/) · December 20, 2026
 - [No intermediate periodic stack near the Lennard–Jones HCP–FCC transition](../physics/mathematical-physics/periodic-lennard-jones-stacking/) · December 20, 2026
 - [The sharp logarithmic bound for steady planar wall-to-wall heat transport](../physics/mathematical-physics/steady-planar-wall-to-wall-optimal-heat-transport/) · December 20, 2026
