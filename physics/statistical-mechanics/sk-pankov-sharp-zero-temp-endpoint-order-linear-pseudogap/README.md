@@ -1,4 +1,4 @@
-# Sharp endpoint orders and a linear cavity-field pseudogap in the zero-temperature Sherrington–Kirkpatrick model
+# Linear-order pseudogap in the zero-temperature Sherrington–Kirkpatrick model
 
 Felix Dongting Fei · 21 December 2026
 

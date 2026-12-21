@@ -2,9 +2,9 @@
 
 Felix Dongting Fei
 
-For the standard real-centered extension of the smooth orientation-preserving circle diffeomorphism group, the inhomogeneous right-invariant Sobolev distance vanishes for $0\le s\le1/2$, has exactly the center fibers at zero distance for $1/2<s<3/2$, and separates points for $s\ge3/2$. The intermediate distance is exactly the known base distance after projection.
+[Paper](proof.pdf) · [LaTeX](proof.tex) · [Proof](proof.md) · [BibTeX](citation.bib)
 
-[PDF](proof.pdf) · [LaTeX](proof.tex) · [Proof](proof.md) · [BibTeX](citation.bib)
+For the standard real-centered extension of the smooth orientation-preserving circle diffeomorphism group, the inhomogeneous right-invariant Sobolev distance vanishes for $0\le s\le1/2$, has exactly the center fibers at zero distance for $1/2<s<3/2$, and separates points for $s\ge3/2$. The intermediate distance is exactly the known base distance after projection.
 
 [Lean: subcritical central collapse in coordinates](lean-central-collapse/). For `0 ≤ s < 3/2`, the proof constructs piecewise-smooth horizontal loops with arbitrary signed central displacement and arbitrarily small Fourier length. It does not establish the global Bott metric or separation at the critical exponent.
 

@@ -1,4 +1,4 @@
-# Brownian Membranes without Strong Solutions: Atar–Budhiraja Problems 1a and 1b
+# Atar–Budhiraja problems 1a and 1b: Brownian membranes without strong solutions
 
 Felix Dongting Fei · December 17, 2026
 

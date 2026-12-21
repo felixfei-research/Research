@@ -1,4 +1,4 @@
-# The heavy-traffic process limit for symmetric queues with finite service variance
+# Zwart’s Problem 1: heavy-traffic limit for finite-variance symmetric queues
 
 Felix Dongting Fei · December 17, 2026
 

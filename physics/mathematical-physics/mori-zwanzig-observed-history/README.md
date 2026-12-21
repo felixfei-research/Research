@@ -1,14 +1,16 @@
-# Mori–Zwanzig reduction beyond an orthogonal generator
+# Mori–Zwanzig reduction: exact observed-history dynamics and memory cutoffs
 
 Felix Dongting Fei · December 17, 2026
+
+[Paper](proof.pdf) · [LaTeX](proof.tex) · [Proof](proof.md) · [BibTeX](citation.bib)
 
 For conditional observations, an orthogonal generator, an ordinary Dyson formula and a closed equation for the observed history are distinct. The paper gives a causal observed-history equation and an exact criterion for when the ordinary Dyson formula holds for a given residual. It proves a positive result for compact smooth submersions with Sobolev data and gives two Hamiltonian examples where the ordinary formula fails for different reasons.
 
 For finite-dimensional responses with the stated decay and regularity, persistent memory modes determine whether cutting off the entire memory kernel converges uniformly in time. A separate positive finite-state construction approximates stationary finite-cell responses without claiming to reproduce an exact imaginary-axis pole.
 
-[Paper (PDF)](proof.pdf) · [LaTeX source](proof.tex) · [Markdown source](proof.md) · [BibTeX](citation.bib)
-
 Exact replay scripts: [sheet and interface data](verify-mz-sheets-v1.js) and [positive block models](verify-mz-block-v1.js). Run each with Node.js; the scripts check finite algebraic identities, not the analytic theorems.
+
+## Formalization
 
 Lean proofs: [finite word-refresh identities](lean/) · [finite stationary CTMC resolvent obstruction (§7.4)](lean-ctmc-obstruction/) · [finite CTMC positive completion and correlation identity (P.2–P.3)](lean-positive-completion/) · [hidden time-reversal involution (P.5)](lean-positive-completion/REVERSAL.md) · [concrete conditional-operator error bound (P.6)](lean-positive-completion/P6-OPERATOR.md). These supplements do not formalize the entire paper.
 

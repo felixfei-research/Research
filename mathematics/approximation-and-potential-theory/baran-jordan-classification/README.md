@@ -1,4 +1,4 @@
-# Baran Metric Classification and Piazzon’s Convex-Body Questions
+# Classification of Riemannian Baran metrics by Euclidean Jordan state spaces
 
 Felix Dongting Fei · December 17, 2026
 

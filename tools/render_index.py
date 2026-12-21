@@ -1,12 +1,11 @@
 """Render the public research index and discipline pages from the catalog."""
 
 import argparse
-from datetime import date
 import json
 from pathlib import Path
 import re
 import subprocess
-from urllib.parse import unquote, urlsplit
+from urllib.parse import quote, unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "catalog/research.json"
@@ -33,18 +32,41 @@ def project_anchor(path):
     return path.replace("/", "--")
 
 
-def work_line(work, discipline_path="", prefix="", formalizations=None):
-    parts = [link(work["title"], prefix + work["path"].removeprefix(discipline_path) + "/")]
-    if "date" in work:
-        published = date.fromisoformat(work["date"])
-        parts.append(f"{published:%B} {published.day}, {published.year}")
-    if "version" in work:
-        parts.append(f"version {work['version']}")
-    parts.extend(link(label, url) for label, url in work.get("links", {}).items())
-    if formalizations and formalizations.get(work["path"]):
-        page = "../catalog/formalization.md" if discipline_path else "formalization.md"
-        parts.append(link("Formalization", page + "#" + project_anchor(work["path"])))
-    summary = f" — {work['summary']}" if work.get("summary") else ""
+def paper_links(path):
+    """Discover the public papers from the project README, with no extra catalog fields."""
+    project = ROOT / path
+    body = (project / "README.md").read_text(encoding="utf-8")
+    papers = []
+    for label, url in re.findall(r'\[([^\]\n]+)\]\(([^)\s]+)\)', body):
+        target = urlsplit(url)
+        if target.scheme or target.netloc or "supplement" in label.lower():
+            continue
+        resolved = (project / unquote(target.path)).resolve()
+        if resolved.parent != project or resolved.suffix.lower() != ".pdf" or not resolved.is_file():
+            continue
+        filename = quote(resolved.name)
+        if filename not in papers:
+            papers.append(filename)
+    return papers
+
+
+def work_line(work, discipline_path="", prefix="", formalizations=None, compact=False):
+    directory = prefix + work["path"].removeprefix(discipline_path) + "/"
+    papers = paper_links(work["path"])
+    if len(papers) == 1:
+        parts = [link(work["title"], directory + papers[0]), link("Materials", directory)]
+    elif papers:
+        parts = [link(work["title"], directory)]
+        parts.extend(link(unquote(pdf).removesuffix(".pdf").replace("-", " ").capitalize(), directory + pdf)
+                     for pdf in papers)
+    else:
+        parts = [link(work["title"], directory)]
+    if not compact:
+        parts.extend(link(label, url) for label, url in work.get("links", {}).items())
+        if formalizations and formalizations.get(work["path"]):
+            page = "../catalog/formalization.md" if discipline_path else "formalization.md"
+            parts.append(link("Formalization", page + "#" + project_anchor(work["path"])))
+    summary = f" — {work['summary']}" if not compact and work.get("summary") else ""
     return "- " + " · ".join(parts) + summary
 
 
@@ -123,26 +145,22 @@ def render(catalog):
     home = [
         GENERATED, "", "# Research", "",
         "Original research in mathematics, physics, and chemistry by Felix Fei and OpenAI Astra.", "",
-        f"{len(all_works)} public projects · " + link("Full index", "catalog/index.md") + " · "
-        + link(f"Formalization ({len(formalizations)})", "catalog/formalization.md"), "",
+        f"{len(all_works)} public projects · " + link("Full catalog", "catalog/index.md") + " · "
+        + link(f"Formalization ({len(formalizations)} projects)", "catalog/formalization.md"), "",
         "## Featured research", "",
     ]
-    home.extend(f"- {link(work['title'], work['path'] + '/')}" for work in catalog["featured"])
+    home.extend(work_line(work, compact=True) for work in catalog["featured"])
     home.extend(["", "## Research by discipline", ""])
     index = [
-        GENERATED, "", "# Research index", "",
-        link("Research home", "../README.md") + " · " + link("Formalization index", "formalization.md"), "",
-        "## Featured research", "",
-    ]
-    index.extend(
-        f"- {link(work['title'], '../' + work['path'] + '/')} — {work['summary']}"
-        for work in catalog["featured"]
-    )
-    index.extend([
-        "", "## Research by discipline", "",
-        " · ".join(link(discipline["title"], "../" + slug + "/") for slug, discipline in disciplines.items()),
+        GENERATED, "", "# Research catalog", "",
+        f"{len(all_works)} projects. Paper links, sources, and verification materials.", "",
+        '<a name="featured-research"></a>',
+        link("Research home", "../README.md") + " · " + link("Featured research", "../README.md#featured-research") + " · "
+        + link("Formalization", "formalization.md"), "",
+        " · ".join(link(discipline["title"], "#" + fragment(discipline["title"])) for discipline in disciplines.values()),
         "",
-    ])
+        '<a name="research-by-discipline"></a>',
+    ]
     formal = [
         GENERATED, "", "# Formalization materials", "",
         link("Research home", "../README.md") + " · " + link("Full research index", "index.md"), "",
@@ -159,18 +177,19 @@ def render(catalog):
         anchors = "".join(f'<a name="{fragment(name)}"></a>' for name in aliases)
         count = sum(len(section["works"]) for section in sections)
         home.append(f"- {anchors}{link(title, slug + '/')} ({count})")
-        index.extend([f"### {title}", "", *section_text(sections, "####", prefix="../", formalizations=formalizations)])
+        index.extend([f"## {title}", "", *section_text(sections, "###", prefix="../", formalizations=formalizations)])
         discipline_works = [work for section in sections for work in section["works"] if work["path"] in formalizations]
         if discipline_works:
             formal.extend([f"## {title}", ""])
             for work in discipline_works:
                 path = work["path"]
-                formal.append(f'- <a name="{project_anchor(path)}"></a>**{link(work["title"], "../" + path + "/")}**')
+                formal.append(f'- <a name="{project_anchor(path)}"></a>{link(work["title"], "../" + path + "/")}')
                 packages = [link(folder, "../" + path + "/" + folder + "/") for folder in formalizations[path]]
                 formal.append("  - " + " · ".join(packages))
             formal.append("")
         subject = [
-            GENERATED, "", f"# {title}", "", link("Research home", "../README.md"), "",
+            GENERATED, "", f"# {title}", "",
+            link("Research home", "../README.md") + " · " + link("Full catalog", "../catalog/index.md"), "",
             *section_text(sections, "##", slug + "/", formalizations=formalizations),
         ]
         pages[Path(slug) / "README.md"] = "\n".join(subject).rstrip() + "\n"

@@ -1,4 +1,4 @@
-# A logarithmic lower bound for conical thin sheets with position-only boundary data
+# Sharp logarithmic energy scaling for conical thin sheets with position-only boundary data
 
 Felix Dongting Fei
 

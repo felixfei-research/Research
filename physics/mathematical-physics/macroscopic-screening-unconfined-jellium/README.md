@@ -1,10 +1,10 @@
 # Macroscopic electrostatic screening in unconfined quantum jellium
 
-**Felix Dongting Fei**
+Felix Dongting Fei
+
+[Paper](macroscopic-screening-unconfined-jellium.pdf) · [LaTeX](macroscopic-screening-unconfined-jellium.tex) · [BibTeX](citation.bib)
 
 The manuscript proves macroscopic electrostatic screening for unconfined quantum jellium under bounded fields and weak probes, using neutral harmonic continuation and the regime R|t_R| → ∞. It does not treat the fixed-size or zero-field-first limit, the microscopic screening layer, optics, or concentration estimates.
-
-[Manuscript PDF](macroscopic-screening-unconfined-jellium.pdf) · [LaTeX source](macroscopic-screening-unconfined-jellium.tex) · [BibTeX](citation.bib)
 
 ## Citation
 

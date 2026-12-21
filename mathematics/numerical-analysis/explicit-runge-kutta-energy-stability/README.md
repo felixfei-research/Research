@@ -1,12 +1,14 @@
-# Energy stability and the order of explicit Runge–Kutta methods
+# Runge–Kutta energy stability: unbounded pointwise autonomous order and sharp uniform order-four barrier
 
-**Felix Dongting Fei · December 17, 2026**
+Felix Dongting Fei · December 17, 2026
+
+[Paper](proof.pdf) · [LaTeX](proof.tex) · [Proof](proof.md) · [BibTeX](citation.bib) · [Exact arithmetic check](verify-rk4.py)
 
 Ordinary explicit Runge–Kutta methods can have arbitrarily high order and be energy stable for every fixed autonomous semibounded locally Lipschitz field and initial state, with a step threshold that depends on both. Order four is sharp under a uniform state-Lipschitz step restriction, and also for the unrestricted pointwise nonautonomous class. The nonautonomous obstruction uses one jointly C¹ field and one initial state; its arbitrarily small failing steps do not refute pointwise stability for autonomous equations.
 
-[PDF](proof.pdf) · [LaTeX](proof.tex) · [Text](proof.md) · [BibTeX](citation.bib) · [Exact arithmetic check](verify-rk4.py)
-
 Run the arithmetic check with Python 3: `python3 verify-rk4.py`. It checks the ten-stage tableau’s rational identities, order conditions and stability constants, not the analytic proofs.
+
+## Formalization
 
 [Lean: rational order-condition certificate](lean/) · [Lean: real and complex one-step stability (Part III)](lean-energy-stability/). The stability proof covers the real and complex ten-stage scheme under `hL ≤ 1/2048`. A [separate Lean proof of local order](lean-energy-stability/README-order.md) establishes fourth-order local accuracy for real C⁵ nonautonomous problems and rules out fifth order for this tableau. It does not prove complex accuracy, global convergence, or maximality among methods.
 

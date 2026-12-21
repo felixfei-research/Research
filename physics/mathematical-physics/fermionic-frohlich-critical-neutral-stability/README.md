@@ -1,4 +1,4 @@
-# Stability of the Fermionic Fröhlich Hamiltonian at Exactly Neutral Coupling
+# Proof of critical-coupling stability for fermionic Fröhlich polarons (U = 2α)
 
 Felix Dongting Fei
 

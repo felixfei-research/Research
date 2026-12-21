@@ -1,4 +1,4 @@
-# Failure of the heavy-traffic process limit for a fixed symmetric queue
+# Zwart’s Problem 2: failure of a heavy-traffic process limit for symmetric queues
 
 Felix Dongting Fei · December 17, 2026
 

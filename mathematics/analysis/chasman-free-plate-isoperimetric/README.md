@@ -1,4 +1,4 @@
-# The Free-Plate Isoperimetric Inequality at Every Admissible Poisson Ratio
+# Proof of Chasman’s free-plate conjecture at positive tension
 
 Felix Dongting Fei
 

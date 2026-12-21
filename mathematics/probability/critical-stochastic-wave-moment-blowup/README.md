@@ -1,4 +1,4 @@
-# Sharp moment blowup for the critical stochastic wave equation
+# Sharp superthreshold moment blowup for the 3D stochastic wave equation
 
 Felix Dongting Fei · December 17, 2026
 

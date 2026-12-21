@@ -1,4 +1,4 @@
-# Unscaled cell limits and exact clock constants for high-level Sierpiński gaskets
+# Sierpiński gaskets: unscaled cell limits and exact clock constants
 
 Felix Dongting Fei · December 17, 2026
 

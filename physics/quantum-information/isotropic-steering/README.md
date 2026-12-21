@@ -1,4 +1,4 @@
-# Isotropic Quantum Steering Thresholds for Projective Measurements and All POVMs
+# Equality of projective and POVM steering thresholds for high-dimensional isotropic states
 
 Felix Dongting Fei · December 17, 2026
 

@@ -1,4 +1,4 @@
-# Quartic local stability at four Gaussian Schrödinger Strichartz thresholds
+# Gaussian Schrödinger Strichartz thresholds: strict quartic local stability in dimensions 1–4
 
 Felix Dongting Fei · 21 December 2026 · Attribution revised
 

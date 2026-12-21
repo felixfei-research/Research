@@ -1,4 +1,4 @@
-# Strict linear stability without minimality for the Oseen–Frank radial hedgehog
+# Linear stability without global minimality of the Oseen–Frank radial hedgehog
 
 Felix Dongting Fei
 

@@ -1,4 +1,4 @@
-# Tangency at the minimal mass-shell edge of the Fröhlich polaron
+# Tangency and absence of a ground state at the Fröhlich mass-shell edge
 
 Felix Dongting Fei
 

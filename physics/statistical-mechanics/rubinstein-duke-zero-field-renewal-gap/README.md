@@ -1,4 +1,4 @@
-# Sharp tube-renewal asymptotics in the zero-field Rubinstein–Duke model
+# Exact cubic spectral-gap asymptotics of the zero-field Rubinstein–Duke model
 
 Felix Dongting Fei
 

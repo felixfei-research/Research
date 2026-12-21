@@ -1,4 +1,4 @@
-# Lifting a Prescribed One-Particle Density through an Arbitrary Fermionic Wave Function
+# Lieb’s 1983 question: continuous fermionic density lifting
 
 Felix Dongting Fei
 

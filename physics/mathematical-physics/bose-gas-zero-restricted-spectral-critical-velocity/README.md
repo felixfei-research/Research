@@ -1,4 +1,4 @@
-# Zero restricted Landau critical velocity for homogeneous Bose gases
+# Zero restricted spectral Landau critical velocity for homogeneous Bose gases
 
 Felix Dongting Fei · 21 December 2026
 

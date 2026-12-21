@@ -1,4 +1,4 @@
-# Joint bulk limits and folding for polynomials of Wigner matrices
+# Wigner matrix polynomials: joint bulk sine limits and spectral folding
 
 Felix Dongting Fei · December 17, 2026
 

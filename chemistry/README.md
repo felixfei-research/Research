@@ -2,7 +2,7 @@
 
 # Chemistry
 
-[Research home](../README.md)
+[Research home](../README.md) · [Full catalog](../catalog/index.md)
 
-- [Molecular Coulomb energy: nonconvexity in electron number with 18 fixed protons](all-proton-molecular-coulomb-nonconvexity/) · December 17, 2026 · [Formalization](../catalog/formalization.md#chemistry--all-proton-molecular-coulomb-nonconvexity)
-- [Counterexample to the Crisostomo–Levy–Burke kinetic-energy conjecture](hartree-fock-kinetic-energy/) · [Original release · 28 November 2026](https://github.com/felixfei-research/hartree-fock-kinetic-energy/releases/tag/v1.0.0) · [DOI](https://doi.org/10.5281/zenodo.24751095) · [Downloads](https://github.com/felixfei-research/Research/releases/tag/hartree-fock-kinetic-energy/v1.0.1) · [Formalization](../catalog/formalization.md#chemistry--hartree-fock-kinetic-energy)
+- [Counterexample to convexity of molecular Coulomb energy](all-proton-molecular-coulomb-nonconvexity/proof.pdf) · [Materials](all-proton-molecular-coulomb-nonconvexity/) · [Formalization](../catalog/formalization.md#chemistry--all-proton-molecular-coulomb-nonconvexity) — Exact electronic ground energy is nonconvex in electron number for a geometry of 18 fixed protons, with all three tested charge sectors bound.
+- [Counterexample to the Crisostomo–Levy–Burke kinetic-energy conjecture](hartree-fock-kinetic-energy/preprint.pdf) · [Materials](hartree-fock-kinetic-energy/) · [Original release · 28 November 2026](https://github.com/felixfei-research/hartree-fock-kinetic-energy/releases/tag/v1.0.0) · [DOI](https://doi.org/10.5281/zenodo.24751095) · [Downloads](https://github.com/felixfei-research/Research/releases/tag/hartree-fock-kinetic-energy/v1.0.1) · [Formalization](../catalog/formalization.md#chemistry--hartree-fock-kinetic-energy) — A four-centre two-electron Coulomb system disproves the proposed kinetic-energy ordering without symmetry breaking.
