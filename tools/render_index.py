@@ -146,7 +146,7 @@ def render(catalog):
         GENERATED, "", "# Research", "",
         "Original research in mathematics, physics, and chemistry by Felix Fei and OpenAI Astra, with supporting Lean formalizations.", "",
         f"{len(all_works)} public projects · " + link("Full catalog", "catalog/index.md") + " · "
-        + link(f"Formalization ({len(formalizations)} projects)", "catalog/formalization.md"), "",
+        + link(f"Lean ({len(formalizations)} projects)", "catalog/formalization.md"), "",
         "## Featured research", "",
     ]
     home.extend(work_line(work, compact=True) for work in catalog["featured"])
