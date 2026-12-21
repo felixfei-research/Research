@@ -7,9 +7,9 @@ Papers, proofs, and reproducibility materials.
 ## Research by discipline
 
 - <a name="chemistry"></a>[Chemistry](chemistry/) (2)
-- <a name="mathematics"></a><a name="probability-and-stochastic-analysis"></a><a name="approximation-theory-and-pluripotential-theory"></a><a name="geometry"></a><a name="partial-differential-equations"></a><a name="numerical-analysis"></a>[Mathematics](mathematics/) (48)
+- <a name="mathematics"></a><a name="probability-and-stochastic-analysis"></a><a name="approximation-theory-and-pluripotential-theory"></a><a name="geometry"></a><a name="partial-differential-equations"></a><a name="numerical-analysis"></a>[Mathematics](mathematics/) (51)
   - [Probability and stochastic analysis](mathematics/README.md#probability-and-stochastic-analysis) · [Approximation theory and pluripotential theory](mathematics/README.md#approximation-theory-and-pluripotential-theory) · [Geometry](mathematics/README.md#geometry) · [Partial differential equations](mathematics/README.md#partial-differential-equations) · [Numerical analysis](mathematics/README.md#numerical-analysis)
-- <a name="physics-and-quantum-information"></a><a name="quantum-information"></a><a name="statistical-mechanics"></a><a name="mathematical-physics"></a>[Physics and quantum information](physics/) (41)
+- <a name="physics-and-quantum-information"></a><a name="quantum-information"></a><a name="statistical-mechanics"></a><a name="mathematical-physics"></a>[Physics and quantum information](physics/) (42)
   - [Quantum information](physics/README.md#quantum-information) · [Statistical mechanics](physics/README.md#statistical-mechanics) · [Mathematical physics](physics/README.md#mathematical-physics)
 
 [Full research index](catalog/index.md)

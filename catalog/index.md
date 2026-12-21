@@ -34,6 +34,7 @@
 
 #### Probability and stochastic analysis
 
+- [Joint Gaussian fluctuations on the positive axis of planar internal DLA](../mathematics/probability/idla-planar-positive-axis/) · December 21, 2026
 - [Strict persistence comparisons for integrated fractional Brownian motion](../mathematics/probability/integrated-fbm-strict-persistence/) · December 20, 2026
 - [The exact Hausdorff gauge of critical fractional Brownian ranges](../mathematics/probability/critical-fbm-exact-hausdorff-gauge/) · December 20, 2026
 - [Escape and finite-range laws for all push orders on the Bethe lattice](../mathematics/probability/klinger-pushy-bethe/) · December 20, 2026
@@ -84,6 +85,8 @@
 - [The sharp norm of the Euclidean Hodge reflection](../mathematics/analysis/iwaniec-martin-all-form-sharp-norm/) · December 21, 2026
 - [Lifting a Prescribed One-Particle Density through an Arbitrary Fermionic Wave Function](../mathematics/analysis/lieb-density-openness/) · December 21, 2026
 - [The Free-Plate Isoperimetric Inequality at Every Admissible Poisson Ratio](../mathematics/analysis/chasman-free-plate-isoperimetric/) · December 21, 2026
+- [Strict linear stability without minimality for the Oseen–Frank radial hedgehog](../mathematics/analysis/oseen-frank-radial-hedgehog/) · December 21, 2026
+- [A logarithmic lower bound for conical thin sheets with position-only boundary data](../mathematics/analysis/conical-thin-sheets-position-only/) · December 21, 2026
 - [Nonexistence for the Born–Infeld equation with two point charges and a bounded background](../mathematics/partial-differential-equations/born-infeld-bounded-background/) · December 20, 2026
 - [A Minkowski-measurable Jordan drum with no second Weyl coefficient](../mathematics/analysis/minkowski-measurable-jordan-drum-no-second-weyl-coefficient/) · December 17, 2026
 - [Circumradius and Dirichlet eigenfunctions for the largest-Hessian operator](../mathematics/analysis/truncated-laplacian-circumradius-dirichlet/) · December 17, 2026
@@ -114,6 +117,7 @@
 #### Mathematical physics
 
 - [Stability of the Fermionic Fröhlich Hamiltonian at Exactly Neutral Coupling](../physics/mathematical-physics/fermionic-frohlich-critical-neutral-stability/) · December 21, 2026
+- [Tangency at the minimal mass-shell edge of the Fröhlich polaron](../physics/mathematical-physics/froehlich-polaron-minimal-mass-shell-edge/) · December 21, 2026
 - [Ground-state momentum bounds for the renormalized Bose polaron](../physics/mathematical-physics/renormalized-bose-polaron-momentum-bounds/) · December 20, 2026
 - [No intermediate periodic stack near the Lennard–Jones HCP–FCC transition](../physics/mathematical-physics/periodic-lennard-jones-stacking/) · December 20, 2026
 - [The sharp logarithmic bound for steady planar wall-to-wall heat transport](../physics/mathematical-physics/steady-planar-wall-to-wall-optimal-heat-transport/) · December 20, 2026

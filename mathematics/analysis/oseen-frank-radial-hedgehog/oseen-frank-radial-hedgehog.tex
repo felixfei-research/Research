@@ -1,0 +1,212 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{unicode-math}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Strict linear stability without minimality for the Oseen-Frank radial hedgehog},
+  pdfauthor={Felix Dongting Fei}}
+\newtheorem{theorem}{Theorem}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\title{Strict linear stability without minimality for the Oseen--Frank radial hedgehog}
+\author{Felix Dongting Fei}
+\date{21 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+For the Oseen--Frank energy on the three-dimensional unit ball with radial
+Dirichlet trace, we construct a nonempty open set of positive Frank constants
+on which the radial hedgehog is strictly linearly stable but is not a
+minimizer. The construction uses an admissible finite-frequency field with
+polar oscillation and a meridional compensation. A strict energy reduction
+at an auxiliary degenerate triple persists for positive twist constants.
+\end{abstract}
+
+\section{Target and result}
+
+For a unit vector field \(u\in H^1(B_1;\mathbb S^2)\) in three spatial dimensions with trace \(u_*(x)=x/|x|\), put
+\[
+ E_{(k_1,k_2,k_3)}(u)=\int_{B_1}
+ \big[k_1(\operatorname{div}u)^2+k_2(u\cdot\operatorname{curl}u)^2
+                 +k_3|u\times\operatorname{curl}u|^2\big]\,dx .
+\]
+In this convention \(E_{\mathbf k}(u_*)=16\pi k_1\). The exact problem addressed here is the sufficiency of linear stability for minimality, discussed by Ball~\cite[Sec.~6]{Ball} and considered in the strip \(k_2<k_1\le k_2+k_3/8\) by Bousquet and Lamy~\cite[Sec.~1]{BL}. In particular, the second variation is positive definite for \(8(k_2-k_1)+k_3>0\) by Cohen and Taylor~\cite{CT} and Kinderlehrer and Ou~\cite{KO}. This concerns linear stability, not a presumed local minimizer in the \(H^1\) metric. A fixed-trace null Lagrangian, if included in the Frank energy, does not change an energy difference.
+
+\begin{theorem}
+There exists an admissible \(u\), continuous on \(\overline B_1\setminus\{0\}\), for which
+\[
+ E_{(1,0,8)}(u)<16\pi .
+\]
+For this same \(u\), \(E_{(1,k_2,8)}(u)<16\pi\) for every sufficiently small \(k_2>0\). Thus there is a nonempty open set of strictly positive constants in the strict linear-stability region for which the hedgehog is not globally minimizing, even among competitors continuous away from the origin. By the radial rescaling in \cite[Remark~1.3]{BL} it is not an \(H^1\)-local minimizer there either. We do not classify the whole stability strip or address the Dirichlet-energy Conjecture~1.5 of \cite{BL}.
+\end{theorem}
+
+The endpoint \((1,0,8)\) is a proof device and is not the final physical triple. For context, when \(k_1\ge k_2\) and \(k_3\ge 8(k_1-k_2)\), the reduction is
+\[
+ E_{\mathbf k}=k_2 E_{(1,1,0)}+(k_1-k_2)E_{(1,0,8)}
+                  +(k_3-8(k_1-k_2))\int_{B_1}|u\times\operatorname{curl}u|^2 .
+\]
+The \((1,1,0)\) ray is minimizing for the hedgehog (the known region \(k_1=k_2\), then \(k_3\downarrow0\)). Thus a universal minimality statement for the stability cone really does hinge on the endpoint inequality that will fail here.
+
+\section{Spherical reduction and finite competitors}
+
+Write \((r,\theta,\varphi)\) for spherical coordinates with polar axis \(e_3\), and \(t=-\log r\). A dot means a derivative in \(t\). Use the axisymmetric moving components
+\[
+ u=A(t,\theta)e_r+B(t,\theta)e_\theta+C(t,\theta)e_\varphi .
+\]
+Using \(|u\times\operatorname{curl}u|=|(u\cdot\nabla)u|\) for unit fields, let \(S=r\operatorname{div}u\) and \(V=r(u\cdot\nabla)u\). Direct spherical differentiation gives, almost everywhere,
+\[
+ \begin{split}
+ S&=2A-\dot A+B_\theta+B\cot\theta,\\
+ V_r&=-A\dot A+B A_\theta-B^2-C^2,\\
+ V_\theta&=-A\dot B+B B_\theta+AB-C^2\cot\theta,\\
+ V_\varphi&=-A\dot C+B C_\theta+AC+BC\cot\theta.
+ \end{split}                                                  \tag{2.1}
+\]
+Indeed the differential operator \(r(u\cdot\nabla)\) is \(-A\partial_t+B\partial_\theta+C(\sin\theta)^{-1}\partial_\varphi\), acting also on the moving basis. The excess energy is accordingly
+\[
+ 2\pi\int_0^\pi\sin\theta\,d\theta \int_0^\infty
+ e^{-t}\,[S^2+8|V|^2-4]\,dt .                                  \tag{2.2}
+\]
+
+Let \(a,b\) be bounded Lipschitz temporal functions, with bounded derivatives, \(a(0)=b(0)=0\), and with \(0\le a\le 1\), \(0\le b\le 5/8\); their specific choices are given below. Choose a smooth cutoff \(0\le h(\theta)\le1\) supported in \(|\theta-\pi/2|<\pi/4\), to be fixed after the time calculation. For integer \(N\ge2\), take \(\xi=N(\theta-\pi/2)\) and
+\[
+ \alpha=h a\cos\xi,\qquad B=\frac{h^2 b\sin 2\xi}{N},\qquad
+ A=\sqrt{1-B^2}\cos\alpha,\qquad C=\sqrt{1-B^2}\sin\alpha .       \tag{2.3}
+\]
+For each finite \(N\), the field has unit length, equals \(u_*\) near the polar axis, is locally Lipschitz away from the origin, and has the required boundary trace. Its gradient obeys \(|\nabla u|\le C_{h,N,a,b}/r\) a.e.; it therefore lies in \(H^1(B_1)\). There is no residual distribution at the origin: integrating by parts outside a sphere of radius \(\epsilon\), the boundary term of the bounded field against any smooth test is \(O(\epsilon^2)\). If desired, smoothness away from the origin is obtained by smoothing \(a,b\) only around the finitely many junctions at positive finite \(t\): at fixed \(h,N\) the field then converges uniformly and strongly in \(H^1\) on those compact annuli, leaving other points and the outer trace unchanged. Strict energy inequalities persist.
+
+Set \(D=h^2 b\sin 2\xi\) and \(G=\sin\alpha-\cos\alpha\,\dot\alpha+D\alpha_\xi\), where \(\alpha_\xi=-ha\sin\xi\) treats \(t,\theta\) as fixed. For fixed taper, as \(N\) increases, (2.1) yields the following uniform a.e. expansions on its support, retaining the displayed fast variable \(\xi\):
+\[
+ \begin{split}
+ S&=2\cos\alpha+\sin\alpha\,\dot\alpha+2h^2 b\cos2\xi+O_h(N^{-1}),\\
+ V_r&=-\sin\alpha\,G+O_h(N^{-1}),\\
+ V_\theta&=-\sin^2\alpha\,\cot\theta+O_h(N^{-1}),\\
+ V_\varphi&=\cos\alpha\,G+O_h(N^{-1}).
+ \end{split}                                                  \tag{2.4}
+\]
+For clarity, \(\dot B=O(N^{-1})\), \(B_\theta=2h^2b\cos2\xi+O_h(N^{-1})\), \(B\alpha_\theta=D\alpha_\xi+O_h(N^{-1})\), and the \(\theta\) derivative of \(\sqrt{1-B^2}\) is \(O_h(N^{-1})\). All leading terms are bounded independently of the taper width on this fixed equatorial region, because they use \(h\) but not \(h'\). The implied remainder constants may depend on the fixed taper and time functions. Outside the taper, (2.2) is identically zero.
+
+For \(h=1\), let \(c=\cos\xi\), \(y=ac\), \(d=\dot a\), and denote full period average by \(\langle\cdot\rangle\). The flat part of the limiting excess in (2.4) has mean
+\[
+ F(a,d,b)=\Big\langle
+ (2\cos y+dc\sin y+2b\cos2\xi)^2
+       +8(\sin y-dc\cos y-ab\sin\xi\sin 2\xi)^2-4
+ \Big\rangle .                                                \tag{2.5}
+\]
+The only remaining leading term in (2.2) is the nonnegative curvature correction \(8\sin^4\alpha\,\cot^2\theta\).
+
+\section{A strictly negative flat integral}
+
+We first produce time functions with
+\[
+ J=\int_0^\infty e^{-t} F(a(t),\dot a(t),b(t))\,dt<0.           \tag{3.1}
+\]
+Fix \(L=32\) and let \(T>L\) increase. Take \(\chi(t)=t/L\) for \(0\le t\le L\), and set
+\[
+ \begin{array}{c|c|c}
+ t& a(t)& b(t)\\ \hline
+ {[0,L]}& e^{(t-T)/2}\chi(t)& 5a(t)^2/8\\
+ {[L,T]}& e^{(t-T)/2}&5a(t)^2/8\\
+ {[T,\infty)}&1&9/16 .
+ \end{array}                                                  \tag{3.2}
+\]
+The ideal jump of \(b\) at \(T\) is used only in the integral (3.1), not in a field. After computing a strict bound, replace it on \([T,T+\gamma]\) by any Lipschitz interpolation from \(5/8\) to \(9/16\) in that interval of values. This changes \(e^T J\) by \(O(\gamma)\) uniformly in \(T\), since the two arguments of \(F\) other than \(b\) are fixed at \(1,0\) there, and \(F\) does not involve \(\dot b\). For fixed \(\gamma>0\) the derivatives required in (2.4) are bounded.
+
+In the first segment, Taylor expansion (with \(b=5a^2/8\)) gives
+\[
+ F(a,d,5a^2/8)=4d^2-6ad+2a^2+O((|a|+|d|)^4).
+\]
+For the quadratic term the first square contributes \(-2a^2+2ad\) after subtracting \(4\); the second square contributes \(4(a-d)^2\). Joint sign symmetry in \(a,d\) eliminates odd degree. Substituting (3.2), multiplying the time integral by \(e^T\), and taking \(T\to\infty\), this first segment tends to
+\[
+ \int_0^L(4\dot\chi^2-2\chi\dot\chi)\,dt=4/L-1 .
+\]
+The fourth-order remainder tends to zero uniformly on this fixed segment after weighting. On the middle segment \(d=a/2\); the quadratic vanishes. Changing variables \(t\mapsto a=e^{(t-T)/2}\) gives limit \(2I\) for its \(e^T\)-weighted integral, where
+\[
+ I=\int_0^1 F(a,a/2,5a^2/8)\,a^{-3}\,da .
+\]
+This integral converges by the fourth-order bound. The last segment contributes \(F(1,0,9/16)\) after multiplying by \(e^T\).
+
+Here are explicit rational upper bounds for those last two quantities. At \(d=a/2,\ b=5a^2/8\), the two unsquared functions in (2.5) are
+\[
+ S_{\rm f}=2\cos y+\tfrac y2\sin y+\tfrac54 a^2(2c^2-1),\qquad
+ V_{\rm f}=\sin y-\tfrac y2\cos y-\tfrac54 a^2 y(1-c^2).
+\]
+For \(0\le a\le1\) use the polynomials
+\[
+ S_0=2+a^2(2c^2-5/4),\qquad
+ V_0=ac/2+a^3c[(4/3)c^2-5/4].
+\]
+The alternating series give \(0\le S_{\rm f}-S_0\le |y|^6/720\) and
+\(\lvert V_{\rm f}-V_0\rvert\le |y|^5/80\). These follow from the coefficients \((-1)^n(2-n)/(2n)!\) in \(2\cos y+(y/2)\sin y\), and \((-1)^n(1/2-n)/(2n+1)!\) in \(\sin y-(y/2)\cos y\), with decreasing tail magnitudes for \(|y|\le1\). As \(0\le S_0\le 11/4\) and \(|V_0|\le 7a/4\), the errors in the squared terms, including the factor 8, are bounded by \(a^6/120\) and \(281a^6/800\), respectively. Using \(\langle c^{2j}\rangle=\binom{2j}{j}/4^j\) gives the exact polynomial mean
+\[
+ \langle S_0^2+8V_0^2-4\rangle=-7a^4/16+25a^6/36.
+\]
+Consequently \(I\le -13/288+(1/120+281/800)/4<1/20\).
+
+At \((a,d,b)=(1,0,9/16)\) use instead
+\[
+ \begin{aligned}
+ S_{\rm f}&=2\cos c+(9/8)(2c^2-1),&
+ \widetilde S_0&=7/8+(5/4)c^2+c^4/12,\\
+ V_{\rm f}&=\sin c-(9/8)c(1-c^2),&
+ \widetilde V_0&=-c/8+(23/24)c^3+c^5/120 .
+ \end{aligned}
+\]
+Their alternating Taylor errors are bounded by \(1/360\) and \(1/5040\). The squared errors, including the factor 8, are bounded by \(5/360\) and \(18/5040\), using \(\lvert\widetilde S_0\rvert\le 53/24\) and \(\lvert\widetilde V_0\rvert\le131/120\). The same even moments yield
+\(\langle \widetilde S_0^2+8\widetilde V_0^2-4\rangle=18173/76800\).
+In particular \(F(1,0,9/16)<13/50\).
+
+Combining the three segments, the upper bound on the limiting \(e^T J\) for the ideal schedule is
+\[
+ 4/L-1+2/20+13/50=-103/200 .
+\]
+Choose a fixed sufficiently small \(\gamma>0\) to change that bound by at most \(1/10\), and next a finite sufficiently large \(T\). For the resulting Lipschitz time functions \(J<0\), and they remain fixed in all angular limits.
+
+\section{Angular recovery and the positive constants}
+
+Let \(I_0=[\pi/2-w,\pi/2+w]\), with \(0<w<\pi/8\) so small that \(8\cot^2\theta\le |J|/4\) on \(I_0\). Take \(h=1\) on \(I_0\), vanish outside a slightly larger interval inside \(\{|\theta-\pi/2|<\pi/4\}\), and vary only in the two transition pieces. On \(I_0\), the flat part of (2.4)--(2.5) gives, after integration in \(t,\theta\), the limit \(J\int_{I_0}\sin\theta\,d\theta\). Indeed, at each \(t\) where the temporal derivatives exist, a continuous periodic function of \(N(\theta-\pi/2)\) converges weakly against the integrable weight \(\sin\theta\) on this interval to its mean, by subdividing into complete periods and bounding the terminal pieces; the flat functions are uniformly bounded in \(t\), so one may integrate against \(e^{-t}\,dt\). The additional leading curvature term has integral at most \((|J|/4)\int_{I_0}\sin\theta\,d\theta\), even before averaging, since \(\sin^4\alpha\le1\).
+
+On the transition pieces the absolute leading excess in (2.4) squared is bounded by a constant independent of their length. Choose their total length small enough that this part contributes at most \((|J|/4)\int_{I_0}\sin\theta\,d\theta\) in absolute value; \(\int_0^\infty e^{-t}\,dt=1\). Fix \(h\) at this choice. The error in (2.4) now tends uniformly to zero, and the weak averaging on the core just proved controls its flat term. Hence for some sufficiently large finite \(N\) the full (2.2) is strictly negative. This proves the endpoint statement for an actual fixed field, not just a relaxed mean.
+
+For this field let \(\Delta=16\pi-E_{(1,0,8)}(u)>0\) and \(Q=\int_{B_1}(u\cdot\operatorname{curl}u)^2<\infty\). With \(0<k_2<\min\{1,\Delta/[2(1+Q)]\}\),
+\[
+ E_{(1,k_2,8)}(u)-E_{(1,k_2,8)}(u_*)=-\Delta+k_2Q<-\Delta/2,\qquad
+ 8(k_2-1)+8=8k_2>0 .
+\]
+Strict energy lowering for the fixed competitor and strict linear stability are both open conditions on the positive triples. The example is not claimed to cover moderate \(k_2\), a prescribed measured material, or every point of the strip.
+
+\section{Scope against the closest identified sources}
+
+\begin{itemize}
+\item Alouges and Ghidaglia~\cite[Sec.~5.3, especially Sec.~5.3.3 and Figs.~7--8]{AG} report numerical decreases including a putative linearly stable case. This is scientific prior for the question, not an exact counterexample: in particular \((10,10,1)\) in §5.3.3 has \(k_1=k_2\) and is in the proven minimizing region. Ball~\cite[Sec.~6]{Ball} flags such examples. The analytic result above does not validate those simulations or use their parameter triples.
+\item Bousquet and Lamy~\cite[Theorems~1.1 and~1.2]{BL} extend the minimizing region to \(k_1\le k_2+\delta\min(k_2,k_3)\), and, for maps continuous off 0, to \(k_1\le k_2+\min(k_2,k_3)/8\). The example above is far outside both guarantees for sufficiently small positive \(k_2\), not a contradiction to either.
+\item Paparini and Virga~\cite[Sec.~3]{PV} use a radius-dependent rigid rotation about a fixed axis in their twisted hedgehog ansatz (within their quartic model and discussed classical limit). The present finite \(N\) map uses a polar-angle oscillation and a separate meridional component with an order-one divergence effect; it is not a radius-only rigid rotation. Nguyen~\cite[Sec.~1, Eqs.~(5)--(6) and Theorem~1.1]{N} treats \(O(2)\)-equivariant zero-homogeneous meridional fields, explicitly distinguishing the larger \(SO(2)\) class. Here the fields depend on radius and their nonzero azimuthal component breaks the reflection part of \(O(2)\).
+\end{itemize}
+
+\begin{thebibliography}{99}
+\bibitem{AG} F.~Alouges and J.-M.~Ghidaglia,
+\emph{Minimizing Oseen--Frank energy for nematic liquid crystals: algorithms and numerical results},
+Ann. Inst. H. Poincar\'e Phys. Th\'eor. \textbf{66} (1997), 411--447.
+\href{https://www.numdam.org/item/AIHPA_1997__66_4_411_0/}{Numdam}.
+\bibitem{Ball} J.~M.~Ball, \emph{Mathematics and liquid crystals},
+Mol. Cryst. Liq. Cryst. \textbf{647} (2017), 1--27.
+\href{https://doi.org/10.1080/15421406.2017.1289425}{doi:10.1080/15421406.2017.1289425}.
+\bibitem{BL} P.~Bousquet and X.~Lamy,
+\emph{On the minimality of the radial singularity in nematic liquid crystals},
+\href{https://arxiv.org/abs/2609.36972v1}{arXiv:2609.36972v1}, 2026.
+\bibitem{CT} R.~Cohen and M.~Taylor, \emph{Weak stability of the map \(x/|x|\) for liquid crystal functionals},
+Comm. Partial Differential Equations \textbf{15} (1990), 675--692.
+\href{https://doi.org/10.1080/03605309908820703}{doi:10.1080/03605309908820703}.
+\bibitem{KO} D.~Kinderlehrer and B.~Ou, \emph{Second variation of liquid crystal energy at \(x/|x|\)},
+Proc. Roy. Soc. London Ser. A \textbf{437} (1992), 475--487.
+\href{https://doi.org/10.1098/rspa.1992.0074}{doi:10.1098/rspa.1992.0074}.
+\bibitem{N} L.~Nguyen, \emph{Zero-homogeneous and \(O(2)\)-equivariant critical points of the
+Oseen--Frank energy with multiple Frank constants},
+\href{https://arxiv.org/abs/2503.22599v1}{arXiv:2503.22599v1}, 2025.
+\bibitem{PV} S.~Paparini and E.~G.~Virga, \emph{Spiraling defect cores in chromonic hedgehogs},
+\href{https://arxiv.org/abs/2301.08323}{arXiv:2301.08323}, 2023.
+\end{thebibliography}
+\end{document}

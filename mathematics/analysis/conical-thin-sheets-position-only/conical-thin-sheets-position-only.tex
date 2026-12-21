@@ -1,0 +1,151 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.03in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{unicode-math}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A logarithmic lower bound for conical thin sheets with position-only boundary data},pdfauthor={Felix Dongting Fei}}
+\newtheorem{theorem}{Theorem}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\title{A logarithmic lower bound for conical thin sheets with position-only boundary data}
+\author{Felix Dongting Fei}
+\date{21 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove the \(h^2\log(1/h)\) energy order for a geometrically
+nonlinear elastic disk prescribed only along a non-great-circle spherical rim.
+The center is free and the boundary slope is not clamped. For the lower bound,
+one smoothing scale with negligible absolute curvature yields a center estimate
+from the prescribed positions; a Gauss-map area argument then gives a
+contradiction.
+\end{abstract}
+
+\section{Exact statement and relation to the originals}
+
+Let \(D=B_1\subset\mathbb R^2\). Let \(\Gamma\in C^2(\mathbb R/(2\pi\mathbb Z);S^2)\) have \(|\Gamma'|=1\) and not be a great circle. Write \(\mathcal I=\{F\in\mathbb R^{3\times2}:F^{T}F=I\}\), and let
+\[
+ E_h(u)=\int_D \big(\operatorname{dist}(Du,\mathcal I)^2+h^2|D^2u|^2\big)\,dx,\qquad
+ \mathcal A_\Gamma=\{u\in W^{2,2}(D;\mathbb R^3):\operatorname{Tr}u(e^{i\theta})=\Gamma(\theta)\}.
+\]
+\begin{theorem}
+There exist \(h_0,c,C>0\), with \(c,C\) depending on \(\Gamma\), such that
+\[
+ c h^2\log(1/h)\leq \inf_{u\in\mathcal A_\Gamma} E_h(u)
+ \leq \|\Gamma''+\Gamma\|_{L^2(0,2\pi)}^2 h^2\log(1/h)+C h^2
+ \qquad (0<h<h_0).
+\]
+The same order and the same displayed upper coefficient hold with membrane integrand \(|(Du)^TDu-I|^2\), the literal BKN integrand: for singular values \(s_1,s_2\ge0\) one has \(\sum_i(s_i-1)^2\le\sum_i(s_i^2-1)^2\). No exact lower prefactor, 3D plate statement, Föppl--von Kármán statement, convergence of general low-energy minimizers, or hollow-cylinder/free-contact problem is claimed. There is no condition on \(u(0)\) or on \(\operatorname{Tr}Du\).
+\end{theorem}
+
+Brandman, Kohn and Nguyen~\cite[Sec.~1.1]{BKN} proposed this order without the center constraint. Theorem 1 includes \(|u(0)|\le Ch|\log_2 h|^\alpha\) with \(\alpha<1/2\); Remark 2 explains why elementary radial length constraints cannot normally get a small center displacement from a spherical trace confined to a halfspace (and notes the different e-cone geometry). Müller and Olbermann~\cite{MO} give the sharper pinned-center law.
+
+Conti and Dondl~\cite[Eq.~(1.2) and Theorem~2.1]{CD} explicitly leaves position-only data open in the paragraph after the developability discussion in its introduction (PDF p. 3). It proves the clamped result \(u=u_c,\ Du=Du_c\) on the boundary, and has a different lobe-propagation proof. We invoke only its general analytic estimates: §4.1 and Lemma 4.1(ii)--(iii), Theorem 4.5, and Lemma 4.6, applied to a nonconical Sobolev extension. There is no invocation of its clamped lower bound, no normal trace data, and no lobe/normal-loop propagation assumption.
+
+\section{Strict open hemisphere for every admitted rim}
+
+Set \(a=\Gamma(0),\, b=\Gamma(\pi)\). If \(a=-b\), both half-curves of length \(\pi\) are minimizing great semicircles. Their \(C^1\) tangential matching forces the second to be the continuation of the first, and \(\Gamma\) is a great circle, contrary to the hypothesis. Thus \(a+b\ne0\). For \(0<t<\pi\), spherical distances to \(a,b\) are bounded above by \(t,\pi-t\), respectively. Taking cosines gives \(\Gamma(t)\cdot(a+b)\ge\cos t+\cos(\pi-t)=0\). Equality forces both paths to attain their spherical distances. Each has length less than \(\pi\), and their \(C^1\) joining makes the full first half one length-\(\pi\) great semicircle, which would again give \(a=-b\). Apply the same argument to the other half with reversed endpoints. At the endpoints the scalar product is \(1+a\cdot b>0\). Compactness and continuity now give an open spherical cap \(\mathcal C\) of positive spherical area and a constant \(d>0\) with \(e\cdot\Gamma(\theta)\ge d\) for all \(e\in\mathcal C,\theta\in\mathbb R\). This elementary argument gives the strict form of the hemisphere observation in BKN Remark 2.
+
+\section{One interior smoothing scale with negligible total absolute curvature}
+
+Suppose the claimed lower order fails. Then for a sequence \(h\downarrow0\) and \(u=u_h\in\mathcal A_\Gamma\), with \(L=\log(1/h)\), \(d_h=\operatorname{dist}(Du,\mathcal I)\), and \(B=\|D^2u\|_{L^2(D)}^2\), we have
+\[
+  B=o(L),\qquad \|d_h\|_{L^2(D)}^2=o(h^2L). \tag{1}
+\]
+All limits below are along this sequence. The matrix distance is 1-Lipschitz, so \(d_h\in W^{1,2}\) with \(\|\nabla d_h\|_2\le\|D^2u\|_2\), and the disk Gagliardo--Nirenberg inequality gives
+\(\|d_h\|_4^2\le C\|d_h\|_2(\|\nabla d_h\|_2+\|d_h\|_2)=o(h L)\).
+Since \(|Du|\le\sqrt2+d_h\), the prescribed trace and Poincaré bound \(\|u\|_{W^{1,4}(D)}\), hence also its \(C^{0,1/2}(\overline D)\) norm, uniformly.
+
+For the global analytic lemmas we use a compactly supported \(W^{2,2}(\mathbb R^2)\) extension \(U=u\) on \(D\). In a fixed outer collar \(r=1+t\), multiply \(3u((1-t)e^{i\theta})-2u((1-2t)e^{i\theta})\) by a smooth cutoff in \(t\) that is 1 near zero and vanishes before \(t=1/4\). The value and first derivative traces coincide at the interface: \(3-2=1\) tangentially and \(-3+4=1\) radially. The two smooth collar diffeomorphisms have bounded derivatives, bounded inverse Jacobians and ranges \(r\ge1/2\); differentiating their compositions twice and using the trace gluing property gives \(\|D^2U\|_2^2\le C(1+B)\). The exterior extension need not be a cone or isometric. In fact \(|DU|\le C(1+\widetilde d_h)\) globally, where \(\widetilde d_h=d_h\) on \(D\), is the sum of the two reflected \(d_h\)'s on the collar, and is zero elsewhere; this follows by differentiating once and using the uniform bound on \(|u|\) for the cutoff term. Hence \(\|\widetilde d_h\|_{L^2(\mathbb R^2)}^2\le C\|d_h\|_2^2\).
+
+Use the Conti--Dondl cumulative kernels \(P_mf=\Omega_m*f\) with \(\varepsilon_m=2^{-m}\), \(\Omega_m\ge0\), \(\int\Omega_m=1\) and \(\operatorname{supp}\Omega_m\subset B_{\varepsilon_m/2}\). For \(k=0,1,2\), \(\|D^k\Omega_m\|_\infty\le C\varepsilon_m^{-2-k}\) and \(\|D^k\Omega_m\|_2\le C\varepsilon_m^{-1-k}\) (differentiate the first dyadic factor, then convolve with the probability tail). Put \(V_m(x)=\mathrm{Var}_{B_{\varepsilon_m/2}(x)}(DU)\), with normalized Lebesgue measure; \(C_m=P_m(DU^TDU)-(DP_mU)^TDP_mU\); and \(Q_m(f)=\det D^2(P_m f)-P_m(\det D^2 f)\) for scalar \(f\).
+\begin{itemize}
+\item Theorem 4.5 gives \(\sum_{m\in\mathbb Z}\|Q_m(f)\|_{L^1}\le C\|D^2f\|_{L^2}^2\).
+\item For every \(m\) with \(\varepsilon_m\ge h^{1/5}\), the global ball means of \(|DU|^2\) at that scale are bounded by \(C(1+\varepsilon_m^{-2}\|\widetilde d_h\|_2^2)\le C\) from (1). Thus Lemma 4.6 applies with \(m_*\) the largest such integer, giving \(V_m\le C\) and \(\sum_{m\le m_*}\varepsilon_m^{-2}\|V_m\|_2^2\le C\|D^2U\|_2^2\).
+\item By Lemma 4.1(ii)--(iii) pointwise \(|C_m|\le C V_m\), \(|DC_m|\le C\varepsilon_m^{-1}V_m\).
+\end{itemize}
+
+There are a positive constant times \(L\) integers with \(h^{1/5}\le\varepsilon_m\le h^{1/10}\). Apply the two summation estimates and choose one such \(m=m(h)\) with
+\[
+ \sum_{\alpha=1}^3\|Q_m(U^\alpha)\|_1 + \varepsilon_m^{-2}\|V_m\|_2^2=o(1). \tag{2}
+\]
+Write \(\varepsilon=\varepsilon_m\), \(v=P_mU\), and \(g=(Dv)^TDv\) (here \(g\) is the induced metric, not the rim). The global gradient bound \(\|DC_m\|_\infty\le C/\varepsilon\) follows from \(V_m\le C\). Consequently \(\|C_m\|_\infty^4\le C\varepsilon^{-2}\|C_m\|_2^2=o(1)\): if \(|C_m(x)|=a>0\) then it stays at least \(a/2\) on a ball of radius \(a\varepsilon/(2C)\), and one may take a supremum over \(x\). Also \(\|DC_m\|_2\le C\varepsilon^{-1}\|V_m\|_2=o(1)\).
+
+Let \(\eta=h^{1/20}\) and \(D^+=B_{1-\eta/2}\). The smoothing kernel around any point of \(D^+\) is supported strictly in \(D\) for small \(h\). Define \(G=(Du)^TDu-I\) in \(D\), and split its zero extension by \(G_1=G\,1_{\{d_h\le1\}}\) and \(G_2=G\,1_{\{d_h>1\}}\) inside \(D\). The algebraic inequalities \(|G|\le C(d_h+d_h^2)\) give \(\|G_1\|_2\le C\|d_h\|_2\), \(\|G_2\|_1\le C\|d_h\|_2^2\). Thus for \(k=0,1,2\),
+\[
+ \|D^k P_m(G_1+G_2)\|_\infty
+ \le C(\varepsilon^{-1-k}\|d_h\|_2+\varepsilon^{-2-k}\|d_h\|_2^2)=o(1). \tag{3}
+\]
+In the worst case \(k=2,\varepsilon\ge h^{1/5}\), the powers of \(h\) after (1) are \(2/5\) and \(6/5\), up to factors at most logarithmic. On \(D^+\), \(g-I=P_m(G_1+G_2)-C_m\); (2)--(3) give \(\|g-I\|_\infty+\|Dg\|_2=o(1)\) there. In particular \(v\) is a smooth immersion in a neighbourhood of any smaller closed disk, with uniformly bounded \(Dv\). The map \(v\) is also uniformly bounded on \(D^+\) by interior convolution and the bound on \(u\).
+
+Let \(\mathcal D(z)=\sum_{\alpha=1}^3\det D^2z^\alpha\). The distributional identity on \(D\)
+\[
+ \mathcal D(u)=-\tfrac12\operatorname{curl}\operatorname{curl}\big((Du)^TDu-I\big)
+\]
+follows by ordinary differentiation for smooth \(u\) and \(W^{2,2}\) strong local approximation. On \(D^+\) the same convolution on the right can use the zero extension \(G_1+G_2\), since the translating kernel test is compactly supported in \(D\); the extension \(U\) need not satisfy the same metric formula with this zero extension elsewhere. Hence \(\|P_m\mathcal D(U)\|_{L^\infty(D^+)}=o(1)\) by (3), and \(\|\mathcal D(v)\|_{L^1(D^+)}=o(1)\) by (2).
+
+To see that the Gaussian curvature \(K\) of this actual immersed metric obeys \(\int_{D^+}|K|\,dV_g=o(1)\), decompose \(v_{ij}=T_{ij}+\mathrm{II}_{ij}N\), where \(N\) is the smooth oriented unit normal and \(T_{ij}=Dv\,(\Gamma^k_{ij})_k\) is the tangent part. Here \(\Gamma^k_{ij}\) are the Christoffel symbols of \(g\). Uniform ellipticity gives \(|T|\le C|Dg|\). Then
+\[
+ \mathcal D(v)=v_{11}\cdot v_{22}-|v_{12}|^2
+ =\det\mathrm{II}+T_{11}\cdot T_{22}-|T_{12}|^2,\qquad
+ K=\det\mathrm{II}/\det g.
+\]
+Thus the asserted curvature estimate follows. In particular, no use of spherical area degree is being made before a true nondegenerate immersion has been obtained.
+
+\section{A position-only identity forces the smoothed center toward the sphere's center}
+
+Choose a radius \(R=R_h\in[1-2\eta,1-\eta]\) with
+\[
+ \int_0^{2\pi}|Dv(Re^{i\theta})-\operatorname{Tr}Du(e^{i\theta})|^2\,d\theta=o(1). \tag{4}
+\]
+To justify the choice, first \(\|Dv-DU\|_{L^2(\mathbb R^2)}\le C\varepsilon\|D^2U\|_2\) by translations. Coarea on the indicated collar therefore provides an a.e. radius with squared error \(C\varepsilon^2(1+B)/\eta=o(1)\) between \(Dv\) and \(Du\) on the circle. For a.e. radius in this interval the further squared error between \(Du(Re^{i\theta})\) and its trace is at most \(C\eta B=o(1)\): use the \(W^{1,2}\) radial slices of \(Du\) from \(R\) to 1, Cauchy--Schwarz and \(r\ge1/2\). The tangential component of \(\operatorname{Tr}Du\) is \(\Gamma'\), by differentiation of the Sobolev trace. Also \(v(Re^{i\theta})\to\Gamma(\theta)\) uniformly, by the uniform \(C^{0,1/2}\) bound on \(u\) and the radius of the convolution support. Therefore for \(F=|v|^2/2\), the Euclidean unit-tangential derivative on \(\partial B_R\) has \(L^2\) norm \(o(1)\): \(\partial_\tau F=v\cdot Dv\,e_\theta\), and \(\Gamma\cdot\Gamma'=0\). This does not estimate or prescribe the normal derivative of \(u\).
+
+On \(B_R\) use its smooth metric \(g\), set \(w=\nabla_g F\), \(p=v\cdot N\), and take \(\phi=R^2-|x|^2\). Differentiation, with tangent terms canceled by the connection, gives \(\nabla_g^2 F=g+p\,\mathrm{II}\). For a covariant matrix \(A\) write \(\det_g A=\det(g^{-1}A)\), so
+\[
+ p^2 K=\det_g(\nabla_g^2F-g)=\det_g(\nabla_g^2 F)-\Delta_g F+1. \tag{5}
+\]
+Let \(Y=w\otimes w-|w|_g^2g^{-1}\) (contravariant). Its divergence is \((\Delta_gF)w-\nabla_w w\). The covariant derivative commutation for the gradient, or the pointwise Bochner formula, gives
+\[
+ \operatorname{div}_g\operatorname{div}_gY=
+ (\Delta_gF)^2-|\nabla_g^2F|_g^2-\operatorname{Ric}_g(w,w)
+ =2\det_g(\nabla_g^2F)-K|w|_g^2. \tag{6}
+\]
+Multiplying (5) and (6) by \(\phi\) and integrating by parts, first using \(\phi=0\) on \(\partial B_R\), yields the exact identity, with \(\nu\) the metric unit outward conormal vector and \(\nu^\flat\) its dual covector,
+\[
+ \begin{aligned}
+ \int_{B_R}\phi K(p^2-\tfrac12|w|_g^2)dV_g
+ ={}&\tfrac12\int_{B_R}(\nabla_g^2\phi):Y\,dV_g
+ -\tfrac12\int_{\partial B_R}Y(\nu^\flat,d\phi)\,dS_g \\
+ &+\int_{B_R} d\phi(w)\,dV_g+\int_{B_R}\phi\,dV_g .
+ \end{aligned} \tag{7}
+\]
+On the boundary \(d\phi=(\partial_\nu\phi)\nu^\flat\), because the restriction of \(\phi\) is constant. It follows exactly that \(Y(\nu^\flat,d\phi)=-(\partial_\nu\phi)|w_{\mathrm{tan}}|_g^2\). Metric norms and length are uniformly comparable, \(\partial_\nu\phi\) is bounded, and the last tangential norm is \(o(1)\) in \(L^2\) by (4). The boundary integral in (7) is thus \(o(1)\). This step is why the identity requires position data but not a gradient trace.
+
+The left side in (7) is \(o(1)\) by the absolute curvature estimate and uniform bounds on \(v,Dv,g^{-1}\). For the bulk terms on the right, replace \(g\) by \(I\): the resulting error is \(o(1)\) because \(\|g-I\|_\infty=o(1)\), \(DF\) is uniformly bounded, and \(\nabla_g^2\phi-D^2\phi\) is bounded in \(L^1\) by \(C\|Dg\|_{L^2}=o(1)\). Since \(D^2\phi=-2I\) and \(\int_{B_R}(R^2-|x|^2)\,dx=\int_{B_R}|x|^2\,dx\), the remaining Euclidean expression is \(\int_{B_R}|DF-x|^2\,dx\). So \(\|D(F-|x|^2/2)\|_{L^2(B_R)}\to0\). On \(\partial B_R\), \(F-|x|^2/2\to0\) uniformly by the position trace and \(R\to1\). Trace Poincaré (constant uniform for \(1/2\le R\le1\)) now gives \(F-|x|^2/2\to0\) in \(L^2(B_R)\). Uniform Lipschitz bounds on this quantity over \(B_{1/2}\) give pointwise convergence at 0, hence \(|v(0)|\to0\).
+
+\section{Height minima contradict negligible absolute curvature; upper bound}
+
+By §2, all \(e\in\mathcal C\) satisfy \(e\cdot v\ge d/2\) on \(\partial B_R\) once \(h\) is small, by uniform boundary convergence. But \(e\cdot v(0)\le |v(0)|=o(1)\), so \(e\cdot v\) has an interior minimum. At that point \(Dv^T e=0\) and the immersion gives \(e=N\) or \(e=-N\). Thus \(\mathcal C\subset N(B_R)\cup[-N(B_R)]\). The area formula for the smooth Gauss map, with absolute Jacobian \(|K|\) in \(g\)-volume, implies the contradiction
+\[
+ 0<\mathcal H^2(\mathcal C)
+ \le 2\mathcal H^2(N(B_R))\le 2\int_{B_R}|K|\,dV_g=o(1).
+\]
+No injectivity of \(v\) or \(N\) is required; orientation signs are both kept. This rules out (1), and hence gives a strictly positive lower constant in the stated order. In fact the same lower bound is equivalent, up to constants, to \(\|D^2u\|_2^2\ge c\log(1/M)-C\) for \(M=\|\operatorname{dist}(Du,\mathcal I)\|_2>0\), by testing \(h=M\) for small \(M\); \(M=0\) is impossible by letting \(h\downarrow0\). The logarithmic energy order, not this equivalent restatement, is the original target.
+
+For the upper bound use \(v_h(r,\theta)=\chi(r/h) r\Gamma(\theta)\), with a smooth cutoff zero for \(r/h\le1\) and one for \(r/h\ge2\). On \(r\ge2h\) it is isometric and \(|D^2v_h|^2=|\Gamma''+\Gamma|^2/r^2\). In the remaining disk the membrane integral is \(O(h^2)\) and \(h^2\int|D^2v_h|^2=O(h^2)\) by scaling the cutoff on a fixed annulus and using zero inside. The same upper calculation works for the BKN squared metric integrand. This completes the proof.
+
+\begin{thebibliography}{99}
+\bibitem{BKN} J.~Brandman, R.~V.~Kohn and H.-M.~Nguyen,
+\emph{Energy scaling laws for conically constrained thin elastic sheets},
+J. Elasticity \textbf{113} (2013), 251--264.
+\href{https://doi.org/10.1007/s10659-012-9420-3}{doi:10.1007/s10659-012-9420-3}.
+\bibitem{CD} S.~Conti and P.~Dondl,
+\emph{A logarithmic lower bound for clamped conical sheets},
+\href{https://arxiv.org/abs/2612.00263v1}{arXiv:2612.00263v1}, 2026.
+\bibitem{MO} S.~Müller and H.~Olbermann,
+\emph{Conical singularities in thin elastic sheets},
+\href{https://arxiv.org/abs/1208.4298v2}{arXiv:1208.4298v2}.
+\end{thebibliography}
+\end{document}

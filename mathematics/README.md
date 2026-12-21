@@ -8,6 +8,7 @@
 
 ## Probability and stochastic analysis
 
+- [Joint Gaussian fluctuations on the positive axis of planar internal DLA](probability/idla-planar-positive-axis/) · December 21, 2026
 - [Strict persistence comparisons for integrated fractional Brownian motion](probability/integrated-fbm-strict-persistence/) · December 20, 2026
 - [The exact Hausdorff gauge of critical fractional Brownian ranges](probability/critical-fbm-exact-hausdorff-gauge/) · December 20, 2026
 - [Escape and finite-range laws for all push orders on the Bethe lattice](probability/klinger-pushy-bethe/) · December 20, 2026
@@ -58,6 +59,8 @@
 - [The sharp norm of the Euclidean Hodge reflection](analysis/iwaniec-martin-all-form-sharp-norm/) · December 21, 2026
 - [Lifting a Prescribed One-Particle Density through an Arbitrary Fermionic Wave Function](analysis/lieb-density-openness/) · December 21, 2026
 - [The Free-Plate Isoperimetric Inequality at Every Admissible Poisson Ratio](analysis/chasman-free-plate-isoperimetric/) · December 21, 2026
+- [Strict linear stability without minimality for the Oseen–Frank radial hedgehog](analysis/oseen-frank-radial-hedgehog/) · December 21, 2026
+- [A logarithmic lower bound for conical thin sheets with position-only boundary data](analysis/conical-thin-sheets-position-only/) · December 21, 2026
 - [Nonexistence for the Born–Infeld equation with two point charges and a bounded background](partial-differential-equations/born-infeld-bounded-background/) · December 20, 2026
 - [A Minkowski-measurable Jordan drum with no second Weyl coefficient](analysis/minkowski-measurable-jordan-drum-no-second-weyl-coefficient/) · December 17, 2026
 - [Circumradius and Dirichlet eigenfunctions for the largest-Hessian operator](analysis/truncated-laplacian-circumradius-dirichlet/) · December 17, 2026

@@ -1,0 +1,294 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.03in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{unicode-math}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Joint Gaussian fluctuations on the positive axis of planar internal DLA},pdfauthor={Felix Dongting Fei}}
+\newtheorem{theorem}{Theorem}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\title{Joint Gaussian fluctuations on the positive axis of planar internal DLA}
+\author{Felix Dongting Fei}
+\date{21 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the nearest-neighbor internal DLA cluster on the square lattice after
+\(\lfloor\pi r^2\rfloor\) explorers, consider the first vacancy and last
+occupied site on the positive coordinate axis. Both centered at \(r\)
+and divided by \(\sqrt{\log r}\), the coordinates converge jointly to
+\((G,G)\), where \(G\) is centered Gaussian of variance \(1/(2\pi)\).
+The convergence also holds in every fixed absolute moment, giving the
+sharp leading variance on this ray.
+\end{abstract}
+
+\section{Result and source scope}
+
+Let \(A_n\) be the occupied set made by \(n\) independent simple random walks from the origin of \(\mathbb Z^2\), each stopped at the first unoccupied lattice vertex. Set \(n=\lfloor\pi r^2\rfloor\), \(s=\sqrt{\log r}\), and
+\[
+ J_r=\min\{j\ge1:(j,0)\notin A_n\},\qquad R_r=\max\big(\{j\ge1:(j,0)\in A_n\}\cup\{0\}\big).
+\]
+\begin{theorem}
+The following joint convergence holds:
+\[
+ \left(\frac{J_r-r}{s},\frac{R_r-r}{s}\right)\ \Rightarrow\ (G,G),\qquad
+ G\sim N\left(0,\frac1{2\pi}\right).
+ \tag{1}
+\]
+Absolute moments of every fixed finite order, and in particular means and covariances of the normalized pair, converge to the corresponding moments; consequently each of the variables \(r-J_r\) and \(R_r-r\) has variance asymptotic to \((2\pi)^{-1}\log r\). Moreover \((R_r-J_r)/s\to0\) in probability.
+\end{theorem}
+
+This proves the planar positive-axis part of the fixed-direction standard-deviation question of Jerison, Levine and Sheffield (JLS)~\cite[Sec.~3]{JLS}, with the Gaussian limit and common displacement in addition to the order. Their Theorem 1 controls worst-direction deviations by \(O(\log r)\), their §3 explicitly names the above two ray variables, and identifies the loss in their Lemma 8(c). Asselah and Gaudillière~\cite[Prop.~1.6 and Sec.~5]{AG} gives a tail bound for one specified vacant site, not the first hole/last occupied point or matching pointwise CLT; their §2 uses paused explorers and gives a related far-return estimate in (2.10). JLS~\cite[Theorems~1.2--1.3]{JLSGFF} gives test-function GFF limits and explicitly distinguishes pointwise fluctuations; the later Bou-Rabee, Silvestri and Yadin~\cite[Theorem~1.9]{BRSY} concerns test functions on cylinders. We use the classical abelian stack mechanism of Diaconis and Fulton~\cite{DF}; our delay is on the actual JLS metric-grid boundary, which can cut edges.
+
+The main proof below is self-contained given the listed classical shape, thin-tentacle and probe inputs. The new step is the self-consistent \emph{random} filled radius passed to the ordinary-cluster outer argument, not a claim that a vacant probe and a frozen pole are interchangeable.
+
+\section{Probe, two deterministic bounds, and common early field}
+
+Write \(B_t=\{z:|z|<t\}\), \(D_t=B_t\cap\mathbb Z^2\), and let \(\mathcal G\) be the square metric grid. For a nonzero lattice pole \(\zeta\), put \(\rho=|\zeta|\). Use \(H_\zeta,\Omega_\zeta\) of JLS §§2.4--2.5, in their exact normalization: reflecting to the first octant, take \(v_1=1,v_2=1+i\) and nonnegative \(\alpha_i\) with \(\sum_i\alpha_i v_i=\zeta/\rho\). For \(a\) the potential kernel, \(\Delta a=\delta_0\) for \(\Delta=P-I\) with simple-walk transition \(P\),
+\[
+\begin{split}
+ H_\zeta(z)&=\frac{\pi}{2}\sum_i\alpha_i[a(z-\zeta-v_i)-a(z-\zeta)],\\
+ E_\zeta(z)&=\sum_i\alpha_i[\log|z-\zeta-v_i|-\log|z-\zeta|],\\
+ F_\zeta(z)&=\operatorname{Re}\frac{\zeta/\rho}{\zeta-z}
+ =\frac1{2\rho}+\frac{\rho^2-|z|^2}{2\rho|\zeta-z|^2}.
+\end{split}\tag{2}
+\]
+Use the linear interpolation of \(H_\zeta\) along grid edges. Put \(b_\zeta=1/(2\rho)\), \(h_\zeta=H_\zeta-H_\zeta(0)\), and \(g_\zeta=H_\zeta-b_\zeta\). The domain is the component of 0 in \(\{z\in\mathcal G\setminus\{\zeta\}:H_\zeta(z)>b_\zeta\}\). JLS Lemmas 7 and 8(a) give a uniform \(C_2\) with
+\[
+ B_{\rho-C_2}\cap\mathcal G\ \subset\ \Omega_\zeta\ \subset\ B_{\rho+C_2}\cap\mathcal G .
+ \tag{3}
+\]
+Here \(H_\zeta\) is grid-harmonic inside, \(g_\zeta\ge0\) there, \(H_\zeta(\zeta)\in[1,2]\), and the other boundary values are all \(b_\zeta\). Also \(H_\zeta-F_\zeta=O(|z-\zeta|^{-2})\) away from the pole, and \(H_\zeta(0)=\rho^{-1}+O(\rho^{-2})\).
+
+First, the improved deterministic disk mean is
+\[
+ \sup_{0<t\le\rho}\left|\sum_{D_t}h_\zeta(z)\right|
+ +\left|\sum_{\Omega_\zeta\cap\mathbb Z^2}h_\zeta(z)\right|\le C .
+ \tag{4}
+\]
+Indeed Kozma and Schreiber~\cite[Eq.~(4)]{KS} gives
+\(a(w)= (2/\pi)\log|w|+c-\operatorname{Re}(w^4)/(6\pi|w|^6)+O(|w|^{-4})\).
+The degree \(-2\) term is smooth off zero, so differencing by bounded \(v_i\) leaves \(H_\zeta-E_\zeta=O((1+|z-\zeta|)^{-3})\) away from a fixed pole neighborhood. Summed over all far lattice sites it is bounded absolutely. Integrating \(E_\zeta\) over the unit cells centered at these sites agrees with summing the center values up to a further \(O(1)\), since the midpoint errors, by the Hessian of the shifted log difference, are \(O(|z-\zeta|^{-3})\). The finitely many near lattice values and shifted log integrals on their cells cost \(O(1)\). The cell union and the disk differ in a fixed-width radial strip. The integral of \(|F_\zeta|\) in that strip is bounded: for the radial coordinate \(u\ne\rho\),
+\(\int_0^{2\pi}|\rho^2-u^2|/|\rho-u e^{i\theta}|^2\,d\theta=2\pi\), and \(u\le\rho+O(1)\). For the difference \(E_\zeta-F_\zeta=O(|z-\zeta|^{-2})\) away from the fixed near ball, the strip's area inside \(B(\zeta,d)\) is \(O(d)\) for \(1\le d\le\rho/2\): in coordinates parallel and perpendicular to \(\zeta\), the radial derivative in the parallel coordinate is bounded below in that cap, and the perpendicular length is \(\le2d\). Dyadic summation and the total strip area \(O(\rho+1)\) cover the far side. Near the pole use the shifted log integrability. The disk integral of \(E_\zeta\) is \(\pi t^2 E_\zeta(0)\) by harmonicity, also for \(t=\rho\) by integrability. Finally \(|\#D_t-\pi t^2|\le C(t+1)\) by unit cells, \(H_\zeta(0)-E_\zeta(0)=O(\rho^{-3})\), and the difference of the lattice disk and \(\Omega_\zeta\) is in a fixed-width radial strip by (3). The absolute sum of \(H_\zeta\) on any subset of that strip costs \(O(1)\) by the same cells and strip bound; subtracting \(H_\zeta(0)\) there costs \(O(1)\) too. This proves (4). The same cell argument gives the following count, used also for wider strips: the number of sites of a radial strip of width \(d_0\ge1\) at radius of order \(r\), inside \(B(\zeta,u)\) with \(|\zeta|=r+O(\log r)\), is at most \(C(d_0+1)(u+1)\) for \(1\le u\le\rho/2\). For \(u>\rho/2\) a whole strip of width \(d_0=O(\log r)\) has at most \(Cr(d_0+1)\) sites.
+
+Fix constants \(A,B>0\), allowed to be large but independent of \(r\), and work with a corridor of lattice sites
+\[
+ {\cal C}=\{\zeta:\ \zeta_1>0,\quad ||\zeta|-r|\le B\log r,\quad
+                  |\zeta_2|\le B W s\},\qquad W=(\log r)^8.
+ \tag{5}
+\]
+Its cardinality is \(O_B((\log r)^{10})\), by counting the possible first coordinates at fixed second coordinate in the annulus. It is contained in the \(O_B((\log r)^9)\)-neighborhood of the reference pole \(\eta=(\lfloor r\rfloor,0)\). Let \(L=(\log r)^{30}\), \(n_0=\lfloor\pi(r-L)^2\rfloor\). For all the ordinary probes up to \(n_0\), use the common cap stop at the first settlement outside \(D_{r-L/2}\), including that settlement, or \(n_0\). Let \(Z_r\) be the resulting sum of \(h_\eta\). The capped probes are discrete-time martingales: explore one walk up to its settlement, and apply bounded optional stopping to \(H_\zeta\) on the previously occupied domain and its exits, within one lattice step of the cap. This keeps every singularity outside, and every increment is \(O(1/L)\). The cap is not reached with probability \(1-O(r^{-\gamma})\) for any chosen \(\gamma\), by JLS Theorem 1 at \(n_0\) with a sufficiently large \(A\).
+
+For the reference probe, write \(f=F_\eta-F_\eta(0)\), \(\rho_\eta=|\eta|\). The actual diagonal sum of squared increments is bounded by \(C\log r\) on every stopped path, and divided by \(\log r\) converges in probability to \(\pi/2\). To see this, sum \(h_\eta^2\) on the distinct settled vertices; the upper bound is the sum in the cap disk plus one lattice step. On the log-shape event the realized sum is squeezed between the disk sums at \(t=r-L\pm A\log r\). For each of these disks and the cap radius, the lattice sum differs from the continuous integral of \(f^2\) by \(O(1/L)\): the finite difference estimate in (2) shows \(|h-f|\le C|z-\eta|^{-2}\), \(|h|+|f|\le C|z-\eta|^{-1}\), and \(|\nabla f^2|\le C|z-\eta|^{-3}\). Their product errors and cell errors sum to \(O(1/L)\) away from the pole, as does the last unit strip by the derivative of the formula below. Angular Fourier orthogonality gives
+\[
+ \int_{B_t}f(z)^2\,dz=\frac{\pi}{2}\left(-\log(1-t^2/\rho_\eta^2)-t^2/\rho_\eta^2\right).
+ \tag{6}
+\]
+In fact the nonconstant Fourier terms of \(F_\eta\) at radius \(u\) are \(\rho_\eta^{-1}(u/\rho_\eta)^k\cos(k(\theta-\arg\eta))\), and (6) follows by integrating the squares. Since \(\log L=o(\log r)\) this proves the asserted variation convergence. If \(X_j\) are increments divided by \(s\), the complex product \(\prod_j(1+i\theta X_j)\) is a mean-one martingale, uniformly bounded in modulus by \(\exp(\theta^2\sum X_j^2/2)\). Expansion of its logarithm gives \(i\theta\sum X_j+\theta^2\sum X_j^2/2+o(1)\) with deterministic \(o(1)\), from the vanishing maximal increment and bounded sum of squares. Bounded convergence in probability of the quadratic term identifies the characteristic function and gives
+\[
+                         Z_r/s\Rightarrow N(0,\pi/2).
+ \tag{7}
+\]
+For later use, all \(1\le u\le C_0\log r\), for any fixed \(C_0\), satisfy
+\[
+                    {\mathbb P}(|Z_r|>u)\le 2\exp(-c\,u^2/\log r).
+ \tag{8}
+\]
+For real martingale increments \(d_j\), use \(e^{\lambda d_j-\lambda^2 d_j^2}\le 1+\lambda d_j\) for \(|\lambda d_j|\le1/2\). The resulting exponential supermartingale, the deterministic \(C\log r\) realized variation, and \(\lambda=u/(2C\log r)\) give (8), including the negative tail.
+
+For any \(\zeta\) in (5) the difference between its capped early probe and \(Z_r\) is itself a martingale with second moment at most \(C(1+|\zeta-\eta|)^2/L^2\). Indeed the centered probe difference at \(z\) in the capped disk plus one step is \(O((1+|\zeta-\eta|)/|z-\eta|^2)\) by subtracting the rational functions in (2) and allowing the discrete \(O(|z-\eta|^{-2})\) errors; also \(|z-\eta|\ge L/3\). The centered origin subtraction satisfies the same estimate because \(|z-\eta|\le2r\). Sum the squared increment bound on distinct sites and apply the martingale isometry. Summing over the corridor, then Chebyshev, gives for every fixed \(\epsilon>0\) an \(O_{\epsilon,B}((\log r)^{-20})\) exceptional probability for a difference exceeding \(\epsilon s\).
+
+\section{Same actual cluster for every delayed metric-grid experiment}
+
+A coupling is needed not only for one marginal law but also so that all pole probes, the final thick-point test, and the common early martingale use the same actual \(A_n\). At each lattice vertex independently put a stack of independent full Brownian grid segments, each run from that vertex until the first distinct adjacent lattice vertex. These are exactly the segments defining JLS grid Brownian motion in §2.5. Endpoints are independent, uniform neighbors, and each unused segment has the Brownian grid law when selected based on what has already been exposed. Thus the usual sequential settling algorithm on the endpoints yields ordinary IDLA.
+
+For each fixed pole \(\zeta\), expose \(n\) explorers with these stacks, stopping at a previously unoccupied lattice vertex \textbf{inside} \(\Omega_\zeta\) (which then settles), or at the first exit from \(\Omega_\zeta\) (which goes into a boundary list of paused explorers and does not occupy a lattice site). At simultaneous exit and lattice landing, classify as boundary. This is the exact law of JLS §2.5, including repetitions of a boundary point. If an exit happens within an edge, keep the unused residue of the current consumed segment unseen and attached to that token. At exit at a lattice vertex, the current segment is complete. After launching all \(n\), restart these tokens in listed order, continuing any interrupted segment by its reserved residue, and then using the next unused segments at visited occupied sites until settling at the first vacant lattice site anywhere. In particular a restart already at a vacant lattice vertex settles there. A departure vertex whose segment was suspended was occupied, remains occupied, and if the residual trajectory returns there before hitting an adjacent vertex it does not settle there. Conditional on the killed history, the residue has the grid Brownian law from the pause point up to the stipulated neighbor exit by the strong Markov property, and other unexposed stack segments retain their independent laws. This follows by sequential exposure: only prefixes, never unseen endpoints of paused pieces, are revealed. It also holds for later post-killing exposures conditional on all earlier restarted paths.
+
+Pathwise the ordinary and the paused-then-fully-restarted procedures have exactly the same final occupied set. Here is the lattice account of steps that pause on an edge. View the full stacks as sampled in advance, even though the procedure may not reveal them. When a lattice departure from an occupied vertex occurs for the active explorer, account for a lattice toppling with that segment's preassigned endpoint, even if its arrival has not been revealed. An in-transit token is then held out of the active configuration at that possibly still unexposed lattice endpoint until resumed. The true lattice toppling configuration with \(n\) starting at 0 equals the actual active/settled lattice configuration plus the chips not yet activated at 0 and the held-in-transit or paused chips at their accounted lattice endpoints. Thus a departure of an active chip from an occupied site is a legal lattice toppling (at least two chips there), even if one ignores unknown inactive tokens. After all restarts there are no held or unactivated chips, so the finite toppling sequence ends stable. Finiteness holds almost surely since each resumed grid walk leaves its finite occupied set almost surely. Two finite legal sequences that end stable agree in numbers of topplings at each site: in a first departure where one were to exceed the other's final toppling count, all incoming contributions at this site so far are bounded by those in the other's final state, while outgoing counts are equal immediately before the proposed excess departure. That site would have at most one chip. Applying this comparison in both directions proves the claim. Everything here is per fixed pole; we can run all the hypothetical experiments on the very same full stacks, and never need their conditional independence across poles.
+
+Denote the interior set after just the \(n\) initial launches by \(\mathcal B_\zeta\); it is a subset of \(A_n\), and if the killed process stopped at \(\zeta\) even once then \(\zeta\in A_n\) (by eventual resumption of a token at that lattice site). The same conclusions hold at any fixed prefix \(n'\), restarting at \(n'\) to compare with the ordinary \(A_{n'}\). More concretely, if \(A_{n'}\) is contained in a disk which, with a one-neighbor buffer, lies in \(\Omega_\zeta\), the first \(n'\) explorers in the killed and ordinary constructions are identical. This follows inductively since the grid segments traversed during the ordinary construction run only at sites in \(A_{n'}\) and within their unit stars. No exit can then be created by an intermediate partial edge.
+
+\section{Uniform local filling from the common field}
+
+Let \(M_\zeta(n)\) be the JLS centered probe sum at the \(n\) killed-process terminal positions, including the entire boundary multiset and no restarts. The increments are \(h_\zeta\) evaluated at the respective terminal positions, bounded and conditionally centered by bounded grid-harmonic stopping in \(\Omega_\zeta\). Fix an ordinary shape bound at \(n_0\):
+\[
+             D_{r-L-A\log r}\subseteq A_{n_0}\subseteq D_{r-L+A\log r}.
+ \tag{9}
+\]
+For each fixed \(\zeta\) separately, freeze prospective last-window increments outright if its \emph{own} killed history at \(n_0\) contains boundary stops or its interior aggregate fails (9) with the killed set replacing \(A_{n_0}\); otherwise stop at and include the first hit of \(\zeta\). This event is measurable in its own history and avoids conditioning on information from ordinary walks beyond a killed prefix. The ordinary event (9) implies all these initial histories agree with the ordinary one by Section 3.
+
+The total realized squares of the retained last-window increments are \(O(\log L)\) on every path: new interior sites are distinct in an \(O(L)\)-wide strip around radius \(\rho\). The sum for \(|z-\zeta|\le C L\) of the squared centered probe is \(O(\log L)\) by \(C/(1+|z-\zeta|)^2\); farther away the radial identity in (2) bounds it by \(C(\rho^{-2}+ L^2|z-\zeta|^{-4})\), whose sum on the bounding disk is \(O(1)\). Non-pole boundary stops all give the same \(h_\zeta=b_\zeta-H_\zeta(0)=O(1/r)\); there are \(O(rL)\) of them in the window, costing \(O(L/r)\). The one allowed pole hit is bounded. With \(\lambda\) small and fixed in the exponential-supermartingale inequality used for (8), the probability that a last-window martingale exceeds \(\epsilon s\) in absolute value, for any of the poles, is bounded by
+\(C_B(\log r)^{10}\exp(-c\epsilon s+C'\log L)\).
+Together with Section 2 and (9), for any fixed \(\epsilon>0\) we have an event of failure \(O_{\epsilon,B}((\log r)^{-20})+O(r^{-\gamma})\) on which
+\[
+ \max_{\substack{\zeta\in{\cal C}:\\
+   \text{no pole hit through }n}}\ |M_\zeta(n)-Z_r|\le\epsilon s .
+ \tag{10}
+\]
+Constants in shape bounds may absorb fixed rounding changes; \(\gamma\) can be made as large as desired.
+
+For an actual vacancy at \(\zeta\in{\cal C}\) there is no pole hit. Filling the deleted interior with all sites of \(\Omega_\zeta\cap\mathbb Z^2\) increases the sum of the nonnegative \(g_\zeta\), so
+\[
+ \begin{split}
+ M_\zeta(n)&=n(b_\zeta-H_\zeta(0))+\sum_{\mathcal B_\zeta}g_\zeta\\
+  &\le (n-\#(\Omega_\zeta\cap\mathbb Z^2))(b_\zeta-H_\zeta(0))
+       +\sum_{\Omega_\zeta\cap\mathbb Z^2}h_\zeta\\
+  &=\pi(\rho-r)+O(1).
+ \end{split}\tag{11}
+\]
+The last equality concerns the upper bound, by (3)--(4), \(\#(\Omega_\zeta\cap\mathbb Z^2)=\pi\rho^2+O(\rho)\), and the displayed approximation for \(b_\zeta-H_\zeta(0)\). It is uniform on \({\cal C}\) and requires no order between \(\rho\) and \(r\). In particular on (10), every site of \({\cal C}\) of radius at most \(r+Z_r/\pi-\epsilon' s\) is occupied for large \(r\), if \(0<\epsilon<\pi\epsilon'\).
+
+\section{Uniform control on far restarts}
+
+Let \(\mathcal R=r+D\log r\) with fixed \(D>B+A+10\), and \(\Lambda=B_{\mathcal R}\cap\mathcal G\). For each pole in (5), set
+\[
+ p_\zeta(w)=\mathbb P_w(\text{grid Brownian motion hits }\zeta\text{ before exiting }\Lambda).
+\]
+For a boundary stop \(w\in\partial\Omega_\zeta\) with \(|w-\zeta|\ge W\),
+\[
+ p_\zeta(w)\le C_B\,\frac{(\log r)^2}{|w-\zeta|^2}.
+ \tag{12}
+\]
+For completeness, the following directly proves the required two-gap estimate for the grid-interpolated starting point, without assuming a circle-centered continuum approximation at the boundary. Write \(T=\mathcal R+2\), \(y^*=T^2\zeta/\rho^2\), and express \(y^*=\sum_j\omega_j y_j\), \(\omega_j\ge0\), \(\sum\omega_j=1\), by barycentric bilinear weights on its unit mesh square. For large \(r\) all these vertices lie outside \(B_{\mathcal R+1}\). On the lattice set
+\[
+ U(x)=\tfrac{\pi}{2}\left(\sum_j\omega_j a(x-y_j)-a(x-\zeta)\right)+\log(\rho/T).
+\]
+Then \(\Delta U=-(\pi/2)\delta_\zeta\) in \(D_{\mathcal R}\). For \(x\) away from the poles near either boundary strip, the potential asymptotic and cancellation of the affine interpolation error give
+\[
+ U(x)=
+ \tfrac12\log\!\left(1+\frac{(T^2-|x|^2)(T^2-\rho^2)}
+                         {T^2|x-\zeta|^2}\right)
+ +O(|x-\zeta|^{-2}+|x-y^*|^{-2}).
+ \tag{13}
+\]
+The logarithm is \(\log((\rho/T)|x-y^*|/|x-\zeta|)\) by expansion. At exit lattice neighbors, \(\mathcal R\le|x|\le\mathcal R+1\), \(T-|x|\in[1,2]\), \(T-\rho\asymp\log r\) and \(|x-\zeta|\gtrsim\log r\). The main term there is at least \(c(\log r)|x-\zeta|^{-2}\), dominates the error, and \(|x-y^*|\ge c|x-\zeta|\) by the same logarithmic identity with positive numerator. The Dirichlet lattice Green function for \(D_{\mathcal R}\) therefore obeys \(G_{D_{\mathcal R}}(x,\zeta)\le(2/\pi)U(x)\) by the maximum principle. At \(|x|=\rho+O(1)\), \(|x-\zeta|\ge W-1\), (13) bounds it by \(C(\log r)^2/|x-\zeta|^2\). For a lattice start the metric-grid hitting probability is at most the embedded lattice walk's expected number of visits before lattice exit: an intervening metric-grid exit can only stop the path earlier. For points on an edge in this inner strip, first hit a lattice endpoint, equivalently interpolate the two bounds linearly. This yields (12).
+
+The harmonic exit law \(Y\) from \(\Omega_\zeta\) for a walk starting at 0 satisfies
+\[
+                   \mathbb P(|Y-\zeta|\le u)\le C(u+1)/r,\qquad 1\le u\le r.
+ \tag{14}
+\]
+An exit in this cap requires a previously visited lattice vertex \(x\) in the \(C_2+1\)-strip about radius \(\rho\) and cap of radius \(u+1\), seen before the lattice walk exits \(D_{\rho+C_2+3}\). There are \(O(u+1)\) such vertices for \(u\le\rho/2\) by the strip count, and the trivial probability bound suffices for larger \(u\). At each of these sites the chance of a visit is bounded by \(G_{D_{\rho+C_2+3}}(0,x)=G_{D_{\rho+C_2+3}}(x,0)\). The latter is \(\mathbb E_x a(X_\tau)-a(x)\) by stopping the potential kernel, and is \(O(1/r)\) by \(|X_\tau|=\rho+O(1)\) and \(|x|=\rho+O(1)\). The same argument applies to exits at lattice vertices: take the preceding distinct vertex, not the exit vertex. Dyadic summation of (12) using (14) gives, for \(q(w)=p_\zeta(w)1_{\{|w-\zeta|\ge W\}}\),
+\[
+     0\le q\le b_r=C(\log r)^2/W^2,\qquad {\mathbb E}q(Y)\le C(\log r)^2/(rW).
+ \tag{15}
+\]
+
+Choose \(n_1=\lfloor\pi(r-D_1\log r)^2\rfloor\) with \(D_1>A+B+10\); by ordinary shape at \(n_1\) and Section 3, no boundary stops occur through \(n_1\) for any designated pole. This global shape exception is \(O(r^{-\gamma})\). For a fixed pole, extend each initially launched explorer that settled before exiting \(\Omega_\zeta\) by a fresh ghost walk from its settlement to the boundary, without revealing any further real stack entries. A killed explorer already has its exit endpoint. All these exit points \(Y_j\) are iid with law (14) for each fixed pole: conditional on the past and earlier ghosts, the fresh adaptive stack exploration followed if necessary by an independent ghost has by strong Markov the law of one grid Brownian path until exit. For the last \(n-n_1=O(r\log r)\) labels, the sum of \(q(Y_j)\) has mean at most \(C(\log r)^3/W=o(1)\). The inequality \(e^{q/b_r}\le1+(e-1)q/b_r\) gives
+\[
+ \mathbb P\left(\sum_{j>n_1} q(Y_j)>1\right)\le e^{-1/(2b_r)}
+\]
+for large \(r\). Thus, simultaneously for all poles, with complement bounded by \(O(r^{-\gamma})+O_B((\log r)^{10}e^{-1/(2b_r)})\), the sum of \(p_\zeta(w)\) over just their \emph{far} paused tokens is at most 1.
+
+For the conditional restart estimate, consider the history of the killed experiment at each fixed pole. On the event that every paused token is far and their \(p_\zeta\)-sum is at most 1 (both facts are measurable in that history), restart with an additional rule halting a token if it exits \(\Lambda\). For \(y\) in \(\Omega_\zeta\), elementary bounded grid-harmonic stopping of \(g_\zeta\) gives
+\[
+       g_\zeta(y)=(H_\zeta(\zeta)-b_\zeta)\,
+                     \mathbb P_y(\text{exit }\Omega_\zeta\text{ at }\zeta)
+                    \le 2p_\zeta(y).
+\]
+At other possible terminal points assign zero payoff. The payoff at each restarted settling site is consequently in \([0,2]\) and its expectation conditional on the past of restarts is at most \(2p_\zeta(w)\) for starting point \(w\). Indeed \(p_\zeta\) is superharmonic, or use the strong Markov property and \(p_\zeta\le1\) if the path has already hit the pole. On a partial-edge pause the reserved segment has exactly the required law by Section 3. The affine chord upper bound for \(e^x\) on \([0,2]\), then iteration of conditional expectations, bounds the conditional exponential moment of the summed payoff by \(\exp(e^2-1)\). Finally, on ordinary shape \(A_n\subset D_{r+A\log r}\), the forced outer kill cannot operate: in the unforced restart algorithm every traversed lattice site belongs to the final \(A_n\), and the intermediate grid pieces are within one step of those sites. This avoids conditioning on the final ordinary shape when using the conditional moment bound. On this shape event the summed payoff is exactly
+\(\sum_{(A_n\setminus\mathcal B_\zeta)\cap\Omega_\zeta}g_\zeta\).
+For every fixed \(\epsilon>0\), Markov's inequality and the polynomial-in-\(\log r\) number of poles therefore imply, with complement \(O_{\epsilon,B}((\log r)^{-20})+O(r^{-\gamma})\),
+\[
+  \text{all far pauses for }\zeta\in\mathcal C
+  \quad\Longrightarrow\quad
+  \sum_{(A_n\setminus\mathcal B_\zeta)\cap\Omega_\zeta}g_\zeta\le\epsilon s ,
+ \tag{16}
+\]
+where the implication is applied separately for each pole. The event uses only fixed-\(n\) experiments; no union over individual cluster times or random selected histories was made.
+
+\section{Outer selection and the same random center for first hole and last occupant}
+
+We isolate the deterministic comparison to also use it for the moment claim. Work on the ordinary final shape
+\[
+ D_{r-A\log r}\subseteq A_n\subseteq D_{r+A\log r}.
+ \tag{17}
+\]
+Suppose there is an occupied ray site at \((j,0)\) with \(j\ge r-C_1\log r\), and that the scale \(m\) satisfies \(\kappa s\le m\le C_0\log r\) with fixed \(\kappa>0\). Maximize
+\[
+                       Q(z)=|z|-\frac{m}{8W}|z_2|
+ \tag{18}
+\]
+over the actual final \(A_n\) with positive first coordinate (any tie rule). Then \(Q(z_*)\ge j\) and
+\[
+ |z_*|\ge j,\qquad
+ |z_{*2}|\le 8(A+C_1)W\log r/m,\qquad z_{*1}\ge r/2
+\]
+for large \(r\). Take \(\zeta\) to be a nearest lattice point to \(z_*+(m/2)z_*/|z_*|\). For a sufficiently large constant \(B=B(A,C_0,C_1,\kappa)\) the selected center and pole are both in (5), with \(|\zeta_2|\le BWs/2\), and
+\[
+                             \rho=|z_*|+m/2+O(1).
+\]
+Every boundary stop of this pole is far. Indeed, a boundary hit at \(w\) with \(|w-\zeta|<W\) has a preceding occupied lattice vertex \(u\) of the interior killed process with \(|u-w|\le1\). This statement includes a stop at the lattice pole: the previous distinct adjacent lattice vertex was occupied, since otherwise the killed explorer would already have settled. For a partial-edge stop the same holds at the edge's departure vertex, possibly after returns to it within the segment. Then \(u\in A_n\), \(u_1>0\), \(|u|\ge\rho-C_2-1\) by (3), and \(|u_2-z_{*2}|\le W+m/2+O(1)\). Hence \(Q(u)-Q(z_*)\ge m/2-O(1)-(m/(8W))(W+m/2+O(1))>0\), a contradiction. Thus in particular there is no pole hit through \(n\).
+
+By JLS~\cite[Appendix~A.1, Lemma~A, Eq.~(25)]{JLS}, uniformly for \(\kappa s\le m\le C_0\log r\), except with probability at most
+\[
+ C_B(\log r)^{10}\exp(-c_\kappa\log r/\log\log r),
+ \tag{19}
+\]
+every occupied \(z\in\mathcal C\) has at least \(c_{\mathrm{den}}m^2\) occupied sites in \(B(z,m/16)\). For each \(m\) this is a union bound over the possible centers; no joint event for uncountably many \(m\) is needed, and the displayed probability bound is uniform. The origin is outside the tested ball. The ball \(B(z_*,m/16)\) lies inside (3)'s inner disk; for its occupied lattice sites \(y\), \(g_\zeta(y)\ge c/m\) by (2), since \(\rho-|y|\ge (7/16)m-O(1)\), and \(|y-\zeta|\asymp m\). Thus its contribution is at least \(c_*m\) for some absolute \(c_*>0\), all sufficiently large \(r\).
+
+Suppose now \(b=r+O(\log r)\), \(b\le |z_*|-m/8\), and every lattice site of \(D_b\) in the part of \(\mathcal C\) with \(|z-\zeta|\le W\) is occupied. Then \(D_b\subseteq\Omega_\zeta\cap\mathbb Z^2\), disjoint from the occupied bump ball. All missing sites of \(D_b\) lie in the \(O(\log r)\)-strip allowed by (17), outside the pole's \(W\)-neighborhood: if a hole were near, it would have positive first coordinate, \(|z_2|\le BWs\), and radial coordinate in the corridor by enlarging \(B\) to exceed the radial strip constants. On that strip \(g_\zeta(z)\le C\log r/|z-\zeta|^2\) by (2). The strip count and dyadic summation then give
+\[
+                            \sum_{D_b\setminus A_n}g_\zeta=o(1)
+\]
+with bound \(O((\log r)^2/W)\) uniform in \(b,\zeta\) under the above constraints. Combining the bump, (16), and the no-hit identity (11), we obtain
+\[
+ \begin{split}
+ M_\zeta(n)
+   &\ge n(b_\zeta-H_\zeta(0))+\sum_{D_b}g_\zeta+c_*m-\epsilon s-o(1)\\
+   &=\pi(b-r)+c_*m-\epsilon s-O(1),
+ \end{split}
+ \tag{20}
+\]
+on the good events for that freely chosen \(\epsilon>0\). The deterministic mean in the last step is
+\((n-\#D_b)(b_\zeta-H_\zeta(0))+\sum_{D_b}h_\zeta=\pi(b-r)+O(1)\)
+by (4), the disk count and \(|b-r|+|\rho-r|=O(\log r)\). In particular \(b\) need not be \(\le r\), nor be selected independently of the cluster.
+
+Set \(a_r=r+Z_r/\pi\). By (7)--(8), restricting to \(|Z_r|\le\log r\) has probability \(1-o(1)\). For any fixed \(0<\delta\le1\), set \(m=\delta s\). On the event \(R_r\ge a_r+m\), take \(j=R_r\) in (18). Take \(b=a_r-\nu s\) with \(0<\nu<c_*\delta/(4\pi)\). By (10)--(11) this is a filled core within the corridor, if its uniform error parameter is \(\epsilon<\pi\nu/2\). It meets \(b\le |z_*|-m/8\). Use (16) with \(\epsilon<c_*\delta/8\) also, and \(\epsilon<c_*\delta/8\) in (10). Then (20) gives
+\[
+              M_\zeta(n)\ \ge Z_r-\pi\nu s+c_*\delta s-\epsilon s-O(1),
+\]
+contradicting (10), since the selected pole has no hit. It follows that \(\mathbb P(R_r\ge a_r+\delta s)\to0\).
+
+Similarly (10)--(11) and (17) imply \(\mathbb P(J_r\le a_r-\delta s)\to0\): all axis sites up through there in the log strip are filled, and lower ones are filled by shape. Since \(J_r\le R_r+1\) deterministically, both coordinates satisfy
+\[
+                  J_r-a_r=o_{\mathbb P}(s),\qquad R_r-a_r=o_{\mathbb P}(s).
+\]
+Equation (7) yields (1). The Gaussian's variance is \((\pi/2)/\pi^2=1/(2\pi)\). In particular the two differently signed variables in JLS §3, \(r-J_r\) and \(R_r-r\), have opposite signs in their joint normal limit.
+
+\section{Uniform moment control}
+
+All the nonshape error probabilities (10), (16), and (19) can be bounded by \(O_M((\log r)^{-M})\) for any fixed \(M\), on their respective stated ranges. For the earlier difference between capped probes in Section 2, to strengthen the sufficient Chebyshev estimate, use the same exponential-supermartingale bound with \(\lambda=(\log r)^{10}\): its deterministic squared increments sum to \(C_B(\log r)^{-42}\), and the maximum is \(O_B((\log r)^{-51})\), by the pointwise and site-sum estimates there. Thus the quadratic penalty is negligible and the negative exponential from threshold \(\epsilon s\) beats any log power, even after the union. In (10) the other exponential has leading \(-c\epsilon s\), in (16) also \(-\epsilon s\); the estimates of the far weights and (19) are stronger. The shape exceptions can be \(O(r^{-\gamma})\) for any fixed \(\gamma\), via choosing \(A\) in (9), (17) and the shape at \(n_1\) using JLS Theorem 1, then enlarging the other constant bounds in order. This choice affects constants but not the theorem.
+
+For \(s\le m\le C_0\log r\) use now a deterministic \(b=r-\beta m\), for \(0<\beta\) chosen so that \(\pi\beta<c_*/8\). If \(R_r-r\ge m\), apply (18) to \(j=R_r\). Both (11) for a vacancy with radius \(\le b\), and (20) for an occupied outer site with this core, are incompatible with \(|Z_r|\le c_0 m\) for a sufficiently small constant \(c_0>0\): fix \(c_0\le\min(c_*/8,\pi\beta/4)\), and take the good error thresholds \(\epsilon s\) in (10) and (16) with \(\epsilon<\min(c_*/8,\pi\beta/4)\). First (11) fills the core in the corridor, and then (20) would force \(M_\zeta(n)\ge(c_*-\pi\beta-\epsilon)m-O(1)\), while (10) gives \(M_\zeta(n)\le(c_0+\epsilon)m\). An axis vacancy at radius \(\le r-m\) independently contradicts (11) under the same \(|Z_r|\) bound and the shape event. All estimates are uniform for \(m\) in this interval (use \(\kappa=1\), take \(C_0>A+3\)). Thus (8) gives
+\[
+ {\mathbb P}(\max(r-J_r,R_r-r)>m)
+       \le 2e^{-c m^2/\log r}+O_M((\log r)^{-M})+O(r^{-\gamma}).
+ \tag{21}
+\]
+The maximum of \(|J_r-r|\) and \(|R_r-r|\) is bounded by \(\max(r-J_r,R_r-r)+1\), by \(J_r\le R_r+1\). On (17) both absolute errors are \(O(\log r)\), and on its complement both are deterministically \(O(r^2)\): connectivity bounds the distance of each occupied site from 0 by \(n-1\), and \(J_r\le n+1\). Integrating (21) over the log interval and using \(\gamma\) and \(M\) as large as needed proves uniform integrability of every fixed positive power of either normalized error and of their maximum. For example the log-error probability contribution to a \(p\)-th normalized moment is \(O((\log r)^{p/2-M})\), and the bad global shape contributes \(O(r^{2p-\gamma})\). The dominant normalized tail is Gaussian, which is integrable against any such power. Joint weak convergence now gives the moment and variance assertions. No probability or moment claim for the extremum over all directions follows.
+
+\begin{thebibliography}{99}
+\bibitem{AG} A.~Asselah and A.~Gaudillière,
+\emph{Lower bounds on fluctuations for internal DLA},
+\href{https://arxiv.org/abs/1111.4233v1}{arXiv:1111.4233v1}, 2011.
+\bibitem{BRSY} A.~Bou-Rabee, V.~Silvestri and A.~Yadin,
+\emph{Gaussian fluctuations for internal DLA on cylinders},
+\href{https://arxiv.org/abs/2604.21142v1}{arXiv:2604.21142v1}, 2026.
+\bibitem{DF} P.~Diaconis and W.~Fulton,
+\emph{A growth model, a game, an algebra, Lagrange inversion, and characteristic classes},
+\href{https://purl.stanford.edu/xg052sf4924}{Stanford technical report EFS NSF 374}, 1991.
+\bibitem{JLS} D.~Jerison, L.~Levine and S.~Sheffield,
+\emph{Logarithmic fluctuations for internal DLA},
+J. Amer. Math. Soc. \textbf{25} (2012), 271--301.
+\href{https://doi.org/10.1090/S0894-0347-2011-00716-9}{doi:10.1090/S0894-0347-2011-00716-9}.
+\bibitem{JLSGFF} D.~Jerison, L.~Levine and S.~Sheffield,
+\emph{Internal DLA and the Gaussian free field},
+\href{https://arxiv.org/abs/1101.0596v2}{arXiv:1101.0596v2}.
+\bibitem{KS} G.~Kozma and E.~Schreiber,
+\emph{An asymptotic expansion for the discrete harmonic potential},
+\href{https://arxiv.org/abs/math/0212156v2}{arXiv:math/0212156v2}.
+\end{thebibliography}
+\end{document}

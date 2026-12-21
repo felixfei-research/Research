@@ -1,0 +1,148 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{unicode-math}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Tangency at the minimal mass-shell edge of the Fröhlich polaron},pdfauthor={Felix Dongting Fei}}
+\newtheorem{theorem}{Theorem}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\title{Tangency at the minimal mass-shell edge of the Fröhlich polaron}
+\author{Felix Dongting Fei}
+\date{21 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In the three-dimensional Fröhlich model without an ultraviolet cutoff,
+at each fixed positive coupling, we prove that the spectral bottom is not
+attained at the minimal saturation sphere. The subthreshold dispersion has
+gradient tending to zero there and joins the flat continuation in \(C^1\).
+The vacuum weight also has a one-sided upper bound by a constant times the
+square root of the distance in energy to the edge. The proof extends a
+scalar pull-through argument to an arbitrary eigenvector of the uncut
+fiber and then uses the common essential floor of shifted fibers.
+\end{abstract}
+
+\section{Setup, exact scope, and source distinctions}
+
+On bosonic Fock space over \(L^2(\mathbb R^3,dk)\) use Schmidt's convention \cite{S}, (1.1):
+\[
+ H(P)=\tfrac12(P-P_{\rm f})^2+\mathcal N+\Phi(g),\quad
+ g(k)=\frac{\sqrt\alpha}{\sqrt2\,\pi|k|},\quad
+ \Phi(g)=a(g)+a^\dagger(g),\qquad \alpha>0 .
+\]
+Thus the phonon energy and electron mass are one. The full Hamiltonian is the quadratic-form limit, with common form domain
+\(\mathcal Q=\mathcal D(|P_{\rm f}|)\cap\mathcal D(\mathcal N^{1/2})\).
+Set \(E(P)=\inf\sigma(H(P))=\mathsf E(|P|)\), \(E_*=\mathsf E(0)+1\), and define the \textbf{minimal} saturation radius
+\[
+ p_c=\inf\{p\ge0:\mathsf E(p)=E_*\}.
+\]
+The known facts are these: \(\sigma_{\rm ess}(H(P))=[E_*,\infty)\); \(\mathsf E\) is nondecreasing and \(E(P)>E(0)\) for \(P\ne0\); around 0 the ground eigenvalue is simple and isolated; on the open set \(E(P)<E_*\) it and its rank-one projection are real analytic. These are recorded with exact primary references in \cite{S}, §2.2 (I1)--(I3). Its Theorem 1.1 supplies eventual saturation at each \(\alpha>0\), without claiming that its large-momentum constant is the minimal \(p_c\).
+
+For completeness, the form identity and coercivity used below give local continuity: uniformly for normalized near-minimizers and \(P\) in a compact set, \(\|(P-P_{\rm f})\xi\|\) is bounded, since \(H(P)\ge cK(P)-C\) and the vacuum gives \(E(P)\le |P|^2/2\), where \(K(P)=\tfrac12(P-P_{\rm f})^2+\mathcal N\). The difference of the two kinetic forms on such a trial is at most \(C_{\rm compact}|P-P'|+\tfrac12|P-P'|^2\). Compare both variational infima. Consequently known radial monotonicity and eventual saturation imply \(0<p_c<\infty\), \(E(P)<E_*\) exactly for \(|P|<p_c\), and \(E(P)=E_*\) for \(|P|\ge p_c\). There are no disconnected subthreshold branches.
+
+\begin{theorem}
+At every \(|P|\ge p_c\), the spectral bottom \(E_*\) is not an eigenvalue, including exactly \(|P|=p_c\). The first derivative of the analytic subthreshold branch tends to zero at the saturation sphere: more precisely, \(\nabla_P E(P)\to0\) as \(P\) approaches any edge momentum from the subthreshold set. Hence \(E\) is \(C^1\) on \(\mathbb R^3\) and \(E_*-\mathsf E(p)=o(p_c-p)\) as \(p\uparrow p_c\). For its normalized subthreshold ground state \(\psi_P\) and Fock vacuum \(\Omega\), the weight also obeys
+\[
+ Z(P)=|\langle\Omega,\psi_P\rangle|^2
+ \le C_\alpha\sqrt{E_*-E(P)}
+ \quad\text{for } |P|<p_c\text{ near }p_c .                              \tag{1}
+\]
+The constant may depend on the fixed coupling and its \(p_c\). No asymptotic equality in (1), second-order threshold law, numerical estimate of \(p_c\), excited-state assertion inside the ball, or scattering completeness is shown.
+\end{theorem}
+
+
+Tobias Schmidt~\cite{S}, Thm. 1.1, §2.2, §2.3, Prop. A.1--A.2. Its direct pull-through Lemma 2.2 and approximation Prop. 2.3 are for the isolated small-residual-momentum branch; the annihilation identity used below must instead start from any eigenvector, possibly at the physical threshold.  
+
+Steffen Polzer~\cite{P}, Thm. 1 and Cor. 5, 7, 8: exact monotonicity, strict subthreshold concavity in squared momentum and effective mass. Thm. 1(iii) excludes ground states outside the \textbf{closure} of the subthreshold interval; it does not state the minimal boundary case. Remark 4, Eq. (5), already gives an exact renewal formula for vacuum weight throughout the subthreshold interval. It is distinct from the upper bound (1), which controls the weight quantitatively as the threshold is approached.  
+
+Jacob Schach Møller~\cite{M}, Thm. 2.6(ii) and its proof in §5, is close mechanism precedent: embedded ground-state exclusion in dimensions 3 and 4 with an \(L^2\) form factor uses pull-through and the divergent quadratic-threshold integral. In this terminology “embedded” includes the essential bottom. The weak-UV extension described after Thm. 2.6 with \(\omega^{-1/2}v\in L^2\) still does not cover the physical \(g(k)\propto |k|^{-1}\) with constant \(\omega=1\). Here the point is reaching the actual uncut fiber form and then controlling the derivative at its minimal edge, not originality of the standard threshold mechanism.  
+
+Tadahiro Miyao~\cite{Mi}, Theorems 2.12 and 6.3: conjugation by \(U=e^{i\pi\mathcal N}\) makes the full semigroup positivity improving for every positive time and every \(P\); a ground eigenvector if present is strictly positive after conjugation, not just if isolated.  
+
+Wojciech Dybalski and Herbert Spohn~\cite{DS}, Lemma 4.1 on analytic isolated ground branch. Lampart, Mitrouskas and Myśliwy~\cite{LMM}, Lemma 1.1 and Theorem 1.2 on the exact essential spectrum and strict global minimum, in the alternative kinetic convention explained by \cite{S}, Remark 2.1.
+
+\section{Scalar pull-through valid for the actual uncut threshold vector}
+
+Let \(P\) be fixed and suppose \(\Psi\) is a normalized eigenvector of the full form Hamiltonian \(H(P)\) at real energy \(e\). Its operator domain is contained in \(\mathcal Q\), so
+\[
+ \int\|a(k)\Psi\|_{\mathcal F}^2\,dk=\|\mathcal N^{1/2}\Psi\|^2<\infty .
+\]
+Choose a small closed residual ball \(B=\{|q|\le r\}\) about zero entirely in the isolated ground region and norm-continuous normalized \(\psi_q\) there, of positive phase after applying \(U\) in \cite{Mi}. Let \(g_\Lambda=g\,1_{|k|\le\Lambda}\), and denote by \(H_\Lambda\), \(E_\Lambda(q)\), \(\psi_{\Lambda,q}\) the cutoff Hamiltonians and the corresponding small-\(q\) ground energies and phases from \cite{S}, Proposition 2.3.
+
+The step needing justification at threshold is
+\[
+ (E(q)+1-e)\langle\psi_q,a(k)\Psi\rangle
+ =-g(k)\langle\psi_q,\Psi\rangle,\qquad q=P-k\in B\quad\text{a.e.}           \tag{2}
+\]
+In particular it needs no invertibility at the single momentum \(q=0\). To prove it, choose \(b\) with uniform \(H_\Lambda(P)+b\) and \(H(P)+b\) coercivity on \(\mathcal Q\), and put
+\[
+ X_\Lambda=(e+b)(H_\Lambda(P)+b)^{-1}\Psi,\qquad
+ R_\Lambda=(H_\Lambda(P)-e)X_\Lambda=(e+b)(\Psi-X_\Lambda).
+\]
+By \cite{S}, Proposition A.1, taking the upper cutoff to infinity and polarizing, the closed forms of \(H_\Lambda(P)\) converge in the norm of bounded forms on \(\mathcal Q\) to that of \(H(P)\). Proposition A.2 gives uniform coercivity. Subtract the two form equations with common right side \((e+b)\Psi\) and test against \(X_\Lambda-\Psi\); hence \(X_\Lambda\to\Psi\) in \(\mathcal Q\), and \(R_\Lambda\to0\) there. In particular no approximating \emph{eigenstate at the same \(P\)} has been assumed.
+
+Here are the cutoff domain details for the commutator, to avoid using a formal operator identity on a threshold eigenvector. Since \(g_\Lambda\in L^2\), the standard number bound gives relative operator bound zero of \(\Phi(g_\Lambda)\) with respect to \(K(P)\) and domain \(\mathcal D(H_\Lambda(P))=\mathcal D(K(P))\subset\mathcal D(\mathcal N)\). The creation and annihilation estimates on the number sectors also give \(\Phi(g_\Lambda):\mathcal D(\mathcal N)\to\mathcal D(\mathcal N^{1/2})\). Thus \(K(P)X_\Lambda=eX_\Lambda+R_\Lambda-\Phi(g_\Lambda)X_\Lambda\in\mathcal D(\mathcal N^{1/2})\). The sector formula for \(a(k)\) gives
+\[
+ a(k)K(P)X_\Lambda=(K(P-k)+1)a(k)X_\Lambda
+\]
+as \(L^2(dk;\mathcal F)\) functions and shows that \(a(k)X_\Lambda\in\mathcal D(K(P-k))\) almost everywhere. The interaction commutator
+\(a(k)\Phi(g_\Lambda)X_\Lambda=\Phi(g_\Lambda)a(k)X_\Lambda+g_\Lambda(k)X_\Lambda\)
+also holds in \(L^2(dk;\mathcal F)\): first check on finite particle sectors, then truncate \(X_\Lambda\) by particle number in \(\mathcal D(\mathcal N)\) and use
+\(\int\|(\mathcal N+1)^{1/2}a(k)f\|^2\,dk=\|\mathcal N f\|^2\)
+together with the usual \(\|a(g)f\|\), \(\|a^\dagger(g)f\|\) number bounds. Thus for a.e. \(k\),
+\[
+ (H_\Lambda(P-k)+1-e)a(k)X_\Lambda
+ = a(k)R_\Lambda-g_\Lambda(k)X_\Lambda .
+\]
+Take the inner product with \(\psi_{\Lambda,q}\) on the compact set of \(k\)'s with \(q=P-k\in B\). The \(\mathcal Q\) convergence makes \(a(k)X_\Lambda\to a(k)\Psi\) and \(a(k)R_\Lambda\to0\) in \(L^2(dk;\mathcal F)\). The energies and normalized residual vectors converge uniformly on \(B\) by \cite{S}, Propositions A.2 and 2.3. The form factor on this compact set is in \(L^2(dk)\) and agrees with \(g_\Lambda\) for all large \(\Lambda\). Passing to the limit in the scalar equality gives (2). The sign corresponds to \(+\Phi(g)\), not the parity-conjugated Hamiltonian.
+
+\section{Edge eigenvector contradiction and pole-weight estimate}
+
+If \(E(P)=E_*\) and a ground eigenvector \(\Psi\) exists, \cite{Mi} applied after the same \(U\) to both eigenvectors gives \(\langle\psi_0,\Psi\rangle>0\); even their positive vacuum components give a strict lower bound. Norm continuity thus bounds \(|\langle\psi_q,\Psi\rangle|\) below by a positive constant on a sufficiently small residual ball. By strict minimality and analytic radial expansion at zero (or the variational quadratic upper bound with the zero-momentum ground vector), \(0<E(q)-E(0)\le C_\alpha |q|^2\) for \(0<|q|\ll1\). Since \(P\ne0\) on the saturated set, \(g(P-q)\) is bounded below by a positive constant on a small ball about \(q=0\). With \(e=E_*\), (2) forces \(\|a(P-q)\Psi\|\gtrsim |q|^{-2}\). Its square has divergent three-dimensional integral near zero. This contradicts \(\Psi\in\mathcal Q\).
+
+For \(P\) approaching the critical sphere from inside, write \(\delta=E_*-E(P)>0\), \(m=|\langle\psi_0,\psi_P\rangle|\). By analyticity of the residual ground projection and smooth phase near \(q=0\), \(\|\psi_q-\psi_0\|\le C_\alpha|q|\). Choose that constant at least one. On \(\sqrt\delta\le|q|\le2\sqrt\delta\), the overlap \(|\langle\psi_q,\psi_P\rangle|\ge m/2\) if \(m\ge4C_\alpha\sqrt\delta\). The denominator in (2), now \(\delta+E(q)-E(0)\), is at most a constant times \(\delta\) on that shell. Also \(g(P-q)\) is uniformly bounded below on it because \(0<p_c<\infty\) at fixed \(\alpha\). The shell volume is a fixed constant times \(\delta^{3/2}\). Applying (2) to the actual subthreshold eigenvector and bounding by its number norm gives
+\[
+ C_\alpha\ge \|\mathcal N^{1/2}\psi_P\|^2
+   \ge c_\alpha m^2\delta^{-1/2}.
+\]
+The first bound follows from \(H(P)\ge cK(P)-C\) and \(E(P)\le E_*\). In the complementary case \(m<4C_\alpha\sqrt\delta\), the bound \(m^2=O_\alpha(\sqrt\delta)\) is immediate. Under the common \(U\), both ground vectors are nonnegative sector by sector and their vacuum components are positive. Thus \(m\ge |\langle\Omega,\psi_0\rangle|\,|\langle\Omega,\psi_P\rangle|\); the fixed first factor is positive. This is (1).
+
+\section{No derivative kink: shifted fibers have the same essential floor}
+
+Fix any \(P_*\) with \(|P_*|=p_c\), and take any sequence \(P_j\to P_*\) from \(|P_j|<p_c\). Write \(u_j=\psi_{P_j}\). Coercivity, compactness of the \(P_j\)'s, and \(E(P_j)\to E_*\) bound \(u_j\) in the common form norm. Any subsequence has a further weak \(\mathcal Q\) limit \(u\). The form identity for \(H(P_j)-H(P_*)\) tends to zero in bounded-form norm on \(\mathcal Q\), by the explicit kinetic difference; hence testing the eigen-equations against arbitrary vectors in \(\mathcal Q\) gives the weak eigen-equation \(H(P_*)u=E_*u\) in the form sense. By the representation of a closed semibounded form, a nonzero such \(u\) would lie in the operator domain and be an eigenvector. Section 3 excludes it. Therefore \(u_j\rightharpoonup0\) in Fock space.
+
+Consider any fixed \(s\in\mathbb R^3\). The spectral projection \(\Pi_\eta\) of \(H(P_*+s)\) on \((-\infty,E_*-\eta)\) has finite rank for every \(\eta>0\): the operator is bounded below and its essential spectrum starts at \(E_*\), so no sequence of discrete spectral points can accumulate in this bounded lower interval. In the form sense
+\[
+ H(P_*+s)\ge (E_*-\eta)\mathbf 1
+   -\bigl(E_*-\eta-E(P_*+s)\bigr)_+\,\Pi_\eta .
+\]
+Since \(\|\Pi_\eta u_j\|\to0\), one has
+\(\liminf_j h_{P_*+s}[u_j]\ge E_*-\eta\). Let \(\eta\downarrow0\). This uses only the shifted fiber's essential lower endpoint, even when it has isolated levels below that endpoint.
+
+Let \(v_j=\langle u_j,(P_j-P_{\rm f})u_j\rangle\), uniformly bounded by coercivity. The exact difference of the kinetic forms is
+\[
+ h_{P_*+s}[u_j]
+ =E(P_j)+(P_*+s-P_j)\cdot v_j+\tfrac12|P_*+s-P_j|^2 .
+\]
+For every limit point \(v\) of \(v_j\) and every fixed \(s\) the preceding liminf gives \(s\cdot v+|s|^2/2\ge0\). Choosing \(s=-v\) forces \(v=0\). Thus \(v_j\to0\). Form Hellmann--Feynman on the simple analytic branch gives \(v_j=\nabla_P E(P_j)\). The exterior branch is exactly constant, and the radial derivative tends to zero from inside at \(p_c\). Continuity and the one-dimensional mean value theorem show \(\mathsf E(p_c)-\mathsf E(p)=o(p_c-p)\), so the two branches glue \(C^1\) at the saturation sphere. There are no other contacts with the essential edge inside the ball by §1; analyticity there and constancy outside give the stated global \(C^1\) result.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\bibitem{DS} W.~Dybalski and H.~Spohn, \emph{Effective mass of the polaron---revisited}.
+\href{https://doi.org/10.1007/s00023-020-00892-7}{doi:10.1007/s00023-020-00892-7}.
+\bibitem{LMM} J.~Lampart, D.~Mitrouskas and K.~Myśliwy,
+\emph{On the global minimum of the energy--momentum relation for the polaron}.
+\href{https://doi.org/10.1007/s11040-023-09460-x}{doi:10.1007/s11040-023-09460-x}.
+\bibitem{Mi} T.~Miyao, \emph{Nondegeneracy of ground states in nonrelativistic quantum field theory}.
+\href{https://jot.theta.ro/jot/archive/2010-064-001/2010-064-001-013.pdf}{Journal of Operator Theory (2010)}.
+\bibitem{M} J.~S.~Møller, \emph{The polaron revisited}.
+\href{https://doi.org/10.1142/S0129055X0600267X}{doi:10.1142/S0129055X0600267X}.
+\bibitem{P} S.~Polzer, \emph{Renewal approach for the energy--momentum relation of the Fröhlich polaron}.
+\href{https://doi.org/10.1007/s11005-023-01711-w}{doi:10.1007/s11005-023-01711-w}.
+\bibitem{S} T.~Schmidt, \emph{The Fröhlich polaron at large total momentum in \(d=3\)},
+\href{https://arxiv.org/abs/2610.16081v1}{arXiv:2610.16081v1}, 2026.
+\end{thebibliography}
+\end{document}
