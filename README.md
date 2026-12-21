@@ -19,6 +19,7 @@ Research by Felix Dongting Fei and collaborators.
 ## Featured research
 
 - [Fermionic density lifting — Lieb’s 1983 question](mathematics/analysis/lieb-density-openness/)
+- [Iwaniec–Martin conjecture: sharp Euclidean Hodge reflection norm](mathematics/analysis/iwaniec-martin-all-form-sharp-norm/)
 - [Critical stability of the fermionic Fröhlich Hamiltonian](physics/mathematical-physics/fermionic-frohlich-critical-neutral-stability/)
 - [Exact Hausdorff measure of critical fractional Brownian ranges](mathematics/probability/critical-fbm-exact-hausdorff-gauge/)
 - [Zero-temperature Sherrington–Kirkpatrick model: linear pseudogap and sharp endpoint orders](physics/statistical-mechanics/sk-pankov-sharp-zero-temp-endpoint-order-linear-pseudogap/)
