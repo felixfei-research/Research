@@ -4,7 +4,7 @@ Add one entry to [the catalog](research.json) when publishing a project in Resea
 
 ## Featured research
 
-Review the complete public catalog whenever a work is published or substantially revised. Select ten to fifteen works across the catalog, weighing the scientific importance and standing of the original problem, the novelty, scope and completeness of the contribution, and how readers can verify it. Consider both breakthroughs on classical conjectures and open problems and theories or methods with wider applications.
+Review the complete public catalog whenever a work is published or substantially revised. Treat Featured as an external academic reader’s first view of the research program. Select ten to fifteen of the strongest publicly cleared contributions and order them by scholarly importance, the international recognizability of the original problem or method, and the novelty, scope and completeness of the result. Consider both breakthroughs on classical problems and original theories or methods with broad applications. Do not allocate slots by discipline, publication date, DOI, or degree of Lean coverage; verification materials support credibility rather than determining academic rank. Defer results with unresolved material priority or scope questions from the featured list, and do not imply that a qualified or special-case result resolves a broader problem.
 
 Record each selection in the featured list with its project path, a short title, and one sentence stating the result and its scope.
 
