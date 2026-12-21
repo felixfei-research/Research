@@ -4,7 +4,7 @@
 
 Original research in mathematics, physics, and chemistry by Felix Fei and OpenAI Astra, with supporting Lean formalizations.
 
-102 public projects · [Full catalog](catalog/index.md) · [Lean (67 projects)](catalog/formalization.md)
+102 public projects · [Full catalog](catalog/index.md) · [Lean (68 projects)](catalog/formalization.md)
 
 ## Featured research
 
