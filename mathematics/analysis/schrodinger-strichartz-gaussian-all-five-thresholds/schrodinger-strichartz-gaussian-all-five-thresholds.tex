@@ -1,0 +1,292 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{unicode-math}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\usepackage[hidelinks,breaklinks]{hyperref}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{0.23em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\G}{\mathfrak G}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\M}{\mathsf M}
+\newcommand{\Av}{\mathbb E_T}
+\title{Complete local threshold classification for Gaussian\\ Schrödinger Strichartz data}
+\author{Felix Dongting Fei}
+\date{21 December 2026}
+\hypersetup{pdftitle={Complete local threshold classification for Gaussian Schrödinger Strichartz data},pdfauthor={Felix Dongting Fei},pdfsubject={Five degenerate Gaussian critical points of the mixed-norm free Schrödinger estimate},pdfkeywords={Strichartz inequalities, Schrödinger equation, Gaussian local maximizers, degenerate threshold, fourth variation, Hermite functions, lens transform}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We classify the five Gaussian local threshold cases left open by Gonçalves, Negro and Oliveira e Silva for the mixed-norm free Schrödinger estimate. In dimensions one through four the Gaussian orbit is strictly locally maximizing at the threshold, with a quartic deficit bound instead of quadratic stability. The fourth-order problem must be optimized over the gapped normal complement; only the second harmonic is forced, and in dimension two the calculation controls all complex null polarizations. At the five-dimensional admissible endpoint an explicit perturbation increases the quotient. It also excludes global Gaussian optimality on a nonempty interval immediately below that endpoint, where the earlier strict quadratic local result still holds.
+\end{abstract}
+
+\section{The local threshold problem}
+
+For \(S f(t,x)=e^{-\ii t\Delta/2}f(x)\), write
+\[
+ \norm{Sf}_{q,r}=\norm{Sf}_{L_t^qL_x^r(\mathbb R\times\mathbb R^d)},
+ \qquad
+ \frac{2}{q}+\frac{d}{r}=\frac{d}{2}.
+\]
+Let \(G(x)=e^{-|x|^2/2}\), and let \(\G\) be its nonzero complex symmetry orbit, namely the isotropic Gaussians
+\(A e^{-B|x|^2+u\cdot x}\), with \(A,B\in\mathbb C\), \(A\ne0\), \(\operatorname{Re}B>0\), and \(u\in\mathbb C^d\). Distance to this orbit is in \(L^2\). Define the Gaussian squared deficit by
+\begin{equation}\label{eq:deficit}
+ \delta(f)=\frac{\norm{SG}_{q,r}^2}{\norm{G}_2^2}\,\norm{f}_2^2-\norm{Sf}_{q,r}^2 .
+\end{equation}
+
+The critical spatial exponents identified in~\cite{GNO} are
+\begin{equation}\label{eq:thresholds}
+ (\rho_1,\ldots,\rho_5)=
+ \bigl(10,\,6,\,4\sqrt7-6,\,2\sqrt{15}-4,\,10/3\bigr)
+\end{equation}
+
+\begin{theorem}\label{thm:main}
+Fix \(1\le d\le 5\) and put \(r=\rho_d\) and \(2/q+d/r=d/2\).
+\begin{enumerate}
+ \item For \(1\le d\le4\) there are \(c,\eta>0\) such that every nonzero complex \(f\in L^2(\mathbb R^d)\) with \(\dist(f,\G)<\eta\norm{f}_2\) satisfies
+ \begin{equation}\label{eq:quartic-deficit}
+  \delta(f)\ \ge\ c\frac{\dist(f,\G)^4}{\norm{f}_2^2}.
+ \end{equation}
+ The orbit is strictly locally maximizing: in this neighborhood \(\delta(f)=0\) only for \(f\in\G\). It is not quadratically stable.
+ \item For \(d=5\) and \((q,r)=(2,10/3)\), both signs of \(\delta\) occur arbitrarily close to \(G\). In particular, the Gaussian is not a local maximizer. For \(r\) in some open interval \((r_*,10/3)\), with \(q\) given by admissibility, the Gaussian is a quadratically stable local maximizer but is not a global maximizer.
+\end{enumerate}
+\end{theorem}
+
+The global Gaussian optimizer conjecture for mixed norms was explicitly formulated by Gonçalves~\cite[Conjecture~1]{G}; his Theorem~1 and Corollary~2 also give a Gaussian polynomial and time-Fourier formulation. A change in sign or normalization of time does not change the extremizing data. Gonçalves, Negro and Oliveira e Silva~\cite[Theorem~1.2]{GNO} establish the below-threshold local result and the above-threshold failures where above-threshold exponents are admissible. They identify the degenerate normal Hessian modes at the five exponents~\eqref{eq:thresholds} and leave those exact cases open~\cite[Remarks~1.3(c) and~3.2]{GNO}. Valenzuela, Freire and Muñoz~\cite[Section~5.5]{VFM} provide numerical context; their Conjecture~1 concerns the Airy equation rather than the original Schrödinger claim. The result here concerns the exact local thresholds~\eqref{eq:thresholds}, not a classification of global optimizers.
+
+\section{Lens variables and the normal Hessian}\label{sec:gap}
+
+Use the normalized \(q\)-power gain
+\begin{equation}\label{eq:F}
+ F(f)=\left(\frac{\norm{Sf}_{q,r}}{\norm{SG}_{q,r}}\right)^q
+       -\left(\frac{\norm{f}_2}{\norm{G}_2}\right)^q .
+\end{equation}
+Near \(G\), \(\delta\) is a positive continuous multiple of \(-F\), bounded above and below by positive constants. This follows by the divided difference of \(x^{2/q}\) between the positive normalized \(q\)-powers in~\eqref{eq:F}. In particular all finite-dimensional signs transfer between these two normalizations.
+
+Put \(\lambda=2/r\), \(\nu=d/2-1\), and let \(\M_\sigma\) be expectation for the density \((\pi\sigma)^{-d/2}e^{-|x|^2/\sigma}\). Let \(\mathcal N=(-\Delta+|x|^2-d)/2\) be the number operator. The lens identity~\cite[(2.5), (2.6) and (2.19)]{GNO}, with \(\Av=(2\pi)^{-1}\int_{-\pi}^{\pi}\dd T\), reads
+\begin{equation}\label{eq:lens}
+ F(f)=\Av\left[\M_\lambda\!\left(\left|\frac{e^{\ii T\mathcal N}f}{G}\right|^r\right)^{q/r}\right]
+       -\M_1\!\left(\left|\frac{f}{G}\right|^2\right)^{q/2}.
+\end{equation}
+The harmless ground-state time phase has already been removed. The number-operator mode of degree \(j\) acquires \(e^{\ii jT}\); shifting \(T\) by \(\pi\) is spatial reflection. Thus doubling the basic lens interval and normalizing preserves the ratio and gives exact integer time orthogonality, including odd spatial modes.
+
+For \(1\le d\le4\) at the specified thresholds, \(q,r>2\) and \(F\) is \(C^2\) as a real functional on \(L^2\) near \(G\). Indeed \(J(u)=\norm{u}_r^q\) is \(C^2\) on the real Banach space underlying complex \(L^r\). Off zero this follows by differentiating \(\int |u|^r\); for \(j=0,1,2\) the resulting norms are bounded by \(C\norm{u}_r^{q-j}\), so the first two derivatives extend continuously through zero. If \(U_i\to U\) in \(L_T^qL_x^r\), the norm of \(J''(U_i)-J''(U)\) tends to zero in \(L_T^{q/(q-2)}\). Every subsequence admits a further one with summable \(L_T^qL_x^r\) differences; the sum of the pointwise \(L_x^r\) norms of these differences plus \(\norm{U(T)}_r\) supplies the \(L_T^q\) majorant for dominated convergence. The same argument for \(J'\), then integration along line segments, gives the \(C^2\) statement for the integrated norm. Composing with the bounded linear Strichartz map and subtracting the smooth mass term proves the claim. No third derivative of the functional on general \(L^2\) data will be used.
+
+Equip \(L^2\) with its real Hilbert structure. The tangent \(N_0=T_G\G\) is the complex span of \(G,x_1G,\ldots,x_dG,|x|^2G\)~\cite[(2.21)]{GNO}. Write \(N=N_0^\perp\). The operator \(\mathcal N\) has modes \(G L_k^{\nu+m}(|x|^2)Y_m(x)\) of degree \(2k+m\), where \(Y_m\) is a homogeneous harmonic polynomial of degree \(m\); in dimension one use even and odd Hermite functions, \(m=0,1\). The prior calculation~\cite[(2.19), (2.22), Proposition~2.11 and Remark~3.2]{GNO} gives \(F'(G)=0\) and a diagonal Hessian on \(N\) with eigenvalues proportional by a common positive constant to \(p_{k,m}(\lambda)-1\).
+
+In dimensions \(1\) through \(4\) the null space \(K\) in \(N\), with its common oscillator degree \(n\), is
+\begin{equation}\label{eq:null}
+\begin{array}{c|c|c}
+ d & K & n\\ \hline
+ 1,2 & \{G(v\cdot x)L_1^{d/2}(|x|^2):v\in\mathbb C^d\} & 3\\[2pt]
+ 3,4 & \{vG L_2^\nu(|x|^2):v\in\mathbb C\} & 4 .
+\end{array}
+\end{equation}
+There is a \emph{uniform} gap on \(W=N\ominus K\):
+\begin{equation}\label{eq:gap}
+ F''(G)[w,w]\leq -c_0\norm{w}_2^2\qquad (w\in W)
+\end{equation}
+for some \(c_0>0\). In fact, at these thresholds the supremum of \(p_{k,0}\) over \(k\ge4\) is strictly below \(p_{1,1}\le1\) by~\cite[(3.5)]{GNO}. The only additional radial indices in \(N\) are \(k=2,3\); the \(k=2\) exception is exactly the null mode in \(d=3,4\). For \(m\ge1,\ k\ge2\), the comparisons in~\cite[Lemma~3.1(i), (ii)]{GNO} give \(p_{k,m}\le p_{2,1}<p_{1,1}\); if \(d=1\), only \(m=1\) occurs here. For \(k=1,\ m\ge2\) they give \(p_{1,m}\le p_{1,2}<p_{1,1}\), and for \(k=0,\ m\ge2\), \(p_{0,m}\le\lambda<1\). The remaining \((1,1)\) is either in \(K\) or strictly below one. The eigenvalue normalization in~\cite[Proposition~2.11]{GNO} is independent of \(k,m\). Thus the bound does not deteriorate in high oscillator degree.
+
+\section{The fourth-order reduction on the full normal space}\label{sec:reduction}
+
+For \(v=GP\in K\), where \(P\) is a polynomial of degree at most \(n\), set \(z=e^{\ii nT}\). The lens evolution of \(G+v\) is \(G(1+zP)\). For small \(v\in K\) and \(w\in W\), the \(C^2\) property supplies a Taylor expansion in \(w\) alone:
+\begin{equation}\label{eq:taylor-w}
+ F(G+v+w)=F(G+v)+F'(G+v)[w]+\tfrac12F''(G)[w,w]+o(\norm{w}_2^2),
+\end{equation}
+uniformly as \((v,w)\to0\). Separate, higher-order expansions only along \(K\) are
+\begin{align}
+ F(G+v)&=A_4(v)+O(\norm{v}_2^5),\label{eq:taylor-v}\\
+ F'(G+v)[w]&=B(v,v,w)+O(\norm{v}_2^3\norm{w}_2).\label{eq:taylor-grad}
+\end{align}
+Here \(A_4\) is a real quartic and \(B\) is real quadratic in \(v\) and real linear in \(w\). In~\eqref{eq:taylor-v}, the constant, linear and quadratic terms vanish by criticality and the null Hessian. The cubic term vanishes because harmonic time translation by \(\pi/n\) sends \(v\) to \(-v\) and leaves the functional invariant. The first two terms of~\eqref{eq:taylor-grad} vanish by criticality and the fact that \(v\) is in the normal Hessian kernel.
+
+To justify the two higher-order expansions, normalize \(P\) on a bounded coefficient set and write \(v=\varepsilon GP\). On \(|x|\le|\varepsilon|^{-1/32}\), the factor \(\varepsilon zP\) has absolute value less than \(1/2\) for small \(\varepsilon\). Ordinary Taylor expansion of the scalar powers has remainders bounded by fixed polynomial weights times a Gaussian, uniformly in \(T\) and the coefficients. Outside this region every fixed polynomial times the Gaussian is smaller in the needed norms than every power of \(|\varepsilon|\). The spatial integral is uniformly close to its positive value at \(G\), allowing the outer power \(q/r\) to be expanded. The same argument works after adding \(\varepsilon^2 z^2GQ\) for bounded polynomial coefficients of degree at most \(2n\).
+
+For~\eqref{eq:taylor-grad}, apply this cutoff to the dual spatial density of the first term in \(F\), proportional to
+\[
+ \left(\int_{\mathbb R^d}|U|^r\,\dd x\right)^{q/r-1}|U|^{r-2}U,
+ \qquad U=G(1+\varepsilon zP).
+\]
+The scalar factor \(|1+\zeta|^{r-2}(1+\zeta)\) is smooth for \(|\zeta|<1/2\), and the Gaussian factor \(G^{r-1}\) also supplies the required \(L_x^{r'}\) tail. The uniform remainder is \(O(|\varepsilon|^3)\) in \(L_T^{q'}L_x^{r'}\), so pairing with the lens evolution of arbitrary \(w\) gives the error in~\eqref{eq:taylor-grad}. The mass gradient vanishes on \(W\), since \(w\perp G,v\).
+
+The quadratic coefficient of this dual density has time harmonics \(0,\pm2n\) only. Every occurrence of \(z\) or \(\overline z\) uses one copy of \(P\) or \(\overline P\), and the spatial norm factor has the same frequency rule. The degree-zero oscillator mode is excluded from \(W\). Time orthogonality, first on finite oscillator sums and then by the bounded dual pairing and density, therefore gives
+\begin{equation}\label{eq:forcing}
+ B(v,v,w)=B(v,v,\Pi_{2n}w),
+\end{equation}
+where \(\Pi_{2n}\) projects onto oscillator degree \(2n\). That entire degree is contained in \(W\), since it is distinct from the tangent degrees \(0,1,2\) and from \(n\).
+
+By~\eqref{eq:gap}, the quadratic function of \(w\)
+\(B(v,v,w)+\tfrac12F''(G)[w,w]\)
+has a unique maximizer \(\mathcal Q(v)\in W\). It is obtained by applying the bounded inverse of \(-F''(G)|_W\) to the Riesz vector of \(B(v,v,\cdot)\). It has oscillator degree \(2n\), is real quadratic in \(v\), and satisfies \(\norm{\mathcal Q(v)}_2\le C\norm{v}_2^2\). Define
+\begin{equation}\label{eq:M}
+ M(v)=A_4(v)+B(v,v,\mathcal Q(v))+\tfrac12F''(G)[\mathcal Q(v),\mathcal Q(v)].
+\end{equation}
+It is a real homogeneous quartic. If \(M(v)\le -c_1\norm{v}_2^4\), completing the square in~\eqref{eq:taylor-w}--\eqref{eq:taylor-grad} gives
+\begin{equation}\label{eq:square}
+ F(G+v+w)\le -c_1\norm{v}_2^4-\tfrac{c_0}{2}\norm{w-\mathcal Q(v)}_2^2
+               +o(\norm{v}_2^4+\norm{w}_2^2).
+\end{equation}
+Indeed \(\norm{v}_2^3\norm{w}_2=o(\norm{v}_2^4+\norm{w}_2^2)\), and
+\(\norm{w}_2^2\le 2\norm{w-\mathcal Q(v)}_2^2+C\norm{v}_2^4\).
+The remainder can therefore be absorbed. This reduction does not truncate away any uncontrolled \(L^2\) perturbations.
+
+\section{Sign of the optimized quartic}\label{sec:quartic}
+
+For \(v=GP\) and a candidate oscillator-degree \(2n\) correction \(GQ\), put
+\[
+ a=\frac r2,\qquad b=\frac qr,\qquad s=\frac q2,\qquad
+ F_1=aP,\qquad F_2=aQ+\binom a2P^2 .
+\]
+Use the coefficients
+\[
+ c_1=\M_\lambda(F_1),\qquad c_2=\M_\lambda(F_2),\qquad
+ A=\M_\lambda(|F_1|^2),\qquad
+ D=\M_\lambda(\overline{F_1}F_2),\qquad E=\M_\lambda(|F_2|^2).
+\]
+In the expansion of the spatial factor
+\(\M_\lambda(|1+\varepsilon zP+\varepsilon^2z^2Q|^{2a})\),
+the first-order terms are \(c_1z+\overline{c_1z}\), the second-order terms are \(A+c_2z^2+\overline{c_2z^2}\), the order-three first harmonics are \(Dz+\overline{Dz}\), and the fourth-order constant coefficient is \(E\). The other harmonics cannot contribute to the fourth-order time mean. To obtain this list, expand the analytic factor \((1+\varepsilon zP+\varepsilon^2z^2Q)^a\) on the inner cutoff region and multiply by its conjugate before averaging; the Gaussian tail argument in Section~\ref{sec:reduction} justifies the expansion.
+
+The coefficient of \(\varepsilon^4\) in \(F(G+\varepsilon GP+\varepsilon^2GQ)\) is thus
+\begin{equation}\label{eq:coefficient}
+\begin{aligned}
+ &bE+\binom b2\left(4\operatorname{Re}(\overline{c_1}D)+A^2+2|c_2|^2\right)\\
+ &\qquad+6\binom b3\left(|c_1|^2 A+\operatorname{Re}(\overline{c_1}^{\,2}c_2)\right)
+       +6\binom b4|c_1|^4\\
+ &\qquad-s\M_1(|Q|^2)-\binom s2\M_1(|P|^2)^2 .
+\end{aligned}
+\end{equation}
+The last line is from the mass term, using orthogonality of oscillator degrees \(0,n,2n\). Formula~\eqref{eq:coefficient} is exactly the polynomial in \(GQ\) optimized in~\eqref{eq:M}, by substituting \(\varepsilon v,\varepsilon^2 GQ\) into~\eqref{eq:taylor-w}--\eqref{eq:taylor-grad}. Merely setting \(Q=0\) would not give the relevant sign.
+
+\subsection{All forced corrections and complex polarizations}
+
+Write \(X=|x|^2\). In \(d=1\), take \(P=xL_1^{1/2}(X)\) and \(Q=tL_3^{-1/2}(X)\). The degree-six oscillator space is that single even line. In \(d=3,4\), take \(P=L_2^\nu(X)\) and \(Q=tL_4^\nu(X)\), because rotational invariance of the radial \(P\) makes the force radial in degree eight. For these real \(P\), conjugation combined with time reversal makes the forcing real; by the gap the imaginary coefficients optimize to zero. The null space in each of these dimensions is one complex line, whose phases are realized by time translation. A single such \(P\) suffices.
+
+In \(d=2\), compare the real polarization \(P=x_1L_1^1(X)\) with the circular polarization \(P=(x_1+\ii x_2)L_1^1(X)\). For the real polarization the only forced components of \(Q\) are
+\[
+ L_3^0(X),\qquad (x_1^2-x_2^2)L_2^2(X),
+\]
+and for the circular polarization the only forced component is
+\((x_1+\ii x_2)^2L_2^2(X)\). Indeed \(c_1=0\) for each odd \(P\), so the linear-in-\(Q\) terms of~\eqref{eq:coefficient} arise from \(E\) and \(|c_2|^2\) alone. In the real case \(P^2\) has angular orders zero and two and is even in \(x_2\). In the circular case \(P^2\) has only positive angular weight two and zero spatial mean. Angular orthogonality at degree six leaves precisely the stated Laguerre basis functions. In both cases the linear-in-\(Q\) terms in the selected basis have real coefficients, since their remaining radial expectations are real. All other coefficients, including the imaginary ones in these bases, cost strictly negative quadratic variation and so optimize to zero.
+
+To exhaust complex polarizations, write
+\[
+ P=\bigl(u_+(x_1+\ii x_2)+u_-(x_1-\ii x_2)\bigr)L_1^1(X).
+\]
+Spatial rotation gives opposite phases to \(u_+\) and \(u_-\), and oscillator time translation gives a common phase. These yield independent phases; reflection interchanges the two coefficients. Since these symmetries preserve \(F\), the Hessian and \(K,W\), they preserve \(M\). A real homogeneous quartic with these invariances is a linear combination of
+\[
+ (|u_+|^2+|u_-|^2)^2 \quad\text{and}\quad |u_+|^2|u_-|^2.
+\]
+At fixed sum of squared moduli it is affine in their product. Its two endpoints are a circular polarization and two coefficients of equal modulus, the latter giving a real polarization after the phase changes. Consequently, the signs at those two endpoints determine strict negativity on every nonzero complex null vector.
+
+\subsection{Exact coefficients}
+
+Write~\eqref{eq:coefficient} as \(C+\sum_j(L_j^{\mathrm{lin}}t_j+H_jt_j^2)\) in the real correction coefficients. Its quadratic part is negative on the selected sector, \(H_j<0\); the two real-polarization corrections in \(d=2\) have no mixed term by angular orthogonality. The maximum is
+\(C-\sum_j (L_j^{\mathrm{lin}})^2/(4H_j)\). For example, the \(d=1\) coefficients \((C,L_1^{\mathrm{lin}},H_1)\) are
+\((-567/500,-333/500,-231/1000)\).
+The \(d=2\) real coefficients are \(C=-3/4\) and
+\((L_j^{\mathrm{lin}},H_j)\) equal to \((-7/27,-5/27)\) and \((22/9,-38/9)\).
+The \(d=2\) circular row is \((-10/3,88/9,-76/9)\).
+
+The arithmetic uses the Laguerre formula and Gaussian moments
+\begin{equation}\label{eq:moments}
+\begin{aligned}
+ L_j^\alpha(X)&=\sum_{i=0}^{j}\frac{(-1)^i}{i!}\binom{j+\alpha}{j-i}X^i,&
+ \M_\lambda(X^i)&=\lambda^i(d/2)_i,\\
+ \M_\lambda(x_\ell^{2i})&=(\lambda/2)^i(2i-1)!!,\qquad&
+ \M_\lambda(x_\ell^{2i+1})&=0,
+\end{aligned}
+\end{equation}
+where \((\cdot)_i\) is the rising factorial, \((-1)!!=1\), and coordinates are independent. Use Cartesian moments in the real \(d=1,2\) cases and radial moments in the \(d=2\) circular case: there \(|x_1+\ii x_2|^2=X\), so \(E\) has radial weight \(X^2\). In order of dimensions \(1,2,3,4\), the values of \(\lambda\) are
+\[
+ \frac15,\quad\frac13,\quad\frac{3+2\sqrt7}{19},\quad\frac{2+\sqrt{15}}{11}.
+\]
+The resulting optimized coefficients, in the unnormalized polynomial representatives above, are
+\begin{equation}\label{eq:values}
+\begin{array}{c|c}
+ d\text{ and polarization} & \text{optimized fourth coefficient}\\ \hline
+ 1 & -10071/15400\\
+ 2\text{ real} & -1567/5130\\
+ 2\text{ circular} & -86/171\\
+ 3 & \text{strictly between }-307/1000\text{ and }-306/1000\\
+ 4 & \text{strictly between }-22/1000\text{ and }-21/1000 .
+\end{array}
+\end{equation}
+In dimensions three and four, respectively, the exact values are
+\begin{align}
+ &-\frac{5155982813995}{8282915011232}
+       +\frac{495208712385}{4141457505616}\sqrt7,\label{eq:d3}\\
+ &-\frac{1459878402429}{602594160872}
+       +\frac{46690168077}{75324270109}\sqrt{15}.\label{eq:d4}
+\end{align}
+The strict enclosures follow by comparing squared positive rationals. The companion exact replay \path{RATIONAL-REPLAY.js} evaluates~\eqref{eq:coefficient} using~\eqref{eq:moments} in \(\mathbb Q\), \(\mathbb Q(\sqrt7)\), or \(\mathbb Q(\sqrt{15})\), checks \(H_j<0\), verifies the zero mixed term, and reproduces the strict sign checks and the endpoint witness below. Negativity for all nonzero \(v\in K\), and compactness of the unit sphere of \(K\), give \(M(v)\le -c_1\norm{v}_2^4\) as required.
+
+\section{From the normal estimate to the Gaussian orbit}\label{sec:modulation}
+
+In dimensions \(1\) through \(4\), use~\eqref{eq:values} in~\eqref{eq:square} and absorb the remainder to obtain
+\[
+ -F(G+v+w)\ge c\left(\norm{v}_2^4+\norm{w-\mathcal Q(v)}_2^2\right).
+\]
+Since \(\mathcal Q(v)=O(\norm{v}_2^2)\), the right side controls the fourth power of the normal distance: \(\norm{v+w}_2^4\le C(\norm{v}_2^4+\norm{w-\mathcal Q(v)}_2^2)\) there. The comparison between \(\delta\) and \(-F\) now gives a quartic bound in the full normal space.
+
+For nonzero \(f\) sufficiently close to \(\G\) relative to its mass, take a closest Gaussian \(g\). Existence and orthogonality of the metric projection follow from the geometric argument in the proof of~\cite[Lemma~4.2, (4.12)--(4.13)]{GNO}; this part of the argument does not use a sharp global inequality. Apply a unitary Schrödinger symmetry and a common scalar to send \(g\) to \(G\). Before rescaling, residual orthogonality in particular gives
+\(\norm{g}_2^2=\norm{f}_2^2-\dist(f,\G)^2\).
+The rescaled residual lies in \(N\), with its norm a fixed multiple of \(\dist(f,\G)/\norm{g}_2\). Restoring the quadratic scaling of \(\delta\) gives~\eqref{eq:quartic-deficit}. The estimate is strict off the orbit because the nearest Gaussian exists.
+
+For nonzero \(v\in K\), the curve \(G+\varepsilon v\) has \(\delta=O(\varepsilon^4)\) and
+\begin{equation}\label{eq:distance}
+ \dist(G+\varepsilon v,\G)=|\varepsilon|\,\norm{v}_2+o(|\varepsilon|).
+\end{equation}
+Here the local tangent formula applies to the full orbit, not just a chosen chart: every Gaussian approaching \(G\) in \(L^2\) eventually lies in that chart. To see this, normalize masses and write a Gaussian with real width \(a>0\), imaginary width \(b\), center \(y\), modulation \(\xi\), and constant phase. The absolute overlap with \(G\) is bounded by its positive-envelope Gaussian affinity, which tending to one forces \(a\to1\) and \(y\to0\). With \(m=ay/(1+a)\), the remaining absolute phase factor obtained by completing the square is
+\[
+ \left(1+\frac{b^2}{(1+a)^2}\right)^{-d/4}
+ \exp\!\left(-\frac{(1+a)|\xi-b(m-y)|^2}
+                   {2((1+a)^2+b^2)}\right).
+\]
+Its convergence to one forces \(b,\xi\to0\), and the overlap also fixes the limiting constant phase. The smooth local graph is tangent to \(N_0\), so for a normal \(v\) one obtains~\eqref{eq:distance}; any closest point for the curve is \(O(|\varepsilon|)\) from \(G\) and has normal displacement \(o(|\varepsilon|)\) in this chart. Hence a positive quadratic lower bound in the distance cannot hold.
+
+\section{Five dimensions: a saddle and separation from global optimality}\label{sec:five}
+
+Now take \(d=5\), \(r=10/3\), \(q=2\), so \(\lambda=3/5\), \(a=5/3\), \(b=3/5\), \(s=1\). The radial \(P=L_2^{3/2}(X)\) is the known Hessian null direction~\cite[Remark~3.2]{GNO}. Consider the actual finite curve
+\begin{equation}\label{eq:trial}
+ f_\varepsilon
+  =G\bigl[1+\varepsilon L_2^{3/2}(X)+2\varepsilon^2 L_4^{3/2}(X)\bigr].
+\end{equation}
+The same finite Gaussian-tail expansion justifying~\eqref{eq:coefficient} applies: it does not require \(C^2\) regularity on a neighborhood of arbitrary endpoint data. For \(Q=tL_4^{3/2}(X)\) the fourth coefficient is
+\[
+ -\frac{92043}{31250}+\frac{67221}{15625}t-\frac{157773}{125000}t^2.
+\]
+In~\eqref{eq:trial} this equals \(9534/15625\); the quadratic coefficient is zero and the finite-curve expansion is even by time translation \(z\mapsto-z\). Thus \(F(f_\varepsilon)=\tfrac{9534}{15625}\varepsilon^4+o(\varepsilon^4)>0\) for all sufficiently small nonzero \(\varepsilon\). There are also lower-gain data arbitrarily close to \(G\): the second variation along \(G(x_1^2-x_2^2)\) is strictly negative, since \(p_{0,2}(\lambda)=\lambda=3/5\)~\cite[Proposition~2.11 and \S3]{GNO}. This is a saddle by signs of nearby gains, not a positive eigenvalue of the Gaussian Hessian.
+
+Fix one sufficiently small nonzero \(\varepsilon\) in~\eqref{eq:trial}. Along the admissible curve, \(F_{q,r}(f_\varepsilon)\) is continuous up to \(r=10/3\). In the normalized lens expression~\eqref{eq:lens}, the fixed finite polynomial and the Gaussian densities give integrable, uniform bounds for \(r\) in a compact interval about the endpoint on the admissible side; harmonic time is compact. The positive gain therefore persists for this same datum on some \((r_*,10/3)\), with \(r_*>2\). It disproves global Gaussian optimality there. The earlier theorem~\cite[Theorem~1.2(a)]{GNO} still supplies quadratic local stability on that open interval. Neither this comparison nor~\eqref{eq:trial} determines the global sharp constant or a non-Gaussian maximizer.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\setlength{\parsep}{0pt}
+\bibitem{G}
+F. Gonçalves,
+\href{https://doi.org/10.1093/imrn/rnx200}{\emph{Orthogonal polynomials and sharp estimates for the Schrödinger equation}},
+Int. Math. Res. Not. IMRN 2019, no.~8, 2356--2383.
+\href{https://arxiv.org/abs/1702.08510v2}{arXiv:1702.08510v2}.
+\bibitem{GNO}
+F. Gonçalves, G. Negro, and D. Oliveira e Silva,
+\href{https://arxiv.org/abs/2609.11644v1}{\emph{Gaussians do not always maximize mixed-norm Strichartz inequalities for the Schrödinger equation}},
+arXiv:2609.11644v1 (2026).
+\bibitem{VFM}
+N. Valenzuela, R. Freire, and C. Muñoz,
+\href{https://arxiv.org/abs/2605.04918v1}{\emph{Neural discovery of Strichartz extremizers}},
+arXiv:2605.04918v1 (2026).
+\end{thebibliography}
+\endgroup
+\end{document}

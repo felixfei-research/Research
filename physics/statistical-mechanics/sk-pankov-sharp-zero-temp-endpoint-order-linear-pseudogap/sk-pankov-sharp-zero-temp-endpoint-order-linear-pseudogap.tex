@@ -1,0 +1,260 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{unicode-math}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\usepackage[hidelinks,breaklinks]{hyperref}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{0.25em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\erf}{\operatorname{erf}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\title{Sharp endpoint orders and a linear cavity-field pseudogap\\ in the zero-temperature Sherrington--Kirkpatrick model}
+\author{Felix Dongting Fei}
+\date{21 December 2026}
+\hypersetup{pdftitle={Sharp endpoint orders and a linear cavity-field pseudogap in the zero-temperature Sherrington--Kirkpatrick model},pdfauthor={Felix Dongting Fei},pdfsubject={Zero-temperature Parisi endpoint estimates and the terminal cavity law in pure zero-field SK},pdfkeywords={Sherrington--Kirkpatrick model, spin glasses, zero temperature, Parisi PDE, Parisi diffusion, full replica symmetry breaking, Pankov scaling, linear pseudogap}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the pure zero-field Sherrington--Kirkpatrick model, we establish sharp two-sided endpoint orders for the zero-temperature Parisi minimizer \(\gamma\) and the density \(p_t\) of its cavity diffusion. With \(\tau=1-t\), the orders are \(\gamma(t)\asymp\tau^{-1/2}\), \(\gamma'(t)\asymp\tau^{-3/2}\), and \(p_t(x)\asymp\sqrt{\tau}+|x|\) uniformly near \((1,0)\). The terminal cavity field has a continuous density \(p_1\) with \(p_1(x)\asymp |x|\) near zero. These are bounds by positive multiples, not a slope limit or convergence to a similarity profile. The proof combines the full-support moment identities with backward parabolic barriers and an inverse-flow formula for the cavity density.
+\end{abstract}
+
+\section{Statement and context}\label{sec:statement}
+
+We use the pure zero-field Sherrington--Kirkpatrick covariance normalization \(\xi(t)=t^2/2\). Let \(\gamma:[0,1)\to[0,\infty)\) be the nondecreasing, right-continuous, integrable zero-temperature Parisi minimizer. The variational functional and its PDE in this normalization are
+\[
+ \mathcal P(\gamma)=u(0,0)-\frac12\int_0^1 t\gamma(t)\,\dd t,\qquad
+ u_t=-\frac12\bigl(u_{xx}+\gamma(t)u_x^2\bigr),\qquad u(1,x)=|x|.
+\]
+Write \(m=u_x\), \(A=m_x\), \(B=m_{xx}\), and \(D=m_{xxx}\). The Parisi cavity diffusion and its density before terminal time are denoted by
+\[
+ \dd X_t=\gamma(t)m(t,X_t)\,\dd t+\dd W_t,\qquad X_0=0,\qquad
+ \Prob(X_t\in\dd x)=p_t(x)\,\dd x \quad(0<t<1),
+\]
+where \(W\) is standard Brownian motion. Put \(\tau=1-t\).
+
+\begin{theorem}\label{thm:main}
+There are constants \(c,C,\delta>0\) such that for \(1-\delta<t<1\),
+\begin{equation}\label{eq:op}
+ c\tau^{-1/2}\leq\gamma(t)\leq C\tau^{-1/2},\qquad
+ c\tau^{-3/2}\leq\gamma'(t)\leq C\tau^{-3/2},
+\end{equation}
+and for these \(t\) and \(|x|<\delta\),
+\begin{equation}\label{eq:wedge}
+ c(\sqrt{\tau}+|x|)\leq p_t(x)\leq C(\sqrt{\tau}+|x|).
+\end{equation}
+The terminal law of \(X_1=\lim_{t\uparrow1}X_t\) has a continuous even density \(p_1\) with \(p_1(0)=0\) and
+\begin{equation}\label{eq:terminal}
+ c|x|\leq p_1(x)\leq C|x| \qquad (|x|<\delta).
+\end{equation}
+In particular, \(\Prob(|X_1|<h)\asymp h^2\) as \(h\downarrow0\).
+\end{theorem}
+
+The linear suppression of the frozen-field density was seen numerically at zero temperature by Sommers and Dupont~\cite{SD}, who derived coupled equations for the magnetization and the frozen-field distribution. Pankov~\cite[Eqs.~(5)--(12), Figs.~1--3]{Pankov} obtained a similarity solution from a scaling ansatz, computed its constants, and studied its stability through a linearized analysis and numerical integration. De Chirico and Leuzzi~\cite[Sec.~III.1, Eq.~(41), Table~2 and App.~B.2]{DCL} revisit the equilibrium scaling in their study of excited states and compute the corresponding pseudogap slope. Theorem~\ref{thm:main} proves the two-sided powers for the actual zero-temperature Parisi minimizer and its specified diffusion, without assuming similarity. It gives neither limiting amplitudes nor microscopic finite-size field convergence.
+
+The proof uses full support and smoothness on \([0,1)\) from Chen~\cite[Theorem~1.3 and Eq.~(1.5)]{Chen} and the full-support identities of OpenAI~\cite[Theorem~1.1]{OAI}. The lower bound for \(\gamma'\) uses a prior coercivity inequality at the actual minimizer, recalled in Section~\ref{sec:derivative}. That inequality is not needed for the two-sided orders of \(\gamma\) and \(p_t\) or the terminal density statement. Chen's positive-temperature endpoint \(q_\beta\) in~\cite[Theorem~1.2]{Chen} is a separate quantity.
+
+\section{Contact identities and density comparisons}\label{sec:identities}
+
+Unless otherwise stated, the arguments of \(m,A,B,D\) in an expectation are \((t,X_t)\). By full support, the variational contact identity holds at every time, so \(\E m^2=t\); see Chen~\cite[Proposition~3.2 and Lemma~3.8]{Chen}. Applying It\^o's formula along the true diffusion gives \(\dd m=A\,\dd W_t\) and \(\dd A=-\gamma A^2\,\dd t+B\,\dd W_t\). Differentiating \(\E m^2=t\), and then \(\E A^2=1\), yields
+\begin{equation}\label{eq:contact}
+ \E(1-m^2)=\tau,\qquad \E A^2=1,\qquad
+ \E B^2=2\gamma(t)\E A^3.
+\end{equation}
+All differentiations are on compact intervals with \(t<1\), where the required spatial derivatives are bounded and the polynomial moments have the regularity in Chen~\cite[Lemmas~3.1 and~3.14]{Chen}. The identities extend from almost every time by continuity. The PDE and the diffusion are symmetric: \(u,p_t\) are even and \(m\) is odd. We also use \(A>0\), \(0\leq m<1\) on \(x\geq0\), and \(B\leq0\) on \(x>0\), from Chen~\cite[Lemmas~3.1 and~3.4]{Chen}.
+
+\begin{lemma}\label{lem:center}
+For \(0<t<1\), put \(G=\gamma(t)\). Then
+\begin{equation}\label{eq:ratio}
+ \exp\!\left(-\frac{x^2}{2t}-G|x|\right)
+ \ \leq\ \frac{p_t(x)}{p_t(0)}
+ \ \leq\ \exp(G|x|) \qquad (x\in\mathbb R).
+\end{equation}
+For \(x\geq0\) the gradient also satisfies
+\begin{equation}\label{eq:barrier}
+ m(t,x)\geq\tanh(Gx),\qquad
+ m(t,x)\geq\erf\!\left(\frac{x}{\sqrt{2\tau}}\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For the density comparison set \(Q_t(x)=p_t(x)e^{-G u(t,x)}\). The Brownian-bridge formula of Chen~\cite[Lemma~3.6, (3.24)]{Chen} gives
+\begin{equation}\label{eq:bridge}
+ Q_t(x)=\frac{c_0}{\sqrt{2\pi t}}e^{-x^2/(2t)}
+       \E\exp\!\left(-\int_{(0,t]}u\bigl(s,U_s+(s/t)x\bigr)\,\dd\gamma(s)\right),
+\end{equation}
+with \(U\) a bridge from zero to zero and \(c_0\) independent of \(x\). Because \(u\) is one-Lipschitz, the weight on each bridge is at least \(e^{-G|x|}\) times the weight at \(x=0\): the total Stieltjes mass of \((0,t]\) is at most \(G\). Also \(u(t,x)\geq u(t,0)\). These facts give the lower bound in~\eqref{eq:ratio}. For the upper bound, use even log-concavity of \(Q_t\) from Chen~\cite[Proposition~3.7]{Chen}, so that \(Q_t(x)\leq Q_t(0)\), and use \(u(t,x)-u(t,0)\leq |x|\).
+
+For~\eqref{eq:barrier}, first use terminal datum \(h_L(x)=L^{-1}\log\cosh(Lx)\) and capped coefficient \(\gamma\wedge L\), with \(L\geq G\) and \(L>0\). On the positive half-line, reverse time as \(r=1-t\); the gradient solves
+\[
+ m_r=\tfrac12m_{xx}+(\gamma\wedge L)(1-r)m m_x
+\]
+with zero value at the lateral boundary. The fixed \(\tanh(Gx)\) is stationary for coefficient \(G\) and a subsolution for any larger coefficient. This includes the future interval from the chosen \(t\) to \(1\) by monotonicity of \(\gamma\). Its value at the initial reverse time is bounded above by \(\tanh(Lx)\). The heat evolution of \(\tanh(Lx)\) with the odd extension is nonnegative and increasing for \(x\geq0\); it is likewise a subsolution. At a fixed \(L\), the equation for the difference of two candidates has bounded drift and zeroth-order coefficients, using \(a a_x-b b_x=a(a_x-b_x)+b_x(a-b)\). Bounded half-line comparison follows by exhaustion, for example with a growing quadratic spatial barrier in the difference equation. Pass to the uncapped solution on compact time strips by Chen~\cite[Lemma~3.3, (3.14), and Lemma~3.4]{Chen}. The heat evolution of \(\tanh(Lx)\) tends to that of \(\sgn(x)\), which is \(\erf(x/\sqrt{2\tau})\). This proves both inequalities for the actual time-dependent \(\gamma\).
+\end{proof}
+
+\section{The center scale and the order of \texorpdfstring{\(\gamma\)}{gamma}}\label{sec:center}
+
+Take \(t\geq1/2\) and \(G=\gamma(t)\geq1\); for \(G<1\) the upper bound for \(\gamma\) is automatic. By~\eqref{eq:contact}, \eqref{eq:ratio} and the hyperbolic-tangent barrier,
+\[
+ \tau\leq\frac{p_t(0)}{G}\int_{\mathbb R} e^{|y|}\sech^2(y)\,\dd y.
+\]
+On \([0,1/G]\), \eqref{eq:ratio} gives \(p_t\geq e^{-2}p_t(0)\). Cauchy--Schwarz and~\eqref{eq:barrier} give
+\[
+ \int_0^{1/G} A(t,x)^2\,\dd x
+  \ \geq\ G m(t,1/G)^2
+  \ \geq\ G\tanh^2(1).
+\]
+So \(\E A^2=1\) implies \(1\geq e^{-2}p_t(0)G\tanh^2(1)\). Combining the last two estimates yields \(G\leq C/\sqrt{\tau}\).
+
+For every fixed integer \(j\geq1\), we will use the global derivative bounds
+\begin{align}
+ |\partial_x^j m(t,x)|&\leq C_j\tau^{-j/2},\label{eq:uniform}\\
+ |\partial_x^j m(t,x)|&\leq C_j\tau^{-j/2}\exp(-c_j x^2/\tau).\label{eq:gaussian}
+\end{align}
+For the first estimate, use the reverse-time equation on \([t,t+\tau/2]\) and rescale space by \(\sqrt{\tau}\) and time by \(\tau\). The coefficient multiplying the quadratic transport term is now bounded, since \(\sqrt{\tau}\gamma\) is bounded throughout that interval, and \(|m|\leq1\). Heat Duhamel for the first derivative gives a bound for its rescaled supremum \(f(r)\) of the form
+\[
+ f(r)\leq c r^{-1/2}+C\int_0^r(r-v)^{-1/2}f(v)\,\dd v,\qquad r>0 .
+\]
+Iterating the half-order kernel gives Gamma-function denominators \(\Gamma(n/2)\); the resulting series is bounded on intervals separated from \(r=0\), and the remainder tends to zero for each initially smooth strip. For higher derivatives take nested interior reverse-time slabs. The equation for the derivative of order \(j\) consists of heat evolution, transport with bounded coefficient proportional to \(m\), and products of derivatives of order at most \(j\). Once the derivatives through \(j\) are bounded, the heat argument gives the \((j+1)\)-st bound on a smaller slab. This proves~\eqref{eq:uniform} after rescaling.
+
+For~\eqref{eq:gaussian}, the error-function barrier and oddness bound \(m-\sgn(x)\) by a Gaussian in the rescaled variable \(y=x/\sqrt{\tau}\) on unit neighborhoods of large \(|y|\). An order-\(j\) forward finite difference in \(y\), with step \(0<h\leq1/j\), bounds the derivative by \(C_jh^{-j}\) times that local supremum plus \(C_jh\) times the supremum of the derivative of order \(j+1\) there, by Taylor's formula. Take \(h\) to be a fixed positive fractional power of the small Gaussian supremum (or use its Gaussian upper bound in that choice) and apply~\eqref{eq:uniform} for order \(j+1\). At bounded \(y\) the uniform estimate alone suffices. This gives~\eqref{eq:gaussian} with possibly smaller Gaussian exponent.
+
+On \(|x|\leq d\sqrt{\tau}\) with a small fixed \(d>0\), \eqref{eq:uniform} gives \(|m|\leq1/2\), and \eqref{eq:ratio} gives \(p_t(x)\geq c_d p_t(0)\). The first identity in~\eqref{eq:contact} therefore implies \(p_t(0)\leq C\sqrt{\tau}\). Conversely \eqref{eq:barrier} yields \(1-m^2\leq C e^{-x^2/(2\tau)}\), and \eqref{eq:ratio} gives \(p_t(x)\leq p_t(0)e^{C|x|/\sqrt{\tau}}\). Integration gives \(\tau\leq C p_t(0)\sqrt{\tau}\). Consequently for each fixed \(K>0\),
+\begin{equation}\label{eq:core}
+ p_t(0)\asymp\sqrt{\tau},\qquad
+ p_t(x)\asymp\sqrt{\tau}\quad (|x|\leq K\sqrt{\tau}),\qquad
+ p_t(x)\leq C\sqrt{\tau}\,e^{C|x|/\sqrt{\tau}}\quad(x\in\mathbb R),
+\end{equation}
+with constants in the central comparison allowed to depend on \(K\).
+
+Let \(b_0=\erf(1/\sqrt{2})>0\). By concavity of \(m(t,\cdot)\) on the positive half-line and~\eqref{eq:barrier}, \(A(t,0)\geq b_0/\sqrt{\tau}\). Since \(A\) is decreasing on that half-line and \(\int_0^x A(t,z)\,\dd z=m(t,x)\leq1\), we have \(A(t,K\sqrt{\tau})\leq 1/(K\sqrt{\tau})\). Fix \(K>2/b_0\). Cauchy--Schwarz for \(B=\partial_x A\) then gives
+\[
+ \int_0^{K\sqrt{\tau}} B(t,x)^2\,\dd x \ \geq\ c\tau^{-3/2}.
+\]
+Using the density lower bound in~\eqref{eq:core} on this interval yields \(\E B^2\geq c/\tau\). On the other hand, \(\E A^3\leq\|A\|_\infty\E A^2\leq C\tau^{-1/2}\) by~\eqref{eq:uniform} and~\eqref{eq:contact}. The last identity in~\eqref{eq:contact} proves \(\gamma(t)\geq c\tau^{-1/2}\).
+
+\section{The sharp order of \texorpdfstring{\(\gamma'\)}{gamma prime}}\label{sec:derivative}
+
+For \(k=3,4\), the lower density bound in~\eqref{eq:core}, H\"older's inequality on \([0,\sqrt{\tau}]\), and \(\int_0^{\sqrt{\tau}}A(t,x)\,\dd x\geq b_0\) imply \(\E A^k\geq c\tau^{(2-k)/2}\). For the reverse bounds use \(\E A^2=1\) and~\eqref{eq:uniform}. Thus
+\begin{equation}\label{eq:moments}
+ \E A^3\asymp\tau^{-1/2},\qquad \E A^4\asymp\tau^{-1}.
+\end{equation}
+By~\eqref{eq:gaussian} for \(D=\partial_x^3 m\) and the global bound in~\eqref{eq:core},
+\[
+ \E D^2
+ \ \leq\ C\tau^{-3}\sqrt{\tau}\int_{\mathbb R}
+      e^{-c x^2/\tau+C|x|/\sqrt{\tau}}\,\dd x
+ \ \leq\ C'\tau^{-2}.
+\]
+Further, \(\E(AB^2)\leq\|A\|_\infty\E B^2\leq C\tau^{-3/2}\) by \eqref{eq:contact}, \eqref{eq:uniform} and the order of \(\gamma\). It\^o's formula gives \(\dd B=-3\gamma A B\,\dd t+D\,\dd W_t\). In particular
+\[
+ \frac{\dd}{\dd t}\E B^2=\E D^2-6\gamma\E(AB^2),\qquad
+ \frac{\dd}{\dd t}\E A^3=3\E(AB^2)-3\gamma\E A^4.
+\]
+These differentiations are justified by Chen~\cite[Lemma~3.14]{Chen}. Differentiating \(\E B^2=2\gamma\E A^3\) gives the identity of OpenAI~\cite[Corollary~6.4, (6.12)]{OAI} in the present notation:
+\begin{equation}\label{eq:derivative}
+ 2\gamma'\E A^3=\E D^2-12\gamma\E(AB^2)+6\gamma^2\E A^4 .
+\end{equation}
+The right-hand side is at most \(C\tau^{-2}\), proving the upper bound on \(\gamma'\) by~\eqref{eq:moments}.
+
+For the lower bound use OpenAI~\cite[Corollary~6.4, (6.9)]{OAI}, namely
+\begin{equation}\label{eq:oai}
+ 2\gamma'\E A^3\ \geq\ \frac{\gamma^2}{1000}\E A^4
+ \qquad (0<t<1).
+\end{equation}
+This is the actual-minimizer version of the integrated coercivity in~\cite[Prop.~4.2]{OAI}, \(\E[z^2-12vw^2+6v^4]\geq \E v^4/1000\), in the scaled variables \(v=\gamma A,\ w=\gamma B,\ z=\gamma D\) on a constant-coefficient interval. To pass to the minimizer at a fixed \(t\), its proof uses monotone approximants that agree with the exact positive value \(\gamma(t)\) on shrinking windows about \(t\), and convergence of derivatives and moments on compact strips. Upon division by \(\gamma(t)^2\), the lower bound on the right-hand side of~\eqref{eq:derivative} is exactly~\eqref{eq:oai}. Substitution of the order of \(\gamma\) and~\eqref{eq:moments} proves \(\gamma'\geq c\tau^{-3/2}\).
+
+\section{The inverse flow and the terminal cavity field}\label{sec:flow}
+
+Let \(b(r,y)=\gamma(r)m(r,y)\), and fix \(0<s<t<1\). For each fixed realization of the Brownian increments after \(s\), the additive-noise flow from time \(s\) to time \(t\) is a strictly increasing bijection of \(\mathbb R\). Its forward spatial derivative is \(\exp(\int_s^t b_y(r,Y_r)\,\dd r)\) along the trajectory, and its displacement differs from the Brownian increment by a uniformly bounded amount. For terminal value \(x\) let the inverse trajectory be
+\begin{equation}\label{eq:inverse-trajectory}
+ Y_r=x-(W_t-W_r)-\int_r^t b(v,Y_v)\,\dd v,\qquad s\leq r\leq t .
+\end{equation}
+Conditional on these increments, changing variables from the density of \(X_s\) gives
+\begin{equation}\label{eq:inverse-density}
+ p_t(x)=\E\!\left[p_s(Y_s)
+       \exp\!\left(-\int_s^t b_y(r,Y_r)\,\dd r\right)\right].
+\end{equation}
+Here \(X_s\) is independent of the future increments; no independence for the backward variable \(Y_s\) is required. Also \(b_y\geq0\), so the exponential factor is at most one.
+
+Choose a small constant \(k>0\) such that \(2Ck\leq1/8\) for the upper bound \(\gamma(r)\leq C(1-r)^{-1/2}\) near \(1\). Take \(x>0\) sufficiently small with \(\sqrt{\tau}\leq kx\), and set \(h=kx\) and \(s=1-h^2\leq t\). The equality case is already covered by~\eqref{eq:core}. On all paths,
+\[
+ \int_s^t |b(r,Y_r)|\,\dd r\leq 2C h\leq x/8,\qquad
+ |Y_s|\leq x+|W_t-W_s|+x/8 .
+\]
+The global upper bound at time \(s\) in~\eqref{eq:core} gives \(p_s(Y_s)\leq C h e^{C|Y_s|/h}\). Since \(t-s\leq h^2\), the exponential moment \(\E e^{C|W_t-W_s|/h}\) is bounded uniformly. It follows from~\eqref{eq:inverse-density} that \(p_t(x)\leq C'h\leq C''x\).
+
+For a lower bound use the event
+\[
+ \sup_{s\leq r\leq t}|W_t-W_r|\leq x/8 ,
+\]
+whose probability by Brownian reversal and scaling is at least
+\(\Prob(\sup_{0\leq v\leq1}|W_v|\leq 1/(8k))>0\).
+On this event \(Y_r\in[3x/4,5x/4]\). Concavity of \(m\) at each \(r\) and~\eqref{eq:barrier} imply, for \(y>0\),
+\begin{align*}
+ m_x(r,y)
+ &\leq \frac{2}{y}\bigl(m(r,y)-m(r,y/2)\bigr)\\
+ &\leq \frac{2}{y}
+      \left[1-\erf\!\left(\frac{y}{2\sqrt{2(1-r)}}\right)\right].
+\end{align*}
+Hence on the event
+\[
+ b_y(r,Y_r)\leq C x^{-1}(1-r)^{-1/2}
+                e^{-c x^2/(1-r)} .
+\]
+Its integral is bounded uniformly, by substituting \(v=(1-r)/x^2\in(0,k^2]\). The same event gives \(|Y_s|/h\leq5/(4k)\), so \(p_s(Y_s)\geq c h\) by~\eqref{eq:core}. Equation~\eqref{eq:inverse-density} gives \(p_t(x)\geq c'x\). In the complementary region \(|x|\leq\sqrt{\tau}/k\), use the central comparison with \(K=1/k\). These estimates and evenness prove~\eqref{eq:wedge}.
+
+For the terminal limit, integrability of \(\gamma\) and \(|m|\leq1\) give \(X_t\to X_1\) almost surely. In~\eqref{eq:inverse-density} now fix a time \(s\in(0,1)\) independent of \(x\) and \(t\). For a fixed \(x\ne0\) and each continuous Brownian path, \eqref{eq:inverse-trajectory} shows that inverse trajectories with terminal values in a small compact neighborhood of \(x\) stay bounded away from zero for all sufficiently late \(r\leq t\), uniformly as \(t\uparrow1\). Indeed the inverse displacement is bounded by the Brownian modulus of continuity plus the small terminal integral of \(\gamma\). The preceding concavity estimate and evenness thus give an integrable late-time bound for \(b_y\) on these paths and the segments between them. On earlier compact time strips the spatial Lipschitz bound is uniform. For two terminal times tending to \(1\), compare the inverse trajectories at the smaller terminal time by the direct displacement bound, then propagate backward by Gronwall. This gives pathwise convergence of \(Y_s\) and of the trajectories on earlier strips, uniformly for such terminal values. Dominated convergence in the Jacobian integral follows from the late-time bound and the earlier strip bounds.
+
+For fixed \(s\), \eqref{eq:ratio} and~\eqref{eq:inverse-trajectory} bound \(p_s(Y_s)\) on each such neighborhood by a constant times \(\exp(C_s\sup_{s\leq r\leq1}|W_r-W_s|)\). This is integrable. Consequently~\eqref{eq:inverse-density} has a locally uniform limit away from zero, which is continuous there and is the density of the weak limit law there. Finally~\eqref{eq:wedge} implies
+\[
+ \Prob(|X_t|<a)\leq C(a\sqrt{\tau}+a^2)
+\]
+for small \(a>0\). Applying the open-set inequality for weak convergence and sending \(a\downarrow0\) rules out an atom at zero. Setting \(p_1(0)=0\), the wedge bound and pointwise limit give~\eqref{eq:terminal} and continuity at zero. Integrating~\eqref{eq:terminal} gives the asserted order of the small-field mass. This finishes the proof.
+
+\section{Scope of the endpoint orders}
+
+The estimates do not identify either \(\lim_{t\uparrow1}\sqrt{1-t}\,\gamma(t)\) or \(\lim_{x\to0}p_1(x)/|x|\). In particular they do not exclude bounded log-time oscillation of \(e^{-\rho/2}\gamma(1-e^{-\rho})\). The existence or uniqueness of a stationary similarity profile alone would not identify the limiting behavior of the actual minimizer. The field in~\eqref{eq:terminal} is the zero-temperature Parisi cavity field; a microscopic finite-\(N\) field law and a positive-temperature boundary crossover are separate issues.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\setlength{\parsep}{0pt}
+\bibitem{SD}
+H.-J. Sommers and W. Dupont,
+\href{https://doi.org/10.1088/0022-3719/17/32/012}{\emph{Distribution of frozen fields in the mean-field theory of spin glasses}},
+J. Phys. C: Solid State Phys. \textbf{17} (1984), 5785--5793.
+
+\bibitem{Pankov}
+S. Pankov,
+\href{https://doi.org/10.1103/PhysRevLett.96.197204}{\emph{Low-temperature solution of the Sherrington--Kirkpatrick model}},
+Phys. Rev. Lett. \textbf{96} (2006), 197204.
+\href{https://arxiv.org/abs/cond-mat/0512253}{Author version}.
+
+\bibitem{DCL}
+T. De Chirico and L. Leuzzi,
+\href{https://arxiv.org/abs/2612.23434v1}{\emph{Marginal all the way down to equilibrium: full replica symmetry breaking among excited metastable states in the landscape of the Sherrington--Kirkpatrick spin glass}},
+arXiv:2612.23434v1 (14 December 2026).
+
+\bibitem{Chen}
+H.-B. Chen,
+\href{https://arxiv.org/abs/2607.18032v1}{\emph{FRSB in the SK spin glass: convergence to full-interval support at zero temperature}},
+arXiv:2607.18032v1 (20 July 2026).
+
+\bibitem{OAI}
+OpenAI,
+\href{https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Full-support-of-the-zero-temperature-Sherrington-Kirkpatrick-order-parameter-September-27-2026/main.pdf}{\emph{Full support of the zero-temperature Sherrington--Kirkpatrick order parameter}},
+preprint, 27 September 2026.
+\href{https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Full-support-of-the-zero-temperature-Sherrington-Kirkpatrick-order-parameter-September-27-2026/build/order-parameter-regularity.tex}{Source for Corollary~6.4}.
+\end{thebibliography}
+\endgroup
+\end{document}

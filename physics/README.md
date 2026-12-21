@@ -12,6 +12,7 @@
 
 ## Statistical mechanics
 
+- [Sharp endpoint orders and a linear cavity-field pseudogap in the zero-temperature Sherrington–Kirkpatrick model](statistical-mechanics/sk-pankov-sharp-zero-temp-endpoint-order-linear-pseudogap/) · December 21, 2026
 - [Algebraic decay of correlations in the two-dimensional XY model with inverse-fourth interactions](statistical-mechanics/marginal-xy-algebraic-decay/) · December 17, 2026
 - [Exponential clustering and analytic pressure in the one-dimensional repulsive Bose–Hubbard model](statistical-mechanics/bose-hubbard-chain-all-temperatures/) · December 17, 2026
 - [Low-temperature order and quenched coexistence on the long-range Gaussian Nishimori line](statistical-mechanics/long-range-gaussian-nishimori-coexistence/) · December 17, 2026
@@ -23,6 +24,7 @@
 
 - [Stability of the Fermionic Fröhlich Hamiltonian at Exactly Neutral Coupling](mathematical-physics/fermionic-frohlich-critical-neutral-stability/) · December 21, 2026
 - [Tangency at the minimal mass-shell edge of the Fröhlich polaron](mathematical-physics/froehlich-polaron-minimal-mass-shell-edge/) · December 21, 2026
+- [Zero restricted Landau critical velocity for homogeneous Bose gases](mathematical-physics/bose-gas-zero-restricted-spectral-critical-velocity/) · December 21, 2026
 - [Ground-state momentum bounds for the renormalized Bose polaron](mathematical-physics/renormalized-bose-polaron-momentum-bounds/) · December 20, 2026
 - [No intermediate periodic stack near the Lennard–Jones HCP–FCC transition](mathematical-physics/periodic-lennard-jones-stacking/) · December 20, 2026
 - [The sharp logarithmic bound for steady planar wall-to-wall heat transport](mathematical-physics/steady-planar-wall-to-wall-optimal-heat-transport/) · December 20, 2026

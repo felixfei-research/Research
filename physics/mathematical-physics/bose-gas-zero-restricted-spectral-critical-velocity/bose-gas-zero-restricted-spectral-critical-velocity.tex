@@ -1,0 +1,322 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amsthm}
+\usepackage{fontspec,unicode-math}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={Zero restricted Landau critical velocity for homogeneous Bose gases},pdfauthor={Felix Dongting Fei},pdfsubject={Microscopic energy--momentum spectrum of a periodic Bose gas},pdfkeywords={Bose gas, Landau critical velocity, energy--momentum spectrum, vortex winding, Cornean--Derezinski--Zin conjecture}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Zb}{\mathbb{Z}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\esup}{\operatorname*{ess\,sup}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\dvol}{\,\mathrm{d}}
+\setlength{\emergencystretch}{1em}
+\title{Zero restricted Landau critical velocity\\for homogeneous Bose gases}
+\author{Felix Dongting Fei}
+\date{21 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a homogeneous Bose gas on a periodic box in dimension \(d\ge 2\), with a fixed decaying interaction of positive type and positive integral, we prove that the restricted spectral Landau critical velocity is zero. The momentum cutoff is held fixed through the thermodynamic limit and sent to infinity only afterwards. A localized winding multiplier of the true many-body ground state has small energy relative to its axial momentum; a uniform second-moment estimate then extracts a genuine bounded momentum sector. This refutes the positivity claims of Cornean, Dereziński and Ziń for the canonical spectral edge and the restricted cutoff limit. The same argument gives a zero ground-energy-subtracted grand-canonical threshold, and a canonical result for hard spheres in a stated density range. The result concerns the full spectral edge, not the sound speed or the lifetime of a flow.
+\end{abstract}
+
+\section{Model and spectral thresholds}
+
+Set \(V=L^d\), \(\Lambda_L=\R^d/L\Zb^d\), and \(\Lambda_L^*=(2\pi/L)\Zb^d\). On the symmetric \(N\)-particle space of \(\Lambda_L\), use
+\begin{equation}
+\label{eq:operators}
+H_{L,N}=-\frac12\sum_{i=1}^N\Delta_i+\sum_{i<j}v_L(x_i-x_j),
+\qquad P_{L,N}=-\mathrm{i}\sum_{i=1}^N\nabla_i .
+\end{equation}
+Here \(d\ge2\), \(v\) is real, even and continuous, and
+\[
+ |v(x)|\le C(1+|x|)^{-d-s}\quad(s>0),\qquad
+ \widehat v(k)=\int_{\R^d}v(x)e^{-\mathrm{i}k\cdot x}\dvol x\ge0,
+ \qquad \widehat v(0)>0 .
+\]
+The periodization is \(v_L(x)=\sum_{m\in\Zb^d}v(x+Lm)\).
+Pointwise nonnegativity of \(v\) is not required. The assumptions include
+decaying continuous potentials with strictly positive Fourier transform,
+such as a repulsive Gaussian, in the setting of \cite[Section I\,A]{CDZ}.
+
+Let \(E_{L,N}=\inf\operatorname{spec}H_{L,N}\). For \(k\in\Lambda_L^*\), define the finite-volume excitation edge and the restricted speed by
+\begin{align}
+\ve_{L,N}(k)&=\inf\operatorname{spec}\bigl(H_{L,N}|_{P_{L,N}=k}\bigr)-E_{L,N},
+\label{eq:finiteedge}\\
+c_{L,N}(K)&=\inf_{\substack{k\in\Lambda_L^*\\0<|k|<K}}\frac{\ve_{L,N}(k)}{|k|}.
+\label{eq:cutoff}
+\end{align}
+An empty infimum is \(+\infty\). At density \(\rho>0\), the canonical window edge in \cite[Equations (1.4)--(1.8)]{CDZ} is
+\begin{equation}
+\label{eq:window}
+\ve_\rho(k)=\sup_{\delta>0}
+\liminf_{\substack{N\to\infty\\ L=(N/\rho)^{1/d}}}
+\inf_{\substack{k'\in\Lambda_L^*\\|k'-k|<\delta}}\ve_{L,N}(k').
+\end{equation}
+
+\begin{theorem}
+\label{thm:canonical}
+For every \(\rho>0\) and unit vector \(e\in\R^d\),
+\begin{equation}
+\label{eq:main}
+\inf_{k\cdot e>0}\frac{\ve_\rho(k)}{k\cdot e}=0,\qquad
+\lim_{K\to\infty}
+\limsup_{\substack{N\to\infty\\ L=(N/\rho)^{1/d}}}c_{L,N}(K)=0 .
+\end{equation}
+More precisely, for each sufficiently large \(R\), uniformly for densities in any fixed compact subinterval of \((0,\infty)\) and all \(L\) sufficiently large relative to \(R\), there is an actual lattice momentum sector \(k\) such that
+\begin{equation}
+\label{eq:scales}
+k\cdot e\ge c R^{d-1},\qquad
+|k|\le C R^{\max(d-1,\,2d-5)},\qquad
+\ve_{L,N}(k)\le C\,\frac{1+\log R}{R}\,k\cdot e .
+\end{equation}
+The cutoff conclusion also holds when \(N/L^d\to\rho\).
+\end{theorem}
+
+At fixed \(R\) the sectors in \eqref{eq:scales} stay in a compact momentum set as \(L\to\infty\). A sequence of limiting momenta can escape to infinity only as \(R\to\infty\). For \(d=2,3,4\), the resulting sequence satisfies
+\[
+\ve_\rho(k)\le C |k|^{(d-2)/(d-1)}(1+\log |k|).
+\]
+In particular \(\inf_{k\ne0}\ve_\rho(k)/|k|=0\), contrary to the positive lower bound in \cite[Conjecture 1.1(3)]{CDZ}. The second assertion in \eqref{eq:main} negates the positivity clause of \cite[Conjecture 2.2 and Equations (2.11)--(2.12)]{CDZ}: if the fixed-cutoff limits exist, their large-cutoff limit is zero. It does not establish existence at each cutoff. Unlike these bounded sectors, the least nonzero whole-system boost has momentum magnitude \(2\pi\rho L^{d-1}\) and leaves every fixed cutoff.
+
+\section{Local ground-state number bounds}
+\label{sec:local}
+
+At fixed \(L,N\), the interaction is a bounded real multiplier; the heat semigroup on the full labelled configuration torus is positivity improving. Its normalized ground state \(\Phi\) may be chosen real and strictly positive. Uniqueness and positivity imply permutation invariance and invariance under simultaneous translations. In particular \(P_{L,N}\Phi=0\). Write \(\E\) and \(\PP\) for the probability law with density \(|\Phi|^2\), and \(n_A=\sum_i\ind_A(x_i)\) for the number in a measurable set \(A\). The one-body intensity is exactly uniform:
+\begin{equation}
+\label{eq:intensity}
+\E\sum_i b(x_i)=\frac{N}{V}\int_{\Lambda_L} b(x)\dvol x .
+\end{equation}
+
+\begin{lemma}
+\label{lem:local}
+For every Euclidean unit cube \(Q\) in the torus, \(\E n_Q^2\le C\), uniformly in its position and orientation, in large \(L\), and in \(N/V\) in a bounded interval. A region \(B\) contained in a ball of radius \(O(R)\) in a Euclidean chart then satisfies
+\(\|n_B\|_{L^2(|\Phi|^2)}\le C(1+R^d)\).
+\end{lemma}
+
+\begin{proof}
+Set \(M_k=\sum_i e^{\mathrm{i}k\cdot x_i}\) and \(U_N=\sum_{i<j}v_L(x_i-x_j)\).
+The periodized Fourier coefficients are \(\widehat v(k)/V\). Product Fejér sums at zero tend to \(v_L(0)\) by continuity; their individual nonnegative terms increase to \(\widehat v(k)/V\). Monotone convergence shows their sum is \(v_L(0)\). The Fourier series is therefore absolutely and uniformly convergent, and equals \(v_L\) by uniqueness. The decay of \(v\) gives \(\sup_{L\ge1}|v_L(0)|<\infty\). Consequently
+\begin{equation}
+\label{eq:fourier}
+2U_N+N v_L(0)=\frac1V\sum_{k\in\Lambda_L^*}\widehat v(k)|M_k|^2 .
+\end{equation}
+
+Choose a nonnegative Schwartz function \(g\) bounded below by a positive number on the ball of radius \(\sqrt d\), with \(\widehat g\) supported in a compact neighborhood on which \(\widehat v\) is strictly positive. For example, take \(g=|u|^2\) with \(\widehat u\) a sufficiently narrow nonzero, nonnegative smooth radial bump about zero; rescaling makes \(u\) uniformly nonzero on that fixed ball. Then \(|\widehat g|^2\le C\,\widehat v\) everywhere. If \(g_L\) denotes the nonnegative periodization, Parseval and \eqref{eq:fourier} give
+\begin{align*}
+\int_{\Lambda_L}\Big|\sum_i g_L(x_i-y)\Big|^2\dvol y
+&=\frac1V\sum_{k\in\Lambda_L^*}|\widehat g(k)|^2|M_k|^2\\
+&\le C\bigl(2U_N+N v_L(0)\bigr).
+\end{align*}
+Translation invariance says that the expectation of the integrand is the same for every \(y\). At the center of \(Q\), the sum dominates a fixed multiple of \(n_Q\). Divide the expected integral by \(V\) and use
+\[
+\E U_N\le E_{L,N}\le \frac{N(N-1)}{2V}\widehat v(0),
+\]
+where the upper bound is the constant product trial. This proves the uniform estimate; \(U_N\) need not be nonnegative. Cover \(B\) by \(O(1+R^d)\) unit cubes and apply Minkowski's inequality.
+\end{proof}
+
+\section{A localized winding multiplier}
+\label{sec:winding}
+
+In a Euclidean chart about the box center, write \(z=x\cdot e\) and \(r=|x-ze|\). Choose smooth functions \(\theta,\chi:\R\to[0,1]\). Take \(\theta\) nondecreasing, equal to zero on \((-\infty,-1]\) and one on \([1,\infty)\), and \(\chi\) nonincreasing with the opposite end values. Put \(h(t)=\exp(2\pi\mathrm{i}\theta(t))\), and for \(R\ge2\) set
+\begin{align}
+ \gamma&=\max\{1,(d-2)/2\},&
+ a&=\eta R^{-\gamma},&
+ w(r)&=\max\{a,\min\{R-r,R/2\}\},\label{eq:width}\\
+ f(x)&=1+\chi\bigl((r-R)/a\bigr)\bigl[h(z/w(r))-1\bigr].
+ \label{eq:multiplier}
+\end{align}
+The constant \(0<\eta\le1/4\) will be chosen small depending on the density interval. This is a single-valued Lipschitz function, equal to one outside the ball of radius \(2R\), so it defines a periodic multiplier for \(L>8R\). The unit disk is convex, hence \(|f|\le1\), and \(|f|=1\) off the thin core
+\[
+D=\{R-a<r<R+a,\; |z|<a\},\qquad |D|\le C_d R^{d-2}a^2.
+\]
+Sets at the boundaries can be ignored in the gradient estimates.
+
+Let \(j=\im(\overline f\,\partial_z f)\). For \(r\le R-a\) it equals \(2\pi\theta'(z/w(r))/w(r)\ge0\), and its \(z\)-integral is \(2\pi\) for each such \(r\). It is zero for \(r\ge R+a\). On \(D\), \(|\nabla f|\le C/a\), so \(\int_D|j|\le C R^{d-2}a\). With \(B=\{r\le R/2,\;|z|\le R/2\}\), let \(j_B=j\ind_B\). If \(B^{d-1}_1\) is the transverse unit ball, then
+\begin{equation}
+\label{eq:current}
+\|j_B\|_\infty\le C/R,\qquad \int j_B\dvol x=2\pi |B^{d-1}_1|(R/2)^{d-1}.
+\end{equation}
+For \(r\le R-a\), the \(z\)-integral of \(|\nabla f|^2\) is at most \(C/w(r)\): \(|w'|\le1\) almost everywhere and \(|z|/w(r)\le1\) on the gradient support. Adding the core bound and integrating over transverse radii gives
+\begin{align}
+\int_{\Lambda_L}|\nabla f|^2\dvol x
+&\le C\left(R^{d-2}+\int_0^{R-a}
+     \frac{r^{d-2}\dvol r}{\max\{a,\min\{R-r,R/2\}\}}\right)\nonumber\\
+&\le C R^{d-2}\bigl(1+\log(R/a)\bigr).
+\label{eq:grad}
+\end{align}
+These are ordinary derivatives of \eqref{eq:multiplier}; no contribution from a phase cut, far boundary or classical impulse is added.
+
+For \(X=(x_1,\ldots,x_N)\), set \(F(X)=\prod_i f(x_i)\), \(Z=\E |F|^2\) and \(A=\{n_D>0\}\). Since \(|F|=1\) on \(A^c\), \eqref{eq:intensity} gives \(Z\ge1-\PP(A)\ge1-(N/V)|D|\). By \eqref{eq:width}, \(R^{d-2}a^2\le\eta^2\). Choose \(\eta\) so \(Z\ge1/2\) uniformly on the density interval. The vector \(\psi=F\Phi/\sqrt Z\) is symmetric and in the \(H^1\) form domain. Testing the weak ground equation with \(|F|^2\Phi\) gives exactly
+\begin{equation}
+\label{eq:transform}
+\langle\psi,(H_{L,N}-E_{L,N})\psi\rangle_{\mathrm{form}}
+=\frac{1}{2Z}\,\E\sum_i|\nabla_i F|^2
+\le\frac{N}{2VZ}\int_{\Lambda_L}|\nabla f|^2\dvol x.
+\end{equation}
+Indeed, the cross term is \(\Phi\,\nabla_i\Phi\cdot\nabla_i|F|^2\) in the expansion before the factor \(1/2\); this and the remaining ground-state and potential terms cancel by the test equation. The last inequality follows from \(|f|\le1\) and \eqref{eq:intensity}. With the chosen \(\eta\), \eqref{eq:grad} gives an energy bound \(A_R=C R^{d-2}(1+\log R)\).
+
+The same state has large axial momentum. Using \(P_{L,N}\Phi=0\) and taking the real part of the quadratic expression,
+\begin{equation}
+\label{eq:momentumexpect}
+Z\langle\psi,e\cdot P_{L,N}\psi\rangle
+=\E\sum_i j(x_i)\prod_{\ell\ne i}|f(x_\ell)|^2 .
+\end{equation}
+On \(A^c\) the contribution is bounded below by that of the nonnegative \(j_B\); on \(A\) the only possible negative current is in \(D\), with the product of the other moduli bounded by one. Thus \eqref{eq:current}, Cauchy--Schwarz, and \eqref{eq:intensity} bound \eqref{eq:momentumexpect} below by
+\begin{equation}
+\label{eq:momentumlower}
+\frac{N}{V}\,2\pi |B^{d-1}_1|(R/2)^{d-1}
+-\frac{C}{R}\|n_B\|_2\sqrt{(N/V)|D|}
+-C\frac{N}{V}R^{d-2}a .
+\end{equation}
+Use Lemma~\ref{lem:local} and \(R^{d-2}a^2\le\eta^2\) to bound the middle term in magnitude by \(C\eta R^{d-1}\); the last one is \(o(R^{d-1})\). If \(N/V\in[\rho_-,\rho_+]\subset(0,\infty)\), choose \(\eta\) sufficiently small once for this interval. Since \(Z\le1\), for all sufficiently large \(R\) we have
+\[
+\langle\psi,e\cdot P_{L,N}\psi\rangle\ge B_R=cR^{d-1}.
+\]
+Both bounds concern the actual ground-state probability law; no independence or factorization has been used.
+
+\section{Extracting a bounded momentum sector}
+\label{sec:sectors}
+
+In the Sobolev sense \(P_{L,N}(F\Phi)=-\mathrm{i}\Phi\sum_i\nabla_iF\). Use the unit-cube estimate in Lemma~\ref{lem:local} and \(|f|\le1\) to obtain
+\begin{align}
+\|P_{L,N}\psi\|_2
+&\le Z^{-1/2}\Big\|\sum_i|\nabla f(x_i)|\Big\|_{L^2(|\Phi|^2)}
+ \le C\sum_Q\esup_Q|\nabla f|\nonumber\\
+&\le C(R^{d-1}+R^{d-2}/a).
+\label{eq:cover}
+\end{align}
+To see the final estimate, use unit cubes aligned with \(e\) and only count those meeting the gradient support. Within a fixed distance \(8\sqrt d\) of \(r=R\), the gradient support has bounded \(z\)-extent and meets \(O(R^{d-2})\) cubes, with bound \(C/a\) per cube. Further inside, group cube centers by depth \(R-r\) in bins of fixed width at least \(8\sqrt d\). At depth comparable to \(j\ge1\), \(w\) is comparable to the depth up to its saturation at \(R/2\). The gradient is \(O((1+j)^{-1})\) and its \(z\)-extent is \(O(1+j)\); the transverse shell has fixed width after allowing the cube diameter. Thus each bin meets at most \(C R^{d-2}(1+j)\) cubes. There are \(O(1+R)\) bins, and farther exterior cubes contribute zero. In \(d=2\) the transverse shell consists of at most two intervals of bounded length, giving the same count. In particular
+\begin{equation}
+\label{eq:secondmoment}
+\|P_{L,N}\psi\|_2^2\le S_R=C(R^{d-1}+R^{d-2}/a)^2 .
+\end{equation}
+
+Let \(\nu\) be the momentum-sector distribution of \(\psi\). Total translations preserve the Hamiltonian form, and each character projection reduces it. Consequently
+\[
+\int\ve_{L,N}(k)\dvol\nu(k)\le A_R,\qquad
+\int k\cdot e\dvol\nu(k)\ge B_R,\qquad
+\int |k|^2\dvol\nu(k)\le S_R .
+\]
+Set \(s_R=2A_R/B_R\) and \(g_R(k)=\ve_{L,N}(k)-s_R\,k\cdot e\); then \(\int g_R\dvol\nu\le-A_R\). All excitation energies are nonnegative, so on any subset of \(\{k\cdot e<B_R/8\}\), the integral of \(g_R\) is at least \(-A_R/4\). On any subset of \(\{|k|>K_R\}\), with \(K_R=8S_R/B_R\), it is bounded below by
+\[
+-s_R\int_{|k|>K_R}|k|\dvol\nu(k)\ge -s_R S_R/K_R=-A_R/4.
+\]
+Partition the union of these two regions disjointly. The integral over their compact complement is therefore at most \(-A_R/2\), and some occupied lattice sector in that complement must satisfy
+\begin{equation}
+\label{eq:sector}
+k\cdot e\ge B_R/8,\qquad |k|\le K_R,\qquad
+\ve_{L,N}(k)\le s_R\,k\cdot e-A_R/2 .
+\end{equation}
+With \eqref{eq:width} and \eqref{eq:secondmoment}, \(K_R\le C R^{\max(d-1,\,2d-5)}\). This gives \eqref{eq:scales}; the second moment is what makes the proof a statement about a genuine bounded sector rather than just the mean momentum of a trial state.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:canonical}]
+Fix \(R\) first. At any \(K>K_R\), the sector in \eqref{eq:sector} gives \(0\le c_{L,N}(K)\le s_R\) for all sufficiently large \(L\) in the stated density interval. Take the upper thermodynamic limit and then let \(K\to\infty\); now let \(R\to\infty\), using \(s_R=O((1+\log R)/R)\). This also works when \(N/L^d\) approaches \(\rho\).
+
+To obtain the window-edge statement, at the same fixed \(R\) choose sectors along the sequence \(L=(N/\rho)^{1/d}\) and pass to a subsequence converging to \(k_R\) inside the compact set in \eqref{eq:sector}. For each \(\delta>0\) these sectors eventually lie within \(\delta\) of \(k_R\). Thus
+\[
+\liminf_{\substack{N\to\infty\\ L=(N/\rho)^{1/d}}}
+  \inf_{\substack{k'\in\Lambda_L^*\\|k'-k_R|<\delta}}\ve_{L,N}(k')
+ \le s_R k_R\cdot e-A_R/2 .
+\]
+The bound is independent of \(\delta\), so also holds for \(\ve_\rho(k_R)\). Since \(k_R\cdot e\ge B_R/8>0\), taking \(R\to\infty\) proves the directional claim. When \(d=2,3,4\), the upper and lower momentum scales are of order \(R^{d-1}\), giving the stated energy bound on the resulting sequence.
+\end{proof}
+
+\section{Grand canonical normalization}
+\label{sec:gc}
+
+Fix \(\mu>0\) and set
+\[
+ H_\mu^L=\bigoplus_{N\ge0}(H_{L,N}-\mu N),
+ \qquad E_\mu^L=\inf\operatorname{spec}H_\mu^L,
+ \qquad
+ \ve_\mu^L(k)=\inf\operatorname{spec}\bigl(H_\mu^L|_{P^L=k}\bigr)-E_\mu^L ,
+\]
+where \(P^L=\bigoplus_{N\ge0}P_{L,N}\) is the total momentum on Fock space. Define \(\ve_\mu(k)\) by the same \(\delta\)-window liminf as in \eqref{eq:window}, now over \(L\to\infty\) and with \(\ve_\mu^L\) in the window.
+
+\begin{corollary}
+\label{cor:gc}
+For every \(\mu>0\) and every unit \(e\), \(\inf_{k\cdot e>0}\ve_\mu(k)/(k\cdot e)=0\). The same large-cutoff conclusion holds with \(c_\mu^L(K)=\inf_{0<|k|<K,\, k\in\Lambda_L^*}\ve_\mu^L(k)/|k|\).
+\end{corollary}
+\begin{proof}
+By the \(k=0\) term of \eqref{eq:fourier} and nonnegative kinetic energy,
+\[
+E_{L,N}\ge \frac{\widehat v(0)N^2}{2V}-C_0 N
+\]
+for a fixed \(C_0>0\). In particular the minimizing integer \(N_L\) for \(E_\mu^L\) exists, and comparison to the vacuum gives \(N_L/V\le 2(C_0+\mu)/\widehat v(0)\). A constant product with \(N=\lfloor\mu V/\widehat v(0)\rfloor\) gives \(E_\mu^L\le-c_\mu V\) for all sufficiently large \(L\) and some \(c_\mu>0\). Since \(E_\mu^L\ge-(C_0+\mu)N_L\), the density of the minimizing charge also has a uniform positive lower bound.
+
+Apply \eqref{eq:sector} in this charge for a fixed \(R\). The excitation edge relative to \(E_\mu^L\) within that charge is \(\ve_{L,N_L}(k)\), so \(\ve_\mu^L(k)\le\ve_{L,N_L}(k)\). Use the same compact-sector subsequence and cutoff argument. No limiting value of \(N_L/V\), or equivalence of ensembles, is needed.
+\end{proof}
+
+This conclusion addresses the normalized interpretation of \cite[Conjecture 3.4(3)]{CDZ}. Printed Equation (3.7) in \cite[p.\ 062103-19]{CDZ} omits subtraction of \(E_\mu^L\), although the following Proposition 3.3 assigns zero excitation energy at zero momentum. The authors' slides \cite[PDF pp.\ 29--31]{CDZslides} explicitly subtract \(E_\mu^L\) before stating the positivity conjecture. We use that nonnegative edge throughout, not the literal unshifted energy.
+
+\section{Hard spheres}
+\label{sec:hard}
+
+\begin{corollary}
+\label{cor:hard}
+The canonical conclusions of Theorem~\ref{thm:canonical} also hold for the pure hard-sphere Dirichlet gas at a fixed density \(0<\rho<a_0^{-d}\), where \(a_0>0\) is the exclusion distance.
+\end{corollary}
+\begin{proof}
+Use the form with kinetic term \(-\Delta/2\) and zero boundary values on the open periodic configuration space where all pair distances exceed \(a_0\), restricted to the symmetric subspace. The form has nonzero admissible vectors for all sufficiently large \(L\) in this density range. To see this, take \(a_0<s<\rho^{-1/d}\) and a regular periodic grid with \(\lfloor L/s\rfloor^d\) centers and spacing \(L/\lfloor L/s\rfloor\ge s\). The number of centers exceeds \(N\) for large \(L\). Put small disjoint balls around any \(N\) centers so any two such balls are separated by more than \(a_0\); a symmetrized product of nonzero smooth bumps is supported inside the allowed set.
+
+Zero extension embeds the form domain compactly in \(L^2\) on the configuration torus, so a ground vector exists. Taking the absolute value gives a nonnegative symmetric ground vector, and its simultaneous-translation average is still a ground vector. The average is nonzero because the integral of the nonnegative vector is positive. Normalize it to obtain a real invariant \(\Phi\) and \eqref{eq:intensity}. Exclusion implies a deterministic bound on the number in each unit cube by elementary packing, replacing Lemma~\ref{lem:local}.
+
+Multiplication by the bounded Lipschitz \(F\) or \(|F|^2\) preserves the zero-boundary form domain, so \eqref{eq:transform} and all subsequent estimates hold unchanged. The momentum facts use simultaneous translations, which preserve this open configuration space and its form. The sector and limit arguments thus give \eqref{eq:main}. No soft-potential approximation or Gross--Pitaevskii limit is used.
+\end{proof}
+
+\section{Relation to vortex and spectral results}
+
+Feynman placed a product of one-particle phases on a many-body ground wavefunction in \cite[Section 6, p.\ 35, Equation (16)]{Feynman}. His classical ring calculation in \cite[Section 11, pp.\ 51--52]{Feynman} yields energy of order \(R\log R\) and impulse of order \(R^2\). Sonin \cite[pp.\ 494--496 and Section 2]{Sonin} distinguished operator momentum from the Kelvin impulse and found a zero vortex threshold in a finite-cross-section channel. Béthuel, Orlandi and Smets \cite[Theorem 1 and Equations (6)--(9)]{BOS} proved traveling vortex rings and energy--momentum asymptotics for the classical Gross--Pitaevskii equation. Neither a channel analysis nor a classical traveling-wave result identifies the periodic fixed-interaction microscopic spectral edge.
+
+There are also rigorous quantum comparisons in distinct settings. Wreszinski \cite[Section 3]{Wreszinski} gives examples of a negative comoving spectrum while imposing metastability conditions on restricted states in the Girardeau and Huang--Yang--Luttinger models. Sütő \cite{Suto} analyzes Galilean recurrence and flow in confined systems, including elongated geometries with fixed transverse area. Dereziński and Napiórkowski \cite{DN} obtain the Bogoliubov spectrum in a mean-field infinite-volume limit, not the fixed-density, fixed-potential order of limits here. Dereziński and Pettinari \cite[Section 2.7]{DP} distinguish elementary quasiparticle dispersion from the joint spectrum and analyze low-momentum phonon damping in condensate perturbation theory; that calculation is not an upper bound on the full microscopic edge at large momentum.
+
+What the present argument adds is an unconditional upper bound on the microscopic sector edge for the stated interactions. It controls the number fluctuation where the winding multiplier may lose modulus, and retains bounded momenta before taking the thermodynamic limit. It does not assert a localized vortex eigenstate, a sharp ring coefficient, or a statement near \(k=0\). It does not resolve the other clauses of \cite[Conjecture 1.1]{CDZ}, the fixed-\(k\) weak-coupling conjecture, the response to a travelling obstacle, dissipation, or flow metastability.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{CDZ}
+H. D. Cornean, J. Dereziński and P. Ziń,
+\emph{On the infimum of the energy-momentum spectrum of a homogeneous Bose gas},
+J. Math. Phys. \textbf{50} (2009), 062103.
+\href{https://doi.org/10.1063/1.3129489}{doi:10.1063/1.3129489};
+\href{https://users.fuw.edu.pl/~derezins/JMAPAQ506062103_1.pdf}{published author copy};
+\href{https://users.fuw.edu.pl/~derezins/bose.pdf}{authors' June 2009 manuscript}.
+\bibitem{CDZslides}
+H. D. Cornean, J. Dereziński and P. Ziń,
+\href{https://users.fuw.edu.pl/~derezins/bose-slides.pdf}{\emph{On the infimum of the excitation spectrum of a homogeneous Bose gas}},
+presentation, PDF pp.\ 29--31.
+\bibitem{Feynman}
+R. P. Feynman, \emph{Application of quantum mechanics to liquid helium},
+Progress in Low Temperature Physics \textbf{1} (1955), 17--53.
+\href{https://doi.org/10.1016/S0079-6417(08)60077-3}{doi:10.1016/S0079-6417(08)60077-3}.
+\bibitem{Sonin}
+E. B. Sonin, \emph{Critical velocities at very low temperatures, and the vortices in a quantum Bose fluid}, Sov. Phys. JETP \textbf{37} (1973), 494--500.
+\href{https://jetp.ras.ru/cgi-bin/dn/e_037_03_0494.pdf}{Article PDF}.
+\bibitem{BOS}
+F. Béthuel, G. Orlandi and D. Smets, \emph{Vortex rings for the Gross--Pitaevskii equation},
+J. Eur. Math. Soc. \textbf{6} (2004), 17--94.
+\href{https://doi.org/10.4171/JEMS/2}{doi:10.4171/JEMS/2}.
+\bibitem{Wreszinski}
+W. F. Wreszinski, \emph{Landau superfluids as non equilibrium stationary states},
+\href{https://arxiv.org/abs/1401.2285v3}{arXiv:1401.2285v3} (2014).
+\bibitem{Suto}
+A. Sütő, \emph{Galilean invariance in confined quantum systems: implications for spectral gaps, superfluid flow, and periodic order},
+Phys. Rev. Lett. \textbf{112} (2014), 095301.
+\href{https://doi.org/10.1103/PhysRevLett.112.095301}{doi:10.1103/PhysRevLett.112.095301}.
+\bibitem{DN}
+J. Dereziński and M. Napiórkowski, \emph{Excitation spectrum of interacting bosons in the mean-field infinite-volume limit},
+\href{https://arxiv.org/abs/1305.3641v2}{arXiv:1305.3641v2} (2013).
+\bibitem{DP}
+J. Dereziński and L. Pettinari, \emph{Damping of phonons in Bose gas at low temperatures},
+\href{https://arxiv.org/abs/2602.07701v1}{arXiv:2602.07701v1} (2026).
+\end{thebibliography}
+\end{document}
