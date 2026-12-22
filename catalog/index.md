@@ -2,7 +2,7 @@
 
 # Research catalog
 
-105 projects. Paper links, sources, and verification materials.
+106 projects. Paper links, sources, and verification materials.
 
 <a name="featured-research"></a>
 [Research home](../README.md) · [Featured research](../README.md#featured-research) · [Formalization](formalization.md)
@@ -109,6 +109,7 @@
 
 ### Mathematical physics
 
+- [Pointwise strong Scott asymptotics for growing Coulomb cores](../physics/mathematical-physics/pointwise-strong-scott-coulomb-core/pointwise-strong-scott-coulomb-core.pdf) · [Materials](../physics/mathematical-physics/pointwise-strong-scott-coulomb-core/) — Proves a uniform power-law error for the pointwise hydrogenic core density of large neutral Coulomb systems, allowing the clamped nuclear geometry to vary with total charge.
 - [Proof of critical-coupling stability for fermionic Fröhlich polarons (U = 2α)](../physics/mathematical-physics/fermionic-frohlich-critical-neutral-stability/fermionic-frohlich-critical-neutral-stability.pdf) · [Materials](../physics/mathematical-physics/fermionic-frohlich-critical-neutral-stability/) · [Formalization](formalization.md#physics--mathematical-physics--fermionic-frohlich-critical-neutral-stability) — Proves a linear many-particle energy lower bound and finite thermodynamic energy per particle at exactly U = 2α with fixed finite spin multiplicity.
 - [Tangency and absence of a ground state at the Fröhlich mass-shell edge](../physics/mathematical-physics/froehlich-polaron-minimal-mass-shell-edge/froehlich-polaron-minimal-mass-shell-edge.pdf) · [Materials](../physics/mathematical-physics/froehlich-polaron-minimal-mass-shell-edge/) — At the minimal saturation radius of the 3D cutoff-free Fröhlich polaron, proves absence of a ground-state eigenvector and C¹ tangency of dispersion.
 - [Zero restricted spectral Landau critical velocity for homogeneous Bose gases](../physics/mathematical-physics/bose-gas-zero-restricted-spectral-critical-velocity/bose-gas-zero-restricted-spectral-critical-velocity.pdf) · [Materials](../physics/mathematical-physics/bose-gas-zero-restricted-spectral-critical-velocity/) · [Formalization](formalization.md#physics--mathematical-physics--bose-gas-zero-restricted-spectral-critical-velocity) — Proves vanishing of the restricted spectral Landau critical velocity at fixed density and interaction in dimensions at least two under positive-type assumptions.

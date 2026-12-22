@@ -1,0 +1,470 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.98in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{unicode-math}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Pointwise strong Scott asymptotics for growing Coulomb cores},pdfauthor={Felix Dongting Fei}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newcommand{\TF}{\mathrm{TF}}
+\newcommand{\dd}{\,\mathrm{d}}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\title{Pointwise strong Scott asymptotics for growing Coulomb cores}
+\author{Felix Dongting Fei}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For large neutral nonrelativistic Coulomb systems with a fixed number
+of separated clamped nuclei of comparable charges, we prove a relative
+pointwise approximation to the hydrogenic density with a power-law
+error throughout each ball of radius \(Z^{-2/3-\varepsilon}\), for
+fixed \(0<\varepsilon<1/3\). The constants are uniform even when nuclear
+centers and charge fractions vary with \(Z\) within the specified
+class, and for every normalized physical ground vector. In particular,
+the spin-summed density is strictly positive throughout these cores
+for large \(Z\). The proof uses a local Hilbert-valued \(H^2\) estimate
+in one electronic coordinate to upgrade established integral
+comparisons with the Scott and Thomas--Fermi densities.
+\end{abstract}
+
+\section{The result}
+Consider electrons with two spin states and \(M\) fixed point nuclei at
+\(R_1,\ldots,R_M\in\mathbb R^3\) of charges \(Z_1,\ldots,Z_M>0\).
+The nuclei are clamped for each Hamiltonian; the \(R_m\) and \(Z_m\)
+may vary along the sequence. At each configuration let
+\[
+ H_N=\sum_{i=1}^N\left(-\Delta_{x_i}
+             -\sum_{m=1}^M\frac{Z_m}{|x_i-R_m|}\right)
+       +\sum_{1\le i<j\le N}\frac{1}{|x_i-x_j|}
+\]
+on the fully antisymmetric spatial-spin Hilbert space. An additive
+nuclear constant is omitted. We use the continuous representative of
+the spin-summed density \(\rho_\Psi\) of a normalized physical
+ground vector \(\Psi\), with \(\int\rho_\Psi=N\).
+Let \(h_H=-\Delta-|u|^{-1}\) on \(L^2(\mathbb R^3)\), and
+\[
+ d_H(u)=\sum_j|\phi_j(u)|^2,\qquad
+ D_m(x)=2 Z_m^3 d_H(Z_m(x-R_m)),
+\]
+where \(\{\phi_j\}\) is an orthonormal eigenbasis of the negative spectral
+subspace of \(h_H\), with no spin multiplicity included in \(d_H\).
+
+\begin{theorem}\label{thm:core}
+Fix \(M\), a lower bound \(c_*>0\) for the charge fractions, and
+\(\sigma\ge0\). Suppose \(N=Z=\sum_m Z_m\to\infty\), each \(Z_m/Z\ge c_*\),
+and \(\min_{m\ne m'}|R_m-R_{m'}|\ge Z^{-1/3+\sigma}\), vacuously if
+\(M=1\). Fix \(0<\varepsilon<1/3\) and put
+\(\eta=\min\{1/280,\varepsilon/21\}\). Then for all sufficiently large
+\(Z\),
+\begin{equation}\label{eq:main}
+ \sup_{1\le m\le M}\ \sup_{|x-R_m|\le Z^{-2/3-\varepsilon}}
+ \left| \frac{\rho_\Psi(x)}{D_m(x)}-1\right|
+ \le C Z^{-\eta}.
+\end{equation}
+The constant and the large-\(Z\) threshold depend only on the fixed
+class parameters, not on the individual geometry, charge fractions,
+or normalized physical ground vector \(\Psi\). In particular
+\(\rho_\Psi(x)>0\) throughout the indicated balls for sufficiently
+large \(Z\).
+\end{theorem}
+
+The statement concerns individual points, including the nucleus, not
+angular averages. The rate is not asserted to be optimal. No
+nondegeneracy or equilibrium choice of nuclear positions is required,
+and the statement does not assert positivity at general points or for
+arbitrary fixed nuclear charges. The balls grow in the nuclear
+coordinate \(Z_m(x-R_m)\), although their physical radii shrink.
+The inner part of the proof
+alone gives the relative limit on \(|x-R_m|\le Z^{-1+\beta}\) for every
+fixed \(0<\beta<1/9\), without the outer Thomas--Fermi comparison.
+
+\section{A uniform estimate in a tagged coordinate}\label{sec:tag}
+Take a physical center \(p\) and a length \(s>0\). Set
+\(x_i=p+sX_i\) for all labels and
+\(U(X)=\sqrt{N}\,s^{3N/2}\Psi(p+sX)\), retaining the spin arguments.
+Write \(x=X_1\) for the tag and \(Y\) for the spectators. The local
+density is
+\[
+ D_s(x)=s^3\rho_\Psi(p+sx)=\|U(x,\cdot)\|_{\mathcal H}^2,
+\]
+where \(\mathcal H\) includes the tag spin and all spectator
+coordinates and spins. Write \(B_r=B(0,r)\).
+After scaling the equation by \(s^2\), we have
+\begin{equation}\label{eq:tag}
+ \begin{gathered}
+ (-\Delta_x+A+v_s+W_s)U=0,\qquad A=s^2(H_{N-1}-E_N),\\
+ v_s(x)=-\sum_m sZ_m|x-\widetilde R_m|^{-1},
+ \qquad W_s(x,Y)=s\sum_{j=2}^N |x-X_j|^{-1},\qquad
+ \widetilde R_m=(R_m-p)/s .
+ \end{gathered}
+\end{equation}
+Here the ionic \(H_{N-1}\) at the original fixed geometry acts on the
+spectator antisymmetric space, identified unitarily with its scaled
+space, and as the identity on the tag spin factor.
+
+We use \(A\ge0\). Indeed, wedge a compactly supported normalized
+ionic form trial with a normalized orbital of arbitrarily small
+kinetic energy supported far from the trial. The supports are
+disjoint. Orthogonality makes the wedge normalized, and its energy
+is the ionic trial energy plus the added kinetic energy and cross
+Coulomb terms tending to zero. Infimizing proves
+\(E_N\le\inf\sigma(H_{N-1})\); no lower bound on the binding gap is
+needed. At each fixed finite system, Hardy inequalities in spatial
+or pair-relative coordinates give infinitesimal operator bounds of
+the Coulomb terms relative to the Laplacian and hence the \(H^2\)
+domain. The antisymmetric space reduces the labeled Hamiltonian,
+so its eigen-equation is valid there as a labeled equation.
+A smooth tag cutoff preserves spectator antisymmetry and this domain.
+
+\begin{proposition}\label{prop:holder}
+If \(sZ\le C_0\), or \(|v_s|\le C_0\) on \(B_4\), then
+\begin{equation}\label{eq:holder}
+ \|D_s\|_{C^{0,1/2}(B_1)}
+ \le C\int_{B_4}D_s(x)\dd x .
+\end{equation}
+The constant depends only on \(C_0\) and the fixed cutoff choices.
+No uniform bound on \(W_s\) or \(sN\) is needed.
+\end{proposition}
+
+\begin{proof}
+Choose nested smooth tag cutoffs supported in \(B_4\), with the
+inner cutoff equal to one on \(B_1\) and the outer cutoff equal to
+one on a neighborhood of the inner support. For an outer cutoff
+\(\chi\), real integration of~\eqref{eq:tag} against \(\chi^2U\)
+gives
+\begin{equation}\label{eq:cacc}
+ \begin{aligned}
+ \|\nabla_x(\chi U)\|_2^2+\langle\chi U,A\chi U\rangle
+              +\langle\chi U,W_s\chi U\rangle
+ &=\||\nabla\chi|U\|_2^2
+   -\int v_s(x)\|\chi U(x,\cdot)\|_{\mathcal H}^2\dd x.
+ \end{aligned}
+\end{equation}
+Under the bound on \(sZ\) the translated tag Hardy inequality gives
+\(\|v_s f\|_2\le2sZ\|\nabla_x f\|_2\).
+Using Cauchy--Schwarz, absorb half the tag gradient in~\eqref{eq:cacc}.
+Under the bounded-potential hypothesis the last term is bounded
+directly by the local mass. Since \(A,W_s\ge0\), both cases bound
+the local gradient by \(C(\int_{B_4}D_s)^{1/2}\).
+
+With the inner cutoff put \(G=\chi_{\mathrm{in}}U\). Write
+\[
+ (-\Delta_x+A+W_s)G=F,\qquad
+ F=-v_sG-2\nabla\chi_{\mathrm{in}}\!\cdot\!\nabla_x U
+       -(\Delta\chi_{\mathrm{in}})U.
+\]
+The gradient bound and the same estimate on \(v_s\) give
+\(\|F\|_2\le C(\int_{B_4}D_s)^{1/2}\). Test against
+\(-\Delta_xG\). The real pairing with \(AG\) is nonnegative:
+Fourier transformation in \(x\) and the spectral theorem for
+\(A\ge0\) give the product of the nonnegative multipliers
+\(|k|^2\) and the spectator spectral value. To see the same for
+\(W_s\), smooth each Coulomb summand to
+\(s(|x-X_j|^2+\tau^2)^{-1/2}\) and write \(W_{s,\tau}\)
+for the resulting sum. The Laplacian of each term is
+\(-3s\tau^2(|x-X_j|^2+\tau^2)^{-5/2}\le0\). Integration by
+parts gives
+\[
+ \operatorname{Re}\langle W_{s,\tau}G,-\Delta_xG\rangle
+ =\int W_{s,\tau}|\nabla_x G|^2
+      -\tfrac12\int(\Delta_xW_{s,\tau})|G|^2\ge0 .
+\]
+Tag Hardy at each spectator center gives \(W_sG\in L^2\) for
+the fixed finite system, so dominated convergence passes to
+\(\tau\downarrow0\) in the pairing. This uses finiteness for
+membership but not a uniform estimate proportional to \(sN\).
+Consequently
+\(\|\Delta_x G\|_2\le\|F\|_2\) and
+\(\|G\|_{H^2_x(\mathcal H)}\le C(\int_{B_4}D_s)^{1/2}\).
+The Hilbert-valued three-dimensional embedding
+\(H^2_x\hookrightarrow C^{0,1/2}_x\) has no target-dimension
+loss: apply Cauchy--Schwarz in Fourier variables to the difference,
+using \(\min(4,|k|^2h^2)(1+|k|^2)^{-2}\) for separation \(h\).
+Squaring the norm with the product estimate gives~\eqref{eq:holder}.
+The continuous tag marginal is the unique continuous version of
+the density.
+\end{proof}
+
+The same estimate applies to a finite vector of negative-energy
+hydrogen eigenfunctions with \(A\) diagonal of their opposite energies,
+\(W_s=0\) and \(v_s=-|u|^{-1}\). The hydrogenic series is pointwise
+convergent and locally bounded by Heilmann and Lieb~\cite[Theorem~1]{HL}.
+Pad the finite vectors by zero in \(\ell^2\). After local cutoff they
+converge in \(L^2(\ell^2)\) by monotone convergence of the density sums
+and are bounded in \(H^2(\ell^2)\). The limit retains the local
+\(H^2\) estimate; its continuous representative agrees in each
+coordinate with the corresponding hydrogen eigenfunction. This gives
+the desired model-density Hölder bound at every point. The hydrogen
+asymptotic expansion in \cite[Theorem~1]{HL} also gives
+\begin{equation}\label{eq:model_tail}
+ d_H(u)=\frac{|u|^{-3/2}}{6\pi^2}\bigl(1+O(|u|^{-1})\bigr)
+ \qquad (|u|\longrightarrow\infty).
+\end{equation}
+In detail, \(x=2y\) and multiplication of the operator by \(2\)
+transform \(h_H\) into \(-\Delta_y/2-|y|^{-1}\). Hence
+\(d_H(u)=2^{-3}d_{1/2}(u/2)\), where the spinless half-Laplacian
+coefficient is \(2/(3\sqrt{2}\pi^2)\). This yields exactly
+\(1/(6\pi^2)\); see also \cite[Theorem~3.11 and Eq.~(1.13)]{FMS}.
+The positive \(1s\) term and local boundedness give
+\begin{equation}\label{eq:model_both}
+ c\langle u\rangle^{-3/2}\le d_H(u)
+ \le C\langle u\rangle^{-3/2}
+ \qquad(u\in\mathbb R^3).
+\end{equation}
+
+\section{The inner Scott regime}\label{sec:scott}
+Put \(u=Z(x-R_m)\), \(\alpha_m=Z_m/Z\), and
+\[
+ \varrho(u)=Z^{-3}\rho_\Psi(R_m+u/Z),\qquad
+ \varrho_m(u)=2\alpha_m^3 d_H(\alpha_m u).
+\]
+Fix a cell \(B(u_0,4)\), let \(L=1+|u_0|\), and use a nuclear
+ball of radius \(a=(|u_0|+5)/Z\asymp L/Z\) in
+Ivrii's~\cite[Theorem~1.3, Eqs.~(1.10)--(1.16)]{IvriiScott}.
+For \(|u_0|\le Z^\beta\) with \(\beta<1/9\), the radius satisfies
+\(a\le Z^{-1/2-\kappa}\) for sufficiently small fixed
+\(\kappa>0\). Ivrii's consolidated account explicitly uses mass
+\(1/2\) in both the interacting Hamiltonian and its model
+\cite[Remark~1.2 and Eqs.~(1.10)--(1.18)]{IvriiCombined};
+the kinetic operator is \(-\Delta\) and the spin factor is \(2\).
+The uniform comparison there is with precisely \(D_m\), under
+the charge-comparability and separation assumptions stated above.
+
+In this estimate use a signed test \(|U_{\rm test}|\le1\) supported
+on the corresponding physical cell, with \(U_{\rm test}\) the
+sign of the local density difference. Its weighted \(L^1\)
+factor satisfies
+\[
+ (Za)^{3/2}\left\|
+  \langle Z(x-R_m)\rangle^{-3/2}U_{\rm test}(x)\right\|_{L^1}
+ \le C Z^{-3},
+\]
+since throughout the cell the bracket is comparable to \(L\)
+and the cell volume is \(O(Z^{-3})\). Mass is unchanged by the
+density rescaling. Substituting this bound and \(a\asymp L/Z\)
+into Ivrii's two error factors yields
+\begin{equation}\label{eq:local_scott}
+ \begin{aligned}
+ \|\varrho-\varrho_m\|_{L^1(B(u_0,4))}
+ \le C\big[
+ &Z^{-1/6-\delta/2+\kappa/2}L^{-1/4}
+  +Z^{-1+\kappa/2}L^{3/2}\\[-1pt]
+ &+Z^{-1/3-\delta+\kappa}L^{3/2}
+  +Z^{-1+\kappa}L^3\big].
+ \end{aligned}
+\end{equation}
+For example the first two terms come from
+\(Z^{-3/2}\sqrt{(Z^{13/6-\delta}a^{-1/2}+Z^4a^3)Z^\kappa}\);
+the last two come from \(G\) in Eq.~(1.14). We use only
+\(\delta\ge0\), including \(\delta=0\) when \(\sigma=0\).
+No bound on the unscaled pointwise density is needed in
+this step. Dividing~\eqref{eq:local_scott} by \(L^{-3/2}\)
+and using \(L\le1+Z^\beta\), the four powers of \(Z\) after
+discarding favorable \(\delta\) are
+\[
+ -\tfrac16+\tfrac\kappa2+\tfrac54\beta,\quad
+ -1+\tfrac\kappa2+3\beta,\quad
+ -\tfrac13+\kappa+3\beta,\quad
+ -1+\kappa+\tfrac92\beta .
+\]
+They are all strictly negative for \(\beta<1/9\) and sufficiently
+small \(\kappa>0\). Therefore the relative local \(L^1\) error
+is \(o(1)\), uniformly as stated.
+
+By~\eqref{eq:model_both} and~\eqref{eq:local_scott} the local
+masses of both densities are \(O(L^{-3/2})\). Apply
+Proposition~\ref{prop:holder} with \(p=R_m+u_0/Z\) and
+\(s=1/Z\), so \(sZ=1\), and its model analogue with the
+uniformly comparable \(\alpha_m\). On \(B(u_0,1)\) both
+\(C^{0,1/2}\) norms are \(O(L^{-3/2})\).
+If the magnitude of their center difference in units
+\(L^{-3/2}\) is \(t\), the difference stays at least \(t/2\)
+in those units on a concentric subball of radius
+\(c\min(1,t^2)\). Thus the small normalized \(L^1\) error
+bounds \(t\) by a constant times its \(1/7\) power.
+Since \(\varrho_m(u_0)\asymp L^{-3/2}\) uniformly for
+\(\alpha_m\ge c_*\), the center ratio converges to \(1\).
+This proves the relative result on \(|x-R_m|\le Z^{-1+\beta}\),
+in particular at the nucleus. For the asserted rate fix
+\(\beta_0=1/20\) and \(\kappa=1/100\). Each of the four displayed
+exponents is at most \(-1/12\); the interpolation therefore gives
+relative pointwise error \(O(Z^{-1/84})\) for \(\beta=\beta_0\).
+
+\section{The outer part of the core}\label{sec:tf}
+Keep \(\beta_0=1/20\). If the remaining annulus is empty,
+the inner estimate suffices. Otherwise, for a center \(p\) there put
+\[
+ \ell=|p-R_m|\in[Z^{-1+\beta_0},Z^{-2/3-\varepsilon}],
+ \qquad s=(\ell/Z)^{1/2},\qquad X=B(p,4s).
+\]
+Uniformly there, \(s/\ell=(Z\ell)^{-1/2}\to0\).
+The separation condition makes \(m\) the nearest nucleus
+throughout \(X\); every nuclear pole stays at least
+\(\ell/2\) away. The tag potential on the scaled \(B_4\)
+is bounded by \(2s^2 Z/\ell=2\), so the bounded-potential
+case of Proposition~\ref{prop:holder} applies. The repulsion
+need not have small coefficient at this scale.
+
+We use the unoptimized test-function estimate
+\cite[PDF Eq.~(2.22)]{IvriiTF}, in the nonrelativistic
+case and with the sign test supported on \(X\).
+The support is in the required shell \(a\le\operatorname{dist}
+(x,\{R_k\})\le2a\), for example with \(a=3\ell/4\), and
+\(\zeta\asymp(Z/\ell)^{1/2}=s^{-1}\) on the cell.
+The shell can be normalized using the constant representative
+\(\zeta=(Z/(2a))^{1/2}\). Multiplying the bounded sign test by
+\(\zeta^2\) is allowed by the original potential bound throughout
+the shell; all the shell estimates use comparable scale constants.
+For \(0<\varsigma\le\epsilon_0\) the result is
+\begin{equation}\label{eq:tf_local}
+ \|\rho_\Psi-\rho_{\TF}\|_{L^1(X)}
+ \le C\bigl\{|X|(\varsigma^{1/2}\zeta^3+\zeta^2a^{-1})
+        +\varsigma^{-1}\zeta^{-2}Z^{5/3-\delta}\bigr\}.
+\end{equation}
+This uses the free parameter before optimization, not the
+printed optimized power in Eq.~(1.12) of the preprint. The same
+natural-scale substitution can be checked against the first branch
+of~\cite[PDF Eq.~(5.7)]{IvriiUpper}.
+With \(|X|\asymp s^3\) the bound is
+\[
+ C\{\varsigma^{1/2}+(Z\ell)^{-1/2}
+                +\varsigma^{-1}\ell Z^{2/3-\delta}\}.
+\]
+Choose \(\varsigma=(\ell Z^{2/3-\delta})^{2/3}\),
+which is uniformly admissible for large \(Z\).
+Discarding the favorable \(\delta\), the result is
+\(O(Z^{-\beta_0/2}+Z^{-\varepsilon/3})\). It is an absolute
+mass error on one full scaled cell.
+
+To identify the comparison there, write the Thomas--Fermi
+density as
+\[
+ \rho_{\TF}(x)=\frac{2}{6\pi^2}
+       (W_{\TF}(x)+\nu)_+^{3/2},\qquad
+ W_{\TF}(x)=\sum_j\frac{Z_j}{|x-R_j|}
+                     -(\rho_{\TF}*|\cdot|^{-1})(x).
+\]
+In \(X\) the other nuclear potentials are
+\(O(Z/d_{\min})=O(Z^{4/3})\); this term is absent if \(M=1\).
+The same \(O(Z^{4/3})\) bound holds for the screening potential.
+Indeed the split at radius \(Z^{-1/3}\) gives a near part at
+most \(C\|\rho_{\TF}\|_{5/3}Z^{-1/15}\), by Hölder, and
+a far part at most \(C Z^{4/3}\) by mass. Applied also to
+the nuclear attraction, the split bounds it by
+\(C Z^{14/15}\|\rho_{\TF}\|_{5/3}+C Z^{7/3}\).
+The Thomas--Fermi energy has nonpositive infimum, its
+Coulomb self-energy is nonnegative, and the kinetic energy
+is a positive constant times \(\|\rho_{\TF}\|_{5/3}^{5/3}\).
+Absorbing the attraction by Young's inequality yields
+\(\|\rho_{\TF}\|_{5/3}\le C Z^{7/5}\) and the claimed
+screening bound. The chemical potential bound
+\(|\nu|\le C Z^{4/3}\) and the Weyl density relation are
+given in~\cite[PDF Eqs.~(2.13)--(2.19)]{IvriiTF}.
+Consequently
+\[
+ W_{\TF}(x)+\nu=\frac{Z_m}{|x-R_m|}+O(Z^{4/3})
+ \qquad (x\in X).
+\]
+The relative screening error is \(O(Z^{1/3}\ell)\), and the bare
+term varies relatively by \(O(s/\ell)\) on \(X\). By
+\eqref{eq:model_tail} the scaled hydrogen model, in particular
+at \(p\), differs relatively from
+\[
+ c_m=\frac{2}{6\pi^2}(Z_m/Z)^{3/2}
+\]
+by \(O(s/\ell+(Z\ell)^{-1})\): throughout \(X\), \(Z_m|x-R_m|\)
+is comparable to \(Z\ell\), and \(s^3(Z_m/\ell)^{3/2}=(Z_m/Z)^{3/2}\).
+The scaled Thomas--Fermi density differs relatively from the same
+\(c_m\) by \(O(Z^{1/3}\ell+s/\ell)\). The constants \(c_m\) are
+bounded above and below away from zero in the given charge class.
+
+Together these relative errors are \(O(Z^{-1/40})\) on the
+annulus: \(s/\ell\le Z^{-1/40}\), \((Z\ell)^{-1}\le Z^{-1/20}\),
+and \(Z^{1/3}\ell\le Z^{-1/3-\varepsilon}\). The absolute
+\(L^1(B_4)\) error of \(D_s=s^3\rho_\Psi(p+s\,\cdot)\) from
+the constant \(s^3D_m(p)\) is consequently
+\(O(Z^{-1/40}+Z^{-\varepsilon/3})\), by~\eqref{eq:tf_local}.
+The local mass in the tagged estimate is bounded, and the
+\(1/7\)-power interpolation gives relative center error
+\(O(Z^{-1/280}+Z^{-\varepsilon/21})\).
+Combining this with the inner \(O(Z^{-1/84})\) estimate proves
+Theorem~\ref{thm:core} uniformly in the whole clamped geometry class.
+
+\section{Relation to the literature}
+The original Strong Scott results of Iantchenko, Lieb and
+Siedentop~\cite[Theorems~1--3, Eqs.~(13), (58)]{ILS}
+give weak limits and fixed-radius statements under angular
+testing, with a molecular extension under different geometric
+assumptions. Their angular test may be nonconstant but is still
+integrated over the sphere. Iantchenko~\cite[Theorems~2 and~7]{Ian}
+already proved the intermediate-scale weak limits for neutral atoms
+and in a molecular setting. Scott-scale weak density-matrix convergence
+was proved by Iantchenko and Siedentop~\cite{IS}; see
+\cite[Theorem~3.9]{FMS}. These results do not supply a uniform
+relative estimate on a growing set of individual points as in
+\eqref{eq:main}.
+
+We use Ivrii's local integrated Scott and Thomas--Fermi
+estimates~\cite{IvriiScott,IvriiTF} as inputs, not as results
+reproved here. Earlier one-sided pointwise results include
+Siedentop's upper bound at an atomic nucleus, with an indicated
+reflection-symmetric extension~\cite[Theorem~1]{Sied}, and
+Ivrii's upper estimates for heavy atoms and molecules~\cite{IvriiUpper}.
+Fournais, Hoffmann-Ostenhof, Hoffmann-Ostenhof and
+Sørensen~\cite[Theorem~1.2 and Remark~1.3]{FOOS}
+give atomic at-nucleus positivity and positivity of spherical
+averages. The contribution here is the relative,
+nonaveraged growing-core asymptotic under the stated
+clamped-nuclei hypotheses. In particular the proof neither
+covers the full Thomas--Fermi interstitial region nor resolves
+general molecular density positivity.
+
+\paragraph{AI acknowledgment.} GPT-6.3 Astra assisted the research.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1.5pt}
+\bibitem{FOOS} S.~Fournais, M.~Hoffmann-Ostenhof, T.~Hoffmann-Ostenhof
+and T.~Ø.~Sørensen, \emph{Positivity and lower bounds to the decay of
+the atomic one-electron density},
+\href{https://arxiv.org/abs/math-ph/0608022}{arXiv:math-ph/0608022}.
+\bibitem{FMS} R.~L.~Frank, K.~Merz and H.~Siedentop,
+\emph{The Scott conjecture for large Coulomb systems: a review},
+Lett. Math. Phys. \textbf{113} (2023), 11.
+\href{https://doi.org/10.1007/s11005-023-01631-9}{doi:10.1007/s11005-023-01631-9}.
+\bibitem{HL} O.~J.~Heilmann and E.~H.~Lieb,
+\emph{Electron density near the nucleus of a large atom},
+Phys. Rev. A \textbf{52} (1995), 3628--3643.
+\href{https://doi.org/10.1103/PhysRevA.52.3628}{doi:10.1103/PhysRevA.52.3628}.
+\bibitem{Ian} A.~Iantchenko,
+\emph{The electron density in intermediate scales},
+Comm. Math. Phys. \textbf{184} (1997), 367--385.
+\href{https://doi.org/10.1007/s002200050063}{doi:10.1007/s002200050063}.
+\bibitem{ILS} A.~Iantchenko, E.~H.~Lieb and H.~Siedentop,
+\emph{Proof of a conjecture about atomic and molecular cores related
+to Scott's correction}, J. Reine Angew. Math. \textbf{472} (1996),
+177--195. \href{https://arxiv.org/abs/cond-mat/9503165}{arXiv:cond-mat/9503165}.
+\bibitem{IS} A.~Iantchenko and H.~Siedentop,
+\emph{Asymptotic behavior of the one-particle density matrix of
+atoms at distances \(Z^{-1}\) from the nucleus},
+Math. Z. \textbf{236} (2001), 787--796.
+\href{https://doi.org/10.1007/PL00004851}{doi:10.1007/PL00004851}.
+\bibitem{IvriiScott} V.~Ivrii, \emph{Strong Scott conjecture},
+\href{https://arxiv.org/abs/1908.05478v6}{arXiv:1908.05478v6} (2020).
+\bibitem{IvriiCombined} V.~Ivrii, \emph{Scott and Thomas--Fermi
+approximations to electronic density}, consolidated author's account,
+pp.~3177--3178, Remark~1.2 and Theorem~1.3.
+\href{https://www.math.utoronto.ca/ivrii/Victor_Ivrii_Microlocal_Analysis\%2C_Sharp_Spectral_Asymptotics_and_Applications.pdf\#page=3300}{Author's text}.
+\bibitem{IvriiTF} V.~Ivrii, \emph{Thomas--Fermi approximation to electronic density},
+\href{https://arxiv.org/abs/1911.03510v4}{arXiv:1911.03510v4} (2020).
+\bibitem{IvriiUpper} V.~Ivrii, \emph{Upper estimates for electronic density in heavy atoms and molecules},
+\href{https://arxiv.org/abs/1906.00611}{arXiv:1906.00611}.
+\bibitem{Sied} H.~Siedentop, \emph{Electronic density at the nucleus.
+On a conjecture of Lieb}, Journées Équations aux Dérivées Partielles
+(1994), 1--7. \href{https://doi.org/10.5802/jedp.461}{doi:10.5802/jedp.461}.
+\end{thebibliography}
+\end{document}
