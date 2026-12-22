@@ -1,0 +1,277 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[unicode,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{xurl,microtype}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\hypersetup{pdfauthor={Felix Dongting Fei},pdftitle={Diffusive limit of an ordinary tagged particle in one-dimensional finite-range asymmetric exclusion}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+\brokenpenalty=10000
+\title{Diffusive limit of an ordinary tagged particle in one-dimensional finite-range asymmetric exclusion}
+\author{Felix Dongting Fei}
+\date{22 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove a Brownian invariance principle and convergence of rescaled covariances for an ordinary tagged particle in stationary one-dimensional simple exclusion with a generating finite-range kernel of nonzero mean. For non-nearest-neighbor jumps, the particle can overtake other particles and its order rank is not fixed. We construct a martingale approximation for that rank using a spatially averaged gap corrector, and combine its limit with the off-characteristic current. The limiting variance rate is at least \((1-\rho)|m|\), where \(\rho\) is the density and \(m\) is the mean of the jump rates.
+\end{abstract}
+
+\section{Statement and relation to earlier results}
+
+Let \(p:\Z\to[0,\infty)\) have finite support, \(p(0)=0\), and \(\{z:p(z)+p(-z)>0\}\) generate \(\Z\) as an additive group. At rate \(p(z)\) a particle at \(x\) attempts to jump to \(x+z\), with the jump suppressed if the destination is occupied. Write \(m=\sum_z z p(z)\) and fix \(0<\rho<1\). Start from independent Bernoulli\((\rho)\) occupations conditioned to have a particle at \(0\), and mark that particle. It follows exactly the same jump rule as all other particles. Let \(X_t\) be its position.
+
+\begin{theorem}\label{thm:tag}
+Suppose \(m\ne0\), and put \(v=(1-\rho)m\). For each finite \(H>0\),
+\[
+ \left(\frac{X_{Tt}-vTt}{\sqrt T}\right)_{0\le t\le H}
+ \ \Longrightarrow\ (B_t)_{0\le t\le H}
+\]
+in the Skorokhod \(J_1\) topology, where \(B\) is Brownian motion of variance rate \(\sigma^2\ge (1-\rho)|m|>0\). For every fixed \(s,t\ge0\),
+\[
+ \lim_{T\to\infty}T^{-1}\Cov(X_{Ts},X_{Tt})
+ =\sigma^2\min(s,t).
+\]
+\end{theorem}
+
+The stationary asymmetric nearest-neighbor path theorem is classical \cite{Kipnis}; see also the Poisson approximation of Ferrari and Fontes \cite{FerrariFontes} and the functional proof of Gon\c{c}alves \cite[Theorem~2.3]{Goncalves}. Jara and Landim \cite{JaraLandim} give a current method for the symmetric nonstationary nearest-neighbor problem. For finite-range jumps with drift, Sethuraman \cite[Section~1, p.~309]{Sethuraman2006} obtained diffusive-order variance bounds in the Laplace-transform sense; his notes \cite[Section~10.5]{Sethuraman2026} list the non-nearest-neighbor case in \(d=1\) as open. The later deviations of Sethuraman and Varadhan \cite{SethuramanVaradhan} concern nearest-neighbor jumps, and Zhao \cite{Zhao} treats jumps of infinite power-law support and different scalings. Our new conclusions are the non-nearest-neighbor finite-range path limit and covariance convergence. The theorem does not concern an infinite-range or zero-mean kernel, nonstationary data, or a second-class particle.
+
+All energy norms below are for a stationary generator \(V\) and its indicated invariant law. For a cylinder \(f\), put \(\cE_V(f)=\langle f,-Vf\rangle\). The centered energy completion is denoted \(H^1_V\), and its dual \(H^{-1}_V\). These spaces refer to order coordinates unless the unlabelled occupation process is specified. If both energies are used together, the stationary law is the same.
+
+\section{Order coordinates and local comparisons}\label{sec:order}
+
+Label the order positions by \((Y_j(t))_{j\in\Z}\), with \(Y_0(0)=0\). For each occupation jump, remove the departing particle and insert it at the destination, reassigning the same consecutive ranks to the affected ordered block. Put \(g_j=Y_{j+1}-Y_j-1\), let \(Sg=(g_{j+1})_{j\in\Z}\), and write \(D=S-I\) on observables as well. The gap process \(g_t\) relative to these order labels is autonomous with translation-invariant generator \(U\). The actual marked particle has random rank \(R_t\), \(R_0=0\), and sees \(\eta_t=S^{R_t}g_t\) of generator \(L\). For a graphical event \(e\), write \(g\mapsto V_e g\) for the gap update, \(\sigma_e\) for the cyclic permutation of the actual labels, and \(k_e(g)\) for its rate. The affected rank block, jump in rank, and total rate of events incident on a fixed rank are all bounded in terms of the kernel.
+
+The stationary law of \(g_t\) and \(\eta_t\) is the product law \(\nu\) with \(\nu(g_j=r)=\rho(1-\rho)^r\) for \(r\ge0\). To see this, use the stationary unlabelled Bernoulli process and its particle Palm distribution. Tracking either a physical label or an order label is a translation-equivariant bijection between the occupied sites at the two times. The Palm mass-transport identity shows that moving the root by either bijection preserves the environment law. The same change of variables for a jump identifies the adjoint using the reversed displacement and inverse rank permutation (or the identity permutation for \(U\)). Geometric gap coordinates are an isomorphism with the occupied-origin Bernoulli law for the true tagged environment.
+
+In Sections \ref{sec:order}--\ref{sec:kv} assume \(p(1),p(-1),p(2),p(-2)>0\); further jumps are allowed. The assumptions on the nearest and next-nearest rates will be removed in Section~\ref{sec:interpolation}.
+
+\begin{lemma}\label{lem:loops}
+There is a constant \(C\) with \(\cE_U\le C\cE_L\). Also, for two adjacent ranks in the affected block of an event, the squared difference of a given observable evaluated at those anchors is controlled, after averaging with the event rate, by \(C\cE_L\). This holds before or after the event and after summing over events in a fixed rank neighborhood of the anchor. The same conclusion holds for any bounded shift inside the block. In particular it applies to \(\E_\nu[c(Df)^2]\), where
+\[
+ c(g)=\ind_{\{g_0=0\}}
+          \bigl(\ind_{\{g_{-1}>0\}}+\ind_{\{g_1>0\}}\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+To simulate an order-preserving update in the true marked environment, first perform its occupation jump. If the old rank of the tag differs from its new rank, restore it by a bounded number of adjacent label exchanges with occupations fixed. The event interval has bounded length, contains all the required ranks, and has a vacancy at its original departure site. For a comparison before the event the vacancy is at the destination.
+
+For a single adjacent pair, move vacancies and occupied sites by nearest-neighbor exchanges, preserving the order of occupied sites, until that pair and a vacancy are in the pattern \(AB\Box\) or \(\Box AB\). In \(AB\Box\) jump \(A\) by \(+2\); the following two nearest-neighbor returns of the vacancy give \(BA\Box\). Reflect this operation for \(\Box AB\), and undo the preliminary vacancy moves. Each path lies in a fixed enlargement of the original finite interval. There are finitely many patterns and path types. Within a pattern, intermediate maps and re-rootings on their domains are injective and preserve Palm weights. For a given anchored edge and a given path index, the inverse finite moves recover the initial anchored pattern; the original event is at bounded distance whenever the anchor must be changed. Thus paths have bounded congestion. Cauchy--Schwarz along the paths proves the form comparison.
+
+The same vacancy loop directly changes the evaluation anchor at unchanged occupations for each adjacent pair in the block. Fixed rank shifts of the original observation preserve \(\nu\). The after-event comparison follows by reversing the update or appending it to the path. Telescoping controls bounded shifts within the block. For \(c>0\) the neighboring gap supplies the vacancy for the pair \(0,1\).
+\end{proof}
+
+For later use, local cylinder computations extend to the closed energy forms and stationary Dynkin estimates. Here are core details. In the physical Palm coordinates, use the orthonormal centered Bernoulli polynomial indexed by each finite set of nonzero sites. A bulk finite-range term acts only if exactly one exchanged site lies in the index set. A degree \(n\) basis element has \(O(n+1)\) such incident edges, each connecting to degrees \(n-1,n,n+1\) with uniformly bounded coefficients. The same count for the adjoint gives the Schur bounds; the finitely many tagged shift terms are bounded on \(L^2(\nu)\) by their conditional Palm changes of variables. Consequently a local vector of degree at most \(n\) has \(k\)-th powers bounded by \(C_0 C^k(n+k)!/n!\), for constants independent of \(k\) and with \(C\) uniform in \(n\). The local vectors are analytic for a common positive radius. If a vector were orthogonal to the range of \(\lambda-L\) on this core for \(\lambda>0\), its pairing with the Markov semigroup applied to each local vector would be multiplied by \(e^{\lambda t}\) for sufficiently small \(t>0\), by the analytic series. Density and adjoint contraction force that vector to be zero. The closure therefore agrees with the Markov generator; the argument applies to the adjoint as well.
+
+Physical cylinders are bounded gap cylinders, since a finite interval is scanned using only a bounded number of gaps. Truncating the inspected gaps in a bounded gap cylinder gives approximation in energy by physical cylinders: the affected rank range has bounded total rate and the cumulative lengths of finitely many gaps have exponential tails. On \(L^2\), \(L-U\) is bounded by the same Palm changes of variables, since only events involving the anchor can distinguish the two local maps. Thus \(U\) has the corresponding core and commutes with \(D\). Alternatively the jump gradients and all fixed-time martingale limits used below can be constructed directly in the closed jump-energy space.
+
+\section{Rank flux and weak gradient compactness}\label{sec:flux}
+
+Let \(b(g)=\sum_e k_e(g)\sigma_e(0)\) be the compensated rank drift at anchor \(0\). With a gap observable \(u\) and \(\varphi=1+Du\), let \(\varphi_i=\varphi\circ S^i\). For each finite permutation define
+\[
+ C_j(e,g)=\sum_{i=j}^{\sigma_e(j)-1}\varphi_i(V_e g),
+\]
+with oriented sums. This is the increment due only to the label permutation; the occupation update at the old order anchor is included in \(U\). The sum over \(j\) vanishes, because \(\sigma_e\) permutes a finite block and \(C_j\) is the difference of one primitive at its two endpoints. If \(F_j\) is the partial sum up to \(j\) within that block, extended by zero outside, \(C_j=F_j-F_{j-1}\). Let \(J[\varphi](g)=\sum_e k_e(g)F_0(e,g)\). The flux is local, has bounded coefficients attached to the finitely many event types, and uses post-update values only at the bounded set of relevant anchors. Translation covariance gives
+\begin{equation}\label{eq:flux}
+ b+(L-U)u=J[\varphi]-J[\varphi]\circ S^{-1}.
+\end{equation}
+For \(\varphi=1\), the identity and stationarity give
+\(\langle b,f\rangle=\langle J[1],f-f\circ S\rangle\).
+The support of each summand of \(J[1]\) is a crossed block with a vacancy, so Lemma~\ref{lem:loops} bounds its pairing by \(C\cE_L(f)^{1/2}\). In particular \(b\) is centered and belongs to \(L^2(\nu)\cap H^{-1}_L\).
+
+Let \(u_\lambda=(\lambda-L)^{-1}b\), and put
+\(\varphi_\lambda=1+Du_\lambda\), \(J_\lambda=J[\varphi_\lambda]\).
+The energy identity gives
+\(\lambda\|u_\lambda\|_2^2+\cE_L(u_\lambda)\le C\).
+Take an energy-weak subsequential limit \(u\) as \(\lambda\downarrow0\).
+Lemma~\ref{lem:loops} and the reverse jump change of variables give
+\begin{equation}\label{eq:weighted-energy}
+ \E_\nu[c\,\varphi_\lambda^2]+\|J_\lambda\|_2^2\le C.
+\end{equation}
+Equation~\eqref{eq:flux} gives \(Uu_\lambda=\lambda u_\lambda-(J_\lambda-J_\lambda\circ S^{-1})\). Thus \(\|U\varphi_\lambda\|_2\le C\) by commutation with \(D\); the form comparison likewise gives \(\cE_U(\varphi_\lambda)\le4\cE_U(u_\lambda)\le C\). By stationary ambient Dynkin,
+\[
+ \E_\nu\left|\varphi_\lambda(g_t)-\varphi_\lambda(g_0)\right|^2
+ \le C(t+t^2).
+\]
+Fix \(\alpha>3\) and let
+\(A(g)=\E_g\int_0^\infty(1+t)^{-\alpha}c(g_t)\dd t\).
+Stationarity and \eqref{eq:weighted-energy} then give
+\begin{equation}\label{eq:Aweight}
+ \E_\nu[A\varphi_\lambda^2]
+ \le 2\int_0^\infty(1+t)^{-\alpha}
+ \left(\E_\nu[c(g_t)\varphi_\lambda(g_t)^2]
+      +\|c\|_\infty C(t+t^2)\right)\dd t
+ \le C.
+\end{equation}
+
+We next prove \(\E_\nu[A^{-q}]<\infty\) for every finite \(q>0\).
+Let \(M_0\) be a bound on the physical jump range. For central gap \(N=g_0>2M_0\), no jump moves both ordered endpoints, the two inward moves are available with their full rates in their respective directions, and outward moves have at most the corresponding full displacement rates. The two maximal outward drifts sum to the same magnitude as the full inward drifts. Any other entry shortens the gap. Hence its drift is nonpositive and its squared-jump rate bounded below while it exceeds \(2M_0\). Let \(K=2N+2M_0\), and stop at the first exit of the gap from \((2M_0,K)\). The concave quadratic \(x(2K-x)\) has nonnegative derivative before exit and remains nonnegative at exit, including overshoots. Its generator is bounded above by a strictly negative constant, using the nonpositive drift and the positive squared-jump rate. The expected exit time is \(O(N^2)\). By the stopped nonnegative supermartingale, the upper exit probability is at most \(N/K\le1/2\). With probability bounded below uniformly there is a lower exit within \(C N^2\). The resulting gap is bounded and still positive, because any one jump shortens it by at most \(M_0\). Prescribed nearest-neighbor moves transfer the vacancies to the neighboring gap and keep \(c\ge1\) for a unit time with fixed positive probability. The same local construction covers any bounded positive initial gap.
+
+If \(g_0=0\) and no vacancy is nearby, the two central ordered particles stay fixed until a vacancy reaches their fixed \(M_0\)-neighborhood. Reflect when \(m<0\). Before a vacancy reaches this neighborhood, the nearest vacancy to the right is the leading vacancy in a solid occupied stretch. Every attempted leftward move of this front, of length \(z>0\), is available at rate \(p(z)\); rightward displacements are at most the attempted displacements with rates \(p(z)\), \(z<0\). A different vacancy becoming the front only moves the front to the left. Thus the front distance has drift at most \(-m<0\) until this stopping time (which may be earlier if a vacancy arrives from the left). Bounded jumps and the stopped nonnegative distance give expected time \(O(1+M)\) where \(M\) is its initial distance. From a vacancy in the fixed neighborhood one can arrange \(c\ge1\) for a unit time by fixed local clocks. In these local constructions one suppresses competing clocks within a fixed enlarged interval, with probability bounded below independently of exterior occupations. Markov's inequality for the stopping times therefore gives
+\[
+ A(g)\ge C_0(1+g_0^2+M)^{-\alpha},
+\]
+with \(M\) needed only for the zero-gap case. The initial gap and length of the relevant solid run have geometric tails under \(\nu\). This proves all inverse moments.
+
+By Hölder and \eqref{eq:Aweight}, \(\|\varphi_\lambda\|_r\le C_r\) for \(1<r<2\). On the same subsequence take a weak \(L^r\) limit \(\varphi\), with \(\E_\nu\varphi=1\). The finite conditional shift and update maps defining \(J\) are bounded on \(L^r\) by change of variables. Thus \(J_\lambda\) converges weakly there to \(J=J[\varphi]\), which is also its weak \(L^2\) limit. No sign condition on \(\varphi\) is used.
+\section{The rank invariance principle}\label{sec:kv}
+
+Use the stationary jump martingale isometry with the weak limit \(u\) in the energy spaces of \(L\) and \(U\). The ambient martingale \(M_t^U(u)\) is the one corresponding to the \(U\)-gradient. Set
+\[
+ \chi_t=M_t^U(u)-\int_0^t[J(g_s)-J(S^{-1}g_s)]\dd s.
+\]
+This is the weak \(L^2\) limit, at each fixed microscopic \(t\), of \(u_\lambda(g_t)-u_\lambda(g_0)\): apply ambient Dynkin and use \(\lambda\|u_\lambda\|_2\to0\). With a shift acting on the whole ambient path, telescoping gives for each fixed integer \(j\) and time \(t\),
+\begin{equation}\label{eq:endpoint-telescope}
+ \chi_t\circ S^j-\chi_t
+ =\sum_{i=0}^{j-1}\bigl[\varphi(S^i g_t)-\varphi(S^i g_0)\bigr].
+\end{equation}
+This follows first for \(u_\lambda\) and passes in weak \(L^r\); the identities for the countably many shifts can be taken simultaneously for each fixed \(t\).
+
+The spatial ergodic theorem for the product law gives, at each endpoint \(g_0,g_t\), that the maximum of the centered spatial sums of \(\varphi\) over \(|j|\le K\sqrt t\), divided by \(\sqrt t\), vanishes in probability as \(t\to\infty\) for fixed \(K\). Both endpoint laws equal \(\nu\), so this does not require independence of the endpoints. Average \(\chi_t\) over \(0\le j<N=\lfloor K\sqrt t\rfloor\). Its averaged martingale has variance
+\(2t\cE_U(N^{-1}\sum_{j<N}u\circ S^j)\).
+The average has energy tending to zero by the unitary mean ergodic theorem on the full \(U\)-jump space: the shift translates the event anchor in \(\Z\) as well as the configuration. An invariant vector has identical squared norm at each anchor, and hence is zero in the square-summable jump space. The drift average telescopes to two boundary fluxes divided by \(N\); its \(L^1\)-norm is at most \(2t\|J\|_1/N\). Equation~\eqref{eq:endpoint-telescope} bounds the gap from this average by the two endpoint maxima. Taking \(t\to\infty\) first and then \(K\to\infty\) gives \(\chi_t/\sqrt t\to0\) in probability.
+
+The martingale on the marked path
+\begin{equation}\label{eq:marked-mart}
+ N_t^\lambda=R_t+u_\lambda(\eta_t)-u_\lambda(\eta_0)
+              -\lambda\int_0^t u_\lambda(\eta_s)\dd s
+\end{equation}
+has jumps \(\Delta R+\Delta u_\lambda\). Its weak \(L^2\) limit at each fixed \(t\) is \(N_t\), the stationary-increment martingale in the closed jump space with jumps \(\Delta R+\Delta u\). Since \(\eta_t=S^{R_t}g_t\), passing to the limit in the telescoping identity for the spatial shifts at \(g_t\) yields
+\begin{equation}\label{eq:mark-endpoint}
+ N_t-R_t=\chi_t+\sum_{i=0}^{R_t-1}\bigl[\varphi(S^i g_t)-1\bigr].
+\end{equation}
+For this passage fix \(t\), restrict to each of the finitely many events \(\{R_t=j\}\) with \(|j|\le K\), and use bounded tests and weak \(L^r\) convergence for each finite sum. Then let \(K\to\infty\). In particular there is no assumption of an \(L^2\) bound on the random-rank sum in advance. The rank counting martingale and the \(H^{-1}_L\) drift bound give \(\E\sup_{s\le t}|R_s|^2\le Ct\) by the stationary forward--backward maximal inequality \cite[Chapter~2]{KLO}. Thus \(R_t=O_{\Prb}(\sqrt t)\); the spatial maximum just proved and temporal averaging imply
+\((N_t-R_t)/\sqrt t\to0\) in probability.
+
+This error also vanishes in \(L^2\) on the same scale. Write \(\mathcal S=-(L+L^*)/2\). Approximate \(b\) in \(H^{-1}_L\) by \(\mathcal S f\) with bounded local \(f\): the image of the defining energy core is dense in the dual by the Riesz isometry. The stationary maximal inequality bounds the squared scaled error uniformly by \(C\|b-\mathcal S f\|_{-1}^2\). For a fixed \(f\), the forward--backward Dynkin representation of \(\int_0^t\mathcal S f(\eta_s)\dd s\) involves martingales with bounded jumps and bounded quadratic-variation rates. Its scaled \(r\)-moments for some \(r>2\) are bounded uniformly for \(t\ge1\), as are those of the rank counting martingale. Also \(N_t\) is approximable on the scale \(\sqrt t\), uniformly in \(L^2\), by the martingales with jumps \(\Delta R+\Delta f\), by the defining energy completion. The squared scaled rank and \(N_t\) are therefore uniformly integrable, and so is their squared difference. This proves the fixed-time \(L^2\) statement.
+
+Write \(R\) as its counting martingale plus \(\int_0^\cdot b(\eta_s)\dd s\). The latter has the \(L^2\) approximation by the \(L\)-gradient martingale \(M_t(u)\) with error \(o(\sqrt t)\). Conditioning on the initial state kills the martingale; the identity
+\[
+ u_\lambda=\lambda\int_0^\infty e^{-\lambda t}
+       \E\!\left[\int_0^t b(\eta_s)\dd s\ \middle|\ \eta_0\right]\dd t
+\]
+therefore gives \(\sqrt\lambda\|u_\lambda\|_2\to0\). By the scalar stationary covariance formula,
+\[
+ \langle b,u_\lambda\rangle
+ =\frac{\lambda^2}{2}\int_0^\infty e^{-\lambda t}
+       \E\left[\left(\int_0^t b(\eta_s)\dd s\right)^2\right]\dd t
+ \ \longrightarrow\ \cE_L(u).
+\]
+The energy identity now gives convergence of the energies. Any two subsequential gradients yield approximations to the same additive functional; the difference martingale has variance \(t\) times its stationary squared jump norm and \(o(t)\) variance by the approximations. Hence the gradients agree. The full family \(u_\lambda\) converges strongly in energy and has vanishing massive part \(\sqrt\lambda u_\lambda\).
+
+For a generating symmetric finite-range jump support that is not nearest neighbor, the graph on the nonzero sites is connected. On the positive half-line, take a fixed bounded signed path of net displacement \(1\), which exists by generation. Translate it sufficiently far from zero; any two positive vertices can first move upward by multiples of one allowed positive displacement, then be connected by translations of this unit path at high positions. Reflect for the negative half-line; a jump of some length \(a\ge2\) joins \(-1\) to \(a-1\). Thus zero symmetric bulk energy in the true tagged environment forces invariance under all finite permutations of its nonzero sites and hence constancy by product exchangeability. This gives ergodicity for \(L\) and its adjoint.
+
+The martingale with jumps \(\Delta R+\Delta u\) has deterministic limiting bracket by ergodicity and its Lindeberg condition follows from integrability of the squared jump intensity. The rank counting martingale is continuously tight after rescaling, and so is the scaled additive functional: approximate it by the forward--backward expressions for \(\mathcal S f\) using the maximal inequality. These martingales, with bounded jumps, are continuously tight on each finite horizon, as are their reversed-time versions. The difference between scaled \(R\) and \(N\) has zero finite-dimensional limits by the fixed-time \(L^2\) estimates and is continuously tight, so it vanishes uniformly on compact time intervals in probability. This proves a rank Brownian limit of some variance rate \(\sigma_R^2\ge0\).
+
+This limit is stable against initial tests. For any initial-measurable triangular family \(0\le W_T\le1\) with expectations bounded below, use the density \(W_T/\E W_T\). Under this reweighting the martingale remains a martingale and its deterministic bracket and Lindeberg convergence in probability persist. Its limiting law is therefore unchanged, and the same holds for \(R\) by the approximation. For small \(\E W_T\), the weighted expectation is itself small. This proves asymptotic independence from any initial-measurable process converging in distribution, by applying the reweighting to bounded tests of that process.
+
+\section{Arbitrary non-nearest-neighbor finite-range kernels}\label{sec:interpolation}
+
+Choose \(p_0\) supported on \(\{\pm1,\pm2\}\) with all four rates positive and mean \(m\); for example take the rates at \(\pm1\) to be \(A\pm m/2\) for \(A>|m|/2\) and the two remaining rates equal. For a target \(p\) not supported on nearest neighbors, put \(p_s=(1-s)p_0+sp\), \(0\le s\le1\). The preceding construction applies for \(s<1\). By Sethuraman's tagged Dirichlet-form comparison in dimension one for two non-nearest-neighbor kernels \cite[Lemma~3.5]{Sethuraman2003}, the two endpoint symmetric forms are equivalent. Linearity in the rates gives uniform equivalence for all \(s\) to a common positive reference form \(S_*\).
+
+The generator difference \(L(p)-L(p_0)\) is bounded from the common \(H^1\) to \(H^{-1}\). Indeed the signed kernel difference has zero mean. Add a nonnegative symmetric finite-range kernel large enough to make that difference nonnegative and irreducible, also with at least one non-nearest-neighbor edge. The mean-zero sector inequality for the tagged generator \cite[Theorem~5.1]{Varadhan}, \cite[Lemmas~3.1--3.2]{Sethuraman2003}, bounds this added generator from \(H^1\) to \(H^{-1}\), using the symmetric comparison; subtract the bounded symmetric form of the added kernel. The rank drift is linear in the rates and is \(H^{-1}\) at the endpoints: the finite marked-block divergence \eqref{eq:flux} and its local vacancy comparisons apply first in an auxiliary kernel containing all relevant jumps and the four comparison moves, then transfer by form comparison.
+
+Let \(u_{\lambda,s}\) denote the rank resolvent for \(p_s\). Subtract its equation from the equation at \(s=1\), test by the difference of resolvents, and use the sector bound, the \(H^{-1}\)-bound on the drift difference, and the uniform energy bound on the resolvents. This gives
+\[
+ \left(\left\|S_*^{1/2}(u_{\lambda,s}-u_{\lambda,1})\right\|_2^2
+       +\lambda\|u_{\lambda,s}-u_{\lambda,1}\|_2^2\right)^{1/2}
+ \le C(1-s),
+\]
+uniformly in \(\lambda>0\). Fix \(s<1\) close to \(1\) and let \(\lambda\downarrow0\); then send \(s\uparrow1\). Completeness gives strong energy convergence and a vanishing massive part for \(p\). This is the same strong rank martingale approximation condition. For clarity, for the stationary resolvents the identity \eqref{eq:marked-mart} at \(\lambda=t^{-1}\), strong energy convergence, and \(\sqrt\lambda\|u_{\lambda,1}\|_2\to0\) bound both the endpoint and compensator errors by \(o(\sqrt t)\) in \(L^2\); the jump martingales converge on that scale by the isometry. The fixed-time, continuous tightness, and initial-test arguments therefore hold for \(p\) as well.
+
+\section{Physical current and inversion}\label{sec:current}
+
+Write \(\zeta_t(x)\) for the unlabelled occupations. Let \(J_x(t)\) be the net rightward current across \((x,x+1)\), minus the initial oriented particle count from \(1\) to \(x\). Equivalently
+\[
+ J_x(t)=J_0(t)-\sum_{i=1}^x\zeta_t(i)
+\]
+using oriented sums on the negative side. Each net rightward crossing lowers the largest order rank at or to the left of the cut by one, even if it permutes more than two labels within its block. Its initial value is the oriented particle count. Thus \(R_t=-J_{X_t}(t)\) exactly. Put
+\[
+ j=\rho(1-\rho)m,\qquad c_{\rm ch}=(1-2\rho)m,\qquad
+ h_t(x)=J_x(t)-jt+\rho x .
+\]
+In particular,
+\begin{equation}\label{eq:inverse}
+ \rho(X_t-vt)=R_t+h_t(X_t),\qquad j=\rho v .
+\end{equation}
+
+\begin{lemma}\label{lem:height}
+For every finite \(H>0\),
+\[
+ \sup_{0\le t\le H}
+ \frac{\left|h_{Tt}(\lfloor vTt\rfloor)
+        -h_0(\lfloor(v-c_{\rm ch})Tt\rfloor)\right|}{\sqrt T}
+ \ \longrightarrow\ 0
+\]
+in probability. The corresponding convergence at each fixed \(t\) also holds in \(L^2\).
+\end{lemma}
+
+\begin{proof}
+Begin under stationary unconditioned Bernoulli occupations. All error probabilities and mean squares also hold under the initial Palm conditioning, at cost at most \(1/\rho\). For \(C>1\) put \(L_T=T/(\log T)^C\). Mollify the piecewise-linear spatial interpolation of the centered height on scale \(L_T\), using a smooth compactly supported kernel of integral one. Along a characteristic of speed \(c_{\rm ch}\), the height time drift is a weighted current. The tent basis weights for this drift and the box weights for the spatial derivative of the interpolation differ in \(\ell^1\) by \(O(1/L_T)\), as do their finitely many shifted versions in the finite-range current. To see this, bound a unit shift of the mollifier by the \(\ell^1\) norm of its derivative; each weight is a unit length box or tent integral of that mollifier. The error in the integrated drift over \([0,HT]\) is \(O(T/L_T)=o(\sqrt T)\). Expanding each occupation–vacancy product about \(\rho\), the sum of constant terms is \(j\) and the coefficient of the weighted centered linear term is \(c_{\rm ch}\). The first cancels the centering and the second the moving spatial derivative, leaving the weighted local centered quadratic flux. A bounded jump changes the mollified height by \(O(1/L_T)\) and only \(O(L_T)\) clock sites contribute at any time. The mollified martingale then has quadratic variation \(O(T/L_T)\), giving an \(O(1/L_T)\) bound on its scaled squared maximum.
+
+For a local centered quadratic flux \(q_x\), condition on the number of occupied sites in a block of radius \(\ell\) around \(x\). The centered remainder has variance \(O(1)\) and squared \(H^{-1}\) bound \(C\ell^2\) by the nearest-neighbor block spectral gap \cite{KL}; bounded exchange paths control the nearest-neighbor bulk form by the actual generating finite-range symmetric form. Summing the weighted estimates with \(O(\ell)\) overlaps gives \(C\ell^3/L_T\) for the squared dual norm. More explicitly, the blockwise dual pairing is bounded by \(C\ell\) times the square root of the block form. Apply Cauchy--Schwarz over the weights (whose squared sum is \(O(1/L_T)\)), then use the overlap bound on the sum of block forms. This estimate is uniform for the moving weights along the characteristic.
+
+For the time-dependent block-centered sum \(F_s\), solve \(w_s=(T^{-1}+\mathcal S_{\rm occ})^{-1}F_s\) with \(\mathcal S_{\rm occ}\) the positive symmetric part of the occupation generator. Forward and backward Dynkin on the common horizon cancel the time derivative of \(w_s\). The martingale contributions are bounded by the time integral of its energy, and the massive contribution by \(T^{-1}\) times the time integral of its squared norm. Time smoothing followed by form approximation justifies the use of the moving weight. Thus the scaled maximal mean-square error for this centered part is \(O(\ell^3/L_T)\). The conditional expectation is a centered hypergeometric polynomial of degree two in the block occupancy, with variance \(O(\ell^{-2})\). For two distinct sites this follows from the conditional expectation of their product given the uniform sample with the prescribed count, and expansion about its mean. The separated blocks are independent, giving \(O((L_T\ell)^{-1})\) variance for the weighted conditional averages, and \(O(T/(L_T\ell))\) for their integrated scaled maximal square by Jensen's inequality.
+
+Take \(\ell=(\log T)^D\), with \(D>C+B+1\) and \(B>1\). It suffices to follow the \(O((\log T)^B)\) parallel characteristics whose starting locations form a grid of spacing \(T/(\log T)^B\) over the relevant \(O(T)\) box. The preceding probability bounds for the smoothed heights and their martingales then sum to \(o(1)\) on the \(\sqrt T\) scale. For removing mollification and for changing to an arbitrary neighboring characteristic, use the difference of heights at a fixed time: it is a centered Bernoulli sum over a length \(O(L_T)\) or \(O(T/(\log T)^B)\). Hoeffding's inequality, a union bound over integer times and sites in an \(O(T)\) box, and control of the unit-time crossing counts by \(O(\log T)\) give the uniform \(o_{\Prb}(\sqrt T)\) bounds. For these union bounds, the product tail at distance \(\epsilon\sqrt T\) is bounded by \(2\exp(-c_\epsilon(\log T)^{\min(B,C)})\), while there are only polynomially many integer choices. Unit-time extension uses the Poisson tails of the finitely many clocks crossing each cut and the bounded deterministic characteristic speed. The initial point on a characteristic reaching \(\lfloor vTt\rfloor\) is within bounded rounding error of \(\lfloor(v-c_{\rm ch})Tt\rfloor\). This proves the uniform statement. At one fixed \(t\) follow its exact characteristic, using the \(O(L_T)\) mean square for removal of mollification at the two endpoints rather than the grid. The estimates then give \(L^2\) convergence.
+\end{proof}
+Because \(v-c_{\rm ch}=\rho m\ne0\), the initial height in Lemma~\ref{lem:height} is a centered spatial Bernoulli sum evaluated at \(\rho m t\), after the rescaling. Donsker's theorem gives Brownian variance rate \(\rho(1-\rho)|\rho m|\), and the possible conditioned site changes only a bounded term. This initial process converges jointly with and independently of the rank limit by the stable martingale argument.
+
+To invert the height, first localize \(X_t\) to an \(O(T)\) spatial box for \(0\le t\le HT\) using the bounded range and its bounded-rate jump attempts. Hoeffding's inequality and a union bound at all integer times and sites in the box imply a lower slope: with probability tending to one, from \(\lfloor vt\rfloor\) to any point at distance at least \(\sqrt T\), the number of occupied sites is at least \(\rho/2\) times the distance, up to a bounded rounding error; the unit-time intervals are controlled by the same crossing counts as above. Together with \eqref{eq:inverse} and the tightness of rank and height along \(\lfloor vt\rfloor\), this gives \(X_t-vt=O_{\Prb}(\sqrt T)\), uniformly on \([0,HT]\). Inside a window of any fixed multiple of \(\sqrt T\), product concentration gives centered spatial sums of size \(o_{\Prb}(\sqrt T)\) uniformly (first fix the multiple and then let it increase). Consequently
+\begin{equation}\label{eq:joint}
+ \frac{X_{Tt}-vTt}{\sqrt T}
+ =\frac{R_{Tt}+h_0(\lfloor\rho mTt\rfloor)}{\rho\sqrt T}
+   +o_{\Prb}(1)
+\end{equation}
+uniformly on compact times. The two independent Brownian components give the path statement and
+\[
+ \sigma^2=\frac{\sigma_R^2+\rho(1-\rho)|\rho m|}{\rho^2}
+          \ \ge\ (1-\rho)|m|.
+\]
+
+For the moment statement, at a fixed microscopic time write \(k=\lfloor vt\rfloor\).
+The lower slope also holds globally for the intervals from \(k\), with a random additive deficit \(D_t\) having a uniform exponential tail. Indeed for each length \(n\ge1\) apply Hoeffding with excess \(\rho n/2+a\) and sum in \(n\) and in the two directions; the resulting tail is \(Ce^{-c a}\), with the Palm cost at most \(1/\rho\). Combining this with \(|J_{X_t}(t)-J_k(t)|\le|R_t|+|J_k(t)|\) gives
+\[
+ |X_t-vt|\le C_\rho\bigl(|R_t|+|h_t(k)|+D_t+1\bigr).
+\]
+Here \(J_k(t)=h_t(k)+\rho(vt-k)\), since \(j=\rho v\); the two heights differ by less than \(\rho\). The fixed-time \(L^2\) approximations of rank and centered height (to a martingale and an initial Bernoulli sum, respectively) imply uniform integrability of their squared diffusive rescalings. The displayed inequality gives the same property for the scaled physical displacement. Cauchy--Schwarz and the joint path limit yield the stated covariance for every fixed pair of times, including zero.
+
+This proves Theorem~\ref{thm:tag} in the non-nearest-neighbor case. For nearest-neighbor kernels the cited path theorem applies after reflection if needed. The Ferrari--Fontes representation \cite{FerrariFontes} also writes the position as a signed Poisson process of rate \((1-\rho)|m|\) plus a stationary correction difference with uniformly bounded second moment. On the diffusive covariance scale the correction contributes \(o(1)\) by Cauchy--Schwarz. Thus in this case the full statement holds with \(\sigma^2=(1-\rho)|m|\).
+
+\paragraph{AI acknowledgment.} GPT-6.3 Astra assisted the research.
+
+\begingroup
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}
+\setlength{\parsep}{0pt}
+\bibitem[FF]{FerrariFontes} P. A. Ferrari and L. R. G. Fontes, \emph{Poissonian approximation for the tagged particle in asymmetric simple exclusion}, J. Appl. Probab. \textbf{33} (1996), 411--419, \href{https://doi.org/10.2307/3215064}{doi:10.2307/3215064}.
+\bibitem[G]{Goncalves} P. Gon\c{c}alves, \emph{Central limit theorem for a tagged particle in asymmetric simple exclusion}, Stochastic Process. Appl. \textbf{118} (2008), 474--502, \href{https://doi.org/10.1016/j.spa.2007.05.002}{doi:10.1016/j.spa.2007.05.002}.
+\bibitem[JL]{JaraLandim} M. Jara and C. Landim, \emph{Nonequilibrium central limit theorem for a tagged particle in symmetric simple exclusion}, Ann. Inst. H. Poincaré Probab. Statist. \textbf{42} (2006), 567--577, \href{https://arxiv.org/abs/math/0505091}{arXiv:math/0505091}.
+\bibitem[K]{Kipnis} C. Kipnis, \emph{Central limit theorems for infinite series of queues and applications to simple exclusion}, Ann. Probab. \textbf{14} (1986), 397--408, \href{https://doi.org/10.1214/aop/1176992523}{doi:10.1214/aop/1176992523}.
+\bibitem[KL]{KL} C. Kipnis and C. Landim, \emph{Scaling Limits of Interacting Particle Systems}, Grundlehren Math. Wiss., vol.~320, Springer, Berlin, 1999.
+\bibitem[KLO]{KLO} T. Komorowski, C. Landim and S. Olla, \emph{Time Symmetry and Martingale Approximation}, Grundlehren Math. Wiss., vol.~353, Springer, Berlin, 2012.
+\bibitem[S03]{Sethuraman2003} S. Sethuraman, \emph{An equivalence of \(H_{-1}\) norms for the simple exclusion process}, Ann. Probab. \textbf{31} (2003), 35--62, \href{https://doi.org/10.1214/aop/1046294303}{doi:10.1214/aop/1046294303}.
+\bibitem[S06]{Sethuraman2006} S. Sethuraman, \emph{Diffusive variance for a tagged particle in \(d\le2\) asymmetric simple exclusion}, ALEA \textbf{1} (2006), 305--332, \href{https://arxiv.org/abs/math/0701660}{arXiv:math/0701660}.
+\bibitem[S26]{Sethuraman2026} S. Sethuraman, \emph{Notes on hydrodynamic limits and related topics}, 2026, \href{https://arxiv.org/abs/2608.20252v1}{arXiv:2608.20252v1}.
+\bibitem[SV]{SethuramanVaradhan} S. Sethuraman and S. R. S. Varadhan, \emph{Atypical behaviors of a tagged particle in asymmetric simple exclusion}, Ann. Probab. \textbf{53} (2025), 1857--1896, \href{https://doi.org/10.1214/24-AOP1752}{doi:10.1214/24-AOP1752}.
+\bibitem[V]{Varadhan} S. R. S. Varadhan, \emph{Self-diffusion of a tagged particle in equilibrium for asymmetric mean zero random walk with simple exclusion}, Ann. Inst. H. Poincaré Probab. Statist. \textbf{31} (1995), 273--285, \href{https://numdam.org/item/AIHPB_1995__31_1_273_0/}{Numdam}.
+\bibitem[Z]{Zhao} L. Zhao, \emph{The motion of the tagged particle in the asymmetric exclusion process with long jumps}, Bernoulli \textbf{30} (2024), 2399--2422, \href{https://doi.org/10.3150/23-BEJ1678}{doi:10.3150/23-BEJ1678}.
+\end{thebibliography}
+\endgroup
+\end{document}

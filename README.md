@@ -4,7 +4,7 @@
 
 Original research in mathematics, physics, and chemistry by Felix Fei and OpenAI Astra, with supporting Lean formalizations.
 
-103 public projects · [Full catalog](catalog/index.md) · [Lean (80 projects)](catalog/formalization.md)
+104 public projects · [Full catalog](catalog/index.md) · [Lean (80 projects)](catalog/formalization.md)
 
 ## Featured research
 
@@ -24,6 +24,6 @@ Original research in mathematics, physics, and chemistry by Felix Fei and OpenAI
 
 ## Research by discipline
 
-- <a name="mathematics"></a><a name="algebra-and-combinatorics"></a><a name="probability-and-stochastic-analysis"></a><a name="approximation-theory-and-pluripotential-theory"></a><a name="geometry"></a><a name="analysis-and-partial-differential-equations"></a><a name="numerical-analysis"></a><a name="partial-differential-equations"></a>[Mathematics](mathematics/) (54)
+- <a name="mathematics"></a><a name="algebra-and-combinatorics"></a><a name="probability-and-stochastic-analysis"></a><a name="approximation-theory-and-pluripotential-theory"></a><a name="geometry"></a><a name="analysis-and-partial-differential-equations"></a><a name="numerical-analysis"></a><a name="partial-differential-equations"></a>[Mathematics](mathematics/) (55)
 - <a name="physics-and-quantum-information"></a><a name="quantum-information"></a><a name="statistical-mechanics"></a><a name="mathematical-physics"></a>[Physics and quantum information](physics/) (47)
 - <a name="chemistry"></a>[Chemistry](chemistry/) (2)

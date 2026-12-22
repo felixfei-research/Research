@@ -2,7 +2,7 @@
 
 # Research catalog
 
-103 projects. Paper links, sources, and verification materials.
+104 projects. Paper links, sources, and verification materials.
 
 <a name="featured-research"></a>
 [Research home](../README.md) · [Featured research](../README.md#featured-research) · [Formalization](formalization.md)
@@ -18,6 +18,7 @@
 
 ### Probability and stochastic analysis
 
+- [Diffusive limit of an ordinary tagged particle in one-dimensional finite-range asymmetric exclusion](../mathematics/probability/one-dimensional-finite-range-tagged-exclusion/one-dimensional-finite-range-tagged-exclusion.pdf) · [Materials](../mathematics/probability/one-dimensional-finite-range-tagged-exclusion/) — Proves a Brownian path limit and covariance convergence for an ordinary tagged particle in stationary one-dimensional finite-range asymmetric exclusion with nonzero drift, including jumps that overtake other particles.
 - [Joint Gaussian fluctuations on the positive axis of planar internal DLA](../mathematics/probability/idla-planar-positive-axis/idla-planar-positive-axis.pdf) · [Materials](../mathematics/probability/idla-planar-positive-axis/) — The first vacancy and last occupied site on a fixed planar internal-DLA ray have a common Gaussian limit with variance 1/(2π).
 - [Strict persistence asymmetry of integrated fractional Brownian motion](../mathematics/probability/integrated-fbm-strict-persistence/integrated-fbm-strict-persistence.pdf) · [Materials](../mathematics/probability/integrated-fbm-strict-persistence/) · [Formalization](formalization.md#mathematics--probability--integrated-fbm-strict-persistence) — Proves strict one-sided persistence comparisons for every complementary Hurst pair H and 1−H with H < 1/2.
 - [Exact Hausdorff measure of critical fractional Brownian ranges](../mathematics/probability/critical-fbm-exact-hausdorff-gauge/critical-fbm-hausdorff-gauge.pdf) · [Materials](../mathematics/probability/critical-fbm-exact-hausdorff-gauge/) · [Formalization](formalization.md#mathematics--probability--critical-fbm-exact-hausdorff-gauge) — At the critical dimension for isotropic multiparameter fractional Brownian motion, the range measure at the exact gauge is a positive multiple of occupation measure.
