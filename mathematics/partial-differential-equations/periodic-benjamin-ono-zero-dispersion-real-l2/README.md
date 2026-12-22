@@ -4,4 +4,4 @@ Proves that the positive-dispersion periodic Benjamin–Ono flow for any fixed r
 
 [PDF](periodic-benjamin-ono-zero-dispersion-real-l2.pdf) · [LaTeX source](periodic-benjamin-ono-zero-dispersion-real-l2.tex) · [Citation](citation.bib)
 
-Lean: not yet formalized.
+Lean: [the finite weak-word argument](lean/) is kernel-verified under the scalar Duhamel and single-propagator limit hypotheses. This package does not formalize the full PDE theorem.

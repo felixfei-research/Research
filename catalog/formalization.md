@@ -4,7 +4,7 @@
 
 [Research home](../README.md) · [Full research index](index.md)
 
-82 projects with 290 Lean or formalization directories.
+83 projects with 291 Lean or formalization directories.
 
 This is an inventory of available materials, not a count of fully formalized papers. See each project and package README for its scope and replay instructions.
 
@@ -104,6 +104,8 @@ This is an inventory of available materials, not a count of fully formalized pap
   - [lean](../mathematics/analysis/schrodinger-strichartz-gaussian-all-five-thresholds/lean/)
 - <a name="mathematics--analysis--klein-gordon-stokes-series-pure-cubic"></a>[Proof of the Klein–Gordon Stokes-series conjecture](../mathematics/analysis/klein-gordon-stokes-series-pure-cubic/)
   - [lean](../mathematics/analysis/klein-gordon-stokes-series-pure-cubic/lean/)
+- <a name="mathematics--partial-differential-equations--periodic-benjamin-ono-zero-dispersion-real-l2"></a>[The periodic Benjamin–Ono zero-dispersion limit for arbitrary real L² data](../mathematics/partial-differential-equations/periodic-benjamin-ono-zero-dispersion-real-l2/)
+  - [lean](../mathematics/partial-differential-equations/periodic-benjamin-ono-zero-dispersion-real-l2/lean/)
 - <a name="mathematics--numerical-analysis--explicit-runge-kutta-energy-stability"></a>[Runge–Kutta energy stability: unbounded pointwise autonomous order and sharp uniform order-four barrier](../mathematics/numerical-analysis/explicit-runge-kutta-energy-stability/)
   - [lean](../mathematics/numerical-analysis/explicit-runge-kutta-energy-stability/lean/) · [lean-energy-stability](../mathematics/numerical-analysis/explicit-runge-kutta-energy-stability/lean-energy-stability/) · [lean-fixed-field](../mathematics/numerical-analysis/explicit-runge-kutta-energy-stability/lean-fixed-field/) · [lean-fixed-step-autonomous](../mathematics/numerical-analysis/explicit-runge-kutta-energy-stability/lean-fixed-step-autonomous/) · [lean-pointwise-unbounded-order](../mathematics/numerical-analysis/explicit-runge-kutta-energy-stability/lean-pointwise-unbounded-order/) · [lean-uniform-certificate](../mathematics/numerical-analysis/explicit-runge-kutta-energy-stability/lean-uniform-certificate/)
 

@@ -1,0 +1,74 @@
+{
+  "format": "Lean proof verification v1",
+  "result": "Lean 4 kernel check passed",
+  "scope": "Finite weak shift-word limit for fixed real L² periodic Benjamin–Ono, conditional on common single-propagator weak limits and the rank-one scalar Duhamel identity.",
+  "checked": [
+    "Negative vacuum-column support in the polynomial Toeplitz/backward-shift commutator.",
+    "Finite weak-word convergence by the rank-one recursion and oriented dominated convergence.",
+    "Norm-varying input and common positive-mode word limits for the two regulator families."
+  ],
+  "notFormalized": [
+    "The physical resolvent and single-propagator weak-limit identification.",
+    "Derivation of the Duhamel identity for the physical unbounded operators.",
+    "The full PDE or transport-collapse convergence theorem, or strong convergence."
+  ],
+  "source": {
+    "file": "BOFiniteWordWeakLimit.lean",
+    "module": "BOFiniteWordWeakLimit",
+    "bytes": 18032,
+    "sha256": "221d5d62005131a8cdcc6d2254c3793f0ff5ec580480172276dc57a6ac299a3b"
+  },
+  "toolchain": {
+    "lean": "4.24.0",
+    "leanGit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "mathlibGit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+    "directImports": [
+      "Mathlib.Analysis.Complex.Basic",
+      "Mathlib.Analysis.Normed.Operator.Basic",
+      "Mathlib.MeasureTheory.Integral.DominatedConvergence",
+      "Mathlib.Tactic"
+    ]
+  },
+  "auditedTheorems": [
+    {
+      "target": "BOFiniteWordWeakLimit.toeplitz_backward_shift_columns",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "target": "BOFiniteWordWeakLimit.finite_weak_word_of_rank_one_duhamel",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "target": "BOFiniteWordWeakLimit.finite_weak_word_with_strongly_varying_input",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "target": "BOFiniteWordWeakLimit.two_regulators_same_weak_word",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "target": "BOFiniteWordWeakLimit.two_regulators_same_positive_mode_word",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}
