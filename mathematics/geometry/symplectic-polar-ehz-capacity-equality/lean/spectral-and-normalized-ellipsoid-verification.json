@@ -1,0 +1,121 @@
+{
+  "status": "Lean kernel verification passed.",
+  "lean": {
+    "version": "4.24.0",
+    "commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b"
+  },
+  "mathlib": {
+    "commit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7"
+  },
+  "scope": {
+    "squareRoot": "On a finite-dimensional real inner-product space, positive symmetric S and S J S = J give a positive symmetric T with T² = S and T J T = J. If the nonnegative gauge g has square ⟪S u,u⟫, its unit body is the image of the closed Euclidean unit ball under a linear equivalence preserving (x,y) ↦ ⟪Jx,y⟫.",
+    "joinedRigidity": "On a finite-dimensional complex inner-product space with its canonical real scalar restriction and quarter turn J, assume g is continuous, nonnegative, definite, absolutely homogeneous and subadditive. Assume its unit body is symplectically self-polar and every normalized unit contact pair (x,y) has g(ax+by)²=a²+b². Then its literal unit body is a linear symplectic image of the closed Euclidean unit ball.",
+    "boundary": "This formalization does not derive the normalized hypotheses from capacity-product equality. The planar equality-to-contact reduction and the full Ekeland–Hofer–Zehnder capacity equality classification are not kernel-verified here."
+  },
+  "orderedSources": [
+    {
+      "file": "EHZQuarterTurnRigidity.lean",
+      "bytes": 21598,
+      "sha256": "286aa63341ff7ed5cf427a07a54bac8b43dcfe92eed658ba5a09103861086287",
+      "localImports": []
+    },
+    {
+      "file": "EHZMintyPrerequisites.lean",
+      "bytes": 7144,
+      "sha256": "789ed8ac8107f1c6ec51a75554d6b429126363f2bba4e2803065806cc2928858",
+      "localImports": [
+        "EHZQuarterTurnRigidity"
+      ]
+    },
+    {
+      "file": "EHZContactPlaneSubgradientRotation.lean",
+      "bytes": 10401,
+      "sha256": "7021595364fdcaf9508c09d276aaf9ffe293ac9f440eb95f05c4ac60f572d7f2",
+      "localImports": [
+        "EHZMintyPrerequisites"
+      ]
+    },
+    {
+      "file": "EHZAttainedMintySelection.lean",
+      "bytes": 6619,
+      "sha256": "c324937042c81d51fc8865df2e90f29c920e34cfc993e646311239cf32baa2c7",
+      "localImports": [
+        "EHZMintyPrerequisites"
+      ]
+    },
+    {
+      "file": "EHZOriginalGaugeOfLinearMinty.lean",
+      "bytes": 4354,
+      "sha256": "4171dcaf502d38ba62554092678c3661c9944e1c61f5622e091aff98f5e06cb5",
+      "localImports": [
+        "EHZContactPlaneSubgradientRotation"
+      ]
+    },
+    {
+      "file": "EHZContactGaugeRigidity.lean",
+      "bytes": 12960,
+      "sha256": "9703e05f4aa3358c8136c3ec9c69a83fdd13360a7ac78dab0b0829ea9c26cded",
+      "localImports": [
+        "EHZAttainedMintySelection",
+        "EHZOriginalGaugeOfLinearMinty"
+      ]
+    },
+    {
+      "file": "EHZPositiveSymplecticSquareRoot.lean",
+      "bytes": 8368,
+      "sha256": "b7741bc773b066359b3115371ca87bb304cd133e919d8c01232e6a5dcd9553c0",
+      "localImports": []
+    },
+    {
+      "file": "EHZNormalizedBodySymplecticEllipsoid.lean",
+      "bytes": 1809,
+      "sha256": "81e36046b6eca5b0c4e602ba6ee20fad100bb1762f4e83157e2e1fa2fc38502b",
+      "localImports": [
+        "EHZContactGaugeRigidity",
+        "EHZPositiveSymplecticSquareRoot"
+      ]
+    }
+  ],
+  "audits": {
+    "standaloneSpectral": [
+      {
+        "target": "EHZQuarterTurn.positive_symplectic_square_root",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "target": "EHZQuarterTurn.symplectic_unit_ball_image_of_quadratic_gauge",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    ],
+    "joinedNormalizedBody": [
+      {
+        "target": "EHZQuarterTurn.normalized_body_symplectic_ellipsoid_of_selfPolar_contactPlanes",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    ]
+  },
+  "replay": [
+    {
+      "mode": "Standalone",
+      "entry": "EHZPositiveSymplecticSquareRoot.lean",
+      "setup": "Use a built checkout of the pinned Mathlib version. Check this file alone; it has no project-module imports and needs no output object."
+    },
+    {
+      "mode": "Joined",
+      "entry": "EHZNormalizedBodySymplecticEllipsoid.lean",
+      "setup": "In a fresh source directory and temporary Lean search path, compile the first seven files in order into temporary modules, then check the eighth without writing an output object. The final source prints only the joined statement's audit."
+    }
+  ]
+}
