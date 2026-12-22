@@ -1,0 +1,80 @@
+{
+  "format": "Lean proof verification v1",
+  "result": "Lean 4 kernel check passed",
+  "scope": "Deterministic finite-rank flux and finite marked-history current identities for ordinary one-dimensional tagged exclusion.",
+  "checked": [
+    "Both actual finite label-overtaking permutations, oriented 1+Du increments, their zero sum, and a finitely supported rank-cut flux.",
+    "The exact weighted divergence b+(L−U)u in its deterministic finite-event form.",
+    "Finite legal marked histories and the exact signed cut current, rank, and centered height at the tag."
+  ],
+  "notFormalized": [
+    "The construction or localization to the infinite-lattice process.",
+    "Stationarity and Palm estimates, martingale or corrector convergence, and the Brownian functional limit and covariance convergence."
+  ],
+  "source": {
+    "file": "TaggedFiniteRangeRankFlux.lean",
+    "module": "TaggedFiniteRangeRankFlux",
+    "bytes": 17947,
+    "sha256": "1878e372d675aab849ce8c9f2dbb40fbd0ea0b62c9dd3fd4cb93ea7358168674"
+  },
+  "toolchain": {
+    "lean": "4.24.0",
+    "leanGit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "mathlibGit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+    "directImports": [
+      "Mathlib.Algebra.BigOperators.Fin",
+      "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+      "Mathlib.Data.Finset.Erase",
+      "Mathlib.Tactic"
+    ]
+  },
+  "auditedTheorems": [
+    {
+      "target": "TaggedFiniteRangeRankFlux.overtake_index_values",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "target": "TaggedFiniteRangeRankFlux.sum_labelIncrement_eq_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "target": "TaggedFiniteRangeRankFlux.placedFlux_zero_outside",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "target": "TaggedFiniteRangeRankFlux.finite_weighted_rank_flux_identity",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "target": "TaggedFiniteRangeRankFlux.finite_rank_eq_neg_current",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "target": "TaggedFiniteRangeRankFlux.marked_finite_current_and_height",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

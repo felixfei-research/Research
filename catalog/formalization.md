@@ -4,7 +4,7 @@
 
 [Research home](../README.md) · [Full research index](index.md)
 
-81 projects with 289 Lean or formalization directories.
+82 projects with 290 Lean or formalization directories.
 
 This is an inventory of available materials, not a count of fully formalized papers. See each project and package README for its scope and replay instructions.
 
@@ -66,6 +66,8 @@ This is an inventory of available materials, not a count of fully formalized pap
   - [lean](../mathematics/probability/integrated-fbm-strict-persistence/lean/)
 - <a name="mathematics--probability--critical-fbm-exact-hausdorff-gauge"></a>[Exact Hausdorff measure of critical fractional Brownian ranges](../mathematics/probability/critical-fbm-exact-hausdorff-gauge/)
   - [lean](../mathematics/probability/critical-fbm-exact-hausdorff-gauge/lean/)
+- <a name="mathematics--probability--one-dimensional-finite-range-tagged-exclusion"></a>[Diffusive limit of an ordinary tagged particle in one-dimensional finite-range asymmetric exclusion](../mathematics/probability/one-dimensional-finite-range-tagged-exclusion/)
+  - [lean](../mathematics/probability/one-dimensional-finite-range-tagged-exclusion/lean/)
 - <a name="mathematics--approximation-and-potential-theory--baran-jordan-classification"></a>[Classification of Riemannian Baran metrics by Euclidean Jordan state spaces](../mathematics/approximation-and-potential-theory/baran-jordan-classification/)
   - [lean](../mathematics/approximation-and-potential-theory/baran-jordan-classification/lean/) · [lean-affine-fisher-maximum](../mathematics/approximation-and-potential-theory/baran-jordan-classification/lean-affine-fisher-maximum/) · [lean-complex-sld](../mathematics/approximation-and-potential-theory/baran-jordan-classification/lean-complex-sld/) · [lean-cone-einstein](../mathematics/approximation-and-potential-theory/baran-jordan-classification/lean-cone-einstein/) · [lean-cone-ellipse-metric](../mathematics/approximation-and-potential-theory/baran-jordan-classification/lean-cone-ellipse-metric/) · [lean-eja-converse](../mathematics/approximation-and-potential-theory/baran-jordan-classification/lean-eja-converse/)
 - <a name="mathematics--geometry--virasoro-bott-fractional-distance-two-thresholds"></a>[Two thresholds for fractional Sobolev distance on the Virasoro–Bott circle group](../mathematics/geometry/virasoro-bott-fractional-distance-two-thresholds/)

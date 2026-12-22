@@ -4,4 +4,4 @@ Proves a Brownian path limit and convergence of rescaled covariances for an ordi
 
 [PDF](one-dimensional-finite-range-tagged-exclusion.pdf) · [LaTeX source](one-dimensional-finite-range-tagged-exclusion.tex) · [Citation](citation.bib)
 
-Lean: not yet formalized.
+Lean: [the finite rank-flux and marked current identities](lean/) are kernel-verified. The stochastic limit and covariance theorem are not formalized in this package.
