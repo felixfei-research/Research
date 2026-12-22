@@ -4,4 +4,4 @@ Classifies equality in the Berezovik–Karasev capacity-product bound. For an or
 
 [PDF](symplectic-polar-ehz-capacity-equality.pdf) · [LaTeX source](symplectic-polar-ehz-capacity-equality.tex) · [Citation](citation.bib)
 
-Lean: [the Minty quarter-turn rigidity core](lean/) is kernel-verified. The full capacity equality theorem is not formalized in this package.
+Lean: [the contact-to-quadratic-gauge bridge](lean/) is kernel-verified, from self-polarity and the contact-plane identity to a positive symplectic quadratic form. The full capacity equality theorem is not formalized.

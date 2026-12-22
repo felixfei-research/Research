@@ -1,0 +1,103 @@
+{
+  "format": "Lean proof verification v1",
+  "result": "Lean 4 compiler and kernel checks passed for all six sources.",
+  "scope": "From a normalized symplectically self-polar gauge and its exact unit contact-plane sections to an actual positive symmetric symplectic quadratic form.",
+  "hypotheses": [
+    "Finite-dimensional complex inner-product space with its canonical real inner product and Jx = ix.",
+    "The gauge is continuous, nonnegative, definite, absolutely homogeneous, and subadditive.",
+    "The unit sublevel is symplectically self-polar; on all unit contact planes with ⟨Jx,y⟩ = 1, g(ax+by)² = a²+b²."
+  ],
+  "conclusion": "The attained Minty selection satisfies the quarter-turn law and is real-linear. The original gauge has g(u)² = ⟨Su,u⟩ for a positive symmetric real-linear S satisfying SJS = J.",
+  "notFormalizedHere": [
+    "The capacity reduction and planar equality case that supply these contact-plane hypotheses.",
+    "The symplectic positive-square-root and unit-ball image step.",
+    "The full capacity-product equality classification."
+  ],
+  "toolchain": {
+    "leanRevision": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "mathlibRevision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7"
+  },
+  "orderedSources": [
+    {
+      "file": "EHZQuarterTurnRigidity.lean",
+      "bytes": 21598,
+      "sha256": "286aa63341ff7ed5cf427a07a54bac8b43dcfe92eed658ba5a09103861086287",
+      "localPredecessors": []
+    },
+    {
+      "file": "EHZMintyPrerequisites.lean",
+      "bytes": 7144,
+      "sha256": "789ed8ac8107f1c6ec51a75554d6b429126363f2bba4e2803065806cc2928858",
+      "localPredecessors": [
+        "EHZQuarterTurnRigidity"
+      ]
+    },
+    {
+      "file": "EHZContactPlaneSubgradientRotation.lean",
+      "bytes": 10401,
+      "sha256": "7021595364fdcaf9508c09d276aaf9ffe293ac9f440eb95f05c4ac60f572d7f2",
+      "localPredecessors": [
+        "EHZMintyPrerequisites"
+      ]
+    },
+    {
+      "file": "EHZAttainedMintySelection.lean",
+      "bytes": 6619,
+      "sha256": "c324937042c81d51fc8865df2e90f29c920e34cfc993e646311239cf32baa2c7",
+      "localPredecessors": [
+        "EHZMintyPrerequisites"
+      ]
+    },
+    {
+      "file": "EHZOriginalGaugeOfLinearMinty.lean",
+      "bytes": 4354,
+      "sha256": "4171dcaf502d38ba62554092678c3661c9944e1c61f5622e091aff98f5e06cb5",
+      "localPredecessors": [
+        "EHZContactPlaneSubgradientRotation"
+      ]
+    },
+    {
+      "file": "EHZContactGaugeRigidity.lean",
+      "bytes": 12960,
+      "sha256": "9703e05f4aa3358c8136c3ec9c69a83fdd13360a7ac78dab0b0829ea9c26cded",
+      "localPredecessors": [
+        "EHZAttainedMintySelection",
+        "EHZOriginalGaugeOfLinearMinty"
+      ]
+    }
+  ],
+  "auditedFinalTheorems": [
+    {
+      "name": "EHZQuarterTurn.selfPolarGaugeWitness_of_unitPolar",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "EHZQuarterTurn.convexOn_gaugeEnergy_of_gauge",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "EHZQuarterTurn.linear_minty_of_selfPolar_contactPlanes",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "EHZQuarterTurn.quadratic_symplectic_gauge_of_selfPolar_contactPlanes",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}
