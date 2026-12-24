@@ -1,8 +1,8 @@
 # Spatial Averages at the Hardy Threshold for the Stochastic Heat Equation
 
-Felix Dongting Fei · 17 December 2026
+Felix Dongting Fei · 17 December 2026; revised 24 December 2026
 
-**Abstract.** We prove the three temporal regimes for ball averages of the existing Wiener-chaos solution of the stochastic heat equation with inverse-square spatial covariance at the Hardy coupling. The short-time regime has quantitative Wasserstein convergence to a Gaussian. The diffusive-scale mass is strictly positive and nonconstant, and the long-time regime has extinction in probability. We also construct an explicit Brownian coupling for the entire short-time fluctuation path, uniform in outer probability, with continuous interpolants converging in path space. No uniqueness of the endpoint equation is used.
+**Abstract.** We establish quantitative central limit estimates for ball averages of the existing Wiener-chaos solution of the stochastic heat equation with inverse-square spatial covariance at the Hardy coupling. The short-time regime has quantitative Wasserstein convergence to a Gaussian. The diffusive-scale mass is strictly positive and nonconstant, and the long-time regime has extinction in probability. We also construct an explicit Brownian coupling for the entire short-time fluctuation path, uniform in outer probability, with continuous interpolants converging in path space. No uniqueness of the endpoint equation is used.
 
 ## Statements and normalization
 Let $d\ge3$, $a=(d-2)/2$, and let $F$ be white in time with spatial covariance $|x-y|^{-2}$. Write $u_t(f)$ for the existing ordered Wiener-chaos solution of
@@ -13,7 +13,7 @@ tested against $f$. This is the boundary solution of Mueller–Tribe [4], Remark
 $
  \sigma_d^2=a^2\int_{B_1}\int_{B_1}|x-y|^{-2}\,dx\,dy .
 $
-Kuzgun–Tao [2], Remark 1.3 leave the endpoint CLT open and expect the other two regimes at the endpoint for this solution. Their separate quantitative subcritical question in Remark 1.4 is not claimed here. Dunlap–Hairer–Li [1] treat a different long-range weak-noise scaling; the one-dimensional space-time-white-noise results of Milesis–Li [3] concern a different, pointwise model.
+Mueller–Tribe [4], Remark 3 already announce the endpoint versions of their Theorems 2 and 3 for the chaos solution, including local extinction and fixed-time full support. Kuzgun–Tao [2], Remark 1.3 leave the endpoint ball-average CLT open and expect the other two regimes. We give direct proofs of positivity and extinction; the quantitative CLT and uniform Brownian approximation are the new fluctuation results. Their separate quantitative subcritical question in Remark 1.4 is not claimed here. Dunlap–Hairer–Li [1] treat a different long-range weak-noise scaling; the one-dimensional space-time-white-noise results of Milesis–Li [3] concern a different, pointwise model.
 
 **Theorem 1.**
 For $t_R>0$ with $L_R=R/\sqrt{t_R}\to\infty$, the law of

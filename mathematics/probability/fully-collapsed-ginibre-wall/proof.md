@@ -1,11 +1,11 @@
 # Free Energy and Marked Microscopic Limits at a Fully Collapsed Ginibre Wall
 
-Felix Dongting Fei · 17 December 2026
+Felix Dongting Fei · 17 December 2026; revised 24 December 2026
 
 **Abstract.** We condition the complex Ginibre ensemble on all its eigenvalues lying to the right of a fixed vertical wall at $a\ge\sqrt2$, including the threshold of full collapse. An exact Hermite Gram representation gives the $N\log N$ and $N$ terms of the log probability, an explicit two-coordinate bulk wall kernel, and the marked Airy limit at the upper tangential endpoint. In particular, the largest tangential coordinate has the Tracy–Widom GUE limit and its rescaled distance from the wall has an independent exponential limit. We prove tightness on the whole right tangential strip at the critical wall.
 
 ## Results
-The complex Ginibre density is proportional to $\lvert\Delta(z)\rvert^2e^{-N\sum_j |z_j|^2}$ with respect to planar Lebesgue measure. Write $\mathcal W_a=\{\min_j\Re z_j\ge a\}$. The wall is fully collapsed at the equilibrium scale for every fixed $a\ge\sqrt2$; the wall law is the semicircle of radius $\sqrt2$ in the tangential coordinate. Armstrong, Serfaty and Zeitouni [2] established the equilibrium collapse; Byun [3], Eq. (1.5) records the leading rate and studies the mixed regime, and [3], Remark 5 raises microscopic questions there. These are not the same as the fixed fully collapsed scales below. Results for normal-matrix hard walls adjoining a planar equilibrium component, for instance [1], do not supply the estimates below at full collapse.
+The complex Ginibre density is proportional to $\lvert\Delta(z)\rvert^2e^{-N\sum_j |z_j|^2}$ with respect to planar Lebesgue measure. Write $\mathcal W_a=\{\min_j\Re z_j\ge a\}$. The wall is fully collapsed at the equilibrium scale for every fixed $a\ge\sqrt2$; the wall law is the semicircle of radius $\sqrt2$ in the tangential coordinate. Armstrong, Serfaty and Zeitouni [2] established the equilibrium collapse; Byun [3], Eq. (1.5) records the leading rate and studies the mixed regime, and [3], Remark 5 raises microscopic questions there. Neither the equilibrium collapse nor the leading order of the probability is new here. The usual GUE Hermite Airy asymptotics and its extreme eigenvalue law are standard inputs [4,5]; the statements below concern the marked two-coordinate law and whole-strip control for the conditioned ensemble, as well as the next log-probability orders. These are not the mixed-regime scales. Results for normal-matrix hard walls adjoining a planar equilibrium component, for instance [1], do not supply the estimates below at full collapse.
 
 **Theorem.**
 For every fixed $a\ge\sqrt2$,

@@ -18,7 +18,7 @@
 \title[Ground-state momentum bounds for the Bose polaron]
 {Ground-state momentum bounds for the renormalized Bose polaron}
 \author{Felix Dongting Fei}
-\date{20 December 2026 (manuscript date)}
+\date{20 December 2026 (manuscript date); revised 24 December 2026}
 \subjclass[2020]{81V73, 81Q10, 47A10}
 \keywords{Bose polaron, ground states, ultraviolet renormalization, total momentum}
 
@@ -69,7 +69,7 @@ The massless spectral bottom is also the bottom of the essential
 spectrum \cite[Section~1]{HL}. The issue is a Fock eigenvector at this
 edge, not an isolated eigenvalue below a gap.
 Hinrichs and Lampart proved existence for $|P|<c$ and asked whether the
-critical radius is finite and whether there is a single transition
+supremum of the radii of bottom eigenvectors is finite, as a separate question from whether there is a single transition
 \cite[Theorems~2 and~8, and Remark~3]{HL}.
 
 \begin{theorem}\label{thm:bounds}
@@ -332,7 +332,17 @@ compact-momentum tests. Such tests can be taken in sectors with each
 momentum bounded by a common radius larger than the cutoff; the
 normal-form operator inverses preserve this support, and on it
 the same continuity holds for the expressions for $S$ and for the
-dressings. Thus the uniform full-space estimates hold at every
+dressings. For example, begin with finite-sector tests and truncate
+each momentum in a common ball containing the cutoff. Multiplication
+by the free and diagonal kernels does not change that support; the
+exchange kernels replace a momentum only by an integration variable
+inside the cutoff, and the creation/annihilation kernels use the same
+cutoff. The number-preserving inverse can therefore be restricted to
+these closed support subspaces. Continuity of its resolvent on
+bounded-momentum sectors follows from the resolvent identity and the
+uniform lower bound in \eqref{eq:IBCest}. The estimates on the dense
+union of the test subspaces imply the same operator bounds on the
+whole fiber. Thus the uniform full-space estimates hold at every
 finite-cutoff fiber. Fixed-fiber convergence in the proof of
 \cite[Theorem~5]{HL} then passes them to $\Lambda=\infty$.
 For the inverse and contraction statements use a sufficiently large
@@ -385,7 +395,15 @@ For the second term of \eqref{eq:IBC} one uses its
 $\DD(X_P^\epsilon)$ estimate and the convergence of the dressings
 in that norm; the last line of \eqref{eq:recover} follows from
 $w_\Lambda=\phi+(\widetilde G-G)_{P,\Lambda}\psi_\Lambda$
-and \eqref{eq:dressdiff}.
+and \eqref{eq:dressdiff}. More explicitly, if
+$D_\Lambda=X_P^{1/2}(\widetilde G_{P,\Lambda}-G_{P,\Lambda})$,
+then the two factors of \eqref{eq:dressdiff} are uniformly bounded and
+converge strongly at fixed $P$. Hence
+$D_\Lambda\psi_\Lambda-D_\infty\psi$ tends to zero, by adding and
+subtracting $D_\Lambda\psi$. Since $w_\Lambda-w$ equals the corresponding
+unweighted dressing difference, this is precisely the weighted graph
+convergence in \eqref{eq:recover}; no bare kinetic convergence of
+$\psi_\Lambda$ is assumed.
 
 For a normalized atom at $E(P)$ write
 $B_\psi=\norm{X_P^{1/2}w}$ and

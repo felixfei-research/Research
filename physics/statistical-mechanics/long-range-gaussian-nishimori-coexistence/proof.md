@@ -1,13 +1,13 @@
 # Low-temperature order and quenched coexistence on the long-range Gaussian Nishimori line
 
 **Felix Dongting Fei**  
-December 17, 2026
+December 17, 2026; revised December 24, 2026
 
-**Abstract.** In the one-dimensional long-range Gaussian Ising model on the Nishimori line, the disorder-averaged squared magnetization stays positive in the free-volume limit at low temperature for every \(1<\alpha<2\). This extends the previously known range \(1<\alpha<3/2\). For almost every realization of the couplings, we also construct two spin-flip-related Gibbs measures with spatial magnetizations of opposite sign. The conditional kernels use distance-ordered exterior fields on an almost-sure admissible set.
+**Abstract.** In the one-dimensional long-range Gaussian Ising model on the Nishimori line, the disorder-averaged squared magnetization stays positive in the free-volume limit at low temperature for every \(1<\alpha<2\). This extends the previously known range \(1<\alpha<3/2\) to the previously unresolved range \(3/2\le\alpha<2\). For almost every realization of the couplings, we also construct two spin-flip-related Gibbs measures with spatial magnetizations of opposite sign. The conditional kernels use distance-ordered exterior fields on an almost-sure admissible set.
 
 ## Model and results
 
-In a free interval \([n]\), take \(H(s)=-\sum_{i<j}J_{ij}s_i s_j\) at thermal inverse temperature \(\beta\), with independent \(J_{ij}\sim N(4\beta |i-j|^{-\alpha},4|i-j|^{-\alpha})\). We use the same product disorder on the integer line. Angle brackets denote the free-volume Gibbs expectation and \(\mathbb E\) includes disorder when applied to it. Okuyama and Ohzeki [1, Eqs. (1)–(3), Theorems 2–3, §VI] proved low-temperature order for \(1<\alpha<3/2\) and high-temperature absence for \(\alpha>1\).
+In a free interval \([n]\), take \(H(s)=-\sum_{i<j}J_{ij}s_i s_j\) at thermal inverse temperature \(\beta\), with independent \(J_{ij}\sim N(4\beta |i-j|^{-\alpha},4|i-j|^{-\alpha})\). We use the same product disorder on the integer line. Angle brackets denote the free-volume Gibbs expectation and \(\mathbb E\) includes disorder when applied to it. Okuyama and Ohzeki [1, Eqs. (1)–(3), Theorems 2–3, §VI] proved low-temperature order for \(1<\alpha<3/2\) and high-temperature absence for \(\alpha>1\). Long-range Gibbs-state conditional-energy frameworks are already available, in particular Read [2, Appendix A, Proposition 3]. The claim here is the specific low-temperature Nishimori coexistence and its jointly controlled distance-ordered tails for almost every fixed disorder, not a first general long-range Gibbs-state construction.
 
 **Theorem 1 (Free-volume order).** For every \(1<\alpha<2\) there is a finite \(\beta_0(\alpha)\) such that every \(\beta\ge\beta_0(\alpha)\) satisfies
 \[
@@ -16,7 +16,7 @@ In a free interval \([n]\), take \(H(s)=-\sum_{i<j}J_{ij}s_i s_j\) at thermal in
 \]
 Together with the high-temperature result of [1], this gives a transition in the squared magnetization for this parameter range.
 
-**Theorem 2 (Quenched coexistence).** With the same \(\alpha,\beta\), for almost every \(J\) there are two distinct, spin-flip-related Gibbs measures. Their positive and negative spatial mean magnetizations, respectively, exist almost surely. The Gibbs kernels are defined on the set where exterior fields at all sites converge in symmetric distance-cutoff order. No assertion is made at \(\alpha=2\) or off the Nishimori line.
+**Theorem 2 (Quenched coexistence).** With the same \(\alpha,\beta\), for almost every \(J\) there are two distinct, spin-flip-related Gibbs measures. Their positive and negative spatial mean magnetizations, respectively, exist almost surely. The Gibbs kernels are defined on the set where exterior fields at all sites converge in symmetric distance-cutoff order. No assertion is made at \(\alpha=2\) or off the Nishimori line, on classification of pure states or deterministic boundary limits. Exterior fields need not converge absolutely.
 
 ## The planted representation
 
