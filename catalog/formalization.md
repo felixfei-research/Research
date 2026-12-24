@@ -8,9 +8,15 @@
 
 For critical fractional Brownian motion the [main declaration](../mathematics/probability/critical-fbm-exact-hausdorff-gauge/lean/CriticalRange/LiteralCriticalManuscriptFull.lean) takes a realization of the specified Gaussian law and proves the occupation identity simultaneously for all Borel sets. The [audit](../mathematics/probability/critical-fbm-exact-hausdorff-gauge/lean/AuditMainManuscript.lean) lists the declarations to check.
 
+## Spin systems and magnetic translations
+
+**[Two-dimensional XY model](../physics/statistical-mechanics/marginal-xy-algebraic-decay/lean-gibbs-decay/README.md).** The finite-volume estimate is stated for the normalized angular Gibbs measure. Its exponent and prefactor are uniform over free square-lattice subsets and square tori under the inverse-fourth envelope.
+
+**[Coulomb lowest Landau level](../physics/mathematical-physics/spinful-filling-one-coulomb-charge-gap/lean-entire-physical-square-LLL/README.md).** In the complete square-torus basis of Périce, the proof connects compression of the physical interaction to a uniform lower bound for charge activation at filling one.
+
 ## Theorem statements and hypotheses
 
-**Theorem statements.** The [Coulomb counterexample](../chemistry/hartree-fock-kinetic-energy/lean/README.md) separates the [definitions](../chemistry/hartree-fock-kinetic-energy/lean/StatementAudit.lean) from the [existence theorem](../chemistry/hartree-fock-kinetic-energy/lean/Research/HFFullCounterexample.lean). The [quantum Pascal proof](../mathematics/quantum-pascal-conjecture/lean/README.md) includes the correspondence with the original character order.
+**Statement correspondence.** The [Coulomb counterexample](../chemistry/hartree-fock-kinetic-energy/lean/README.md) separates the [definitions](../chemistry/hartree-fock-kinetic-energy/lean/StatementAudit.lean) from the [existence theorem](../chemistry/hartree-fock-kinetic-energy/lean/Research/HFFullCounterexample.lean). The [quantum Pascal proof](../mathematics/quantum-pascal-conjecture/lean/README.md) includes the correspondence with the original character order.
 
 **External inputs.** The [symplectic rigidity proof](../mathematics/geometry/symplectic-polar-ehz-capacity-equality/lean-planar-santalo-reduction/README.md) takes six facts about capacity as inputs. The [Fröhlich calculation](../physics/mathematical-physics/fermionic-frohlich-critical-neutral-stability/lean/README.md) checks cancellation in one identity. The energy estimates needed for stability are in the paper.
 
@@ -31,6 +37,16 @@ For projects with several packages, the title identifies the paper. Each package
 ### Probability and stochastic analysis
 
 <details>
+<summary><a name="mathematics--probability--integrated-fbm-strict-persistence"></a><a name="mathematics--probability--integrated-random-walk-finite-variance"></a><a name="mathematics--probability--profeta-simon-discrete-stable-persistence-and-meander"></a><a name="mathematics--probability--xu-schwarz-vicious-accelerating-walkers"></a>Persistence (4)</summary>
+
+- [Complementary Lamperti spectral dilation for the Molchan–Khokhlov comparison](../mathematics/probability/integrated-fbm-strict-persistence/README.md#lean)
+- [Exact n⁻¹⁄⁴ persistence of integrated random walks under finite variance](../mathematics/probability/integrated-random-walk-finite-variance/README.md#lean) · 3 packages
+- [Positive Hermite steering for integrated random walks](../mathematics/probability/profeta-simon-discrete-stable-persistence-and-meander/README.md#lean)
+- [Proof of the Xu–Schwarz persistence bound for vicious accelerating walkers](../mathematics/probability/xu-schwarz-vicious-accelerating-walkers/README.md#lean) · 5 packages
+
+</details>
+
+<details>
 <summary><a name="mathematics--probability--brownian-membranes"></a><a name="mathematics--probability--brownian-span-gaps"></a><a name="mathematics--probability--critical-fbm-exact-hausdorff-gauge"></a><a name="mathematics--probability--brownian-wedge-occupation"></a><a name="mathematics--probability--lyons-ni-stopped-brownian-signature-determinacy"></a><a name="mathematics--probability--branching-brownian-angular-integrability"></a>Random paths (6)</summary>
 
 - [Atar–Budhiraja problems 1a and 1b: Brownian membranes without strong solutions](../mathematics/probability/brownian-membranes/README.md#lean) · 2 packages
@@ -39,16 +55,6 @@ For projects with several packages, the title identifies the paper. Each package
 - [Boundary flux and normalization for Brownian wedge occupation](../mathematics/probability/brownian-wedge-occupation/README.md#lean)
 - [Expected signatures determine stopped Brownian signature laws](../mathematics/probability/lyons-ni-stopped-brownian-signature-determinacy/README.md#lean) · 4 packages
 - [Sharp angular integrability for the derivative martingale of branching Brownian motion](../mathematics/probability/branching-brownian-angular-integrability/README.md#lean) · 4 packages
-
-</details>
-
-<details>
-<summary><a name="mathematics--probability--integrated-random-walk-finite-variance"></a><a name="mathematics--probability--profeta-simon-discrete-stable-persistence-and-meander"></a><a name="mathematics--probability--xu-schwarz-vicious-accelerating-walkers"></a><a name="mathematics--probability--integrated-fbm-strict-persistence"></a>Persistence (4)</summary>
-
-- [Exact n⁻¹⁄⁴ persistence of integrated random walks under finite variance](../mathematics/probability/integrated-random-walk-finite-variance/README.md#lean) · 3 packages
-- [Positive Hermite steering for integrated random walks](../mathematics/probability/profeta-simon-discrete-stable-persistence-and-meander/README.md#lean)
-- [Proof of the Xu–Schwarz persistence bound for vicious accelerating walkers](../mathematics/probability/xu-schwarz-vicious-accelerating-walkers/README.md#lean) · 5 packages
-- [Lamperti spectral dilation for complementary Hurst parameters](../mathematics/probability/integrated-fbm-strict-persistence/README.md#lean)
 
 </details>
 
@@ -72,7 +78,7 @@ For projects with several packages, the title identifies the paper. Each package
 <summary><a name="mathematics--probability--one-dimensional-finite-range-tagged-exclusion"></a><a name="mathematics--probability--axis-biased-tagged-exclusion"></a><a name="mathematics--probability--asymmetric-metasep-hydrodynamics"></a><a name="mathematics--probability--fa1f-local-equilibrium-all-densities"></a><a name="mathematics--probability--one-dimensional-long-jump-tagged-exclusion"></a>Interacting particles (5)</summary>
 
 - [Finite-rank flux and current in tagged exclusion](../mathematics/probability/one-dimensional-finite-range-tagged-exclusion/README.md#lean)
-- [Conveyor geometry in two-dimensional tagged exclusion](../mathematics/probability/axis-biased-tagged-exclusion/README.md#lean)
+- [Two-row permutation geometry for the tagged particle in two dimensions](../mathematics/probability/axis-biased-tagged-exclusion/README.md#lean)
 - [Finite-ring directional determinant in maximal-entropy exclusion](../mathematics/probability/asymmetric-metasep-hydrodynamics/README.md#lean)
 - [Proof of Martinelli–Shapira–Toninelli conjectures 1 and 2 for the 1D FA-1f model](../mathematics/probability/fa1f-local-equilibrium-all-densities/README.md#lean) · 4 packages
 - [Tagged-particle invariance principles for 1D long-range asymmetric exclusion](../mathematics/probability/one-dimensional-long-jump-tagged-exclusion/README.md#lean) · 3 packages
@@ -166,7 +172,7 @@ For projects with several packages, the title identifies the paper. Each package
 <details>
 <summary><a name="physics--statistical-mechanics--marginal-xy-algebraic-decay"></a><a name="physics--statistical-mechanics--exact-gibbs-fit-divergence"></a><a name="physics--statistical-mechanics--rubinstein-duke-zero-field-renewal-gap"></a><a name="physics--statistical-mechanics--bose-hubbard-chain-all-temperatures"></a><a name="physics--statistical-mechanics--granular-hcs-relative-entropy"></a><a name="physics--statistical-mechanics--mobile-dipole-thermodynamics"></a><a name="physics--statistical-mechanics--sk-pankov-sharp-zero-temp-endpoint-order-linear-pseudogap"></a><a name="physics--statistical-mechanics--long-range-gaussian-nishimori-coexistence"></a>Proofs by project (8)</summary>
 
-- [Algebraic correlation upper bounds for 2D XY models with inverse-fourth interactions](../physics/statistical-mechanics/marginal-xy-algebraic-decay/README.md#lean) · 2 packages
+- [Algebraic correlation bound for the normalized planar XY Gibbs law](../physics/statistical-mechanics/marginal-xy-algebraic-decay/README.md#lean) · 2 packages
 - [Counterexample to van Enter–Fernández–Sokal Conjecture 5.1(i) on Gibbs fits](../physics/statistical-mechanics/exact-gibbs-fit-divergence/README.md#lean) · 7 packages
 - [Finite signed-generator intertwining for the Rubinstein–Duke model](../physics/statistical-mechanics/rubinstein-duke-zero-field-renewal-gap/README.md#lean)
 - [Exponential clustering and analytic pressure in the repulsive 1D Bose–Hubbard chain](../physics/statistical-mechanics/bose-hubbard-chain-all-temperatures/README.md#lean) · 5 packages
@@ -214,8 +220,8 @@ For projects with several packages, the title identifies the paper. Each package
 - [Critical Wannier localization at full density and sparse topological obstructions](../physics/mathematical-physics/critical-wannier-localization/README.md#lean) · 6 packages
 - [Winding histories and finite Dyson coefficients in the Bose–Hubbard chain](../physics/mathematical-physics/bose-hubbard-extreme-spatial-winding/README.md#lean)
 - [Cyclic defects and coherent stacking inequalities](../physics/mathematical-physics/periodic-lennard-jones-stacking/README.md#lean)
-- [Sharp quantum gap bound for signed transverse-field Ising couplings](../physics/mathematical-physics/signed-tfim-spectral-width-quantum-gap/README.md#lean) · 2 packages
-- [Uniform charge gap of the spinful filling-one Coulomb lowest Landau level](../physics/mathematical-physics/spinful-filling-one-coulomb-charge-gap/README.md#lean) · 5 packages
+- [Finite transverse-field Ising gap and collective-spin estimates](../physics/mathematical-physics/signed-tfim-spectral-width-quantum-gap/README.md#lean) · 2 packages
+- [All-spin charge activation in the square-torus lowest Landau level](../physics/mathematical-physics/spinful-filling-one-coulomb-charge-gap/README.md#lean) · 5 packages
 - [Coefficient and wedge-transport estimates for the Laughlin contact parent](../physics/mathematical-physics/laughlin-gap-slow-positive-magnetic-fields/README.md#lean)
 - [A bounded occupied momentum sector in the Bose gas](../physics/mathematical-physics/bose-gas-zero-restricted-spectral-critical-velocity/README.md#lean)
 

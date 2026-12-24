@@ -2,9 +2,29 @@
 
 # Probability and stochastic analysis
 
-[Random paths](#random-paths) · [Persistence](#persistence) · [Random media](#random-media) · [Interacting particles](#interacting-particles) · [Spectra](#spectra) · [Limit laws](#limit-laws)
+[Persistence](#persistence) · [Random paths](#random-paths) · [Random media](#random-media) · [Interacting particles](#interacting-particles) · [Spectra](#spectra) · [Limit laws](#limit-laws)
 
 <!-- topics -->
+
+## Persistence
+
+### [The Molchan–Khokhlov conjecture for integrated fractional Brownian motion](integrated-fbm-strict-persistence/README.md)
+
+Molchan and Khokhlov’s one-sided conjecture implies the symmetric exponent $H(1-H)$. For $I_H(t)=\int_0^t B_H(u)\,du$, the strict comparison is
+
+$$
+\theta_I(H)>\theta_I(1-H),\qquad 0<H<\tfrac12.
+$$
+
+The proof strengthens Molchan’s non-strict comparison by a uniform spectral dilation. More generally, the persistence exponent of fractionally integrated fractional Brownian noise is strictly decreasing in the integration order $\alpha>1-H$ at fixed $H$.
+
+[Theorems 1 and 2](integrated-fbm-strict-persistence/integrated-fbm-strict-persistence.pdf) · [Spectral dilation in Lean](integrated-fbm-strict-persistence/lean/README.md)
+
+### Integrated random walks
+
+For centred nondegenerate increments of finite variance, the [survival probability of the integrated walk](integrated-random-walk-finite-variance/README.md) is asymptotic to $c n^{-1/4}$ with $c>0$ at each reachable starting point and at the origin. In the [domain of attraction of a nonmonotone strictly stable law](profeta-simon-discrete-stable-persistence-and-meander/README.md) the conditioned area–velocity process converges to the integrated stable meander under the stated hypotheses.
+
+- [Noncollision of accelerating walkers and the Xu–Schwarz bound](xu-schwarz-vicious-accelerating-walkers/README.md)
 
 ## Random paths
 
@@ -29,13 +49,6 @@ A maximal estimate for occupation densities yields positivity at the gauge for w
 
 </details>
 
-## Persistence
-
-For centred nondegenerate increments of finite variance, the [survival probability of the integrated walk](integrated-random-walk-finite-variance/README.md) is asymptotic to $c n^{-1/4}$ with $c>0$ at each reachable starting point and at the origin. In the [domain of attraction of a nonmonotone strictly stable law](profeta-simon-discrete-stable-persistence-and-meander/README.md) the conditioned area–velocity process converges to the integrated stable meander under the stated hypotheses.
-
-- [Strict comparison for complementary Hurst parameters](integrated-fbm-strict-persistence/README.md)
-- [Noncollision of accelerating walkers and the Xu–Schwarz bound](xu-schwarz-vicious-accelerating-walkers/README.md)
-
 ## Random media
 
 At the Hardy threshold, [uniqueness in the Mueller–Tribe moment class](mueller-tribe-second-moment-boundary/README.md) and [Gaussian fluctuations of spatial averages](hardy-critical-stochastic-heat-averages/README.md) hold for the stochastic heat equation with inverse-square spatial noise under the respective moment and initial-data hypotheses.
@@ -56,7 +69,11 @@ At the Hardy threshold, [uniqueness in the Mueller–Tribe moment class](mueller
 
 ## Interacting particles
 
-For stationary asymmetric exclusion with nonzero drift, tagged-particle diffusion holds for the finite-range kernels considered in [one dimension](one-dimensional-finite-range-tagged-exclusion/README.md) and [two dimensions](axis-biased-tagged-exclusion/README.md). For [exact power-law jumps with unequal tail constants in one dimension](one-dimensional-long-jump-tagged-exclusion/README.md), the limit is stable for $3/2\leq\alpha<2$ and Brownian at $\alpha=2$.
+### [Diffusion of the ordinary tagged particle in two-dimensional ASEP](axis-biased-tagged-exclusion/README.md)
+
+For a stationary Bernoulli Palm initial law, finite-range rates with generating symmetrized support and nonzero drift yield a Brownian functional limit with positive-definite covariance. The rescaled finite-time covariance converges to the same matrix. The [revised proof](axis-biased-tagged-exclusion/proof.md) includes the unpinned term from the vertical tag shift.
+
+The [one-dimensional finite-range theorem](one-dimensional-finite-range-tagged-exclusion/README.md) permits overtaking. For [power-law jumps with unequal tail constants](one-dimensional-long-jump-tagged-exclusion/README.md), the limit is stable for $3/2\leq\alpha<2$ and Brownian at $\alpha=2$.
 
 - [Local equilibration in the one-dimensional FA-1f model](fa1f-local-equilibrium-all-densities/README.md)
 - [Hydrodynamics of asymmetric maximal-entropy exclusion](asymmetric-metasep-hydrodynamics/README.md)
@@ -70,7 +87,9 @@ For stationary asymmetric exclusion with nonzero drift, tagged-particle diffusio
 
 ## Limit laws
 
-For centred isotropic i.i.d. summands with a finite $(p+2)$-moment, $1<p<\infty$, the [first Wasserstein coefficient in the central limit theorem](sharp-wasserstein-clt-coefficients/README.md) is determined for all lattice ranks. In Zwart’s heavy-traffic problem for symmetric queues, a reflected Brownian limit holds under [finite service variance](zwart-symmetric-queues-heavy-traffic-problem-1/README.md), whereas a fixed symmetric policy [admits no full process limit](zwart-problem-2-fixed-annular-counterexample/README.md) for Pareto service times of index between one and two.
+**[Sharp Wasserstein coefficients in the central limit theorem](sharp-wasserstein-clt-coefficients/README.md).** For centred isotropic i.i.d. summands with a finite $(p+2)$-moment, $1<p<\infty$, the first Gaussian transport coefficient is determined at every lattice rank.
+
+**Symmetric queues.** In Zwart’s heavy-traffic problems, a reflected Brownian limit holds under [finite service variance](zwart-symmetric-queues-heavy-traffic-problem-1/README.md). For Pareto service times of index between one and two, a fixed symmetric policy [admits no full process limit](zwart-problem-2-fixed-annular-counterexample/README.md).
 
 ---
 

@@ -17,6 +17,16 @@ Each title opens the project with its papers, references and supporting material
 ### Probability and stochastic analysis
 
 <details>
+<summary>Persistence (4)</summary>
+
+- [Disproof of the one-sided Molchan–Khokhlov conjecture](../mathematics/probability/integrated-fbm-strict-persistence/README.md)
+- [Exact n⁻¹⁄⁴ persistence of integrated random walks under finite variance](../mathematics/probability/integrated-random-walk-finite-variance/README.md)
+- [Profeta–Simon persistence exponent and meander for integrated random walks](../mathematics/probability/profeta-simon-discrete-stable-persistence-and-meander/README.md)
+- [Proof of the Xu–Schwarz persistence bound for vicious accelerating walkers](../mathematics/probability/xu-schwarz-vicious-accelerating-walkers/README.md)
+
+</details>
+
+<details>
 <summary>Random paths (6)</summary>
 
 - [Atar–Budhiraja problems 1a and 1b: Brownian membranes without strong solutions](../mathematics/probability/brownian-membranes/README.md)
@@ -25,16 +35,6 @@ Each title opens the project with its papers, references and supporting material
 - [Exact tail constants and conditioned paths for Brownian wedge occupation](../mathematics/probability/brownian-wedge-occupation/README.md)
 - [Expected signatures determine stopped Brownian signature laws](../mathematics/probability/lyons-ni-stopped-brownian-signature-determinacy/README.md)
 - [Sharp angular integrability for the derivative martingale of branching Brownian motion](../mathematics/probability/branching-brownian-angular-integrability/README.md)
-
-</details>
-
-<details>
-<summary>Persistence (4)</summary>
-
-- [Exact n⁻¹⁄⁴ persistence of integrated random walks under finite variance](../mathematics/probability/integrated-random-walk-finite-variance/README.md)
-- [Profeta–Simon persistence exponent and meander for integrated random walks](../mathematics/probability/profeta-simon-discrete-stable-persistence-and-meander/README.md)
-- [Proof of the Xu–Schwarz persistence bound for vicious accelerating walkers](../mathematics/probability/xu-schwarz-vicious-accelerating-walkers/README.md)
-- [Strict persistence asymmetry of integrated fractional Brownian motion](../mathematics/probability/integrated-fbm-strict-persistence/README.md)
 
 </details>
 

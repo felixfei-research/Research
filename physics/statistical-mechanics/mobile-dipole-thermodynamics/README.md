@@ -4,7 +4,7 @@
 
 Felix Dongting Fei · December 17, 2026 (revised December 24, 2026)
 
-[**Paper**](proof.pdf) · [Proof](proof.md) · [LaTeX](proof.tex) · [BibTeX](citation.bib)
+[**Paper**](proof.pdf) · [alphaXiv v2](https://www.alphaxiv.org/abs/2612.hard-core-dipoles-shape-thermodynamicsv2.pdf) · [Proof](proof.md) · [LaTeX](proof.tex) · [BibTeX](citation.bib)
 
 For classical, Bose, and Fermi models of mobile three-dimensional hard-core permanent dipoles at positive temperature and subpacking canonical density, the canonical free energy in the stated sample geometries obeys a variational law for particle and dipole densities. It couples a local convex free-energy cost to the whole-space longitudinal projection. The result also treats lattice models and credits [Jiang et al., Theorem 1.1 and Lemma 5.1](https://arxiv.org/html/2612.10503v1) for the earlier fixed-spin lattice ellipsoid law and phase mixing. Strict polarization at every nonzero field is established only for classical and quantum rotor continuum fluids at positive density; finite quantum spins are treated at sufficiently large fields. Classical spatial-profile LDP and componentwise quantum concentration are distinct statements.
 

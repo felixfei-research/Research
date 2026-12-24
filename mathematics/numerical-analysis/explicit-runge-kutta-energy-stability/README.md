@@ -4,7 +4,7 @@
 
 Felix Dongting Fei · December 17, 2026
 
-[**Paper**](proof.pdf) · [LaTeX](proof.tex) · [Proof](proof.md) · [BibTeX](citation.bib) · [Exact arithmetic check](verify-rk4.py)
+[**Paper**](proof.pdf) · [alphaXiv v1](https://www.alphaxiv.org/abs/2612.runge-kutta-energy-stability-orderv1.pdf) · [LaTeX](proof.tex) · [Proof](proof.md) · [BibTeX](citation.bib) · [Exact arithmetic check](verify-rk4.py)
 
 Ordinary explicit Runge–Kutta methods can have arbitrarily high order and be energy stable for every fixed autonomous semibounded locally Lipschitz field and initial state, with a step threshold that depends on both. Order four is sharp under a uniform state-Lipschitz step restriction, and also for the unrestricted pointwise nonautonomous class. The nonautonomous obstruction uses one jointly C¹ field and one initial state; its arbitrarily small failing steps do not refute pointwise stability for autonomous equations.
 

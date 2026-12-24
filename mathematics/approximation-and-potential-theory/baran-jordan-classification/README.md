@@ -6,7 +6,7 @@ Felix Dongting Fei · December 17, 2026
 
 The Baran metric of a full-dimensional compact convex body is quadratic exactly for affine copies of Euclidean Jordan state spaces. In this class, ellipsoids and simplices are exactly the positive cases for each of [Piazzon’s eigenpolynomial and Einstein questions](https://arxiv.org/abs/1703.08392).
 
-- Classification of Convex Baran Bodies by Euclidean Jordan Algebras: [**Paper**](classification.pdf) · [LaTeX](classification.tex) · [Cite](citation.bib)
+- Classification of Convex Baran Bodies by Euclidean Jordan Algebras: [**Paper**](classification.pdf) · [alphaXiv v1](https://www.alphaxiv.org/abs/2612.convex-baran-bodies-jordan-algebrasv1.pdf) · [LaTeX](classification.tex) · [Cite](citation.bib)
 - Counterexamples to Piazzon’s Baran Metric Conjecture and Einstein Question: [**Paper**](piazzon-counterexamples.pdf) · [LaTeX](piazzon-counterexamples.tex) · [Cite](citation.bib)
 
 ## Zenodo

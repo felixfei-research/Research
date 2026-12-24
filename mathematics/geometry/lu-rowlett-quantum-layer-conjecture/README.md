@@ -4,7 +4,7 @@
 
 Felix Dongting Fei · December 17, 2026
 
-[**Paper**](proof.pdf) · [Proof](proof.md) · [LaTeX](proof.tex) · [BibTeX](citation.bib)
+[**Paper**](proof.pdf) · [alphaXiv v1](https://www.alphaxiv.org/abs/2612.lu-rowlett-signed-mean-curvaturev1.pdf) · [Proof](proof.md) · [LaTeX](proof.tex) · [BibTeX](citation.bib)
 
 The paper proves Lu and Rowlett’s signed mean-curvature inequality (Conjecture 3), without assuming a fixed sign at infinity, and obtains discrete Dirichlet spectrum for every admissible width of the corresponding intrinsic quantum layer in the positive-total-curvature case.
 

@@ -6,13 +6,23 @@ Felix Dongting Fei · December 17, 2026
 
 [**Paper**](proof.pdf) · [LaTeX](proof.tex) · [Proof](proof.md) · [BibTeX](citation.bib)
 
-For square tori at filling one, the charge activation energy of the spinful, zero-Zeeman Coulomb Hamiltonian projected to the lowest Landau level stays bounded away from zero as the flux grows. The lower bound allows all total-spin sectors. It is not a neutral spectral gap or a calculation of the activation energy.
+Let $E_M(n)$ denote the ground energy of $n$ electrons in the lowest Landau level on the square torus of area $2\pi M$, with two spin states, zero twists and zero Zeeman energy. For the zero-mean periodic Coulomb interaction there is a constant $c>0$ such that, for all sufficiently large integer fluxes $M$,
 
-Compare the distinct [neutral gap for a Laughlin contact parent](../laughlin-gap-slow-positive-magnetic-fields/README.md).
+$$
+E_M(M+1)+E_M(M-1)-2E_M(M)\ge c.
+$$
+
+The bound holds after minimization over all spin sectors. It controls charge activation at filling one. The [neutral excitation gap for a Laughlin contact parent](../laughlin-gap-slow-positive-magnetic-fields/README.md) concerns a different Hamiltonian.
+
+## Proof
+
+A weighted sum of integer occupation deviations detects a change in particle number. Averaging its square over magnetic translations permits comparison with the positive Coulomb form. The same argument gives a lower bound linear in the deviation from filling one for the shifted form in a fixed relative window.
 
 <!-- proof packages -->
 
 ## Lean
+
+The [square-torus theorem](lean-entire-physical-square-LLL/README.md) uses the complete Landau basis of Périce as classical spectral input. The formal proof includes the interaction compression and the charge activation bound.
 
 <details>
 <summary>5 proof packages</summary>

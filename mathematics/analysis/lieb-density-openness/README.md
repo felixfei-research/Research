@@ -10,7 +10,7 @@ The construction repairs the missing density in a single equal-spin component ne
 
 Theorem 1 resolves the many-fermion case of [Lieb (1983), Question 2](https://doi.org/10.1002/qua.560240302). [Bindini and De Pascale](https://doi.org/10.1007/s00205-026-02207-2) established the earlier bosonic lifting results and introduced the remove-and-replace procedure in that setting.
 
-[**Paper**](lieb-density-openness.pdf) · [LaTeX](lieb-density-openness.tex) · [BibTeX citation](citation.bib)
+[**Paper**](lieb-density-openness.pdf) · [alphaXiv v1](https://www.alphaxiv.org/abs/2612.fermionic-density-lifting-wave-functionsv1.pdf) · [LaTeX](lieb-density-openness.tex) · [BibTeX citation](citation.bib)
 
 Companion paper on [continuity of the ground-state functionals](../../../physics/mathematical-physics/spinless-fermionic-density-lifting/README.md).
 

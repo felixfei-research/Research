@@ -22,7 +22,9 @@ The single-polaron results establish absence of a ground state at the [Fröhlich
 
 ## Coulomb systems
 
-**Many-body dispersion.** The [London law for neutral hydrogen](uniform-exact-london-law/README.md) controls the relative error uniformly over finite arrays at large minimum separation. After subtraction of the exact isolated dimer energies, the leading residual is the [signed Axilrod–Teller–Muto term](uniform-electronic-axilrod-teller/README.md). Its error is measured on an absolute scale because triangle contributions can cancel.
+### [Dispersion forces in finite hydrogen arrays](uniform-exact-london-law/README.md)
+
+For clamped protons at positions $y_i$ with diverging minimum separation, the leading electronic energy shift is $-C_6\sum_{i<j}|y_i-y_j|^{-6}$. The relative error is uniform in the atom count and geometry in each allowed spin sector. Subtracting the exact isolated dimer energies gives the [signed Axilrod–Teller–Muto term](uniform-electronic-axilrod-teller/README.md) on the absolute error scale specified in the three-body theorem.
 
 **Electronic density and screening.** [Pointwise Scott asymptotics](pointwise-strong-scott-coulomb-core/README.md) resolve the electronic core near nuclei. Macroscopic [screening in unconfined jellium](macroscopic-screening-unconfined-jellium/README.md) describes the response to weak external probes.
 
@@ -49,14 +51,32 @@ The single-polaron results establish absence of a ground state at the [Fröhlich
 
 ## Quantum matter
 
-For the Coulomb lowest Landau level on square tori, the uniform lower bound on the [charge gap at filling one](spinful-filling-one-coulomb-charge-gap/README.md) allows all spin sectors at zero Zeeman field. The [Laughlin contact-parent gap](laughlin-gap-slow-positive-magnetic-fields/README.md) remains uniformly positive for a fixed smooth positive magnetic profile varying on a sufficiently slow scale in the specified sectors.
+### [Uniform charge gap in the spinful Coulomb lowest Landau level](spinful-filling-one-coulomb-charge-gap/README.md)
+
+On a square torus of area $2\pi M$ with zero twists and zero Zeeman energy, write $E_M(n)$ for the ground energy of $n$ electrons. The charge activation energy at filling one satisfies
+
+$$
+\begin{gathered}
+\Delta_M=E_M(M+1)+E_M(M-1)-2E_M(M),\\
+\liminf_{M\to\infty}\Delta_M>0.
+\end{gathered}
+$$
+
+An integer-occupation estimate converts a unit change in particle number into a positive lower bound on the projected Coulomb energy. The proof permits arbitrary total spin. The [Laughlin contact-parent result](laughlin-gap-slow-positive-magnetic-fields/README.md) concerns a neutral gap for a different interaction in slowly varying positive magnetic fields.
+
+[Paper](spinful-filling-one-coulomb-charge-gap/proof.pdf) · [Square-torus theorem in Lean](spinful-filling-one-coulomb-charge-gap/lean-entire-physical-square-LLL/README.md)
+
+### [A sharp gap bound for signed transverse-field Ising interactions](signed-tfim-spectral-width-quantum-gap/README.md)
+
+If the interaction spectral width $w$ is smaller than the minimum transverse field $\eta$, the quantum gap is at least $2\sqrt{\eta(\eta-w)}$ for arbitrary longitudinal fields. A collective-spin sequence attains the bound asymptotically.
+
+### Excitation spectra and localization
 
 The [restricted spectral Landau velocity](bose-gas-zero-restricted-spectral-critical-velocity/README.md) vanishes in dimensions two and higher for periodic Bose gases at fixed density under the stated positive-type interaction assumptions. The thermodynamic limit precedes removal of the momentum cutoff.
 
 <details>
-<summary>Spin chains, winding, localization and stacking</summary>
+<summary>Dimerization, winding, localization and stacking</summary>
 
-- [Signed transverse-field Ising couplings and the quantum gap](signed-tfim-spectral-width-quantum-gap/README.md)
 - [Dimerization in the spinless SSH chain](ssh-spinless-quantum-bond-peierls/README.md)
 - [Extreme spatial winding in the Bose–Hubbard chain](bose-hubbard-extreme-spatial-winding/README.md)
 - [Critical Wannier localization and sparse obstructions](critical-wannier-localization/README.md)

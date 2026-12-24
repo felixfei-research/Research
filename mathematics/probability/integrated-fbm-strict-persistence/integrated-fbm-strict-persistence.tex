@@ -20,7 +20,7 @@
 
 \title[Strict comparisons for integrated fractional Brownian motion]{Strict persistence comparisons for integrated fractional Brownian motion}
 \author{Felix Dongting Fei}
-\date{19 December 2026 (manuscript date)}
+\date{19 December 2026; revised 24 December 2026}
 \subjclass[2020]{60G15, 60G22}
 \keywords{integrated fractional Brownian motion, Gaussian persistence,
 Lamperti transform, spectral comparison, Molchan--Khokhlov conjecture}
@@ -65,9 +65,6 @@ The exponent in \eqref{eq:ordinary} satisfies
 \]
 In particular, the one-sided Molchan--Khokhlov formula is false.
 \end{theorem}
-
-The theorem gives strict inequalities, not individual exponent values.
-It does not concern persistence on two-sided intervals.
 
 For comparison in the larger family, let \(\alpha\) be finite and
 \(\kappa=\alpha+H-1>0\). Use Molchan's definition
@@ -144,7 +141,7 @@ There is an \(s>1\) for which
 \begin{equation}\label{eq:dilated}
  A_1(\xi)\ge A_2(\xi/s)\qquad(\xi\in\R).
 \end{equation}
-Here are the three parts of the uniform comparison. At small frequencies,
+At small frequencies,
 \[
  A_1(\xi)-A_2(\xi/s)=(a_1-a_2/s^2)\xi^2+O(\xi^4)
 \]
@@ -190,9 +187,7 @@ and the spectrum is absolutely continuous. By
      \ \ge\ \theta^0_\rho=s\vartheta_2>\vartheta_2 .
 \end{equation}
 Molchan's Lamperti rate identity \cite[Statement 1.3(a)]{M2026}
-identifies \(\vartheta_i=\theta_{\alpha_i,H_i}\). This is an
-equality of asymptotic rates, not an equality of the unit-wall
-and sign events at finite horizons. The choice \(H_1=H_2\)
+identifies \(\vartheta_i=\theta_{\alpha_i,H_i}\). The identity relates the logarithmic rates under the two wall conventions. The choice \(H_1=H_2\)
 proves Theorem~\ref{thm:frac}. With \(\alpha_1=\alpha_2=2\)
 and \(H_1=H<1/2\), one has \(H_2=1-H\) and
 \(\kappa_1=1+H<2-H=\kappa_2\), giving the desired asymmetry
@@ -224,8 +219,15 @@ methods in discrete time see \cite[Theorem 2.7]{AMZ}. The stationary processes \
 \(p_V(S)=\Pp(V(t)\le0\text{ for all }t\in[0,S])\).
 
 For \(\tau\ge0\), set \(x=e^{-\tau}\).
-Direct integration of the fBM covariance, with
-\(\Var I_H(1)=1/(2+2H)\), gives
+For \(t,s>0\), integrating the fractional Brownian covariance twice gives
+\[
+ \Ee[I_H(t)I_H(s)]
+ =\frac{st^{2H+1}+ts^{2H+1}}{2(2H+1)}
+   -\frac{t^{2H+2}+s^{2H+2}-|t-s|^{2H+2}}
+          {2(2H+1)(2H+2)}.
+\]
+In particular \(\Var I_H(1)=1/(2+2H)\). Taking
+\(t=1\), \(s=x\), dividing by this variance and by \(x^{1+H}\) gives
 \begin{equation}\label{eq:cov}
  r_H(\tau)=\frac{1+H}{1+2H}(x^H+x^{-H})
    +\frac{x^{-(1+H)}\bigl((1-x)^{2+2H}-1\bigr)-x^{1+H}}
@@ -309,11 +311,14 @@ two independent normal CDFs in each pair, and for \(W\)
 it uses the bivariate CDF with correlation \(\eta\).
 The latter is always at least the independent product
 and is at least \(1+\delta_M\) times that product on
-\([-M,M]^2\), for some \(\delta_M>0\). This follows from
-the positive derivative of the bivariate CDF in its
-correlation parameter and compactness. To see the derivative
-identity, differentiate the density in the correlation parameter
-and integrate its mixed space derivative over two half-lines.
+\([-M,M]^2\), for some \(\delta_M>0\). Indeed, for a standard bivariate Gaussian with correlation \(u\), let
+\(\phi_{2,u}(a,b)\) denote its joint density and \(\Phi_{2,u}(a,b)\) its distribution function. Direct differentiation gives
+\(\partial_u\phi_{2,u}=\partial_a\partial_b\phi_{2,u}\). Integration over the two lower half-lines yields
+\[
+ \Phi_{2,\eta}(a,b)-\Phi(a)\Phi(b)
+   =\int_0^\eta \phi_{2,u}(a,b)\,du>0
+\]
+for finite \(a,b\); compactness then gives a positive uniform multiplicative increment on \([-M,M]^2\). The weak comparison follows for extended-real thresholds by limits.
 
 We need a linear number of such bounded pairs \emph{under
 survival}. Put \(k_0=\lceil N/4\rceil\).
@@ -356,6 +361,8 @@ processes and differ by at least \(\log(1+\delta_M)/(2L)>0\).
 The rate identity and unit-wall sandwich in Section~\ref{sec:spectral}
 give the asserted
 strict inequality at \(1/4,3/4\) by this second route.
+
+\paragraph{AI assistance.} GPT-6.3 Astra assisted the research.
 
 \begin{thebibliography}{99}
 
