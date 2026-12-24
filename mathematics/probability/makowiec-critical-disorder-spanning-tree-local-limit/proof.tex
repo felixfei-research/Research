@@ -1,22 +1,23 @@
 \documentclass[11pt]{amsart}
-\usepackage{amsmath,amssymb,hyperref}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}
 \title[Spanning trees at critical disorder]{The local limit of random spanning trees at critical disorder}
 \author{Felix Dongting Fei}
-\date{December 17, 2026}
+\date{December 17, 2026 (manuscript date); revised December 24, 2026}
 \newcommand{\E}{\mathbb E}
 \newcommand{\tr}{\operatorname{Tr}}
 \begin{document}
 \begin{abstract}
 \emergencystretch=1em
-On the complete graph with independent uniform edge costs, sample a spanning tree with weights proportional to the exponential of minus inverse temperature times its total cost. When inverse temperature divided by the number of vertices tends to \(b\in(0,\infty)\), its annealed local limit is the root component of the wired spanning forest on the Poisson-weighted infinite tree whose conductance at cost \(x\) is \(e^{-b x}\). The limit retains scaled costs and finite cost windows. This identifies the order-\(n\) local limit asked for by Makowiec.
+On the complete graph with independent uniform edge costs, sample a spanning tree with weights proportional to the exponential of minus inverse temperature times its total cost. When inverse temperature divided by the number of vertices tends to \(b\in(0,\infty)\), its annealed local limit is the root component of the wired spanning forest on the Poisson-weighted infinite tree whose conductance at cost \(x\) is \(e^{-b x}\). The limit retains scaled costs and fixed finite cost windows, with tree indicators. This identifies the order-\(n\) annealed marked local limit asked for by Makowiec, not a quenched or diameter limit.
 \end{abstract}
 \maketitle
 \begin{theorem}
 Let \(U_e\) be iid uniform on \([0,1]\) on \(K_n\), and sample a spanning tree with conditional probability proportional to \(\prod_{e\in T}e^{-\beta_n U_e}\). Give each edge the label \(x_e=nU_e\), and root at a uniform vertex. If \(\beta_n/n\to b\in(0,\infty)\), the rooted tree converges in annealed local distribution, with labels, to the root component of the wired conductance-weighted spanning forest of the rate-one Poisson-weighted infinite tree (PWIT), with edge conductance \(e^{-b x_e}\). Jointly, one may observe the underlying rooted exploration at any fixed finite cost cutoff and radius, with the tree indicators on its edges.
 \end{theorem}
 
-Makowiec \cite[after Theorem 1.3]{Mak} asks for this critical window, having established the uniform- and minimum-spanning-tree limits away from it. K\'usz \cite[Theorems 1.2--1.3]{Kusz} improves the off-window regimes, for complete graphs to \(\beta_n\ll n\) and \(\beta_n\gg n\log n\), respectively. These include quenched conclusions there. The wired \emph{minimum} spanning forest on the PWIT at zero temperature \cite{NT} is not the finite-\(b\) wired conductance-weighted spanning forest here. Classical transfer current and wired exhaustion \cite{BP,BLPS} are used below. Aldous--Lyons \cite[Proposition 7.1]{AL} prove continuity of the UST-to-WUSF limit for locally finite rooted networks in the usual local topology. In our window the limiting PWIT has infinite degree and summable incident conductances, and the finite complete graphs do not converge in that locally finite topology without truncation. The proof establishes the trace control needed to remove these cutoffs.
+Makowiec \cite[after Theorem 1.3, version 4]{Mak} asks for this critical window, having established the uniform- and minimum-spanning-tree limits away from it. K\'usz \cite[Theorem 1.9]{KuszDiameter} obtains related off-window local limits as well as global geometry results, and \cite[Theorems 1.2--1.3]{Kusz} improves the off-window regimes, for complete graphs to \(\beta_n\ll n\) and \(\beta_n\gg n\log n\), respectively. These include quenched conclusions there. We make no assertion about a quenched local limit at positive finite \(b\), the diameter, or the laws as \(b\to0\) or \(b\to\infty\). The wired \emph{minimum} spanning forest on the PWIT at zero temperature \cite{NT} is not the finite-\(b\) wired conductance-weighted spanning forest here. Classical transfer current and wired exhaustion \cite{BP,BLPS} are used below. Aldous--Lyons \cite[Proposition 7.1]{AL} prove continuity of the UST-to-WUSF limit for locally finite rooted networks in the usual local topology. In our window the limiting PWIT has infinite degree and summable incident conductances, and the finite complete graphs do not converge in that locally finite topology without truncation. The proof establishes the trace control needed to remove these cutoffs.
 
 \section{Transfer current and a deletion bound}
 Orient each edge arbitrarily and write its incidence column as \(b_e=\sqrt{c_e}(\delta_u-\delta_v)\), where \(c_e=e^{-(\beta_n/n)x_e}\) on \(K_n\). Algebraic signs can be fixed consistently on any observed finite patch; changing them conjugates each kernel by a diagonal sign matrix and leaves its minors unchanged. Let \(B\) be the incidence operator, \(L=BB^*\), and, for \(\varepsilon>0\), let \(R=(L+\varepsilon)^{-1}\), \(K_\varepsilon=B^*RB\). In finite connected networks the full transfer-current projection is \(K=B^*L^+B\); spanning tree edge inclusions are its principal minors. Both kernels are positive contractions and \(K_\varepsilon\uparrow K\) as \(\varepsilon\downarrow0\). If the positive eigenvalues of \(L\) are \(\lambda_j\), then
@@ -67,7 +68,8 @@ The first term is made small by choosing \(\varepsilon\) small, the second by th
 For fixed sampled radius \(r\), choose thresholds \(S_1\le\cdots\le S_r\) successively. If the first excessive edge occurs at step \(j\) on a sampled path, its starting vertex lies in the underlying radius \(j-1\) ball with cost cutoff \(S_{j-1}\). Rooted bad-incidence probability in (4), lifted by mass transport and Cauchy--Schwarz with the second moment for that previous ball, makes this event as small as desired by choosing \(S_j\) next. Union bound over \(j\) makes the true balls agree with those observed in the finite window, with arbitrarily large probability in both the finite and limiting laws. A joint fixed underlying window may be included in the largest observation. Since both sampled outputs are forests, their rooted induced balls have no additional same-level edges to check. This proves the claimed local convergence with labels and completes the proof.
 
 \begin{thebibliography}{9}
-\bibitem{Mak} L. Makowiec, Local limits of random spanning trees in random environment, \href{https://arxiv.org/abs/2410.16836v2}{arXiv:2410.16836v2}.
+\bibitem{Mak} L. Makowiec, Local limits of random spanning trees in random environment, \href{https://arxiv.org/abs/2410.16836v4}{arXiv:2410.16836v4}.
+\bibitem{KuszDiameter} A. K\'usz, The diameter of random spanning trees interpolating between the UST and the MST of the complete graph, \href{https://arxiv.org/abs/2410.18269v2}{arXiv:2410.18269v2}.
 \bibitem{Kusz} A. K\'usz, The local limit of weighted spanning trees on balanced networks, \href{https://arxiv.org/abs/2512.25001v2}{arXiv:2512.25001v2}.
 \bibitem{BP} R. Burton and R. Pemantle, Local characteristics, entropy and limit theorems for spanning trees and domino tilings via transfer-impedances, Ann. Probab. \textbf{21} (1993), 1329--1371.
 \bibitem{BLPS} I. Benjamini, R. Lyons, Y. Peres and O. Schramm, Uniform spanning forests, Ann. Probab. \textbf{29} (2001), 1--65.
