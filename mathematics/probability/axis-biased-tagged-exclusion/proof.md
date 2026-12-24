@@ -6,20 +6,20 @@ Felix Dongting Fei · December 17, 2026 · revised December 24, 2026 · alphaXiv
 
 ## Main theorem
 
-Let $p:\mathbb Z^2\setminus\{0\}\to[0,\infty)$ have finite support generating $\mathbb Z^2$ under symmetrization, with $v=\sum_z zp(z)\ne0$. At density $\rho\in(0,1)$, start from the stationary Bernoulli Palm law and distinguish the ordinary particle at the occupied origin. There exists a symmetric positive-definite covariance $\Sigma$ such that
+Let $p:\mathbb Z^2\setminus\lbrace 0\rbrace\to[0,\infty)$ have finite support generating $\mathbb Z^2$ under symmetrization, with $v=\sum_z zp(z)\ne0$. At density $\rho\in(0,1)$, start from the stationary Bernoulli Palm law and distinguish the ordinary particle at the occupied origin. There exists a symmetric positive-definite covariance $\Sigma$ such that
 
 $$
 T^{-1/2}\big[X_{Tt}-(1-\rho)vTt\big]
 $$
 
-converges in Skorokhod law to Brownian motion with covariance $\Sigma$ per unit time, and $T^{-1}\operatorname{Cov}(X_T)\to\Sigma$.
+converges in Skorokhod law to Brownian motion with covariance $\Sigma$ per unit time, and $T^{-1}\mathrm{Cov}(X_T)\to\Sigma$.
 
 ## Corrected vertical shift
 
 In §4 the vertical tag shift factors as $U=T_y P$. Replacing $U$ by the translation $T_y$ in the mean-vacancy contribution leaves the term
 
 $$
-\frac{(1-\rho)v_y}{2}\left[T_y(P-I)-(P^*-I)T_y^*\right].
+\frac{(1-\rho)v_y}{2}\left[T_y(P-I)-(P^{\ast}-I)T_y^{\ast}\right].
 $$
 
 The earlier argument omitted this unpinned term. Section 4.1 proves the sector bound and the low-momentum estimate using the two-row permutation and local cycle decomposition. Section 8 uses the estimates in the weighted transport and cutoff arguments.

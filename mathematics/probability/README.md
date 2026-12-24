@@ -13,7 +13,7 @@
 Molchan and Khokhlov’s one-sided conjecture implies the symmetric exponent $H(1-H)$. For $I_H(t)=\int_0^t B_H(u)\,du$, the strict comparison is
 
 $$
-\theta_I(H)>\theta_I(1-H),\qquad 0<H<\tfrac12.
+\theta_I(H)>\theta_I(1-H),\qquad 0 \lt H \lt \tfrac{1}{2}.
 $$
 
 The proof strengthens Molchan’s non-strict comparison by a uniform spectral dilation. More generally, the persistence exponent of fractionally integrated fractional Brownian noise is strictly decreasing in the integration order $\alpha>1-H$ at fixed $H$.

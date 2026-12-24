@@ -9,7 +9,7 @@ Felix Dongting Fei · December 17, 2026
 For a neutral hydrogen array with clamped protons at positions $y_i$, the exact Born–Oppenheimer ground-energy shift satisfies
 
 $$
-\Delta E\sim -C_6\sum_{i<j}|y_i-y_j|^{-6}.
+\Delta E\sim -C_6\sum_{i \lt j}|y_i-y_j|^{-6}.
 $$
 
 The relative error tends to zero as the minimum separation diverges, uniformly in the number and configuration of atoms and in each allowed total-spin sector.

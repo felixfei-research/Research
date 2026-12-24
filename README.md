@@ -26,7 +26,7 @@ This resolves the many-fermion case of Lieb’s 1983 openness problem. The map i
 For the one-sided persistence exponent of integrated fractional Brownian motion, Molchan and Khokhlov’s proposed law implies $\theta_I(H)=H(1-H)$. The [strict comparison theorem](mathematics/probability/integrated-fbm-strict-persistence/README.md) rules out this symmetry for every distinct complementary pair.
 
 $$
-\theta_I(H)>\theta_I(1-H),\qquad 0<H<\tfrac12.
+\theta_I(H)>\theta_I(1-H),\qquad 0 \lt H \lt \tfrac{1}{2}.
 $$
 
 [Paper](mathematics/probability/integrated-fbm-strict-persistence/integrated-fbm-strict-persistence.pdf) · [Spectral dilation in Lean](mathematics/probability/integrated-fbm-strict-persistence/lean/README.md)

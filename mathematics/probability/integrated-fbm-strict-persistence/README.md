@@ -16,7 +16,7 @@ $$
 [Molchan and Khokhlov (2004), §5](https://doi.org/10.1023/B:JOSS.0000012512.18060.a5) conjectured a small-value law implying $\theta_I(H)=H(1-H)$. Theorem 1 establishes the strict comparison
 
 $$
-\theta_I(H)>\theta_I(1-H),\qquad 0<H<\tfrac12.
+\theta_I(H)>\theta_I(1-H),\qquad 0 \lt H \lt \tfrac{1}{2}.
 $$
 
 The conjectured formula assigns equal exponents to each complementary pair. The inequality rules out that symmetry without determining either exponent separately. The result concerns one-sided persistence.
@@ -25,7 +25,7 @@ The conjectured formula assigns equal exponents to each complementary pair. The 
 
 A uniform time dilation in [Molchan’s Lamperti spectrum](https://arxiv.org/abs/2509.10265v12) makes the spectral comparison strict. The persistence comparison of [Feldheim, Feldheim and Mukherjee](https://doi.org/10.1002/cpa.22255) then yields strict monotonicity in the integration order $\alpha>1-H$ for fixed $H$. The appendix gives a separate time-domain proof for $H=1/4$ and $3/4$.
 
-![Difference between the normalized Lamperti covariances at H = 3/4 and H = 1/4 over lags from −10 to 10.](lamperti-covariance.svg)
+![Difference between the normalized Lamperti covariances at H = 3/4 and H = 1/4 over lags from −10 to 10.](covariance.svg)
 
 *Appendix A.* For the normalized Lamperti transform of $I_H$, the covariance difference $r_{3/4}(\tau)-r_{1/4}(\tau)$ is positive for every nonzero lag. The figure plots the explicit covariance formula in the appendix.
 
