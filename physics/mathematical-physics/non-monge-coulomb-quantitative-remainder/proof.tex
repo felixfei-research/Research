@@ -20,15 +20,16 @@
 \setlength{\emergencystretch}{1.5em}
 \title{Quantitative \texorpdfstring{\(O(\varepsilon^{3/4})\)}{O(epsilon to the power 3/4)} Remainder on Genuinely Non-Monge Three-Electron Coulomb Data}
 \author{Felix Dongting Fei}
-\date{December 17, 2026}
+\date{December 24, 2026 (revised; original manuscript December 17, 2026)}
 \hypersetup{pdftitle={Quantitative O(epsilon to the power 3/4) Remainder on Genuinely Non-Monge Three-Electron Coulomb Data},pdfauthor={Felix Dongting Fei}}
 \begin{document}
 \maketitle
 \begin{abstract}
-This proves a quantitative strong-coupling remainder for the classical contact construction credited below. It is not a new claim of priority for Coulomb Monge nonattainment and does not establish an unrestricted rate.
+For an explicit smooth five-component one-particle marginal on \(\mathbb R^3\), built from the non-Monge three-electron Coulomb contact construction of OpenAI, we prove \(|F_\varepsilon-C-\sqrt{\varepsilon}\,Z|\leq K\varepsilon^{3/4}\) for small positive \(\varepsilon\), both for bosons and for pure spin-\(\tfrac12\) fermions. A one-body observable fixes the normal-oscillator coefficient on every optimal plan; a correlated radial master and invariant one-body flows achieve the upper bound with every marginal held exactly fixed. The result is an absolute upper-order remainder bound for this family, not a matching nonzero lower bound on the remainder, a rate-optimality result, an assertion for arbitrary three-dimensional data, or a new nonattainment construction.
 \end{abstract}
 \section{Classical data, exact marginal and contact branches}
-We use OpenAI's construction \cite[Lemma~3.1 and Proposition~4.1]{openai}, in \(\R^3\).
+The strong-interaction zero-point expansion was predicted by Gori-Giorgi, Vignale and Seidl \cite{ggvs}. Colombo--Di Marino--Stra \cite[Theorems~1.1--1.3]{cdms} prove the general oscillator liminf and free-marginal recovery, and a first-order exact-marginal recovery in dimension one for two particles. The contribution here is the quantitative exact-marginal estimate for the explicit three-particle data below.
+We use OpenAI's construction \cite[Lemma~3.1, Proposition~4.1 and Lemma~4.2]{openai}, in \(\R^3\).
 It gives five disjoint open balls about \(0,+e_1,-e_1,+e_2,-e_2\); smooth local maps \(Y_k,W_k\), \(k=1,2\), from a common open central neighborhood onto their outer images; each is a diffeomorphism.
 Its common potential \(u\) is smooth on each component (quadratic central and two outer components, locally minimized smooth value on the other two).
 The slack \(V=c-\sum u\geq0\) on the entire product of those balls, and contact consists precisely of the permutations of \((x,Y_k(x),W_k(x))\) when inputs lie in the given balls.
@@ -111,9 +112,15 @@ R-\sqrt{r^2+(R^2-r^2)|\xi|^2}
 gives \(\psi_R=e^{-r^2/2}u^{m+3/2}P(r,u)\), \(P\) smooth positive for \(|u|\) small (simultaneous in \(r\approx R\)) after taking out the powers.
 \(P\) and needed derivatives have polynomial upper bounds and \(P\) reciprocal is bounded polynomially: restrict to \(|\xi|\lesssim R^{-1/2}\) for a lower bound and note the exponential in \(\xi\) is at most one and the displayed ratio and its derivative are bounded by fixed powers.
 At intermediate \(u\geq u_0>0\) and \(r\geq R-2\) a fixed \(z\) ball gives a positive cutoff factor for \(R\) large; the same polynomial estimates hold.
-Thus \(A_R(r)=\psi_R(r)^{-1}\int_r^R t\psi_R(t)\dd t\) has derivatives through order three bounded polynomially in local \(|r|\), extends beyond \(R\) in a fixed collar with polynomial derivative bounds, and vanishes at least linearly there.
+Thus \(A_R(r)=\psi_R(r)^{-1}\int_r^R t\psi_R(t)\dd t\) has derivatives through order three bounded polynomially in local \(|r|\); it vanishes at least linearly as \(r\uparrow R\) and the endpoint formula gives its one-sided derivatives through order three there.
 For the endpoint use \(s'=r+ut\) in the integral, pull out \(u\), and differentiate the expression with factor \((1-t)^{m+3/2}\) and \(P\) ratio; in the interior differentiate \(A'=-r-(\psi_R'/\psi_R)A\) and use Gaussian comparison and the lower bound for \(\psi_R/e^{-r^2/2}\).
 Near \(r=0\) smoothness is radial because \(\psi_R\) is smooth even and integration from zero yields an even smooth function.
+For the later extension of the displacement to all \(|w|\leq2R\), fix a smooth function \(\zeta\) on \([0,\infty)\) equal to one near zero and vanishing for arguments at least one. On \(r\geq R\) continue \(A_R\) by
+\[
+ \widetilde A_R(r)=\zeta(r-R)\sum_{j=0}^{3}
+           \frac{A_R^{(j)}(R-)}{j!}(r-R)^j,
+\]
+and set \(\widetilde A_R=A_R\) on \(0\leq r<R\). This is a \(C^3\) radial continuation, zero beyond the fixed collar \([R,R+1]\), with all derivatives through order three bounded by a fixed polynomial in \(R\) on the collar, by the endpoint estimate. It is used only for auxiliary trajectories outside the physical latent ball. Actual latent trajectories stay inside the ball by the invariance established below and are completely unchanged.
 
 Advance the one-body flow
 \begin{equation}
@@ -128,8 +135,8 @@ Use independent branch laws, not a single deterministic selection between the tw
 \section{Global injection and weighted estimates}
 Compare to the straight normal tube \(T(x,v)=M_k(x)+Q(x)v\) with \(v=h\sigma Lw\); its fixed geometry, Jacobian and inverse are smooth with uniformly bounded derivatives in a compact extension.
 Let \(E\) denote the displacement from this comparison point to the exact advanced position.
-On a local base radius \(cs\) rescale coordinate by \(s\) and time by \(\sigma/s^2\) (so \(\tau=h\sigma/s^2\leq Ch/\delta^2\)).
-Rescaled \(z\) derivatives and first three spatial derivatives of the phase field are bounded by polynomials in actual \(|w|\), uniformly; the rescaled spatial component carries an extra factor \(s\) (its physical speed \(\sigma\) divided by \(s\), then scaled by \(s^2/\sigma\)).
+On a local base radius \(cs\) rescale coordinate by \(s\) and time by \(\sigma/s^2\) (so \(\tau=h\sigma/s^2\leq Ch/\delta^2\)). Use the continued radial coefficient for auxiliary trajectories. Starting from \(|z_i(0)|\leq |w|\leq2R\), the short flow changes the latent variable by \(O(\tau\,\operatorname{poly}(R))=o(1)\) from the global polynomial bound on that ball and its fixed enlargement. In the original radial region the derivative bounds are local polynomials in \(1+|z_i|\); in the modified collar, \(R\leq |z_i|\leq R+1\) and hence \(R\leq |w|+o(1)\) whenever the trajectory enters it. Beyond the collar the continuation is zero. Thus the bounds on the collar can likewise be taken polynomial in \(1+|w|\), with constants independent of \(R,h\), not as a logarithmic loss.
+Rescaled \(z\) derivatives and first three spatial derivatives of the phase field are therefore bounded by polynomials in actual \(|w|\), uniformly; the rescaled spatial component carries an extra factor \(s\) (its physical speed \(\sigma\) divided by \(s\), then scaled by \(s^2/\sigma\)).
 The differentiated ODE integral equation through order two in initial variables thus gives rescaled \(x\)-component remainder \(O(s\tau^2)\) polynomial for \(|w|\leq2R\) because \(\tau\operatorname{poly}(R)=o(1)\); initial latent projection is a smooth partial isometry in the branch base and its derivatives are bounded.
 Scaling back twice (physical \(s\) and \(\tau\) time substitution) gives
 \begin{equation}\label{eq:error}
@@ -138,7 +145,7 @@ Scaling back twice (physical \(s\) and \(\tau\) time substitution) gives
 This same local estimate follows by differentiating \(x(h)-x(0)-h\dot x(0)\) twice: variational equations up to second derivative have bounded rescaled coefficients, and the first three derivatives of the rescaled \(x\)-component retain factor \(s\).
 At fixed \(v\), derivative of \(w=(h\sigma)^{-1}L^{-1}v\) in \(x\) costs \(O(|w|/s^j)\) through order two, while each \(v\) derivative costs \(1/(h\sigma)\).
 Hence replace each \(D_w\) by \((h\sigma)^{-1}D_v\) in the bound \eqref{eq:error}.
-Extend \(E\) by smooth cutoff in \(|w|/R\) equal to one up to \(R\) and zero by \(2R\), using the collar extension of \(A_R\), and by zero outside spatial branch base and outside the fixed tube.
+Extend \(E\) by smooth cutoff in \(|w|/R\) equal to one up to \(R\) and zero by \(2R\), using the specified \(C^3\) continuation of \(A_R\), and by zero outside spatial branch base and outside the fixed tube.
 Across \(s=0\) displacement vanishes (\(h^2\sigma^2/s^2=O(h^2s^2/\delta^4)\)), so no boundary distribution in first derivative, as on truncated \(s>\eta\) domains followed by \(\eta\to0\).
 In ambient variables the global Lipschitz seminorm is at most \(C[h/\delta^2+h^2/\delta^3]\operatorname{poly}(R)=o(1)\) (uniform away from and inside the cap).
 Thus \(\operatorname{id}+E\) is a globally injective bi-Lipschitz perturbation of identity with determinant positive; on the actual open tube all derivatives are smooth.
@@ -182,6 +189,8 @@ F_\varepsilon=C+\sqrt{\varepsilon}\,Z+O(\varepsilon^{3/4}).
 No universally quantitative rate, necessity of a secondary dual, rate optimality or new nonattainment geometry is claimed.
 
 \begin{thebibliography}{9}
+\bibitem{ggvs} P. Gori-Giorgi, G. Vignale and M. Seidl. \emph{Electronic zero-point oscillations in the strong-interaction limit of density functional theory}. \href{https://arxiv.org/abs/0812.0742}{arXiv:0812.0742}.
+\bibitem{cdms} M. Colombo, S. Di Marino and F. Stra. \emph{First order expansion in the semiclassical limit of the Levy--Lieb functional}. \href{https://arxiv.org/abs/2106.06282}{arXiv:2106.06282}.
 \bibitem{openai} OpenAI. \emph{A counterexample to the Monge ansatz for the three-marginal Coulomb cost}. September 25, 2026.
 \href{https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/A-counterexample-to-the-Monge-ansatz-for-the-three-marginal-Coulomb-cost-September-25-2026/paper.pdf}{Official pinned preprint} (journal status not asserted).
 \end{thebibliography}

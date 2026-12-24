@@ -66,10 +66,13 @@
 \title{Thermodynamics of Hard-Core Dipoles in an Applied Field: A Local
 Bulk Law and the Nonlocal Shape Term}
 \author{Felix Dongting Fei}
-\date{December 17, 2026}
+\date{December 24, 2026 (revised; original manuscript December 17, 2026)}
 
 \begin{document}
 \maketitle
+\begin{abstract}
+For bare mobile hard-core permanent dipoles in three dimensions at positive temperature and subpacking canonical density, including classical particles and Bose or Fermi spins or rigid rotors, we prove the thermodynamic free energy as one local joint density--moment convex cost plus the whole-space longitudinal projection energy. The formula applies to bounded open samples with null boundary measure and continuous applied fields, allowing density redistribution. It gives the ellipsoid law, the simultaneous continuum needle limit, a classical spatial-profile large-deviation principle, and componentwise quantum concentration of total moments. We also treat fixed lattice spins. In the continuum classical and quantum rotor fluids at positive density, polarization is strict for every nonzero field; for finite quantum spins we establish strict polarization at sufficiently large fields. No joint noncommuting profile large-deviation principle, extra short-range forces, induced dipoles, or close-packing microscopic limit is asserted.
+\end{abstract}
 
 \subsection{1. The problem and the
 result}\label{the-problem-and-the-result}
@@ -831,9 +834,12 @@ supremum as in (18). This yields \(g(\rho,u)-H\cdot u\) as lower bound
 at any subsequential mean \(u\). For the upper bound choose a minimizer
 of \(g(\rho,m)-H\cdot m\) parallel to \(H\) by isotropy, or zero at zero
 field. The projection of its constant profile has squared norm per
-volume tending to zero by (21) (rescale \(t\) by the square of the axial
-semiaxis and use dominated convergence, or use the normalized Fourier
-multiplier on a linearly stretched ball).
+volume tending to zero. To verify this without any ordering of the limits, write the prolate spheroid as \(D_{a,b}=\operatorname{diag}(a,a,b)B\) for the unit ball \(B\), with \(b/a\to\infty\), and \(m=m_3 e_3\). By the unitary Fourier transform and a change of variables, the squared projected norm divided by volume is
+\[
+ \frac{|m_3|^2}{|B|}\int_{\mathbb R^3}
+ |\widehat{1_B}(\xi)|^2\,\frac{(\xi_3/b)^2}{|\xi_\perp/a|^2+(\xi_3/b)^2}\,d\xi.
+\]
+The multiplier is bounded by one and tends to zero almost everywhere; the squared Fourier transform is integrable by Plancherel. Dominated convergence proves the assertion.
 
 For such changing samples first use §5 on a unit cube with constant
 target \((\rho,m)\), leaving exact particle-count adjustment for later.
@@ -892,7 +898,7 @@ density and gives \[
                             -2\pi\|P(1_D m)\|^2 .                    \tag{22}
 \] At any endpoint local density this notation uses the convex formula,
 not a separate assertion about microscopic limits at close packing. The
-sign comes from \(-\int E\cdot m=-\int H\cdot m-4\pi\|P(1_Dm)\|^2\).
+sign in this applied-field Legendre convention comes from \(-\int E\cdot m=-\int H\cdot m-4\pi\|P(1_Dm)\|^2\); this is consistent with the convex dual of the earlier lattice ellipsoid law [J, (1.4)], not a new sign rule for that lattice case.
 
 \subsection{8. Genuine shape dependence}\label{genuine-shape-dependence}
 
@@ -923,11 +929,11 @@ smearing. Contraction in (5) gives the same second-difference bound for
 the interaction.
 
 At \(E=|E|e\ne0\) a sufficiently small fixed \(u>0\) therefore gives
-\(f_{\rm ball,\rho}(E)<g(\rho,0)\). This implies strict inequality for
+\(f_{\mathrm{ball},\rho}(E)<g(\rho,0)\). This implies strict inequality for
 any fixed shape: take the constant profile with moment \(m\) minimizing
 (3) for the ball at \(E/3\). Its excess at \(E\) is at most \[
  g(\rho,m)-g(\rho,0)-E\cdot m+2\pi|m|^2
-   \le 3\big(f_{\rm ball,\rho}(E/3)-g(\rho,0)\big)<0
+   \le 3\big(f_{\mathrm{ball},\rho}(E/3)-g(\rho,0)\big)<0
 \] by contraction, \(N_{\rm ball}=I/3\) and even convexity. Hence
 \(E\cdot u_E>0\). In a spheroid with axial field the unique minimizing
 vector is axial by symmetry. Increasing the axial demagnetizing factor

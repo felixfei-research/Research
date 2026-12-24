@@ -1,8 +1,10 @@
 # Thermodynamics of Hard-Core Dipoles in an Applied Field: A Local Bulk Law and the Nonlocal Shape Term
 
-Felix Dongting Fei · December 17, 2026
+Felix Dongting Fei · December 24, 2026 (revised; original manuscript December 17, 2026)
 
 [Proof](proof.md) · [PDF](proof.pdf) · [LaTeX](proof.tex) · [Cite](citation.bib)
+
+**Abstract.** For bare mobile hard-core permanent dipoles in three dimensions at positive temperature and subpacking canonical density, including classical particles and Bose or Fermi spins or rigid rotors, we prove the thermodynamic free energy as one local joint density--moment convex cost plus the whole-space longitudinal projection energy. The formula applies to bounded open samples with null boundary measure and continuous applied fields, allowing density redistribution. It gives the ellipsoid law, the simultaneous continuum needle limit, a classical spatial-profile large-deviation principle, and componentwise quantum concentration of total moments. We also treat fixed lattice spins. In the continuum classical and quantum rotor fluids at positive density, polarization is strict for every nonzero field; for finite quantum spins we establish strict polarization at sufficiently large fields. No joint noncommuting profile large-deviation principle, extra short-range forces, induced dipoles, or close-packing microscopic limit is asserted.
 
 ## 1. The problem and the result
 
@@ -286,7 +288,13 @@ by implicit differentiation. It decays at infinity, hence solves the defining Po
 
 For any profile of average $u$, (21) gives orthogonality of $P(1_Du)$ to $P(1_D(m-u))$. Jensen for $g$ thus yields (3), with equality achieved by constant profiles. Positive definiteness implies uniqueness of the optimizing mean. In the classical case (20) correspondingly contracts, at a fixed average $u$, to $\beta$ times the excess of the expression in (3) at $u$ over its minimum. The minimization is **after** accounting for the free boundary, not an assumption of uniform microscopic polarization.
 
-For the simultaneous continuum needle limit with $N$ divided by actual volume tending to $\rho$, the lower bound of §§2–4 works with the smaller semiaxis as scale parameter. Indeed the volume of a boundary layer of relative thickness $o(1)$ in this unit is negligible by comparison with homothetic spheroids. Use (17), drop the projected square, and apply a single affine cost bound throughout followed by the supremum as in (18). This yields $g(\rho,u)-H\cdot u$ as lower bound at any subsequential mean $u$. For the upper bound choose a minimizer of $g(\rho,m)-H\cdot m$ parallel to $H$ by isotropy, or zero at zero field. The projection of its constant profile has squared norm per volume tending to zero by (21) (rescale $t$ by the square of the axial semiaxis and use dominated convergence, or use the normalized Fourier multiplier on a linearly stretched ball).
+For the simultaneous continuum needle limit with $N$ divided by actual volume tending to $\rho$, the lower bound of §§2–4 works with the smaller semiaxis as scale parameter. Indeed the volume of a boundary layer of relative thickness $o(1)$ in this unit is negligible by comparison with homothetic spheroids. Use (17), drop the projected square, and apply a single affine cost bound throughout followed by the supremum as in (18). This yields $g(\rho,u)-H\cdot u$ as lower bound at any subsequential mean $u$. For the upper bound choose a minimizer of $g(\rho,m)-H\cdot m$ parallel to $H$ by isotropy, or zero at zero field. The projection of its constant profile has squared norm per volume tending to zero. Write the prolate spheroid as $D_{a,b}=\operatorname{diag}(a,a,b)B$ for the unit ball $B$, with $b/a\to\infty$, and $m=m_3 e_3$. The unitary Fourier transform and a change of variables give
+$
+\frac{\|P(1_{D_{a,b}}m)\|^2}{|D_{a,b}|}
+=\frac{|m_3|^2}{|B|}\int_{\mathbb R^3}|\widehat{1_B}(\xi)|^2
+\frac{(\xi_3/b)^2}{|\xi_\perp/a|^2+(\xi_3/b)^2}\,d\xi.
+$
+The multiplier is bounded by one and tends to zero almost everywhere; Plancherel and dominated convergence prove the assertion.
 
 For such changing samples first use §5 on a unit cube with constant target $(\rho,m)$, leaving exact particle-count adjustment for later. For repetition, do not merely add estimates for the projected norms in (19) on individual cubes, since their projections can overlap. Use (19) with the additional requirement that the deviation on a unit cube be within $\epsilon$ in $L^2$ of a compactly supported divergence-free field there. This follows immediately by the stripe construction of [J, §5.1], or as follows. In each binary split use the mean-zero stripe $b p(k n\cdot x)$ from Lemma 5. Choose $c$ with $n\times c=b$, a bounded periodic primitive $F$ of $p$, and a smooth cutoff $\chi$ compactly supported in the split region, one off a set of arbitrarily small measure therein. Then
 $$
@@ -305,7 +313,7 @@ $$
        |D| f_{D,\rho}(E)=\int_D f_{\rm int}(r(x),H(x))\,dx
                             -2\pi\|P(1_D m)\|^2 .                    \tag{22}
 $$
-At any endpoint local density this notation uses the convex formula, not a separate assertion about microscopic limits at close packing. The sign comes from $-\int E\cdot m=-\int H\cdot m-4\pi\|P(1_Dm)\|^2$.
+At any endpoint local density this notation uses the convex formula, not a separate assertion about microscopic limits at close packing. The sign in this applied-field Legendre convention comes from $-\int E\cdot m=-\int H\cdot m-4\pi\|P(1_Dm)\|^2$; this is consistent with the convex dual of the earlier lattice ellipsoid law [J, (1.4)], not a new sign rule for that lattice case.
 
 ## 8. Genuine shape dependence
 
@@ -317,10 +325,10 @@ Use pushforward classically and the unitary change of variables with square-root
 $dN(2u/3+O(u^2))$
 by rotation invariance, since the average of $(e\cdot n)^2$ is $1/3$. The zero-field free energy cost is $O(V_L u^2)$ uniformly for small $u$. Here are details. Reversal interchanges $u$ and $-u$, so it suffices to bound the symmetric second differences. Classical entropy changes by the expected sum of log Jacobians, with bounded second derivatives per particle. Quantum entropy is unchanged. Positional kinetic energy is unchanged, and the rotor kinetic second difference is bounded by $C u^2(\langle K\rangle+N)$: in the pulled-back Dirichlet integral the first derivatives and the function are combined with smooth coefficients of bounded second $u$-derivatives on the compact sphere; apply the quadratic bound one variable at a time. Use (9) and the trial upper bound at zero field. Finally $M$ after the transformation and its first two $u$-derivatives have spatial norms bounded by $C\sqrt N$ by disjoint smearing. Contraction in (5) gives the same second-difference bound for the interaction.
 
-At $E=|E|e\ne0$ a sufficiently small fixed $u>0$ therefore gives $f_{\rm ball,\rho}(E)<g(\rho,0)$. This implies strict inequality for any fixed shape: take the constant profile with moment $m$ minimizing (3) for the ball at $E/3$. Its excess at $E$ is at most
+At $E=|E|e\ne0$ a sufficiently small fixed $u>0$ therefore gives $f_{\mathrm{ball},\rho}(E)<g(\rho,0)$. This implies strict inequality for any fixed shape: take the constant profile with moment $m$ minimizing (3) for the ball at $E/3$. Its excess at $E$ is at most
 $$
  g(\rho,m)-g(\rho,0)-E\cdot m+2\pi|m|^2
-   \le 3\big(f_{\rm ball,\rho}(E/3)-g(\rho,0)\big)<0
+   \le 3\big(f_{\mathrm{ball},\rho}(E/3)-g(\rho,0)\big)<0
 $$
 by contraction, $N_{\rm ball}=I/3$ and even convexity. Hence $E\cdot u_E>0$. In a spheroid with axial field the unique minimizing vector is axial by symmetry. Increasing the axial demagnetizing factor strictly increases the minimum by evaluating the smaller-factor functional at the larger-factor minimizer. For finite quantum spins the nonzero finite-cost trial moments of §3 give the same strict polarization conclusion for sufficiently large fields. Thus even the ellipsoid discrepancy between plus and minus in (4) is not a surface correction.
 
