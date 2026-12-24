@@ -55,3 +55,40 @@ The complete theorem is **not** claimed as formally verified.
 shasum -a 256 -c SHA256SUMS
 lake env sh -c 'set -e; export LEAN_PATH="$PWD:$LEAN_PATH"; while IFS= read -r f; do lean -j 1 -o "${f%.lean}.olean" "$f" || exit 1; done < BUILD-ORDER-SLACK-HARRIMAN.txt; lean AuditLiebActualFullR123.lean'
 ```
+
+## Actual weighted Sobolev continuity and diagonal tube
+
+Fourteen further source modules and 55 combined native named checks
+extend the previous 19-module supplement. They verify:
+
+- Lemma 4: bounded normalized slices and actual strong L² multiplier
+  convergence, all-coordinate diagonal limits, continuity of the literal
+  positive-slack weighted θ, h, and b gradients, plus the literal
+  ε-regularization of θ and strong L² removal of ε from its weighted
+  gradient. The weak L² test-pair gradient graph is closed and its
+  compactly supported test-core closure is preserved under strong
+  approximation.
+- Section 4: actual shrinking tube kinetic convergence, odd exchange
+  cancellation, scaled Poincaré/Hardy use with the physical inequalities
+  as inputs, explicit sine/cosine cutoffs, gradient and integrated costs,
+  residual (7), and the sewn strong diagonal limit under the stated
+  mass and gradient hypotheses.
+- Exact openness, Hurewicz homotopy-lifting and fibre-retraction/
+  contraction deductions relative to the jointly continuous repair and
+  ambient contraction hypotheses.
+
+The physical weak Sobolev product and chain rules for the scalar and
+wave-function representatives, zero-set locality, physical marginal
+slices, full smooth lattice partition and localized filler/trace
+construction, relative-space Poincaré/Hardy inequalities, and the
+jointly continuous physical H¹ lift remain separate inputs or unfinished
+steps. No unconditional entire-manuscript Lean verification is claimed.
+
+[Native audit](native-audit-sobolev-tube.json) ·
+[Build order](BUILD-ORDER-SOBELOV-TUBE.txt)
+
+After replaying the preceding 19-module build in the same project:
+
+```sh
+lake env sh -c 'set -e; export LEAN_PATH="$PWD:$LEAN_PATH"; while IFS= read -r f; do lean -j 1 -o "${f%.lean}.olean" "$f" || exit 1; done < BUILD-ORDER-SOBELOV-TUBE.txt; lean AuditLiebActualFullR45.lean'
+```

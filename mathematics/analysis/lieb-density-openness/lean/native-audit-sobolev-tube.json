@@ -1,0 +1,1098 @@
+{
+  "status": "Native Lean 4.24.0 verification passed for all 14 new source modules and 55 named checks, and the exact combined importer.",
+  "paper": {
+    "repo": "felixfei-research/Research",
+    "path": "mathematics/analysis/lieb-density-openness/lieb-density-openness.tex",
+    "gitBlob": "7b765272edf922398150aab82c0c8b3793541417",
+    "contentPin": [
+      22048,
+      "1c89b0a003763dd1b660757e675ca097494e77d082444d1da745124e34d320d0"
+    ]
+  },
+  "toolchain": {
+    "lean": "4.24.0",
+    "leanCommit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "mathlibCommit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7"
+  },
+  "previousSourcePackage": "Build the existing finite-spin provider and 19 source modules in BUILD-ORDER-SLACK-HARRIMAN.txt first; they are unchanged and covered by native-audit-slack-harriman.json.",
+  "replay": {
+    "buildOrder": "BUILD-ORDER-SOBELOV-TUBE.txt",
+    "auditDriver": "AuditLiebActualFullR45.lean",
+    "sourceCommand": "lake env lean -j 1 -o MODULE.olean MODULE.lean",
+    "driverCommand": "lake env lean AuditLiebActualFullR45.lean"
+  },
+  "modules": [
+    {
+      "file": "LiebActualDiagonalTubeEnergy.lean",
+      "contentPin": [
+        4971,
+        "fd5e0fa69d6cf7213df52f41f9c4bac53dfce1a435358284791ca4bfae598107"
+      ],
+      "gitBlob": "3a4d980000b9cc7bc19ae435777abbe2a90afa28",
+      "actualNativeExitCode": 0,
+      "namedAudit": [
+        {
+          "name": "LiebFiniteSpinSewing.actual_shrinking_tube_kinetic",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "LiebFiniteSpinSewing.actual_tube_Poincare_scaled_and_cutoff",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "LiebFiniteSpinSewing.actual_exchange_odd_mean_zero",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "LiebActualNormalizedSliceConvergence.lean",
+      "contentPin": [
+        6737,
+        "fd9755d11e093856810263f124a785cb5bb919b6185e50896c4c12423d9f27dd"
+      ],
+      "gitBlob": "958db47c9038fcdaf3f1f4e33ebaa814c264d270",
+      "actualNativeExitCode": 0,
+      "namedAudit": [
+        {
+          "name": "LiebFiniteSpinSewing.actual_normalized_slice_bound",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "LiebFiniteSpinSewing.actual_normalized_slice_positive_limit",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "LiebFiniteSpinSewing.actual_weighted_slice_strong_multiplication",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "LiebActualProductDiagonalLimit.lean",
+      "contentPin": [
+        8413,
+        "baefa78dd1f387f721f146ace082daa901cd59a4a00fd492eee43ff0926270bf"
+      ],
+      "gitBlob": "a71919acf51c426eb2e46a36b79030db3eeb3180",
+      "actualNativeExitCode": 0,
+      "namedAudit": [
+        {
+          "name": "LiebFiniteSpinSewing.actual_theta_h_diagonal_limits",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "LiebFiniteSpinSewing.actual_whole_slack_factor_bounds",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "LiebFiniteSpinSewing.actual_whole_slack_factor_diagonal",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "LiebFiniteSpinSewing.actual_bounded_product_L2_diagonal",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "LiebActualTubeCutoff.lean",
+      "contentPin": [
+        4623,
+        "c4c48e8912f119a5ca869e50dbbd6af8dfa6fbcbf0932d8fa5242c83abb62f5d"
+      ],
+      "gitBlob": "64f49168f8b22155e2a33dde6ea203ddd24ad30a",
+      "actualNativeExitCode": 0,
+      "namedAudit": [
+        {
+          "name": "LiebFiniteSpinSewing.actual_tube_cutoff_pointwise",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "LiebFiniteSpinSewing.actual_tube_cutoff_derivatives",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "LiebFiniteSpinSewing.actual_tube_directional_energy",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "LiebFiniteSpinSewing.actual_tube_Hardy_scaled_pointwise",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "LiebActualTubeIntegratedCosts.lean",
+      "contentPin": [
+        3941,
+        "975c2bf61bf75945e8da445912b8180de5023848cbb2806e8ce904ad75cbb5e3"
+      ],
+      "gitBlob": "a97a38fc893211fb3328f345d4162053fab4b91d",
+      "actualNativeExitCode": 0,
+      "namedAudit": [
+        {
+          "name": "LiebFiniteSpinSewing.actual_integrated_tube_cutoff_costs",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "LiebActualLiftDiagonalAssembly.lean",
+      "contentPin": [
+        5372,
+        "ab82d78f5639201e27deeb527ab32f7265ff83c99de8cb1c6f595adceca0408c"
+      ],
+      "gitBlob": "0d2567d38a05e32643b526371ab1996854727d0a",
+      "actualNativeExitCode": 0,
+      "namedAudit": [
+        {
+          "name": "LiebFiniteSpinSewing.actual_residual_equation7",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "LiebFiniteSpinSewing.actual_norm_vanishes_from_square_budget",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "LiebFiniteSpinSewing.actual_filler_norm_diagonal",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "LiebFiniteSpinSewing.actual_sewn_strong_diagonal_limit",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "LiebFiniteSpinSewing.actual_continuous_lift_implies_open",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "LiebFiniteSpinSewing.actual_parametric_homotopy_lift",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "LiebActualSlackLossContinuity.lean",
+      "contentPin": [
+        7617,
+        "a41d92facba9d22957a0bf2f4cee79af58a91fd93de8f7d95baa9b02cc83dc95"
+      ],
+      "gitBlob": "a4718c8010b9f22e30493ecf770702e90e282738",
+      "actualNativeExitCode": 0,
+      "namedAudit": [
+        {
+          "name": "LiebFiniteSpinSewing.actual_variable_bounded_product_L2_limit",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "LiebFiniteSpinSewing.actual_slack_loss_bounds",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "LiebFiniteSpinSewing.actual_slack_loss_positive_limit",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "LiebFiniteSpinSewing.actual_slack_loss_weighted_continuity",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "LiebActualPositiveSlackGradients.lean",
+      "contentPin": [
+        9902,
+        "6d05efb5e7b506ffead9da7d7ed77fd85dbb8c5c93ddba43fdb99ae1a5278efa"
+      ],
+      "gitBlob": "9b5b72748fbdbb7c4155eda443307d8092da90ae",
+      "actualNativeExitCode": 0,
+      "namedAudit": [
+        {
+          "name": "LiebFiniteSpinSewing.actual_L2_subtract_limits",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "LiebFiniteSpinSewing.actual_slack_min_ratio_bounds",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "LiebFiniteSpinSewing.actual_slack_min_ratio_positive_limit",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "LiebFiniteSpinSewing.actual_slack_positive_theta_limit",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "LiebFiniteSpinSewing.actual_weighted_theta_L2_continuity",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "LiebActualPositiveHContinuity.lean",
+      "contentPin": [
+        6317,
+        "ab3b8267059e1a7819f334db6dae19f19f0cfeecde2b91a0bb86849d67833540"
+      ],
+      "gitBlob": "61f9c4cd6585139055fb4d3db5d38e532e51c8b9",
+      "actualNativeExitCode": 0,
+      "namedAudit": [
+        {
+          "name": "LiebFiniteSpinSewing.actual_slack_theta_measurable",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "LiebFiniteSpinSewing.actual_slack_h_measurable",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "LiebFiniteSpinSewing.actual_slack_H_normalized_multiplier",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "LiebFiniteSpinSewing.actual_weighted_h_positive_L2_continuity",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "LiebActualPositiveBContinuity.lean",
+      "contentPin": [
+        12222,
+        "c6e29e39232a5b8e38feee15a7441ea2215e981a05142ba3059bf48d59d14e04"
+      ],
+      "gitBlob": "192453bc7f5a847dbc2ac55088ba975afa1aa151",
+      "actualNativeExitCode": 0,
+      "namedAudit": [
+        {
+          "name": "LiebFiniteSpinSewing.actual_slack_b_measurable",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "LiebFiniteSpinSewing.actual_slack_b_positive_coefficients",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "LiebFiniteSpinSewing.actual_slack_b_positive_coefficients_limit",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "LiebFiniteSpinSewing.actual_L2_sq_bounded_smul_integrable",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "LiebFiniteSpinSewing.actual_L2_sq_sub_integrable",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "LiebFiniteSpinSewing.actual_positive_B_gradient_L2_continuity",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "LiebActualWeakSobolevClosed.lean",
+      "contentPin": [
+        5070,
+        "2fcf7d9ec372d19faa3640e2370e990af312860a499b0e6be788bef5fb24a39c"
+      ],
+      "gitBlob": "2679bd694381749ee85daa26e88caac4a9a90f03",
+      "actualNativeExitCode": 0,
+      "namedAudit": [
+        {
+          "name": "LiebFiniteSpinSewing.actual_weak_sobolev_graph_membership",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "LiebFiniteSpinSewing.actual_weak_sobolev_graph_closed",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "LiebFiniteSpinSewing.actual_weak_sobolev_strong_graph_limit",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "LiebFiniteSpinSewing.actual_h1zero_closed_in_weak_graph",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "LiebFiniteSpinSewing.actual_h1zero_strong_approximation",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "LiebActualJointRepairAssembly.lean",
+      "contentPin": [
+        3843,
+        "e0ec53a86c7aab6c3239b1b1fa0b9351416215beef52c66b939a3b5271decf6c"
+      ],
+      "gitBlob": "ee96df5b91786b19d3a1dcda5e81fc2373d1ee1a",
+      "actualNativeExitCode": 0,
+      "namedAudit": [
+        {
+          "name": "LiebFiniteSpinSewing.actual_joint_repair_from_positive_and_diagonal",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "LiebFiniteSpinSewing.actual_repair_fiber_retraction",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "LiebFiniteSpinSewing.actual_repair_fiber_contraction",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "LiebActualRegularizedSlack.lean",
+      "contentPin": [
+        6953,
+        "a13948ae7e0dde199cb890da790579dd0b03183e59ab6f80f38e54ede0f2447c"
+      ],
+      "gitBlob": "941479acb233dd5a94799a22c26cea8b97d4cebf",
+      "actualNativeExitCode": 0,
+      "namedAudit": [
+        {
+          "name": "LiebFiniteSpinSewing.actual_regularized_ratio_bounds",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "LiebFiniteSpinSewing.actual_regularized_theta_bounds",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "LiebFiniteSpinSewing.actual_regularized_derivatives",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "LiebFiniteSpinSewing.actual_regularized_weighted_derivative_formula",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "LiebFiniteSpinSewing.actual_regularized_slack_positive_limits",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "LiebActualRegularizedStrongRemoval.lean",
+      "contentPin": [
+        5760,
+        "d0ec1d02fad2911b477cdbddcd9dcaf7c2c8a08576de8d4024ea43c45de37b07"
+      ],
+      "gitBlob": "69b530df007ee2a24787231ac79bdd3dd27ffa70",
+      "actualNativeExitCode": 0,
+      "namedAudit": [
+        {
+          "name": "LiebFiniteSpinSewing.actual_fixed_bounded_multiplier_L2",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "LiebFiniteSpinSewing.actual_regularized_weighted_theta_strong",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    }
+  ],
+  "combined": {
+    "file": "AuditLiebActualFullR45.lean",
+    "contentPin": [
+      3866,
+      "1fe828f34bfbea357bbe07b242369d498abf72d770a7d30113e7a52f299baccf"
+    ],
+    "actualNativeExitCode": 0,
+    "namedAudit": [
+      {
+        "name": "LiebFiniteSpinSewing.actual_shrinking_tube_kinetic",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "LiebFiniteSpinSewing.actual_tube_Poincare_scaled_and_cutoff",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "LiebFiniteSpinSewing.actual_exchange_odd_mean_zero",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "LiebFiniteSpinSewing.actual_normalized_slice_bound",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "LiebFiniteSpinSewing.actual_normalized_slice_positive_limit",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "LiebFiniteSpinSewing.actual_weighted_slice_strong_multiplication",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "LiebFiniteSpinSewing.actual_theta_h_diagonal_limits",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "LiebFiniteSpinSewing.actual_whole_slack_factor_bounds",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "LiebFiniteSpinSewing.actual_whole_slack_factor_diagonal",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "LiebFiniteSpinSewing.actual_bounded_product_L2_diagonal",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "LiebFiniteSpinSewing.actual_tube_cutoff_pointwise",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "LiebFiniteSpinSewing.actual_tube_cutoff_derivatives",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "LiebFiniteSpinSewing.actual_tube_directional_energy",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "LiebFiniteSpinSewing.actual_tube_Hardy_scaled_pointwise",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "LiebFiniteSpinSewing.actual_integrated_tube_cutoff_costs",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "LiebFiniteSpinSewing.actual_residual_equation7",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "LiebFiniteSpinSewing.actual_norm_vanishes_from_square_budget",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "LiebFiniteSpinSewing.actual_filler_norm_diagonal",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "LiebFiniteSpinSewing.actual_sewn_strong_diagonal_limit",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "LiebFiniteSpinSewing.actual_continuous_lift_implies_open",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "LiebFiniteSpinSewing.actual_parametric_homotopy_lift",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "LiebFiniteSpinSewing.actual_variable_bounded_product_L2_limit",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "LiebFiniteSpinSewing.actual_slack_loss_bounds",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "LiebFiniteSpinSewing.actual_slack_loss_positive_limit",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "LiebFiniteSpinSewing.actual_slack_loss_weighted_continuity",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "LiebFiniteSpinSewing.actual_L2_subtract_limits",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "LiebFiniteSpinSewing.actual_slack_min_ratio_bounds",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "LiebFiniteSpinSewing.actual_slack_min_ratio_positive_limit",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "LiebFiniteSpinSewing.actual_slack_positive_theta_limit",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "LiebFiniteSpinSewing.actual_weighted_theta_L2_continuity",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "LiebFiniteSpinSewing.actual_slack_theta_measurable",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "LiebFiniteSpinSewing.actual_slack_h_measurable",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "LiebFiniteSpinSewing.actual_slack_H_normalized_multiplier",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "LiebFiniteSpinSewing.actual_weighted_h_positive_L2_continuity",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "LiebFiniteSpinSewing.actual_slack_b_measurable",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "LiebFiniteSpinSewing.actual_slack_b_positive_coefficients",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "LiebFiniteSpinSewing.actual_slack_b_positive_coefficients_limit",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "LiebFiniteSpinSewing.actual_L2_sq_bounded_smul_integrable",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "LiebFiniteSpinSewing.actual_L2_sq_sub_integrable",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "LiebFiniteSpinSewing.actual_positive_B_gradient_L2_continuity",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "LiebFiniteSpinSewing.actual_weak_sobolev_graph_membership",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "LiebFiniteSpinSewing.actual_weak_sobolev_graph_closed",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "LiebFiniteSpinSewing.actual_weak_sobolev_strong_graph_limit",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "LiebFiniteSpinSewing.actual_h1zero_closed_in_weak_graph",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "LiebFiniteSpinSewing.actual_h1zero_strong_approximation",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "LiebFiniteSpinSewing.actual_joint_repair_from_positive_and_diagonal",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "LiebFiniteSpinSewing.actual_repair_fiber_retraction",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "LiebFiniteSpinSewing.actual_repair_fiber_contraction",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "LiebFiniteSpinSewing.actual_regularized_ratio_bounds",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "LiebFiniteSpinSewing.actual_regularized_theta_bounds",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "LiebFiniteSpinSewing.actual_regularized_derivatives",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "LiebFiniteSpinSewing.actual_regularized_weighted_derivative_formula",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "LiebFiniteSpinSewing.actual_regularized_slack_positive_limits",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "LiebFiniteSpinSewing.actual_fixed_bounded_multiplier_L2",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "LiebFiniteSpinSewing.actual_regularized_weighted_theta_strong",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    ]
+  },
+  "verification": {
+    "newProofModules": 14,
+    "newNamedAudits": 55,
+    "allStandardAxiomsOnly": true,
+    "noSorryAx": true
+  },
+  "scope": [
+    "Actual shrinking diagonal tube weighted L² kinetic DCT under zero-set locality/strong gradient convergence, scale after actual Poincaré inequality input, and exact odd exchange mean cancellation by measure-preserving change of variable.",
+    "Actual normalized density slice bound 1/√N from exact squared marginal, positive-root slice limit, weighted derivative times uniformly bounded slice strong squared-integral convergence through DCT/locality.",
+    "Actual θ,h diagonal limits at positive roots, true finite all-coordinate product limit and boundedness, L² multiplications converge to all-kept or zero components under pointwise locality.",
+    "Literal sine/cosine cut norm comparison, derivatives along a direction, kinetic estimate, Hardy scaled pointwise inequality, genuine integrated tube cutoff mass/gradient estimates for removed and retained-deficit components under actual angle/support derivative inputs.",
+    "Actual equation (7) assembly from residual mass/gradient and tube budgets, normalized filler norm vanishes, sewn state strong diagonal convergence under these established quantitative inequalities. Exact openness and parametric Hurewicz lifting implication from a jointly continuous exact repair/identity map.",
+    "Actual general bounded variable multiplier L² product convergence and literal loss coefficient continuity at arbitrary positive roots, weighted gradient continuity on nodes via locality, relevant to continuity of E in Lemma 4.",
+    "Lemma 4 literal positive-root θ,h weighted gradient continuity, with measurable bounded ratios and actual strong L² products; removes need to assume weighted multiplier continuity at nodes using zero-set locality.",
+    "Literal positive-slack b=sqrt(s²−c²m²) gradient coefficients normalized by a fixed positive slack, pointwise limits, genuine weighted strong L² gradient convergence from raw gradients and node locality.",
+    "Literal weak L² test-pair gradient graph as a closed linear subspace; actual strong graph limits and H¹₀ as closure of supplied compactly supported test core. Does not confuse zero a.e. outside with H¹₀.",
+    "Actual joint repair assembly from positive-slack continuity and diagonal sequence convergence, exact target density and identity; explicit fibre retraction/contractibility implication conditional on ambient contraction.",
+    "Lemma 4 exact regularized θ=c min(r,s)/(r+ε), h=sqrt(1−θ²), bounded actual coefficients, genuine pointwise Fréchet quotient derivative and weighted derivative identity, positive-root limits, and actual strong L² removal of ε from weighted θ derivative with node locality."
+  ],
+  "remainingExternal": [
+    "Actual weak Sobolev derivatives/locality and representative approximation for r,s,Ψ, physical Fubini slice convergence and joint off-diagonal continuity of all factors and filler.",
+    "Physical Poincaré/Hardy inequalities on transformed relative balls, construction of smooth angle/partition and weak product chain/trace gluing. R4 verifies associated quantitative use, not the needed physical realization.",
+    "Continuity of the full H¹ map across all input pairs, including physical realization of exact density sewing and complete contractible fibers, remains outside. The openness/fibration result is an implication under the joint repair hypotheses, not proof that they hold unconditionally.",
+    "Physical weak Sobolev realization of scalar roots, min and all-coordinate products, physical gradient locality and marginal convergence; regularized classical differential formulas are not by themselves the weak product rule.",
+    "Physical localized filler and smooth angle / partition construction, trace continuity, full jointly continuous local filler and H¹ normalization/realizations; actual graph closure only allows passing known weak identities.",
+    "Actual positive-error and diagonal joint lift hypotheses for full physical all-N spin/boson statement are not yet discharged in the source; ambient infinite-dimensional sphere contraction input not supplied in this batch."
+  ],
+  "clarification": "The full physical lift, joint H¹ construction and contractibility theorem are not claimed as fully formalized. The topology conclusions are verified implications of the stated joint repair and ambient contraction hypotheses. The preceding 19-source segment is not recounted."
+}
