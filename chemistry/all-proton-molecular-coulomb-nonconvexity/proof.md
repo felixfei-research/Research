@@ -29,7 +29,7 @@ Let \(e_n\) be the energy of one proton with \(n\) electrons. Then \(e_0=0\), \(
 
 ## A negative hydrogen dimer with pinned occupancy
 
-Let \(f_n(R)\) denote the energy for two fixed protons separated by \(R\), with nuclear repulsion \(+1/R\). For neutral hydrogen, the van der Waals bounds of Anapolitanos [6, Theorems 1.4 and 1.5, Remark 3 and Proposition 3.1] give \(f_2(R)=2e_1+O(R^{-6})\) after the kinetic-unit conversion. Only the lower bound is used. We first prove
+Let \(f_n(R)\) denote the energy for two fixed protons separated by \(R\), with nuclear repulsion \(+1/R\). For neutral hydrogen the spinful van der Waals law of Anapolitanos–Sigal [10, Theorem 1.2] and Anapolitanos–Lewin–Roth [11, Theorems 2 and 5, Remark 7] gives \(f_2(R)=2e_1+O(R^{-6})\) after the kinetic-unit conversion \(f_2(R)=2f_2^{(-\Delta)}(2R)\). The charge-transfer condition for the two hydrogen atoms holds since \(e_2+e_0>2e_1\); the latter reference explicitly covers the physical two-spin molecule. Anapolitanos's remainder estimate [6] is spinless and is not used as the spinful lower bound. Only the lower bound is needed. We first prove
 \[
  f_3(R)\le e_2+e_1-cR^{-4}\qquad(R\text{ sufficiently large})
 \]
@@ -101,3 +101,5 @@ Each spectator and each doubly occupied active atom has charge \(-1\); all remai
 8. D. Goel. [Coulomb Fluctuations Reach √(2N) with Macroscopic Electron Jumps in Positive Ions](https://hexagonmath.org/2612.01736v1), Hexagon 2612.01736v1, December 13, 2026.
 
 9. G. Jiang and X. Liu. [Nonconvexity of the ground-state energy in electron number for nine fixed protons](https://hexagonmath.org/2612.01926v2), Hexagon 2612.01926v2, first public version December 14, 2026; version 2 December 16, 2026.
+10. I. Anapolitanos and I. M. Sigal. [Long range behaviour of van der Waals force](https://arxiv.org/abs/1205.4652v2), Comm. Pure Appl. Math. 70 (2017), 1633–1671.
+11. I. Anapolitanos, M. Lewin and M. Roth. [Differentiability of the van der Waals interaction between two atoms](https://arxiv.org/abs/1902.06683).
