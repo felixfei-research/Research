@@ -1,0 +1,12 @@
+import LiebActualH1PureFillerProperties
+namespace LiebFiniteSpinSewing
+#print axioms actual_pure_filler_root_rep_spec
+#print axioms actual_pure_filler_graph_exists
+#print axioms actual_pure_filler_graph_spec
+#print axioms actual_pure_filler_class_joint_continuous
+#print axioms actual_pure_filler_graph_properties
+#print axioms actual_scalar_physical_density_ae_congr
+#print axioms actual_H1_root_cone_rep_value
+#print axioms actual_H1_root_cone_kinetic
+#print axioms actual_H1_pure_filler_Lemma3
+end LiebFiniteSpinSewing

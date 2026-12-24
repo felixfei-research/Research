@@ -1,0 +1,26 @@
+import LiebActualStrongToDistributional
+
+namespace LiebFiniteSpinSewing
+
+#print axioms actual_mollify_arbitrary_smooth
+#print axioms actual_mollify_integrand_integrable
+#print axioms actual_mollify_pointwise_variance
+#print axioms actual_mollify_arbitrary_L2_contraction
+
+#print axioms actual_mollify_L2_sub
+#print axioms actual_mollify_L2_error_compare
+#print axioms actual_mollify_arbitrary_L2_strong
+
+#print axioms actual_translated_bump_test
+#print axioms actual_mollify_directional_deriv
+#print axioms actual_mollify_weak_derivative
+
+#print axioms actual_expanding_spatial_cutoff_tendsto
+#print axioms actual_expanding_spatial_cutoff_jet_tendsto
+
+#print axioms actual_whole_space_weak_to_strong
+
+#print axioms actual_strong_graph_distributional
+#print axioms actual_smooth_completion_distributional
+#print axioms actual_whole_space_H1_iff_distributional
+end LiebFiniteSpinSewing

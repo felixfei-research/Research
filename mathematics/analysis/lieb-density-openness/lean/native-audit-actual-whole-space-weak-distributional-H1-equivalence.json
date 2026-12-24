@@ -1,0 +1,182 @@
+{
+  "status": "Author Mac native Lean kernel checks passed. Independent mathematical/source/evidence review passed (read-only inspection, not independent compiler replay).",
+  "paper": {
+    "path": "mathematics/analysis/lieb-density-openness/lieb-density-openness.tex",
+    "gitBlob": "7b765272",
+    "pin": [
+      22048,
+      "1c89b0a003763dd1b660757e675ca097494e77d082444d1da745124e34d320d0"
+    ]
+  },
+  "toolchain": {
+    "lean": "4.24.0",
+    "leanCommit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "mathlibCommit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7"
+  },
+  "proof_sources": 6,
+  "distinct_named_checks": 16,
+  "moduleOrder": [
+    "LiebActualWeakMollifierContraction",
+    "LiebActualWeakMollifierStrong",
+    "LiebActualWeakMollifierDerivative",
+    "LiebActualExpandingSmoothCutoff",
+    "LiebActualWholeSpaceWeakToStrong",
+    "LiebActualStrongToDistributional"
+  ],
+  "proofs": [
+    {
+      "file": "LiebActualWeakMollifierContraction.lean",
+      "bytes": 5310,
+      "sha256": "ea7a1640c8801136b9e1848fb39a49ed04d3b2ae435221465be151792b797871",
+      "gitBlob": "d61fce794a59aa899b1351ce066f9a499de26344",
+      "returnCode": 0,
+      "labels": [
+        "actual_mollify_arbitrary_smooth",
+        "actual_mollify_integrand_integrable",
+        "actual_mollify_pointwise_variance",
+        "actual_mollify_arbitrary_L2_contraction"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "terminalEvidenceSha256": "ac2f897602e75189e8ff822beecd7f59e2fdcf18fc260ceac367cf16a521f7ca"
+    },
+    {
+      "file": "LiebActualWeakMollifierStrong.lean",
+      "bytes": 5053,
+      "sha256": "462ba1993bc95da8b2bb1b5e0207040ee638f950dfde1d369b6bfb71830d0389",
+      "gitBlob": "0ce8e5e9fa55062f57f8d6a4feddc8f623ddd7b4",
+      "returnCode": 0,
+      "labels": [
+        "actual_mollify_L2_sub",
+        "actual_mollify_L2_error_compare",
+        "actual_mollify_arbitrary_L2_strong"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "terminalEvidenceSha256": "cc392e02bd05e061a29377db6f8265fa1071d3847c460eb0afda5c202e281dbf"
+    },
+    {
+      "file": "LiebActualWeakMollifierDerivative.lean",
+      "bytes": 4020,
+      "sha256": "bc38a4597d593ff9147e80d8d93dc67313b0b6d499cdd123937a6c90cd511f17",
+      "gitBlob": "9cfb5934beae80b6097b6f5928dbe899396312be",
+      "returnCode": 0,
+      "labels": [
+        "actual_translated_bump_test",
+        "actual_mollify_directional_deriv",
+        "actual_mollify_weak_derivative"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "terminalEvidenceSha256": "7d085dfe51f4128837b238bd617e6e2116ca468fb1c60c1972c181788db612c3"
+    },
+    {
+      "file": "LiebActualExpandingSmoothCutoff.lean",
+      "bytes": 2261,
+      "sha256": "605f29c3706b9f65db0ee20d65d614d9e615155e95f5570e3131020789ee1f1c",
+      "gitBlob": "529083855d36a68d777caa099136cf6a7b5d88d5",
+      "returnCode": 0,
+      "labels": [
+        "actual_expanding_spatial_cutoff_tendsto",
+        "actual_expanding_spatial_cutoff_jet_tendsto"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "terminalEvidenceSha256": "7c56d0d2cafa689e2cee982da37f20c77226e1370647e0a8ff32b0247bf4e9ea"
+    },
+    {
+      "file": "LiebActualWholeSpaceWeakToStrong.lean",
+      "bytes": 6789,
+      "sha256": "d83caca22f4aea3831007458c7d877b7e170f9925da7d8bcac8707492840eee8",
+      "gitBlob": "9c9759739c90716baf1ee8ae0b6ad16dadf95241",
+      "returnCode": 0,
+      "labels": [
+        "actual_whole_space_weak_to_strong"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "terminalEvidenceSha256": "75f6ae6a76e0abe3c53c1ee9e797609401acfc5074b755909e8b4de7ab129f7d"
+    },
+    {
+      "file": "LiebActualStrongToDistributional.lean",
+      "bytes": 4253,
+      "sha256": "7bac26927ae05cc5ac7839e937cff36d1992b088611a2bb8db818301e6adc09c",
+      "gitBlob": "f8c3de210ac2450adc67418025c8163c189d669f",
+      "returnCode": 0,
+      "labels": [
+        "actual_strong_graph_distributional",
+        "actual_smooth_completion_distributional",
+        "actual_whole_space_H1_iff_distributional"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "terminalEvidenceSha256": "c264ba4aded1f238f918631a07e5898a0a526b979cfe78762bcc75b8c888706a"
+    }
+  ],
+  "combinedAudit": {
+    "file": "AuditLiebActualR47.lean",
+    "bytes": 884,
+    "sha256": "03d909b9c607ad3310cbce4a87eb4ba8dbc88706922ed5c96fee50adbc9968ec",
+    "gitBlob": "d6287ac2d63bad113eb2f806353eaeeba843649a",
+    "returnCode": 0,
+    "labels": [
+      "actual_mollify_arbitrary_smooth",
+      "actual_mollify_integrand_integrable",
+      "actual_mollify_pointwise_variance",
+      "actual_mollify_arbitrary_L2_contraction",
+      "actual_mollify_L2_sub",
+      "actual_mollify_L2_error_compare",
+      "actual_mollify_arbitrary_L2_strong",
+      "actual_translated_bump_test",
+      "actual_mollify_directional_deriv",
+      "actual_mollify_weak_derivative",
+      "actual_expanding_spatial_cutoff_tendsto",
+      "actual_expanding_spatial_cutoff_jet_tendsto",
+      "actual_whole_space_weak_to_strong",
+      "actual_strong_graph_distributional",
+      "actual_smooth_completion_distributional",
+      "actual_whole_space_H1_iff_distributional"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "terminalEvidenceSha256": "b60d015899fe1caba1b6eb9d65ff634411703093ab952005397107cf7df06e26"
+  },
+  "priorProvider": {
+    "file": "LiebActualLemma4ClassExports.lean",
+    "gitBlob": "232946bb70b44561c18b655e788951bc53b1fb0c",
+    "pin": [
+      7176,
+      "45645d54da1dbeae07e8662ca0a7993f00aaf1d77794354a5a039f3f6df4e440"
+    ]
+  },
+  "scope": [
+    "Defines literal Hilbert-valued distributional Cartesian derivative identities with scalar compact C∞ test functions on entire Euclidean configuration space. For any complete real Hilbert fibre, actual normalized compact smooth bump convolution of arbitrary L² wave and weak fields is smooth, is L²-contractive by genuine weighted variance and Fubini, and converges strongly in L² by the genuine density of continuous compact-supported functions plus the bump's shrinking support. A translated bump is itself an actual compact smooth test, and the distributional identity proves each classical mollified derivative equals the convolution of the supplied weak jet.",
+    "Actual expanding smooth spatial cutoffs converge pointwise to one and all derivative fields to zero under the existing actual C/R estimates. Radius r_n=1/(n+1), cutoff R_n=n+1, multiply the actual mollified field by cutoff and use the genuine product derivative and strong bounded multipliers. This constructs actual strong compact C∞ approximation of both wave and every Cartesian derivative from only L² weak-distribution data on whole space; no smooth approximation hypothesis. The converse uses actual compact C¹ integration by parts projected against an arbitrary Hilbert vector and strong L² passage; the vector identity follows by testing the sum against itself.",
+    "Final actual_whole_space_H1_iff_distributional is an iff on the real-Hilbert actual L² product graph: membership in the actual zero-test closure on the entire Euclidean space iff all genuine distributional Cartesian derivative identities. Also forward inclusion from any supported smooth graph. Complex fibres may be realified as in R44; no regularity of arbitrary domains or characterization of H1_0 by almost-everywhere exterior vanishing is inferred."
+  ],
+  "remaining": [
+    "This proves only whole-space weak Sobolev graph equivalence. On arbitrary Ω the original H1_0 is the usual closure of support-contained smooth tests, not all graph fields vanishing exterior a.e.; the paper theorem on that actual completion already holds by R44. No independent native replay; independent source/math/evidence review passed."
+  ],
+  "independentReview": "Read-only independent mathematical/source/evidence review on 2026-12-24 at 12:30:09 UTC: all 15 exact size/SHA-256 pins including prior provider, eight source blob IDs, 16 distinct standard-axiom checks, six proof sources plus combined author RC0; no independent compiler replay. Literal L² Cartesian Hilbert weak-gradient graph on whole space; real complete Hilbert Bochner setting, no global separability premise. Complex via realification in the mathematical sense. For arbitrary Ω only H1_0 supported-completion implies distributional whole graph, no converse from exterior vanishing AE; removing a hyperplane shows why that converse would be false."
+}

@@ -1,0 +1,31 @@
+import LiebActualLemma4ClassExports
+namespace LiebFiniteSpinSewing
+#print axioms actual_Lemma4_positive_params
+#print axioms actual_Lemma4_offdiag_iff
+#print axioms actual_Lemma4_diagonal_config_spec
+#print axioms actual_Lemma4_U_positive_spec
+#print axioms actual_Lemma4_U_diagonal_spec
+#print axioms actual_Lemma4_U_supported
+#print axioms actual_zero_root_supported
+#print axioms actual_Lemma4_B_positive_spec
+#print axioms actual_Lemma4_B_supported
+#print axioms actual_Lemma4_input_energy_strong
+#print axioms actual_Lemma4_strong_subsequence
+#print axioms actual_Lemma4_parts_positive_strong
+#print axioms actual_Lemma4_parts_positive_to_diagonal
+#print axioms actual_Lemma4_parts_diagonal_strong
+#print axioms actual_Lemma4_parts_subsequence_strong
+#print axioms actual_Lemma4_parts_full_strong
+#print axioms actual_Lemma4_W0_graph_spec
+#print axioms actual_Lemma4_W0_full_strong
+#print axioms actual_Lemma4_head_positive_value
+#print axioms actual_Lemma4_W0_identity
+#print axioms actual_Lemma4_W0_mass_bound
+#print axioms actual_Lemma4_fermion_input_strong
+#print axioms actual_Lemma4_boson_input_strong
+#print axioms actual_Lemma4_class_parts_supported
+#print axioms actual_Lemma4_class_parts_strong
+#print axioms actual_H1_fermionic_Lemma4_parts_continuous
+#print axioms actual_H1_bosonic_Lemma4_parts_continuous
+#print axioms actual_Lemma4_diagonal_values
+end LiebFiniteSpinSewing
