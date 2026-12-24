@@ -1,0 +1,139 @@
+{
+  "status": "Native Lean verification of the specified local proof core only.",
+  "date": "2026-12-23",
+  "lean": "v4.24.0",
+  "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+  "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "native_platform": "arm64 macOS",
+  "method": "Sequential direct Lean invocations against the pinned Mathlib stock, with isolated per-source build outputs.",
+  "source_wire": {
+    "bytes": 26806,
+    "sha256": "511ae93c8999a6029dc2b053aa05b43a55e9b44bf4501c3759bbc9fb6d6c9f85"
+  },
+  "source_files": [
+    {
+      "file": "LJActualRegistryLocalLags.lean",
+      "bytes": 6385,
+      "sha256": "8641b0b012c7e305c83c23484cf8005d5889454b0f26b1b7bfbfbd59a788d4df",
+      "oleanSHA256": "6099ae9e2e6855c5debe914db3acd8818229da6737b8308adaae43f0405245ee",
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "LJActualPeriodDefectAccounting.lean",
+      "bytes": 9457,
+      "sha256": "00c7d9349651a07a8776da7bf44634a7968c3e03d9282721c2ca95fca4bf3b9b",
+      "oleanSHA256": "13ef07e1050016be1951cd77e8ee98515daefed0b5cec6d2b0be9b6e8bee827e",
+      "logSHA256": "2a4dde52faa1164bcfd927b94f417524cbde6a729c3e4f4f2d2fd43b4769a3bf"
+    },
+    {
+      "file": "LJActualUniformEnthalpy.lean",
+      "bytes": 3874,
+      "sha256": "c785fb6f6a2dfa1c7d1d846a27a2ff7a1e71505ad3c6480bdcbaaa680dbf9eac",
+      "oleanSHA256": "28a78f931e676bc9f30caac5e00551d65ded9e80344542419c702ba12d78114a",
+      "logSHA256": "7557cad4278af08ff096ab8cab59547d799c10dbabde21402a0f535de96f4889"
+    },
+    {
+      "file": "LJActualCoherentDefectChord.lean",
+      "bytes": 7090,
+      "sha256": "da4c217c09c331758745a4397227cdabc8b4fb8bb9d178a6073f796ac825b5da",
+      "oleanSHA256": "fec39b3d93ac2a503b72727e1c587e51eb7aa119f998f52f627e189303f24959",
+      "logSHA256": "abfca9372419c2bd3d59fd97a6c83d3038660944cccfc0d512601994058a8e4e"
+    }
+  ],
+  "terminal_exit_code": 0,
+  "module_exit_codes": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "expected_audits": [
+    "LJStacking.equalLag_local_HCP",
+    "LJStacking.equalLag_local_FCC",
+    "LJStacking.q_two",
+    "LJStacking.q_three",
+    "LJStacking.q_lag_defect",
+    "LJStacking.uniformOriginalH_eq",
+    "LJStacking.coherent_chord_actual",
+    "LJStacking.original_uniform_mixed_chord_strict"
+  ],
+  "audits": [
+    {
+      "name": "LJStacking.equalLag_local_HCP",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "LJStacking.equalLag_local_FCC",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "LJStacking.q_two",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "LJStacking.q_three",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "LJStacking.q_lag_defect",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "LJStacking.uniformOriginalH_eq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "LJStacking.coherent_chord_actual",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "LJStacking.original_uniform_mixed_chord_strict",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "contains_sorryAx": false,
+  "raw_native_stdout": {
+    "bytes": 7263,
+    "sha256": "6e196a06e6e6b495eb4fe1f7618c10356d56c572a0751e025641acfa3dedf9c0"
+  },
+  "paper": {
+    "commit": "ce480307a448dc8942c891aa5d08cf8041da7ed0",
+    "source": "physics/mathematical-physics/periodic-lennard-jones-stacking/stillinger-periodic-stacking.tex",
+    "blob": "6e5882cf069628ff33683181180047c6ca645ccf",
+    "scope": "Comparison after axial relaxation, subsection Convexity and the coherent stacking estimate; the q₂, q₃ and all-lag bound and the coherent-margin formula."
+  },
+  "scope": "Formalizes wrapped finite-period ABC registry identities at lags two and three and the all-lag defect estimate, the literal untruncated triangular-plane coherent enthalpy, and the strict mixed-stack chord inequality with a positive margin.",
+  "limitations": "The physical series and weighted tail summability, and positivity of the numerical margin, are hypotheses. The actual numerical certificate, arbitrary axial relaxation, localization, and full manuscript theorem are not formalized here."
+}

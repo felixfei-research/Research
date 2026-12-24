@@ -1,0 +1,113 @@
+{
+  "status": "Native Lean verification of the specified local proof core only.",
+  "date": "2026-12-23",
+  "lean": "v4.24.0",
+  "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+  "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "native_platform": "arm64 macOS",
+  "method": "Sequential direct Lean invocations against the pinned Mathlib stock, with isolated per-source build outputs.",
+  "source_wire": {
+    "bytes": 21472,
+    "sha256": "3c2556c1d6bd6aef1cf180855d9fbe89d170dfb76b87c6f420189c0297b8070a"
+  },
+  "source_files": [
+    {
+      "file": "NuclearContactActualCollinearGeometry.lean",
+      "bytes": 7861,
+      "sha256": "d111d47589ce6bd990cb70a3f8331d530b308d4466522638141c24c60f7b2581",
+      "oleanSHA256": "be58f25a835d8fe1d6cb020601bbcf373c8dcd25a6f7776db480c6e56a4d6858",
+      "logSHA256": "7fc1ce35700f521d286f895723aba92ca36fe4d6df6b7c7963df4647aa833d4f"
+    },
+    {
+      "file": "NuclearContactActualFrequencyCalibration.lean",
+      "bytes": 7888,
+      "sha256": "70b2225a6bdb6ecd8c34a5995ce63d07c63055f93a4014fe9995b92e517846c8",
+      "oleanSHA256": "3ab85887544aafff42048e347d384e69ef37cc558be589471460f5bbdd659f9a",
+      "logSHA256": "aa3c10b8aadd1889dbb515df5a96668b48645ea5a74d433077499d2152dfb074"
+    },
+    {
+      "file": "NuclearContactActualInfiniteArrayMinimax.lean",
+      "bytes": 5723,
+      "sha256": "17a320f7977f5b911e015ae15e587dff7076589abbcf2aebd14824f9f673f650",
+      "oleanSHA256": "373736646097b0582af8e16d9a135aca5385e11f79c9c99cea37db2869c50888",
+      "logSHA256": "140fb0038f541cce8c804cfb47d7ce22cb4eb49ae20c5344acd48275f41702b2"
+    }
+  ],
+  "terminal_exit_code": 0,
+  "module_exit_codes": [
+    0,
+    0,
+    0
+  ],
+  "expected_audits": [
+    "NuclearContactDispersion.collinear_cycle_coefficient_pos",
+    "NuclearContactDispersion.actual_collinear_calibrated_trace_bound",
+    "NuclearContactDispersion.actual_reference_coefficient_ne_zero",
+    "NuclearContactDispersion.actual_reference_normalized_coefficient_difference",
+    "NuclearContactDispersion.actual_midpoint_admissible_both",
+    "NuclearContactDispersion.actual_nuclear_contact_minimax_lower"
+  ],
+  "audits": [
+    {
+      "name": "NuclearContactDispersion.collinear_cycle_coefficient_pos",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "NuclearContactDispersion.actual_collinear_calibrated_trace_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "NuclearContactDispersion.actual_reference_coefficient_ne_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "NuclearContactDispersion.actual_reference_normalized_coefficient_difference",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "NuclearContactDispersion.actual_midpoint_admissible_both",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "NuclearContactDispersion.actual_nuclear_contact_minimax_lower",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "contains_sorryAx": false,
+  "raw_native_stdout": {
+    "bytes": 3787,
+    "sha256": "ecc5da6c1e4280c3f8dfb1bd969bd69d5d5f74cb2b60b51a16b54a37308a103a"
+  },
+  "paper": {
+    "commit": "ce480307a448dc8942c891aa5d08cf8041da7ed0",
+    "source": "physics/mathematical-physics/nuclear-contact-instability-coulomb-dispersion/manuscript.tex",
+    "blob": "750cd7474c9157a88dc8c55bbc0ed1a9efd00521",
+    "scope": "Uniform calibration and the inverse obstruction; equations for the connected coefficient and all-hydrogen reference."
+  },
+  "scope": "Formalizes the collinear cycle geometry, tensor-trace bound with the order-independent factor 5/3, positive all-hydrogen reference normalization, and the two-input indistinguishability/minimax lower bound on the infinite noise-calibrated array.",
+  "limitations": "The physical Coulomb ground-energy extraction, true response-tensor approximation and nuclear-contact convergence are explicit upstream inputs or outside this package. It does not establish the complete manuscript theorem or exact-data uniqueness."
+}

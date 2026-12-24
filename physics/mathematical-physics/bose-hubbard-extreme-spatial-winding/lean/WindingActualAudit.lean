@@ -1,0 +1,58 @@
+import TruncatedPairCreationForm
+import CommonHistoryTwoCopies
+import ChronologicalInterleaving
+import ActualDysonCoefficients
+import PhysicalTwoChannelTimes
+
+#print axioms WindingTwoCopy.term_abs_bound
+#print axioms WindingTwoCopy.shift_sum_le
+#print axioms WindingTwoCopy.grow_sum_le
+#print axioms WindingTwoCopy.shifted_double_sum_le
+#print axioms WindingTwoCopy.grown_double_sum_le
+#print axioms WindingTwoCopy.pair_form_bound
+#print axioms WindingTwoCopy.two_copy_confining_form
+#print axioms WindingTwoCopy.effective_involutive
+#print axioms WindingTwoCopy.common_channel_sum
+#print axioms WindingTwoCopy.ladder_nonneg
+#print axioms WindingTwoCopy.ladder_destination_unique
+#print axioms WindingTwoCopy.pair_amp_factor
+#print axioms WindingTwoCopy.local_path_unique_of_nonzero
+#print axioms WindingTwoCopy.pair_diagonal_factor
+#print axioms WindingTwoCopy.pair_closed_iff
+#print axioms WindingTwoCopy.pair_weight_factor
+#print axioms WindingTwoCopy.squared_local_history
+#print axioms WindingTwoCopy.chamber_measurable
+#print axioms WindingTwoCopy.chamber_injective
+#print axioms WindingTwoCopy.chamber_sort_eq
+#print axioms WindingTwoCopy.distinct_cube_in_chamber
+#print axioms WindingTwoCopy.chamber_disjoint
+#print axioms WindingTwoCopy.chamber_channel_iff
+#print axioms WindingTwoCopy.ordered_channel_partition
+#print axioms WindingTwoCopy.chrono_equiv_apply
+#print axioms WindingTwoCopy.chronology_measurePreserving
+#print axioms WindingTwoCopy.chamber_preimage_ordered
+#print axioms WindingTwoCopy.actual_chamber_integral
+#print axioms WindingTwoCopy.actual_merged_integral
+#print axioms WindingTwoCopy.unequal_times_ae
+#print axioms WindingTwoCopy.injective_times_ae
+#print axioms WindingTwoCopy.channel_collision_null
+#print axioms WindingTwoCopy.all_channel_merged_integral
+#print axioms WindingTwoCopy.half_hopping_square
+#print axioms WindingTwoCopy.squared_kernel_fixed
+#print axioms WindingTwoCopy.common_channel_squared_kernel
+#print axioms WindingTwoCopy.common_channel_dyson_coefficient
+#print axioms WindingTwoCopy.splitTime_fst
+#print axioms WindingTwoCopy.splitTime_snd
+#print axioms WindingTwoCopy.splitTime_measurePreserving
+#print axioms WindingTwoCopy.blockLabel_left
+#print axioms WindingTwoCopy.blockLabel_right
+#print axioms WindingTwoCopy.splitTime_domain
+#print axioms WindingTwoCopy.actual_two_channel_product_integral
+#print axioms WindingTwoCopy.boundary_zero
+#print axioms WindingTwoCopy.boundary_last
+#print axioms WindingTwoCopy.boundary_range
+#print axioms WindingTwoCopy.boundary_monotone
+#print axioms WindingTwoCopy.waiting_nonneg
+#print axioms WindingTwoCopy.fin_duration_telescope
+#print axioms WindingTwoCopy.waiting_total
+#print axioms WindingTwoCopy.actual_waiting_dyson_coefficient

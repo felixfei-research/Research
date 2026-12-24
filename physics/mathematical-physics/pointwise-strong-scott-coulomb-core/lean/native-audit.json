@@ -1,0 +1,395 @@
+{
+  "status": "Native Lean verification of the specified local proof core only.",
+  "date": "2026-12-24",
+  "lean": "v4.24.0",
+  "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+  "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "native_platform": "arm64 macOS",
+  "method": "Sequential direct Lean invocations against the pinned Mathlib stock, with isolated per-source build outputs.",
+  "source_wire": {
+    "bytes": 20392,
+    "sha256": "b57d3d1a24c20d227a291a7b7068bcb922462fffe7b143442a1610dd64a84e5c"
+  },
+  "source_files": [
+    {
+      "file": "SmoothedCoulombJets.lean",
+      "bytes": 5158,
+      "sha256": "6471c6eee58cc2442f15fd29e495d33ddf8bf180558d06ef73295ec2a098b23e",
+      "oleanSHA256": "6d684174d397e93952fa11f238a2224321baa8bdedc454117973b9bb0a31c5ff",
+      "logSHA256": "85a0e3ef8fb7b8ca0e9b5ef495afb4d28892afbc05f65c5052b37df9dec7931d"
+    },
+    {
+      "file": "RepulsionLimit.lean",
+      "bytes": 4788,
+      "sha256": "57602e5132c06f4a1ded1c70ef6ed7b6314d4cd6dc4333bc9ad715e9d1babdb3",
+      "oleanSHA256": "6a87b9cca0313e814f2acb26d3c4011ce519e8e37592c2ef9b732b05ef13164f",
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "RadialFourierIntegral.lean",
+      "bytes": 6046,
+      "sha256": "7e0103add9739d3c776c5df9f7907c7bd622e1d6cf6d1980781703c7ffe0a527",
+      "oleanSHA256": "950230f731c1910ca972ce4b815d2fc5ebd5735a9117ae131b9bbe09b688e4e3",
+      "logSHA256": "387f1fa9b23d6f4d918798b3901f4019b6c3e54ef9f738022c3c2aa90390db29"
+    },
+    {
+      "file": "TaggedEnergyEstimate.lean",
+      "bytes": 4400,
+      "sha256": "153b9bdc1ed6fa81ca098b406680fd6346ee7f00e0d24e62e3f76f2943d88b83",
+      "oleanSHA256": "137c0015172b5466f4ff7cc7f12b9836bc691b91be468b09ed894a153c673f17",
+      "logSHA256": "5638dab43455f2d89ae654ff1b442dcdcca95eeb9684647c74e8d0e2fa77c9fd"
+    }
+  ],
+  "audit_drivers": [
+    {
+      "file": "ScottCutAudit.lean",
+      "bytes": 1807,
+      "sha256": "d7ecad4920444a4347aef33f7ef85b8fc6c803a04b833d2f319461f48911c002",
+      "logSHA256": "b5c6a8dcbcb48922446f0a0028074cc334085639fbcea7cd619755edf9e35040"
+    }
+  ],
+  "terminal_exit_code": 0,
+  "module_exit_codes": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "expected_audits": [
+    "ScottTagged.shift_zero",
+    "ScottTagged.shift_self",
+    "ScottTagged.sqRad_nonneg",
+    "ScottTagged.sqRad_pos",
+    "ScottTagged.radius_pos",
+    "ScottTagged.radius_sq",
+    "ScottTagged.sqRad_shift",
+    "ScottTagged.radius_shift_hasDerivAt",
+    "ScottTagged.potential_shift_derivative",
+    "ScottTagged.dPotential_formula",
+    "ScottTagged.ddPotential_formula",
+    "ScottTagged.smoothed_coulomb_laplacian",
+    "ScottTagged.smoothed_superharmonic",
+    "ScottTagged.singular_radius_pos",
+    "ScottTagged.radius_singular_le",
+    "ScottTagged.smooth_bounded_by_singular",
+    "ScottTagged.smooth_tendsto_singular",
+    "ScottTagged.repulsion_bounded",
+    "ScottTagged.repulsion_tendsto",
+    "ScottTagged.repulsion_product_L2_convergence",
+    "ScottTagged.inv_square_tail",
+    "ScottTagged.integral_const_near",
+    "ScottTagged.positive_radial_envelope",
+    "ScottTagged.fourier_radial_nonnegative",
+    "ScottTagged.fourier_radial_near_bound",
+    "ScottTagged.fourier_radial_far_bound",
+    "ScottTagged.actual_radial_fourier_bound",
+    "ScottTagged.actual_radial_base_bound",
+    "ScottTagged.repulsionLap_nonpos",
+    "ScottTagged.repulsion_nonneg",
+    "ScottTagged.smoothed_pairing_integral_nonneg",
+    "ScottTagged.caccioppoli_absorb",
+    "ScottTagged.caccioppoli_bounded",
+    "ScottTagged.norm_convergence_from_square",
+    "ScottTagged.pairing_nonneg_of_strong_limit",
+    "ScottTagged.tagged_laplacian_estimate"
+  ],
+  "audits": [
+    {
+      "name": "ScottTagged.shift_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ScottTagged.shift_self",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ScottTagged.sqRad_nonneg",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ScottTagged.sqRad_pos",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ScottTagged.radius_pos",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ScottTagged.radius_sq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ScottTagged.sqRad_shift",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ScottTagged.radius_shift_hasDerivAt",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ScottTagged.potential_shift_derivative",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ScottTagged.dPotential_formula",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ScottTagged.ddPotential_formula",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ScottTagged.smoothed_coulomb_laplacian",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ScottTagged.smoothed_superharmonic",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ScottTagged.singular_radius_pos",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ScottTagged.radius_singular_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ScottTagged.smooth_bounded_by_singular",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ScottTagged.smooth_tendsto_singular",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ScottTagged.repulsion_bounded",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ScottTagged.repulsion_tendsto",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ScottTagged.repulsion_product_L2_convergence",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ScottTagged.inv_square_tail",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ScottTagged.integral_const_near",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ScottTagged.positive_radial_envelope",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ScottTagged.fourier_radial_nonnegative",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ScottTagged.fourier_radial_near_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ScottTagged.fourier_radial_far_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ScottTagged.actual_radial_fourier_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ScottTagged.actual_radial_base_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ScottTagged.repulsionLap_nonpos",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ScottTagged.repulsion_nonneg",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ScottTagged.smoothed_pairing_integral_nonneg",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ScottTagged.caccioppoli_absorb",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ScottTagged.caccioppoli_bounded",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ScottTagged.norm_convergence_from_square",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ScottTagged.pairing_nonneg_of_strong_limit",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ScottTagged.tagged_laplacian_estimate",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "contains_sorryAx": false,
+  "paper": {
+    "commit": "ce480307a448dc8942c891aa5d08cf8041da7ed0",
+    "source": "physics/mathematical-physics/pointwise-strong-scott-coulomb-core/pointwise-strong-scott-coulomb-core.tex",
+    "blob": "ee124c2b72b17b3025fcc59263ecf0abcde88a60",
+    "scope": "Section 2, lines 135–190: smoothed Coulomb and radial Fourier input and tagged energy"
+  },
+  "scope": "Actual smoothed Coulomb first and second coordinate derivatives, superharmonic Laplacian identity, fixed-system singular repulsion convergence, one-dimensional radial Fourier bounds, and tagged energy/Caccioppoli inequalities with the explicit physical pairing inputs.",
+  "limitations": "The physical scaled eigenvector equation, Hardy membership and integration-by-parts hypotheses remain explicit. The ambient Hilbert-valued Fourier/Plancherel step and the full uniform pointwise Strong Scott conclusion are not established by this supplement."
+}

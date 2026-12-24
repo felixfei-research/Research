@@ -2,7 +2,7 @@
 
 Felix Dongting Fei
 
-[Paper](manuscript.pdf) · [LaTeX](manuscript.tex) · [BibTeX](citation.bib)
+[Paper](manuscript.pdf) · [LaTeX](manuscript.tex) · [Lean](lean/) · [BibTeX](citation.bib)
 
 At fixed positive interaction, the manuscript compares extreme spatial winding with fixed-density constraints and establishes the stated conditioned average-density result. It does not claim dynamical current, ordinary ensemble inequivalence, charge-one dominance, an exact canonical Legendre formula, or a weak-interaction extension.
 

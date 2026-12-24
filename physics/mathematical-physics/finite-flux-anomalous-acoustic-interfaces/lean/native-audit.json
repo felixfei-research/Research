@@ -1,0 +1,131 @@
+{
+  "status": "Native Lean verification of the specified local proof core only.",
+  "date": "2026-12-23",
+  "lean": "v4.24.0",
+  "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+  "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "native_platform": "arm64 macOS",
+  "method": "Sequential direct Lean invocations against the pinned Mathlib stock, with isolated per-source build outputs.",
+  "source_wire": {
+    "bytes": 26919,
+    "sha256": "b2785c6957b8d8f05fef6e9af44e9f285b7fa24690dc27db204598dd0f02f404"
+  },
+  "source_files": [
+    {
+      "file": "AcousticR2LiteralCircleMoments.lean",
+      "bytes": 8183,
+      "sha256": "d1819a73c225f0f0a2261b409f5d8dd9c7b05ecfce64b68421cd6e55f3485043",
+      "oleanSHA256": "32f0de09be36bc58c55cbe1ad9b78f0c8f60dd735f88409a0d448c2f8a988e01",
+      "logSHA256": "acc5148e8fca4d17063d837c4acd35b18aa7a137264145a7076c80e5e73cf76c"
+    },
+    {
+      "file": "AcousticR2ActualCollisionSpectrum.lean",
+      "bytes": 12026,
+      "sha256": "7ca5306e7088240930c93a305e377c41f148fe3e94ed474eb4969680813225ba",
+      "oleanSHA256": "b1d5765ce913d08eb5b5454d7ff08748c084487bc69107308267edf8d138a91d",
+      "logSHA256": "793b87e329d8e38100e1bf52b71bbac4f393e40420c89ba89408dae2384e384e"
+    },
+    {
+      "file": "AcousticR2ActualPositiveSchur.lean",
+      "bytes": 6710,
+      "sha256": "900f8286282de13b85f4174e2f206a7105fd1a74e0b2e890a9a3589863dbef31",
+      "oleanSHA256": "3e5d70b2403c9dbd12615e63c7025771d960127e3e0cd744ea35dc2735fa07e7",
+      "logSHA256": "8df29c4d74fb08ff283119ce35d16892dfe98284cd777b428eff524cafdc66f1"
+    }
+  ],
+  "terminal_exit_code": 0,
+  "module_exit_codes": [
+    0,
+    0,
+    0
+  ],
+  "expected_audits": [
+    "AcousticR2.circleMean_inv_one_add_two_z",
+    "AcousticR2.kernelW_row_mean",
+    "AcousticR2.collisionAction_kernel",
+    "AcousticR2.theta_eq_neg_variance",
+    "AcousticR2.collisionAction_mode",
+    "AcousticR2.schurInverse_norm_le_one",
+    "AcousticR2.schurCorrection_inequalities",
+    "AcousticR2.eliminate_second_mode"
+  ],
+  "audits": [
+    {
+      "name": "AcousticR2.circleMean_inv_one_add_two_z",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AcousticR2.kernelW_row_mean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AcousticR2.collisionAction_kernel",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AcousticR2.theta_eq_neg_variance",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AcousticR2.collisionAction_mode",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AcousticR2.schurInverse_norm_le_one",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AcousticR2.schurCorrection_inequalities",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AcousticR2.eliminate_second_mode",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "contains_sorryAx": false,
+  "raw_native_stdout": {
+    "bytes": 9022,
+    "sha256": "55757104b4c04e30e013bf797c0187eaf8afafd875dcc59e1159106af267be4c"
+  },
+  "paper": {
+    "commit": "ce480307a448dc8942c891aa5d08cf8041da7ed0",
+    "source": "physics/mathematical-physics/finite-flux-anomalous-acoustic-interfaces/finite-flux-acoustic-interfaces.tex",
+    "blob": "b808216f8d8c7244e3e2b518164cb76a027fef68",
+    "scope": "Exact kinetic resolvent and time convergence, subsection The two projected modes; equation for theta and the Schur complement."
+  },
+  "scope": "Formalizes the actual trigonometric collision moments, transition-kernel row mean, nonconstant mode with eigenvalue 10−6√3, and geometric-series inverse and positive Schur correction in the sign-averaged projected two-mode equations.",
+  "limitations": "The projected endpoint positivity, block norm, adjoint and renewal inputs are explicit hypotheses. No full L² operator construction, stochastic microscopic realization, Mosco limit, time-convergence theorem or directionwise self-adjointness is claimed."
+}

@@ -1,0 +1,232 @@
+{
+  "status": "Native Lean verification of the specified local proof core only.",
+  "date": "2026-12-24",
+  "lean": "v4.24.0",
+  "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+  "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "native_platform": "arm64 macOS",
+  "method": "Sequential direct Lean invocations against the pinned Mathlib stock, with isolated per-source build outputs.",
+  "source_wire": {
+    "bytes": 52166,
+    "sha256": "7eed0aa3c2456d6178187afb258aa9d1f4d69bf61dc9a207058dc94a54e79bfd"
+  },
+  "source_files": [
+    {
+      "file": "SSHPeierlsFiniteSpinMoments.lean",
+      "bytes": 7264,
+      "sha256": "73c381763bddb80093e974ab41977764dc271b046e7d38ddfa9ddcd287d32bbe",
+      "oleanSHA256": "ea19e09e3311d933e37c6b9fe6dfdca715be9aaf5a87250bea9a51108ec77c96",
+      "logSHA256": "9c8efa729a5633cfa6fc0dd8d946b7a7e41ae7ea132a37cd3a7011be315f2eb3"
+    },
+    {
+      "file": "SSHPeierlsReplicaFold.lean",
+      "bytes": 8749,
+      "sha256": "dba2281aa7953c7b19462fe8416698a93e56e9e561a0ff5538d18ce19a7b9492",
+      "oleanSHA256": "f367a1c62dbe542400e676484f06193b49a64577a3b5f8a0ed666ee951775cc4",
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "SSHPeierlsActualMehlerFold.lean",
+      "bytes": 8760,
+      "sha256": "007a0bcead375bbfbbaa45c7723b73fcf8f30fac6cfbcb400b66fccefdaa9195",
+      "oleanSHA256": "e30e433567249220a361561debac624a99542f3df3e68ebbcde33ee0321a28c7",
+      "logSHA256": "3f78e092214021c6d2daa61b7476028210429892feeac86edec8928f4e83ea7e"
+    },
+    {
+      "file": "SSHPeierlsCanonicalTaylorFolding.lean",
+      "bytes": 9292,
+      "sha256": "ac6019f43975e101e4dc98b69b2ef20ca497d7eb3a9ff64e0d2126130a8fe0b1",
+      "oleanSHA256": "31850837bac91528df1cb67890393ee4fe1228179e89c3881208bf33b70a426f",
+      "logSHA256": "d718dbfebcf1d60f9aeca92cef8cc4181ad3189d2d7812ca1d397e4f3fee0665"
+    },
+    {
+      "file": "SSHPeierlsCanonicalSeamTrace.lean",
+      "bytes": 7957,
+      "sha256": "eb22065155a6cafb1ce6d1067bee0a861b9ebc50fcc28f555b024a9ea0edfdd9",
+      "oleanSHA256": "885b35576dba69c260647e972312f9a55f57a9fd28c03cd0528ccea20a2d3421",
+      "logSHA256": "1073da7bec47c73a5fbec2e5dbfbed9dbad7d1a6e20e5d2d9e3639edee1b7acf"
+    },
+    {
+      "file": "SSHPeierlsActualSeamLadders.lean",
+      "bytes": 4197,
+      "sha256": "60e891ee3e6f2acb82a7d94aca027ae9d3e6635ad663d698b9bd4742d8371ee0",
+      "oleanSHA256": "55fdf79fee99667db863611116f7b2d1ec64b898a35a15311647742c84cce761",
+      "logSHA256": "d219c2754503150e39a8298e725e56de75d7b25d4c887d096c57c628c56295ac"
+    },
+    {
+      "file": "SSHPeierlsActualFiniteSeamReflection.lean",
+      "bytes": 5947,
+      "sha256": "15c8bf4a028981e50e30b578a1bde325edaae0b18014dc2022140c2844188e93",
+      "oleanSHA256": "a7a8534b5cb2a34fa6a1bc7662150a31c602bc4761c7899094fa91a45f7eeb7c",
+      "logSHA256": "f7e2eaf182354d9d5a813c4ed80c02de6d2996d9ef4c78462f178f3b91652860"
+    }
+  ],
+  "audit_drivers": [],
+  "terminal_exit_code": 0,
+  "module_exit_codes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "expected_audits": [
+    "SSHPeierls.canonicalPairTrace_eq",
+    "SSHPeierls.sshCanonicalTrace_chargeGram",
+    "SSHPeierls.halfTheta_ladder",
+    "SSHPeierls.seamHop_reflected_ladders",
+    "SSHPeierls.halfTheta_mul",
+    "SSHPeierls.canonicalPairTrace_avg",
+    "SSHPeierls.actualTwoSeamAverage_nonneg",
+    "SSHPeierls.finite_original_spatial_seam_reflection_nonneg",
+    "SSHPeierls.griffithsI_raw",
+    "SSHPeierls.griffithsII_raw",
+    "SSHPeierls.mehlerField_rate",
+    "SSHPeierls.meshMehlerExponent_eq",
+    "SSHPeierls.canonicalHalf_untwisted",
+    "SSHPeierls.taylorCoefficient_zero",
+    "SSHPeierls.finiteSSHFold_partition_pos",
+    "SSHPeierls.finiteSSHFold_endpoint_insertion_raw"
+  ],
+  "audits": [
+    {
+      "name": "SSHPeierls.canonicalPairTrace_eq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SSHPeierls.sshCanonicalTrace_chargeGram",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SSHPeierls.halfTheta_ladder",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SSHPeierls.seamHop_reflected_ladders",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SSHPeierls.halfTheta_mul",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SSHPeierls.canonicalPairTrace_avg",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SSHPeierls.actualTwoSeamAverage_nonneg",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SSHPeierls.finite_original_spatial_seam_reflection_nonneg",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SSHPeierls.griffithsI_raw",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SSHPeierls.griffithsII_raw",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SSHPeierls.mehlerField_rate",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SSHPeierls.meshMehlerExponent_eq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SSHPeierls.canonicalHalf_untwisted",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SSHPeierls.taylorCoefficient_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SSHPeierls.finiteSSHFold_partition_pos",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SSHPeierls.finiteSSHFold_endpoint_insertion_raw",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "contains_sorryAx": false,
+  "paper": {
+    "commit": "ce480307a448dc8942c891aa5d08cf8041da7ed0",
+    "source": "physics/mathematical-physics/ssh-spinless-quantum-bond-peierls/manuscript.tex",
+    "blob": "3d2c751987959e4741b6f009ed6485b14cc7aed3",
+    "scope": "Reflection positivity, lines 117–160: finite mesh and canonical spatial reflection"
+  },
+  "scope": "Finite Ising sign moments and shifted-Mehler folding, canonical Taylor trace positivity, particle-hole seam ladders, complementary charge trace factorization, and finite paired seam-word spatial reflection.",
+  "limitations": "The finite paired seam-word and canonical trace hypotheses are explicit. The passage to full continuous-time path probability, chessboard/thermodynamic limits and final dimerization theorem is outside this supplement."
+}
