@@ -378,3 +378,7 @@ On the actual zero-extension smooth-test-completion H1_0 spaces, the R36 nine-so
 ### Global fermionic section and surjectivity
 
 The R38 supplement uses the actual nonempty-domain normalized state seed of the preceding fibre package to obtain an unconditional continuous global right inverse and surjectivity of the square-root-density map on the same physical H1_0 fermionic states. One additional source and three distinct named standard-axiom checks; see `BUILD-ORDER-ACTUAL-FERMION-GLOBAL-SECTION.txt` and `native-audit-actual-fermion-global-section.json`. No uniqueness or equivariance/trivialization claim.
+
+### Actual relative-coordinate Hardy inequality for the symmetric branch
+
+The R39 seven-source supplement establishes the manuscript's actual Hardy bound with relative dimension D = d(N−1) > 2, exact Cartesian centered-coordinate geometry and the original constant 4/(D−2)². Compact C¹ integration by parts and a regularized completed square extend by genuine strong Sobolev graph limits and Fatou to the unregularized inequality. Strong divided-field convergence and shrinking-tube control hold without an oddness or normalization assumption. This verifies the symmetric branch's Eq. (6) bottleneck; it is not a claim of optimality or the entire bosonic lifting theorem. All 29 distinct named checks have standard foundational axioms only. Independent mathematical/source evidence review inspected exact native receipts, not an independent compiler rerun. See `BUILD-ORDER-ACTUAL-RELATIVE-HARDY.txt` and `native-audit-actual-relative-Hardy.json`.

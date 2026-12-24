@@ -1,0 +1,268 @@
+{
+  "status": "Actual native individually and combined RC0; independent proof/source/evidence scope PASS (not an independent compiler rerun).",
+  "paper": {
+    "path": "mathematics/analysis/lieb-density-openness/lieb-density-openness.tex",
+    "gitBlob": "7b765272",
+    "pin": [
+      22048,
+      "1c89b0a003763dd1b660757e675ca097494e77d082444d1da745124e34d320d0"
+    ]
+  },
+  "toolchain": {
+    "lean": "4.24.0",
+    "leanCommit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "mathlibCommit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7"
+  },
+  "nativeProofSources": 7,
+  "nativeNamedAudits": 29,
+  "moduleOrder": [
+    "LiebActualHardyRelativeCoordinates",
+    "LiebActualHardyVectorField",
+    "LiebActualHardyCompactIntegration",
+    "LiebActualHardyCompactBound",
+    "LiebActualHardyStrongGraph",
+    "LiebActualHardyUnregularizedGraph",
+    "LiebActualHardyShrinkingTube"
+  ],
+  "individual": [
+    {
+      "module": "LiebActualHardyRelativeCoordinates",
+      "returnCode": 0,
+      "source": "LiebActualHardyRelativeCoordinates.lean",
+      "sourcePin": [
+        4692,
+        "40de693b1155948944f96112c34fde80c95ff6174f6d1905954b2b2d1bd85714"
+      ],
+      "sourceGitBlob": "9b3e2a37a201dd06bb9bf75fb5cee9e2d15e228f",
+      "logPin": [
+        2510,
+        "2b71b6676d25bb0ee79ace12fd27764fd11873ea2c1a2f49ad168d0beceda4d0"
+      ],
+      "checks": [
+        "actual_centered_coordinate_CLM",
+        "actual_centered_coordinate_sum_zero",
+        "actual_centered_coordinate_radius_sq",
+        "actual_centered_coordinate_direction",
+        "actual_centered_coordinate_line_derivative",
+        "actual_radius_sq_exact_centered_jet"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "LiebActualHardyVectorField",
+      "returnCode": 0,
+      "source": "LiebActualHardyVectorField.lean",
+      "sourcePin": [
+        4591,
+        "703e8e3facd2bd2e01594ece76dff570f4c9800ddadf73fa6265bb2852ca0cda"
+      ],
+      "sourceGitBlob": "868c8482fc476b1d9fe3a11bdb66d7cf3e7fd667",
+      "logPin": [
+        775,
+        "229c7cbc76790ed97725ebd65cfec8850c137c16baafdeaa1d6c9075877833ce"
+      ],
+      "checks": [
+        "actual_hardy_denominator_pos",
+        "actual_hardy_field_smooth",
+        "actual_hardy_field_line_jet",
+        "actual_hardy_field_jet_continuous",
+        "actual_hardy_divergence",
+        "actual_hardy_divergence_lower",
+        "actual_hardy_field_square_sum"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "LiebActualHardyCompactIntegration",
+      "returnCode": 0,
+      "source": "LiebActualHardyCompactIntegration.lean",
+      "sourcePin": [
+        4842,
+        "2c9edc00dd28571b5ee6a27c382932b6195bf2ef89df3d442585cd112d018407"
+      ],
+      "sourceGitBlob": "068002298967356a095795103bf8f7d74e7bfab8",
+      "logPin": [
+        1267,
+        "30b21e5707808ec293b703f45c15ec7c9ae6c2a4d9320319554c356a9c633b42"
+      ],
+      "checks": [
+        "actual_compact_cartesian_derivative_integral_zero",
+        "actual_hardy_compact_field_product_integral_zero"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "LiebActualHardyCompactBound",
+      "returnCode": 0,
+      "source": "LiebActualHardyCompactBound.lean",
+      "sourcePin": [
+        5687,
+        "b8e0d98bf8398eea3e220b47399c78ff913d5251c001b6877a7791616a9ac200"
+      ],
+      "sourceGitBlob": "ed395a9a566a1caea9f3cdb14090770ebb62b132",
+      "logPin": [
+        1686,
+        "03b379396f61d58b5b21f39913d0d3b84acdfeb7c0f5fd4641019ce622c1d1f1"
+      ],
+      "checks": [
+        "actual_hardy_lambda_pos",
+        "actual_hardy_completed_square_pointwise",
+        "actual_hardy_compact_regularized_squared"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "LiebActualHardyStrongGraph",
+      "returnCode": 0,
+      "source": "LiebActualHardyStrongGraph.lean",
+      "sourcePin": [
+        5241,
+        "f2ca4030f6a34ab61ef656b646358bf713d8e40a1555b2b95bc3fd5502a52235"
+      ],
+      "sourceGitBlob": "74203dcd9c2a51575b818e1e6fb29b16649c100c",
+      "logPin": [
+        1575,
+        "e01b7e1bb67c9968092c833044fdb0dafb88dc1a002a9a03ad23e5b7a9e7376b"
+      ],
+      "checks": [
+        "actual_Hilbert_squared_mass_strong",
+        "actual_hardy_regularized_weight_nonneg",
+        "actual_hardy_regularized_weight_bound",
+        "actual_hardy_regularized_weight_measurable",
+        "actual_hardy_regularized_weight_sq",
+        "actual_hardy_regularized_graph_bound"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "LiebActualHardyUnregularizedGraph",
+      "returnCode": 0,
+      "source": "LiebActualHardyUnregularizedGraph.lean",
+      "sourcePin": [
+        5496,
+        "f62395e713a15c758db1dc5a64eaaa9aa4ebc49de77e6b0fa1955f83137a9dc4"
+      ],
+      "sourceGitBlob": "0efe2c7b80f57519617589eacd30902f42234375",
+      "logPin": [
+        115,
+        "57cf55b86c433bd1fc62af81ec5997b48eaac2aa75a3b5fe36c9123616bf115b"
+      ],
+      "checks": [
+        "actual_hardy_graph_unregularized"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "LiebActualHardyShrinkingTube",
+      "returnCode": 0,
+      "source": "LiebActualHardyShrinkingTube.lean",
+      "sourcePin": [
+        7630,
+        "ee447fece5edeeafae9582f947d3230127776832f8357969c194665ec11e683e"
+      ],
+      "sourceGitBlob": "34b5003ef928019a46579470239443240f43b56c",
+      "logPin": [
+        473,
+        "c08374075b23edfac3125ee4f43c11339ebd79d42304386ff37e00bf9387df37"
+      ],
+      "checks": [
+        "actual_hardy_divided_graph_strong",
+        "actual_hardy_divided_shrinking",
+        "actual_hardy_scaled_tube_vanishes",
+        "actual_projected_Hardy_scaled_tube_vanishes"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ],
+  "combined": {
+    "module": "AuditLiebActualR39",
+    "returnCode": 0,
+    "source": "AuditLiebActualR39.lean",
+    "sourcePin": [
+      2307,
+      "e0a5e13dfc5e6cfef75899a85b34971f68fa8ab36347043ff51852fbe390dae9"
+    ],
+    "sourceGitBlob": "741570ddce2ca96930f4cf53fd424bae267bff71",
+    "logPin": [
+      3420,
+      "c630846f847a63078a4e43bf04e0ecca8f34f945cf8d6e515d3d035258bd947e"
+    ],
+    "checks": [
+      "actual_centered_coordinate_CLM",
+      "actual_centered_coordinate_sum_zero",
+      "actual_centered_coordinate_radius_sq",
+      "actual_centered_coordinate_direction",
+      "actual_centered_coordinate_line_derivative",
+      "actual_radius_sq_exact_centered_jet",
+      "actual_hardy_denominator_pos",
+      "actual_hardy_field_smooth",
+      "actual_hardy_field_line_jet",
+      "actual_hardy_field_jet_continuous",
+      "actual_hardy_divergence",
+      "actual_hardy_divergence_lower",
+      "actual_hardy_field_square_sum",
+      "actual_compact_cartesian_derivative_integral_zero",
+      "actual_hardy_compact_field_product_integral_zero",
+      "actual_hardy_lambda_pos",
+      "actual_hardy_completed_square_pointwise",
+      "actual_hardy_compact_regularized_squared",
+      "actual_Hilbert_squared_mass_strong",
+      "actual_hardy_regularized_weight_nonneg",
+      "actual_hardy_regularized_weight_bound",
+      "actual_hardy_regularized_weight_measurable",
+      "actual_hardy_regularized_weight_sq",
+      "actual_hardy_regularized_graph_bound",
+      "actual_hardy_graph_unregularized",
+      "actual_hardy_divided_graph_strong",
+      "actual_hardy_divided_shrinking",
+      "actual_hardy_scaled_tube_vanishes",
+      "actual_projected_Hardy_scaled_tube_vanishes"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "priorProvider": {
+    "file": "LiebActualH1FibreContractibility.lean",
+    "gitBlob": "556ae0637a5cf037b63dc65bd15e83b14cb2681c"
+  },
+  "scope": [
+    "Actual original relative radius R^2 exactly equals sum of centered particle-coordinate squares. The centered coordinate sum vanishes and the true physical Cartesian derivative of R² equals 2 times the respective centered coordinate. True regularized centered field Y_i=(x_i−bar_x)_j/(R²+epsilon) and divergence D/(R²+epsilon)−2R²/(R²+epsilon)²≥(D−2)/(R²+epsilon), with D=N*(d+1) for N+1 particles in d+1 dimensions; sum Y_i²≤1/(R²+epsilon). Exact original geometry, no assumed change of coordinates or Jacobian.",
+    "Actual compact C1 physical integration by parts: compact plateau smooth test exactly one on both compact supports proves integral of coordinate derivative zero. Product Y_i times squared Hilbert norm has literal derivative Y'_i‖v‖²+2Y_i⟪v,w_i⟫. Integrate genuine completed square sum with lambda=(D−2)/2 to obtain lambda² times integral ‖v‖²/(R²+epsilon) ≤ sum Cartesian kinetic energies, i.e. original constant 4/(D−2)².",
+    "Pass to arbitrary actual strong physical Cartesian Sobolev graphs via bounded regularized multiplier and continuity of all L² square masses. Remove epsilon by genuine Fatou and full diagonal null, producing MemLp (R⁻¹F) and the exact unregularized inequality. Hardy applied to actual differences of strong graph sequences yields strong divided fields; DCT shrinking-tube kinetic result gives the original scaled projected tube cost tending to zero for D>2 without fermionic oddness. This is the decisive original symmetric Eq(6) bottleneck, physical radius and spin projection fully actual, not a generic assumed Hardy theorem."
+  ],
+  "remaining": [
+    "Symmetric filler, full bosonic canonical lift, topology and fibres remain outside this specific package. The Hardy estimate requires relative dimension D>2; no symmetry or normalization hypothesis is needed. The constant matches the manuscript bound; optimality is not claimed."
+  ],
+  "independentReview": "2026-12-24: independent read-only mathematical and source/evidence inspection of all 16 source/log pins, eight source Git object IDs, 29 distinct standard-axiom checks, exact manuscript and provider pins; author native RC0, not independently recompiled."
+}
