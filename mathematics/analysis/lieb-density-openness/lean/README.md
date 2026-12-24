@@ -338,3 +338,13 @@ Fourteen actual native Lean proof modules, with 29 distinct checked names, reali
 The inputs are the stated compact-C1-approximable supported wavefunction and root graphs, nonnegative roots, exact density law and common signed position-spin permutation. This is not a claim that an arbitrary H1_0 representative is already realized in that interface. It does not treat vanishing slack at the diagonal or prove the full inverse-density lift. A separate independent mathematical and source/receipt review passed; it inspected actual native evidence, not an independent replay.
 
 Replay all previous build orders, then [BUILD-ORDER-ACTUAL-UNREGULARIZED-ALL-SLOT-GRAPH.txt](BUILD-ORDER-ACTUAL-UNREGULARIZED-ALL-SLOT-GRAPH.txt). Native evidence and scope: [native-audit-actual-unregularized-all-slot-graph.json](native-audit-actual-unregularized-all-slot-graph.json).
+
+### Actual slack energy and vanishing-slack diagonal graph (R32)
+
+Nine actual native Lean proof modules with 23 distinct checked names establish the manuscript's literal root-based energy E. It is jointly continuous in the physical root and all Cartesian weak jets, zero exactly for equal a.e. root values. The weighted vector bounds are ||Dtheta||₂ ≤ E and ||Dh||₂ ≤ E/delta, using genuine L² and finite Euclidean Minkowski without dimension loss. No global unweighted derivative bound is claimed.
+
+For off-diagonal input sequences approaching the diagonal, the actual choice delta = min(1/2, sqrt E), radius E^(1/4), together with the R31 graph yields strong physical value and every Cartesian weak jet limit for each binary product U_alpha. The all-theta product tends to the original wave graph, every other word tends to zero. The actual scalar b (not the configuration tube field B) is a supported root graph, with mass ≤ (M+2 sqrt M)E, scaled mass tending to zero and gradient energy tending to zero.
+
+Exact source density and common signed exchange, nonnegative roots, supported compact-C1-approximable physical graphs, and prescribed target mass remain explicit inputs. The full W0/tube/filler assembly and a single joint continuous inverse are not stated in this package. Independent mathematical and source/receipt review passed, inspecting author-native evidence rather than independently replaying it.
+
+Replay earlier build orders including R31, then [BUILD-ORDER-ACTUAL-SLACK-ENERGY-VANISHING-DIAGONAL.txt](BUILD-ORDER-ACTUAL-SLACK-ENERGY-VANISHING-DIAGONAL.txt). Native evidence and scope: [native-audit-actual-slack-energy-vanishing-diagonal.json](native-audit-actual-slack-energy-vanishing-diagonal.json).
