@@ -183,3 +183,17 @@ After replaying preceding packages, run:
 ```sh
 lake env sh -c 'set -e; export LEAN_PATH="$PWD:$LEAN_PATH"; while IFS= read -r f; do lean -j 1 -o "${f%.lean}.olean" "$f" || exit 1; done < BUILD-ORDER-FULL-COMPLEX-MARGINAL-WEAK-H1-STRONG.txt; lean AuditLiebActualR1213.lean'
 ```
+
+## Actual Cartesian Harriman determinant and finite-headed signed filler
+
+This supplement adds 18 native kernel-checked Lean proof sources and 76 distinct named audit statements. The literal original normalized Harriman determinant and its changed-column derivatives are realized on the full Cartesian configuration by genuine particle/coordinate measure splits, exact product and determinant differentiation, compact-C1 orbital approximation, and strong L² convergence. The real and imaginary weak tests are actual physical tests. The literal centered phase gives real determinant values; the structural normalized factor is the manuscript's factor, not an independent unconditional claim of normalization.
+
+The original real finite-headed pure filler is the sign of the product of first-coordinate particle differences times the square root of the sum of real determinant squares. Each physical distinct-particle wall is Lebesgue null and the wall quotient square is genuinely integrable for each actual determinant; the Hilbert norm chain rule and finite chamber gluing produce the physical weak graph with exact L² and bounded gradient energies. Positive-mass components carry explicit real Sobolev compact-C1 approximation and AC projected marginal inputs of the stated masses; zero components may be inserted. This is not yet the countable limit, full original-domain H¹₀/ideal property, or joint inverse lifting of Theorem 1.
+
+[Native audit](native-audit-actual-harriman-finite-signed-filler.json) · [Build order](BUILD-ORDER-ACTUAL-HARRIMAN-FINITE-SIGNED-FILLER.txt)
+
+After replaying the preceding packages, run:
+
+```sh
+lake env sh -c 'set -e; export LEAN_PATH="$PWD:$LEAN_PATH"; while IFS= read -r f; do lean -j 1 -o "${f%.lean}.olean" "$f" || exit 1; done < BUILD-ORDER-ACTUAL-HARRIMAN-FINITE-SIGNED-FILLER.txt; lean AuditLiebActualR1415.lean'
+```
