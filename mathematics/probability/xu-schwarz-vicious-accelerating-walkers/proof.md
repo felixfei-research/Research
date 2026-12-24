@@ -1,6 +1,6 @@
 # Persistence of Vicious Accelerating Walkers: the Xu–Schwarz Bound and Cone Exponents
 
-Felix Dongting Fei · 17 December 2026
+Felix Dongting Fei · 17 December 2026 · revised 24 December 2026
 
 **Abstract.** For $N$ independent Brownian accelerators killed at the first collision, the exact persistence exponent is strictly below $N(N-1)/8$ for every $N\ge3$, proving the conjectured Xu–Schwarz bound. The exponent is of order $N^{3/2}$. We obtain exact survival equivalents in all proper full-dimensional open convex polyhedral cones through the killed kinetic Ornstein–Uhlenbeck semigroup. For a planar wedge the exponent is continuous, strictly decreases with opening, and diverges at order the inverse square root of the opening.
 
@@ -23,7 +23,7 @@ $
 **Theorem 3.**
 In the strict ordering cone $x_1<\cdots<x_N$ of independent Brownian accelerators of common variance, the exact exponent $\theta_N$ is strictly less than $N(N-1)/8$ for all $N\ge3$. For $N=2$ it is $1/4$, and for $N=1$ it is zero. Moreover $cN^{3/2}\le\theta_N\le CN^{3/2}$ for all sufficiently large $N$, with universal positive constants.
 
-Xu and Schwarz [5], Sections II–III and Figures 2–3, proposed continuous decrease in the wedge opening and the pair-count upper bound for accelerating Gaussian walkers. Their exact orthant and half-plane exponents follow from the scalar random-acceleration exponent. We use that scalar theory [3, 2], not a reflection principle for these coupled constraints. The statements do not give the exact exponent for $N\ge3$, leading narrow-wedge or large-$N$ constants, or discrete, unequal-variance, or Lévy analogues.
+Xu and Schwarz [6], Sections II–III and Figures 2–3, proposed continuous decrease in the wedge opening and the pair-count upper bound for accelerating Gaussian walkers. Their exact orthant and half-plane exponents follow from the scalar random-acceleration exponent. We use that scalar theory [3, 2], not a reflection principle for these coupled constraints. The statements do not give the exact exponent for $N\ge3$, leading narrow-wedge or large-$N$ constants, or discrete, unequal-variance, or Lévy analogues.
 
 ## Killed Lamperti semigroup and exact equivalents
 With $t=e^s-1$, set $X_s=e^{-3s/2}A_t$ and $Y_s=e^{-s/2}V_t$. The resulting process satisfies
@@ -33,7 +33,15 @@ dX_s=(Y_s-\tfrac32 X_s)ds,\qquad dY_s=-\tfrac12Y_s ds+dB_s.
  \tag{1}
 $$
 
-The transformed killing constraint is unchanged by dilation. Use the closed position cone to define
+The transformed killing constraint is unchanged by dilation.
+
+The spectral mechanism is related to the general killed-semigroup Lyapunov theory of Guillin, Nectoux and Wu [4], Theorem 2.2 and Section 5. Indeed, with $P=Y-\tfrac32 X$, (1) is the kinetic Langevin process
+$
+ dX=P\,ds,\qquad dP=(-2P-\tfrac34X)\,ds+dB_s
+$
+in a quadratic confining potential. We give a direct verification on the closed polyhedral cone below, including its nonsmooth boundary, and use the resulting principal eigenvalue for the specific cone comparisons and many-walker estimates; the general spectral mechanism is not claimed as new. The specific smooth-domain result of [4], Theorem 6.9, does not directly treat arbitrary polyhedral corners.
+
+Use the closed position cone to define
 $K_s f(z)=\mathbb E_z[f(X_s,Y_s);\ X_u\in C,\ 0<u\le s]$.
 A boundary start is dead if some active face has nonpositive inward velocity. Negative inward velocity exits immediately; zero inward velocity is regular for exit: the event of a positive time interval without leaving the scalar positive half-line, starting at zero position and velocity, is a germ event, and by symmetry and the nondegenerate one-time marginal cannot have probability one. The initial comparison with small strictly positive scalar starts uses the same order coupling and this immediate exit. Inward velocity at every active face makes a boundary start live. We use the Banach space of continuous functions on the closed position cone times velocity space with $f/w$ vanishing at infinity, for an exponential Gaussian weight $w$.
 
@@ -106,7 +114,7 @@ $
  F(u)&=\tfrac32u^{-2}+O(|u|^{-5}) &&(u\to-\infty).
  \end{aligned}
 $
-In both tails $F''=9u^{-4}+O(|u|^{-7})>0$. Differentiating these asymptotics is justified by the corresponding positive-argument expansions for the successive $U$ derivatives, or by $U_z(a,b,z)=-aU(a+1,b+1,z)$ [4].
+In both tails $F''=9u^{-4}+O(|u|^{-7})>0$. Differentiating these asymptotics is justified by the corresponding positive-argument expansions for the successive $U$ derivatives, or by $U_z(a,b,z)=-aU(a+1,b+1,z)$ [5].
 
 Direct differentiation of the scalar equation yields
 
@@ -154,5 +162,6 @@ Apply the stopped Itô identity to $e^{ps}G(X_s,Y_s)$, localizing inside positiv
 1. [Bulinskaya, On the mean number of crossings of a level by a stationary Gaussian process](https://doi.org/10.1137/1106059).
 2. [Denisov and Wachtel, Exit times for integrated random walks](https://doi.org/10.1214/13-AIHP577).
 3. [Groeneboom, Jongbloed and Wellner, Integrated Brownian motion, conditioned to be positive](https://doi.org/10.1214/aop/1022677447).
-4. NIST Digital Library of Mathematical Functions, [§13.7](https://dlmf.nist.gov/13.7) and [§13.3](https://dlmf.nist.gov/13.3).
-5. [Xu and Schwarz, Vicious accelerating walkers](https://arxiv.org/abs/1108.2490v2), [published DOI](https://doi.org/10.1209/0295-5075/96/50009).
+4. [Guillin, Nectoux and Wu, Quasi-stationary distribution for strongly Feller Markov processes by Lyapunov functions and applications to hypoelliptic Hamiltonian systems](https://doi.org/10.4171/JEMS/1418), J. Eur. Math. Soc. 26 (2024), 3047–3090.
+5. NIST Digital Library of Mathematical Functions, [§13.7](https://dlmf.nist.gov/13.7) and [§13.3](https://dlmf.nist.gov/13.3).
+6. [Xu and Schwarz, Vicious accelerating walkers](https://arxiv.org/abs/1108.2490v2), [published DOI](https://doi.org/10.1209/0295-5075/96/50009).
