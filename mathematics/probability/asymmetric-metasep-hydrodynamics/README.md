@@ -32,3 +32,5 @@ The JavaScript has no dependencies and uses exact BigInt arithmetic modulo the c
 ```
 
 These count configurations, exact identities, and allowed seam moves, respectively. The check does not replace the analytic proof or extrapolate to larger rings.
+
+[Lean formalization](lean/) — scoped proof verification and replay.

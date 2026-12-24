@@ -1,0 +1,101 @@
+{
+  "status": "Lean kernel verification passed for this scoped supplement.",
+  "paper": {
+    "filename": "metasep.tex",
+    "gitBlob": "c036c89bd59b2071ef1487e6fb0b28ce33bde41f",
+    "sha256": "1775abc03cfad43466ba10e8fefc4d80f71e382bdea2db1583da34a30f065a96"
+  },
+  "lean": {
+    "version": "4.24.0",
+    "commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b"
+  },
+  "mathlib": {
+    "commit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7"
+  },
+  "verifiedModules": 3,
+  "namedAudits": 6,
+  "moduleOrder": [
+    "MetaSEPActualPhaseInterpolation",
+    "MetaSEPActualSineWeights",
+    "MetaSEPActualCanonicalDirectionalGenerator"
+  ],
+  "modules": [
+    {
+      "file": "MetaSEPActualCanonicalDirectionalGenerator.lean",
+      "sha256": "a7f7926c03262b1800900e9f1c33eb1cdbc4f4f96854589d963a46cc6f478dfa",
+      "bytes": 22557,
+      "namedAudits": [
+        {
+          "name": "AsymmetricMETASEP.exact_node_ratio_polynomial",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "AsymmetricMETASEP.actual_right_seam_weight",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "AsymmetricMETASEP.actual_left_seam_weight",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "AsymmetricMETASEP.actual_target_collision_rejected",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "AsymmetricMETASEP.allowed_canonical_sites_strict",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "AsymmetricMETASEP.original_det_at_ring_scale",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "MetaSEPActualPhaseInterpolation.lean",
+      "sha256": "a9a603671252f8029ded43a3ee3722b3560770049e35998cc05615ecbc1a96ea",
+      "bytes": 10422,
+      "namedAudits": []
+    },
+    {
+      "file": "MetaSEPActualSineWeights.lean",
+      "sha256": "2f6e2dc70b0cd56b143de7777872ab7769840ff4375735fb95e022ff17e4be30",
+      "bytes": 14433,
+      "namedAudits": []
+    }
+  ],
+  "verifiedScope": "Verifies the finite polynomial identity at the actual lattice phases, the physical sine-product weight and its single-particle update, both directed seam transformations with the exact complex multiplier, zero contributions of blocked target collisions and sorted admissible canonical sites. The final identity is the actual finite ring generator for both directions in the manuscript.",
+  "externalInputsAndLimitations": "The constant total-rate clock, martingale and limiting hydrodynamic PDE, analytic boundary and no-centering results remain external.",
+  "replay": [
+    "lake env lean -o MetaSEPActualPhaseInterpolation.olean MetaSEPActualPhaseInterpolation.lean",
+    "lake env lean -o MetaSEPActualSineWeights.olean MetaSEPActualSineWeights.lean",
+    "lake env lean -o MetaSEPActualCanonicalDirectionalGenerator.olean MetaSEPActualCanonicalDirectionalGenerator.lean"
+  ],
+  "allSourceExitCodesZero": true,
+  "containsSorryAx": false,
+  "standardAxiomsOnly": true
+}

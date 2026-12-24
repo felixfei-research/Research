@@ -9,3 +9,5 @@ The two ray observables and the order of their standard deviations were posed by
 - [Paper (PDF)](idla-planar-positive-axis.pdf)
 - [LaTeX source](idla-planar-positive-axis.tex)
 - [BibTeX citation](citation.bib)
+
+[Lean formalization](lean/) — scoped proof verification and replay.

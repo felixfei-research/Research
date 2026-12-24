@@ -1,0 +1,119 @@
+{
+  "status": "Lean kernel verification passed for this scoped supplement.",
+  "paper": {
+    "filename": "manuscript.tex",
+    "gitBlob": "6008bd30b11b0a8b52a0b8c6998d87b247507aa6",
+    "sha256": "6c061f40c3319372c244eb66553839f5c836b893b614c8cdba29ce21edf7d4f9"
+  },
+  "lean": {
+    "version": "4.24.0",
+    "commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b"
+  },
+  "mathlib": {
+    "commit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7"
+  },
+  "verifiedModules": 3,
+  "namedAudits": 8,
+  "moduleOrder": [
+    "BrownianReciprocalRigidity",
+    "BrownianActualMoments",
+    "BrownianLaplaceCollapse"
+  ],
+  "modules": [
+    {
+      "file": "BrownianActualMoments.lean",
+      "sha256": "ff84807c8528874659991c467b12a4f61795f14fbef368db10612c6c9269a16d",
+      "bytes": 3006,
+      "namedAudits": [
+        {
+          "name": "BrownianCoagulation.mixed_product_ratio",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "BrownianCoagulation.actual_mixed_slope_bounds",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "BrownianCoagulation.actual_reciprocal_ode",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "BrownianLaplaceCollapse.lean",
+      "sha256": "53221557943998acb2c767001f299e6f01fa82b49790c30480694855b6fadd5c",
+      "bytes": 7009,
+      "namedAudits": [
+        {
+          "name": "BrownianCoagulation.actual_reciprocal_slope_collapse",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "BrownianCoagulation.actual_reciprocal_zero_intercept",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "BrownianCoagulation.actual_brownian_laplace_rigidity",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "BrownianReciprocalRigidity.lean",
+      "sha256": "25ee8adda7155ff24da505da295c4263a1ba927424ab72efd85345010c323db5",
+      "bytes": 3193,
+      "namedAudits": [
+        {
+          "name": "BrownianCoagulation.actual_ratio_rigidity",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "BrownianCoagulation.actual_reciprocal_envelope",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    }
+  ],
+  "verifiedScope": "At the physical Brownian exponent α=1/3, the exact normalized mixed fractional moment products give both reciprocal slope inequalities and the strict slope-ratio contradiction. The proof uses the infimum and supremum of the entire positive derivative range, the actual derivative mean-value envelope, and the linear lower Laplace bound to eliminate the intercept. Given the stated moment envelopes, derivative bounds and Laplace equation, it proves the actual transform L(s)=a/((1+c₊c₋)s) for every positive s.",
+  "externalInputsAndLimitations": "The underlying profile extraction and positive convolution equation, analytic moment representations and Beta integral bounds, evaluation of the particular Gamma product, Laplace uniqueness and the full vague and Cesàro convergence remain external.",
+  "replay": [
+    "lake env lean -o BrownianReciprocalRigidity.olean BrownianReciprocalRigidity.lean",
+    "lake env lean -o BrownianActualMoments.olean BrownianActualMoments.lean",
+    "lake env lean -o BrownianLaplaceCollapse.olean BrownianLaplaceCollapse.lean"
+  ],
+  "allSourceExitCodesZero": true,
+  "containsSorryAx": false,
+  "standardAxiomsOnly": true
+}

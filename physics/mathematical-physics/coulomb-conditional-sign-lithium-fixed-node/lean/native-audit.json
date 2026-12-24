@@ -1,0 +1,142 @@
+{
+  "status": "Lean kernel verification passed for this scoped supplement.",
+  "paper": {
+    "filename": "coulomb-conditional-sign-lithium-fixed-node.tex",
+    "gitBlob": "fa5a1cc564e12829aa9b44ac1927fe79880ee5d5",
+    "sha256": "5896192f22f8149e17683b8be4f3356babfe0f11526c7fa42e207f8803acb1ee"
+  },
+  "lean": {
+    "version": "4.24.0",
+    "commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b"
+  },
+  "mathlib": {
+    "commit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7"
+  },
+  "verifiedModules": 2,
+  "namedAudits": 12,
+  "moduleOrder": [
+    "LithiumActualCusp",
+    "LithiumActualGap"
+  ],
+  "modules": [
+    {
+      "file": "LithiumActualCusp.lean",
+      "sha256": "f2d13406c7ec2bb9b15c786331fa2d73ce1ee09503d0be0cf985845b589486df",
+      "bytes": 6031,
+      "namedAudits": [
+        {
+          "name": "LithiumCoulomb.wall_cusp_forces_b_zero",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "LithiumCoulomb.wall_cusp_forces_a_zero",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "LithiumCoulomb.wall_actual_quadratic",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "LithiumCoulomb.hopf_wall_derivative",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "LithiumCoulomb.actual_hopf_cusp_contradiction",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "LithiumActualGap.lean",
+      "sha256": "49230ab642ffc94349856f74fb0a58bd48d1eaa7cb3c1bd30cb6d70e773346bf",
+      "bytes": 6226,
+      "namedAudits": [
+        {
+          "name": "LithiumCoulomb.ground_sphere_compact",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "LithiumCoulomb.compact_ground_cone_separation",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "LithiumCoulomb.actual_ground_projection_bound",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "LithiumCoulomb.actual_uniform_ground_energy_gap",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "LithiumCoulomb.lithium_wall_swap",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "LithiumCoulomb.signed_modulus_swap",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "LithiumCoulomb.signed_modulus_one_signed",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    }
+  ],
+  "verifiedScope": "Verifies the actual one-sided cusp cancellation and quadratic vanishing, the positive derivative of the exponential Hopf comparison along the inward normal and the resulting contradiction with quadratic vanishing given the comparison inequality. It also verifies the compact finite-dimensional ground sphere, strict separation from a closed positively homogeneous cone disjoint from it, the actual orthogonal projection estimate d²/(1+d²), and the consequent strict energy penalty under the stated spectral lower bound. The equal-radius signed-modulus orientation swaps sign and is one-signed in the tag fibre.",
+  "externalInputsAndLimitations": "The physical Coulomb analytic decomposition and weak differential cusp identity, stratification and wall finding, weighted Hopf comparison, physical L² phase-cone closure/disjointness, realification and spectral isolation, H¹ gluing, energy preservation and Dirichlet extension remain external. This does not constitute the full Coulomb sign theorem or lithium fixed-node energy result.",
+  "replay": [
+    "lake env lean -o LithiumActualCusp.olean LithiumActualCusp.lean",
+    "lake env lean -o LithiumActualGap.olean LithiumActualGap.lean"
+  ],
+  "allSourceExitCodesZero": true,
+  "containsSorryAx": false,
+  "standardAxiomsOnly": true
+}

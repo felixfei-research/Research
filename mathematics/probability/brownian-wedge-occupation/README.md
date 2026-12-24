@@ -9,3 +9,5 @@ For planar Brownian motion started at the vertex of a fixed wedge, this manuscri
 ## Citation
 
 Felix Dongting Fei. “Sharp tail asymptotics and the conditional path law for Brownian wedge occupation.” Research manuscript, 2026-12-19. [Public record](https://github.com/felixfei-research/Research/tree/main/mathematics/probability/brownian-wedge-occupation).
+
+[Lean formalization](lean/) — scoped proof verification and replay.

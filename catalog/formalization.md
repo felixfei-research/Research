@@ -4,7 +4,7 @@
 
 [Research home](../README.md) · [Full research index](index.md)
 
-97 projects with 306 Lean or formalization directories.
+102 projects with 311 Lean or formalization directories.
 
 This is an inventory of available materials, not a count of fully formalized papers. See each project and package README for its scope and replay instructions.
 
@@ -62,12 +62,18 @@ This is an inventory of available materials, not a count of fully formalized pap
   - [lean](../mathematics/probability/one-dimensional-long-jump-tagged-exclusion/lean/) · [lean-stationary-alpha-two](../mathematics/probability/one-dimensional-long-jump-tagged-exclusion/lean-stationary-alpha-two/) · [lean-stationary-stable-compensator](../mathematics/probability/one-dimensional-long-jump-tagged-exclusion/lean-stationary-stable-compensator/)
 - <a name="mathematics--probability--brownian-span-gaps"></a>[Brownian span set: boundary dimension 1/2 and ranked-gap exponent −2](../mathematics/probability/brownian-span-gaps/)
   - [lean](../mathematics/probability/brownian-span-gaps/lean/) · [lean-all-window-localization](../mathematics/probability/brownian-span-gaps/lean-all-window-localization/) · [lean-global-upper-exponents](../mathematics/probability/brownian-span-gaps/lean-global-upper-exponents/) · [lean-local-lower-exponents](../mathematics/probability/brownian-span-gaps/lean-local-lower-exponents/) · [lean-partii-all-windows-and-ranks](../mathematics/probability/brownian-span-gaps/lean-partii-all-windows-and-ranks/) · [lean-ranked-length-tauberian](../mathematics/probability/brownian-span-gaps/lean-ranked-length-tauberian/)
+- <a name="mathematics--probability--brownian-wedge-occupation"></a>[Exact tail constants and conditioned paths for Brownian wedge occupation](../mathematics/probability/brownian-wedge-occupation/)
+  - [lean](../mathematics/probability/brownian-wedge-occupation/lean/)
 - <a name="mathematics--probability--integrated-fbm-strict-persistence"></a>[Strict persistence asymmetry of integrated fractional Brownian motion](../mathematics/probability/integrated-fbm-strict-persistence/)
   - [lean](../mathematics/probability/integrated-fbm-strict-persistence/lean/)
 - <a name="mathematics--probability--critical-fbm-exact-hausdorff-gauge"></a>[Exact Hausdorff measure of critical fractional Brownian ranges](../mathematics/probability/critical-fbm-exact-hausdorff-gauge/)
   - [lean](../mathematics/probability/critical-fbm-exact-hausdorff-gauge/lean/)
 - <a name="mathematics--probability--klinger-pushy-bethe"></a>[Exact escape and finite-range laws for pushing walks on the Bethe lattice](../mathematics/probability/klinger-pushy-bethe/)
   - [lean](../mathematics/probability/klinger-pushy-bethe/lean/)
+- <a name="mathematics--probability--asymmetric-metasep-hydrodynamics"></a>[Finite-density hydrodynamics of asymmetric maximal-entropy exclusion](../mathematics/probability/asymmetric-metasep-hydrodynamics/)
+  - [lean](../mathematics/probability/asymmetric-metasep-hydrodynamics/lean/)
+- <a name="mathematics--probability--idla-planar-positive-axis"></a>[Joint Gaussian fluctuations on the positive axis of planar internal DLA](../mathematics/probability/idla-planar-positive-axis/)
+  - [lean](../mathematics/probability/idla-planar-positive-axis/lean/)
 - <a name="mathematics--probability--one-dimensional-finite-range-tagged-exclusion"></a>[Diffusive limit of an ordinary tagged particle in one-dimensional finite-range asymmetric exclusion](../mathematics/probability/one-dimensional-finite-range-tagged-exclusion/)
   - [lean](../mathematics/probability/one-dimensional-finite-range-tagged-exclusion/lean/)
 - <a name="mathematics--approximation-and-potential-theory--baran-jordan-classification"></a>[Classification of Riemannian Baran metrics by Euclidean Jordan state spaces](../mathematics/approximation-and-potential-theory/baran-jordan-classification/)
@@ -189,6 +195,8 @@ This is an inventory of available materials, not a count of fully formalized pap
   - [lean-fixed-state-whole-space-pure-lift](../physics/mathematical-physics/spinless-fermionic-density-lifting/lean-fixed-state-whole-space-pure-lift/) · [lean-localized-reservoir](../physics/mathematical-physics/spinless-fermionic-density-lifting/lean-localized-reservoir/) · [lean-pure-whole-space-coulomb-continuity](../physics/mathematical-physics/spinless-fermionic-density-lifting/lean-pure-whole-space-coulomb-continuity/) · [lean-pure-whole-space-liminf](../physics/mathematical-physics/spinless-fermionic-density-lifting/lean-pure-whole-space-liminf/)
 - <a name="physics--mathematical-physics--periodic-lennard-jones-stacking"></a>[No mixed periodic stack near the Lennard–Jones HCP–FCC transition](../physics/mathematical-physics/periodic-lennard-jones-stacking/)
   - [lean](../physics/mathematical-physics/periodic-lennard-jones-stacking/lean/)
+- <a name="physics--mathematical-physics--smoluchowski-brownian-tail-rigidity"></a>[Rigidity of exponential-tail limits for Brownian coagulation](../physics/mathematical-physics/smoluchowski-brownian-tail-rigidity/)
+  - [lean](../physics/mathematical-physics/smoluchowski-brownian-tail-rigidity/lean/)
 - <a name="physics--mathematical-physics--baur-magnetic-dirichlet-annulus-counterexample"></a>[Annular counterexamples to Baur’s magnetic Dirichlet eigenvalue conjecture](../physics/mathematical-physics/baur-magnetic-dirichlet-annulus-counterexample/)
   - [lean](../physics/mathematical-physics/baur-magnetic-dirichlet-annulus-counterexample/lean/)
 - <a name="physics--mathematical-physics--ssh-spinless-quantum-bond-peierls"></a>[Bond dimerization at positive phonon frequency in the spinless SSH chain](../physics/mathematical-physics/ssh-spinless-quantum-bond-peierls/)
@@ -201,6 +209,8 @@ This is an inventory of available materials, not a count of fully formalized pap
   - [lean-shifted-fibre-tangent](../physics/mathematical-physics/froehlich-polaron-minimal-mass-shell-edge/lean-shifted-fibre-tangent/) · [lean-threshold-shell](../physics/mathematical-physics/froehlich-polaron-minimal-mass-shell-edge/lean-threshold-shell/)
 - <a name="physics--mathematical-physics--bose-gas-zero-restricted-spectral-critical-velocity"></a>[Zero restricted spectral Landau critical velocity for homogeneous Bose gases](../physics/mathematical-physics/bose-gas-zero-restricted-spectral-critical-velocity/)
   - [lean](../physics/mathematical-physics/bose-gas-zero-restricted-spectral-critical-velocity/lean/)
+- <a name="physics--mathematical-physics--coulomb-conditional-sign-lithium-fixed-node"></a>[Strict lithium fixed-node energy penalty for the Hartree–Fock wall](../physics/mathematical-physics/coulomb-conditional-sign-lithium-fixed-node/)
+  - [lean](../physics/mathematical-physics/coulomb-conditional-sign-lithium-fixed-node/lean/)
 - <a name="physics--mathematical-physics--pointwise-strong-scott-coulomb-core"></a>[Pointwise strong Scott asymptotics for growing Coulomb cores](../physics/mathematical-physics/pointwise-strong-scott-coulomb-core/)
   - [lean](../physics/mathematical-physics/pointwise-strong-scott-coulomb-core/lean/)
 
