@@ -25,10 +25,6 @@ The conjectured formula assigns equal exponents to each complementary pair. The 
 
 A uniform time dilation in [Molchan’s Lamperti spectrum](https://arxiv.org/abs/2509.10265v12) makes the spectral comparison strict. The persistence comparison of [Feldheim, Feldheim and Mukherjee](https://doi.org/10.1002/cpa.22255) then yields strict monotonicity in the integration order $\alpha>1-H$ for fixed $H$. The appendix gives a separate time-domain proof for $H=1/4$ and $3/4$.
 
-![Difference between the normalized Lamperti covariances at H = 3/4 and H = 1/4 over lags from −10 to 10.](covariance.svg)
-
-*Appendix A.* For the normalized Lamperti transform of $I_H$, the covariance difference $r_{3/4}(\tau)-r_{1/4}(\tau)$ is positive for every nonzero lag. The figure plots the explicit covariance formula in the appendix.
-
 ## Citation
 
 Felix Dongting Fei. “Strict persistence comparisons for integrated fractional Brownian motion.” Research manuscript, publicly released 2026-12-20 UTC.
