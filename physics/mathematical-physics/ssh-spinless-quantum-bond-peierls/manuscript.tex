@@ -12,17 +12,17 @@
 \newcommand{\PP}{\mathbb P}
 \title[Finite-frequency bond order in the spinless SSH chain]{Bond dimerization at positive phonon frequency in the spinless Su--Schrieffer--Heeger chain}
 \author{Felix Dongting Fei}
-\date{20 December 2026 (manuscript date)}
+\date{20 December 2026 (manuscript date); revised 24 December 2026}
 \keywords{Su--Schrieffer--Heeger model, Peierls dimerization, quantum phonons, reflection positivity}
 \begin{document}
 \begin{abstract}
-We prove electronic bond dimerization at positive phonon frequency in the one-dimensional spinless Su--Schrieffer--Heeger model with independent optical bond phonons. At an explicit positive hopping and every fixed mass \(M\ge 2^{96}\), the canonical half-filled chain has two infinite-volume ground states with opposite staggered bond kinetic expectations. The proof obtains spatial reflection positivity after integrating the signs of the bond coordinates on the two reflection seams. A space-time contour bound then gives order in the magnitudes, and a ground-state commutator transfers signed coordinate order to electronic bond order. The zero-temperature limit is taken before the thermodynamic limit, with no infinite-mass limit.
+We prove electronic bond dimerization at positive phonon frequency in the one-dimensional spinless Su--Schrieffer--Heeger model with independent optical bond phonons. For spring constant and displacement coupling both equal to one, hopping \(t=1/104857600\), and each fixed finite mass \(M\ge 2^{96}\), the canonical half-filled chain has two infinite-volume ground states (on the number-preserving local commutator core, along a common subsequence) with opposite staggered electronic bond expectations. The proof obtains spatial reflection positivity after integrating the signs of the bond coordinates on the two reflection seams. A space-time contour bound then gives order in the magnitudes, and a ground-state commutator transfers signed coordinate order to electronic bond order. The zero-temperature limit is taken before the thermodynamic limit along rings \(L=2\bmod 4\), with no infinite-mass limit.
 \end{abstract}
 \maketitle
 
 \section{The model and result}\label{sec:model}
 
-We use the spinless bond-phonon Hamiltonian of Weber, Parisen Toldin and Hohenadler \cite[Eq.~(1)]{WPH}, who obtained numerical evidence for bond order at finite frequency. The static dimerization theorem of Kennedy and Lieb \cite{KL} assumes infinitely massive nuclei. We prove order in an explicit regime of the quantum model, as in the existence formulation of the bond-phonon problem \cite[Problem~047]{Catalogue}.
+We use the spinless bond-phonon Hamiltonian of Weber, Parisen Toldin and Hohenadler \cite[Eq.~(1)]{WPH}, who obtained numerical evidence for bond order at finite frequency. Earlier renormalization-group and numerical results \cite{FH}, and quantum Monte Carlo studies \cite{WAH}, also address quantum fluctuations and the Peierls regime. The static dimerization theorem of Kennedy and Lieb \cite{KL} assumes infinitely massive nuclei; the static two-bond energy inequality used below is due to Lieb and Nachtergaele \cite[Lemma~10, Eq.~(4.1)]{LN}. The nonlinear coupling and coherent-state treatment in \cite{MR} concern a different model/reduction. Here we establish a rigorous affirmative existence result for the stated finite-frequency spinless optical-bond model in Problem~047 \cite{Catalogue}, by reflection of the magnitude paths and transfer to spontaneous electronic order. We do not obtain an acoustic-phonon or spinful theorem, a phase boundary, a spectral gap, or a positive-temperature result.
 
 In units with spring constant \(K=1\) and displacement coupling \(g=1\), set \(x_j=t-Q_j\), where \(Q_j\) is the displacement on bond \(j\) from site \(j\) to \(j+1\). On the ring of length \(L=4k+2\ge6\), restrict to particle number \(N=L/2\). The Hamiltonian and the electronic bond observable are
 \begin{equation}\label{eq:model}
@@ -157,7 +157,11 @@ The canonical projection is important: each half has \(L/2\) sites, and \(\theta
 \]
 This identity does not require the individual half-words to preserve charge; charge-changing blocks have zero diagonal trace. Each paired crossing term preserves total charge. Multiplying the left and right words by the reflected-conjugate tests, the contribution after the two interior integrations is a nonnegative sum of squares for each seam word at fixed seam radii. Integration over their shared radii preserves that inequality.
 
-The expansions and inner Trotter limit are absolutely dominated by \(\dim\mathcal H_N\exp(\beta\sum_j\sup_s|x_j(s)|)\) at fixed volume and time. Passing the outer mesh limit gives \(\mu(F\,\theta F)\ge0\), where on radius functions \(\theta F\) means reflected complex conjugation. Density and positivity extend this from cylinder tests to bounded measurable half-space tests, including tests of the shared boundary radii. Any opposite pair of seam bonds is allowed since the odd-\(N\) hopping has no twist.
+For the full separated seam-word expansion, fix the mesh and the oscillator paths. Each of the two raising/lowering product matrices at a seam has operator norm at most one on the full electronic spin space; each interior bond matrix also has norm at most one. Expand each exponential in its power series before taking the trace. Taking absolute values before combining seam words, the exponential series for an interior step of duration \(h\) contributes at most \(e^{h|x_j|}\), while at a seam the series of the two summands contributes at most \(e^{2h|x_b|}\). The same bounds multiply over the inner Trotter substeps. Since \(|\Tr_N W|\le\dim\mathcal H_N\|W\|\) and the two half-tests are bounded, their product times
+\[
+ \dim\mathcal H_N\exp\!\left(2\beta\sum_j\sup_s|x_j(s)|\right)
+\]
+is a common absolute majorant, even after sign averaging. This is integrable for the fixed-volume harmonic bridge loops, by their Gaussian supremum tail. Thus absolute summation, interior and seam integrations, and the inner Trotter limit commute by domination. Passing the outer mesh limit gives \(\mu(F\,\theta F)\ge0\), where on radius functions \(\theta F\) means reflected complex conjugation. Density and positivity extend this from cylinder tests to bounded measurable half-space tests, including tests of the shared boundary radii. Any opposite pair of seam bonds is allowed since the odd-\(N\) hopping has no twist.
 
 \subsection{Time reflection}
 Cut the time circle at opposite times, including both endpoints in both half-circle tests. Condition on the \emph{signed} oscillator positions at the two endpoints. The two half-circle harmonic bridges are independent, and reversing one gives the same harmonic bridge weight and takes the electronic propagator to its adjoint, since the instantaneous Hamiltonian matrices are self-adjoint. The conditional electronic trace with \(F\,\theta F\) is accordingly the canonical Hilbert--Schmidt norm squared of the averaged half-propagator with the test inserted. This proves time reflection positivity for radius tests, with the same extension to bounded measurable tests as in space. The full radius measure is invariant under translations in time by cyclicity and under lattice translations by the untwisted spin representation.
@@ -343,7 +347,7 @@ Since \(G\psi_L=iE F_L\psi_L\), these are the third and first spectral moments o
 
 The \(\phi_L^\pm\) have uniformly bounded local oscillator kinetic and coordinate second moments, by their two-site translation symmetry, \(O(L)\) total energy, and the coercive lower bound. Compact resolvent on each finite set of oscillators makes the local density matrices tight and precompact in trace norm; the electronic local matrices are finite dimensional. Use a common diagonal subsequence for the two states.
 
-For the local commutator condition, use particle-number-preserving local tests \(A\) with smooth finite-Hermite-rank oscillator matrix operations and the identity. These preserve the canonical sector and form a local energy core. For large rings,
+For the local commutator condition, use particle-number-preserving local tests \(A\) with smooth finite-Hermite-rank oscillator matrix operations and the identity. These preserve the canonical sector and form the local energy core used in the statement. For the oscillator factors, finite Hermite sums are dense in the graph norm of the shifted oscillator \(-\partial_x^2+x^2+1\), hence also in its form norm controlling \(P\) and \(x\). On finitely many local oscillators the tensor Hermite cutoffs converge in the corresponding sum-oscillator form norm; the bounded electronic operations commute with these cutoffs and the identity is included separately. Finite-rank matrix operations on the cutoff ranges thus give the stated smooth local tests without choosing any extension of the ground-state inequality to arbitrary unbounded observables. For large rings,
 \[
  \langle\phi_L^\pm,A^\dagger[H_L,A]\phi_L^\pm\rangle
  =\langle A\phi_L^\pm,E A\phi_L^\pm\rangle
@@ -354,7 +358,7 @@ The first term is nonnegative. The absolute value of the second is bounded by
 The local commutator expectations converge along the subsequence. Finite-rank oscillator pieces and their commutators are bounded. Decompose local oscillator operations into their finite-rank and identity parts; remaining unbounded terms are at most linear positions multiplied by bounded coefficients commuting with those positions. Truncation of these positions uses the uniform second-moment bounds. The limiting commutator expectations are therefore nonnegative, giving the stated canonical ground states. Their mean density per two sites is \(1/2\) because each finite state is canonical and two-site invariant. The opposite bond expectations persist because the finite-state \(B_\pi\) expectation is exactly half the expectation of the local difference \(B_{2j}-B_{2j+1}\).
 \end{proof}
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{12}
 
 \bibitem{WPH}
 M.~Weber, F.~Parisen Toldin, and M.~Hohenadler,
@@ -362,6 +366,25 @@ M.~Weber, F.~Parisen Toldin, and M.~Hohenadler,
 Phys. Rev. Research \textbf{2} (2020), 023013.
 \href{https://doi.org/10.1103/PhysRevResearch.2.023013}{doi:10.1103/PhysRevResearch.2.023013};
 \href{https://arxiv.org/abs/1905.05218v2}{arXiv:1905.05218v2}.
+
+\bibitem{FH}
+E.~Fradkin and J.~E.~Hirsch,
+\emph{Phase diagram of one-dimensional electron-phonon systems. I. The Su-Schrieffer-Heeger model},
+Phys. Rev. B \textbf{27} (1983), 1680--1697.
+\href{https://doi.org/10.1103/PhysRevB.27.1680}{DOI}.
+
+\bibitem{WAH}
+M.~Weber, F.~F.~Assaad, and M.~Hohenadler,
+\emph{Excitation spectra and correlation functions of quantum Su-Schrieffer-Heeger models},
+Phys. Rev. B \textbf{91} (2015), 245147.
+\href{https://doi.org/10.1103/PhysRevB.91.245147}{DOI};
+\href{https://arxiv.org/abs/1504.05207v2}{arXiv:1504.05207v2}.
+
+\bibitem{MR}
+C.~Marletto and M.~Rasetti,
+\emph{Peierls distortion and quantum solitons},
+Phys. Rev. Lett. \textbf{109} (2012), 126405.
+\href{https://doi.org/10.1103/PhysRevLett.109.126405}{DOI}.
 
 \bibitem{KL}
 T.~Kennedy and E.~H.~Lieb,
