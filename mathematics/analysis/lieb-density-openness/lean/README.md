@@ -242,3 +242,13 @@ After replaying preceding packages, run:
 ```sh
 lake env sh -c 'set -e; export LEAN_PATH="$PWD:$LEAN_PATH"; while IFS= read -r f; do lean -j 1 -o "${f%.lean}.olean" "$f" || exit 1; done < BUILD-ORDER-SMOOTH-DIRICHLET-FINITE-SPIN-TUBE.txt; lean AuditLiebActualR19202122.lean'
 ```
+
+### Constructed residual and physical shrinking endpoint
+
+Construct the actual residual root A from the removed spin field and old supported root W0: physical head/tail Fubini and Cartesian fibre jets, singleton particle equivalence, Hilbert norm graph, sqrt(N+1) normalization, two-root norm, exact residual density identity a.e., mass and kinetic bound. The same canonical filler at fixed positive radius gives the exact normalized sewn smooth Dirichlet graph.
+
+For at least two particles the physical zero-radius set has measure zero. With the actual shrinking tube cutoff, the removed and deficit fields have value costs at most the projected tube mass M; Cartesian jet costs are bounded by twice the localized projected jet cost plus twice the squared C/ell multiplier cost. Strong graph convergence and the null wall imply unscaled tube costs vanish. If separately M/ell²→0 and the old residual mass and gradient have the stated smallness, the actual constructed root and same canonical filler give exact target density, normalization and strong convergence of values and every Cartesian jet.
+
+The strong endpoint remains conditional on the old supported residual root W0, its exact old density identity and scaled mass and gradient smallness, normalized target mass, unit filler vector, and scaled projected tube mass M/ell²→0. The latter is not supplied by unscaled dominated convergence. The physical mean-zero fermionic tube Poincare estimate (5) or bosonic Hardy (6), weighted Lemma 4 and full inverse lifting continuity remain external. Retained exchange symmetry is not inferred merely from the spin graph. The constructed scalar residual root realizes the Hilbert norm a.e.; no pointwise nonnegativity of an arbitrary representative is asserted. For the closed tube R≤2ell, an open-radius estimate at twice ell accommodates the boundary with a fixed factor. Original manuscript particle count is reindexed as N+1.
+
+Twelve new proof modules, 47 distinct named declarations; native Lean 4.24.0 with pinned Mathlib, standard axioms only. Replay the previous providers, then [`BUILD-ORDER-CONSTRUCTED-RESIDUAL-SHRINKING-ENDPOINT.txt`](BUILD-ORDER-CONSTRUCTED-RESIDUAL-SHRINKING-ENDPOINT.txt)`; exact audit pins and declarations: [`native-audit-constructed-residual-shrinking-endpoint.json`](native-audit-constructed-residual-shrinking-endpoint.json). The review independently checked the mathematical scope and archived native evidence; it did not rerun Lean.
