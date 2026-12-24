@@ -1,0 +1,149 @@
+{
+  "status": "Lean kernel verification passed for all four additional exact proof sources and the combined endpoint audit.",
+  "paper": {
+    "gitBlob": "815a71183d2a3c8128ee3cc61c44d69e4aa12b36",
+    "sha256": "7d59bee75337b0e75449dd2ad840eeafd6bc840adecdff32dfafbbe2bdeba855"
+  },
+  "lean": {
+    "version": "4.24.0",
+    "commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b"
+  },
+  "mathlib": {
+    "commit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7"
+  },
+  "priorVerification": "native-audit-literal-endpoints.json",
+  "proofModules": [
+    {
+      "file": "CriticalRange/LiteralCriticalOccupationCollision.lean",
+      "pin": [
+        7608,
+        "fc83689b4e5fb1d9a1f028b67fed080f9b4469ed86a8c46d73801003dcf1c168"
+      ],
+      "namedAudits": [
+        {
+          "declaration": "CriticalRange.literal_isotropic_critical_fbm_complete_occupation_identity",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalRange.literal_isotropic_critical_fbm_multiple_preimage_null",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "nativeReturnCode": 0
+    },
+    {
+      "file": "CriticalRange/LiteralCriticalOccupationUniversal.lean",
+      "pin": [
+        13053,
+        "09b3afcb4a2b59fe3992a14c53ef550e5c43d4c447c0bd91b8ebdd70139007e6"
+      ],
+      "namedAudits": [
+        {
+          "declaration": "CriticalRange.literal_fbm_two_models_finite_spatial_law",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalRange.literal_fbm_two_models_compact_mass_law",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalRange.literal_fbm_identity_multipliers_unique_across_models",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalRange.literal_critical_fbm_universal_occupation_identity",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "nativeReturnCode": 0
+    },
+    {
+      "file": "CriticalRange/LiteralCriticalGaugeExtension.lean",
+      "pin": [
+        2998,
+        "f58a479184f2e8f60bf60177e8541707d5a2d579ae9e01b605e88d29a7193693"
+      ],
+      "namedAudits": [
+        {
+          "declaration": "CriticalRange.actual_diameter_measures_eq_of_small_gauges",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "CriticalRange.critical_diameter_measure_eq_of_any_small_gauge_extension",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "nativeReturnCode": 0
+    },
+    {
+      "file": "CriticalRange/LiteralCriticalManuscriptFull.lean",
+      "pin": [
+        3809,
+        "988d79fbd9606bd44f45d9d30e752fee190ae6cabd9c2bea93157c8b86182f2e"
+      ],
+      "namedAudits": [
+        {
+          "declaration": "CriticalRange.literal_critical_fbm_main_manuscript",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "nativeReturnCode": 0
+    }
+  ],
+  "combinedAudit": {
+    "file": "AuditMainManuscript.lean",
+    "pin": [
+      802,
+      "451db525d6163201ba562b46a9da09afe7be694675bca5fb1ab0502c59143c90"
+    ],
+    "returnCode": 0,
+    "namedAudits": 9
+  },
+  "primaryDeclaration": "CriticalRange.literal_critical_fbm_main_manuscript",
+  "verifiedScope": "One combined main statement of original manuscript: given one represented original isotropic critical fBM with exactly its jointly measurable a.s. continuous Gaussian covariance/product law, one finite positive c works with every near-zero equal zero-at-zero gauge extension, and on every represented probability space of the same parameters. One common a.s. event in each representation contains all Borel occupation equalities, completed image measurability, the actual multiple-preimage set's Hausdorff measure zero, and exact compact positive-volume range mass c·Vol in (0,∞). Directly composes universal constant and gauge equality; compact finite positivity follows from compact finite volume and c∈(0,∞). No HLY/Pitt external inputs, no separately supplied range regularity or multiplicity condition.",
+  "otherVerifiedScope": [
+    "Original represented critical law only. Extends the existing all-Borel identity signature on the same probability-one event to an explicit Borel null superset of points having two distinct parameter preimages; then directly infers multiple-preimage set measure zero. From original all-Borel identity, image masses of every compact mesh cell saturate the union and each pair of different cell images has null overlap; a countable Borel union separates any two distinct parameters. No new assumptions, no HLY/Pitt external inputs. This is a newly typechecked explicit statement of a consequence present internally in the historical proof, not a new mathematical research theorem. No value of the constant or anisotropic scope.",
+    "Explicitly identifies finite spatial distributions of any two represented models by exact Gaussian centered covariance and product structure. Dense-grid path law equality and Borel compact range mass functional then give same compact-range mass law even on distinct probability spaces. Applied to unit cube, the all-Borel formula and volume 1 give a.s. Dirac masses whose equality forces equality of the multipliers. Final statement for given represented model proves existence of one positive finite c for every represented original law with same (N,d,H), with one probability-one event on each model for all Borel A,E, completed measurability and Borel null-set collision witness. No HLY/Pitt external assumption. No explicit numerical value or anisotropic generalization.",
+    "For generalized diameter measures, equality of the two nonnegative extended-real gauge charges on [0,R] for a positive R implies equality of the actual Measure.mkMetric constructions, not only a formal cutoff estimate. Derives each measure inequality by taking ρ=min(δ,R) cofinal. A gauge extension with h(0)=0 and literal critical gauge equality for every positive r≤R gives exactly the same Hausdorff measure as criticalDiameterMeasure d. No monotonicity required away from zero."
+  ],
+  "limits": "No numerical multiplier, existence construction of the field itself, anisotropic or cross-universe enlargement. The theorem assumes the original represented law on a probability space as in the manuscript.",
+  "replay": "lake build && lake env lean AuditMainManuscript.lean",
+  "allNamedAxiomsStandard": true,
+  "containsSorryAx": false
+}
