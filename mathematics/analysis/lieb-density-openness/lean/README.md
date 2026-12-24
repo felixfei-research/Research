@@ -197,3 +197,18 @@ After replaying the preceding packages, run:
 ```sh
 lake env sh -c 'set -e; export LEAN_PATH="$PWD:$LEAN_PATH"; while IFS= read -r f; do lean -j 1 -o "${f%.lean}.olean" "$f" || exit 1; done < BUILD-ORDER-ACTUAL-HARRIMAN-FINITE-SIGNED-FILLER.txt; lean AuditLiebActualR1415.lean'
 ```
+
+
+## Actual countable lattice-Harriman filler: physical weak existence and kinetic bound
+
+Sixteen further proof sources and 58 distinct named audit checks pass the native Lean kernel (Lean 4.24.0 and pinned Mathlib). Actual countable signed square-root/weak-graph gluing, exact one-particle density, thin-tube support and permutation antisymmetry are connected to the literal normalized Harriman components. Full changed-column kinetic integration, Cartesian AC projected root and orbital bounds are given on the true configuration domain. The genuine reindexed smooth integer-lattice square partition and coordinate jet budgets act on a real compact-C1 strongly approximable root, with zero-mass cells discarded and finite mass/energy partial sums implying actual countable summability.
+
+The endpoint `actual_physical_Harriman_lattice_filler_weak` constructs a real physical weak-gradient filler with density equal to the input root squared, pointwise antisymmetry, pointwise zero outside the thin tube, and a uniform bound of the manuscript form C_{d,N}(∑∫|df_j|²+ell⁻²∫|f|²), for every positive ell. The bound needs no hypothetical localized marginal, cell energy, or infinite summability assumption. The input compact-C1 strong Sobolev approximation, identification with the physical Dirichlet ideal H1₀, spin/zero extension, joint strong continuity of the chosen filler family and subsequent full nonlinear lifting in Theorem 1 remain separate. This is not a claim that full Lemma 3 or Theorem 1 has been formalized.
+
+[Native audit](native-audit-actual-countable-lattice-filler.json) · [Build order](BUILD-ORDER-ACTUAL-COUNTABLE-LATTICE-FILLER.txt)
+
+After replaying preceding packages, run:
+
+```sh
+lake env sh -c 'set -e; export LEAN_PATH="$PWD:$LEAN_PATH"; while IFS= read -r f; do lean -j 1 -o "${f%.lean}.olean" "$f" || exit 1; done < BUILD-ORDER-ACTUAL-COUNTABLE-LATTICE-FILLER.txt; lean AuditLiebActualR1617.lean'
+```
