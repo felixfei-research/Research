@@ -4,7 +4,7 @@
 
 [Research home](../README.md) · [Full research index](index.md)
 
-90 projects with 298 Lean or formalization directories.
+93 projects with 302 Lean or formalization directories.
 
 This is an inventory of available materials, not a count of fully formalized papers. See each project and package README for its scope and replay instructions.
 
@@ -66,6 +66,8 @@ This is an inventory of available materials, not a count of fully formalized pap
   - [lean](../mathematics/probability/integrated-fbm-strict-persistence/lean/)
 - <a name="mathematics--probability--critical-fbm-exact-hausdorff-gauge"></a>[Exact Hausdorff measure of critical fractional Brownian ranges](../mathematics/probability/critical-fbm-exact-hausdorff-gauge/)
   - [lean](../mathematics/probability/critical-fbm-exact-hausdorff-gauge/lean/)
+- <a name="mathematics--probability--klinger-pushy-bethe"></a>[Exact escape and finite-range laws for pushing walks on the Bethe lattice](../mathematics/probability/klinger-pushy-bethe/)
+  - [lean](../mathematics/probability/klinger-pushy-bethe/lean/)
 - <a name="mathematics--probability--one-dimensional-finite-range-tagged-exclusion"></a>[Diffusive limit of an ordinary tagged particle in one-dimensional finite-range asymmetric exclusion](../mathematics/probability/one-dimensional-finite-range-tagged-exclusion/)
   - [lean](../mathematics/probability/one-dimensional-finite-range-tagged-exclusion/lean/)
 - <a name="mathematics--approximation-and-potential-theory--baran-jordan-classification"></a>[Classification of Riemannian Baran metrics by Euclidean Jordan state spaces](../mathematics/approximation-and-potential-theory/baran-jordan-classification/)
@@ -181,10 +183,14 @@ This is an inventory of available materials, not a count of fully formalized pap
   - [lean-fixed-state-whole-space-pure-lift](../physics/mathematical-physics/spinless-fermionic-density-lifting/lean-fixed-state-whole-space-pure-lift/) · [lean-localized-reservoir](../physics/mathematical-physics/spinless-fermionic-density-lifting/lean-localized-reservoir/) · [lean-pure-whole-space-coulomb-continuity](../physics/mathematical-physics/spinless-fermionic-density-lifting/lean-pure-whole-space-coulomb-continuity/) · [lean-pure-whole-space-liminf](../physics/mathematical-physics/spinless-fermionic-density-lifting/lean-pure-whole-space-liminf/)
 - <a name="physics--mathematical-physics--periodic-lennard-jones-stacking"></a>[No mixed periodic stack near the Lennard–Jones HCP–FCC transition](../physics/mathematical-physics/periodic-lennard-jones-stacking/)
   - [lean](../physics/mathematical-physics/periodic-lennard-jones-stacking/lean/)
+- <a name="physics--mathematical-physics--baur-magnetic-dirichlet-annulus-counterexample"></a>[Annular counterexamples to Baur’s magnetic Dirichlet eigenvalue conjecture](../physics/mathematical-physics/baur-magnetic-dirichlet-annulus-counterexample/)
+  - [lean](../physics/mathematical-physics/baur-magnetic-dirichlet-annulus-counterexample/lean/)
 - <a name="physics--mathematical-physics--ssh-spinless-quantum-bond-peierls"></a>[Bond dimerization at positive phonon frequency in the spinless SSH chain](../physics/mathematical-physics/ssh-spinless-quantum-bond-peierls/)
   - [lean](../physics/mathematical-physics/ssh-spinless-quantum-bond-peierls/lean/)
 - <a name="physics--mathematical-physics--fermionic-frohlich-critical-neutral-stability"></a>[Proof of critical-coupling stability for fermionic Fröhlich polarons (U = 2α)](../physics/mathematical-physics/fermionic-frohlich-critical-neutral-stability/)
   - [lean](../physics/mathematical-physics/fermionic-frohlich-critical-neutral-stability/lean/)
+- <a name="physics--mathematical-physics--froehlich-polaron-minimal-mass-shell-edge"></a>[Tangency and absence of a ground state at the Fröhlich mass-shell edge](../physics/mathematical-physics/froehlich-polaron-minimal-mass-shell-edge/)
+  - [lean-shifted-fibre-tangent](../physics/mathematical-physics/froehlich-polaron-minimal-mass-shell-edge/lean-shifted-fibre-tangent/) · [lean-threshold-shell](../physics/mathematical-physics/froehlich-polaron-minimal-mass-shell-edge/lean-threshold-shell/)
 - <a name="physics--mathematical-physics--bose-gas-zero-restricted-spectral-critical-velocity"></a>[Zero restricted spectral Landau critical velocity for homogeneous Bose gases](../physics/mathematical-physics/bose-gas-zero-restricted-spectral-critical-velocity/)
   - [lean](../physics/mathematical-physics/bose-gas-zero-restricted-spectral-critical-velocity/lean/)
 - <a name="physics--mathematical-physics--pointwise-strong-scott-coulomb-core"></a>[Pointwise strong Scott asymptotics for growing Coulomb cores](../physics/mathematical-physics/pointwise-strong-scott-coulomb-core/)

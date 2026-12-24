@@ -9,3 +9,4 @@ In the three-dimensional Fröhlich polaron without ultraviolet cutoff, the spect
 - [Paper (PDF)](froehlich-polaron-minimal-mass-shell-edge.pdf)
 - [LaTeX source](froehlich-polaron-minimal-mass-shell-edge.tex)
 - [BibTeX citation](citation.bib)
+- Lean: [threshold and vacuum weight](lean-threshold-shell/) · [shifted fibre and tangency](lean-shifted-fibre-tangent/)

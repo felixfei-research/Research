@@ -1,0 +1,151 @@
+{
+  "status": "Scoped native Lean kernel verification passed.",
+  "lean": "4.24.0",
+  "leanCommit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+  "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "nativePlatform": "arm64 macOS",
+  "terminalExitCode": 0,
+  "sourceFiles": [
+    {
+      "file": "PushyBetheActualConsumptionGeometry.lean",
+      "role": "proof module",
+      "bytes": 6899,
+      "sha256": "86440f2f2b72da0316e23820b70d7afd802c52e051cb63fa023bb6bbd12fcb0e",
+      "oleanSha256": "c99d15786c58894d523c1ed72a25f3e29304ba4f271357a518e0ca42b24f7c35"
+    },
+    {
+      "file": "PushyBetheActualInfiniteRouteEnergy.lean",
+      "role": "proof module",
+      "bytes": 5326,
+      "sha256": "253c1678cd5e64549d01a01eff75931d6240de6b7fc3d1aba3541c48084726cd",
+      "oleanSha256": "3dad9eb0306e9cd983df59ec9986d13dbca50bea836050aaeb0434a400f1d5d1"
+    },
+    {
+      "file": "PushyBetheActualCurrentDivergence.lean",
+      "role": "proof module",
+      "bytes": 8835,
+      "sha256": "a40b94fc037a57904c5393394ca6cccc356cebeed8af90ee504cf8d335e50188",
+      "oleanSha256": "473dddeb9272c20d17e3632ea794de6c1f1a2d8aaa147351eeb0ddef7f093172"
+    },
+    {
+      "file": "PushyBetheActualRootedUnitFlow.lean",
+      "role": "proof module",
+      "bytes": 4026,
+      "sha256": "91362515bde4266d1fd0685559cb84f762116a9bdcffddc7e609ddeb1b02237b",
+      "oleanSha256": "2aa39bc27d254bafe5f65b76797551721cbdddd4aacd67b5c386d41e1a14de6f"
+    },
+    {
+      "file": "KlingerNativeAudit.lean",
+      "role": "audit driver",
+      "bytes": 628,
+      "sha256": "a046ca5ed1a8b32dfcd553c5ed62dc3d49092d5ec0849d0aea3f4fb48b2543d8"
+    }
+  ],
+  "moduleOrder": [
+    "PushyBetheActualConsumptionGeometry.lean",
+    "PushyBetheActualInfiniteRouteEnergy.lean",
+    "PushyBetheActualCurrentDivergence.lean",
+    "PushyBetheActualRootedUnitFlow.lean",
+    "KlingerNativeAudit.lean"
+  ],
+  "proofModules": 4,
+  "exactNamedAudits": 11,
+  "audits": [
+    {
+      "name": "PushyBethe.physicalTrace_mem",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PushyBethe.Geometry.route_inside_walkable",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PushyBethe.Geometry.edgeCode_injective",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PushyBethe.Geometry.card_fiber",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PushyBethe.Geometry.route_path_length",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PushyBethe.Geometry.routed_zero_if_not_walkable",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PushyBethe.Geometry.routed_infinite_energy",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PushyBethe.single_trace_incidence",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PushyBethe.Geometry.mem_tokenIncidence",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PushyBethe.Geometry.routed_preserves_divergence",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PushyBethe.Geometry.actual_rooted_unit_flow",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "containsSorryAx": false,
+  "paper": {
+    "path": "mathematics/probability/klinger-pushy-bethe/manuscript.tex",
+    "gitBlob": "4cf211704761239e78661aa14c055a6f603b2080",
+    "section": "Section 3, rooted flow routing"
+  },
+  "scope": "Checks the actual rooted downward-path token routing: unique consumption trace and finite edge-fiber congestion, finite energy of the routed infinite flow, conservation at physical vertices, and a finite stem carrying unit current from the walk root. The hypotheses provide the original walkable geometry and an abstract square-summable unit flow.",
+  "limitations": "The stochastic vacancy coupling, construction and survival of the Galton–Watson genealogy, existence of its finite-energy unit flow, electrical transience theorem, and complete escape/finite-range law are not formalized here."
+}
