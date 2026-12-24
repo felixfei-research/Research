@@ -1,11 +1,11 @@
 # Uniform Fixed-Shape Fisher–Hartwig Fusion and Negative-Power Gaussian Multiplicative Chaos for the Spherical Ensemble
 
-Felix Dongting Fei · 17 December 2026
+Felix Dongting Fei · 17 December 2026; clarification December 24, 2026
 
 **Abstract.** For a fixed finite shape of individually integrable attractive singularities in the spherical ensemble, we prove an absolutely normalized determinant description that is uniform from arbitrarily fast fusion through microscopic separation to mesoscopic separation. Collapsing clusters have exact power and logarithmic factors governed by finitely many polynomial jets. A separate finite-$N$ estimate for close pairs gives normalized negative-power Gaussian multiplicative chaos in the missing parameter range $1\le\gamma<2$ of Keleş–Lambert.
 
 ## Results and prior scope
-Use the unit sphere and its uniform probability measure $\sigma$. For points $u,v$ on it let $G(u,v)=-\log(|u-v|/2)-1/2$, where distance is the Euclidean chord. In the $N$-point spherical ensemble let $X_N(u)=\sum_{j=1}^N G(u,u_j)$, and write $m_N(\gamma)=\mathbb E e^{\gamma X_N(u)}$, independent of $u$. We denote the one-charge limit of Keleş–Lambert [2], Lemma 6.2 by $C^{\rm one}(\gamma)=\lim_N N^{-\gamma^2/8}m_N(\gamma)$ for the parameters used here, including $C^{\rm one}(0)=1$. Their [2], Theorem 1.2 gives the separated Fisher–Hartwig formula with explicit uniform error; we use it for matching, not as a new separated result. Positive even-power Ginibre calculations of Deaño–Simm [1] and circular negative-power chaos of Lambert–Najnudel [3] treat different signs or geometries.
+Use the unit sphere and its uniform probability measure $\sigma$. For points $u,v$ on it let $G(u,v)=-\log(|u-v|/2)-1/2$, where distance is the Euclidean chord. In the $N$-point spherical ensemble let $X_N(u)=\sum_{j=1}^N G(u,u_j)$, and write $m_N(\gamma)=\mathbb E e^{\gamma X_N(u)}$, independent of $u$. We denote the one-charge limit of Keleş–Lambert [2], Lemma 6.2 by $C^{\rm one}(\gamma)=\lim_N N^{-\gamma^2/8}m_N(\gamma)$ for the parameters used here, including $C^{\rm one}(0)=1$. Their [2], Theorem 1.2 gives the separated Fisher–Hartwig formula with explicit uniform error; we use it for matching, not as a new separated result. Positive even-power Ginibre calculations of Deaño–Simm [1] and circular negative-power chaos of Lambert–Najnudel [3] treat different signs or geometries. [Chafaï–García-Zelada–Xu, §§1.8–1.9](https://arxiv.org/html/2606.00330v1) give the spherical fixed-point context; their positive-exponent chaos problem uses the opposite repulsive Green sign. The attractive missing interval is Keleş–Lambert Remark 1.5.
 
 Fix distinct $\xi_1,\ldots,\xi_k\in\mathbb C$ and $0<\gamma_i<2$ with $\sum_i\gamma_i\xi_i=0$. Put
 $
@@ -17,11 +17,11 @@ The spherical insertions have chart coordinates $b_N\xi_i/\sqrt N$. Use planar a
 $
  w(\zeta)=e^{-|\zeta|^2}\max(1,|\zeta|^2)^{-a}.
 $
-Let $\mu_j$ be its squared monomial norms and $p_j(\zeta)=\zeta^j/\sqrt{\mu_j}$. The operator $T_b$ is compression of $q_b-1$ to their closed analytic span in $L^2(w\,dA/\pi)$, where
+Let $\mu_j$ be its squared monomial norms and $p_j(\zeta)=\zeta^j/\sqrt{\mu_j}$. The operator $T_b$ on the closed analytic span in $L^2(w\,dA/\pi)$ is defined on polynomials by the integrated sesquilinear form $\int(q_b-1)f\overline g\,w\,dA/\pi$, where
 $
  q_b(\zeta)=\frac{\max(1,|\zeta|^2)^a}{\prod_i|\zeta-b\xi_i|^{\gamma_i}}.
 $
-Its radial signed trace $\tau_b$ is the limit of the traces with integrand restricted to disks. The determinant $D(T_b)=e^{\tau_b}\det_2(I+T_b)$ is well defined by the estimates below.
+The multiplier product need not be in $L^2$ at the individual poles. The local form is trace class by the evaluation estimate and local integrability; the bounded tail is Hilbert–Schmidt. Its radial signed trace $\tau_b$ is the limit of the traces with integrand restricted to disks. The determinant $D(T_b)=e^{\tau_b}\det_2(I+T_b)$ is well defined by the estimates below.
 
 **Theorem 1.**
 There is an explicit $C_a>0$, given in (6), such that with

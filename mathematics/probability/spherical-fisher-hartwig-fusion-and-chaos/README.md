@@ -1,6 +1,6 @@
 # Fixed-shape Fisher–Hartwig fusion and negative-power Gaussian chaos in the spherical ensemble
 
-Felix Dongting Fei · 17 December 2026
+Felix Dongting Fei · 17 December 2026 (clarified December 24, 2026)
 
 [Paper](proof.pdf) · [LaTeX](proof.tex) · [Proof](proof.md) · [BibTeX](citation.bib)
 
@@ -9,3 +9,5 @@ An exact regularized determinant describes attractive singularities on a fixed c
 [Lean: exact finite spherical cap quotient (Eq. 5)](lean-finite-cap-quotient/) verifies the normalized chart moment quotient and its determinant forms for distinct microscopic locations and individual charges in [0,2). This does not establish Eq. (4), asymptotic fusion, or chaos.
 
 [Lean proof of critical divergence at the chart center](lean-finite-cap-quotient/CRITICAL-CHARGE.md): for each N ≥ 1, the normalized single-charge expectation at the center is infinite for γ ≥ 2. This supplement does not formalize rotations to other positions or chaos limits.
+
+The determinant compression is an integrated form; [Chafaï–García-Zelada–Xu](https://arxiv.org/abs/2606.00330v1) §1.9 formulates the opposite, repulsive-sign chaos question.
