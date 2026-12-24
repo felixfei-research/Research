@@ -9,3 +9,5 @@ For the three-dimensional Oseen–Frank energy on the unit ball with radial Diri
 - [Paper (PDF)](oseen-frank-radial-hedgehog.pdf)
 - [LaTeX source](oseen-frank-radial-hedgehog.tex)
 - [BibTeX citation](citation.bib)
+
+[Lean formalization](lean/) — scoped proof verification and replay.

@@ -1,0 +1,118 @@
+{
+  "status": "Lean kernel verification passed for this scoped supplement.",
+  "paper": {
+    "filename": "manuscript.tex",
+    "gitBlob": "a8908438dd81f4c0ef3a4595df5d5298acc3b413",
+    "sha256": "c352d0269b92e63b2751247708ed95b1d9f7422884865bc590200c49b0d9d413"
+  },
+  "lean": {
+    "version": "4.24.0",
+    "commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b"
+  },
+  "mathlib": {
+    "commit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7"
+  },
+  "verifiedModules": 2,
+  "namedAudits": 9,
+  "moduleOrder": [
+    "CapillarySignedTangent",
+    "CapillarySignedFiber"
+  ],
+  "modules": [
+    {
+      "file": "CapillarySignedFiber.lean",
+      "sha256": "583ba17d7aaf800bce7ac5b95120a7e3cf583c6167fb911a21e17b0b072dfdf7",
+      "bytes": 4963,
+      "namedAudits": [
+        {
+          "name": "CapillarySigned.gauge_squared",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CapillarySigned.gauge_quadratic",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CapillarySigned.lens_roof_bound",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CapillarySigned.comparison_equality_ray",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CapillarySigned.actual_signed_horizontal_fiber_bound",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "CapillarySignedTangent.lean",
+      "sha256": "39b1575b6047708eb3094c1d2d7bec8cf95534796de3fd030042a8662c1beba2",
+      "bytes": 5243,
+      "namedAudits": [
+        {
+          "name": "CapillarySigned.explicit_WX_derivative",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CapillarySigned.explicit_WZ_derivative",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CapillarySigned.geometric_tangent",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CapillarySigned.actual_signed_tangent",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    }
+  ],
+  "verifiedScope": "Verifies the actual acute lens function and both partial derivatives, its signed tangent inequality and exact equality condition, the capillary gauge identity and roof bound, and the actual Lebesgue volume bound for the arbitrary preimage fibre. The signed comparison does not assume componentwise signs or an interval-shaped fibre.",
+  "externalInputsAndLimitations": "The physical gradient identification and polar membership equivalence, convex capillary geometry, volume measurability and Fubini, horizontal centering, and functional Santaló inequality and final equality classification remain external. This is not an end-to-end capillary volume product proof.",
+  "replay": [
+    "lake env lean -o CapillarySignedTangent.olean CapillarySignedTangent.lean",
+    "lake env lean -o CapillarySignedFiber.olean CapillarySignedFiber.lean"
+  ],
+  "allSourceExitCodesZero": true,
+  "containsSorryAx": false,
+  "standardAxiomsOnly": true
+}

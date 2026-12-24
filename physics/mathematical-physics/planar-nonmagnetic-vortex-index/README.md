@@ -58,3 +58,5 @@ pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode manuscript.tex
 ```
 
 The supplied PDF uses a fixed build timestamp; small metadata or font differences across TeX installations do not affect the mathematics or the certificate.
+
+[Lean formalization](lean/) — scoped proof verification and replay.

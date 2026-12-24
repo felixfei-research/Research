@@ -4,7 +4,7 @@
 
 [Research home](../README.md) · [Full research index](index.md)
 
-93 projects with 302 Lean or formalization directories.
+97 projects with 306 Lean or formalization directories.
 
 This is an inventory of available materials, not a count of fully formalized papers. See each project and package README for its scope and replay instructions.
 
@@ -84,6 +84,8 @@ This is an inventory of available materials, not a count of fully formalized pap
   - [lean](../mathematics/geometry/regular-nonorientable-orbifold-covers/lean/) · [lean-alternating-epimorphisms](../mathematics/geometry/regular-nonorientable-orbifold-covers/lean-alternating-epimorphisms/) · [lean-bad-epimorphism-proportion](../mathematics/geometry/regular-nonorientable-orbifold-covers/lean-bad-epimorphism-proportion/) · [lean-core-full-normalizer](../mathematics/geometry/regular-nonorientable-orbifold-covers/lean-core-full-normalizer/) · [lean-partI-residual-tower](../mathematics/geometry/regular-nonorientable-orbifold-covers/lean-partI-residual-tower/) · [lean-partII-physical-join](../mathematics/geometry/regular-nonorientable-orbifold-covers/lean-partII-physical-join/) · [lean-relative-algebraic](../mathematics/geometry/regular-nonorientable-orbifold-covers/lean-relative-algebraic/)
 - <a name="mathematics--geometry--sharp-high-index-steklov-isodiametric-asymptotics"></a>[Sharp high-index Steklov isodiametric asymptotics for planar convex domains](../mathematics/geometry/sharp-high-index-steklov-isodiametric-asymptotics/)
   - [lean](../mathematics/geometry/sharp-high-index-steklov-isodiametric-asymptotics/lean/)
+- <a name="mathematics--geometry--capillary-santalo-all-acute"></a>[Sharp capillary Blaschke–Santaló inequality for all acute contact angles](../mathematics/geometry/capillary-santalo-all-acute/)
+  - [lean](../mathematics/geometry/capillary-santalo-all-acute/lean/)
 - <a name="mathematics--geometry--symplectic-polar-ehz-capacity-equality"></a>[Equality in the symplectic-polar Ekeland–Hofer–Zehnder capacity product](../mathematics/geometry/symplectic-polar-ehz-capacity-equality/)
   - [lean](../mathematics/geometry/symplectic-polar-ehz-capacity-equality/lean/)
 - <a name="mathematics--analysis--minkowski-measurable-jordan-drum-no-second-weyl-coefficient"></a>[A Minkowski-measurable Jordan drum with no second Weyl coefficient](../mathematics/analysis/minkowski-measurable-jordan-drum-no-second-weyl-coefficient/)
@@ -94,12 +96,16 @@ This is an inventory of available materials, not a count of fully formalized pap
   - [lean](../mathematics/partial-differential-equations/critical-regularity-bgk-waves/lean/) · [lean-classical-prescribed-period](../mathematics/partial-differential-equations/critical-regularity-bgk-waves/lean-classical-prescribed-period/) · [lean-period-cell-W2p](../mathematics/partial-differential-equations/critical-regularity-bgk-waves/lean-period-cell-W2p/) · [lean-weighted-L1-wave-family](../mathematics/partial-differential-equations/critical-regularity-bgk-waves/lean-weighted-L1-wave-family/)
 - <a name="mathematics--partial-differential-equations--planar-sloshing-nodal-count"></a>[Simple spectrum and exact free-surface nodal counts for planar sloshing](../mathematics/partial-differential-equations/planar-sloshing-nodal-count/)
   - [lean](../mathematics/partial-differential-equations/planar-sloshing-nodal-count/lean/) · [lean-contact-nonvanishing-simplicity](../mathematics/partial-differential-equations/planar-sloshing-nodal-count/lean-contact-nonvanishing-simplicity/) · [lean-partI-joined-weak-half-plane](../mathematics/partial-differential-equations/planar-sloshing-nodal-count/lean-partI-joined-weak-half-plane/)
+- <a name="mathematics--partial-differential-equations--born-infeld-bounded-background"></a>[Nonexistence for the Born–Infeld equation with two point charges and a bounded background](../mathematics/partial-differential-equations/born-infeld-bounded-background/)
+  - [lean](../mathematics/partial-differential-equations/born-infeld-bounded-background/lean/)
 - <a name="mathematics--analysis--iwaniec-martin-all-form-sharp-norm"></a>[Proof of the Iwaniec–Martin conjecture (1993) on the sharp Hodge reflection norm](../mathematics/analysis/iwaniec-martin-all-form-sharp-norm/)
   - [lean](../mathematics/analysis/iwaniec-martin-all-form-sharp-norm/lean/)
 - <a name="mathematics--analysis--lieb-density-openness"></a>[Lieb’s 1983 question: continuous fermionic density lifting](../mathematics/analysis/lieb-density-openness/)
   - [lean](../mathematics/analysis/lieb-density-openness/lean/)
 - <a name="mathematics--analysis--chasman-free-plate-isoperimetric"></a>[Proof of Chasman’s free-plate conjecture at positive tension](../mathematics/analysis/chasman-free-plate-isoperimetric/)
   - [lean](../mathematics/analysis/chasman-free-plate-isoperimetric/lean/)
+- <a name="mathematics--analysis--oseen-frank-radial-hedgehog"></a>[Linear stability without global minimality of the Oseen–Frank radial hedgehog](../mathematics/analysis/oseen-frank-radial-hedgehog/)
+  - [lean](../mathematics/analysis/oseen-frank-radial-hedgehog/lean/)
 - <a name="mathematics--analysis--conical-thin-sheets-position-only"></a>[Sharp logarithmic energy scaling for conical thin sheets with position-only boundary data](../mathematics/analysis/conical-thin-sheets-position-only/)
   - [lean](../mathematics/analysis/conical-thin-sheets-position-only/lean/)
 - <a name="mathematics--analysis--schrodinger-strichartz-gaussian-all-five-thresholds"></a>[Gaussian Schrödinger Strichartz thresholds: strict quartic local stability in dimensions 1–4](../mathematics/analysis/schrodinger-strichartz-gaussian-all-five-thresholds/)
@@ -187,6 +193,8 @@ This is an inventory of available materials, not a count of fully formalized pap
   - [lean](../physics/mathematical-physics/baur-magnetic-dirichlet-annulus-counterexample/lean/)
 - <a name="physics--mathematical-physics--ssh-spinless-quantum-bond-peierls"></a>[Bond dimerization at positive phonon frequency in the spinless SSH chain](../physics/mathematical-physics/ssh-spinless-quantum-bond-peierls/)
   - [lean](../physics/mathematical-physics/ssh-spinless-quantum-bond-peierls/lean/)
+- <a name="physics--mathematical-physics--planar-nonmagnetic-vortex-index"></a>[Planar nonmagnetic Ginzburg–Landau vortices: Morse index at most n(n−1)](../physics/mathematical-physics/planar-nonmagnetic-vortex-index/)
+  - [lean](../physics/mathematical-physics/planar-nonmagnetic-vortex-index/lean/)
 - <a name="physics--mathematical-physics--fermionic-frohlich-critical-neutral-stability"></a>[Proof of critical-coupling stability for fermionic Fröhlich polarons (U = 2α)](../physics/mathematical-physics/fermionic-frohlich-critical-neutral-stability/)
   - [lean](../physics/mathematical-physics/fermionic-frohlich-critical-neutral-stability/lean/)
 - <a name="physics--mathematical-physics--froehlich-polaron-minimal-mass-shell-edge"></a>[Tangency and absence of a ground state at the Fröhlich mass-shell edge](../physics/mathematical-physics/froehlich-polaron-minimal-mass-shell-edge/)

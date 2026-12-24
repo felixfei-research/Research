@@ -1,0 +1,199 @@
+{
+  "status": "Lean kernel verification passed for this scoped supplement.",
+  "paper": {
+    "filename": "manuscript.tex",
+    "gitBlob": "5a796ac42f7b052e6a1b51b9ec4785468fe1d12b",
+    "sha256": "2c2b44347a046c0e666b213ad0e9b53be9430724c9ec923494f2e5a3bd86f5d3"
+  },
+  "lean": {
+    "version": "4.24.0",
+    "commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b"
+  },
+  "mathlib": {
+    "commit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7"
+  },
+  "verifiedModules": 3,
+  "namedAudits": 18,
+  "moduleOrder": [
+    "VortexActualProfile",
+    "VortexActualShifted",
+    "VortexActualBracketing"
+  ],
+  "modules": [
+    {
+      "file": "VortexActualBracketing.lean",
+      "sha256": "7ff4a49eb7df4e07e05eaeda19ceb787b7d73e9993e0f6e9deec3d5a800b7785",
+      "bytes": 4727,
+      "namedAudits": [
+        {
+          "name": "Vortex.two_by_two_nonnegative",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Vortex.actual_exterior_matrix",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Vortex.actual_middle_matrix",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Vortex.actual_origin_potential_remainder",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Vortex.actual_cell_schur",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Vortex.actual_uniform_tally_closes",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "VortexActualProfile.lean",
+      "sha256": "be1a84818afd42f6ad3e4696965122e1fc170c56d1420e9081d6699f92676b65",
+      "bytes": 4574,
+      "namedAudits": [
+        {
+          "name": "Vortex.actual_discriminant_positive",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Vortex.actual_base_residual_positive",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Vortex.actual_profile_defect_bound",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Vortex.actual_radial_lower_monotone",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Vortex.actual_radial_lower_inverse_degree",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Vortex.actual_exterior_constants_180",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Vortex.actual_exterior_constants_9",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "VortexActualShifted.lean",
+      "sha256": "d52b86950e89c4502b38b81e04ba2c3f9405e53576b60ae4ee58ac378ea4bafe",
+      "bytes": 7376,
+      "namedAudits": [
+        {
+          "name": "Vortex.actual_shift_poly_9_positive",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Vortex.actual_shift_poly_10_positive",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Vortex.actual_shift_residual_9",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Vortex.actual_shift_residual_10",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Vortex.actual_shift_residuals_positive",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    }
+  ],
+  "verifiedScope": "Verifies the actual base-profile discriminant and lower radial coefficient inequalities, exterior constants, and the exact shifted profile residual formulas and strict signs throughout the entire range for degrees nine and ten. It also checks the physical exterior and middle matrix lower bounds, origin potential remainder, the exact Schur bound for arbitrary cell remainder, and the final uniform tail count comparison for degrees at least 180 using the certified upper coefficients.",
+  "externalInputsAndLimitations": "The differential derivation of profile residuals, maximum comparison and profile theory, physical form domain, Fourier and ground-state transforms, spectral and interval Poincaré count, numerical uniform coefficient enclosures, finite interval inertia certificate and cited small-degree cases remain external. The full all-degree Morse index statement is not kernel-verified.",
+  "replay": [
+    "lake env lean -o VortexActualProfile.olean VortexActualProfile.lean",
+    "lake env lean -o VortexActualShifted.olean VortexActualShifted.lean",
+    "lake env lean -o VortexActualBracketing.olean VortexActualBracketing.lean"
+  ],
+  "allSourceExitCodesZero": true,
+  "containsSorryAx": false,
+  "standardAxiomsOnly": true
+}

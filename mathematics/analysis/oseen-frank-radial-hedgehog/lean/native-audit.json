@@ -1,0 +1,118 @@
+{
+  "status": "Lean kernel verification passed for this scoped supplement.",
+  "paper": {
+    "filename": "oseen-frank-radial-hedgehog.tex",
+    "gitBlob": "2e2f549bc14ecbaba3e15fde02ab791ed4b5146d",
+    "sha256": "5b12af4e8435efc6ca26ecd37bfdcb66a98e0fd313354a97357cb9395cdaf6d8"
+  },
+  "lean": {
+    "version": "4.24.0",
+    "commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b"
+  },
+  "mathlib": {
+    "commit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7"
+  },
+  "verifiedModules": 2,
+  "namedAudits": 9,
+  "moduleOrder": [
+    "OseenFlatActualMoments",
+    "OseenFlatActualSign"
+  ],
+  "modules": [
+    {
+      "file": "OseenFlatActualMoments.lean",
+      "sha256": "fa0c2152757656737275d6a507ea8d8bdca358c8432dfe4dae16b09b7e3fe705",
+      "bytes": 4080,
+      "namedAudits": [
+        {
+          "name": "OseenFlat.avg_pow10",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "OseenFlat.actual_middle_polynomial_mean",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "OseenFlat.actual_last_polynomial_mean",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "OseenFlatActualSign.lean",
+      "sha256": "88112256ed0199cca9062e97728c0eb4dd4ee60aaee7d6fcf0b3f4669b6d5333",
+      "bytes": 7938,
+      "namedAudits": [
+        {
+          "name": "OseenFlat.middle_pointwise_upper",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "OseenFlat.last_pointwise_upper",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "OseenFlat.actual_middle_avg_bound",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "OseenFlat.actual_last_avg_bound",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "OseenFlat.actual_middle_integral_bound",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "OseenFlat.actual_three_segment_limit_sign",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    }
+  ],
+  "verifiedScope": "Verifies the true angular averages of the polynomial profiles, the real trigonometric middle and final mean bounds, the middle interval bound, and the strictly negative upper limit −103/200 for the three-segment construction in the manuscript.",
+  "externalInputsAndLimitations": "The original Taylor tail inequalities and middle interval integrability are external inputs to this cut; the physical spherical recovery, finite-frequency construction, energy comparison, and instability theorem are not formalized here.",
+  "replay": [
+    "lake env lean -o OseenFlatActualMoments.olean OseenFlatActualMoments.lean",
+    "lake env lean -o OseenFlatActualSign.olean OseenFlatActualSign.lean"
+  ],
+  "allSourceExitCodesZero": true,
+  "containsSorryAx": false,
+  "standardAxiomsOnly": true
+}

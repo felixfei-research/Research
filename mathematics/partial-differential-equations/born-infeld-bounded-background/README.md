@@ -34,3 +34,5 @@ pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error manuscript.tex
 ```
 
 The supplied PDF was built with pdfTeX 1.40.26 (TeX Live 2025/dev/Debian). Byte-for-byte PDF reproduction requires the same TeX packages and fonts; builds with other versions may differ in bytes.
+
+[Lean formalization](lean/) — scoped proof verification and replay.
