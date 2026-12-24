@@ -1,0 +1,10 @@
+# Use pinned Lean and Mathlib in a built checkout. Compile R1 prior modules first, in their recorded order, and use LEAN_PATH including this directory.
+lake env lean -o BOActualBlaschkeShift.olean BOActualBlaschkeShift.lean
+lake env lean -o BOActualBlaschkeCompressionGeometry.olean BOActualBlaschkeCompressionGeometry.lean
+lake env lean -o BOActualBlaschkeBoundary.olean BOActualBlaschkeBoundary.lean
+lake env lean -o BOActualToeplitzCoreContinuity.olean BOActualToeplitzCoreContinuity.lean
+lake env lean -o BOActualCircleDifferentialCompression.olean BOActualCircleDifferentialCompression.lean
+lake env lean -o BOActualFourierRelativeBound.olean BOActualFourierRelativeBound.lean
+lake env lean -o BOActualHardyL2Space.olean BOActualHardyL2Space.lean
+lake env lean -o BOActualHardyDerivativeDomain.olean BOActualHardyDerivativeDomain.lean
+lake env lean AuditBOActualR2.lean

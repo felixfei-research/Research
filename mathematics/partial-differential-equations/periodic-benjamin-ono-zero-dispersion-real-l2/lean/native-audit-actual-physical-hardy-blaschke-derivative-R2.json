@@ -1,0 +1,296 @@
+{
+  "status": "Author Mac native Lean kernel checks passed. Independent mathematical/source/evidence review passed (read-only inspection, not independent compiler replay).",
+  "paper": {
+    "path": "mathematics/partial-differential-equations/periodic-benjamin-ono-zero-dispersion-real-l2/periodic-benjamin-ono-zero-dispersion-real-l2.tex",
+    "gitBlob": "916cceb690f7edd6affb252d3c34cf0cad8f9f89",
+    "pin": [
+      22960,
+      "ff3bcfb1466e09af502d1f016e5cca07c70fc2721e05dfc563a7fedb957d8c8a"
+    ],
+    "scope": "Original Lemma 1 Domain and subsequence, Shift compression Eq. (4) and Hardy compression geometry."
+  },
+  "toolchain": {
+    "lean": "4.24.0",
+    "leanCommit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "mathlibCommit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7"
+  },
+  "proof_sources": 8,
+  "distinct_named_checks": 56,
+  "moduleOrder": [
+    "BOActualBlaschkeShift",
+    "BOActualBlaschkeCompressionGeometry",
+    "BOActualBlaschkeBoundary",
+    "BOActualToeplitzCoreContinuity",
+    "BOActualCircleDifferentialCompression",
+    "BOActualFourierRelativeBound",
+    "BOActualHardyL2Space",
+    "BOActualHardyDerivativeDomain"
+  ],
+  "proofs": [
+    {
+      "file": "BOActualBlaschkeShift.lean",
+      "bytes": 5239,
+      "sha256": "6feeb8f3ea45a0ac6b709ef013cbe7e5cb40a99d91fe3f841f7369140dbf5e86",
+      "gitBlob": "e9f564ea6cb466fd3de99a261f5b8d3c5f21bae1",
+      "returnCode": 0,
+      "labels": [
+        "actual_blaschke_num_den_norm",
+        "actual_blaschke_denom_unit",
+        "actual_blaschke_shift_mul_denom",
+        "actual_blaschke_shift_isometry",
+        "actual_hardy_raw_vacuum_coefficient",
+        "actual_hardy_kernel_shift_adjoint_eigen",
+        "actual_shift_adjoint_eigen_basis_coefficients",
+        "actual_shift_adjoint_eigenspace_line"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "terminalEvidenceSha256": "57e11d6f48cb384a7e183bcef9e4cfb7fe6c8865540ced25364aac299141b7cc"
+    },
+    {
+      "file": "BOActualBlaschkeCompressionGeometry.lean",
+      "bytes": 5004,
+      "sha256": "c0bb8164420914cc4e6f9c133f18d565c8177cb8ecd5d6144c84d45f21f9e8fd",
+      "gitBlob": "79d06feec0a965d70c477c56c5686a91fa808579",
+      "returnCode": 0,
+      "labels": [
+        "actual_blaschke_denom_surjective",
+        "actual_blaschke_composition_identity",
+        "actual_blaschke_adjoint_kernel_iff",
+        "actual_blaschke_adjoint_left_inverse",
+        "actual_blaschke_kernel_orthogonal",
+        "actual_blaschke_codim_one_decomposition"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "terminalEvidenceSha256": "d90051ea21db316c46624a67be451c8f19dbe6799e7537097ca490d0900475bb"
+    },
+    {
+      "file": "BOActualBlaschkeBoundary.lean",
+      "bytes": 3722,
+      "sha256": "352337aafa9e418c2d15f91624aec933409e826365aeaac8527df19c072d966c",
+      "gitBlob": "498685ce35ab6b59ccef59831202bd3a82c4fd66",
+      "returnCode": 0,
+      "labels": [
+        "actual_blaschke_boundary_denominator_ne",
+        "actual_blaschke_boundary_norm",
+        "actual_blaschke_hasDerivAt",
+        "actual_blaschke_poisson_boundary_identity",
+        "actual_poisson_boundary_positive"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "terminalEvidenceSha256": "da91c252a1aad01c214e6eeee229f65dae4823b4344c758252b1d1aabd762b28"
+    },
+    {
+      "file": "BOActualToeplitzCoreContinuity.lean",
+      "bytes": 5166,
+      "sha256": "61467569514c64fc515a10bb3a0d05c349f813527e35a1cdb5ce4b8f7825e9d9",
+      "gitBlob": "9dd5c74078b78cbec7a0746ae71f53a0c7ef0b5e",
+      "returnCode": 0,
+      "labels": [
+        "actual_L2_product_mem",
+        "actual_L2_product_norm",
+        "actualBoundedCoreMultiplier",
+        "actual_core_multiplier_apply",
+        "actual_core_multiplier_opNorm",
+        "actual_toeplitz_regulators_core_strong"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "terminalEvidenceSha256": "6e295d0a70ab56c70ebbab6b48496cd0ef8846bd8fdbe38f31414c4b544b2fe5"
+    },
+    {
+      "file": "BOActualCircleDifferentialCompression.lean",
+      "bytes": 4704,
+      "sha256": "8a33829436536135d3c3e6888a37e32723dcbb0b188d83945fcd6a35ecbb1742",
+      "gitBlob": "ee9cf3e4fd6a243981bac8ca80371e9ba3fe643a",
+      "returnCode": 0,
+      "labels": [
+        "actual_circle_point_norm",
+        "actual_circle_blaschke_derivative",
+        "actual_circle_blaschke_D",
+        "actual_circle_blaschke_unit",
+        "actual_circle_D_blaschke_compression",
+        "actual_circle_toeplitz_unimodular_pair"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "terminalEvidenceSha256": "ef66540149f03b87c4debf47bf8f3fe8d6135d28450cb5f7a1dc060287a06ee1"
+    },
+    {
+      "file": "BOActualFourierRelativeBound.lean",
+      "bytes": 6149,
+      "sha256": "5a5d8cb05010aa5c82399a4fc6641b116fdff801bedf07dae3bc8a06d9c90bf3",
+      "gitBlob": "fb3e9cb04155679bdf4e3d635aa6c016c3f9a68f",
+      "returnCode": 0,
+      "labels": [
+        "actual_infinite_Cauchy_Schwarz",
+        "actual_fourier_tail_weight_summable",
+        "actual_fourier_tail_weight_tendsto",
+        "actual_fourier_head_tail_estimate",
+        "actual_fourier_series_uniform_relative_D_bound"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "terminalEvidenceSha256": "dc8c7d8140ec87dbf21b435cd316b7c1e3dcfa0ddd889c90e3aebc564f082cc3"
+    },
+    {
+      "file": "BOActualHardyL2Space.lean",
+      "bytes": 6006,
+      "sha256": "f704552302aa13f0d750fd9fad0c820e284340b6fe194734dfa50c1d356cec83",
+      "gitBlob": "71fea8e497f687d7575c5e31d1c517dd8c3682ab",
+      "returnCode": 0,
+      "labels": [
+        "actual_hardy_basis_inner",
+        "actual_hardy_basis_norm",
+        "actual_hardy_basis_total",
+        "actual_fourier_character_norm",
+        "actual_circle_shift_ambient_ae",
+        "actual_circle_shift_ambient_norm",
+        "actual_circle_shift_basis",
+        "actual_circle_shift_preserves_Hardy",
+        "actual_hardy_shift_basis",
+        "actual_hardy_shift_isometry",
+        "actual_hardy_shift_vacuum"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "terminalEvidenceSha256": "ed43617d24bd292467ae5c57c8127d047bd3a36554f7227b10c3c9c4c7ba23bb"
+    },
+    {
+      "file": "BOActualHardyDerivativeDomain.lean",
+      "bytes": 7205,
+      "sha256": "79f9bc774110c66e41e9f8d0646d47a775487df89e25667f1693ade8de21cd0e",
+      "gitBlob": "ae2e45ac88cd7ffc72fcb939993a45cfd65ea493",
+      "returnCode": 0,
+      "labels": [
+        "actual_hardy_basis_orthonormal",
+        "actual_hardy_basis_span_orthogonal_bot",
+        "actual_hardy_Hilbert_basis_eq",
+        "actual_hardy_repr_coefficient",
+        "actual_hardy_derivative_coefficient",
+        "actual_hardy_derivative_symmetry",
+        "actual_hardy_basis_in_derivative_domain",
+        "actual_hardy_derivative_basis",
+        "actual_hardy_derivative_domain_dense"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "terminalEvidenceSha256": "8834c83e45d9ddd8d77efde06539625b7c0c00787b5d8aa74faa3b8d1b84ab67"
+    }
+  ],
+  "combinedAudit": {
+    "file": "AuditBOActualR2.lean",
+    "bytes": 3149,
+    "sha256": "06f2c9a1c90a27cfcc26a78233cf4427aacdc3fc9cec5bda90b8d268a0aa7ade",
+    "gitBlob": "9ba1a3b0bb37b9e079a0c592322a330561877c99",
+    "returnCode": 0,
+    "labels": [
+      "actual_blaschke_num_den_norm",
+      "actual_blaschke_denom_unit",
+      "actual_blaschke_shift_mul_denom",
+      "actual_blaschke_shift_isometry",
+      "actual_hardy_raw_vacuum_coefficient",
+      "actual_hardy_kernel_shift_adjoint_eigen",
+      "actual_shift_adjoint_eigen_basis_coefficients",
+      "actual_shift_adjoint_eigenspace_line",
+      "actual_blaschke_denom_surjective",
+      "actual_blaschke_composition_identity",
+      "actual_blaschke_adjoint_kernel_iff",
+      "actual_blaschke_adjoint_left_inverse",
+      "actual_blaschke_kernel_orthogonal",
+      "actual_blaschke_codim_one_decomposition",
+      "actual_blaschke_boundary_denominator_ne",
+      "actual_blaschke_boundary_norm",
+      "actual_blaschke_hasDerivAt",
+      "actual_blaschke_poisson_boundary_identity",
+      "actual_poisson_boundary_positive",
+      "actual_L2_product_mem",
+      "actual_L2_product_norm",
+      "actualBoundedCoreMultiplier",
+      "actual_core_multiplier_apply",
+      "actual_core_multiplier_opNorm",
+      "actual_toeplitz_regulators_core_strong",
+      "actual_circle_point_norm",
+      "actual_circle_blaschke_derivative",
+      "actual_circle_blaschke_D",
+      "actual_circle_blaschke_unit",
+      "actual_circle_D_blaschke_compression",
+      "actual_circle_toeplitz_unimodular_pair",
+      "actual_infinite_Cauchy_Schwarz",
+      "actual_fourier_tail_weight_summable",
+      "actual_fourier_tail_weight_tendsto",
+      "actual_fourier_head_tail_estimate",
+      "actual_fourier_series_uniform_relative_D_bound",
+      "actual_hardy_basis_inner",
+      "actual_hardy_basis_norm",
+      "actual_hardy_basis_total",
+      "actual_fourier_character_norm",
+      "actual_circle_shift_ambient_ae",
+      "actual_circle_shift_ambient_norm",
+      "actual_circle_shift_basis",
+      "actual_circle_shift_preserves_Hardy",
+      "actual_hardy_shift_basis",
+      "actual_hardy_shift_isometry",
+      "actual_hardy_shift_vacuum",
+      "actual_hardy_basis_orthonormal",
+      "actual_hardy_basis_span_orthogonal_bot",
+      "actual_hardy_Hilbert_basis_eq",
+      "actual_hardy_repr_coefficient",
+      "actual_hardy_derivative_coefficient",
+      "actual_hardy_derivative_symmetry",
+      "actual_hardy_basis_in_derivative_domain",
+      "actual_hardy_derivative_basis",
+      "actual_hardy_derivative_domain_dense"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "terminalEvidenceSha256": "a2f4037e0261f3dcb414c27cf4d2b45e87a9d3818660c0502ce54f4a0349bcc8"
+  },
+  "priorProvider": {
+    "file": "BOActualScalarCauchyResolvent.lean",
+    "gitBlob": "f36772c2fdab51cfb2d1745fc4a218e1479cb9ae",
+    "pin": [
+      6816,
+      "048d54814df2365904dc4996d6aaec370a140443c8d74141d52c3187d6250cac"
+    ]
+  },
+  "scope": [
+    "Actual rational Blaschke transform (S−conj(b)I)(I−bS)^−1 via a genuine Banach-algebra inverse, norm-isometric by exact complex cross-term identity. Its adjoint nullspace equals the shift adjoint b-eigenspace; cyclic basis completeness yields this line exactly the unnormalized geometric kernel. Prove cokernel one and actual Hilbert decomposition x=〈x,k〉k+B B* x using normalized kernel; no assumption of codimension-one compression.",
+    "Literal scalar b_a(z) on |z|=1, denominator nonzero, norm one, true complex derivative and conjugate(b_a) z b'_a=P_a. On actual circle parameter exp(i t), use real differentiation, literal D=−i deriv, actual Leibniz to prove conjugate(b_a) D(b_a f)=Df+P_a f for differentiable f; and actual Toeplitz integral pair invariance under unit modulus multiplier. This establishes pointwise/form compression, not yet unbounded operator equality throughout the H¹ graph.",
+    "Actual bounded core multiplier on arbitrary L² complex functions via pointwise product and a.e. norm estimate; proof of linearity/norm bound on actual Lp classes. With actual closed Hardy projection, proves strong convergence of d_j Df+Π(φ_j f) for fixed bounded f, φ_j→φ in L² and d_j→0, including zero-regulator sequence. Actual Fourier head/tail Cauchy-Schwarz and p-series gives arbitrary small relative n-generator bound for literal absolutely convergent Fourier series, not a stipulated uniform bound.",
+    "Actual normalized Haar AddCircle L², actual Hardy closed span of nonnegative exponential monomials, genuine orthonormal total Hardy basis and actual unilateral shift as multiplication by first Fourier character. Its ambient L² norm preservation, Hardy closed-span invariance, basis shift and vacuum orthogonality proven. Actual Hilbert basis and Fourier coefficient weighted-square summable unbounded derivative domain, actual linear derivative by Hilbert basis repr inverse, exact symmetry and basis eigenvalues, every polynomial in domain and domain dense. The frequency generator n is D on the manuscript's period 2π circle; the formal abstract period parameter T≥positive has the same normalized frequency n, while physical D needs 2π/T scaling when T differs from 2π."
+  ],
+  "remaining": [
+    "Still need actual H¹-domain continuous representative from converging character series and its relative bound in true L² norm, actual dD nonreal resolvent and bounded perturbation inverse, physical unbounded Toeplitz realization and self-adjointness/spectral measures. For Eq. (4), identify rational Blaschke operator with actual circle multiplier and show whole derivative-domain invariance, weighted composition unitary W_a and C_{j,a} inverse. Then Hardy boundary upgrade/log mean/normal families/diagonal uniqueness and full original selection. No full Lemma 1/PDE claim; no independent compiler replay."
+  ],
+  "independentReview": "Read-only independent mathematical/source/evidence review on 2026-12-24 at 13:06:25 UTC: manifest, all eight sources and logs plus combined, prior R1 and paper pins; 56 distinct audit labels (55 theorem and one definition), only standard axioms; all author-native RC0, no independent rerun. Eight modules verify selected physical Hardy/Fourier/Blaschke/Toeplitz identities, including the pointwise Eq. (4) differential identity; not yet the physical equality for the full common operator domain. Parameter b=conj(a), T=2π for physical frequency D. Rational operator equals actual boundary multiplication, H¹-domain invariance and full unbounded compression remain separate."
+}
