@@ -92,3 +92,45 @@ After replaying the preceding 19-module build in the same project:
 ```sh
 lake env sh -c 'set -e; export LEAN_PATH="$PWD:$LEAN_PATH"; while IFS= read -r f; do lean -j 1 -o "${f%.lean}.olean" "$f" || exit 1; done < BUILD-ORDER-SOBELOV-TUBE.txt; lean AuditLiebActualFullR45.lean'
 ```
+
+## Actual smooth lattice filler and Hilbert norm
+
+Thirteen further proof sources and 68 combined native named checks
+verify the concrete normalized smooth lattice partition of Lemma 3
+and substantial Sobolev norm and countable continuity arguments. This
+supplement resolves the smooth lattice construction left open in the
+preceding package:
+
+- A real smooth-transition product bump with plateau and compact
+  support, local finite integer boxes of at most 7^d cells, exact
+  normalization of the sum of squares and positivity of its
+  denominator, global smoothness from finite local sums, translation-
+  invariant derivative bounds and vanishing boundary derivatives.
+- Actual spatial dilation in Euclidean coordinates, positive-scale
+  joint smoothness and spatial derivative continuity, the stated
+  support radius ell/(2√N) and O(ell⁻²) derivative-square-sum bound;
+  finite heads and actual spatial tails uniformly over scales bounded
+  below. The concrete partition and its cell integrability yield
+  strong countable determinant vector convergence relative to the
+  per-cell H¹ determinant estimates and continuity.
+- Actual Hilbert norm Fréchet derivatives (regularized and away from
+  zero), norm and gradient strong L² estimates, removal of the
+  regularization in genuine L² value and derivative representatives,
+  and passage of their supplied regularized weak test identities to
+  the closed gradient graph.
+
+Physical per-cell determinant H¹ construction and continuity,
+physical weak product/chain realization and locality, Sobolev trace
+and signed chamber gluing, physical marginal representation and
+Poincaré/Hardy, and the complete jointly continuous lift remain
+separate. The full original manuscript is **not** claimed to be
+formally verified.
+
+[Native audit](native-audit-concrete-lattice-hilbert-norm.json) ·
+[Build order](BUILD-ORDER-CONCRETE-LATTICE-HILBERT-NORM.txt)
+
+After replaying the two preceding packages in the same project:
+
+```sh
+lake env sh -c 'set -e; export LEAN_PATH="$PWD:$LEAN_PATH"; while IFS= read -r f; do lean -j 1 -o "${f%.lean}.olean" "$f" || exit 1; done < BUILD-ORDER-CONCRETE-LATTICE-HILBERT-NORM.txt; lean AuditLiebActualFullR67.lean'
+```
