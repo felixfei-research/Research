@@ -173,7 +173,7 @@ This is an inventory of available materials, not a count of fully formalized pap
   - [lean](../physics/mathematical-physics/random-displacement-lifshitz-edge/lean/) · [lean-partv-energy-poisson](../physics/mathematical-physics/random-displacement-lifshitz-edge/lean-partv-energy-poisson/) · [lean-partv-spatial-poisson](../physics/mathematical-physics/random-displacement-lifshitz-edge/lean-partv-spatial-poisson/) · [lean-thin-corner-laplace](../physics/mathematical-physics/random-displacement-lifshitz-edge/lean-thin-corner-laplace/) · [lean-thin-corner-variational](../physics/mathematical-physics/random-displacement-lifshitz-edge/lean-thin-corner-variational/) · [lean-three-level-volume](../physics/mathematical-physics/random-displacement-lifshitz-edge/lean-three-level-volume/)
 - <a name="physics--mathematical-physics--caflisch-luke-variance-growth"></a>[Caflisch–Luke variance growth in scalar conductor and periodic Stokes models](../physics/mathematical-physics/caflisch-luke-variance-growth/)
   - [lean](../physics/mathematical-physics/caflisch-luke-variance-growth/lean/) · [lean-periodic-stokes-palm-rates](../physics/mathematical-physics/caflisch-luke-variance-growth/lean-periodic-stokes-palm-rates/) · [lean-scalar-conductor-palm-rates](../physics/mathematical-physics/caflisch-luke-variance-growth/lean-scalar-conductor-palm-rates/)
-- <a name="physics--mathematical-physics--non-monge-coulomb-quantitative-remainder"></a>[Matching Coulomb zero-point remainder bounds for explicit non-Monge data](../physics/mathematical-physics/non-monge-coulomb-quantitative-remainder/)
+- <a name="physics--mathematical-physics--non-monge-coulomb-quantitative-remainder"></a>[Quantitative Coulomb zero-point remainder for explicit non-Monge data](../physics/mathematical-physics/non-monge-coulomb-quantitative-remainder/)
   - [formalization](../physics/mathematical-physics/non-monge-coulomb-quantitative-remainder/formalization/) · [lean-classical-non-monge](../physics/mathematical-physics/non-monge-coulomb-quantitative-remainder/lean-classical-non-monge/) · [lean-quantitative-lower](../physics/mathematical-physics/non-monge-coulomb-quantitative-remainder/lean-quantitative-lower/)
 - <a name="physics--mathematical-physics--coulomb-zero-point-nodal-remainder-counterexample"></a>[The next coefficient for a smooth nodal three-dimensional Coulomb density](../physics/mathematical-physics/coulomb-zero-point-nodal-remainder-counterexample/)
   - [lean](../physics/mathematical-physics/coulomb-zero-point-nodal-remainder-counterexample/lean/)
@@ -199,7 +199,7 @@ This is an inventory of available materials, not a count of fully formalized pap
   - [lean](../physics/mathematical-physics/renormalized-bose-polaron-momentum-bounds/lean/)
 - <a name="physics--mathematical-physics--periodic-lennard-jones-stacking"></a>[No mixed periodic stack near the Lennard–Jones HCP–FCC transition](../physics/mathematical-physics/periodic-lennard-jones-stacking/)
   - [lean](../physics/mathematical-physics/periodic-lennard-jones-stacking/lean/)
-- <a name="physics--mathematical-physics--steady-planar-wall-to-wall-optimal-heat-transport"></a>[Sharp logarithmic scaling of steady planar wall-to-wall heat transport](../physics/mathematical-physics/steady-planar-wall-to-wall-optimal-heat-transport/)
+- <a name="physics--mathematical-physics--steady-planar-wall-to-wall-optimal-heat-transport"></a>[Alternative proof of previously established logarithmic planar heat transport scaling](../physics/mathematical-physics/steady-planar-wall-to-wall-optimal-heat-transport/)
   - [lean](../physics/mathematical-physics/steady-planar-wall-to-wall-optimal-heat-transport/lean/)
 - <a name="physics--mathematical-physics--smoluchowski-brownian-tail-rigidity"></a>[Rigidity of exponential-tail limits for Brownian coagulation](../physics/mathematical-physics/smoluchowski-brownian-tail-rigidity/)
   - [lean](../physics/mathematical-physics/smoluchowski-brownian-tail-rigidity/lean/)
@@ -224,7 +224,7 @@ This is an inventory of available materials, not a count of fully formalized pap
 
 ## Chemistry
 
-- <a name="chemistry--all-proton-molecular-coulomb-nonconvexity"></a>[Counterexample to convexity of molecular Coulomb energy](../chemistry/all-proton-molecular-coulomb-nonconvexity/)
+- <a name="chemistry--all-proton-molecular-coulomb-nonconvexity"></a>[Alternative construction for previously established molecular Coulomb nonconvexity](../chemistry/all-proton-molecular-coulomb-nonconvexity/)
   - [lean](../chemistry/all-proton-molecular-coulomb-nonconvexity/lean/) · [lean-spectator](../chemistry/all-proton-molecular-coulomb-nonconvexity/lean-spectator/)
 - <a name="chemistry--hartree-fock-kinetic-energy"></a>[Counterexample to the Crisostomo–Levy–Burke kinetic-energy conjecture](../chemistry/hartree-fock-kinetic-energy/)
   - [lean](../chemistry/hartree-fock-kinetic-energy/lean/)
