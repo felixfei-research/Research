@@ -1,0 +1,262 @@
+{
+  "status": "Author native Lean kernel checks passed. Independent mathematical/source/evidence review passed (read-only inspection, not independent compiler replay).",
+  "paper": {
+    "path": "mathematics/partial-differential-equations/periodic-benjamin-ono-zero-dispersion-real-l2/periodic-benjamin-ono-zero-dispersion-real-l2.tex",
+    "pin": [
+      22960,
+      "ff3bcfb1466e09af502d1f016e5cca07c70fc2721e05dfc563a7fedb957d8c8a"
+    ],
+    "gitBlob": "916cceb690f7edd6affb252d3c34cf0cad8f9f89",
+    "scope": "Original Lemma 1: domain and resolvent construction; Eq. (3) and direct conditional nonvanishing."
+  },
+  "toolchain": {
+    "lean": "4.24.0",
+    "leanCommit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7"
+  },
+  "proof_sources": 9,
+  "distinct_named_checks": 56,
+  "theorem_declarations": 52,
+  "definition_checks": 4,
+  "moduleOrder": [
+    "BOActualHardyDomainContinuous",
+    "BOActualHardyBoundedDiagonal",
+    "BOActualScaledDerivativeResolvent",
+    "BOActualHardyToeplitzOperator",
+    "BOActualPositiveRegulatorHighResolvent",
+    "BOActualSymmetricResolventStep",
+    "BOActualAllNonrealResolvent",
+    "BOActualResolventPairing",
+    "BOActualBoundedToeplitzResolvent"
+  ],
+  "proofs": [
+    {
+      "file": "BOActualHardyDomainContinuous.lean",
+      "bytes": 5958,
+      "sha256": "aaf4fd8f7dd49bd5456fda04aa1bd602d48bfe880a09e3c100b4c3357d7f4574",
+      "gitBlob": "1c117a6a4af4ba7a1fa48088f7716d8773502b1b",
+      "returnCode": 0,
+      "labels": [
+        "actual_hardy_coefficient_square_summable",
+        "actual_hardy_parseval_norm",
+        "actual_Hardy_D_weight_summable",
+        "actual_Hardy_D_parseval",
+        "actual_Hardy_domain_coefficient_summable",
+        "actual_Hardy_character_series_norm_summable",
+        "actual_Hardy_domain_continuous_L2",
+        "actual_Hardy_domain_continuous_ae",
+        "actual_Hardy_domain_relative_D_estimate"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "terminalEvidenceSha256": "82f2ac2c62f39f248f324466799aca9cdff1b6d66b0bde840eb25b31f6b6a69b"
+    },
+    {
+      "file": "BOActualHardyBoundedDiagonal.lean",
+      "bytes": 4431,
+      "sha256": "4972aee81c81ad949e0b2d9223782642ec7492113190eef0c8a6b13991d0189c",
+      "gitBlob": "12013396232a8bd62ffe1a8454baae5889627933",
+      "returnCode": 0,
+      "labels": [
+        "actual_hardy_diagonal_mem",
+        "actualHardyDiagonalLinear",
+        "actual_hardy_diagonal_linear_coefficient",
+        "actual_hardy_diagonal_linear_bound",
+        "actualHardyBoundedDiagonal",
+        "actual_hardy_bounded_diagonal_coefficient",
+        "actual_hardy_bounded_diagonal_opNorm"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "terminalEvidenceSha256": "ff9474e44971c9560ebc42234718d32883bf96bff6e512b46d56e77308fc65bd"
+    },
+    {
+      "file": "BOActualScaledDerivativeResolvent.lean",
+      "bytes": 7574,
+      "sha256": "ffb210971c665d2021299a3ede22f00888a41a6b181834c05a3812db471c25df",
+      "gitBlob": "2a70e74d1cf321b7b7ead86ec34311f4ab4b42a3",
+      "returnCode": 0,
+      "labels": [
+        "actual_scaled_D_denom_bound",
+        "actual_scaled_D_denom_ne",
+        "actual_scaled_D_resolvent_symbol_bound",
+        "actual_scaled_D_resolvent_coeff",
+        "actual_scaled_D_resolvent_opNorm",
+        "actual_scaled_D_weighted_resolvent_symbol",
+        "actual_scaled_D_resolvent_domain",
+        "actual_scaled_D_resolvent_right",
+        "actual_scaled_D_resolvent_left",
+        "actual_scaled_D_imag_weight_bound",
+        "actual_scaled_D_imag_resolvent_derivative_norm"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "terminalEvidenceSha256": "97587cb14d7663729746a45fe17b82b6c987fe099d5d1d9ecb1e15ae3a2554db"
+    },
+    {
+      "file": "BOActualHardyToeplitzOperator.lean",
+      "bytes": 6870,
+      "sha256": "5473d5e6aabf74428b7dd4fb6182565da16ccfe23586d089986daff3847a39ad",
+      "gitBlob": "0e7913b73fc070e7aa3e68b3411c76b30d297eb4",
+      "returnCode": 0,
+      "labels": [
+        "actual_Hardy_domain_continuous_add",
+        "actual_Hardy_domain_continuous_smul",
+        "actual_Hardy_Toeplitz_product_ae",
+        "actualHardyToeplitz",
+        "actual_Hardy_Toeplitz_norm",
+        "actual_Hardy_Toeplitz_relative_D",
+        "actual_Hardy_Toeplitz_real_symmetry"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "terminalEvidenceSha256": "14f26b4e6bfe6e0299881e931b8fdc4763e521eecc2c204a5a279f6e5d68a2fd"
+    },
+    {
+      "file": "BOActualPositiveRegulatorHighResolvent.lean",
+      "bytes": 6417,
+      "sha256": "f11173db610945d1492ee29811020c10809eb58691f7e2d41eb3f525751cf4c7",
+      "gitBlob": "d604eda2d183a8bb5fc38bcce8e5171afa50f702",
+      "returnCode": 0,
+      "labels": [
+        "actual_Hardy_positive_regulator_symmetric",
+        "actual_Hardy_high_perturbation_linear_bound",
+        "actual_Hardy_positive_regulator_high_resolvent_exists"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "terminalEvidenceSha256": "ae911ee6cfeb13963b5dab3f10995a31d389b2a45efeb85babe7efff5034befe"
+    },
+    {
+      "file": "BOActualSymmetricResolventStep.lean",
+      "bytes": 4578,
+      "sha256": "2fb817a0294cfe4ec054e4c70c6c38118b083b42dc09d3d212a22b3e8332a493",
+      "gitBlob": "22518ec14b5766848489d889b6afb8c1cb3c0f46",
+      "returnCode": 0,
+      "labels": [
+        "actual_symmetric_imaginary_lower",
+        "actual_symmetric_resolvent_opNorm",
+        "actual_domain_resolvent_shift_exists",
+        "actual_symmetric_resolvent_step"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "terminalEvidenceSha256": "b20b25c9bd9549732602d7183f34027aaca787952a427a3201bbcb2541a6b84d"
+    },
+    {
+      "file": "BOActualAllNonrealResolvent.lean",
+      "bytes": 6026,
+      "sha256": "333bc97a846375662ce65e4eea7d5e6a6242fa9bae453517fbed3f085f185c7a",
+      "gitBlob": "5dc538a080fd7bf6b54de8c115d78247afcd99f2",
+      "returnCode": 0,
+      "labels": [
+        "actual_resolvent_same_halfplane",
+        "actual_positive_regulator_all_nonreal_resolvent",
+        "actualPositiveRegulatorResolvent",
+        "actual_positive_regulator_resolvent_norm"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "terminalEvidenceSha256": "2d98d1bb7a4557602788fd3a4e4f9db9101ce5305dfd253085119357446d7a53"
+    },
+    {
+      "file": "BOActualResolventPairing.lean",
+      "bytes": 6265,
+      "sha256": "5acb38b30c779a16aad8be13997cf57b19c9a2f1462405a46df0a88efbc332c2",
+      "gitBlob": "6dc9b8b451fb0e95da47a1ebf3c0faa1bd4b096d",
+      "returnCode": 0,
+      "labels": [
+        "actual_domain_resolvent_reflection",
+        "actual_domain_resolvent_diagonal_im",
+        "actual_domain_resolvent_unit_core_lower",
+        "actual_domain_resolvent_core_high_error",
+        "actual_common_domain_weak_limit_diagonal_nonzero"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "terminalEvidenceSha256": "2556cfb46949b6a3de4da4858eb9f1ccc1c4b41f4a5420f436bb14776f067cf5"
+    },
+    {
+      "file": "BOActualBoundedToeplitzResolvent.lean",
+      "bytes": 6996,
+      "sha256": "b5cf86cd7bc26a7a8aa4b443db8c7ec66ecf2ffb4540dfbdc25aad3552105f26",
+      "gitBlob": "2edbe7a66405ed1265b5ba2071bd93cdb349d806",
+      "returnCode": 0,
+      "labels": [
+        "actual_bounded_operator_large_resolvent",
+        "actual_bounded_symmetric_operator_nonreal",
+        "actual_bounded_Toeplitz_product_ae",
+        "actual_bounded_Toeplitz_agrees_domain",
+        "actual_bounded_Toeplitz_real_symmetry",
+        "actual_zero_regulator_every_nonreal_resolvent"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "terminalEvidenceSha256": "47cb7bf688359c255ceb09e6554818bdc50ba5c30897365567fdda27b99ca7e2"
+    }
+  ],
+  "combined": {
+    "file": "AuditBOActualR3.lean",
+    "bytes": 3344,
+    "sha256": "3061d88b537778ed74264c6e528e69af1b86cde88e0992a5dc982c27fb474858",
+    "gitBlob": "35840da3bf4192dc8541d17d79c71fd213ea681f",
+    "returnCode": 0,
+    "distinctNamedChecks": 56,
+    "terminalEvidenceSha256": "b2a2eacc63e917292976b5d3301f0595bb78bba737a268fb421eef8f93c87b9e"
+  },
+  "priorProvider": {
+    "module": "BOActualHardyDerivativeDomain",
+    "pin": [
+      7205,
+      "79f9bc774110c66e41e9f8d0646d47a775487df89e25667f1693ade8de21cd0e"
+    ],
+    "gitBlob": "ae2e45ac88cd7ffc72fcb939993a45cfd65ea493",
+    "publicCommit": "d875891679fc7c21a1f138bdfdac73af82e8739d"
+  },
+  "verifiedScope": [
+    "On the literal normalized Haar periodic Hardy L² space from R2, the Fourier-diagonal derivative D has its weighted ℓ² domain. Actual domain vectors have continuous boundary representatives, obtained from absolutely summable Fourier series. The head/tail bound gives arbitrarily small D coefficient in the sup norm.",
+    "For every d>0 and L² symbol φ, multiplication on the actual derivative domain through that continuous representative, followed by actual orthogonal projection, defines linear Toeplitz Tφ. It is symmetric for real-a.e. φ and infinitesimally D-bounded. Explicit weighted coefficient multiplier solves both sides of dD−z; all resolvents are built from true Banach-algebra inverses. At sufficiently large ±iY the perturbation is strictly contractive. Finite-step continuation along each half-plane uses the symmetric imaginary estimate to give genuine two-sided actual resolvents at every nonreal z. Resolvent norm ≤1/|Im z|.",
+    "For d=0 and bounded real-a.e. φ, the genuine full Hardy L² bounded Toeplitz agrees on the common derivative domain with the preceding construction, is symmetric, and admits actual two-sided resolvents at every nonreal z, proved by large-z Neumann inverse and finite-step continuation.",
+    "The actual resolvent pairing identity gives conjugate reflection, Im m=Im z times squared column norm, direct nonzero limit denominator under a supplied uniform common-vector moment, and the large imaginary-axis Eq. (3) estimate without a spectral theorem or assumed probability representation.",
+    "For T = 2π the coefficient n corresponds to the manuscript's derivative; at arbitrary T the operator is scaled by T/(2π) relative to -i∂x. No separate distributional derivative theorem is exported."
+  ],
+  "limitations": [
+    "No formal spectral theorem for unbounded operators invoked; actual inverse identities suffice for the stated cuts. The family-specific uniform core moment (from strong L² symbol convergence and d_j→0) remains to be assembled.",
+    "Rational physical Blaschke boundary multiplication, H¹-domain invariance and unbounded Eq. (4) compression; actual weighted composition covariance; full physical Eq. (5); boundary Hardy products/log mean/diagonal uniqueness and normal-family selection remain.",
+    "No full Lemma 1, Lemma 2 or actual zero-dispersion PDE theorem claimed.",
+    "Each fixed-domain nonreal inverse is checked; bounded d=0 has full Hardy L² domain and no asserted H¹ resolvent-range restriction. Mixed-regulator common-vector nonvanishing is not yet assembled. Self-adjointness follows mathematically from dense symmetric domain and surjectivity at ±i, but is not exported as a Lean self-adjointness theorem."
+  ],
+  "independentReview": {
+    "date": "2026-12-24",
+    "type": "Scoped source-to-paper mathematical review and archived receipt check",
+    "result": "PASS for stated scope",
+    "checked": "All 20 exact source/log pins, prior public provider and TeX. All 56 named checks match ordered union and standard axioms. Author native RC0 receipt corroborated by log, not independently recompiled."
+  }
+}

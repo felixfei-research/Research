@@ -1,0 +1,11 @@
+# Use pinned Lean and Mathlib in a built checkout. Compile R1 and R2 prior modules first, in their recorded order, and use LEAN_PATH including this directory.
+lake env lean -o BOActualHardyDomainContinuous.olean BOActualHardyDomainContinuous.lean
+lake env lean -o BOActualHardyBoundedDiagonal.olean BOActualHardyBoundedDiagonal.lean
+lake env lean -o BOActualScaledDerivativeResolvent.olean BOActualScaledDerivativeResolvent.lean
+lake env lean -o BOActualHardyToeplitzOperator.olean BOActualHardyToeplitzOperator.lean
+lake env lean -o BOActualPositiveRegulatorHighResolvent.olean BOActualPositiveRegulatorHighResolvent.lean
+lake env lean -o BOActualSymmetricResolventStep.olean BOActualSymmetricResolventStep.lean
+lake env lean -o BOActualAllNonrealResolvent.olean BOActualAllNonrealResolvent.lean
+lake env lean -o BOActualResolventPairing.olean BOActualResolventPairing.lean
+lake env lean -o BOActualBoundedToeplitzResolvent.olean BOActualBoundedToeplitzResolvent.lean
+lake env lean AuditBOActualR3.lean
