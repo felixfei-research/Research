@@ -78,3 +78,19 @@ After replaying the preceding packages, run:
 ```sh
 lake env sh -c 'set -e; export LEAN_PATH="$PWD:$LEAN_PATH"; while IFS= read -r f; do lean -j 1 -o "${f%.lean}.olean" "$f" || exit 1; done < BUILD-ORDER-CONCRETE-CONTACT-ANGLE.txt; lean AuditIwaniecActualR67.lean'
 ```
+
+## Actual all-exterior periodic and Euclidean potential upper bound
+
+Seventeen further checked proof modules with 58 distinct named native axiom checks. The actual original periodic primitive produces its weak exterior representation, zero mean and div–curl pairing. The closed nonempty radius constraint produces the actual envelope competitor from the previously checked contact/angle. Signed insertion on the Euclidean coordinate-subset Hilbert basis and its true adjoint signed deletion give the physical exterior anticommutation and CAR, so the real all-exterior periodic norm estimate follows without abstract coefficient, projection or contact inputs.
+
+For compact C¹ Euclidean primitives the actual continuous quotient periodization and seam derivatives, product Haar/fundamental cube integral equality, rescaling Jacobian and automatic common compact support establish the same sharp constant. The actual smooth compact cutoff multiplication, derivative product, polynomial annular error bound and Lebesgue dominated convergence now give the estimate for decaying noncompact primitives. A literal symmetric Hessian C² potential produces the exact/coexact pair whose sum is its negative Laplacian; the second sign of the coexact primitive gives the norm bound for its Hodge difference by p−1 times the negative-Laplacian input norm under the original far-field estimates.
+
+The construction/physical identification of the scalar fundamental-solution convolution for arbitrary input f, with its C² Hessian, −ΔP=f and far-field estimates, remains explicit input. Complex realification, fixed-degree bookkeeping, operator extension/duality and sharp lower witness remain separate. This is not yet the full Euclidean operator theorem.
+
+[Native audit](native-audit-euclidean-hodge-upper.json) · [Build order](BUILD-ORDER-EUCLIDEAN-HODGE-UPPER.txt)
+
+After replaying the preceding packages, run:
+
+```sh
+lake env sh -c 'set -e; export LEAN_PATH="$PWD:$LEAN_PATH"; while IFS= read -r f; do lean -j 1 -o "${f%.lean}.olean" "$f" || exit 1; done < BUILD-ORDER-EUCLIDEAN-HODGE-UPPER.txt; lean AuditIwaniecActualR8910.lean'
+```
