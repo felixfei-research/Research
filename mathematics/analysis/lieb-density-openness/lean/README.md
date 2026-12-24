@@ -227,3 +227,18 @@ After replaying preceding packages, run:
 ```sh
 lake env sh -c 'set -e; export LEAN_PATH="$PWD:$LEAN_PATH"; while IFS= read -r f; do lean -j 1 -o "${f%.lean}.olean" "$f" || exit 1; done < BUILD-ORDER-CANONICAL-LATTICE-FILLER-JOINT-CONTINUITY.txt; lean AuditLiebActualR18.lean'
 ```
+
+
+## Actual smooth Dirichlet canonical filler and finite-spin physical tube
+
+Twenty-two further proof sources and 99 distinct named checks pass the native Lean kernel. The same canonical scalar filler now has compact-C∞ approximants inside the product of an arbitrary open domain Ω, with strong convergence of values and all Cartesian jets, from the corresponding supported root approximation. This uses literal bump convolution and differentiating under the integral. The actual finite spin PiL² Hilbert fibre, all-one projection, isometric scalar embedding and Fubini marginal give exact cut-and-sewn density and normalization. The physical cut has an explicit smooth angle of R²/ell², exact plateaux, permutation invariance, a coordinate derivative bound of order 1/ell and zero outside the tube. Actual retained, removed and deficit jets have the compact-C∞ strong Dirichlet graph, and the updated residual identity follows.
+
+The final sewn graph assumes the supplied supported residual-root graph and density identity. The general weighted-product Lemma 4, relative-ball Poincaré, shrinking-tube estimates, arbitrary residual-root construction and joint full inverse lift and associated topological conclusions remain outside this scope. Independent proof-to-text and pinned source/log reviews passed; independent native replay was not repeated.
+
+[Native audit](native-audit-smooth-dirichlet-finite-spin-tube.json) · [Build order](BUILD-ORDER-SMOOTH-DIRICHLET-FINITE-SPIN-TUBE.txt)
+
+After replaying preceding packages, run:
+
+```sh
+lake env sh -c 'set -e; export LEAN_PATH="$PWD:$LEAN_PATH"; while IFS= read -r f; do lean -j 1 -o "${f%.lean}.olean" "$f" || exit 1; done < BUILD-ORDER-SMOOTH-DIRICHLET-FINITE-SPIN-TUBE.txt; lean AuditLiebActualR19202122.lean'
+```
