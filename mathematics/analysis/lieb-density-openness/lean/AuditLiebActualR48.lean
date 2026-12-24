@@ -1,0 +1,17 @@
+import LiebActualComplexSobolevGraph
+
+namespace LiebFiniteSpinSewing
+
+#print axioms actual_mollify_ae_congr
+#print axioms actual_weak_jet_unique
+#print axioms actual_H1_wave_projection_injective
+
+#print axioms actual_sobolev_energy_bounds
+#print axioms actual_H1_strong_iff_sobolev_energy
+
+#print axioms actual_complex_L2_norm_square_integral
+#print axioms actual_complex_sobolev_energy_integral
+#print axioms actual_complex_whole_space_H1_iff_distributional
+#print axioms actual_complex_H1_dirichlet_distributional
+#print axioms actual_complex_H1_wave_projection_injective
+end LiebFiniteSpinSewing

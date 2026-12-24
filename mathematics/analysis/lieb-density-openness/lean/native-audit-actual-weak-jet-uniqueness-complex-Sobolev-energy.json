@@ -1,0 +1,122 @@
+{
+  "status": "Author Mac native Lean kernel checks passed. Independent mathematical/source/evidence review passed (read-only inspection, not independent compiler replay).",
+  "paper": {
+    "path": "mathematics/analysis/lieb-density-openness/lieb-density-openness.tex",
+    "gitBlob": "7b765272",
+    "pin": [
+      22048,
+      "1c89b0a003763dd1b660757e675ca097494e77d082444d1da745124e34d320d0"
+    ]
+  },
+  "toolchain": {
+    "lean": "4.24.0",
+    "leanCommit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "mathlibCommit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7"
+  },
+  "proof_sources": 3,
+  "distinct_named_checks": 10,
+  "moduleOrder": [
+    "LiebActualWeakJetUniqueness",
+    "LiebActualSobolevEnergyTopology",
+    "LiebActualComplexSobolevGraph"
+  ],
+  "proofs": [
+    {
+      "file": "LiebActualWeakJetUniqueness.lean",
+      "bytes": 3830,
+      "sha256": "a3e4e148e9dd01a8cf77282626419b35b110638c5d1b525947b4f11b9e124173",
+      "gitBlob": "31338857608b124c6309736d97a1141ceb15c437",
+      "returnCode": 0,
+      "labels": [
+        "actual_mollify_ae_congr",
+        "actual_weak_jet_unique",
+        "actual_H1_wave_projection_injective"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "terminalEvidenceSha256": "4ff43cb5446b76b361e43ca5ece7a7ef84cfd09195c3d13d3730661f557744ad"
+    },
+    {
+      "file": "LiebActualSobolevEnergyTopology.lean",
+      "bytes": 3549,
+      "sha256": "7afaf42bb2cc1c716b0988d1617824f78feaedaacf1effc3da931e74e179100d",
+      "gitBlob": "41cd251ed771dffbe591ce7b64e97845154453cb",
+      "returnCode": 0,
+      "labels": [
+        "actual_sobolev_energy_bounds",
+        "actual_H1_strong_iff_sobolev_energy"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "terminalEvidenceSha256": "2e7746adf37720bdd227bd5e6154af7b6f09df12966942cca4a74b0cae5c0704"
+    },
+    {
+      "file": "LiebActualComplexSobolevGraph.lean",
+      "bytes": 2432,
+      "sha256": "34e35653c0562eac6857932e1dec83418841fe878bb25df6b62da473ad60aec1",
+      "gitBlob": "370ae7b1db4c91a8f4656ee2faac9f9dab11b35b",
+      "returnCode": 0,
+      "labels": [
+        "actual_complex_L2_norm_square_integral",
+        "actual_complex_sobolev_energy_integral",
+        "actual_complex_whole_space_H1_iff_distributional",
+        "actual_complex_H1_dirichlet_distributional",
+        "actual_complex_H1_wave_projection_injective"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "terminalEvidenceSha256": "cf66a68eb5c1c40eea4a1efa95bec8bf71a8a48d030eee7416f75f721b06f1d6"
+    }
+  ],
+  "combinedAudit": {
+    "file": "AuditLiebActualR48.lean",
+    "bytes": 599,
+    "sha256": "bc4029b680af9c9e93394d3792878b3c45411065bbf427cd4d3cf49a9af51404",
+    "gitBlob": "a023684406736d123b38ed404c0c87e5ff387e5c",
+    "returnCode": 0,
+    "labels": [
+      "actual_mollify_ae_congr",
+      "actual_weak_jet_unique",
+      "actual_H1_wave_projection_injective",
+      "actual_sobolev_energy_bounds",
+      "actual_H1_strong_iff_sobolev_energy",
+      "actual_complex_L2_norm_square_integral",
+      "actual_complex_sobolev_energy_integral",
+      "actual_complex_whole_space_H1_iff_distributional",
+      "actual_complex_H1_dirichlet_distributional",
+      "actual_complex_H1_wave_projection_injective"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "terminalEvidenceSha256": "94429063da057738fd6262697daeaff07fd1ee08dad765d59ed55640ee1ae876"
+  },
+  "priorProvider": {
+    "file": "LiebActualStrongToDistributional.lean",
+    "gitBlob": "f8c3de210ac2450adc67418025c8163c189d669f",
+    "pin": [
+      4253,
+      "7bac26927ae05cc5ac7839e937cff36d1992b088611a2bb8db818301e6adc09c"
+    ]
+  },
+  "scope": [
+    "Weak Cartesian derivatives are unique as actual L² classes for any complete real Hilbert fibre: if wave functions agree a.e., their literal smooth convolutions agree everywhere; derivative identity implies the convolved weak derivatives agree everywhere, and genuine strong L² approximate identity implies limits agree a.e. Therefore the wave-in-L² projection is injective on every actual supported H1_0 graph (not only whole space). The graph is not an enlarged space of arbitrary independent jets.",
+    "Defines the actual Sobolev energy squared as ||v||² + ∑ ||w_i||². Gives exact max-product vs genuine Sobolev energy bounds ||z||² ≤ E(z) ≤ (1+card I)||z||², and strong convergence equivalence for arbitrary filters, not just sequences. Literal L² norm-square integral and exact complex energy integral show these are precisely the standard Hilbert Sobolev energies.",
+    "Explicit original complex Hilbert fibre via standard realification with unchanged actual complex values: exports whole-space complex graph iff genuine distributional weak test identities, arbitrary Ω supported completion implies distributional graph, and injective wave projection. Real scalar compact smooth tests are sufficient for the vector-valued identity; this does not discard imaginary parts. No arbitrary-domain converse from AE zero exterior."
+  ],
+  "remaining": [
+    "This concerns the actual smooth-test H1_0 completion and standard entire-space distributional H1, not an arbitrary domain exterior-vanishing characterization. R44 main and R45–R47 exact supplements already reviewed and public. No new original mathematical claim, no independent native rerun."
+  ],
+  "independentReview": "Read-only independent mathematical/source/evidence review on 2026-12-24 at 12:39:12 UTC: exact R48 source/logs and R47 provider size/SHA and source blobs, original TeX pin; ten distinct standard axioms checks and actual author RC0; no independent compiler replay. Wave L² class determines its weak derivatives, but does not alone control derivative convergence; strong topology is equivalent to the actual sum of squared norms. Complex realification exact; whole-space iff, arbitrary Ω one-way."
+}
