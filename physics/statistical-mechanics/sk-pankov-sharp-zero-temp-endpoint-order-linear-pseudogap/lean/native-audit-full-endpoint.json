@@ -1,0 +1,879 @@
+{
+  "project": "SK–Pankov sharp zero temperature endpoint",
+  "paper": {
+    "path": "physics/statistical-mechanics/sk-pankov-sharp-zero-temp-endpoint-order-linear-pseudogap/sk-pankov-sharp-zero-temp-endpoint-order-linear-pseudogap.tex",
+    "gitBlob": "ac48afa10801ecb2fd879507e643ae1b0c0c77fd",
+    "sha256": "6c3efeadffa1e64c52137492d987a05793357cb829158eeea2bc47cee2041b7a"
+  },
+  "toolchain": {
+    "lean": "4.24.0",
+    "leanCommit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "mathlibCommit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7"
+  },
+  "status": "Actual original endpoint argument formalized relative to the explicit physical and cited analytic inputs in the final theorem. Independent mathematical/source review is complete for each added proof group. The 74 named combined actual Lean checks use only standard kernel axioms. The Parisi minimizer and PDE construction, cited physical and stochastic analytic inputs are not themselves formalized in this package.",
+  "proofSourceCount": 44,
+  "previousExactProofSources": 25,
+  "newProofSources": 19,
+  "previousNamedAudits": 40,
+  "newNamedAudits": 34,
+  "allCombinedNamedAudits": [
+    {
+      "name": "SKPankovContact.interval_energy_ge_of_derivative_jump",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SKPankovContact.gamma_square_contact_upper_large",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SKPankovContact.center_lower_from_gaussian_contact",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SKPankovContact.center_upper_from_derivative_contact",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SKPankovContact.core_density_floor_from_center",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SKPankovContact.actual_curvature_energy_ge_from_two_secants",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SKPankovContact.gamma_times_scale_lower_from_curvature_contact",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SKPankovContact.gamma_and_center_orders_from_original_contact_inputs",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SKPankovContact.actual_contact_moment_orders_three_four",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SKPankovContact.third_derivative_moment_from_original_ratio",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SKPankovContact.gamma_prime_times_scale_cube_from_original_moment_inputs",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SKPankovContact.gamma_prime_sharp_endpoint_after_actual_gamma_and_center",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SKPankov.ae_limit_open_event_le_of_eventually_uniform_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SKPankov.preterminal_small_field_mass_upper",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SKPankov.terminal_small_field_upper_and_no_atom",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SKPankov.terminal_no_atom_from_local_density_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SKPankov.terminal_actual_law_from_density_convergence",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SKPankov.terminal_linear_profile_and_compact_uniform_convergence",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SKPankov.terminal_locally_bounded_sequence",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SKPankov.terminal_small_field_mass_lower",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SKPankov.actual_terminal_cavity_pseudogap",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SKPankov.actual_cavity_path_integrable_drift_terminal",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SKPankov.actual_cavity_diffusion_ae_terminal",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SKPankov.actual_inverse_flow_contracts",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SKPankov.actual_inverse_terminal_time_comparison",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SKPankov.actual_inverse_trajectory_terminal_uniform_limit",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SKPankov.actual_magnetization_derivative_away_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SKPankov.actual_inverse_path_displacement",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SKPankov.actual_inverse_paths_eventual_away_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SKPankov.actual_inverse_jacobian_late_majorant",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SKPankov.actual_inverse_jacobian_integrals_uniform_limit",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SKPankov.actual_inverse_jacobian_uniform_on_spatial_set",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SKPankov.actual_inverse_density_uniform_expectation",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SKPankov.actual_inverse_density_expectation_limit_exists",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SKPankov.actual_uniform_inverse_weight",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SKPankov.actual_inverse_pathwise_terminal_weight",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SKPankov.actual_inverse_density_terminal_uniform_on_away_sets",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SKPankov.actual_local_uniform_limit_from_away_sets",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SKPankov.actual_inverse_density_terminal_locally_uniform",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SKPankov.actual_cavity_law_terminal_endpoint",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SKPankov.actual_inverse_heat_scale_drift_integral",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SKPankov.actual_inverse_heat_scale_drift_budget",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SKPankov.actual_wedge_inverse_path_heat_displacement",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SKPankov.actual_wedge_good_event_jacobian",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SKPankov.actual_wedge_density_upper_weight",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SKPankov.actual_wedge_good_event_lower_weight",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SKPankov.actual_wedge_density_expectation_two_sided",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SKPankov.actual_preterminal_wedge_glue",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SKPankov.actual_preterminal_wedge_from_inverse_and_core",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SKPankov.actual_contact_scale_supplies_wedge_inputs",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SKPankov.actual_contact_gamma_center_and_prime_family",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SKPankov.actual_contact_family_preterminal_wedge",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SKPankov.actual_SK_Pankov_endpoint_main_manuscript",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SKPankov.actual_bridge_stieltjes_weight_lower",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SKPankov.actual_expect_bridge_stieltjes_weight_lower",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SKPankov.actual_even_log_concave_peak",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SKPankov.actual_even_convex_minimum",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SKPankov.actual_density_ratio_from_tilted_bridge",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SKPankov.actual_contact_and_derivative_from_moment_laws",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SKPankov.actual_contact_analytic_inputs_derived_from_bridge_and_moments",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SKPankov.actual_SK_Pankov_endpoint_from_cited_bridge_and_moment_laws",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SKPankov.actual_forward_diff_hasDeriv",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SKPankov.actual_forward_diff_mean_value",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SKPankov.actual_third_forward_diff_mean_value",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SKPankov.actual_third_derivative_difference_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SKPankov.actual_derivative_parity",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SKPankov.actual_third_derivative_gaussian_of_value_tail",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SKPankov.actual_scaled_third_derivative_gaussian_from_heat_and_uniform_fourth",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SKPankov.actualHeatSignErf_pos_at_unit_scale",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SKPankov.actual_gaussian_tail_shift",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SKPankov.actual_heat_sign_erf_tail",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SKPankov.actual_heat_barrier_supplies_gaussian_value",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SKPankov.actual_primitive_inputs_from_heat_and_fourth_uniform",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "SKPankov.actual_SK_Pankov_endpoint_from_heat_and_uniform_fourth",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "method": "Native Lean CLI, 44 exact proof source modules in the main theorem dependency graph; all new proof sources independently reviewed. Combined importer RC0.",
+  "previousOriginalWedgeSource": "The previous standalone InverseFlowWedge.lean is preserved and remains in the build order; it is not counted among the 44 proof modules of the new endpoint graph or 74 named added checks.",
+  "sourcePins": [
+    {
+      "file": "SKPankovContactGammaUpper.lean",
+      "bytes": 12045,
+      "sha256": "48e03255847ef80c263a521cf606d45b932bbf08088185f4564debe5227b4878"
+    },
+    {
+      "file": "SKPankovCenterDensityScale.lean",
+      "bytes": 11204,
+      "sha256": "f0d3f38843577447c41fabf220c7a5ccf16bed1af1bc0d39fb00a0e03822a7e2"
+    },
+    {
+      "file": "SKPankovCurvatureGammaLower.lean",
+      "bytes": 6003,
+      "sha256": "a59bd62668aae6e54755177ea0c9b0014e9e8335383938917050a1b6723c946b"
+    },
+    {
+      "file": "SKPankovGammaAndCenterEndpoint.lean",
+      "bytes": 5809,
+      "sha256": "762e95218ec9b6ad42fa49f4c044fb1e3a245875a6a14fc799eb25e28142f52e"
+    },
+    {
+      "file": "SKPankovActualContactMomentsThreeFour.lean",
+      "bytes": 6430,
+      "sha256": "3a9362e2605c364a441908d62dbd6b239d4277345dca4d6813856a8a79cf50ce"
+    },
+    {
+      "file": "SKPankovThirdDerivativeGaussianMoment.lean",
+      "bytes": 5592,
+      "sha256": "807b273684fc5b1eb9bcd00d900eb5470fe3b2dc59d62caeaa8170386a26a634"
+    },
+    {
+      "file": "SKPankovGammaPrimeFromActualContactCurvature.lean",
+      "bytes": 6548,
+      "sha256": "2a03bb6eb99f8bf51aab1c84c90c9d05bac8776073f0764717eecef833ee978e"
+    },
+    {
+      "file": "SKPankovActualGammaPrimeEndpoint.lean",
+      "bytes": 4868,
+      "sha256": "6208cd3a8465be2fbf5a23c0ab953b4f9cdc8f4ad4fa9aab75682cf6589b5be9"
+    },
+    {
+      "file": "SKPankovTerminalMassNoAtom.lean",
+      "bytes": 5891,
+      "sha256": "9d016702741ee51cad168fc9a5d511306a5a63ede7d816f7d0ae192254b02bce"
+    },
+    {
+      "file": "SKPankovTerminalDensityIdentification.lean",
+      "bytes": 8542,
+      "sha256": "b407b18b0453fd055e98f29d82d22730f99289be32da141bb457e9a89a379d92"
+    },
+    {
+      "file": "SKPankovTerminalLinearProfile.lean",
+      "bytes": 7051,
+      "sha256": "221c7704aa06c38b554749fefeb0c8fd080f4d34db9e5ec7aa2b28fd8454a107"
+    },
+    {
+      "file": "SKPankovTerminalActualPseudogap.lean",
+      "bytes": 4448,
+      "sha256": "c995fbd0f6c9f34fc7fe3e1a8a720c4386aed9d5940f6db9c9993fcb6b95d239"
+    },
+    {
+      "file": "SKPankovActualTerminalDiffusion.lean",
+      "bytes": 3538,
+      "sha256": "8079aa148144306e871766a8b22abcb5cc6674db21883713babb2bf7c92ab084"
+    },
+    {
+      "file": "SKPankovActualInverseContraction.lean",
+      "bytes": 3869,
+      "sha256": "6731429bde07072c9ea18e57879d6b69ab79bd30c20dbbf9b24e6f56d0f8fd42"
+    },
+    {
+      "file": "SKPankovActualInverseTerminalComparison.lean",
+      "bytes": 2563,
+      "sha256": "0fc6659628178e02060b02b1a99d719bd914eced7afcd42d3b55b079abca6367"
+    },
+    {
+      "file": "SKPankovActualInverseTrajectoryLimit.lean",
+      "bytes": 5834,
+      "sha256": "e2458b0f288751e94916105e730781d676840fac6f47dc7af8e9b8dddce65683"
+    },
+    {
+      "file": "SKPankovActualJacobianLateMajorant.lean",
+      "bytes": 7849,
+      "sha256": "dcce2ed3a4428e2d98f5dd7a9d4f07a16cf3d43316a46523d4f3b151db5f62d1"
+    },
+    {
+      "file": "SKPankovActualJacobianIntegralLimit.lean",
+      "bytes": 8086,
+      "sha256": "7b91b88dcf1f3de81b50910a7c1538812d9f7e5f84b6f8c94f3867b749ad9bd8"
+    },
+    {
+      "file": "SKPankovActualInverseJacobianUniform.lean",
+      "bytes": 7426,
+      "sha256": "ae3b031e854f1d96bd49821ca8b90c85c4c3e003dae46647f2319ef70b3db98b"
+    },
+    {
+      "file": "SKPankovActualInverseDensityExpectation.lean",
+      "bytes": 5480,
+      "sha256": "3c991854f7c44471a677aefc095e9fe10aafd6c721f76b95d3dd53f2e0c05692"
+    },
+    {
+      "file": "SKPankovActualInverseWeightUniform.lean",
+      "bytes": 3520,
+      "sha256": "6bd0a3f756b5a2c2dd426854f8aaee85f42609dc8763841ec2e0c3034af8a49f"
+    },
+    {
+      "file": "SKPankovActualPathwiseTerminalWeight.lean",
+      "bytes": 5216,
+      "sha256": "1c1a937cf5da1d9b3e4add183dfdf1184cf577f22019f9078828871c7ec4189c"
+    },
+    {
+      "file": "SKPankovActualInverseDensityTerminalLimit.lean",
+      "bytes": 5736,
+      "sha256": "7315fe48b796da5ee55ad6423c01c28c0cb45e8fe965891dbaefbad4805cfdbe"
+    },
+    {
+      "file": "SKPankovActualInverseDensityLocalLimit.lean",
+      "bytes": 4322,
+      "sha256": "7771eed208a4b08fd2f102ffc47593c4635e4c39a449c78e4fd3788aae6fcb4b"
+    },
+    {
+      "file": "SKPankovActualCavityLawTerminalEndpoint.lean",
+      "bytes": 4917,
+      "sha256": "ac5126f9548646e95a0a81beaf76ac44eb5dfbfcf26b1e7a7805da33d5ea99dd"
+    },
+    {
+      "file": "SKPankovActualHeatScaleDriftBudget.lean",
+      "bytes": 2473,
+      "sha256": "35453e7bd7582ec6635cc05c448d2e2546ca14bc2ec3caa5595d1c2e3d212df6"
+    },
+    {
+      "file": "SKPankovActualWedgeGoodEvent.lean",
+      "bytes": 4085,
+      "sha256": "422a413125b7c833512837a10f83e361a24c247924d4ff0ba42a7c75d1cfabf0"
+    },
+    {
+      "file": "SKPankovActualWedgeDensityWeights.lean",
+      "bytes": 4150,
+      "sha256": "53072fa518a98b1082ba1b0a4e383036f52d6ff7888d14f5493ef13dd5b980f6"
+    },
+    {
+      "file": "SKPankovActualInverseWedgeExpectation.lean",
+      "bytes": 4509,
+      "sha256": "fd1b6e4d182d1861ac245f363073fea0b92061e73cd33423b9f3de68a74c5801"
+    },
+    {
+      "file": "SKPankovActualPreterminalWedgeComplete.lean",
+      "bytes": 10508,
+      "sha256": "d191ee9869e82e5d686e30257b98a812d130533b2140e3ae931768c179825b4a"
+    },
+    {
+      "file": "SKPankovActualContactToWedgeInputs.lean",
+      "bytes": 3345,
+      "sha256": "de8b2b70008d0c4e47cc68b2411c243cf267bb1579a65691b132a5286cfce467"
+    },
+    {
+      "file": "SKPankovActualContactAnalyticFamily.lean",
+      "bytes": 6150,
+      "sha256": "0a2ad85ec0319e2419886f6a1a4aabf2ecd9ac06ed72ee607553b185c0396f42"
+    },
+    {
+      "file": "SKPankovActualWedgeFromContactFamily.lean",
+      "bytes": 4514,
+      "sha256": "a94f9c42f0f52bb7e5516c536be4db6bd5538e139029d339c1db74544bcb97fd"
+    },
+    {
+      "file": "SKPankovActualMainEndpointManuscript.lean",
+      "bytes": 7423,
+      "sha256": "ef74bdf596045257cec59b25839989b1203be10cd3b416b65f1e65f806455fb3"
+    },
+    {
+      "file": "SKPankovActualBridgeStieltjesWeight.lean",
+      "bytes": 2798,
+      "sha256": "0188b7404e4c4fb184966141d652ef661fce8354a181e1ac49f4156bb999cba8"
+    },
+    {
+      "file": "SKPankovActualBridgeDensityRatios.lean",
+      "bytes": 4916,
+      "sha256": "74a7f0b6f03bd6fb3f89cead830005b1478d1f650c51ce06da3e695685798c54"
+    },
+    {
+      "file": "SKPankovActualContactFromMomentLaws.lean",
+      "bytes": 3778,
+      "sha256": "81a470b804f2634fc85118eddc6bd5c279152fad29cdb291e9568c538769cf00"
+    },
+    {
+      "file": "SKPankovActualContactInputsFromPhysical.lean",
+      "bytes": 7888,
+      "sha256": "f9d8976192e320b237ffd4e2c8144f0a91d9515ddc84ff84d0e9f507ce520e39"
+    },
+    {
+      "file": "SKPankovActualEndpointFromBridgeMomentLaws.lean",
+      "bytes": 3889,
+      "sha256": "163b23a334bed9ec56373e01321d8217673aacd1ad4c2c4789ddf548bdceb8e7"
+    },
+    {
+      "file": "SKPankovActualThirdDerivativeFiniteDifference.lean",
+      "bytes": 5294,
+      "sha256": "6093f8ebb4241258999e0642bf5ab791fc50d870b21dc774eb0561cedcf30e6f"
+    },
+    {
+      "file": "SKPankovActualThirdDerivativeGaussianTail.lean",
+      "bytes": 5824,
+      "sha256": "47211be52e221dae3c2aff5d53c16f7c92c9d3850b21fa8eb346e50ab19748d8"
+    },
+    {
+      "file": "SKPankovActualHeatSignGaussianValue.lean",
+      "bytes": 5685,
+      "sha256": "093a3fc17d36bf9e496a4d43916d7d343b6481cec2d2f82eed6d1e7f788547ab"
+    },
+    {
+      "file": "SKPankovActualHeatUniformPrimitive.lean",
+      "bytes": 5136,
+      "sha256": "0ce96829a6b435837aa2f34e039b1cca63d830b6f0aa18f16456ea7a329cb81d"
+    },
+    {
+      "file": "SKPankovActualEndpointHeatUniformFourth.lean",
+      "bytes": 4141,
+      "sha256": "6a842ea244a2a4b90eb7eb5d7633589fc5c1c753a9fe89c385d3144abef62425"
+    }
+  ],
+  "newModuleOrder": [
+    "SKPankovActualHeatScaleDriftBudget.lean",
+    "SKPankovActualWedgeGoodEvent.lean",
+    "SKPankovActualWedgeDensityWeights.lean",
+    "SKPankovActualInverseWedgeExpectation.lean",
+    "SKPankovActualPreterminalWedgeComplete.lean",
+    "SKPankovActualContactToWedgeInputs.lean",
+    "SKPankovActualContactAnalyticFamily.lean",
+    "SKPankovActualWedgeFromContactFamily.lean",
+    "SKPankovActualMainEndpointManuscript.lean",
+    "SKPankovActualBridgeStieltjesWeight.lean",
+    "SKPankovActualBridgeDensityRatios.lean",
+    "SKPankovActualContactFromMomentLaws.lean",
+    "SKPankovActualContactInputsFromPhysical.lean",
+    "SKPankovActualEndpointFromBridgeMomentLaws.lean",
+    "SKPankovActualThirdDerivativeFiniteDifference.lean",
+    "SKPankovActualThirdDerivativeGaussianTail.lean",
+    "SKPankovActualHeatSignGaussianValue.lean",
+    "SKPankovActualHeatUniformPrimitive.lean",
+    "SKPankovActualEndpointHeatUniformFourth.lean"
+  ],
+  "fullAuditDriver": {
+    "file": "AuditSKPankovAllEndpoint74.lean",
+    "bytes": 4961,
+    "sha256": "4dee6c422dec23cb68a6c75d0d6bf2e7425bdb52ae58185f24d0ce85ad4eeb12",
+    "nativeExitCode": 0
+  },
+  "mainEndpoint": "SKPankov.actual_SK_Pankov_endpoint_from_heat_and_uniform_fourth",
+  "conclusions": [
+    "Sharp two-sided orders of actual gamma and derivative gamma prime, center-density scale, preterminal density wedge, almost-sure terminal cavity value, locally uniform density limit away from zero, exact terminal law with continuous even nonnegative density, two-sided linear pseudogap, no atom at zero, and two-sided quadratic small-field mass. These conclusions are derived rather than assumed, along any preterminal sequence approaching one.",
+    "The original density ratios are derived from the literal tilted Brownian bridge formula and even log-concavity. Contact and differentiated-contact identities follow from the full-support identity and supplied actual Itô moment derivative laws. The actual heat-value and Gaussian magnetization/third derivative envelopes follow from the original erf comparison and a uniform fourth derivative bound, via explicit Gaussian integrals and the exact third finite-difference proof.",
+    "The original inverse path heat-scale budget, good-event estimates, actual weight expectations and full wedge are derived from the same family and actual finite-time flow. The actual integrated Jacobian and expected inverse-density limit are proved, not supplied."
+  ],
+  "external": [
+    "Actual Parisi construction and PDE regularity, tanh and erf comparison barriers (the paper proves them via capped half-line PDE comparison), uniform A and fourth derivative heat-Duhamel bounds, actual finite-time bridge identity/log-concavity and full-support/Itô moment laws, cited coercivity are explicit inputs. This packet proves the specific needed D3 Gaussian consequence by finite differences, not all-order PDE regularity.",
+    "Actual finite-time forward and inverse flow construction, conditional density change-of-variable formula, Brownian event positive probability and increment/exponential moments, preterminal density law/continuity and measurability, integrable γ remain explicit. No unconditional formalization of the whole physical PDE, no exact limiting slope and no new research claim."
+  ],
+  "limitations": [
+    "Proof assumes the original tanh/erf comparisons, uniform A and fourth derivative bounds (heat-Duhamel), actual physical/cited Parisi and bridge properties, full-support and Itô laws, coercivity and finite-time stochastic inverse/forward flow formulas. Those inputs are explicit mathematical hypotheses, not hidden kernel axioms. The final result is not an unconditional formalization of the full Parisi PDE or a proof of those external analytic statements.",
+    "All-r field extension arguments apply preterminally; no differentiability of the time-one sign datum, exact limiting amplitude, finite-N or simultaneous microscopic-field result, or new scientific result."
+  ],
+  "replay": "Compile all files in BUILD-ORDER.txt with -o NAME.olean, then check AuditSKPankovAllEndpoint74.lean. Previous standalone audit drivers retained."
+}
