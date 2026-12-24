@@ -1,0 +1,317 @@
+{
+  "status": "Author native Lean kernel checks passed. Independent scope, source and archived native evidence inspection passed (not independent compiler replay).",
+  "paper": {
+    "path": "mathematics/partial-differential-equations/periodic-benjamin-ono-zero-dispersion-real-l2/periodic-benjamin-ono-zero-dispersion-real-l2.tex",
+    "pin": [
+      22960,
+      "ff3bcfb1466e09af502d1f016e5cca07c70fc2721e05dfc563a7fedb957d8c8a"
+    ],
+    "gitBlob": "916cceb690f7edd6affb252d3c34cf0cad8f9f89",
+    "scope": "Original Lemma 1: actual physical Blaschke domain compression and finite-regulator Eq. (4)/(5), upper-half-plane fixed-point weak compression passage."
+  },
+  "toolchain": {
+    "lean": "4.24.0",
+    "leanCommit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7"
+  },
+  "proof_sources": 12,
+  "distinct_named_checks": 63,
+  "theorem_declarations": 56,
+  "definition_checks": 7,
+  "moduleOrder": [
+    "BOActualPhysicalBlaschkeMultiplier",
+    "BOActualHardyShiftGraph",
+    "BOActualBlaschkeDerivativeGraph",
+    "BOActualBlaschkeCommutatorBoundary",
+    "BOActualHardyPoissonCompression",
+    "BOActualHardyKernelDomain",
+    "BOActualVariableDomainMoment",
+    "BOActualPhysicalRegulatorCompression",
+    "BOActualPhysicalSchurResolvent",
+    "BOActualPhysicalSchurPerturbation",
+    "BOActualMixedRegulatorSchurData",
+    "BOActualMixedRegulatorWeakSchur"
+  ],
+  "proofs": [
+    {
+      "file": "BOActualPhysicalBlaschkeMultiplier.lean",
+      "bytes": 2817,
+      "sha256": "62f22a7ffa5cc1e898c15d982a668fcdda03040ed3a7ebdeef933f3eed99be74",
+      "gitBlob": "ba6f4827e0e89c4210ddb91f7609a8aaabf562b1",
+      "returnCode": 0,
+      "labels": [
+        "actual_circle_blaschke_isometry",
+        "actual_circle_blaschke_inverse_denom",
+        "actual_circle_blaschke_multiplier_ae"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "terminalEvidenceSha256": "fd7033b5388aaeacd89f73903510dbba845905852780d0dd9cbee99a4dda5733"
+    },
+    {
+      "file": "BOActualHardyShiftGraph.lean",
+      "bytes": 4487,
+      "sha256": "6ec2537882f91bffd58ad05493e742ddd86d97fc3791652c54c22a6d1b563c62",
+      "gitBlob": "dd9dedfe29db13686709c3c189e0e6eee21730f7",
+      "returnCode": 0,
+      "labels": [
+        "actual_hardy_derivative_from_coeff",
+        "actual_hardy_derivative_graph_closed",
+        "actual_hardy_shift_adjoint_left_inverse",
+        "actual_hardy_shift_coeff_zero",
+        "actual_hardy_shift_coeff_succ",
+        "actual_hardy_backward_shift_coeff",
+        "actual_hardy_shift_graph",
+        "actual_hardy_backward_shift_graph"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "terminalEvidenceSha256": "03ff07bd919e791d1248af44c92dbcb74f8636c4479af787233054893578e255"
+    },
+    {
+      "file": "BOActualBlaschkeDerivativeGraph.lean",
+      "bytes": 4435,
+      "sha256": "11a8fd65fbe3b604d235b0328d669ee05873e8ae91d07af6274dc81419c74332",
+      "gitBlob": "ca6ed0a9b62205f0d085fd3a07448fcaae1ee133",
+      "returnCode": 0,
+      "labels": [
+        "actual_hardy_inverse_denom_equation",
+        "actual_hardy_inverse_denom_graph",
+        "actual_hardy_circle_blaschke_graph"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "terminalEvidenceSha256": "4c7407c7299f3198c28280873d698a642b9dbf2cd0891309e20cd17433beaff7"
+    },
+    {
+      "file": "BOActualBlaschkeCommutatorBoundary.lean",
+      "bytes": 5483,
+      "sha256": "8bc1ca9789213f0b1327a089f09f7da6d1e50188a87e56e892d7c04444063031",
+      "gitBlob": "2723de8ff44f4d033e5fdfa0d98e812ba54e7a6a",
+      "returnCode": 0,
+      "labels": [
+        "actual_hardy_circle_blaschke_comm_graph",
+        "actual_hardy_inverse_denom_ae",
+        "actual_hardy_circle_blaschke_comm_ae",
+        "actual_hardy_blaschke_adjoint_graph"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "terminalEvidenceSha256": "bb750249538ba6f57b8ae26dd0cd534d6324920684b01715b78edbe78bb93989"
+    },
+    {
+      "file": "BOActualHardyPoissonCompression.lean",
+      "bytes": 6915,
+      "sha256": "22d23276e8d7be584c3943859bbb6e55d60236f6da5e706d6a18ef8f7b774970",
+      "gitBlob": "5ad43bcb1aff2f09468d4416e4ea6d9044033280",
+      "returnCode": 0,
+      "labels": [
+        "actualHardyPoissonContinuous",
+        "actual_hardy_poisson_symbol_ae",
+        "actual_hardy_poisson_symbol_bounded",
+        "actual_hardy_circle_blaschke_adjoint_left_inverse",
+        "actual_hardy_circle_blaschke_unit_boundary",
+        "actual_hardy_blaschke_comm_compression_poisson",
+        "actual_hardy_blaschke_derivative_compression",
+        "actual_hardy_blaschke_toeplitz_compression"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "terminalEvidenceSha256": "0a254833c8903be749963f0d9943d48f7efa06c399688e550d6b7eb77fe3d966"
+    },
+    {
+      "file": "BOActualHardyKernelDomain.lean",
+      "bytes": 5484,
+      "sha256": "ecb832c4384524c24ec7ccb931056fce557e22eae92ccdd7888d611062cf3638",
+      "gitBlob": "4733c287cc6eb2528e827ed65068f1568d8d8c28",
+      "returnCode": 0,
+      "labels": [
+        "actual_hardy_shift_basis_eq",
+        "actual_physical_kernel_norm",
+        "actual_physical_kernel_inverse_denom",
+        "actualPhysicalHardyKernelDomain",
+        "actual_physical_kernel_boundary_ae",
+        "actual_physical_kernel_B_adjoint_zero",
+        "actual_physical_kernel_decomposition",
+        "actual_physical_kernel_domain_decomposition"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "terminalEvidenceSha256": "01bbc5f9c31695891c05c4f0ff148c27dc61de5a7c24669079b842e5dd295421"
+    },
+    {
+      "file": "BOActualVariableDomainMoment.lean",
+      "bytes": 2276,
+      "sha256": "1b84cb3743435b947f18123f21d54890ddfed30ef1ebbe7b46013e1cc13fd352",
+      "gitBlob": "f776b21971defefd8d897b06fcf988a65637b3d8",
+      "returnCode": 0,
+      "labels": [
+        "actual_variable_domain_weak_limit_diagonal_nonzero",
+        "actual_variable_domain_core_high_error"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "terminalEvidenceSha256": "6575f2b45d11d18d5be9918659bce534f1631428c7838ca32f992ba5af7e123b"
+    },
+    {
+      "file": "BOActualPhysicalRegulatorCompression.lean",
+      "bytes": 6382,
+      "sha256": "1a962a097886124a60e1d3d05ed8fe3ce46a65605546d7b36b0e8b506d496740",
+      "gitBlob": "28f1c63b3c7be4687d4aa068f24b6c870d27d642",
+      "returnCode": 0,
+      "labels": [
+        "actual_hardy_toeplitz_symbol_add",
+        "actual_hardy_toeplitz_symbol_smul",
+        "actual_hardy_regulator_core_convergence",
+        "actualHardyBlaschkeOnDomain",
+        "actual_hardy_positive_regulator_lower_block",
+        "actual_hardy_poisson_real",
+        "actual_hardy_regulator_compressed_symbol_real",
+        "actual_hardy_zero_bounded_compression"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "terminalEvidenceSha256": "4165d911ba6d9bf7175c03514baa03477f20f0c94f8e92d3a23d6a8887f2023f"
+    },
+    {
+      "file": "BOActualPhysicalSchurResolvent.lean",
+      "bytes": 6447,
+      "sha256": "394309d43cc42d8e0c79699dbc613f80e1bd679febd9ba1067839fc88dc6288e",
+      "gitBlob": "f43e4a9127415ee00fa3ab767e0b5fca9a31f69a",
+      "returnCode": 0,
+      "labels": [
+        "actual_domain_resolvent_diagonal_ne_zero",
+        "actual_physical_kernel_ne_zero",
+        "actual_physical_kernel_poisson_ae",
+        "actual_positive_regulator_physical_schur",
+        "actualZeroRegulatorResolvent",
+        "actual_zero_regulator_physical_schur"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "terminalEvidenceSha256": "a26586a789a046f93d7357ad27b90273bf32d0de6a5817fb9846e53b98f420d2"
+    },
+    {
+      "file": "BOActualPhysicalSchurPerturbation.lean",
+      "bytes": 4394,
+      "sha256": "a21132968d1123fe75157d0ccf36b23c8e0288709096171b4ef8d4c2337bfa91",
+      "gitBlob": "54b23d98d2932885106d55affd7cd6fa7c8b69b1",
+      "returnCode": 0,
+      "labels": [
+        "actual_hardy_bounded_toeplitz_opNorm",
+        "actual_positive_physical_schur_perturbation"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "terminalEvidenceSha256": "3db62690cd1fcf82ecde6484add9813321f2bb3ce47fed6ea6837711a9d2a4ee"
+    },
+    {
+      "file": "BOActualMixedRegulatorSchurData.lean",
+      "bytes": 5485,
+      "sha256": "a175f786e255b979bdd2be428123839932cfadd4a6fad08cdfedff24941db829",
+      "gitBlob": "c0e642df54d417342c3714f0ba2a9d922a1f5bc0",
+      "returnCode": 0,
+      "labels": [
+        "actualPositivePhysicalSchurData",
+        "actualZeroPhysicalSchurData",
+        "actual_physical_schur_data_exists",
+        "actualPhysicalSchurData",
+        "actual_selected_positive_physical_domain",
+        "actual_selected_zero_physical_domain"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "terminalEvidenceSha256": "56189249d060bf0e8dbf7c17f8202a5d6fcecfc9427cf7177a8818e1833da9f3"
+    },
+    {
+      "file": "BOActualMixedRegulatorWeakSchur.lean",
+      "bytes": 4899,
+      "sha256": "37c29f17bc08d132feaa46bed715e3c142d39fa09c5f5fd34f04e3512935ceee",
+      "gitBlob": "ea1bc7422e38c279ddb13e49d6beea338097021d",
+      "returnCode": 0,
+      "labels": [
+        "actual_physical_schur_family_core_uniform",
+        "actual_physical_schur_family_kernel_nonzero",
+        "actual_physical_schur_family_lower_perturbation_tendsto",
+        "actual_physical_schur_family_weak_limit",
+        "actual_mixed_regulator_weak_physical_schur"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "terminalEvidenceSha256": "1408ec4ff23739a0f02cb5de92d51aecc598b7921378dbc6e92d2c2b7373bd6f"
+    }
+  ],
+  "combined": {
+    "file": "AuditBOActualR4.lean",
+    "bytes": 3804,
+    "sha256": "21443b7c658bef90cf0668a9c1e3cf5b636adf62d94f33ba4d9bdfc273a259a5",
+    "gitBlob": "f4b3c570958aaf2d5c173b1cae97380966f6e4c3",
+    "returnCode": 0,
+    "distinctNamedChecks": 63,
+    "terminalEvidenceSha256": "d291868c84df3afa177201bc43dee437c1a628fe3a0d8c66aef305c1fc89715c"
+  },
+  "priorProvider": {
+    "module": "BOActualBoundedToeplitzResolvent",
+    "pin": [
+      6996,
+      "b5cf86cd7bc26a7a8aa4b443db8c7ec66ecf2ffb4540dfbdc25aad3552105f26"
+    ],
+    "gitBlob": "2edbe7a66405ed1265b5ba2071bd93cdb349d806",
+    "publicCommit": "37fec092a03fd6b26f4f36d7cd39399e6e309657"
+  },
+  "verifiedScope": [
+    "Original Lemma 1 Eq. (4): actual rational isometry equals literal boundary Blaschke multiplication on full normalized Haar Hardy L², with b=conj(a) parameter in the denominator. True weighted D graph (closed) and shift/backshift commutators; denominator inverse graph constructed by forward coefficient recurrence. B and its adjoint preserve D, and the actual bounded commutator [D,B] on that graph has boundary value ξ b_a'(ξ) f. Actual operator identities B*DB=D+T_{P_a} and B*TφB=Tφ on D for arbitrary L² symbol follow by tested orthogonal-projection integrals with literal conj(b_a)b_a=1 and conjugated Poisson derivative. Bounded φ zero-regulator compression extends by actual D density to all Hardy L².",
+    "The normalized physical kernel has norm one, lies in D, is orthogonal to B range, has literal rational representative and |k_a|²=P_a a.e.; decompositions on full H and on D have actual adjoint B* vector in the respective domain. Actual lower diagonal block on D equals the positive regulator with symbol φ+dP_a; realness of that symbol and positive parameter ensure actual two-sided inverse from R3. For zero-regulator bounded real φ the domain remains full H and lower block exactly A.",
+    "Original Eq. (5) for both positive and zero realizations is now a theorem with actual constructed Schur inverses and nonzero diagonal (no cLeft assumption). Exact perturbation op-norm ≤ d ||P_a||∞/|Im z|² follows from literal second inverse identity and bounded Toeplitz norm.",
+    "Real mixed nonnegative d_j→0, φ_j→φ strongly L² with full zero-regulator L² bounded real symbols: each actual domain is chosen separately, no artificial H¹ range condition for d_j=0. Core action on any fixed D vector agrees with d_j D + T_φj; actual strong core convergence by continuous symbol map yields uniform moment. Variable-domain Eq. (3) and upper-half-plane nonvanishing hold for unit common test vector under uniform bound, and kernel-specific nonvanishing is derived from the actual strong core convergence. For each fixed a and fixed Im z>0, a supplied WOT limit of these actual resolvents satisfies the exact limiting physical scalar Schur compression Eq. (5), with Q-R tending to zero in norm."
+  ],
+  "limitations": [
+    "R4 proves fixed-a, fixed-upper-half-plane weak-limit compression conditional on existing WOT limit, not weak normal-family extraction or uniqueness. Lower-half-plane counterpart follows mathematically by conjugation; variable-domain reflection assembly and normal-family holomorphy/extraction not yet exported.",
+    "The full physical boundary weighted-composition W_a, transformation of symbols and Eq. (7), Eq. (6) boundary Hardy product upgrade, Eq. (8)-(9) logarithmic mean, unique diagonal operator identification, actual weak unitary families and PDE selection remain. R1 interior Eq. (6) is already exact but not a boundary assertion.",
+    "At period 2π, D coefficient n matches manuscript scaling; for other periods D is scaled by T/(2π) relative to -i∂x. No separate distributional derivative characterization or unbounded self-adjointness/spectral theorem is asserted. No full Lemma 1, Lemma 2 or PDE theorem.",
+    "The finite-j Eq. (5) is checked at every nonreal z. The exact weak-limit statement is upper-half-plane at a fixed a and z with supplied WOT limit, not unconditional regulator selection.",
+    "For variable T, physical d multiplies the normalized generator with d_source=(2π/T)d_phys. The checked core convergence is strong on a fixed common core vector, not strong resolvent convergence."
+  ],
+  "independentReview": {
+    "date": "2026-12-24",
+    "type": "Scoped source-to-paper mathematical review and archived receipt check",
+    "result": "PASS, no proof repairs",
+    "checked": "All 26 source/log pins, 13 source blob IDs, R3 provider and TeX. 63 named checks (56 theorems and 7 definitions) and only standard axioms. Thirteen author Mac RC0 invocations corroborated by logs, no independent recompilation."
+  }
+}
