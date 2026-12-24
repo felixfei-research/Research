@@ -4,7 +4,7 @@
 
 [Research home](../README.md) · [Full research index](index.md)
 
-106 projects with 315 Lean or formalization directories.
+106 projects with 316 Lean or formalization directories.
 
 This is an inventory of available materials, not a count of fully formalized papers. See each project and package README for its scope and replay instructions.
 
@@ -94,6 +94,7 @@ This is an inventory of available materials, not a count of fully formalized pap
   - [lean](../mathematics/geometry/capillary-santalo-all-acute/lean/)
 - <a name="mathematics--geometry--symplectic-polar-ehz-capacity-equality"></a>[Equality in the symplectic-polar Ekeland–Hofer–Zehnder capacity product](../mathematics/geometry/symplectic-polar-ehz-capacity-equality/)
   - [lean](../mathematics/geometry/symplectic-polar-ehz-capacity-equality/lean/)
+  - [lean-planar-santalo-reduction](../mathematics/geometry/symplectic-polar-ehz-capacity-equality/lean-planar-santalo-reduction/)
 - <a name="mathematics--analysis--minkowski-measurable-jordan-drum-no-second-weyl-coefficient"></a>[A Minkowski-measurable Jordan drum with no second Weyl coefficient](../mathematics/analysis/minkowski-measurable-jordan-drum-no-second-weyl-coefficient/)
   - [lean](../mathematics/analysis/minkowski-measurable-jordan-drum-no-second-weyl-coefficient/lean/) · [lean-actual-connected-spectral-transfer](../mathematics/analysis/minkowski-measurable-jordan-drum-no-second-weyl-coefficient/lean-actual-connected-spectral-transfer/) · [lean-jordan-geometry](../mathematics/analysis/minkowski-measurable-jordan-drum-no-second-weyl-coefficient/lean-jordan-geometry/) · [lean-printed-room-spray](../mathematics/analysis/minkowski-measurable-jordan-drum-no-second-weyl-coefficient/lean-printed-room-spray/)
 - <a name="mathematics--analysis--truncated-laplacian-circumradius-dirichlet"></a>[Exact principal eigenvalue of the largest-Hessian operator on convex domains](../mathematics/analysis/truncated-laplacian-circumradius-dirichlet/)
