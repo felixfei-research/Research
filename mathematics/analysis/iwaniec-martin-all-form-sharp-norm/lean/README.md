@@ -94,3 +94,19 @@ After replaying the preceding packages, run:
 ```sh
 lake env sh -c 'set -e; export LEAN_PATH="$PWD:$LEAN_PATH"; while IFS= read -r f; do lean -j 1 -o "${f%.lean}.olean" "$f" || exit 1; done < BUILD-ORDER-EUCLIDEAN-HODGE-UPPER.txt; lean AuditIwaniecActualR8910.lean'
 ```
+
+## Actual planar and all-dimensional fixed-degree sharp lower witness
+
+This supplement contains 23 additional kernel-checked Lean proof sources and an exact audit of 92 named statements. It formalizes the original §5 planar cutoff witness, the genuine radial derivatives including the origin, the central logarithmic integrals, and the exact cutoff-collar power integrals. Their ratio tends to p−1. Actual coordinate exterior primitives, signed insertion/deletion, isometric embedding, and product Lebesgue integration give the real planar compact C¹ witness.
+
+For every dimension 2+m and homogeneous degree r+1 with 0≤r≤m, the normalized true transverse product field is P(x,y/L)+L⁻¹Q(x,y/L). Its genuine fixed-support power-integral limit and exact Lebesgue factor L^m yield the positive transverse cutoff mass times the planar energy. All transverse derivative components stay in the same required degree. The final `actual_all_degree_exterior_lower_witness` gives actual real compact C¹ primitives with nonzero plus norm and a minus/plus norm ratio exceeding any C<p−1, for p>2. This uses the original lower-bound construction and does not claim a separate mathematical novelty.
+
+The actual operator's Fourier multiplier action on these primitive pairs, the full physical fundamental-solution realization, complex norm, operator extension, duality for p<2, and p=2 and extreme-degree endpoints remain separate. In particular these are sharp lower witnesses for the compact primitive class, not yet a fully formalized Euclidean operator norm theorem.
+
+[Native audit](native-audit-all-degree-sharp-lower.json) · [Build order](BUILD-ORDER-ALL-DEGREE-SHARP-LOWER.txt)
+
+After replaying preceding packages, run:
+
+```sh
+lake env sh -c 'set -e; export LEAN_PATH="$PWD:$LEAN_PATH"; while IFS= read -r f; do lean -j 1 -o "${f%.lean}.olean" "$f" || exit 1; done < BUILD-ORDER-ALL-DEGREE-SHARP-LOWER.txt; lean AuditIwaniecActualR1112.lean'
+```
