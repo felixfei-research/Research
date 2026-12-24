@@ -1,9 +1,9 @@
 # Relative entropy can increase in homogeneous inelastic hard-sphere gases
 
 **Felix Dongting Fei**  
-December 17, 2026
+December 17, 2026; scope clarified December 24, 2026
 
-**Abstract.** For the three-dimensional homogeneous inelastic hard-sphere Boltzmann equation, relative entropy with respect to the genuine radial homogeneous cooling profile can increase for smooth positive isotropic data of the same mass, mean velocity and temperature. This holds for every restitution coefficient \(0<e<1\), both with instantaneous-temperature normalization and in the distinct constant Gaussian anti-drift equation. For instantaneous normalization the initial entropy can be arbitrarily small and its lower right slope arbitrarily large; a separate construction gives increasing entropy arbitrarily close in \(L^1(1+|v|^3)\). For constant anti-drift, the collisional production itself can be positive for data converging to the reference in a weak exponential weight and each fixed Sobolev norm. In the known near-elastic attraction range the same data converge at long times to that reference.
+**Abstract.** For the three-dimensional homogeneous inelastic hard-sphere Boltzmann equation, relative entropy with respect to the genuine radial homogeneous cooling profile can increase for smooth positive isotropic data of the same mass, mean velocity and temperature. This holds for every restitution coefficient \(0<e<1\), both with instantaneous-temperature normalization and in the distinct constant Gaussian anti-drift equation. For instantaneous normalization the initial entropy can be arbitrarily small and its lower right slope arbitrarily large; a separate construction gives increasing entropy arbitrarily close in \(L^1(1+|v|^3)\). For constant anti-drift, the leading positive contribution to the entropy rate comes from hot–cold collisions, for data converging to the reference in a weak exponential weight and each fixed Sobolev norm. In the known near-elastic attraction range the same data converge at long times to that reference.
 
 Parts I and II treat the same instantaneous-temperature equation, including the local extension in the third-moment norm. Part III uses a different, constant drift and a different mechanism. The entropy comparisons are for the actual one-particle equation. Equation and section numbers are local to each part.
 
