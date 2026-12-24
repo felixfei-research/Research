@@ -50,3 +50,17 @@ operator theorem has been formalized.
 ```sh
 lake env sh -c 'set -e; export LEAN_PATH="$PWD:$LEAN_PATH"; while IFS= read -r f; do lean -j 1 -o "${f%.lean}.olean" "$f" || exit 1; done < BUILD-ORDER-SECTION2-3.txt; lean AuditIwaniecActualSection2And3.lean'
 ```
+
+## Actual periodic contact and coclosed gauge
+
+Twenty-three further proof modules and 92 named kernel checks establish genuine Haar torus translations, weak constraint preservation, even-averaged cap perturbations, actual periodic FTC integration by parts, and the limiting contact pairing. Actual Fourier uniqueness yields the residual's almost-everywhere vanishing on strict slack. The actual center-difference Hodge identity, Fourier-mode exterior nilpotence and totality then derive the coclosed identities from the actual weak orthogonal gauge and prove the original angle (2.3), relative to strong first-order L² derivative limits and the physical exterior coefficients.
+
+The concrete localized smooth mollifier and uniform jet bounds, primitive smooth translation estimate, actual first-order derivative existence, weak derivative locality and physical exterior coefficient realization remain explicit interfaces. The Euclidean transference, sharp lower witness and duality in §§4–5 are not checked here. This is not an assertion of a fully formalized Euclidean theorem.
+
+[Native audit](native-audit-periodic-contact-gauge.json) · [Build order](BUILD-ORDER-PERIODIC-CONTACT-GAUGE.txt)
+
+After replaying the preceding section 2–3 package, run:
+
+```sh
+lake env sh -c 'set -e; export LEAN_PATH="$PWD:$LEAN_PATH"; while IFS= read -r f; do lean -j 1 -o "${f%.lean}.olean" "$f" || exit 1; done < BUILD-ORDER-PERIODIC-CONTACT-GAUGE.txt; lean AuditIwaniecActualR345.lean'
+```
