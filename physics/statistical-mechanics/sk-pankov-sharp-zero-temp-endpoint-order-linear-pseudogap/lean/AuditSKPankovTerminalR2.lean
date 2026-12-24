@@ -1,0 +1,16 @@
+import SKPankovActualCavityLawTerminalEndpoint
+
+#print axioms SKPankov.actual_magnetization_derivative_away_zero
+#print axioms SKPankov.actual_inverse_path_displacement
+#print axioms SKPankov.actual_inverse_paths_eventual_away_zero
+#print axioms SKPankov.actual_inverse_jacobian_late_majorant
+#print axioms SKPankov.actual_inverse_jacobian_integrals_uniform_limit
+#print axioms SKPankov.actual_inverse_jacobian_uniform_on_spatial_set
+#print axioms SKPankov.actual_inverse_density_uniform_expectation
+#print axioms SKPankov.actual_inverse_density_expectation_limit_exists
+#print axioms SKPankov.actual_uniform_inverse_weight
+#print axioms SKPankov.actual_inverse_pathwise_terminal_weight
+#print axioms SKPankov.actual_inverse_density_terminal_uniform_on_away_sets
+#print axioms SKPankov.actual_local_uniform_limit_from_away_sets
+#print axioms SKPankov.actual_inverse_density_terminal_locally_uniform
+#print axioms SKPankov.actual_cavity_law_terminal_endpoint
