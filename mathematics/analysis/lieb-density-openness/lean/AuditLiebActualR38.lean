@@ -1,0 +1,4 @@
+import LiebActualH1FermionSurjectivity
+#print axioms LiebFiniteSpinSewing.actual_parametric_section_global
+#print axioms LiebFiniteSpinSewing.actual_H1_fermion_continuous_section
+#print axioms LiebFiniteSpinSewing.actual_H1_fermion_density_surjective

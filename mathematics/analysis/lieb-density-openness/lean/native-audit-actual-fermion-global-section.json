@@ -1,0 +1,91 @@
+{
+  "status": "Lean 4.24.0 native compilation: one proof file and combined audit; three standard-axiom declarations.",
+  "paper": {
+    "path": "mathematics/analysis/lieb-density-openness/lieb-density-openness.tex",
+    "pin": [
+      22048,
+      "1c89b0a003763dd1b660757e675ca097494e77d082444d1da745124e34d320d0"
+    ]
+  },
+  "toolchain": {
+    "lean": "4.24.0",
+    "leanCommit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "mathlibCommit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7"
+  },
+  "nativeProofSources": 1,
+  "nativeNamedAudits": 3,
+  "moduleOrder": [
+    "LiebActualH1FermionSurjectivity"
+  ],
+  "sourcePins": [
+    {
+      "file": "LiebActualH1FermionSurjectivity.lean",
+      "pin": [
+        1975,
+        "28facd389c6e9c304b49410ca4ada26c1e24102102ef609a260955e0f072b26d"
+      ],
+      "gitBlob": "46b6a84d63c4a3cbcbeac73267b6881cbcd4d554"
+    },
+    {
+      "file": "AuditLiebActualR38.lean",
+      "pin": [
+        251,
+        "d7b2ff16f0ad855a9bbdcc3273ea03264d9acf416fac264fa611dffc7bd48465"
+      ],
+      "gitBlob": "d392d6560236f778cb010fda71c438697e5063fb"
+    }
+  ],
+  "individual": [
+    {
+      "module": "LiebActualH1FermionSurjectivity",
+      "returnCode": 0,
+      "logPin": [
+        353,
+        "18a27e51af0f24b3ae0638c3a364b3a44ba5a735578baf3cabaafd3bd0d2c15b"
+      ],
+      "labels": [
+        "actual_parametric_section_global",
+        "actual_H1_fermion_continuous_section",
+        "actual_H1_fermion_density_surjective"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ],
+  "combined": {
+    "module": "AuditLiebActualR38",
+    "returnCode": 0,
+    "logPin": [
+      353,
+      "18a27e51af0f24b3ae0638c3a364b3a44ba5a735578baf3cabaafd3bd0d2c15b"
+    ],
+    "labels": [
+      "actual_parametric_section_global",
+      "actual_H1_fermion_continuous_section",
+      "actual_H1_fermion_density_surjective"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "scope": [
+    "Actual unconditional continuous section on nonempty open Ω, N≥2, every positive spatial dimension, finite positive spin dimension, fixed unit auxiliary Hilbert vector. Uses actual R37 countably disjoint supported normalized fermion states to choose existing Ψ0, then R36 actual canonical parametric lift T(Ψ0,s). True `Function.RightInverse` and `Function.Surjective` for the forward square-root-density map on the genuine H¹₀ completion subtypes. No extra seed hypothesis."
+  ],
+  "remaining": [
+    "Only fermionic branch; no bosonic Hardy, N=1, phase quotient, or independent native replay claimed."
+  ],
+  "priorProvider": {
+    "file": "LiebActualH1FibreContractibility.lean",
+    "gitBlob": "556ae0637a5cf037b63dc65bd15e83b14cb2681c"
+  },
+  "independentReview": {
+    "status": "PASS",
+    "method": "Independent read-only review checked all four source/log artifacts sizes and SHA, all three standard axiom labels, two author native RC0 receipts; no independent rerun.",
+    "scope": "Actual nonempty open Ω and R37 physical seed P(0) supply unconditional continuous global right inverse and surjectivity. No uniqueness, equivariance, trivialization, bosonic or phase quotient."
+  }
+}
