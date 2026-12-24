@@ -1,14 +1,15 @@
 \documentclass[11pt]{amsart}
 \usepackage{amsmath,amssymb}
 \usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={An alternative multiscale proof of the logarithmic bound for steady planar wall-to-wall heat transport},pdfauthor={Felix Dongting Fei},pdflang={en-US}}
 \newtheorem{theorem}{Theorem}
 \allowdisplaybreaks[2]
-\title[Optimal steady planar heat transport]{The sharp logarithmic bound for steady planar wall-to-wall heat transport}
+\title[Alternative proof of planar heat transport]{An alternative multiscale proof of the logarithmic bound for steady planar wall-to-wall heat transport}
 \author{Felix Dongting Fei}
-\date{20 December 2026 (manuscript date)}
+\date{24 December 2026 (revised; original manuscript 20 December)}
 \begin{document}
 \begin{abstract}
-We prove a matching upper bound for optimal steady planar heat transport between flat no-slip walls under an enstrophy constraint. The enhancement has order \(\mathrm{Pe}^{2/3}(\log\mathrm{Pe})^{-4/3}\) at each fixed horizontal period. Our upper bound is uniform in the period and permits nonzero horizontal through-flow. Its main ingredient is a family of dual tests localized by the streamfunction and by distance to one wall.
+The sharp logarithmic order for optimal steady planar wall-to-wall heat transport under an enstrophy constraint was established in Titov's public proof (14 December 2026). This note gives an alternative multiscale variational argument for the same upper bound. Together with the lower construction of Doering and Tobasco it recovers the order \(\mathrm{Pe}^{2/3}(\log\mathrm{Pe})^{-4/3}\) at each fixed horizontal period. As in Titov's result, the upper bound is uniform in the period and permits nonzero horizontal through-flow. We claim neither priority for this scaling law nor a new sharp prefactor.
 \end{abstract}
 \maketitle
 \section{Model, theorem and exact prior scope}
@@ -30,7 +31,7 @@ For every fixed \(\ell>0\), as \(\mathrm{Pe}\to\infty\),
 The upper bound has universal constants independent of \(\ell\). The existing lower construction applies for every fixed period and sufficiently large \(\mathrm{Pe}\). Here \(\asymp\) is two-sided comparison, not an asymptotic prefactor.
 \end{theorem} There is no claim for time-dependent flow, three dimensions, curved or rough walls, free slip, moderate-\(\mathrm{Pe}\) \(6/11\) power, optimal-design uniqueness, or actual buoyancy-driven realizability.
 
-The matching lower bound is due to Doering and Tobasco \cite[Section 5, Proposition 5.1]{DT}. The upper bound answers the large-P\'eclet-number question of Souza, Tobasco, and Doering \cite[Section 6(ii)]{STD} and establishes the logarithmic order in Kumar's conjecture \cite[Conjecture 1.4]{Kumar}.
+The matching lower bound is due to Doering and Tobasco \cite[Section 5, Proposition 5.1]{DT}. Titov's earlier public proof \cite{Titov}, Theorem 1 and Sections 2, 5 and 6, already gives the upper bound for arbitrary period, finite \(H^1\) no-slip fields and possible horizontal through-flow; it answers the large-P\'eclet-number question of Souza, Tobasco, and Doering \cite[Section 6(ii)]{STD} and establishes the logarithmic order in Kumar's conjecture \cite[Conjecture 1.4]{Kumar}. Our original manuscript was publicly available by 21 December 2026, 13:45:45 UTC (\href{https://github.com/felixfei-research/Research/blob/381235fe98705423dae0817f4eca523f3e751596/physics/mathematical-physics/steady-planar-wall-to-wall-optimal-heat-transport/manuscript.pdf}{fixed version}). The earlier solution was publicly posted on December 14. We present a variant argument using dual tests localized by the streamfunction and distance to one wall; we do not claim the first proof or a distinct main theorem.
 
 \section{Exact variational normalization}
 
@@ -59,7 +60,11 @@ We prove that for some universal \(a_*>0\) and \(c_*>0\), every normalized pair 
 \[
                    A\sqrt{E_uE_\xi}\ \ge c_*[\log(1/A)]^2. \tag{3.1}
 \]
-No Fourier structure, polarity condition on \(w\xi\), or near-optimal shape hypothesis is used.
+This estimate is also a consequence of Titov's earlier bound and the normalization in Section 2. For a fixed normalized pair, rescale to \(\mathrm{Pe}^{2}=B/A\); the variational denominator is \(2A\). For small \(A\), the earlier upper bound gives
+\[
+ 2A\ge c\,(\mathrm{Pe})^{-2/3}(\log\mathrm{Pe})^{4/3},
+\]
+so \(A\sqrt{B}\ge c'(\log(B/A))^2\). The flux normalization and vertical Poincar\'e inequality give \(B\ge c_0>0\), yielding (3.1) in this regime. We include the direct dual-test derivation for comparison. No Fourier structure, polarity condition on \(w\xi\), or near-optimal shape hypothesis is used.
 
 Construct
 \[
@@ -171,14 +176,17 @@ Put \(g_\epsilon=\epsilon^{1/3}[\log(1/\epsilon)]^{4/3}\), with sufficiently sma
 \]
 Then (3.1) gives \(\epsilon B\ge c\epsilon [\log(1/\epsilon)]^4/A^2\). Using either a two-term minimization or multiplying two \(A\) factors with the last lower bound, \(A+\epsilon B\ge c' g_\epsilon\). The endpoint \(A=0\) is impossible by (3.2) and the lower wall trace; \(E_u=0\) or \(E_\xi=0\) cannot support unit flux. Thus every normalized pair is covered.
 
-Invert the pair bound and put \(\epsilon=\mathrm{Pe}^{-2}\) to obtain the new universal \(\mathrm{Nu}-1\) upper. For the lower, Doering--Tobasco's steady planar construction cited in Section 1 is already admissible at fixed \(\ell\). Its thermal variational cost and our inverse normalization have the same enstrophy convention, homogeneous Dirichlet inverse, and conductive baseline. The apparently unused lateral coordinate in their notation can be any fixed period; the field, test and Poisson solution are independent of it. Their upper bound on the pair infimum gives the matching lower on \(\mathrm{Nu}^s_{\max}-1\). In Kumar's power convention the same statement is two-sided order \(\mathcal P^{1/3}/(\log\mathcal P)^{4/3}\) since \(\mathcal P=\mathrm{Pe}^2\), and the conductive additive 1 is negligible asymptotically. This does not estimate the prefactor.
+Invert the pair bound and put \(\epsilon=\mathrm{Pe}^{-2}\) to recover the universal \(\mathrm{Nu}-1\) upper. For the lower, Doering--Tobasco's steady planar construction cited in Section 1 is already admissible at fixed \(\ell\). Its thermal variational cost and our inverse normalization have the same enstrophy convention, homogeneous Dirichlet inverse, and conductive baseline. The apparently unused lateral coordinate in their notation can be any fixed period; the field, test and Poisson solution are independent of it. Their upper bound on the pair infimum gives the matching lower on \(\mathrm{Nu}^s_{\max}-1\). In Kumar's power convention the same statement is two-sided order \(\mathcal P^{1/3}/(\log\mathcal P)^{4/3}\) since \(\mathcal P=\mathrm{Pe}^2\), and the conductive additive 1 is negligible asymptotically. This does not estimate the prefactor.
 
-The mathematical distinction behind the improvement is that a single scalar streamfunction is an exact invariant of a steady planar velocity, making \(q(\psi/\lambda)\) eliminate the advective derivative of the cutoff. In the time-dependent variational expression a third term \(\partial_t\xi\) would produce an uncontrolled \(\partial_t q(\psi/\lambda)\) on integration by parts, and general 3D velocity has no comparable single scalar label tied to \(w=\psi_x\). Also \(\psi_z(0)=0\) was used in the derivative bound, so this proof does not extend by an inclusion argument to no-penetration or stress-free walls. Rank-one reparametrized Fourier curves can have increasing apparent spatial bandwidth with zero \(J\), but the actual invariant-label and mean-flux tests above do not assume visible branching or count Fourier modes.
+The feature used by this argument is that a single scalar streamfunction is an exact invariant of a steady planar velocity, making \(q(\psi/\lambda)\) eliminate the advective derivative of the cutoff. In the time-dependent variational expression a third term \(\partial_t\xi\) would produce an uncontrolled \(\partial_t q(\psi/\lambda)\) on integration by parts, and general 3D velocity has no comparable single scalar label tied to \(w=\psi_x\). Also \(\psi_z(0)=0\) was used in the derivative bound, so this proof does not extend by an inclusion argument to no-penetration or stress-free walls. Rank-one reparametrized Fourier curves can have increasing apparent spatial bandwidth with zero \(J\), but the actual invariant-label and mean-flux tests above do not assume visible branching or count Fourier modes.
 
 \begin{thebibliography}{9}
 \bibitem{DT} C. R. Doering and I. Tobasco, \emph{On the optimal design of wall-to-wall heat transport}, Comm. Pure Appl. Math. \textbf{72} (2019), 2385--2448. \href{https://doi.org/10.1002/cpa.21832}{doi:10.1002/cpa.21832}.
 \bibitem{STD} A. N. Souza, I. Tobasco, and C. R. Doering, \emph{Wall-to-wall optimal transport in two dimensions}, J. Fluid Mech. \textbf{889} (2020), A34. \href{https://arxiv.org/abs/1908.02896}{arXiv:1908.02896}; \href{https://doi.org/10.1017/jfm.2020.42}{doi:10.1017/jfm.2020.42}.
 \bibitem{Kumar} A. Kumar, \emph{Three dimensional branching pipe flows for optimal scalar transport between walls}, Nonlinearity \textbf{37} (2024), 115011. \href{https://arxiv.org/abs/2205.03367}{arXiv:2205.03367}; \href{https://doi.org/10.1088/1361-6544/ad789e}{doi:10.1088/1361-6544/ad789e}.
+\bibitem{Titov} D. Titov, \emph{Sharp logarithmic loss for steady planar heat transport}, Physics Commons PC-729, \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/941}{public issue 941}, 14 December 2026.
+\href{https://github.com/DTitovAI/physics-commons-research/blob/cac2d5bd59a7e8e7e1e2adbdc34f4382add6ea86/pc-729-streamfunction/proof.md}{Fixed proof revision};
+\href{https://github.com/DTitovAI/physics-commons-research/blob/cac2d5bd59a7e8e7e1e2adbdc34f4382add6ea86/pc-729-streamfunction/layers.md}{alternative layers argument}.
 \end{thebibliography}
 \end{document}
 

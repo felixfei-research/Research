@@ -199,7 +199,7 @@ This is an inventory of available materials, not a count of fully formalized pap
   - [lean](../physics/mathematical-physics/renormalized-bose-polaron-momentum-bounds/lean/)
 - <a name="physics--mathematical-physics--periodic-lennard-jones-stacking"></a>[No mixed periodic stack near the Lennard–Jones HCP–FCC transition](../physics/mathematical-physics/periodic-lennard-jones-stacking/)
   - [lean](../physics/mathematical-physics/periodic-lennard-jones-stacking/lean/)
-- <a name="physics--mathematical-physics--steady-planar-wall-to-wall-optimal-heat-transport"></a>[Alternative proof of previously established logarithmic planar heat transport scaling](../physics/mathematical-physics/steady-planar-wall-to-wall-optimal-heat-transport/)
+- <a name="physics--mathematical-physics--steady-planar-wall-to-wall-optimal-heat-transport"></a>[An alternative multiscale proof of the logarithmic bound for steady planar wall-to-wall heat transport](../physics/mathematical-physics/steady-planar-wall-to-wall-optimal-heat-transport/)
   - [lean](../physics/mathematical-physics/steady-planar-wall-to-wall-optimal-heat-transport/lean/)
 - <a name="physics--mathematical-physics--smoluchowski-brownian-tail-rigidity"></a>[Rigidity of exponential-tail limits for Brownian coagulation](../physics/mathematical-physics/smoluchowski-brownian-tail-rigidity/)
   - [lean](../physics/mathematical-physics/smoluchowski-brownian-tail-rigidity/lean/)
@@ -224,7 +224,7 @@ This is an inventory of available materials, not a count of fully formalized pap
 
 ## Chemistry
 
-- <a name="chemistry--all-proton-molecular-coulomb-nonconvexity"></a>[Alternative construction for previously established molecular Coulomb nonconvexity](../chemistry/all-proton-molecular-coulomb-nonconvexity/)
+- <a name="chemistry--all-proton-molecular-coulomb-nonconvexity"></a>[A negative-hydrogen-dimer construction for molecular Coulomb energy nonconvexity](../chemistry/all-proton-molecular-coulomb-nonconvexity/)
   - [lean](../chemistry/all-proton-molecular-coulomb-nonconvexity/lean/) · [lean-spectator](../chemistry/all-proton-molecular-coulomb-nonconvexity/lean-spectator/)
 - <a name="chemistry--hartree-fock-kinetic-energy"></a>[Counterexample to the Crisostomo–Levy–Burke kinetic-energy conjecture](../chemistry/hartree-fock-kinetic-energy/)
   - [lean](../chemistry/hartree-fock-kinetic-energy/lean/)
