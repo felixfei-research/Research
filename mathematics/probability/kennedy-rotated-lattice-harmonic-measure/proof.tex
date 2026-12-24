@@ -1,6 +1,9 @@
 \documentclass[11pt]{amsart}
 \usepackage[T1]{fontenc}
-\usepackage{amsmath,amssymb,hyperref}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\hyphenation{non-back-track-ing}
 \newtheorem{theorem}{Theorem}
 \title[First-order harmonic measure]{First-order harmonic measure for rotated ordinary and nonbacktracking lattice walks}
 \author{Felix Dongting Fei}
@@ -67,7 +70,7 @@ From another initial phase use the finite delayed first visit of the reference p
 The excess is at most \(v\cdot\nu\), so this expression is bounded. Its normal projection is \(O\) in the ordinary case, and \(O+(v\cdot\nu)/(q-2)\) otherwise.
 
 \section{Transfer to the curved boundary}
-We give the local argument to avoid imposing uniform renewal across near-arithmetic normals. At a fixed generic \(\nu\), choose a small \(\eta>0\) such that the limiting excess mass in \([0,2\eta]\) is small. Take \(m\) large for the corresponding flat limit, uniformly over all phases and depths in \([m-1,m]\), and then \(N\) large so that the first strict flat crossing of signed level \(-\eta\) occurs by step \(N\) with high probability. The same \(N\) works for those depths by comparison with the largest level and the almost sure crossing already proved. Compare the actual signed distance in step units, including interpolation along each bond, to the affine flat trajectory using the same phase and step sequence. For \(N\) steps their difference is at most
+We give the local argument to avoid imposing uniform renewal across near-arithmetic normals. At a fixed generic \(\nu\), choose a small \(\eta>0\) such that the limiting excess mass in \([0,2\eta]\) is small. Take \(m\) large for the corresponding real-level flat limit, uniformly over all phases and depths in \([m-1,m]\) for the unshifted boundary and \([m-1-\eta,m-\eta]\) measured below the comparison level \(-\eta\). The latter is the same real-level renewal argument (2), with its strictly positive shifted depths tending to infinity. Then take \(N\) large so that the first strict flat crossing of signed level \(-\eta\) occurs by step \(N\) with high probability. The same \(N\) works for those depths by comparison with the largest level and the almost sure crossing already proved. Compare the actual signed distance in step units, including interpolation along each bond, to the affine flat trajectory using the same phase and step sequence. For \(N\) steps their difference is at most
 \[
  CN^2\delta+N|\nu_{\rm actual}-\nu|,
 \]
@@ -83,7 +86,7 @@ Now almost every pair of rotation and boundary point has generic relative normal
 The inner mean is \(c n_{\rm out}(z)\): rotation invariance of the angular measure gives covariance, and reflection across a canonical lattice symmetry axis makes the tangential mean zero. Its normal component \(c\) is the angle average of the projection in (3), strictly positive by (2). Inserting into (1) converts the outward derivative to the inward one, as stated. The right-hand functional is Kennedy's distribution: equivalently its smooth density is obtained from the harmonic-measure density by the inward Dirichlet-to-Neumann operator, which is self-adjoint against arclength.
 
 \section*{Scope and antecedents}
-Kennedy's Conjecture 1 includes a third model, the smart kinetic walk, not treated here. Wang--Xiang--Yang--Zou give overshoot formulas and numerical predictions for ordinary square and triangular lattices in the projection setup (Eq.~(3.9), Examples 3.4--3.5 and Table 2). These precede the formulas, not the curved-domain transfer for the first interpolated contact. The proofs for iid rotationally invariant step laws do not cover a fixed lattice with one uniform rotation. We do not claim fixed-angle convergence, nonsmooth domains or a pointwise density limit.
+Kennedy's Conjecture 1 includes a third model, the smart kinetic walk, not treated here. Wang--Xiang--Yang--Zou give overshoot formulas and numerical predictions for ordinary square and triangular lattices in the projection setup (Eq.~(3.9), Examples 3.4--3.5 and Table 2); their Section~5 distinguishes the interpolation convention and leaves classical lattices open. Those flat formulas precede the present ones. Our claim is the curved-domain transfer for the first interpolated contact, including the finite-state nonbacktracking cases, not a new discovery of the ordinary square or triangular flat overshoot constants. The proofs for iid rotationally invariant step laws do not cover a fixed lattice with one uniform rotation. We do not claim fixed-angle convergence, nonsmooth domains or a pointwise density limit.
 
 \begin{thebibliography}{9}
 \bibitem{Kennedy} T. Kennedy, The first order correction to the exit distribution for some random walks, J. Stat. Phys. \textbf{164} (2016), 174--189; \href{https://arxiv.org/abs/1509.01616v3}{arXiv:1509.01616v3}.

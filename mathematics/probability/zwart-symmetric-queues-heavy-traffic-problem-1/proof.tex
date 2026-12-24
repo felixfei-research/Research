@@ -1,5 +1,6 @@
 \documentclass[11pt]{amsart}
 \usepackage{amsmath,amssymb}
+\usepackage[letterpaper,textwidth=6in,textheight=8.5in,centering]{geometry}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={The heavy-traffic process limit for symmetric queues with finite service variance},pdfauthor={Felix Dongting Fei}}
 \newtheorem{theorem}{Theorem}
@@ -18,7 +19,7 @@ We prove the finite-variance process limit posed in Zwart's Problem 1 for the em
 \section{Model and statement}
 When \(n\ge1\) jobs are present, position \(i\) receives service at rate \(\gamma(n,i)\ge0\), with \(\sum_{i=1}^n\gamma(n,i)=1\). An independent arrival chooses position \(i\) with probability \(\gamma(n+1,i)\), shifting all subsequent positions up by one. A departure shifts the positions after it down by one. This is Zwart's convention \cite[\S1]{zwart}. Arrivals are Poisson; service requirements are independent of arrivals and positional randomizers and are identically distributed as \(S\). All processes below use right-continuous versions.
 
-The question in \cite[\S2, Problem 1]{zwart} asks for a functional limit. The one-time laws from empty are already discipline-independent \cite{fz}; that fact does not give tightness or determine the joint laws. Zwart \cite[\S3]{zwart} also records process-limit precedents for processor sharing and LCFS \cite{lsz,limic} and identifies state-space collapse as a possible route for general \(\gamma\). We prove the collapse without assuming further service moments or discipline-specific regularity.
+The question in \cite[\S2, Problem 1]{zwart} asks for a functional limit; we address the empty-start formulation underlying the earlier results discussed in \cite[\S3]{zwart}. Fralix and Zwart \cite[\S4, Thm.~2 and (4.8)--(4.9)]{fz} establish the discipline-independent equal-time joint queue-length/workload transform and the conditional iid residual structure at an independent exponential observation time. Their \S5 also uses a Poisson intensity tilt for transforms. These predecessors do not give a uniform compact-time collapse or determine multi-time path limits. Zwart \cite[\S3]{zwart} records process-limit precedents for processor sharing and LCFS \cite{lsz,limic} and identifies state-space collapse as a possible route for general \(\gamma\). We prove the uniform collapse without assuming further service moments or discipline-specific regularity. The use of a product form or Poisson rate tilt in itself is not a new contribution. We do not claim a result for arbitrary initial laws, renewal arrivals or infinite service variance.
 
 \begin{theorem}
 Let \(0<m=\E S<\infty\), \(\E S^2<\infty\), and \(e=\E S^2/(2m)\). Start empty. Suppose the arrival rates satisfy \(r(1-\lambda_r m)\to\beta\in\mathbb R\). For queue length \(Q_r\) and total unfinished work \(W_r\), and each \(T>0\),

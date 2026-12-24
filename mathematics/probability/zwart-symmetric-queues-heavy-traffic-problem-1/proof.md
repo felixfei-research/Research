@@ -2,7 +2,7 @@
 
 Felix Dongting Fei · December 17, 2026
 
-We prove the finite-variance process limit in [Zwart, §2, Problem 1](https://arxiv.org/html/2202.02366v1#S2) for an empty-start Poisson symmetric queue. The prior fixed-time result of Fralix and Zwart does not establish the functional limit; Zwart’s discussion records the processor-sharing and LCFS cases.
+We prove the finite-variance process limit in [Zwart, §2, Problem 1](https://arxiv.org/html/2202.02366v1#S2) for an empty-start Poisson symmetric queue. [Fralix–Zwart (2011), §4, Thm. 2 and (4.8)–(4.9)](https://doi.org/10.1007/s11134-010-9202-1) already establish the equal-time joint queue-length/workload transform and the conditional iid residual structure at an independent exponential observation time; §5 uses Poisson intensity tilt. The new ingredient is compact-time uniform state-space collapse and the path limit, not those product-form/tilt tools. Zwart’s discussion records the processor-sharing and LCFS cases. The result does not cover arbitrary initial states.
 
 ## Theorem and inputs
 Let S≥0 be service requirement, m=ES∈(0,∞), ES²<∞. Poisson arrivals rate λ_r, independent i.i.d. requirements and insertion randomizers on each arrival. A work-conserving symmetric discipline gives positional rates γ(n,i)≥0 summing 1 when n positive, and inserting new jobs at i with probabilities γ(n+1,i) under the exact §1 convention. Start empty. Suppose r(1−λ_r m)→β∈R. Denote e=ES²/(2m)>0. Then Q_r(r²·)/r converges in D with J1 and continuous limit to RBM started 0 with drift −β/e and variance rate (ES²/m)/e²=2/e. Also for each fixed T,
