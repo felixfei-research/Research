@@ -1,10 +1,12 @@
+[Research](../../../README.md) / [Probability and stochastic analysis](../README.md) · [All papers](../../../catalog/index.md)
+
 # Finite-density hydrodynamics of asymmetric maximal-entropy exclusion
 
 **Felix Dongting Fei** · Manuscript dated December 20, 2026
 
 This package contains the TeX source, compiled PDF, and finite cyclotomic check for the manuscript. The result concerns maximal-entropy exclusion on a finite ring in the regime `N/L → α ∈ (0,1)`, with fixed directional coefficients and admissible possibly random initial profiles. The symmetric density law is prior (Offret, Theorem 4.1). The limiting departure measures are not assumed to have densities at time zero (packed blocks give atoms); at positive time the densities are bounded. The package does not claim a hydrodynamic limit for ordinary ASEP or an infinite line.
 
-[Paper (PDF)](metasep.pdf) · [LaTeX source](metasep.tex) · [BibTeX](citation.bib)
+[**Paper**](metasep.pdf) · [LaTeX](metasep.tex) · [BibTeX](citation.bib)
 
 ## Build the manuscript
 
@@ -33,4 +35,8 @@ The JavaScript has no dependencies and uses exact BigInt arithmetic modulo the c
 
 These count configurations, exact identities, and allowed seam moves, respectively. The check does not replace the analytic proof or extrapolate to larger rings.
 
-[Lean formalization](lean/) — scoped proof verification and replay.
+<!-- proof packages -->
+
+## Lean
+
+[The actual finite-ring directional determinant](lean/README.md)

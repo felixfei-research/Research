@@ -1,3 +1,5 @@
+[Research](../../README.md) / [Chemistry](../README.md) · [All papers](../../catalog/index.md)
+
 # A negative-hydrogen-dimer construction for molecular Coulomb energy nonconvexity
 
 Felix Dongting Fei · December 17, 2026 (original manuscript); prior-art correction December 24, 2026
@@ -8,6 +10,13 @@ Felix Dongting Fei · December 17, 2026 (original manuscript); prior-art correct
 
 **Spinful dependency citation.** The neutral hydrogen dimer estimate used in the proof is supplied by [Anapolitanos–Sigal, Theorem 1.2](https://arxiv.org/abs/1205.4652v2) and [Anapolitanos–Lewin–Roth, Theorem 5 and Remark 7](https://arxiv.org/abs/1902.06683). The spinless-only remainder paper is not the source of the full physical lower bound.
 
-For eighteen fixed coplanar protons, the exact nonrelativistic fermionic Coulomb ground energies satisfy \(2E(27)>E(26)+E(28)\) for one geometry. The 26-, 27- and 28-electron sectors all lie below their ionization thresholds. This concerns electronic energies at clamped nuclei.
+For eighteen fixed coplanar protons, the exact nonrelativistic fermionic Coulomb ground energies satisfy $2E(27)>E(26)+E(28)$ for one geometry. The 26-, 27- and 28-electron sectors all lie below their ionization thresholds. This concerns electronic energies at clamped nuclei.
 
 Run the certificate with `python3 verify_sites.py`. It checks the strict discrete six-site margin, not the continuum spectral estimates.
+
+<!-- proof packages -->
+
+## Lean
+
+- [Lean check of the six-site arithmetic](lean/README.md)
+- [Lean certificate for the six-site repulsive spectator construction](lean-spectator/README.md)

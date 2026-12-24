@@ -1,7 +1,25 @@
+[Research](../../../README.md) / [Probability and stochastic analysis](../README.md) · [All papers](../../../catalog/index.md)
+
 # Zwart’s Problem 1: heavy-traffic limit for finite-variance symmetric queues
 
 Felix Dongting Fei · December 17, 2026
 
 For every symmetric positional discipline in an empty-start Poisson M/G/1 queue with finite service variance, the rescaled queue-length process converges to reflected Brownian motion. The proof establishes uniform workload/queue-length collapse and allows every real heavy-traffic drift.
 
-[Original problem](https://arxiv.org/html/2202.02366v1#S2) · [Paper (PDF)](proof.pdf) · [LaTeX source](proof.tex) · [Markdown source](proof.md) · [BibTeX](citation.bib)
+[Original problem](https://arxiv.org/html/2202.02366v1#S2) · [**Paper**](proof.pdf) · [LaTeX](proof.tex) · [Markdown source](proof.md) · [BibTeX](citation.bib)
+
+With [infinite service variance](../zwart-problem-2-fixed-annular-counterexample/README.md), even the existence of a full process limit can fail.
+
+<!-- proof packages -->
+
+## Lean
+
+<details>
+<summary>4 proof packages</summary>
+
+- [Deterministic dyadic bounds for symmetric queues](lean/README.md)
+- [Empty-start transfer in Zwart Problem 1](lean-empty-all-drift-transfer/README.md)
+- [Zwart Problem 1: stationary-to-empty heavy-traffic proof on a common trace](lean-stationary-empty-common-trace/README.md)
+- [Stationary state-space collapse for a symmetric queue](lean-stationary-uniform-ssc/README.md)
+
+</details>

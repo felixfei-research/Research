@@ -1,8 +1,10 @@
+[Research](../../../README.md) / [Mathematical physics](../README.md) · [All papers](../../../catalog/index.md)
+
 # Mori–Zwanzig reduction: exact observed-history dynamics and memory cutoffs
 
 Felix Dongting Fei · December 17, 2026
 
-[Paper](proof.pdf) · [LaTeX](proof.tex) · [Proof](proof.md) · [BibTeX](citation.bib)
+[**Paper**](proof.pdf) · [LaTeX](proof.tex) · [Proof](proof.md) · [BibTeX](citation.bib)
 
 For conditional observations, an orthogonal generator, an ordinary Dyson formula and a closed equation for the observed history are distinct. The paper gives a causal observed-history equation and an exact criterion for when the ordinary Dyson formula holds for a given residual. It proves a positive result for compact smooth submersions with Sobolev data and gives two Hamiltonian examples where the ordinary formula fails for different reasons.
 
@@ -10,7 +12,9 @@ For finite-dimensional responses with the stated decay and regularity, persisten
 
 Exact replay scripts: [sheet and interface data](verify-mz-sheets-v1.js) and [positive block models](verify-mz-block-v1.js). Run each with Node.js; the scripts check finite algebraic identities, not the analytic theorems.
 
-## Formalization
+<a name="formalization"></a>
+<details>
+<summary>Scope of individual Lean arguments</summary>
 
 Lean proofs: [finite word-refresh identities](lean/) · [finite stationary CTMC resolvent obstruction (§7.4)](lean-ctmc-obstruction/) · [finite CTMC positive completion and correlation identity (P.2–P.3)](lean-positive-completion/) · [hidden time-reversal involution (P.5)](lean-positive-completion/REVERSAL.md) · [concrete conditional-operator error bound (P.6)](lean-positive-completion/P6-OPERATOR.md). These supplements do not formalize the entire paper.
 
@@ -41,3 +45,43 @@ Lean verifies the [continuous memory kernel and its exact Laplace transform](lea
 [Lean: positive block pole clusters (P.15)](lean-positive-block-pole-cluster/) verifies local determinant zero counts with multiplicity, a bound on the cluster radius about the shifted frequency, and convergence of the summed residues for the exact-lag block model under the stated assumptions. It does not establish global pole counts or simplicity of individual approximate poles.
 
 Lean verifies the raw range criterion (R.1) for hidden data ([necessity](lean-raw-range-necessity/), [sufficiency](lean-raw-range-sufficiency/)) and the [raw all-ambient lift and path (R.3)](lean-raw-ambient-sufficiency/). For the original Bochner Dyson equation, see [hidden-data necessity](lean-dyson-necessity/) and [sufficiency](lean-hidden-dyson-sufficiency/) with (R.2), and [all-ambient necessity](lean-ambient-dyson-necessity/) and [sufficiency](lean-ambient-dyson-sufficiency/) with the observed-range condition. The finite-observation proofs cover [feedback evolution (H.1)–(H.3)](lean-feedback-lemma41/), the [closed history equation (H.4)](lean-observed-h4/), and [reconstruction (H.5)](lean-observed-h5/) for observed initial data in the original generator domain. The [P.12 bound](lean-p12-graph/) and [uniqueness addendum](lean-p12-universal/) concern zero-initial histories.
+
+</details>
+
+<!-- proof packages -->
+
+## Lean
+
+<details>
+<summary>28 proof packages</summary>
+
+- [Finite word refresh and stationary lags](lean/README.md)
+- [Theorem 1: all-ambient-data necessity and the raw lift formula](lean-ambient-dyson-necessity/README.md)
+- [Theorem 1: Dyson sufficiency for ambient initial data](lean-ambient-dyson-sufficiency/README.md)
+- [No imaginary-axis zero of the observed finite Markov resolvent](lean-ctmc-obstruction/README.md)
+- [Theorem 1: necessity of the Dyson admissibility criterion](lean-dyson-necessity/README.md)
+- [Auxiliary graph feedback evolution with finite-dimensional observations](lean-feedback-lemma41/README.md)
+- [Unrestricted causal feedback on the original generator graph](lean-feedback-unrestricted/README.md)
+- [Theorem 1: Dyson sufficiency for hidden initial data](lean-hidden-dyson-sufficiency/README.md)
+- [Positive residues of the observed memory symbol](lean-local-positive-residue/README.md)
+- [Exact minimal auxiliary dimension for persistent memory modes](lean-minimum-dimension/README.md)
+- [The closed observed equation for a finite-dimensional observation space](lean-observed-h4/README.md)
+- [Full integrated reconstruction for finite-dimensional observations](lean-observed-h5/README.md)
+- [Exact observed evolution and integrated reconstruction on a closed observation space](lean-observed-unrestricted/README.md)
+- [Weighted Sobolev Stability of Causal Mori–Zwanzig Histories](lean-p12-graph/README.md)
+- [Uniqueness and Universal Sobolev Stability of Zero-Initial Mori–Zwanzig Histories](lean-p12-universal/README.md)
+- [Uniform local frequency bias of the positive block model](lean-positive-block-frequency-bias/README.md)
+- [Positive block pole clusters](lean-positive-block-pole-cluster/README.md)
+- [Finite positive completion for observed histories](lean-positive-completion/README.md)
+- [Primitive recovery and uniform hidden-orbit convergence](lean-primitive-recovery-unrestricted/README.md)
+- [Theorem 1: raw-equation sufficiency for ambient initial data](lean-raw-ambient-sufficiency/README.md)
+- [Theorem 1: necessity of the original-domain range criterion](lean-raw-range-necessity/README.md)
+- [Theorem 1: raw-range sufficiency](lean-raw-range-sufficiency/README.md)
+- [Actual maximal-accretive memory graph](lean-reduced-memory-unrestricted/README.md)
+- [The single-datum criterion with finite observations](lean-single-datum-criterion/README.md)
+- [Exact single-datum criterion on an arbitrary closed observation space](lean-single-datum-unrestricted/README.md)
+- [Ordinary and singular forces for the minimal orthogonal flow](lean-singular-force-criteria/README.md)
+- [Uniform limits of the initialized orthogonal histories](lean-singular-force-limit/README.md)
+- [Unrestricted hidden-orbit and singular-force limits](lean-singular-force-limit-unrestricted/README.md)
+
+</details>

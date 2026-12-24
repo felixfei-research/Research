@@ -1,3 +1,5 @@
+[Research](../../../README.md) / [Mathematical physics](../README.md) · [All papers](../../../catalog/index.md)
+
 # An alternative multiscale proof of the logarithmic bound for steady planar wall-to-wall heat transport
 
 Felix Dongting Fei · 2026-12-20 (original manuscript); prior-art correction 2026-12-24
@@ -10,4 +12,8 @@ For each fixed horizontal period, optimal steady planar heat transport between f
 
 **Citation:** Felix Dongting Fei, “An alternative multiscale proof of the logarithmic bound for steady planar wall-to-wall heat transport,” 2026.
 
-[Lean formalization](lean/) — scoped proof verification and replay.
+<!-- proof packages -->
+
+## Lean
+
+[The multiscale logarithmic lower-bound steps](lean/README.md)

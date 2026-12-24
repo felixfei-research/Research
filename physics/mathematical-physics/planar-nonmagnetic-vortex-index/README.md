@@ -1,10 +1,15 @@
+[Research](../../../README.md) / [Mathematical physics](../README.md) · [All papers](../../../catalog/index.md)
+
 # Planar nonmagnetic vortex Morse index: reproduction
 
 Felix Dongting Fei · Manuscript dated December 20, 2026
 
 The manuscript proves `ind_R(u_n) <= n(n-1)` for every positive integer winding number of the standard vortex on the whole plane. It uses the real Hessian and counts strictly negative directions. The package does not assert exact indices for the certified finite band, any kernel theorem, or any result for a magnetic vortex or a vortex on a bounded sample.
 
-[Paper (PDF)](manuscript.pdf) · [LaTeX source](manuscript.tex) · [BibTeX](citation.bib)
+[**Paper**](manuscript.pdf) · [LaTeX](manuscript.tex) · [BibTeX](citation.bib)
+
+<details>
+<summary>Reproduce the finite calculations</summary>
 
 ## Contents
 
@@ -59,4 +64,10 @@ pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode manuscript.tex
 
 The supplied PDF is the corrected manuscript; small metadata or font differences across TeX installations do not affect the mathematics or the certificate.
 
-[Lean formalization](lean/) — scoped proof verification and replay.
+</details>
+
+<!-- proof packages -->
+
+## Lean
+
+[Uniform profile and variational bracketing inequalities](lean/README.md)

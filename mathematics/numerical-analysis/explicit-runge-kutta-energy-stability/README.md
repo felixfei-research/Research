@@ -1,14 +1,18 @@
+[Research](../../../README.md) / [Numerical analysis](../README.md) · [All papers](../../../catalog/index.md)
+
 # Runge–Kutta energy stability: unbounded pointwise autonomous order and sharp uniform order-four barrier
 
 Felix Dongting Fei · December 17, 2026
 
-[Paper](proof.pdf) · [LaTeX](proof.tex) · [Proof](proof.md) · [BibTeX](citation.bib) · [Exact arithmetic check](verify-rk4.py)
+[**Paper**](proof.pdf) · [LaTeX](proof.tex) · [Proof](proof.md) · [BibTeX](citation.bib) · [Exact arithmetic check](verify-rk4.py)
 
 Ordinary explicit Runge–Kutta methods can have arbitrarily high order and be energy stable for every fixed autonomous semibounded locally Lipschitz field and initial state, with a step threshold that depends on both. Order four is sharp under a uniform state-Lipschitz step restriction, and also for the unrestricted pointwise nonautonomous class. The nonautonomous obstruction uses one jointly C¹ field and one initial state; its arbitrarily small failing steps do not refute pointwise stability for autonomous equations.
 
 Run the arithmetic check with Python 3: `python3 verify-rk4.py`. It checks the ten-stage tableau’s rational identities, order conditions and stability constants, not the analytic proofs.
 
-## Formalization
+<a name="formalization"></a>
+<details>
+<summary>Scope of individual Lean arguments</summary>
 
 [Lean: rational order-condition certificate](lean/) · [Lean: real and complex one-step stability (Part III)](lean-energy-stability/). The stability proof covers the real and complex ten-stage scheme under `hL ≤ 1/2048`. A [separate Lean proof of local order](lean-energy-stability/README-order.md) establishes fourth-order local accuracy for real C⁵ nonautonomous problems and rules out fifth order for this tableau. It does not prove complex accuracy, global convergence, or maximality among methods.
 
@@ -25,3 +29,21 @@ The [Lean fixed-field supplement](lean-fixed-field/) verifies the Part II, §5 o
 [Lean: one autonomous field with varying starts](lean-fixed-step-autonomous/ONE-FIELD-AUTONOMOUS.md) verifies the Part I result for the original real explicit tableau under the stated smooth planar order-five test: a single small compactly supported semibounded C¹ field gives strict norm growth at dyadic steps from varying equal-norm initial states. It does not give a fixed initial state.
 
 [Lean: pointwise autonomous energy stability at unbounded order (Theorem A)](lean-pointwise-unbounded-order/) verifies classical order exactly 2k+1 for every k ≥ 1, with energy nonincrease from each fixed initial state for sufficiently small steps under the stated assumptions. This is not a uniform step restriction.
+
+</details>
+
+<!-- proof packages -->
+
+## Lean
+
+<details>
+<summary>6 proof packages</summary>
+
+- [Lean certificate for the ten-stage Runge–Kutta tableau](lean/README.md)
+- [Ten-stage Runge–Kutta one-step energy stability](lean-energy-stability/README.md)
+- [Fixed-field obstruction for order-five explicit Runge–Kutta methods](lean-fixed-field/README.md)
+- [Fixed-step autonomous and nonautonomous Runge–Kutta stability](lean-fixed-step-autonomous/README.md)
+- [Arbitrarily high order with pointwise autonomous energy stability](lean-pointwise-unbounded-order/README.md)
+- [Sufficient certificate for uniform explicit Runge–Kutta energy stability](lean-uniform-certificate/README.md)
+
+</details>

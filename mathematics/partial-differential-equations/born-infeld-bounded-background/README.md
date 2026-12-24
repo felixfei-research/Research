@@ -1,10 +1,12 @@
+[Research](../../../README.md) / [Partial differential equations](../README.md) · [All papers](../../../catalog/index.md)
+
 # Nonexistence for the Born–Infeld equation with two point charges and a bounded background
 
 Felix Dongting Fei · Manuscript dated December 20, 2026
 
 The manuscript gives a bounded-diffuse-background counterexample to Byeon–Ikoma–Malchiodi–Mari Question 3 in every spatial dimension at least three. It also shows that extending Maniscalco–Mari Theorem 1.6 to spacetime dimension 3+1 fails already in flat spacetime. It identifies the exact vector displacement and scalar tilt limits for this one family under whole-space mollification. It does not address pure point sources, a general concentration law, or the validity of the theorem in its original dimension.
 
-[Paper (PDF)](manuscript.pdf) · [LaTeX source](manuscript.tex) · [BibTeX](citation.bib)
+[**Paper**](manuscript.pdf) · [LaTeX](manuscript.tex) · [BibTeX](citation.bib)
 
 ## Files
 
@@ -35,4 +37,8 @@ pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error manuscript.tex
 
 The supplied PDF was built with pdfTeX 1.40.26 (TeX Live 2025/dev/Debian). Byte-for-byte PDF reproduction requires the same TeX packages and fonts; builds with other versions may differ in bytes.
 
-[Lean formalization](lean/) — scoped proof verification and replay.
+<!-- proof packages -->
+
+## Lean
+
+[The axial cancellation, saturated dipole threshold and defect estimates](lean/README.md)

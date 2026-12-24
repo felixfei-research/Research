@@ -1,15 +1,18 @@
 # Research catalog
 
-Each project has one entry in [research.json](research.json): its path, concise result-first title, one-sentence contribution, date and available release links. Project READMEs provide the result, scope, attribution and direct links to papers, sources, citations and verification materials.
+[Browse papers](index.md) · [Lean proofs](formalization.md) · [Research home](../README.md)
 
-Use “Proof of …” for resolved named conjectures, “Counterexample to …” for refutations, and precise theorem statements for other work. Identify significant restrictions and credit prior results. Keep manuscript titles, formal author names, citations, and release history intact. In the repository introduction, use Felix Fei and OpenAI Astra.
+<details>
+<summary>Adding or revising a paper</summary>
 
-## Featured research
+Keep the project path, author credit, original dates, citations and earlier versions. Link the current PDFs from the project README. State the hypotheses that affect the conclusion and credit prior or concurrent work beside the result.
 
-Choose ten to fifteen publicly cleared results for an academic reader's first impression. Rank by scholarly importance, recognition, novelty, scope and completeness, not publication date, discipline or Lean coverage. A prior unproved announcement need not exclude a result, but disclose it and avoid unsupported priority claims. Do not present special cases as full solutions.
+Add one record to [research.json](research.json) and link the project’s README from the appropriate subject guide. Use a short context note where a title alone could misstate priority. Group related papers under a shared question. For long guides, add a `<!-- topics -->` marker to group both indexes by second-level heading.
 
-## Publishing
+Write the homepage and guides by hand. Revisit the selection when a result changes the answer to an important question, when a stronger paper subsumes it or when priority changes. Give a reader the question, the previous boundary and the new statement. Treat alternate proofs and overlapping cases together.
 
-Keep project paths and releases stable. Each project README must link directly to its PDF; use `citation.bib` for new citations and `lean/`, `lean-*/` or `formalization/` for verification packages. Describe what was checked rather than claiming whole-paper formalization.
+Each Lean package should open with a descriptive heading and specify the exact statement, external inputs and replay commands. A project may add a lean_note to clarify scope. Keep project prose above the generated proof packages and the Lean introduction above its inventory marker.
 
-Run `python3 tools/render_index.py` to regenerate the homepage, catalog, discipline pages and formalization inventory. The workflow checks project links and regenerates the index on pushes to main.
+Run `python3 tools/render_index.py` and `python3 tools/render_index.py --check` at the repository root. Review the generated links and any README checksum changes before committing.
+
+</details>

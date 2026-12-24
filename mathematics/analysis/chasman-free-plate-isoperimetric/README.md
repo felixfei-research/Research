@@ -1,3 +1,5 @@
+[Research](../../../README.md) / [Analysis](../README.md) · [All papers](../../../catalog/index.md)
+
 # Proof of Chasman’s free-plate conjecture at positive tension
 
 Felix Dongting Fei
@@ -6,6 +8,12 @@ Among smooth connected bounded domains of a fixed volume, the ball uniquely maxi
 
 The result addresses [Chasman's conjecture and angular-mode question](https://doi.org/10.1080/00036811.2015.1068299). It does not include zero tension, endpoint Poisson parameters, or quantitative stability.
 
-- [Paper (PDF)](chasman-free-plate-isoperimetric.pdf)
-- [LaTeX source](chasman-free-plate-isoperimetric.tex)
-- [BibTeX citation](citation.bib)
+[**Paper**](chasman-free-plate-isoperimetric.pdf) · [LaTeX](chasman-free-plate-isoperimetric.tex) · [BibTeX citation](citation.bib)
+
+For an extremal problem in which a curved boundary meets a straight edge, see [peak heat flux](../../geometry/semidisk-sharp-peak-heat-flux/README.md).
+
+<!-- proof packages -->
+
+## Lean
+
+[Radial density comparison for the free plate](lean/README.md)
