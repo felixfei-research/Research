@@ -4,7 +4,7 @@ This package verifies the geometric rigidity implication from the normalized con
 
 The input is a finite-dimensional complex inner-product space with its canonical real inner product and quarter turn $Jx=ix$. A continuous gauge $g$ is nonnegative, definite, absolutely homogeneous and subadditive. Its unit body is assumed symplectically self-polar. Its normalized contact planes satisfy $g(ax+by)^2=a^2+b^2$ for $g(x)=g(y)=1$ and $\langle Jx,y\rangle_{\mathbb R}=1$.
 
-The proof obtains a positive symmetric real-linear $S$ with $g(u)^2=\langle Su,u\rangle_{\mathbb R}$ and $SJS=J$, then constructs a positive symmetric square root $T$ with $TJT=J$. The final Lean theorem proves that the literal gauge unit body is the image of the closed Euclidean unit ball under a linear symplectic equivalence. The derivation of the input hypotheses from capacity-product equality is not formalized.
+The proof obtains a positive symmetric real-linear $S$ with $g(u)^2=\langle Su,u\rangle_{\mathbb R}$ and $SJS=J$, then constructs a positive symmetric square root $T$ with $TJT=J$. The final Lean theorem proves that the literal gauge unit body is the image of the closed Euclidean unit ball under a linear symplectic equivalence. The [full manuscript supplement](../lean-planar-santalo-reduction/) now derives these input hypotheses from capacity-product equality relative to the six explicit cited capacity properties, and connects this package to the full equality classification. The capacity theory itself remains external.
 
 ## Sources in build order
 
