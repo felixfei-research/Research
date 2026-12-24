@@ -212,3 +212,18 @@ After replaying preceding packages, run:
 ```sh
 lake env sh -c 'set -e; export LEAN_PATH="$PWD:$LEAN_PATH"; while IFS= read -r f; do lean -j 1 -o "${f%.lean}.olean" "$f" || exit 1; done < BUILD-ORDER-ACTUAL-COUNTABLE-LATTICE-FILLER.txt; lean AuditLiebActualR1617.lean'
 ```
+
+
+## Canonical lattice-Harriman filler: joint strong continuity (whole-Euclidean scalar core)
+
+Fourteen further proof sources and 36 distinct named checks pass the native Lean kernel (Lean 4.24.0 and pinned Mathlib). The same defined canonical filler for this manuscript's Lemma 3 now has the exact physical weak graph, marginal density equal to the input root squared, pointwise particle alternation and thin-tube support, and uniform inverse-square kinetic bound, with actual joint strong convergence of values and every Cartesian jet. The literal localized root gradients vary strongly under changes of positive scale; the actual AC projected marginal and normalized physical Slater map handle both positive and zero cell mass. Actual Mathlib Hilbert ℓ² fields, exact energy identities, derived zero-set locality, and uniform spatial tail estimates close the countable strong limit. The endpoint `actual_canonical_filler_positive_radius_continuity` applies to all positive radius sequences with a positive limit, without requiring an extra uniform initial lower bound.
+
+These checks formalize the whole-Euclidean scalar antisymmetric core relative to the explicit compact-C1 strongly approximable input root/jet data, not the arbitrary-open-domain physical H1₀ condition, spin embedding or full density inverse lift. There is no claim at zero limiting radius. Independent proof-to-text and exact source/log evidence review passed; independent native replay was not repeated.
+
+[Native audit](native-audit-canonical-lattice-filler-joint-continuity.json) · [Build order](BUILD-ORDER-CANONICAL-LATTICE-FILLER-JOINT-CONTINUITY.txt)
+
+After replaying preceding packages, run:
+
+```sh
+lake env sh -c 'set -e; export LEAN_PATH="$PWD:$LEAN_PATH"; while IFS= read -r f; do lean -j 1 -o "${f%.lean}.olean" "$f" || exit 1; done < BUILD-ORDER-CANONICAL-LATTICE-FILLER-JOINT-CONTINUITY.txt; lean AuditLiebActualR18.lean'
+```
