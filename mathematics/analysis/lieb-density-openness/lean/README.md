@@ -151,3 +151,19 @@ After replaying the preceding packages, run:
 ```sh
 lake env sh -c 'set -e; export LEAN_PATH="$PWD:$LEAN_PATH"; while IFS= read -r f; do lean -j 1 -o "${f%.lean}.olean" "$f" || exit 1; done < BUILD-ORDER-AC-HARRIMAN-CHAMBER-GLUING.txt; lean AuditLiebActualCoreR89.lean'
 ```
+
+## Actual complex Hilbert-valued one-coordinate marginal and strong continuity
+
+Eighteen further checked proof modules with 59 distinct named native axiom checks. The first ten construct the actual scalar AC representative from strong Sobolev approximants, derive genuine zero-set locality and the real scalar product-wavefield marginal. The next eight extend the physical product-fibre analysis to arbitrary Hilbert-valued wavefunctions and explicitly realify complex Hilbert values. No ambient Hilbert separability is assumed: locality uses a separable essential range obtained from strong measurability.
+
+For the true product-space wavefunction and its coordinate derivative, Fubini identifies the L² fibre norm and all differences with exact integrals. Compact smooth wavefield derivatives become actual L²-fibre derivatives by a dominated squared difference-quotient argument. The actual nonnegative square-root marginal has a continuous AC representative, the gradient ratio of the real part of the complex inner product, exact mass and the kinetic bound. For physical product values and coordinate derivatives converging strongly L², both the actual marginal and gradient converge strongly L², and the one-coordinate AC representatives converge uniformly on the real line. The compact-smooth strong Sobolev approximation is explicit input.
+
+The theorem at this stage retains a single real coordinate; assembling all retained spatial coordinates into the full physical marginal, physical weak-gradient approximation/zero trace, full arbitrary tensor derivative realization, and the joint density lift T are not claimed here.
+
+[Native audit](native-audit-complex-Hilbert-marginal-strong-continuity.json) · [Build order](BUILD-ORDER-COMPLEX-HILBERT-MARGINAL-STRONG-CONTINUITY.txt)
+
+After replaying preceding packages, run:
+
+```sh
+lake env sh -c 'set -e; export LEAN_PATH="$PWD:$LEAN_PATH"; while IFS= read -r f; do lean -j 1 -o "${f%.lean}.olean" "$f" || exit 1; done < BUILD-ORDER-COMPLEX-HILBERT-MARGINAL-STRONG-CONTINUITY.txt; lean AuditLiebActualR1011.lean'
+```
