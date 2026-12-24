@@ -125,3 +125,20 @@ After replaying preceding packages, run:
 ```sh
 lake env sh -c 'set -e; export LEAN_PATH="$PWD:$LEAN_PATH"; while IFS= read -r f; do lean -j 1 -o "${f%.lean}.olean" "$f" || exit 1; done < BUILD-ORDER-ACTUAL-FOURIER-SYMBOL-LOWER.txt; lean AuditIwaniecActualR13.lean'
 ```
+
+
+## Actual complex Hilbert Hodge Lp operator sharp constant (relative to stated analytic realization)
+
+Eleven additional proof sources and 33 distinct named checks pass the native Lean kernel (Lean 4.24.0 and pinned Mathlib). The original periodic-to-Euclidean estimate now treats a finite-dimensional real Hilbert CAR family and the actual realification of complex exterior forms. Complex wedge and contraction have their literal coordinate signs and complex adjoints, with the real Hilbert adjoint agreeing with the complex one. The proof uses the joint Hilbert norm; it does not sum estimates on real and imaginary parts or on individual degrees. Actual cutoff dominated limits give the noncompact potential estimate under the original far-field decay; the actual mixed-Hessian CAR gives the negative Laplacian and sign-correct Hodge upper.
+
+The true Mathlib Lp norm equals the integrated real power root. The compact all-degree lower witnesses are genuine Lp and L2 fields, with actual literal complex Fourier-symbol compatibility and strict sharp ratio in the true quotient norm. The dense-submodule extension is constructed as a continuous linear map and its sharp norm proved, not an assumed bounded extension. `actual_complex_Hodge_Lp_sharp_from_analytic_realization` gives the full direct-sum complex p>2 strong norm p−1, with actual sharp witnesses in every nontrivial degree, **relative to** the explicit dense linear multiplier domain, genuine C2 Poisson potential and standard far-field bounds for each domain element, and Fourier agreement on the compact Lp/L2 witness fields. These interfaces stipulate neither the target norm nor a p−1 estimate. The literal symbol itself preserves every degree, and away from zero frequency gives −I and I on the endpoint degrees.
+
+The ordinary Fourier/Poisson analytic realization of those interfaces, including compatibility of the continuous compact witnesses with the dense domain, remains external. Closed homogeneous degree and real restrictions, p=2, duality for 1<p<2, and cross-exponent extension consistency remain separate; this is not a claim of an unconditional full original-manuscript formalization.
+
+[Native audit](native-audit-actual-complex-hodge-lp-sharp.json) · [Build order](BUILD-ORDER-ACTUAL-COMPLEX-HODGE-LP-SHARP.txt)
+
+After replaying preceding packages, run:
+
+```sh
+lake env sh -c 'set -e; export LEAN_PATH="$PWD:$LEAN_PATH"; while IFS= read -r f; do lean -j 1 -o "${f%.lean}.olean" "$f" || exit 1; done < BUILD-ORDER-ACTUAL-COMPLEX-HODGE-LP-SHARP.txt; lean AuditIwaniecActualR14.lean'
+```
