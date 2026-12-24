@@ -24,3 +24,5 @@ A one-dimensional binary pair interaction of arbitrarily small norm gives a coun
 - [Stability of one-stage Gibbs fit exclusion in stationary cylinder neighborhoods](lean-stationary-neighborhood/README.md)
 
 </details>
+
+<!-- /proof packages -->

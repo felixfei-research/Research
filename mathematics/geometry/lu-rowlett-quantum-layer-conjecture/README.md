@@ -13,3 +13,5 @@ The paper proves Lu and Rowlett’s signed mean-curvature inequality (Conjecture
 ## Lean
 
 [Monodromy and period obstruction](lean/README.md)
+
+<!-- /proof packages -->

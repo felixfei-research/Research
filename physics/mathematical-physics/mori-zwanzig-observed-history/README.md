@@ -85,3 +85,5 @@ Lean verifies the raw range criterion (R.1) for hidden data ([necessity](lean-ra
 - [Unrestricted hidden-orbit and singular-force limits](lean-singular-force-limit-unrestricted/README.md)
 
 </details>
+
+<!-- /proof packages -->

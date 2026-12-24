@@ -19,3 +19,5 @@ A different boundary condition gives a [sharp disk inequality for simply connect
 ## Lean
 
 [The explicit physical annular trial quotients](lean/README.md)
+
+<!-- /proof packages -->

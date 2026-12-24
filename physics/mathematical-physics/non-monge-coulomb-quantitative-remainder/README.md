@@ -21,3 +21,5 @@ Build the native AMS LaTeX source with `pdflatex proof.tex` twice (standard TeX 
 - [The branch-mass obstruction](formalization/README.md)
 - [Classical non-Monge transport for the modified three-electron Coulomb data](lean-classical-non-monge/README.md)
 - [Quantitative lower bound for the smooth non-Monge Coulomb family](lean-quantitative-lower/README.md)
+
+<!-- /proof packages -->

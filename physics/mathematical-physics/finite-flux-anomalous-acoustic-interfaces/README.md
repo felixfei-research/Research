@@ -17,3 +17,5 @@ Felix Dongting Fei. “Finite-flux classification of anomalous acoustic interfac
 ## Lean
 
 [Conservative R2 collision spectrum and positive Schur correction](lean/README.md)
+
+<!-- /proof packages -->

@@ -47,3 +47,5 @@ The [Lean fixed-field supplement](lean-fixed-field/) verifies the Part II, §5 o
 - [Sufficient certificate for uniform explicit Runge–Kutta energy stability](lean-uniform-certificate/README.md)
 
 </details>
+
+<!-- /proof packages -->

@@ -18,3 +18,5 @@ Run `node RATIONAL-REPLAY.js | cmp - RATIONAL-REPLAY.json` to reproduce the alge
 ## Lean
 
 [Gaussian Strichartz quartics in dimensions 2, 3, and 4](lean/README.md)
+
+<!-- /proof packages -->

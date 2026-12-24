@@ -17,3 +17,5 @@ Felix Dongting Fei. “Sharp high-index Steklov isodiametric asymptotics for pla
 ## Lean
 
 [Sharp high-index Steklov asymptotics and shape rigidity](lean/README.md)
+
+<!-- /proof packages -->

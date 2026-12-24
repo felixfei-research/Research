@@ -14,3 +14,5 @@ For offspring means sufficiently close to one from above, the adjacency operator
 
 - [High-energy shear algebra](lean/README.md)
 - [Near-critical Poisson cavity law and hyperbolic spectral transfer](lean-boundary-spectral-transfer/README.md)
+
+<!-- /proof packages -->

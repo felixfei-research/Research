@@ -17,3 +17,5 @@ This answers the boundary count and positive-spectrum simplicity questions in [K
 - [Bracket stability of the nodal count](lean/README.md)
 - [Contact nonvanishing and the real sloshing eigenspace](lean-contact-nonvanishing-simplicity/README.md)
 - [Both sloshing contacts and simplicity from the weak half-plane equation](lean-partI-joined-weak-half-plane/README.md)
+
+<!-- /proof packages -->

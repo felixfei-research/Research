@@ -15,3 +15,5 @@ The sharp capillary Blaschke–Santaló inequality holds for every acute contact
 ## Lean
 
 [The signed horizontal comparison and actual fibre bound](lean/README.md)
+
+<!-- /proof packages -->

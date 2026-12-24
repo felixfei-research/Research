@@ -13,3 +13,5 @@ The Stokes-series conjecture of Gomide, Guardia, Seara and Zeng is proved for th
 ## Lean
 
 [All-index Stokes sign for the pure cubic](lean/README.md)
+
+<!-- /proof packages -->

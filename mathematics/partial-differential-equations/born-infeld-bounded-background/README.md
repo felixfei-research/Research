@@ -42,3 +42,5 @@ The supplied PDF was built with pdfTeX 1.40.26 (TeX Live 2025/dev/Debian). Byte-
 ## Lean
 
 [The axial cancellation, saturated dipole threshold and defect estimates](lean/README.md)
+
+<!-- /proof packages -->

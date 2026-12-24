@@ -24,3 +24,5 @@ In the [magnetic Dirichlet problem](../baur-magnetic-dirichlet-annulus-counterex
 - [Smooth-domain scalar Faber–Krahn comparison](lean-smooth-scalar-comparison/README.md)
 
 </details>
+
+<!-- /proof packages -->

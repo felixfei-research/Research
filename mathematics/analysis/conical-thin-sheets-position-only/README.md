@@ -17,3 +17,5 @@ This is the position-only scaling problem posed by [Brandman, Kohn and Nguyen](h
 ## Lean
 
 [Position-only rim flux and Gauss-map obstruction](lean/README.md)
+
+<!-- /proof packages -->

@@ -20,3 +20,5 @@ Run the certificate with `python3 verify_sites.py`. It checks the strict discret
 
 - [Lean check of the six-site arithmetic](lean/README.md)
 - [Lean certificate for the six-site repulsive spectator construction](lean-spectator/README.md)
+
+<!-- /proof packages -->

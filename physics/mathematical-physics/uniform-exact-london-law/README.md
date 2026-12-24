@@ -24,3 +24,5 @@ The uniform upper estimate uses local form data. The matching lower bound remain
 
 - [Coercive-form exhaustion for the London pair resolvent](lean/README.md)
 - [Uniform London upper bound from local physical form data](lean-uniform-relative-upper/README.md)
+
+<!-- /proof packages -->

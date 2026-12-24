@@ -31,3 +31,5 @@ The December 24, 2026 clarification credits [Nag, Eq. (52)](https://www.acadsci.
 - [Virasoro–Bott and base distance equality for piecewise-C¹ lift coordinates](lean-subcritical-distance-equality/README.md)
 
 </details>
+
+<!-- /proof packages -->

@@ -15,3 +15,5 @@ For every fixed nonzero coupling in the three-dimensional massless ultraviolet-r
 ## Lean
 
 [The acoustic, infrared and signed-momentum bounds](lean/README.md)
+
+<!-- /proof packages -->

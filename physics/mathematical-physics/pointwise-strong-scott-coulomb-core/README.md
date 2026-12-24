@@ -13,3 +13,5 @@ For large neutral Coulomb systems with separated clamped nuclei of comparable ch
 ## Lean
 
 [Local Coulomb regularity and radial Fourier estimates](lean/README.md)
+
+<!-- /proof packages -->

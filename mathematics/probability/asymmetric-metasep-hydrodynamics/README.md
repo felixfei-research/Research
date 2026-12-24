@@ -40,3 +40,5 @@ These count configurations, exact identities, and allowed seam moves, respective
 ## Lean
 
 [The actual finite-ring directional determinant](lean/README.md)
+
+<!-- /proof packages -->

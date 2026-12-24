@@ -25,3 +25,5 @@ The occupation identity holds simultaneously for all Borel sets. The proof does 
 The main declaration proves the critical lower bound and occupation identity for the given isotropic Gaussian law. See the [endpoint audit](lean/AuditMainManuscript.lean).
 
 [Critical fractional Brownian ranges: exact Hausdorff gauge and occupation identity](lean/README.md)
+
+<!-- /proof packages -->

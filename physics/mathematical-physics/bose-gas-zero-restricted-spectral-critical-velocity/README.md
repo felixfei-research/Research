@@ -13,3 +13,5 @@ At fixed density and fixed interaction, a periodic Bose gas in dimension at leas
 ## Lean
 
 [An occupied bounded momentum sector](lean/README.md)
+
+<!-- /proof packages -->

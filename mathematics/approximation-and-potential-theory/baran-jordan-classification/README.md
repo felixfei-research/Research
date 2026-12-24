@@ -32,3 +32,5 @@ The packages cover the Fisher maximum, the Jordan converse, specific state bodie
 - [The Euclidean Jordan converse for the Baran metric](lean-eja-converse/README.md)
 
 </details>
+
+<!-- /proof packages -->

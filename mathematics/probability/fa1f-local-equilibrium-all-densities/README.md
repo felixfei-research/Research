@@ -21,3 +21,5 @@ The one-dimensional nearest-neighbor FA-1f process converges locally to its reve
 - [Theorem 1: full-line local equilibrium](lean-local-equilibrium-theorem-one/README.md)
 
 </details>
+
+<!-- /proof packages -->

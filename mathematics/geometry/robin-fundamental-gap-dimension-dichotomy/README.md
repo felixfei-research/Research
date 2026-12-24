@@ -23,3 +23,5 @@ The diameter-normalized fundamental gap of the convex Robin Laplacian has a posi
 - [Exponential Robin gap collapse on the fixed-diameter thin cut-cube family](lean-thin-exponential-gap/README.md)
 
 </details>
+
+<!-- /proof packages -->

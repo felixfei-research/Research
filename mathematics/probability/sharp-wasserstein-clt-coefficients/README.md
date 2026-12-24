@@ -29,3 +29,5 @@ Run the Python 3 standard-library script to check the rational order-four exampl
 - [Quadratic cell cost and variational coefficient](lean-quadratic-all-ranks/README.md)
 
 </details>
+
+<!-- /proof packages -->

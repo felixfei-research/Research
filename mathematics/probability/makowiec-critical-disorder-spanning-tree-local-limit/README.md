@@ -25,3 +25,5 @@ For weighted random spanning trees on the complete graph with independent unifor
 - [Wired transfer-current regularization](lean-wired-transfer-kernel/README.md)
 
 </details>
+
+<!-- /proof packages -->

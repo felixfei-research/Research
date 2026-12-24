@@ -29,3 +29,5 @@ For exponentially local projections with a uniformly positive lower occupation d
 - [Single occupied vacuum plane in ambient uniform Roe K-theory](lean-vacuum-plane/README.md)
 
 </details>
+
+<!-- /proof packages -->

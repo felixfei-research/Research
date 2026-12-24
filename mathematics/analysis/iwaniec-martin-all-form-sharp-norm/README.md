@@ -17,3 +17,5 @@ The proof follows the higher-form extension announced by [Agazzi et al.](https:/
 ## Lean
 
 [Periodic exterior gauge and contact](lean/README.md)
+
+<!-- /proof packages -->

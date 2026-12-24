@@ -17,3 +17,5 @@ For each fixed horizontal period, optimal steady planar heat transport between f
 ## Lean
 
 [The multiscale logarithmic lower-bound steps](lean/README.md)
+
+<!-- /proof packages -->

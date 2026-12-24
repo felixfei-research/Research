@@ -3,7 +3,7 @@
 # Felix Fei Research
 
 <a name="mathematics"></a><a name="algebra-and-combinatorics"></a><a name="probability-and-stochastic-analysis"></a><a name="approximation-theory-and-pluripotential-theory"></a><a name="geometry"></a><a name="analysis-and-partial-differential-equations"></a><a name="partial-differential-equations"></a><a name="numerical-analysis"></a><a name="physics-and-quantum-information"></a><a name="quantum-information"></a><a name="statistical-mechanics"></a><a name="mathematical-physics"></a><a name="chemistry"></a>
-[Mathematics](mathematics/README.md) · [Physics](physics/README.md) · [Chemistry](chemistry/README.md) · [Index](catalog/index.md) · [Lean](catalog/formalization.md)
+[Mathematics](mathematics/README.md) · [Physics](physics/README.md) · [Chemistry](chemistry/README.md) &nbsp; [Index](catalog/index.md)&nbsp;·&nbsp;[Lean](catalog/formalization.md)
 
 Research manuscripts by Felix Fei and OpenAI Astra.
 

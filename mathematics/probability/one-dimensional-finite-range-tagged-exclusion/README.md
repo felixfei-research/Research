@@ -15,3 +15,5 @@ Lean: [the finite rank-flux and marked current identities](lean/) are kernel-ver
 ## Lean
 
 [Tagged exclusion: finite-rank flux and current in Lean 4](lean/README.md)
+
+<!-- /proof packages -->

@@ -32,3 +32,5 @@ For a bounded convex domain with circumradius $R$, the generalized principal eig
 - [Generalized principal eigenvalue for the largest-Hessian operator](lean-viscosity-circumradius/README.md)
 
 </details>
+
+<!-- /proof packages -->

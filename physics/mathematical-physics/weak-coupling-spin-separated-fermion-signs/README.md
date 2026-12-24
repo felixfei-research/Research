@@ -14,3 +14,5 @@ For a real, gapped two-block reference, the leading weak-coupling energy cost of
 
 - [Almost-everywhere rigidity of the separated signs](lean/README.md)
 - [Four to two nodal cells in a nuclear Coulomb double well](lean-nuclear-coulomb-nodal-cells/README.md)
+
+<!-- /proof packages -->

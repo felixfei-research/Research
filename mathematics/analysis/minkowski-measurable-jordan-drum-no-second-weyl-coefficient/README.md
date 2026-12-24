@@ -21,3 +21,5 @@ For each $1<D<2$, a bounded planar Jordan domain has equal positive finite inter
 - [Spectral oscillation of the printed matched-rectangle room spray](lean-printed-room-spray/README.md)
 
 </details>
+
+<!-- /proof packages -->

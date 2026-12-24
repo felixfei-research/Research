@@ -17,3 +17,5 @@ The [finite-variance theorem](../zwart-symmetric-queues-heavy-traffic-problem-1/
 - [Finite annular replay](lean/README.md)
 - [One fixed annular discipline and failure of the heavy-traffic limit](lean-fixed-positional-nonconvergence/README.md)
 - [Killed local-time roughness and the processor-sharing clock](lean-killed-localtime-roughness/README.md)
+
+<!-- /proof packages -->

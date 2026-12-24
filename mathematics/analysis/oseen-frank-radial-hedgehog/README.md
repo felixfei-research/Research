@@ -15,3 +15,5 @@ For the three-dimensional Oseen–Frank energy on the unit ball with radial Diri
 ## Lean
 
 [The actual negative flat integral](lean/README.md)
+
+<!-- /proof packages -->

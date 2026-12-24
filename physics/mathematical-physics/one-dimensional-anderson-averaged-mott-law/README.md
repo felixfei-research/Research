@@ -16,3 +16,5 @@ The frequency-averaged zero-temperature conductivity has sharp order $\nu^2\log^
 
 - [Two-site spectral reduction: a Lean certificate](lean/README.md)
 - [Two-level and Kubo coefficient extraction](lean-two-level-kubo-coefficient/README.md)
+
+<!-- /proof packages -->

@@ -17,3 +17,5 @@ For a walker on the z ≥ 3 regular Bethe lattice with independently occupied ve
 ## Lean
 
 [Routing a finite-energy flow into the walkable tree](lean/README.md)
+
+<!-- /proof packages -->

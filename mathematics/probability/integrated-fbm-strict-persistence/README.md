@@ -17,3 +17,5 @@ Felix Dongting Fei. “Strict persistence comparisons for integrated fractional 
 ## Lean
 
 [Complementary Lamperti spectral dilation](lean/README.md)
+
+<!-- /proof packages -->

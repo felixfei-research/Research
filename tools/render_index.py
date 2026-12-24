@@ -61,11 +61,23 @@ def packages(path):
         yield f"[{label[:1].upper() + label[1:]}]({folder.name}/{doc.name})"
 
 
+def outside_block(path, marker, *, required=False):
+    """Regenerate only the marked block. Preserve notes on either side."""
+    text = read(path)
+    end = marker.replace("<!-- ", "<!-- /", 1)
+    if not required and marker not in text and end not in text:
+        return text.rstrip(), ""
+    before, _, rest = text.partition(marker)
+    if text.count(marker) != 1 or text.count(end) != 1 or end not in rest:
+        raise ValueError(f"Check markers {marker} and {end} in {path}")
+    return before.rstrip(), rest.partition(end)[2]
+
+
 def project(work, title):
     path = Path(work["path"])
-    paper = read(path / "README.md").split(FOOTER)[0].rstrip()
+    paper, tail = outside_block(path / "README.md", FOOTER)
     # The author owns the manuscript text between the breadcrumb and the footer.
-    paper = re.sub(r"\A\[Research\]\([^\n]+\n\n", "", paper)
+    paper = re.sub(r"\A\[Research\]\((?:\.\./)+README\.md\) / [^\n]+ · \[All papers\]\([^)]+\)\n\n", "", paper)
     top = "../" * len(path.parts)
     menu = f"[Research]({top}README.md) / [{title}](../README.md) · [All papers]({top}catalog/index.md)"
     parts = [menu, paper]
@@ -82,7 +94,8 @@ def project(work, title):
                 listing = (f"<details>\n<summary>{len(proofs)} proof packages</summary>\n\n"
                            + listing + "\n\n</details>")
             parts.append(listing)
-    return "\n\n".join(parts) + "\n", bool(proofs)
+        parts.append("<!-- /proof packages -->")
+    return "\n\n".join(parts) + (tail or "\n"), len(proofs)
 
 
 def groups(section):
@@ -107,17 +120,25 @@ def groups(section):
 
 def listing(works, topic, lean):
     rows = []
+    anchors = []
     for work in sorted(works, key=lambda w: w["title"].casefold()):
         path = work["path"]
         name = work["title"]
-        anchor = f'<a name="{path.replace("/", "--")}"></a>' if lean else ""
-        suffix = "#lean" if lean else ""
+        suffix = ""
         note = " · " + work["context"] if work.get("context") else ""
-        rows.append(f'- {anchor}[{name}](../{path}/README.md{suffix}){note}')
-    if len(rows) <= 3 and not topic:
-        return rows + [""]
-    label = topic or "Papers"
-    return ["<details>", f"<summary>{label} ({len(rows)})</summary>", "", *rows, "", "</details>", ""]
+        if lean:
+            # GitHub does not reliably expand details on inbound fragment links.
+            anchors.append(f'<a name="{path.replace("/", "--")}"></a>')
+            name = work.get("lean_title", name)
+            suffix = "#lean"
+            if work["lean"] > 1:
+                note += f' · {work["lean"]} packages'
+        rows.append(f'- [{name}](../{path}/README.md{suffix}){note}')
+    if len(rows) == 1 and not topic:
+        return [*anchors, "", *rows, ""]
+    label = topic or ("Proofs by project" if lean else "Papers")
+    return ["<details>", f"<summary>{''.join(anchors)}{label} ({len(rows)})</summary>",
+            "", *rows, "", "</details>", ""]
 
 
 def render(catalog):
@@ -129,10 +150,8 @@ def render(catalog):
              "# Research catalog", "", '<a name="featured-research"></a><a name="research-by-discipline"></a>',
              " · ".join(f'[{d["title"]}](#{fragment(d["title"])})' for d in sections.values()), "",
              "Each title opens the project with its papers, references and supporting materials.", ""]
-    intro, marker, _ = read(LEAN).partition(INVENTORY)
-    if not marker:
-        raise ValueError(f"Missing {INVENTORY} in {LEAN}")
-    formal = [intro + marker, ""]
+    intro, tail = outside_block(LEAN, INVENTORY, required=True)
+    formal = [intro, "", INVENTORY, ""]
     for slug, discipline in sections.items():
         if not re.fullmatch(SLUG, slug):
             raise ValueError(slug)
@@ -174,7 +193,7 @@ def render(catalog):
                     if subset:
                         page.extend(listing(subset, topic, page is formal))
     pages[Path("catalog/index.md")] = "\n".join(index).rstrip() + "\n"
-    pages[LEAN] = "\n".join(formal).rstrip() + "\n"
+    pages[LEAN] = "\n".join([*formal, "<!-- /inventory -->"]) + tail
     for guide in guides:
         targets = check_links(guide, read(guide), pages)
         if guide.parts[0] in sections:

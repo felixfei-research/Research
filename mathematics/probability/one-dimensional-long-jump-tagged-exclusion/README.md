@@ -17,3 +17,5 @@ Build with `pdflatex proof.tex` twice. This manuscript has no DOI.
 - [First-chaos cancellation for tagged exclusion](lean/README.md)
 - [The stationary marked compensator at exponent two](lean-stationary-alpha-two/README.md)
 - [The stationary marked compensator in the stable range](lean-stationary-stable-compensator/README.md)
+
+<!-- /proof packages -->

@@ -33,3 +33,5 @@ For the fixed half-plane wall $a\ge\sqrt2$ in the complex Ginibre ensemble, this
 - [Weak convergence on a whole Ginibre edge strip](lean-weak-strip-law/README.md)
 
 </details>
+
+<!-- /proof packages -->

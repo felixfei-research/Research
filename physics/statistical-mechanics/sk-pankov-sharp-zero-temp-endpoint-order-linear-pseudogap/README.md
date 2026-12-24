@@ -17,3 +17,5 @@ The date identifies the manuscript version, not a publication date.
 The endpoint deductions use explicit analytic and probabilistic inputs, including regularity of the Parisi solution and moment identities.
 
 [Sherrington–Kirkpatrick endpoint orders and terminal cavity law](lean/README.md)
+
+<!-- /proof packages -->

@@ -21,3 +21,5 @@ The theorem concerns product channels, not coupled multimode channels. The norm 
 - [Negative-half-axis coefficient monotonicity](lean/README.md)
 - [Unique active-mode thermal maximizers](lean-active-thermal-optimizers/README.md)
 - [Zero-gain thermal replacers have unbounded Schatten norm](lean-zero-gain-replacer/README.md)
+
+<!-- /proof packages -->

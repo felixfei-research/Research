@@ -24,3 +24,5 @@ For conditioning on large currents, see [extreme spatial winding](../../mathemat
 - [Uniform separation of Bose–Hubbard winding sectors](lean-winding-separation/README.md)
 
 </details>
+
+<!-- /proof packages -->

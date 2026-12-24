@@ -11,6 +11,7 @@ Each title opens the project with its papers, references and supporting material
 
 ### Algebra and combinatorics
 
+
 - [Proof of the quantum Pascal conjecture](../mathematics/quantum-pascal-conjecture/README.md)
 
 ### Probability and stochastic analysis
@@ -85,6 +86,7 @@ Each title opens the project with its papers, references and supporting material
 
 ### Approximation theory and pluripotential theory
 
+
 - [Classification of Riemannian Baran metrics by Euclidean Jordan state spaces](../mathematics/approximation-and-potential-theory/baran-jordan-classification/README.md)
 
 ### Geometry
@@ -127,15 +129,21 @@ Each title opens the project with its papers, references and supporting material
 
 ### Numerical analysis
 
+
 - [Runge–Kutta energy stability: unbounded pointwise autonomous order and sharp uniform order-four barrier](../mathematics/numerical-analysis/explicit-runge-kutta-energy-stability/README.md)
 
 ## Physics and quantum information
 
 ### Quantum information
 
+<details>
+<summary>Papers (3)</summary>
+
 - [Equality of projective and POVM steering thresholds for high-dimensional isotropic states](../physics/quantum-information/isotropic-steering/README.md)
 - [Multipartite polynomial separability obstruction and open missed-state neighborhoods](../physics/quantum-information/finite-polynomial-separability/README.md) · Bipartite result shared with Eriksson
 - [Sharp Schatten norms and extremizers of heterogeneous bosonic Gaussian channel products](../physics/quantum-information/thermal-gaussian-schatten-norms/README.md) · Overlap with Li · Further review pending
+
+</details>
 
 ### Statistical mechanics
 
@@ -230,5 +238,10 @@ Each title opens the project with its papers, references and supporting material
 
 ## Chemistry
 
+<details>
+<summary>Papers (2)</summary>
+
 - [A negative-hydrogen-dimer construction for molecular Coulomb energy nonconvexity](../chemistry/all-proton-molecular-coulomb-nonconvexity/README.md) · Alternative construction
 - [Counterexample to the Crisostomo–Levy–Burke kinetic-energy conjecture](../chemistry/hartree-fock-kinetic-energy/README.md)
+
+</details>

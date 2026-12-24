@@ -15,3 +15,5 @@ The fixed-nucleus two-electron Coulomb eigenvalue has an all-orders integer-powe
 - [The finite critical-charge quasimode residual](lean/README.md)
 - [Gevrey and optimized truncation bounds for the bound branch](lean-bound-branch-gevrey/README.md)
 - [One-sided derivatives at the two-electron critical charge](lean-one-sided-derivatives/README.md)
+
+<!-- /proof packages -->

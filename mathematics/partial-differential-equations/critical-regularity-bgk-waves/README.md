@@ -23,3 +23,5 @@ The critical classification credits Lin–Zeng's strict-index results and Hollow
 - [A small-amplitude family at the natural BGK period](lean-weighted-L1-wave-family/README.md)
 
 </details>
+
+<!-- /proof packages -->

@@ -19,3 +19,5 @@ See also [uniqueness and the second-moment obstruction](../mueller-tribe-second-
 - [Critical Hardy radial conjugation](lean/README.md)
 - [Canonical Brownian-path join for the short-time Hardy mass law](lean-canonical-shared-brownian-W2/README.md)
 - [Hardy-threshold stochastic heat equation: the extinction transfer](lean-ordered-ball-extinction/README.md)
+
+<!-- /proof packages -->

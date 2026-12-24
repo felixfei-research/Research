@@ -18,3 +18,5 @@ For the passage from discrete trees to the Brownian continuum tree, see [cover-t
 
 - [Comparison for a common graft driver](lean/README.md)
 - [Cover times and positive local times on compact real trees](lean-cover-and-positive-time/README.md)
+
+<!-- /proof packages -->

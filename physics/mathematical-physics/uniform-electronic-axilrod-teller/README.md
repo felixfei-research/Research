@@ -17,3 +17,5 @@ For the leading pair contribution before subtraction, see the [uniform London es
 The formal calculation gives the angular factor for a triangle. The uniform control of the energy remainder is a separate analytic argument.
 
 [The Axilrod–Teller–Muto triangle factor](lean/README.md)
+
+<!-- /proof packages -->

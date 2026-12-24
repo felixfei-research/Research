@@ -15,3 +15,5 @@ For fixed $d>0$, the first nonzero eigenvalue $\gamma_{N-1}$ of minus the full s
 ## Lean
 
 [Finite zero-field signed-generator intertwining](lean/README.md)
+
+<!-- /proof packages -->

@@ -23,3 +23,5 @@ For [Pareto service times with infinite variance](../zwart-problem-2-fixed-annul
 - [Stationary state-space collapse for a symmetric queue](lean-stationary-uniform-ssc/README.md)
 
 </details>
+
+<!-- /proof packages -->

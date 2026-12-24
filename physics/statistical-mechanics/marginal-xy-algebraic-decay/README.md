@@ -14,3 +14,5 @@ At any positive temperature, finite free or periodic two-dimensional ferromagnet
 
 - [Separated-shell cost in the marginal XY model](lean/README.md)
 - [Algebraic decay for the marginal two-dimensional XY model](lean-gibbs-decay/README.md)
+
+<!-- /proof packages -->

@@ -25,3 +25,5 @@ The constant-drift argument establishes a positive total entropy rate, driven by
 - [Local failure of the granular HCS entropy in the third-moment norm](lean-third-moment-local-failure/README.md)
 
 </details>
+
+<!-- /proof packages -->

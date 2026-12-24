@@ -17,3 +17,5 @@ The earlier [Duerinckx–Gloria rescaling and upper bounds](https://arxiv.org/ht
 - [Finite Frobenius probe amplification](lean/README.md)
 - [Periodic Stokes Palm variance: the three- and four-dimensional lower bounds](lean-periodic-stokes-palm-rates/README.md)
 - [Sharp scalar-conductor Palm variance growth](lean-scalar-conductor-palm-rates/README.md)
+
+<!-- /proof packages -->

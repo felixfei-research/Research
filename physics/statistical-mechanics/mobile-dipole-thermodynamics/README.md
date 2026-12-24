@@ -21,3 +21,5 @@ For classical, Bose, and Fermi models of mobile three-dimensional hard-core perm
 - [Truncated ellipsoid demagnetizing integrals](lean/README.md)
 - [Variational ellipsoid response and internal-field sign](lean-ellipsoid-response/README.md)
 - [Strict spheroidal shape dependence in an axial field](lean-spheroid-shape/README.md)
+
+<!-- /proof packages -->

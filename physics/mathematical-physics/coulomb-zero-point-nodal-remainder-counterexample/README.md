@@ -17,3 +17,5 @@ Build the native AMS source with `pdflatex proof.tex` twice.
 ## Lean
 
 [Finite fractional cut and marginal repair](lean/README.md)
+
+<!-- /proof packages -->

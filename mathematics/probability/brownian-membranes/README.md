@@ -22,3 +22,5 @@ The December 24 GitHub revision clarifies the scope and acknowledges [Hess-Child
 
 - [Finite stopped budget for Brownian membranes](lean/README.md)
 - [Conditional diffuseness for Brownian membrane solutions](lean-conditional-path-law/README.md)
+
+<!-- /proof packages -->

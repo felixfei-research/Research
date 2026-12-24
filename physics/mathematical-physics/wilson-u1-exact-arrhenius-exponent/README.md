@@ -18,3 +18,5 @@ Earlier [Eriksson A Corollary 1.4 / Eq. (36)](https://airr.science/papers/ARR-20
 
 - [The finite Wilson torus lift](lean/README.md)
 - [Wilson U(1): Poincaré upper bound for the original edge Gibbs measure](lean-edge-poincare/README.md)
+
+<!-- /proof packages -->

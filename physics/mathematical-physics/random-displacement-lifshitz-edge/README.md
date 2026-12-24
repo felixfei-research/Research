@@ -25,3 +25,5 @@ The result answers the dimensional upper-tail question of [Klopp–Loss–Nakamu
 - [Three-level volume gap](lean-three-level-volume/README.md)
 
 </details>
+
+<!-- /proof packages -->

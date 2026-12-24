@@ -22,3 +22,5 @@ These arguments cover finite support, extension to Borel outcomes and a two-colu
 - [Isotropic steering: projected two-column Gram penalty](lean/README.md)
 - [Finite Haar-parent support criterion](lean-finite-parent-support/README.md)
 - [Standard-Borel outcomes for isotropic steering](lean-standard-borel-outcomes/README.md)
+
+<!-- /proof packages -->

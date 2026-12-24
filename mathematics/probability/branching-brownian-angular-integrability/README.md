@@ -23,3 +23,5 @@ This addresses the sharpness question after [Graham–Mytnik–Ryzhik Theorem 1.
 - [Subcritical angular integrability in dimensions at least three](lean-subcritical-power-d-ge-three/README.md)
 
 </details>
+
+<!-- /proof packages -->

@@ -13,3 +13,5 @@ The first-order correction to the rotation-averaged exit law has Kennedy's propo
 ## Lean
 
 [Finite Kennedy direction corrections](lean/README.md)
+
+<!-- /proof packages -->

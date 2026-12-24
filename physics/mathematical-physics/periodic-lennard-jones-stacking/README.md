@@ -15,3 +15,5 @@ At reduced pressures in [878, 879], every mixed finite coherent periodic triangu
 ## Lean
 
 [Cyclic defect accounting and coherent stacking inequality](lean/README.md)
+
+<!-- /proof packages -->

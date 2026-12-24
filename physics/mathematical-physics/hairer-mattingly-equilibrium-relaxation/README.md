@@ -24,3 +24,5 @@ In the finite Hairer–Mattingly oscillator chain with two baths at the same tem
 - [Uniform two-end deterministic dissipation](lean-two-end-dissipation/README.md)
 
 </details>
+
+<!-- /proof packages -->

@@ -17,3 +17,5 @@ The new low-temperature order range is 3/2 ≤ α < 2 beyond [Okuyama–Ohzeki](
 - [The finite signed block merge](lean/README.md)
 - [Free-volume Gaussian Nishimori order](lean-free-volume-order/README.md)
 - [Quenched coexistence on the Gaussian Nishimori line](lean-quenched-coexistence/README.md)
+
+<!-- /proof packages -->

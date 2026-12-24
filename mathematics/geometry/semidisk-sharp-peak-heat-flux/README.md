@@ -19,3 +19,5 @@ The related [free-plate isoperimetric theorem](../../analysis/chasman-free-plate
 - [Classical radial comparison for the semidisk heat-flux bound](lean/README.md)
 - [The semidisk's first mode attains the midpoint peak heat flux](lean-first-mode/README.md)
 - [The sharp semidisk comparison and equality rigidity](lean-sharp-convex-comparison/README.md)
+
+<!-- /proof packages -->

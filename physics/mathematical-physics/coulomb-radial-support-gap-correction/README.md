@@ -15,3 +15,5 @@ The [leading coefficient](https://doi.org/10.5281/zenodo.25314241) and the [fini
 ## Lean
 
 [The two wrong-label radial slack bounds](lean/README.md)
+
+<!-- /proof packages -->

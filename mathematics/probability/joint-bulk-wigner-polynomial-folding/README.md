@@ -13,3 +13,5 @@ At fixed separated regular bulk energies, the microscopic spectra of noncomposit
 ## Lean
 
 [Paired compression for the word-pencil argument](lean/README.md)
+
+<!-- /proof packages -->

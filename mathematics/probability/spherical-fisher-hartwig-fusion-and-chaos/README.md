@@ -27,3 +27,5 @@ The determinant compression is an integrated form; [Chafaï–García-Zelada–X
 - [Spherical Fisher–Hartwig asymptotics at growing separation](lean-mesoscopic-matching/README.md)
 
 </details>
+
+<!-- /proof packages -->

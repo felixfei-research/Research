@@ -19,3 +19,5 @@ For the many-electron problem, see [stability at neutral coupling](../fermionic-
 
 - [Shifted-fibre estimates and radial tangency](lean-shifted-fibre-tangent/README.md)
 - [Physical threshold and vacuum-weight estimates](lean-threshold-shell/README.md)
+
+<!-- /proof packages -->

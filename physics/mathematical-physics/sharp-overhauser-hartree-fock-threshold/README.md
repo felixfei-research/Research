@@ -14,3 +14,5 @@ For unrestricted spinful 3D Coulomb Hartree–Fock jellium, the supremal scaled 
 
 - [Interior Bernoulli entropy bound above the square-root threshold](lean/README.md)
 - [Strict low-temperature gain for the tangent spin rotation](lean-tangent-strict-gain/README.md)
+
+<!-- /proof packages -->

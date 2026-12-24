@@ -17,3 +17,5 @@ The semidisk uniquely maximizes [normalized peak boundary heat flux](../../geome
 ## Lean
 
 [Radial density comparison for the free plate](lean/README.md)
+
+<!-- /proof packages -->

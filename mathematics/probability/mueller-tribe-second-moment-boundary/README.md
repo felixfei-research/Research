@@ -17,3 +17,5 @@ The [spatial averages](../hardy-critical-stochastic-heat-averages/README.md) of 
 - [Annular trial scalar comparison](lean/README.md)
 - [Positive-pair obstruction beyond the Hardy boundary](lean-positive-pair-obstruction/README.md)
 - [Mueller–Tribe: from scalar test martingales to the two-point obstruction](lean-stochastic-martingale-obstruction/README.md)
+
+<!-- /proof packages -->

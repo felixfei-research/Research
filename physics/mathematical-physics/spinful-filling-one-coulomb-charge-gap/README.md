@@ -24,3 +24,5 @@ Compare the distinct [neutral gap for a Laughlin contact parent](../laughlin-gap
 - [Explicit torus theta compression and distinct-particle Fourier form](lean-torus-theta-compression/README.md)
 
 </details>
+
+<!-- /proof packages -->

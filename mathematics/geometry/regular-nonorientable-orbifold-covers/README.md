@@ -26,3 +26,5 @@ The two constructions address different questions: Bujalance–Cirre–Conder–
 - [The relative full-normalizer theorem: the algebraic family](lean-relative-algebraic/README.md)
 
 </details>
+
+<!-- /proof packages -->

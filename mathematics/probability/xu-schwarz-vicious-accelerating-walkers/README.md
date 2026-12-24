@@ -24,3 +24,5 @@ The spectral part gives a direct polyhedral-cone specialization of the earlier g
 - [Strict Xu–Schwarz exponent bound](lean-strict-persistence-exponent/README.md)
 
 </details>
+
+<!-- /proof packages -->

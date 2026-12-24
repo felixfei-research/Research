@@ -16,3 +16,5 @@ For the three-dimensional stochastic wave equation with time-independent spatial
 
 - [Critical stochastic wave equation: deterministic spherical mild propagation](lean/README.md)
 - [Superthreshold moment blowup for the critical stochastic wave equation](lean-superthreshold-moment/README.md)
+
+<!-- /proof packages -->

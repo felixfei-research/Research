@@ -15,3 +15,5 @@ An exact survival equivalent holds for [centred walks of finite variance](../int
 ## Lean
 
 [Positive Hermite steering](lean/README.md)
+
+<!-- /proof packages -->

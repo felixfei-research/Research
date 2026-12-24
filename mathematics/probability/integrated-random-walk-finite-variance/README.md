@@ -17,3 +17,5 @@ The [stable-law extension](../profeta-simon-discrete-stable-persistence-and-mean
 - [Finite survival bootstrap](lean/README.md)
 - [Positive killed-harmonic normalization for integrated random walks](lean-positive-harmonic-normalization/README.md)
 - [Strict survival and the integrated-walk meander endpoint](lean-strict-persistence-meander/README.md)
+
+<!-- /proof packages -->

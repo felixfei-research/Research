@@ -17,3 +17,5 @@ The unscaled infinite gasket converges at distinct positive observation times to
 - [Lattice port incidence and jump-rate weights](lean/README.md)
 - [Compact-cell clock in dimensions at least three](lean-higher-dimensional-compact-clock/README.md)
 - [Planar compact-cell clock](lean-planar-compact-clock/README.md)
+
+<!-- /proof packages -->

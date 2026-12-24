@@ -17,3 +17,5 @@ For an admissible continuous unit-mass similarity profile of the Brownian coagul
 ## Lean
 
 [The reciprocal-Laplace rigidity step](lean/README.md)
+
+<!-- /proof packages -->

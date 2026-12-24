@@ -17,3 +17,5 @@ On compact real trees, [positivity of local times](../compact-real-tree-cover-lo
 - [Fringe pruning: a Lean certificate](lean/README.md)
 - [Annealed cover and return moments on conditioned Galton–Watson trees](lean-annealed-cover-time-moments/README.md)
 - [Conditioned Galton–Watson fringe-count identity](lean-conditioned-fringe-identity/README.md)
+
+<!-- /proof packages -->

@@ -16,3 +16,5 @@ For arbitrary finite signed couplings and longitudinal fields, if the spectral w
 
 - [Lean supplement: a finite signed TFIM spectral-gap lower bound](lean/README.md)
 - [Effective dipole doublets: uniform operator norm and quantum gap](lean-effective-dipole/README.md)
+
+<!-- /proof packages -->

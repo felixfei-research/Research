@@ -25,3 +25,5 @@ The paper addresses [Evans, Pitman and Tang](https://doi.org/10.1214/16-AIHP749)
 - [Ranked Brownian span gap and component lengths](lean-ranked-length-tauberian/README.md)
 
 </details>
+
+<!-- /proof packages -->

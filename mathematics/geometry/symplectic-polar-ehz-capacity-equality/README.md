@@ -16,3 +16,5 @@ The capacity-product theorem uses six explicit facts about EHZ capacity. The pla
 
 - [EHZ normalized contact-to-ellipsoid rigidity in Lean 4](lean/README.md)
 - [Full capacity-product equality manuscript](lean-planar-santalo-reduction/README.md)
+
+<!-- /proof packages -->

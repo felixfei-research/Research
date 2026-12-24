@@ -43,3 +43,5 @@ The [finite-spin theorem](../../../mathematics/analysis/lieb-density-openness/RE
 - [Pure whole-space Levy–Lieb lower semicontinuity](lean-pure-whole-space-liminf/README.md)
 
 </details>
+
+<!-- /proof packages -->

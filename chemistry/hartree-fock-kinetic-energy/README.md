@@ -21,3 +21,5 @@ The [Hartree–Fock nodal constraint in lithium](../../physics/mathematical-phys
 [Existence theorem](lean/Research/HFFullCounterexample.lean) · [Definitions and statement](lean/StatementAudit.lean)
 
 [Coulomb counterexample](lean/README.md)
+
+<!-- /proof packages -->

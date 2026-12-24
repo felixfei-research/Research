@@ -15,3 +15,5 @@ For a comparison of kinetic energies without imposing a nodal wall, see the [fou
 ## Lean
 
 [The isolated wall cusp and strict ground-space penalty](lean/README.md)
+
+<!-- /proof packages -->

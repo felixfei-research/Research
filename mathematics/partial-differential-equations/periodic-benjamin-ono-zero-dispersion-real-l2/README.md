@@ -13,3 +13,5 @@ Lean: [the finite weak-word argument](lean/) is kernel-verified under the scalar
 ## Lean
 
 [Periodic Benjamin–Ono: finite weak shift words in Lean 4](lean/README.md)
+
+<!-- /proof packages -->

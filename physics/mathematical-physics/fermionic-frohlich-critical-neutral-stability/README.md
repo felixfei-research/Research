@@ -25,3 +25,5 @@ The [one-polaron problem](../froehlich-polaron-minimal-mass-shell-edge/README.md
 Section 4 only. The Riesz identity and decomposition are inputs. The commutator bounds, exclusion estimate and stability theorem remain in the paper.
 
 [Exact neutral-coupling cancellation for Fröhlich polarons](lean/README.md)
+
+<!-- /proof packages -->

@@ -21,3 +21,5 @@ Companion paper on [continuity of the ground-state functionals](../../../physics
 The proof repairs the density given a filler with the required properties. Construction of the Sobolev filler and joint continuity remain in the paper.
 
 [Finite-spin sewing and exact density repair](lean/README.md)
+
+<!-- /proof packages -->

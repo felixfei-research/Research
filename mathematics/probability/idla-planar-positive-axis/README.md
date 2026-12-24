@@ -15,3 +15,5 @@ The two ray observables and the order of their standard deviations were posed by
 ## Lean
 
 [The random filled-radius comparison and finite stack accounting](lean/README.md)
+
+<!-- /proof packages -->

@@ -17,3 +17,5 @@ Euclidean descent proves strong Schur log-concavity for every diagonal in [Guti�
 [Main theorem](lean/QuantumPascal.lean) · [Character order](lean/QuantumPascal/Concordance.lean) · [Axiom checks](lean/Audit.lean)
 
 [Quantum Pascal](lean/README.md)
+
+<!-- /proof packages -->

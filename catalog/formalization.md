@@ -16,7 +16,7 @@ For critical fractional Brownian motion the [main declaration](../mathematics/pr
 
 ## Proofs by subject
 
-Each entry leads to the relevant part of a project. Package pages give the precise scope, toolchain and replay instructions.
+For projects with several packages, the title identifies the paper. Each package specifies the formalized statements, assumptions and replay procedure.
 
 <!-- inventory -->
 
@@ -24,95 +24,99 @@ Each entry leads to the relevant part of a project. Package pages give the preci
 
 ### Algebra and combinatorics
 
-- <a name="mathematics--quantum-pascal-conjecture"></a>[Proof of the quantum Pascal conjecture](../mathematics/quantum-pascal-conjecture/README.md#lean)
+<a name="mathematics--quantum-pascal-conjecture"></a>
+
+- [Quantum Pascal and the original character order](../mathematics/quantum-pascal-conjecture/README.md#lean)
 
 ### Probability and stochastic analysis
 
 <details>
-<summary>Random paths (6)</summary>
+<summary><a name="mathematics--probability--brownian-membranes"></a><a name="mathematics--probability--brownian-span-gaps"></a><a name="mathematics--probability--critical-fbm-exact-hausdorff-gauge"></a><a name="mathematics--probability--brownian-wedge-occupation"></a><a name="mathematics--probability--lyons-ni-stopped-brownian-signature-determinacy"></a><a name="mathematics--probability--branching-brownian-angular-integrability"></a>Random paths (6)</summary>
 
-- <a name="mathematics--probability--brownian-membranes"></a>[Atar–Budhiraja problems 1a and 1b: Brownian membranes without strong solutions](../mathematics/probability/brownian-membranes/README.md#lean)
-- <a name="mathematics--probability--brownian-span-gaps"></a>[Brownian span set: boundary dimension 1/2 and ranked-gap exponent −2](../mathematics/probability/brownian-span-gaps/README.md#lean)
-- <a name="mathematics--probability--critical-fbm-exact-hausdorff-gauge"></a>[Exact Hausdorff measure of critical fractional Brownian ranges](../mathematics/probability/critical-fbm-exact-hausdorff-gauge/README.md#lean)
-- <a name="mathematics--probability--brownian-wedge-occupation"></a>[Exact tail constants and conditioned paths for Brownian wedge occupation](../mathematics/probability/brownian-wedge-occupation/README.md#lean)
-- <a name="mathematics--probability--lyons-ni-stopped-brownian-signature-determinacy"></a>[Expected signatures determine stopped Brownian signature laws](../mathematics/probability/lyons-ni-stopped-brownian-signature-determinacy/README.md#lean)
-- <a name="mathematics--probability--branching-brownian-angular-integrability"></a>[Sharp angular integrability for the derivative martingale of branching Brownian motion](../mathematics/probability/branching-brownian-angular-integrability/README.md#lean)
-
-</details>
-
-<details>
-<summary>Persistence (4)</summary>
-
-- <a name="mathematics--probability--integrated-random-walk-finite-variance"></a>[Exact n⁻¹⁄⁴ persistence of integrated random walks under finite variance](../mathematics/probability/integrated-random-walk-finite-variance/README.md#lean)
-- <a name="mathematics--probability--profeta-simon-discrete-stable-persistence-and-meander"></a>[Profeta–Simon persistence exponent and meander for integrated random walks](../mathematics/probability/profeta-simon-discrete-stable-persistence-and-meander/README.md#lean)
-- <a name="mathematics--probability--xu-schwarz-vicious-accelerating-walkers"></a>[Proof of the Xu–Schwarz persistence bound for vicious accelerating walkers](../mathematics/probability/xu-schwarz-vicious-accelerating-walkers/README.md#lean)
-- <a name="mathematics--probability--integrated-fbm-strict-persistence"></a>[Strict persistence asymmetry of integrated fractional Brownian motion](../mathematics/probability/integrated-fbm-strict-persistence/README.md#lean)
+- [Atar–Budhiraja problems 1a and 1b: Brownian membranes without strong solutions](../mathematics/probability/brownian-membranes/README.md#lean) · 2 packages
+- [Brownian span set: boundary dimension 1/2 and ranked-gap exponent −2](../mathematics/probability/brownian-span-gaps/README.md#lean) · 6 packages
+- [Critical fractional Brownian ranges and the Borel occupation identity](../mathematics/probability/critical-fbm-exact-hausdorff-gauge/README.md#lean)
+- [Boundary flux and normalization for Brownian wedge occupation](../mathematics/probability/brownian-wedge-occupation/README.md#lean)
+- [Expected signatures determine stopped Brownian signature laws](../mathematics/probability/lyons-ni-stopped-brownian-signature-determinacy/README.md#lean) · 4 packages
+- [Sharp angular integrability for the derivative martingale of branching Brownian motion](../mathematics/probability/branching-brownian-angular-integrability/README.md#lean) · 4 packages
 
 </details>
 
 <details>
-<summary>Random media (10)</summary>
+<summary><a name="mathematics--probability--integrated-random-walk-finite-variance"></a><a name="mathematics--probability--profeta-simon-discrete-stable-persistence-and-meander"></a><a name="mathematics--probability--xu-schwarz-vicious-accelerating-walkers"></a><a name="mathematics--probability--integrated-fbm-strict-persistence"></a>Persistence (4)</summary>
 
-- <a name="mathematics--probability--critical-gw-cover-time-moments"></a>[Convergence of cover-time moments for critical Galton–Watson trees](../mathematics/probability/critical-gw-cover-time-moments/README.md#lean)
-- <a name="mathematics--probability--hardy-critical-stochastic-heat-averages"></a>[Critical spatial averages of the stochastic heat equation at the Hardy threshold](../mathematics/probability/hardy-critical-stochastic-heat-averages/README.md#lean)
-- <a name="mathematics--probability--compact-real-tree-cover-local-times"></a>[Equivalence of cover time and positive local times on compact real trees](../mathematics/probability/compact-real-tree-cover-local-times/README.md#lean)
-- <a name="mathematics--probability--klinger-pushy-bethe"></a>[Exact escape and finite-range laws for pushing walks on the Bethe lattice](../mathematics/probability/klinger-pushy-bethe/README.md#lean)
-- <a name="mathematics--probability--idla-planar-positive-axis"></a>[Joint Gaussian fluctuations on the positive axis of planar internal DLA](../mathematics/probability/idla-planar-positive-axis/README.md#lean)
-- <a name="mathematics--probability--kennedy-rotated-lattice-harmonic-measure"></a>[Kennedy’s first-order harmonic measure formula for rotated lattice walks](../mathematics/probability/kennedy-rotated-lattice-harmonic-measure/README.md#lean)
-- <a name="mathematics--probability--makowiec-critical-disorder-spanning-tree-local-limit"></a>[Local limit of random spanning trees at critical disorder](../mathematics/probability/makowiec-critical-disorder-spanning-tree-local-limit/README.md#lean)
-- <a name="mathematics--probability--mueller-tribe-second-moment-boundary"></a>[Mueller–Tribe uniqueness at the Hardy boundary and nonexistence beyond it](../mathematics/probability/mueller-tribe-second-moment-boundary/README.md#lean)
-- <a name="mathematics--probability--critical-stochastic-wave-moment-blowup"></a>[Sharp superthreshold moment blowup for the 3D stochastic wave equation](../mathematics/probability/critical-stochastic-wave-moment-blowup/README.md#lean)
-- <a name="mathematics--probability--chk-unscaled-gasket-cell-limit-clock"></a>[Sierpiński gaskets: unscaled cell limits and exact clock constants](../mathematics/probability/chk-unscaled-gasket-cell-limit-clock/README.md#lean)
+- [Exact n⁻¹⁄⁴ persistence of integrated random walks under finite variance](../mathematics/probability/integrated-random-walk-finite-variance/README.md#lean) · 3 packages
+- [Positive Hermite steering for integrated random walks](../mathematics/probability/profeta-simon-discrete-stable-persistence-and-meander/README.md#lean)
+- [Proof of the Xu–Schwarz persistence bound for vicious accelerating walkers](../mathematics/probability/xu-schwarz-vicious-accelerating-walkers/README.md#lean) · 5 packages
+- [Lamperti spectral dilation for complementary Hurst parameters](../mathematics/probability/integrated-fbm-strict-persistence/README.md#lean)
 
 </details>
 
 <details>
-<summary>Interacting particles (5)</summary>
+<summary><a name="mathematics--probability--critical-gw-cover-time-moments"></a><a name="mathematics--probability--hardy-critical-stochastic-heat-averages"></a><a name="mathematics--probability--compact-real-tree-cover-local-times"></a><a name="mathematics--probability--klinger-pushy-bethe"></a><a name="mathematics--probability--idla-planar-positive-axis"></a><a name="mathematics--probability--kennedy-rotated-lattice-harmonic-measure"></a><a name="mathematics--probability--makowiec-critical-disorder-spanning-tree-local-limit"></a><a name="mathematics--probability--mueller-tribe-second-moment-boundary"></a><a name="mathematics--probability--critical-stochastic-wave-moment-blowup"></a><a name="mathematics--probability--chk-unscaled-gasket-cell-limit-clock"></a>Random media (10)</summary>
 
-- <a name="mathematics--probability--one-dimensional-finite-range-tagged-exclusion"></a>[Diffusive limit of an ordinary tagged particle in one-dimensional finite-range asymmetric exclusion](../mathematics/probability/one-dimensional-finite-range-tagged-exclusion/README.md#lean)
-- <a name="mathematics--probability--axis-biased-tagged-exclusion"></a>[Diffusive limit of the ordinary tagged particle in 2D finite-range asymmetric exclusion](../mathematics/probability/axis-biased-tagged-exclusion/README.md#lean)
-- <a name="mathematics--probability--asymmetric-metasep-hydrodynamics"></a>[Finite-density hydrodynamics of asymmetric maximal-entropy exclusion](../mathematics/probability/asymmetric-metasep-hydrodynamics/README.md#lean)
-- <a name="mathematics--probability--fa1f-local-equilibrium-all-densities"></a>[Proof of Martinelli–Shapira–Toninelli conjectures 1 and 2 for the 1D FA-1f model](../mathematics/probability/fa1f-local-equilibrium-all-densities/README.md#lean)
-- <a name="mathematics--probability--one-dimensional-long-jump-tagged-exclusion"></a>[Tagged-particle invariance principles for 1D long-range asymmetric exclusion](../mathematics/probability/one-dimensional-long-jump-tagged-exclusion/README.md#lean)
-
-</details>
-
-<details>
-<summary>Spectra (4)</summary>
-
-- <a name="mathematics--probability--spherical-fisher-hartwig-fusion-and-chaos"></a>[Fixed-shape Fisher–Hartwig fusion and negative-power Gaussian chaos in the spherical ensemble](../mathematics/probability/spherical-fisher-hartwig-fusion-and-chaos/README.md#lean)
-- <a name="mathematics--probability--fully-collapsed-ginibre-wall"></a>[Free energy and microscopic limits at a collapsed Ginibre wall](../mathematics/probability/fully-collapsed-ginibre-wall/README.md#lean)
-- <a name="mathematics--probability--near-critical-poisson-gw-no-ac-spectrum"></a>[No quenched absolutely continuous spectrum on near-critical Poisson Galton–Watson trees](../mathematics/probability/near-critical-poisson-gw-no-ac-spectrum/README.md#lean)
-- <a name="mathematics--probability--joint-bulk-wigner-polynomial-folding"></a>[Wigner matrix polynomials: joint bulk sine limits and spectral folding](../mathematics/probability/joint-bulk-wigner-polynomial-folding/README.md#lean)
+- [Convergence of cover-time moments for critical Galton–Watson trees](../mathematics/probability/critical-gw-cover-time-moments/README.md#lean) · 3 packages
+- [Critical spatial averages of the stochastic heat equation at the Hardy threshold](../mathematics/probability/hardy-critical-stochastic-heat-averages/README.md#lean) · 3 packages
+- [Equivalence of cover time and positive local times on compact real trees](../mathematics/probability/compact-real-tree-cover-local-times/README.md#lean) · 2 packages
+- [Finite-energy flows for pushing walks on the Bethe lattice](../mathematics/probability/klinger-pushy-bethe/README.md#lean)
+- [Filled-radius comparison and stack counts for planar internal DLA](../mathematics/probability/idla-planar-positive-axis/README.md#lean)
+- [Finite directional corrections in Kennedy’s formula](../mathematics/probability/kennedy-rotated-lattice-harmonic-measure/README.md#lean)
+- [Local limit of random spanning trees at critical disorder](../mathematics/probability/makowiec-critical-disorder-spanning-tree-local-limit/README.md#lean) · 6 packages
+- [Mueller–Tribe uniqueness at the Hardy boundary and nonexistence beyond it](../mathematics/probability/mueller-tribe-second-moment-boundary/README.md#lean) · 3 packages
+- [Sharp superthreshold moment blowup for the 3D stochastic wave equation](../mathematics/probability/critical-stochastic-wave-moment-blowup/README.md#lean) · 2 packages
+- [Sierpiński gaskets: unscaled cell limits and exact clock constants](../mathematics/probability/chk-unscaled-gasket-cell-limit-clock/README.md#lean) · 3 packages
 
 </details>
 
 <details>
-<summary>Limit laws (3)</summary>
+<summary><a name="mathematics--probability--one-dimensional-finite-range-tagged-exclusion"></a><a name="mathematics--probability--axis-biased-tagged-exclusion"></a><a name="mathematics--probability--asymmetric-metasep-hydrodynamics"></a><a name="mathematics--probability--fa1f-local-equilibrium-all-densities"></a><a name="mathematics--probability--one-dimensional-long-jump-tagged-exclusion"></a>Interacting particles (5)</summary>
 
-- <a name="mathematics--probability--sharp-wasserstein-clt-coefficients"></a>[Sharp Wasserstein CLT coefficients for all lattice ranks](../mathematics/probability/sharp-wasserstein-clt-coefficients/README.md#lean)
-- <a name="mathematics--probability--zwart-symmetric-queues-heavy-traffic-problem-1"></a>[Zwart’s Problem 1: heavy-traffic limit for finite-variance symmetric queues](../mathematics/probability/zwart-symmetric-queues-heavy-traffic-problem-1/README.md#lean)
-- <a name="mathematics--probability--zwart-problem-2-fixed-annular-counterexample"></a>[Zwart’s Problem 2: failure of a heavy-traffic process limit for symmetric queues](../mathematics/probability/zwart-problem-2-fixed-annular-counterexample/README.md#lean)
+- [Finite-rank flux and current in tagged exclusion](../mathematics/probability/one-dimensional-finite-range-tagged-exclusion/README.md#lean)
+- [Conveyor geometry in two-dimensional tagged exclusion](../mathematics/probability/axis-biased-tagged-exclusion/README.md#lean)
+- [Finite-ring directional determinant in maximal-entropy exclusion](../mathematics/probability/asymmetric-metasep-hydrodynamics/README.md#lean)
+- [Proof of Martinelli–Shapira–Toninelli conjectures 1 and 2 for the 1D FA-1f model](../mathematics/probability/fa1f-local-equilibrium-all-densities/README.md#lean) · 4 packages
+- [Tagged-particle invariance principles for 1D long-range asymmetric exclusion](../mathematics/probability/one-dimensional-long-jump-tagged-exclusion/README.md#lean) · 3 packages
+
+</details>
+
+<details>
+<summary><a name="mathematics--probability--spherical-fisher-hartwig-fusion-and-chaos"></a><a name="mathematics--probability--fully-collapsed-ginibre-wall"></a><a name="mathematics--probability--near-critical-poisson-gw-no-ac-spectrum"></a><a name="mathematics--probability--joint-bulk-wigner-polynomial-folding"></a>Spectra (4)</summary>
+
+- [Fixed-shape Fisher–Hartwig fusion and negative-power Gaussian chaos in the spherical ensemble](../mathematics/probability/spherical-fisher-hartwig-fusion-and-chaos/README.md#lean) · 4 packages
+- [Free energy and microscopic limits at a collapsed Ginibre wall](../mathematics/probability/fully-collapsed-ginibre-wall/README.md#lean) · 12 packages
+- [No quenched absolutely continuous spectrum on near-critical Poisson Galton–Watson trees](../mathematics/probability/near-critical-poisson-gw-no-ac-spectrum/README.md#lean) · 2 packages
+- [Paired compression for Wigner polynomial pencils](../mathematics/probability/joint-bulk-wigner-polynomial-folding/README.md#lean)
+
+</details>
+
+<details>
+<summary><a name="mathematics--probability--sharp-wasserstein-clt-coefficients"></a><a name="mathematics--probability--zwart-symmetric-queues-heavy-traffic-problem-1"></a><a name="mathematics--probability--zwart-problem-2-fixed-annular-counterexample"></a>Limit laws (3)</summary>
+
+- [Sharp Wasserstein CLT coefficients for all lattice ranks](../mathematics/probability/sharp-wasserstein-clt-coefficients/README.md#lean) · 6 packages
+- [Zwart’s Problem 1: heavy-traffic limit for finite-variance symmetric queues](../mathematics/probability/zwart-symmetric-queues-heavy-traffic-problem-1/README.md#lean) · 4 packages
+- [Zwart’s Problem 2: failure of a heavy-traffic process limit for symmetric queues](../mathematics/probability/zwart-problem-2-fixed-annular-counterexample/README.md#lean) · 3 packages
 
 </details>
 
 ### Approximation theory and pluripotential theory
 
-- <a name="mathematics--approximation-and-potential-theory--baran-jordan-classification"></a>[Classification of Riemannian Baran metrics by Euclidean Jordan state spaces](../mathematics/approximation-and-potential-theory/baran-jordan-classification/README.md#lean)
+<a name="mathematics--approximation-and-potential-theory--baran-jordan-classification"></a>
+
+- [Classification of Riemannian Baran metrics by Euclidean Jordan state spaces](../mathematics/approximation-and-potential-theory/baran-jordan-classification/README.md#lean) · 6 packages
 
 ### Geometry
 
 <details>
-<summary>Papers (8)</summary>
+<summary><a name="mathematics--geometry--symplectic-polar-ehz-capacity-equality"></a><a name="mathematics--geometry--lu-rowlett-quantum-layer-conjecture"></a><a name="mathematics--geometry--semidisk-sharp-peak-heat-flux"></a><a name="mathematics--geometry--regular-nonorientable-orbifold-covers"></a><a name="mathematics--geometry--robin-fundamental-gap-dimension-dichotomy"></a><a name="mathematics--geometry--capillary-santalo-all-acute"></a><a name="mathematics--geometry--sharp-high-index-steklov-isodiametric-asymptotics"></a><a name="mathematics--geometry--virasoro-bott-fractional-distance-two-thresholds"></a>Proofs by project (8)</summary>
 
-- <a name="mathematics--geometry--symplectic-polar-ehz-capacity-equality"></a>[Equality in the symplectic-polar Ekeland–Hofer–Zehnder capacity product](../mathematics/geometry/symplectic-polar-ehz-capacity-equality/README.md#lean)
-- <a name="mathematics--geometry--lu-rowlett-quantum-layer-conjecture"></a>[Proof of the Lu–Rowlett signed mean-curvature conjecture](../mathematics/geometry/lu-rowlett-quantum-layer-conjecture/README.md#lean)
-- <a name="mathematics--geometry--semidisk-sharp-peak-heat-flux"></a>[Proof of the Wang–Hoskins–Rachh–Barnett semidisk conjecture](../mathematics/geometry/semidisk-sharp-peak-heat-flux/README.md#lean)
-- <a name="mathematics--geometry--regular-nonorientable-orbifold-covers"></a>[Regular nonorientable covers of compact hyperbolic 2-orbifolds](../mathematics/geometry/regular-nonorientable-orbifold-covers/README.md#lean)
-- <a name="mathematics--geometry--robin-fundamental-gap-dimension-dichotomy"></a>[Robin fundamental gap: planar lower bound and higher-dimensional collapse](../mathematics/geometry/robin-fundamental-gap-dimension-dichotomy/README.md#lean)
-- <a name="mathematics--geometry--capillary-santalo-all-acute"></a>[Sharp capillary Blaschke–Santaló inequality for all acute contact angles](../mathematics/geometry/capillary-santalo-all-acute/README.md#lean)
-- <a name="mathematics--geometry--sharp-high-index-steklov-isodiametric-asymptotics"></a>[Sharp high-index Steklov isodiametric asymptotics for planar convex domains](../mathematics/geometry/sharp-high-index-steklov-isodiametric-asymptotics/README.md#lean)
-- <a name="mathematics--geometry--virasoro-bott-fractional-distance-two-thresholds"></a>[Two thresholds for fractional Sobolev distance on the Virasoro–Bott circle group](../mathematics/geometry/virasoro-bott-fractional-distance-two-thresholds/README.md#lean)
+- [Equality in the symplectic-polar Ekeland–Hofer–Zehnder capacity product](../mathematics/geometry/symplectic-polar-ehz-capacity-equality/README.md#lean) · 2 packages
+- [Monodromy and the period obstruction for quantum layers](../mathematics/geometry/lu-rowlett-quantum-layer-conjecture/README.md#lean)
+- [Proof of the Wang–Hoskins–Rachh–Barnett semidisk conjecture](../mathematics/geometry/semidisk-sharp-peak-heat-flux/README.md#lean) · 3 packages
+- [Regular nonorientable covers of compact hyperbolic 2-orbifolds](../mathematics/geometry/regular-nonorientable-orbifold-covers/README.md#lean) · 7 packages
+- [Robin fundamental gap: planar lower bound and higher-dimensional collapse](../mathematics/geometry/robin-fundamental-gap-dimension-dichotomy/README.md#lean) · 6 packages
+- [Horizontal comparison and fiber bounds for the capillary Santaló inequality](../mathematics/geometry/capillary-santalo-all-acute/README.md#lean)
+- [High-index Steklov asymptotics and shape rigidity](../mathematics/geometry/sharp-high-index-steklov-isodiametric-asymptotics/README.md#lean)
+- [Two thresholds for fractional Sobolev distance on the Virasoro–Bott circle group](../mathematics/geometry/virasoro-bott-fractional-distance-two-thresholds/README.md#lean) · 6 packages
 
 </details>
 
@@ -120,128 +124,142 @@ Each entry leads to the relevant part of a project. Package pages give the preci
 ### Analysis and partial differential equations
 
 <details>
-<summary>Papers (13)</summary>
+<summary><a name="mathematics--analysis--minkowski-measurable-jordan-drum-no-second-weyl-coefficient"></a><a name="mathematics--analysis--conical-thin-sheets-position-only"></a><a name="mathematics--partial-differential-equations--critical-regularity-bgk-waves"></a><a name="mathematics--analysis--truncated-laplacian-circumradius-dirichlet"></a><a name="mathematics--analysis--schrodinger-strichartz-gaussian-all-five-thresholds"></a><a name="mathematics--analysis--iwaniec-martin-all-form-sharp-norm"></a><a name="mathematics--analysis--lieb-density-openness"></a><a name="mathematics--analysis--oseen-frank-radial-hedgehog"></a><a name="mathematics--partial-differential-equations--born-infeld-bounded-background"></a><a name="mathematics--analysis--chasman-free-plate-isoperimetric"></a><a name="mathematics--analysis--klein-gordon-stokes-series-pure-cubic"></a><a name="mathematics--partial-differential-equations--planar-sloshing-nodal-count"></a><a name="mathematics--partial-differential-equations--periodic-benjamin-ono-zero-dispersion-real-l2"></a>Proofs by project (13)</summary>
 
-- <a name="mathematics--analysis--minkowski-measurable-jordan-drum-no-second-weyl-coefficient"></a>[A Minkowski-measurable Jordan drum with no second Weyl coefficient](../mathematics/analysis/minkowski-measurable-jordan-drum-no-second-weyl-coefficient/README.md#lean)
-- <a name="mathematics--analysis--conical-thin-sheets-position-only"></a>[Concurrent position-only logarithmic energy bound for conical thin sheets](../mathematics/analysis/conical-thin-sheets-position-only/README.md#lean) · Concurrent with Conti and Dondl
-- <a name="mathematics--partial-differential-equations--critical-regularity-bgk-waves"></a>[Critical-regularity BGK waves for the periodic Vlasov–Poisson equation](../mathematics/partial-differential-equations/critical-regularity-bgk-waves/README.md#lean)
-- <a name="mathematics--analysis--truncated-laplacian-circumradius-dirichlet"></a>[Exact principal eigenvalue of the largest-Hessian operator on convex domains](../mathematics/analysis/truncated-laplacian-circumradius-dirichlet/README.md#lean)
-- <a name="mathematics--analysis--schrodinger-strichartz-gaussian-all-five-thresholds"></a>[Gaussian Schrödinger Strichartz thresholds: strict quartic local stability in dimensions 1–4](../mathematics/analysis/schrodinger-strichartz-gaussian-all-five-thresholds/README.md#lean)
-- <a name="mathematics--analysis--iwaniec-martin-all-form-sharp-norm"></a>[Higher-form Iwaniec–Martin sharp Hodge reflection norm following Agazzi et al.](../mathematics/analysis/iwaniec-martin-all-form-sharp-norm/README.md#lean) · Extension announced by Agazzi et al.
-- <a name="mathematics--analysis--lieb-density-openness"></a>[Lieb’s 1983 question: continuous fermionic density lifting](../mathematics/analysis/lieb-density-openness/README.md#lean)
-- <a name="mathematics--analysis--oseen-frank-radial-hedgehog"></a>[Linear stability without global minimality of the Oseen–Frank radial hedgehog](../mathematics/analysis/oseen-frank-radial-hedgehog/README.md#lean)
-- <a name="mathematics--partial-differential-equations--born-infeld-bounded-background"></a>[Nonexistence for the Born–Infeld equation with two point charges and a bounded background](../mathematics/partial-differential-equations/born-infeld-bounded-background/README.md#lean)
-- <a name="mathematics--analysis--chasman-free-plate-isoperimetric"></a>[Proof of Chasman’s free-plate conjecture at positive tension](../mathematics/analysis/chasman-free-plate-isoperimetric/README.md#lean)
-- <a name="mathematics--analysis--klein-gordon-stokes-series-pure-cubic"></a>[Proof of the Klein–Gordon Stokes-series conjecture](../mathematics/analysis/klein-gordon-stokes-series-pure-cubic/README.md#lean)
-- <a name="mathematics--partial-differential-equations--planar-sloshing-nodal-count"></a>[Simple spectrum and exact free-surface nodal counts for planar sloshing](../mathematics/partial-differential-equations/planar-sloshing-nodal-count/README.md#lean)
-- <a name="mathematics--partial-differential-equations--periodic-benjamin-ono-zero-dispersion-real-l2"></a>[The periodic Benjamin–Ono zero-dispersion limit for arbitrary real L² data](../mathematics/partial-differential-equations/periodic-benjamin-ono-zero-dispersion-real-l2/README.md#lean)
+- [A Minkowski-measurable Jordan drum with no second Weyl coefficient](../mathematics/analysis/minkowski-measurable-jordan-drum-no-second-weyl-coefficient/README.md#lean) · 4 packages
+- [Rim flux and the Gauss-map obstruction for conical sheets](../mathematics/analysis/conical-thin-sheets-position-only/README.md#lean) · Concurrent with Conti and Dondl
+- [Critical-regularity BGK waves for the periodic Vlasov–Poisson equation](../mathematics/partial-differential-equations/critical-regularity-bgk-waves/README.md#lean) · 4 packages
+- [Exact principal eigenvalue of the largest-Hessian operator on convex domains](../mathematics/analysis/truncated-laplacian-circumradius-dirichlet/README.md#lean) · 11 packages
+- [Gaussian Strichartz quartics in dimensions two to four](../mathematics/analysis/schrodinger-strichartz-gaussian-all-five-thresholds/README.md#lean)
+- [Exterior gauge and contact in the Hodge reflection argument](../mathematics/analysis/iwaniec-martin-all-form-sharp-norm/README.md#lean) · Extension announced by Agazzi et al.
+- [Finite-spin sewing and density repair under support and integrability hypotheses](../mathematics/analysis/lieb-density-openness/README.md#lean)
+- [The negative flat integral in the Oseen–Frank comparison](../mathematics/analysis/oseen-frank-radial-hedgehog/README.md#lean)
+- [Born–Infeld axial cancellation and dipole estimates](../mathematics/partial-differential-equations/born-infeld-bounded-background/README.md#lean)
+- [Radial density comparison for the free plate](../mathematics/analysis/chasman-free-plate-isoperimetric/README.md#lean)
+- [Stokes coefficient signs for the pure cubic](../mathematics/analysis/klein-gordon-stokes-series-pure-cubic/README.md#lean)
+- [Simple spectrum and exact free-surface nodal counts for planar sloshing](../mathematics/partial-differential-equations/planar-sloshing-nodal-count/README.md#lean) · 3 packages
+- [Weak shift words in the periodic Benjamin–Ono limit](../mathematics/partial-differential-equations/periodic-benjamin-ono-zero-dispersion-real-l2/README.md#lean)
 
 </details>
 
 ### Numerical analysis
 
-- <a name="mathematics--numerical-analysis--explicit-runge-kutta-energy-stability"></a>[Runge–Kutta energy stability: unbounded pointwise autonomous order and sharp uniform order-four barrier](../mathematics/numerical-analysis/explicit-runge-kutta-energy-stability/README.md#lean)
+<a name="mathematics--numerical-analysis--explicit-runge-kutta-energy-stability"></a>
+
+- [Runge–Kutta energy stability: unbounded pointwise autonomous order and sharp uniform order-four barrier](../mathematics/numerical-analysis/explicit-runge-kutta-energy-stability/README.md#lean) · 6 packages
 
 ## Physics and quantum information
 
 ### Quantum information
 
-- <a name="physics--quantum-information--isotropic-steering"></a>[Equality of projective and POVM steering thresholds for high-dimensional isotropic states](../physics/quantum-information/isotropic-steering/README.md#lean)
-- <a name="physics--quantum-information--finite-polynomial-separability"></a>[Multipartite polynomial separability obstruction and open missed-state neighborhoods](../physics/quantum-information/finite-polynomial-separability/README.md#lean) · Bipartite result shared with Eriksson
-- <a name="physics--quantum-information--thermal-gaussian-schatten-norms"></a>[Sharp Schatten norms and extremizers of heterogeneous bosonic Gaussian channel products](../physics/quantum-information/thermal-gaussian-schatten-norms/README.md#lean) · Overlap with Li · Further review pending
+<details>
+<summary><a name="physics--quantum-information--isotropic-steering"></a><a name="physics--quantum-information--finite-polynomial-separability"></a><a name="physics--quantum-information--thermal-gaussian-schatten-norms"></a>Proofs by project (3)</summary>
+
+- [Equality of projective and POVM steering thresholds for high-dimensional isotropic states](../physics/quantum-information/isotropic-steering/README.md#lean) · 3 packages
+- [Multipartite polynomial separability obstruction and open missed-state neighborhoods](../physics/quantum-information/finite-polynomial-separability/README.md#lean) · Bipartite result shared with Eriksson · 9 packages
+- [Sharp Schatten norms and extremizers of heterogeneous bosonic Gaussian channel products](../physics/quantum-information/thermal-gaussian-schatten-norms/README.md#lean) · Overlap with Li · Further review pending · 3 packages
+
+</details>
 
 ### Statistical mechanics
 
 <details>
-<summary>Papers (8)</summary>
+<summary><a name="physics--statistical-mechanics--marginal-xy-algebraic-decay"></a><a name="physics--statistical-mechanics--exact-gibbs-fit-divergence"></a><a name="physics--statistical-mechanics--rubinstein-duke-zero-field-renewal-gap"></a><a name="physics--statistical-mechanics--bose-hubbard-chain-all-temperatures"></a><a name="physics--statistical-mechanics--granular-hcs-relative-entropy"></a><a name="physics--statistical-mechanics--mobile-dipole-thermodynamics"></a><a name="physics--statistical-mechanics--sk-pankov-sharp-zero-temp-endpoint-order-linear-pseudogap"></a><a name="physics--statistical-mechanics--long-range-gaussian-nishimori-coexistence"></a>Proofs by project (8)</summary>
 
-- <a name="physics--statistical-mechanics--marginal-xy-algebraic-decay"></a>[Algebraic correlation upper bounds for 2D XY models with inverse-fourth interactions](../physics/statistical-mechanics/marginal-xy-algebraic-decay/README.md#lean)
-- <a name="physics--statistical-mechanics--exact-gibbs-fit-divergence"></a>[Counterexample to van Enter–Fernández–Sokal Conjecture 5.1(i) on Gibbs fits](../physics/statistical-mechanics/exact-gibbs-fit-divergence/README.md#lean)
-- <a name="physics--statistical-mechanics--rubinstein-duke-zero-field-renewal-gap"></a>[Exact cubic spectral-gap asymptotics of the zero-field Rubinstein–Duke model](../physics/statistical-mechanics/rubinstein-duke-zero-field-renewal-gap/README.md#lean)
-- <a name="physics--statistical-mechanics--bose-hubbard-chain-all-temperatures"></a>[Exponential clustering and analytic pressure in the repulsive 1D Bose–Hubbard chain](../physics/statistical-mechanics/bose-hubbard-chain-all-temperatures/README.md#lean)
-- <a name="physics--statistical-mechanics--granular-hcs-relative-entropy"></a>[Failure of relative-entropy monotonicity in inelastic hard-sphere gases](../physics/statistical-mechanics/granular-hcs-relative-entropy/README.md#lean)
-- <a name="physics--statistical-mechanics--mobile-dipole-thermodynamics"></a>[Hard-core dipoles in an applied field: bulk and shape-dependent thermodynamics](../physics/statistical-mechanics/mobile-dipole-thermodynamics/README.md#lean)
-- <a name="physics--statistical-mechanics--sk-pankov-sharp-zero-temp-endpoint-order-linear-pseudogap"></a>[Linear-order pseudogap in the zero-temperature Sherrington–Kirkpatrick model](../physics/statistical-mechanics/sk-pankov-sharp-zero-temp-endpoint-order-linear-pseudogap/README.md#lean)
-- <a name="physics--statistical-mechanics--long-range-gaussian-nishimori-coexistence"></a>[Low-temperature order and quenched coexistence on the long-range Gaussian Nishimori line](../physics/statistical-mechanics/long-range-gaussian-nishimori-coexistence/README.md#lean)
+- [Algebraic correlation upper bounds for 2D XY models with inverse-fourth interactions](../physics/statistical-mechanics/marginal-xy-algebraic-decay/README.md#lean) · 2 packages
+- [Counterexample to van Enter–Fernández–Sokal Conjecture 5.1(i) on Gibbs fits](../physics/statistical-mechanics/exact-gibbs-fit-divergence/README.md#lean) · 7 packages
+- [Finite signed-generator intertwining for the Rubinstein–Duke model](../physics/statistical-mechanics/rubinstein-duke-zero-field-renewal-gap/README.md#lean)
+- [Exponential clustering and analytic pressure in the repulsive 1D Bose–Hubbard chain](../physics/statistical-mechanics/bose-hubbard-chain-all-temperatures/README.md#lean) · 5 packages
+- [Failure of relative-entropy monotonicity in inelastic hard-sphere gases](../physics/statistical-mechanics/granular-hcs-relative-entropy/README.md#lean) · 6 packages
+- [Hard-core dipoles in an applied field: bulk and shape-dependent thermodynamics](../physics/statistical-mechanics/mobile-dipole-thermodynamics/README.md#lean) · 3 packages
+- [Parisi endpoint orders and the cavity law under analytic and probabilistic hypotheses](../physics/statistical-mechanics/sk-pankov-sharp-zero-temp-endpoint-order-linear-pseudogap/README.md#lean)
+- [Low-temperature order and quenched coexistence on the long-range Gaussian Nishimori line](../physics/statistical-mechanics/long-range-gaussian-nishimori-coexistence/README.md#lean) · 3 packages
 
 </details>
 
 ### Mathematical physics
 
 <details>
-<summary>Polarons (3)</summary>
+<summary><a name="physics--mathematical-physics--renormalized-bose-polaron-momentum-bounds"></a><a name="physics--mathematical-physics--fermionic-frohlich-critical-neutral-stability"></a><a name="physics--mathematical-physics--froehlich-polaron-minimal-mass-shell-edge"></a>Polarons (3)</summary>
 
-- <a name="physics--mathematical-physics--renormalized-bose-polaron-momentum-bounds"></a>[Ground-state momentum bounds for the renormalized Bose polaron](../physics/mathematical-physics/renormalized-bose-polaron-momentum-bounds/README.md#lean)
-- <a name="physics--mathematical-physics--fermionic-frohlich-critical-neutral-stability"></a>[Proof of critical-coupling stability for fermionic Fröhlich polarons (U = 2α)](../physics/mathematical-physics/fermionic-frohlich-critical-neutral-stability/README.md#lean)
-- <a name="physics--mathematical-physics--froehlich-polaron-minimal-mass-shell-edge"></a>[Tangency and absence of a ground state at the Fröhlich mass-shell edge](../physics/mathematical-physics/froehlich-polaron-minimal-mass-shell-edge/README.md#lean)
-
-</details>
-
-<details>
-<summary>Coulomb systems (13)</summary>
-
-- <a name="physics--mathematical-physics--coulomb-radial-support-gap-correction"></a>[Additive ε^(2/3) energy correction for radial two-electron Coulomb support gaps](../physics/mathematical-physics/coulomb-radial-support-gap-correction/README.md#lean)
-- <a name="physics--mathematical-physics--two-electron-critical-charge-bound-branch"></a>[All-orders expansion at the critical charge of a two-electron atom](../physics/mathematical-physics/two-electron-critical-charge-bound-branch/README.md#lean)
-- <a name="physics--mathematical-physics--spinless-fermionic-density-lifting"></a>[Continuity of the pure and mixed ground-state Levy–Lieb and Lieb functionals](../physics/mathematical-physics/spinless-fermionic-density-lifting/README.md#lean) · Companion to finite-spin lifting
-- <a name="physics--mathematical-physics--macroscopic-screening-unconfined-jellium"></a>[Macroscopic electrostatic screening in unconfined quantum jellium](../physics/mathematical-physics/macroscopic-screening-unconfined-jellium/README.md#lean)
-- <a name="physics--mathematical-physics--nuclear-contact-instability-coulomb-dispersion"></a>[Nuclear-contact instability of the Coulomb dispersion hierarchy](../physics/mathematical-physics/nuclear-contact-instability-coulomb-dispersion/README.md#lean)
-- <a name="physics--mathematical-physics--sharp-overhauser-hartree-fock-threshold"></a>[Overhauser instability: sharp high-density Hartree–Fock temperature exponent](../physics/mathematical-physics/sharp-overhauser-hartree-fock-threshold/README.md#lean)
-- <a name="physics--mathematical-physics--pointwise-strong-scott-coulomb-core"></a>[Pointwise strong Scott asymptotics for growing Coulomb cores](../physics/mathematical-physics/pointwise-strong-scott-coulomb-core/README.md#lean)
-- <a name="physics--mathematical-physics--uniform-exact-london-law"></a>[Proof of the London dispersion law uniformly over finite hydrogen arrays](../physics/mathematical-physics/uniform-exact-london-law/README.md#lean)
-- <a name="physics--mathematical-physics--non-monge-coulomb-quantitative-remainder"></a>[Quantitative Coulomb zero-point remainder for explicit non-Monge data](../physics/mathematical-physics/non-monge-coulomb-quantitative-remainder/README.md#lean)
-- <a name="physics--mathematical-physics--coulomb-conditional-sign-lithium-fixed-node"></a>[Strict lithium fixed-node energy penalty for the Hartree–Fock wall](../physics/mathematical-physics/coulomb-conditional-sign-lithium-fixed-node/README.md#lean)
-- <a name="physics--mathematical-physics--coulomb-zero-point-nodal-remainder-counterexample"></a>[The next coefficient for a smooth nodal three-dimensional Coulomb density](../physics/mathematical-physics/coulomb-zero-point-nodal-remainder-counterexample/README.md#lean)
-- <a name="physics--mathematical-physics--uniform-electronic-axilrod-teller"></a>[Uniform Axilrod–Teller–Muto law for finite hydrogen arrays](../physics/mathematical-physics/uniform-electronic-axilrod-teller/README.md#lean)
-- <a name="physics--mathematical-physics--weak-coupling-spin-separated-fermion-signs"></a>[Weak-coupling energy cost of spin-separated fermion signs](../physics/mathematical-physics/weak-coupling-spin-separated-fermion-signs/README.md#lean)
+- [Acoustic and momentum estimates for the Bose polaron](../physics/mathematical-physics/renormalized-bose-polaron-momentum-bounds/README.md#lean)
+- [Cancellation of the Coulomb pair term at neutral Fröhlich coupling](../physics/mathematical-physics/fermionic-frohlich-critical-neutral-stability/README.md#lean)
+- [Tangency and absence of a ground state at the Fröhlich mass-shell edge](../physics/mathematical-physics/froehlich-polaron-minimal-mass-shell-edge/README.md#lean) · 2 packages
 
 </details>
 
 <details>
-<summary>Quantum matter (8)</summary>
+<summary><a name="physics--mathematical-physics--coulomb-radial-support-gap-correction"></a><a name="physics--mathematical-physics--two-electron-critical-charge-bound-branch"></a><a name="physics--mathematical-physics--spinless-fermionic-density-lifting"></a><a name="physics--mathematical-physics--macroscopic-screening-unconfined-jellium"></a><a name="physics--mathematical-physics--nuclear-contact-instability-coulomb-dispersion"></a><a name="physics--mathematical-physics--sharp-overhauser-hartree-fock-threshold"></a><a name="physics--mathematical-physics--pointwise-strong-scott-coulomb-core"></a><a name="physics--mathematical-physics--uniform-exact-london-law"></a><a name="physics--mathematical-physics--non-monge-coulomb-quantitative-remainder"></a><a name="physics--mathematical-physics--coulomb-conditional-sign-lithium-fixed-node"></a><a name="physics--mathematical-physics--coulomb-zero-point-nodal-remainder-counterexample"></a><a name="physics--mathematical-physics--uniform-electronic-axilrod-teller"></a><a name="physics--mathematical-physics--weak-coupling-spin-separated-fermion-signs"></a>Coulomb systems (13)</summary>
 
-- <a name="physics--mathematical-physics--ssh-spinless-quantum-bond-peierls"></a>[Bond dimerization at positive phonon frequency in the spinless SSH chain](../physics/mathematical-physics/ssh-spinless-quantum-bond-peierls/README.md#lean)
-- <a name="physics--mathematical-physics--critical-wannier-localization"></a>[Critical Wannier localization at full density and sparse topological obstructions](../physics/mathematical-physics/critical-wannier-localization/README.md#lean)
-- <a name="physics--mathematical-physics--bose-hubbard-extreme-spatial-winding"></a>[Extreme spatial winding in the one-dimensional Bose–Hubbard model](../physics/mathematical-physics/bose-hubbard-extreme-spatial-winding/README.md#lean)
-- <a name="physics--mathematical-physics--periodic-lennard-jones-stacking"></a>[No mixed periodic stack near the Lennard–Jones HCP–FCC transition](../physics/mathematical-physics/periodic-lennard-jones-stacking/README.md#lean)
-- <a name="physics--mathematical-physics--signed-tfim-spectral-width-quantum-gap"></a>[Sharp quantum gap bound for signed transverse-field Ising couplings](../physics/mathematical-physics/signed-tfim-spectral-width-quantum-gap/README.md#lean)
-- <a name="physics--mathematical-physics--spinful-filling-one-coulomb-charge-gap"></a>[Uniform charge gap of the spinful filling-one Coulomb lowest Landau level](../physics/mathematical-physics/spinful-filling-one-coulomb-charge-gap/README.md#lean)
-- <a name="physics--mathematical-physics--laughlin-gap-slow-positive-magnetic-fields"></a>[Uniform Laughlin contact-parent gap in slowly varying positive magnetic fields](../physics/mathematical-physics/laughlin-gap-slow-positive-magnetic-fields/README.md#lean)
-- <a name="physics--mathematical-physics--bose-gas-zero-restricted-spectral-critical-velocity"></a>[Zero restricted spectral Landau critical velocity for homogeneous Bose gases](../physics/mathematical-physics/bose-gas-zero-restricted-spectral-critical-velocity/README.md#lean)
-
-</details>
-
-<details>
-<summary>Disorder (2)</summary>
-
-- <a name="physics--mathematical-physics--one-dimensional-anderson-averaged-mott-law"></a>[Exact averaged Mott–Berezinskii coefficient for a class of 1D Anderson models](../physics/mathematical-physics/one-dimensional-anderson-averaged-mott-law/README.md#lean) · Sharp order shared with Barez
-- <a name="physics--mathematical-physics--random-displacement-lifshitz-edge"></a>[Lifshitz tails and Poisson edge statistics for the continuum random displacement model](../physics/mathematical-physics/random-displacement-lifshitz-edge/README.md#lean)
+- [Radial slack estimates for Coulomb support gaps](../physics/mathematical-physics/coulomb-radial-support-gap-correction/README.md#lean)
+- [All-orders expansion at the critical charge of a two-electron atom](../physics/mathematical-physics/two-electron-critical-charge-bound-branch/README.md#lean) · 3 packages
+- [Continuity of the pure and mixed ground-state Levy–Lieb and Lieb functionals](../physics/mathematical-physics/spinless-fermionic-density-lifting/README.md#lean) · Companion to finite-spin lifting · 4 packages
+- [Macroscopic conductor energy and weak jellium response](../physics/mathematical-physics/macroscopic-screening-unconfined-jellium/README.md#lean)
+- [Reference calibration and inverse estimates for nuclear contact](../physics/mathematical-physics/nuclear-contact-instability-coulomb-dispersion/README.md#lean)
+- [Overhauser instability: sharp high-density Hartree–Fock temperature exponent](../physics/mathematical-physics/sharp-overhauser-hartree-fock-threshold/README.md#lean) · 2 packages
+- [Local Coulomb regularity and radial Fourier estimates](../physics/mathematical-physics/pointwise-strong-scott-coulomb-core/README.md#lean)
+- [Proof of the London dispersion law uniformly over finite hydrogen arrays](../physics/mathematical-physics/uniform-exact-london-law/README.md#lean) · 2 packages
+- [Quantitative Coulomb zero-point remainder for explicit non-Monge data](../physics/mathematical-physics/non-monge-coulomb-quantitative-remainder/README.md#lean) · 3 packages
+- [Wall cusp and ground-space penalty for lithium](../physics/mathematical-physics/coulomb-conditional-sign-lithium-fixed-node/README.md#lean)
+- [Fractional cuts and marginal repair for the nodal Coulomb model](../physics/mathematical-physics/coulomb-zero-point-nodal-remainder-counterexample/README.md#lean)
+- [The Axilrod–Teller–Muto triangle factor](../physics/mathematical-physics/uniform-electronic-axilrod-teller/README.md#lean)
+- [Weak-coupling energy cost of spin-separated fermion signs](../physics/mathematical-physics/weak-coupling-spin-separated-fermion-signs/README.md#lean) · 2 packages
 
 </details>
 
 <details>
-<summary>Transport (7)</summary>
+<summary><a name="physics--mathematical-physics--ssh-spinless-quantum-bond-peierls"></a><a name="physics--mathematical-physics--critical-wannier-localization"></a><a name="physics--mathematical-physics--bose-hubbard-extreme-spatial-winding"></a><a name="physics--mathematical-physics--periodic-lennard-jones-stacking"></a><a name="physics--mathematical-physics--signed-tfim-spectral-width-quantum-gap"></a><a name="physics--mathematical-physics--spinful-filling-one-coulomb-charge-gap"></a><a name="physics--mathematical-physics--laughlin-gap-slow-positive-magnetic-fields"></a><a name="physics--mathematical-physics--bose-gas-zero-restricted-spectral-critical-velocity"></a>Quantum matter (8)</summary>
 
-- <a name="physics--mathematical-physics--steady-planar-wall-to-wall-optimal-heat-transport"></a>[An alternative multiscale proof of the logarithmic bound for steady planar wall-to-wall heat transport](../physics/mathematical-physics/steady-planar-wall-to-wall-optimal-heat-transport/README.md#lean) · Alternative proof
-- <a name="physics--mathematical-physics--caflisch-luke-variance-growth"></a>[Caflisch–Luke variance growth in scalar conductor and periodic Stokes models](../physics/mathematical-physics/caflisch-luke-variance-growth/README.md#lean)
-- <a name="physics--mathematical-physics--hairer-mattingly-equilibrium-relaxation"></a>[Exact equilibrium relaxation threshold of the Hairer–Mattingly heat chain](../physics/mathematical-physics/hairer-mattingly-equilibrium-relaxation/README.md#lean)
-- <a name="physics--mathematical-physics--wilson-u1-exact-arrhenius-exponent"></a>[Exact Poincaré exponent for 2D Wilson U(1) gauge theory](../physics/mathematical-physics/wilson-u1-exact-arrhenius-exponent/README.md#lean)
-- <a name="physics--mathematical-physics--finite-flux-anomalous-acoustic-interfaces"></a>[Finite-flux classification of anomalous acoustic interfaces](../physics/mathematical-physics/finite-flux-anomalous-acoustic-interfaces/README.md#lean)
-- <a name="physics--mathematical-physics--mori-zwanzig-observed-history"></a>[Mori–Zwanzig reduction: exact observed-history dynamics and memory cutoffs](../physics/mathematical-physics/mori-zwanzig-observed-history/README.md#lean)
-- <a name="physics--mathematical-physics--smoluchowski-brownian-tail-rigidity"></a>[Rigidity of exponential-tail limits for Brownian coagulation](../physics/mathematical-physics/smoluchowski-brownian-tail-rigidity/README.md#lean)
+- [Finite-mesh sign folding and seam reflection in the SSH chain](../physics/mathematical-physics/ssh-spinless-quantum-bond-peierls/README.md#lean)
+- [Critical Wannier localization at full density and sparse topological obstructions](../physics/mathematical-physics/critical-wannier-localization/README.md#lean) · 6 packages
+- [Winding histories and finite Dyson coefficients in the Bose–Hubbard chain](../physics/mathematical-physics/bose-hubbard-extreme-spatial-winding/README.md#lean)
+- [Cyclic defects and coherent stacking inequalities](../physics/mathematical-physics/periodic-lennard-jones-stacking/README.md#lean)
+- [Sharp quantum gap bound for signed transverse-field Ising couplings](../physics/mathematical-physics/signed-tfim-spectral-width-quantum-gap/README.md#lean) · 2 packages
+- [Uniform charge gap of the spinful filling-one Coulomb lowest Landau level](../physics/mathematical-physics/spinful-filling-one-coulomb-charge-gap/README.md#lean) · 5 packages
+- [Coefficient and wedge-transport estimates for the Laughlin contact parent](../physics/mathematical-physics/laughlin-gap-slow-positive-magnetic-fields/README.md#lean)
+- [A bounded occupied momentum sector in the Bose gas](../physics/mathematical-physics/bose-gas-zero-restricted-spectral-critical-velocity/README.md#lean)
 
 </details>
 
 <details>
-<summary>Spectral geometry (4)</summary>
+<summary><a name="physics--mathematical-physics--one-dimensional-anderson-averaged-mott-law"></a><a name="physics--mathematical-physics--random-displacement-lifshitz-edge"></a>Disorder (2)</summary>
 
-- <a name="physics--mathematical-physics--baur-magnetic-dirichlet-annulus-counterexample"></a>[Annular counterexamples to Baur’s magnetic Dirichlet eigenvalue conjecture](../physics/mathematical-physics/baur-magnetic-dirichlet-annulus-counterexample/README.md#lean)
-- <a name="physics--mathematical-physics--om-plummer-quadrupole-linear-instability"></a>[Certified quadrupole instability of the Osipkov–Merritt Plummer sphere at unit anisotropy radius](../physics/mathematical-physics/om-plummer-quadrupole-linear-instability/README.md#lean)
-- <a name="physics--mathematical-physics--planar-nonmagnetic-vortex-index"></a>[Planar nonmagnetic Ginzburg–Landau vortices: Morse index at most n(n−1)](../physics/mathematical-physics/planar-nonmagnetic-vortex-index/README.md#lean)
-- <a name="physics--mathematical-physics--simply-connected-quantum-dot-faber-krahn"></a>[Proof of the quantum-dot Faber–Krahn inequality on simply connected domains](../physics/mathematical-physics/simply-connected-quantum-dot-faber-krahn/README.md#lean)
+- [Exact averaged Mott–Berezinskii coefficient for a class of 1D Anderson models](../physics/mathematical-physics/one-dimensional-anderson-averaged-mott-law/README.md#lean) · Sharp order shared with Barez · 2 packages
+- [Lifshitz tails and Poisson edge statistics for the continuum random displacement model](../physics/mathematical-physics/random-displacement-lifshitz-edge/README.md#lean) · 6 packages
+
+</details>
+
+<details>
+<summary><a name="physics--mathematical-physics--steady-planar-wall-to-wall-optimal-heat-transport"></a><a name="physics--mathematical-physics--caflisch-luke-variance-growth"></a><a name="physics--mathematical-physics--hairer-mattingly-equilibrium-relaxation"></a><a name="physics--mathematical-physics--wilson-u1-exact-arrhenius-exponent"></a><a name="physics--mathematical-physics--finite-flux-anomalous-acoustic-interfaces"></a><a name="physics--mathematical-physics--mori-zwanzig-observed-history"></a><a name="physics--mathematical-physics--smoluchowski-brownian-tail-rigidity"></a>Transport (7)</summary>
+
+- [Multiscale logarithmic lower estimates for planar heat transport](../physics/mathematical-physics/steady-planar-wall-to-wall-optimal-heat-transport/README.md#lean) · Alternative proof
+- [Caflisch–Luke variance growth in scalar conductor and periodic Stokes models](../physics/mathematical-physics/caflisch-luke-variance-growth/README.md#lean) · 3 packages
+- [Exact equilibrium relaxation threshold of the Hairer–Mattingly heat chain](../physics/mathematical-physics/hairer-mattingly-equilibrium-relaxation/README.md#lean) · 7 packages
+- [Exact Poincaré exponent for 2D Wilson U(1) gauge theory](../physics/mathematical-physics/wilson-u1-exact-arrhenius-exponent/README.md#lean) · 2 packages
+- [Collision spectrum and Schur correction at acoustic interfaces](../physics/mathematical-physics/finite-flux-anomalous-acoustic-interfaces/README.md#lean)
+- [Mori–Zwanzig reduction: exact observed-history dynamics and memory cutoffs](../physics/mathematical-physics/mori-zwanzig-observed-history/README.md#lean) · 28 packages
+- [Reciprocal Laplace transform rigidity in Brownian coagulation](../physics/mathematical-physics/smoluchowski-brownian-tail-rigidity/README.md#lean)
+
+</details>
+
+<details>
+<summary><a name="physics--mathematical-physics--baur-magnetic-dirichlet-annulus-counterexample"></a><a name="physics--mathematical-physics--om-plummer-quadrupole-linear-instability"></a><a name="physics--mathematical-physics--planar-nonmagnetic-vortex-index"></a><a name="physics--mathematical-physics--simply-connected-quantum-dot-faber-krahn"></a>Spectral geometry (4)</summary>
+
+- [Annular trial quotients for the magnetic Dirichlet problem](../physics/mathematical-physics/baur-magnetic-dirichlet-annulus-counterexample/README.md#lean)
+- [Turning chart and signed response in the Plummer model](../physics/mathematical-physics/om-plummer-quadrupole-linear-instability/README.md#lean)
+- [Profile and variational bounds for planar vortices](../physics/mathematical-physics/planar-nonmagnetic-vortex-index/README.md#lean)
+- [Proof of the quantum-dot Faber–Krahn inequality on simply connected domains](../physics/mathematical-physics/simply-connected-quantum-dot-faber-krahn/README.md#lean) · 5 packages
 
 </details>
 
 ## Chemistry
 
-- <a name="chemistry--all-proton-molecular-coulomb-nonconvexity"></a>[A negative-hydrogen-dimer construction for molecular Coulomb energy nonconvexity](../chemistry/all-proton-molecular-coulomb-nonconvexity/README.md#lean) · Alternative construction
-- <a name="chemistry--hartree-fock-kinetic-energy"></a>[Counterexample to the Crisostomo–Levy–Burke kinetic-energy conjecture](../chemistry/hartree-fock-kinetic-energy/README.md#lean)
+<details>
+<summary><a name="chemistry--all-proton-molecular-coulomb-nonconvexity"></a><a name="chemistry--hartree-fock-kinetic-energy"></a>Proofs by project (2)</summary>
+
+- [A negative-hydrogen-dimer construction for molecular Coulomb energy nonconvexity](../chemistry/all-proton-molecular-coulomb-nonconvexity/README.md#lean) · Alternative construction · 2 packages
+- [Existence of a four-centre Coulomb counterexample](../chemistry/hartree-fock-kinetic-energy/README.md#lean)
+
+</details>
+
+<!-- /inventory -->
