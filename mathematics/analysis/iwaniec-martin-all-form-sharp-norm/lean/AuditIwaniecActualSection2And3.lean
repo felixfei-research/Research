@@ -1,0 +1,51 @@
+import IwaniecActualBoundedPeriodicSharpUpper
+import IwaniecActualContactCutoffAdapter
+
+#print axioms IwaniecMartin.D_formula
+#print axioms IwaniecMartin.norm_bounds
+#print axioms IwaniecMartin.factor
+#print axioms IwaniecMartin.L_ge_F
+#print axioms IwaniecMartin.allowed_payoff_le
+#print axioms IwaniecMartin.sphere_payoff_attained
+#print axioms IwaniecMartin.envelope_supremum
+#print axioms IwaniecMartin.envelope_large_mean
+#print axioms IwaniecMartin.envelope_small_mean
+#print axioms IwaniecMartin.literal_divcurl_envelope
+#print axioms IwaniecMartin.mellin_kernel_zero_tail
+#print axioms IwaniecMartin.mellin_kernel_on_support
+#print axioms IwaniecMartin.literal_mellin_integral
+#print axioms IwaniecMartin.literal_mellin_identity
+#print axioms IwaniecMartin.c_ge_one
+#print axioms IwaniecMartin.burk_hasDeriv
+#print axioms IwaniecMartin.burk_hasDeriv2
+#print axioms IwaniecMartin.burk_tangent
+#print axioms IwaniecMartin.burk_normalized_majorization
+#print axioms IwaniecMartin.literal_burkholder_majorization
+#print axioms IwaniecMartin.literal_mellin_intervalIntegrable
+#print axioms IwaniecMartin.literal_mellin_on_cap
+#print axioms IwaniecMartin.literal_mellin_joint_integrable
+#print axioms IwaniecMartin.literal_mellin_burkholder_integral
+#print axioms IwaniecMartin.literal_torus_power_inequality
+#print axioms IwaniecMartin.allowed_actual_contact
+#print axioms IwaniecMartin.actual_zero_mean_envelope
+#print axioms IwaniecMartin.actual_torus_lp_root
+#print axioms IwaniecMartin.literal_periodic_upper_bound_from_contact
+#print axioms IwaniecMartin.literal_field_envelope_measurable
+#print axioms IwaniecMartin.literal_field_kernel_measurable
+#print axioms IwaniecMartin.bounded_inner_integrable
+#print axioms IwaniecMartin.literal_bounded_periodic_sharp_upper
+#print axioms IwaniecMartin.pointRadius_convex
+#print axioms IwaniecMartin.pointRadius_closed
+#print axioms IwaniecMartin.pointRadius_norm_bound
+#print axioms IwaniecMartin.weakExteriorKernel_closed
+#print axioms IwaniecMartin.literal_dPi_equals_d
+#print axioms IwaniecMartin.literal_closed_weak_constraint
+#print axioms IwaniecMartin.literal_convex_weak_constraint
+#print axioms IwaniecMartin.literal_weak_constraint_minimizer
+#print axioms IwaniecMartin.literal_weak_gauge_pairing_preserved
+#print axioms IwaniecMartin.actual_two_sign_pointRadius
+#print axioms IwaniecMartin.literal_projected_two_sign_admissibility
+#print axioms IwaniecMartin.literal_minimizers_contractive
+#print axioms IwaniecMartin.literal_contact_from_actual_projected_cutoff
+#check IwaniecMartin.literal_contact_from_actual_projected_cutoff
+#check IwaniecMartin.literal_bounded_periodic_sharp_upper

@@ -19,3 +19,34 @@ lake env lean -j 1 PeriodicExteriorGauge.lean
 Lean v4.24.0; Mathlib `f897ebcf72cd16f89ab4577d0c826cd14afaafc7`. The 11 explicit
 `#print axioms` checks use only `propext`, `Classical.choice`, and
 `Quot.sound`.
+
+## Actual weak constraint and exact div–curl envelope
+
+The eleven additional proof sources and the combined 46-declaration
+native audit verify the following parts of the manuscript.
+
+- On actual (L^2) fields, the pointwise radius cap is strongly closed and
+  convex; its Riesz image is weak-star compact. The actual weak test
+  constraint is closed, convex and has a minimizing point. The orthogonal
+  gauge preserves all specified weak exterior pairings. The two signed
+  projected cutoff perturbations are admissible when their actual derivative
+  and slack-cap conditions hold; they feed the even-mollifier contact theorem.
+- For arbitrary real (p>2), the literal Hilbert envelope, exact sphere and
+  optional-point maximum, integrals (3.3)–(3.5), signed Mellin Fubini and
+  scalar Burkholder (3.6) yield the bounded measurable periodic (L^p)
+  estimate (3.7) relative to the stated physical contact, angle and div–curl
+  pairings. The bounded-measurable field endpoint derives the scalar
+  integrability and joint measurability rather than assuming them.
+
+The physical smooth torus test realization, exterior coefficient and
+coclosed-range identifications, mollifier/cutoff derivative construction,
+density/locality and angle in §2, and the Euclidean transference and lower
+bound in §§4–5 remain separate. This does not claim the whole Euclidean
+operator theorem has been formalized.
+
+[Native audit](native-audit-section2-3.json) ·
+[Build order](BUILD-ORDER-SECTION2-3.txt)
+
+```sh
+lake env sh -c 'set -e; export LEAN_PATH="$PWD:$LEAN_PATH"; while IFS= read -r f; do lean -j 1 -o "${f%.lean}.olean" "$f" || exit 1; done < BUILD-ORDER-SECTION2-3.txt; lean AuditIwaniecActualSection2And3.lean'
+```
