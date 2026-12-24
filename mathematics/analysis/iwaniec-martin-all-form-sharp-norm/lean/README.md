@@ -110,3 +110,18 @@ After replaying preceding packages, run:
 ```sh
 lake env sh -c 'set -e; export LEAN_PATH="$PWD:$LEAN_PATH"; while IFS= read -r f; do lean -j 1 -o "${f%.lean}.olean" "$f" || exit 1; done < BUILD-ORDER-ALL-DEGREE-SHARP-LOWER.txt; lean AuditIwaniecActualR1112.lean'
 ```
+
+
+## Actual Fourier symbol and all-degree sharp lower witness
+
+Ten additional proof sources and 45 distinct named checks pass the native Lean kernel (Lean 4.24.0, pinned Mathlib). The actual signed coordinate wedge and contraction give the weighted CAR and the original frequency symbol, selfadjoint and involutive away from zero. Its zero- and top-degree actions are the claimed negative and positive identities there. The derivative of the original compact primitives is transformed by actual coordinate Lebesgue/Fubini integration by parts, with cosine and sine parts, and actual complex Fourier coefficients agree with the literal exponential Bochner integral. The coordinate transform is identified with Mathlib's Euclidean Fourier integral; Fourier inversion gives uniqueness on the continuous integrable class.
+
+For each dimension m+2, nontrivial homogeneous degree r+1 (r≤m), p>2, and C<p−1, the previous real compact primitive construction now produces actual continuous integrable complex Hilbert fields f and g (real coefficients embedded isometrically) of the same degree with the true Fourier multiplier relation at every frequency, including zero, and strict p-power norm ratio >C. This is an actual multiplier witness, not just a formal derivative ratio. The general L² operator construction, extension to all Lp, arbitrary-complex upper, potential/decay realization and duality remain separate. The complex symbol here is its verified real/imaginary extension.
+
+[Native audit](native-audit-actual-fourier-symbol-lower.json) · [Build order](BUILD-ORDER-ACTUAL-FOURIER-SYMBOL-LOWER.txt)
+
+After replaying preceding packages, run:
+
+```sh
+lake env sh -c 'set -e; export LEAN_PATH="$PWD:$LEAN_PATH"; while IFS= read -r f; do lean -j 1 -o "${f%.lean}.olean" "$f" || exit 1; done < BUILD-ORDER-ACTUAL-FOURIER-SYMBOL-LOWER.txt; lean AuditIwaniecActualR13.lean'
+```
