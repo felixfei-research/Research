@@ -1,9 +1,8 @@
 \documentclass[11pt]{article}
 \usepackage[letterpaper,margin=1.03in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
-\usepackage{unicode-math}
-\setmainfont{Latin Modern Roman}
-\setmathfont{Latin Modern Math}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={A logarithmic lower bound for conical thin sheets with position-only boundary data},pdfauthor={Felix Dongting Fei}}
 \newtheorem{theorem}{Theorem}
@@ -11,7 +10,7 @@
 \setlength{\emergencystretch}{2em}
 \title{A logarithmic lower bound for conical thin sheets with position-only boundary data}
 \author{Felix Dongting Fei}
-\date{21 December 2026}
+\date{December 24, 2026 (revised; original manuscript 21 December 2026)}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -22,6 +21,22 @@ one smoothing scale with negligible absolute curvature yields a center estimate
 from the prescribed positions; a Gauss-map area argument then gives a
 contradiction.
 \end{abstract}
+
+\paragraph{Concurrent work and version scope.}
+A version of the present proof was publicly available by 21 December
+2026, 13:45:45 UTC (\href{https://github.com/felixfei-research/Research/blob/381235fe98705423dae0817f4eca523f3e751596/mathematics/analysis/conical-thin-sheets-position-only/conical-thin-sheets-position-only.pdf}{fixed public version}).
+Conti and Dondl subsequently posted a broader study of confined sheets
+\cite{CDconf}, dated 22 December 2026; their Theorem 2.3 independently
+gives the same position-only conical lower bound and their Remark 2.7
+gives the corresponding cutoff upper order. Their general boundary
+confinement and indentation theorems are not asserted here. Their
+introduction also reports an independent confinement lower bound
+communicated by F. Maggi (personal communication).
+Our proof uses a smoothing scale and a Gauss-map area contradiction
+rather than their multiscale lobe argument. We claim no absolute
+priority for the common conclusion.
+
+
 
 \section{Exact statement and relation to the originals}
 
@@ -37,12 +52,12 @@ There exist \(h_0,c,C>0\), with \(c,C\) depending on \(\Gamma\), such that
  \leq \|\Gamma''+\Gamma\|_{L^2(0,2\pi)}^2 h^2\log(1/h)+C h^2
  \qquad (0<h<h_0).
 \]
-The same order and the same displayed upper coefficient hold with membrane integrand \(|(Du)^TDu-I|^2\), the literal BKN integrand: for singular values \(s_1,s_2\ge0\) one has \(\sum_i(s_i-1)^2\le\sum_i(s_i^2-1)^2\). No exact lower prefactor, 3D plate statement, Föppl--von Kármán statement, convergence of general low-energy minimizers, or hollow-cylinder/free-contact problem is claimed. There is no condition on \(u(0)\) or on \(\operatorname{Tr}Du\).
+The same order and the same displayed upper coefficient hold with membrane integrand \(|(Du)^TDu-I|^2\), the literal BKN integrand: for singular values \(s_1,s_2\ge0\) one has \(\sum_i(s_i-1)^2\le\sum_i(s_i^2-1)^2\). No exact lower prefactor, 3D plate statement, F\"{o}ppl--von K\'{a}rm\'{a}n statement, convergence of general low-energy minimizers, or hollow-cylinder/free-contact problem is claimed. There is no condition on \(u(0)\) or on \(\operatorname{Tr}Du\).
 \end{theorem}
 
-Brandman, Kohn and Nguyen~\cite[Sec.~1.1]{BKN} proposed this order without the center constraint. Theorem 1 includes \(|u(0)|\le Ch|\log_2 h|^\alpha\) with \(\alpha<1/2\); Remark 2 explains why elementary radial length constraints cannot normally get a small center displacement from a spherical trace confined to a halfspace (and notes the different e-cone geometry). Müller and Olbermann~\cite{MO} give the sharper pinned-center law.
+Brandman, Kohn and Nguyen~\cite[Sec.~1.1]{BKN} proposed this order without the center constraint. Theorem 1 includes \(|u(0)|\le Ch|\log_2 h|^\alpha\) with \(\alpha<1/2\); Remark 2 explains why elementary radial length constraints cannot normally get a small center displacement from a spherical trace confined to a halfspace (and notes the different e-cone geometry). M\"{u}ller and Olbermann~\cite{MO} give the sharper pinned-center law.
 
-Conti and Dondl~\cite[Eq.~(1.2) and Theorem~2.1]{CD} explicitly leaves position-only data open in the paragraph after the developability discussion in its introduction (PDF p. 3). It proves the clamped result \(u=u_c,\ Du=Du_c\) on the boundary, and has a different lobe-propagation proof. We invoke only its general analytic estimates: §4.1 and Lemma 4.1(ii)--(iii), Theorem 4.5, and Lemma 4.6, applied to a nonconical Sobolev extension. There is no invocation of its clamped lower bound, no normal trace data, and no lobe/normal-loop propagation assumption.
+Conti and Dondl~\cite[Eq.~(1.2) and Theorem~2.1]{CD} explicitly leaves position-only data open in the paragraph after the developability discussion in its introduction (PDF p. 3). It proves the clamped result \(u=u_c,\ Du=Du_c\) on the boundary, and has a different lobe-propagation proof. We invoke only its general analytic estimates: \S{}4.1 and Lemma 4.1(ii)--(iii), Theorem 4.5, and Lemma 4.6, applied to a nonconical Sobolev extension. There is no invocation of its clamped lower bound, no normal trace data, and no lobe/normal-loop propagation assumption.
 
 \section{Strict open hemisphere for every admitted rim}
 
@@ -56,7 +71,7 @@ Suppose the claimed lower order fails. Then for a sequence \(h\downarrow0\) and 
 \]
 All limits below are along this sequence. The matrix distance is 1-Lipschitz, so \(d_h\in W^{1,2}\) with \(\|\nabla d_h\|_2\le\|D^2u\|_2\), and the disk Gagliardo--Nirenberg inequality gives
 \(\|d_h\|_4^2\le C\|d_h\|_2(\|\nabla d_h\|_2+\|d_h\|_2)=o(h L)\).
-Since \(|Du|\le\sqrt2+d_h\), the prescribed trace and Poincaré bound \(\|u\|_{W^{1,4}(D)}\), hence also its \(C^{0,1/2}(\overline D)\) norm, uniformly.
+Since \(|Du|\le\sqrt2+d_h\), the prescribed trace and Poincar\'{e} bound \(\|u\|_{W^{1,4}(D)}\), hence also its \(C^{0,1/2}(\overline D)\) norm, uniformly.
 
 For the global analytic lemmas we use a compactly supported \(W^{2,2}(\mathbb R^2)\) extension \(U=u\) on \(D\). In a fixed outer collar \(r=1+t\), multiply \(3u((1-t)e^{i\theta})-2u((1-2t)e^{i\theta})\) by a smooth cutoff in \(t\) that is 1 near zero and vanishes before \(t=1/4\). The value and first derivative traces coincide at the interface: \(3-2=1\) tangentially and \(-3+4=1\) radially. The two smooth collar diffeomorphisms have bounded derivatives, bounded inverse Jacobians and ranges \(r\ge1/2\); differentiating their compositions twice and using the trace gluing property gives \(\|D^2U\|_2^2\le C(1+B)\). The exterior extension need not be a cone or isometric. In fact \(|DU|\le C(1+\widetilde d_h)\) globally, where \(\widetilde d_h=d_h\) on \(D\), is the sum of the two reflected \(d_h\)'s on the collar, and is zero elsewhere; this follows by differentiating once and using the uniform bound on \(|u|\) for the cutoff term. Hence \(\|\widetilde d_h\|_{L^2(\mathbb R^2)}^2\le C\|d_h\|_2^2\).
 
@@ -123,11 +138,11 @@ Multiplying (5) and (6) by \(\phi\) and integrating by parts, first using \(\phi
 \]
 On the boundary \(d\phi=(\partial_\nu\phi)\nu^\flat\), because the restriction of \(\phi\) is constant. It follows exactly that \(Y(\nu^\flat,d\phi)=-(\partial_\nu\phi)|w_{\mathrm{tan}}|_g^2\). Metric norms and length are uniformly comparable, \(\partial_\nu\phi\) is bounded, and the last tangential norm is \(o(1)\) in \(L^2\) by (4). The boundary integral in (7) is thus \(o(1)\). This step is why the identity requires position data but not a gradient trace.
 
-The left side in (7) is \(o(1)\) by the absolute curvature estimate and uniform bounds on \(v,Dv,g^{-1}\). For the bulk terms on the right, replace \(g\) by \(I\): the resulting error is \(o(1)\) because \(\|g-I\|_\infty=o(1)\), \(DF\) is uniformly bounded, and \(\nabla_g^2\phi-D^2\phi\) is bounded in \(L^1\) by \(C\|Dg\|_{L^2}=o(1)\). Since \(D^2\phi=-2I\) and \(\int_{B_R}(R^2-|x|^2)\,dx=\int_{B_R}|x|^2\,dx\), the remaining Euclidean expression is \(\int_{B_R}|DF-x|^2\,dx\). So \(\|D(F-|x|^2/2)\|_{L^2(B_R)}\to0\). On \(\partial B_R\), \(F-|x|^2/2\to0\) uniformly by the position trace and \(R\to1\). Trace Poincaré (constant uniform for \(1/2\le R\le1\)) now gives \(F-|x|^2/2\to0\) in \(L^2(B_R)\). Uniform Lipschitz bounds on this quantity over \(B_{1/2}\) give pointwise convergence at 0, hence \(|v(0)|\to0\).
+The left side in (7) is \(o(1)\) by the absolute curvature estimate and uniform bounds on \(v,Dv,g^{-1}\). For the bulk terms on the right, replace \(g\) by \(I\): the resulting error is \(o(1)\) because \(\|g-I\|_\infty=o(1)\), \(DF\) is uniformly bounded, and \(\nabla_g^2\phi-D^2\phi\) is bounded in \(L^1\) by \(C\|Dg\|_{L^2}=o(1)\). Since \(D^2\phi=-2I\) and \(\int_{B_R}(R^2-|x|^2)\,dx=\int_{B_R}|x|^2\,dx\), the remaining Euclidean expression is \(\int_{B_R}|DF-x|^2\,dx\). So \(\|D(F-|x|^2/2)\|_{L^2(B_R)}\to0\). On \(\partial B_R\), \(F-|x|^2/2\to0\) uniformly by the position trace and \(R\to1\). Trace Poincar\'{e} (constant uniform for \(1/2\le R\le1\)) now gives \(F-|x|^2/2\to0\) in \(L^2(B_R)\). Uniform Lipschitz bounds on this quantity over \(B_{1/2}\) give pointwise convergence at 0, hence \(|v(0)|\to0\).
 
 \section{Height minima contradict negligible absolute curvature; upper bound}
 
-By §2, all \(e\in\mathcal C\) satisfy \(e\cdot v\ge d/2\) on \(\partial B_R\) once \(h\) is small, by uniform boundary convergence. But \(e\cdot v(0)\le |v(0)|=o(1)\), so \(e\cdot v\) has an interior minimum. At that point \(Dv^T e=0\) and the immersion gives \(e=N\) or \(e=-N\). Thus \(\mathcal C\subset N(B_R)\cup[-N(B_R)]\). The area formula for the smooth Gauss map, with absolute Jacobian \(|K|\) in \(g\)-volume, implies the contradiction
+By \S{}2, all \(e\in\mathcal C\) satisfy \(e\cdot v\ge d/2\) on \(\partial B_R\) once \(h\) is small, by uniform boundary convergence. But \(e\cdot v(0)\le |v(0)|=o(1)\), so \(e\cdot v\) has an interior minimum. At that point \(Dv^T e=0\) and the immersion gives \(e=N\) or \(e=-N\). Thus \(\mathcal C\subset N(B_R)\cup[-N(B_R)]\). The area formula for the smooth Gauss map, with absolute Jacobian \(|K|\) in \(g\)-volume, implies the contradiction
 \[
  0<\mathcal H^2(\mathcal C)
  \le 2\mathcal H^2(N(B_R))\le 2\int_{B_R}|K|\,dV_g=o(1).
@@ -144,8 +159,12 @@ J. Elasticity \textbf{113} (2013), 251--264.
 \bibitem{CD} S.~Conti and P.~Dondl,
 \emph{A logarithmic lower bound for clamped conical sheets},
 \href{https://arxiv.org/abs/2612.00263v1}{arXiv:2612.00263v1}, 2026.
-\bibitem{MO} S.~Müller and H.~Olbermann,
+\bibitem{MO} S.~M\"{u}ller and H.~Olbermann,
 \emph{Conical singularities in thin elastic sheets},
 \href{https://arxiv.org/abs/1208.4298v2}{arXiv:1208.4298v2}.
+\bibitem{CDconf} S.~Conti and P.~Dondl,
+\emph{Logarithmic lower bounds for confined thin elastic sheets},
+\href{https://arxiv.org/abs/2612.37296v1}{arXiv:2612.37296v1},
+22 December 2026, Theorem 2.3 and Remark 2.7.
 \end{thebibliography}
 \end{document}

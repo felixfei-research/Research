@@ -1,6 +1,8 @@
-# Proof of the Iwaniec–Martin conjecture (1993) on the sharp Hodge reflection norm
+# Higher-form Iwaniec–Martin sharp Hodge reflection norm following Agazzi et al.
 
 Felix Dongting Fei · Manuscript date: 2026-12-21
+
+**Version and attribution.** The planar sharp estimate is due to Agazzi et al. Their [v2 introduction](https://arxiv.org/html/2609.28311v2#S1) announces the higher-form extension developed here. The original exact PDF was publicly available by December 21, 2026, 13:45:45 UTC ([fixed version](https://github.com/felixfei-research/Research/blob/381235fe98705423dae0817f4eca523f3e751596/mathematics/analysis/iwaniec-martin-all-form-sharp-norm/euclidean-hodge-reflection-sharp-norm.pdf)). We make no absolute priority claim for the higher-form proof or the planar result.
 
 [Paper](euclidean-hodge-reflection-sharp-norm.pdf) · [LaTeX](euclidean-hodge-reflection-sharp-norm.tex) · [BibTeX](citation.bib)
 

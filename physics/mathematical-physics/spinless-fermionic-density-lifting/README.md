@@ -1,6 +1,8 @@
-# Strong spinless density lifting and continuity of Levy–Lieb and Lieb functionals
+# Continuity of the pure and mixed ground-state Levy–Lieb and Lieb functionals
 
 Felix Dongting Fei
+
+**Relation to the finite-spin lifting paper.** The stronger jointly continuous lifting in [Lifting a Prescribed One-Particle Density through an Arbitrary Fermionic Wave Function](https://github.com/felixfei-research/Research/blob/381235fe98705423dae0817f4eca523f3e751596/mathematics/analysis/lieb-density-openness/lieb-density-openness.pdf) includes the spinless setting. The sequential spinless lifting here is an overlapping related result and is not counted as an independent duplicate solution. The distinct focus of this paper is Garrigue’s ground-state functional continuity conjecture in the stated pure/mixed finite-energy classes. The original exact spinless manuscript was publicly available by December 20, 2026, 00:10:07 UTC ([fixed version](https://github.com/felixfei-research/Research/blob/01e0bca39d31844f44e61762a6e593831f9910a0/physics/mathematical-physics/spinless-fermionic-density-lifting/spinless-fermionic-density-lifting.pdf)).
 
 [Paper](spinless-fermionic-density-lifting.pdf) · [LaTeX](spinless-fermionic-density-lifting.tex) · [BibTeX](citation.bib)
 

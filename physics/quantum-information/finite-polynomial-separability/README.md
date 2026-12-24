@@ -1,6 +1,8 @@
-# Exact classification of finite polynomial tests of quantum separability
+# Multipartite polynomial separability obstruction and open missed-state neighborhoods
 
 Felix Dongting Fei · December 17, 2026
+
+**Concurrent work.** [Lluis Eriksson, AIRR v1](https://airr.science/papers/ARR-2026-30ZBNX9DRY8YW9BY/versions/v1/), Theorems 1–2, gives the same bipartite dichotomy and fixed finite necessary multi-copy witness obstruction. Our proof was publicly available by December 18, 2026, 00:39:57 UTC ([fixed version](https://github.com/felixfei-research/Research/blob/735eca52d3fca7bf2aca922e17e0525fa29aa1f5/physics/quantum-information/finite-polynomial-separability/proof.pdf)); the AIRR version record is dated December 18 at 13:16:16 UTC, not evidence of absolute earlier or later public priority. Additional scope here is the multipartite classification and open missed-state neighborhoods, including all fixed-cut separable interiors. The shared bipartite conclusion is not counted again as an independent first result.
 
 For bipartite complex quantum states, full separability is characterized by one finite conjunction of weak polynomial inequalities in the state, with no auxiliary variables, exactly when `(m−1)(n−1) ≤ 2`. The characterization fails with three or more nontrivial factors. The same classification applies to homogeneous local-unitary invariant tests of the unnormalized cone.
 

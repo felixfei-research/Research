@@ -1,6 +1,8 @@
-# Sharp Schatten norms and extremizers of phase-insensitive bosonic Gaussian channel products
+# Sharp Schatten norms and extremizers of heterogeneous bosonic Gaussian channel products
 
 Felix Dongting Fei · December 17, 2026
+
+**Concurrent work.** [Yonglong Li, arXiv:2612.28990v1](https://arxiv.org/abs/2612.28990v1), Theorem 2, implies the ordinary identical-channel norm formula by setting the environment exponent to one and freezing its input at the vacuum, with output displacement noise as appropriate. His Corollary 3 treats positive maximizing triples under positive noise and interior orders. The additional scope investigated here is arbitrary heterogeneous gains/noises and classification of general operator extremizers, including identity spectators; this is not a claim of priority for identical-channel norms or coupled phase-sensitive channels. The original PDF was publicly available by December 18, 2026, 00:39:57 UTC ([fixed version](https://github.com/felixfei-research/Research/blob/735eca52d3fca7bf2aca922e17e0525fa29aa1f5/physics/quantum-information/thermal-gaussian-schatten-norms/proof.pdf)); Li’s submission date is December 17, and the exact public release hour is not verified. The remaining heterogeneous/equality scope requires independent mathematical review before further release.
 
 [Paper](proof.pdf) · [LaTeX](proof.tex) · [Proof](proof.md) · [BibTeX](citation.bib)
 

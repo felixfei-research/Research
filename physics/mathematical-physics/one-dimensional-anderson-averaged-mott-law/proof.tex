@@ -2,6 +2,7 @@
 \usepackage{amsmath,amssymb}
 \usepackage[margin=1.1in]{geometry}
 \usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The averaged Mott--Berezinskii law for the one-dimensional Anderson model},pdfauthor={Felix Dongting Fei},pdflang={en-US}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
 \newcommand{\E}{\mathbb E}
@@ -10,13 +11,30 @@
 \newcommand{\abs}[1]{\lvert #1\rvert}
 \title{The averaged Mott--Berezinskii law for the one-dimensional Anderson model}
 \author{Felix Dongting Fei}
-\date{17 December 2026}
+\date{December 24, 2026 (revised; original manuscript 17 December 2026)}
 \begin{document}
 \begin{abstract}
 For the one-dimensional nearest-neighbor Anderson operator, we prove matching bounds of order
 \(\nu^2\log^2(1/\nu)\) for the frequency-averaged zero-temperature conductivity at the symmetry center of the disorder law. The disorder density is bounded, compactly supported, symmetric, and bounded below near its center. The upper bound combines two-site spectral averaging with a transfer-matrix estimate for the distance at which two eigenstates can contribute appreciably to a dipole matrix element. The lower bound constructs resonant pairs in boxes and transfers their current matrix elements to the infinite-volume velocity correlation measure. For densities continuous except at finitely many points we obtain the exact averaged coefficient \(\pi n_0^2/(6\gamma_0^3)\), where \(n_0\) is the density of states and \(\gamma_0\) the transfer Lyapunov exponent at the Fermi energy. No pointwise conductivity is asserted.
 \end{abstract}
 \maketitle
+
+\paragraph{Concurrent work and scope.}
+The original manuscript was publicly available by 18 December 2026,
+00:39:57 UTC (\href{https://github.com/felixfei-research/Research/blob/735eca52d3fca7bf2aca922e17e0525fa29aa1f5/physics/mathematical-physics/one-dimensional-anderson-averaged-mott-law/proof.pdf}{fixed public version}).
+In concurrent work, Barez \cite{Barez} obtains the sharp
+frequency-averaged order, up to constants, in dimension \(d\ge1\)
+under full-spectrum exponential localization and the stated
+disorder assumptions, including positive temperatures. That
+upper-order estimate overlaps with the one-dimensional upper
+bound here; the lower-bound hypotheses differ. The additional focus
+here is the exact averaged coefficient and joint energy-measure
+limit under the specified one-dimensional density and regularity
+assumptions. This is not a pointwise conductivity result, and the
+classical physical Mott--Berezinskii prediction predates both works.
+No absolute priority is claimed for the overlapping order.
+
+
 
 \section{Statement and conductivity normalization}
 Let \((H\psi)(j)=\psi(j-1)+\psi(j+1)+V_j\psi(j)\) on \(\ell^2(\mathbb Z)\), where the \(V_j\) are independent with a common even density \(\rho\). Write \(X\delta_j=j\delta_j\), and \(J=i[H,X]\), a bounded operator. Throughout, the Fermi energy is zero. Shifting both it and the center of \(\rho\) by a common constant gives the identical assertion.
@@ -182,5 +200,7 @@ Combining the signed trace, distance sum and density factors gives the stated ve
 \bibitem{Minami} N. Minami, Local fluctuation of the spectrum of a multidimensional Anderson tight binding model, \emph{Comm. Math. Phys.} \textbf{177} (1996), 709--725.
 \bibitem{DKW} T.-C. Dinh, L. Kaufmann, and H. Wu, Berry--Esseen bound and local limit theorem for the coefficients of products of random matrices, \emph{J. Inst. Math. Jussieu} \textbf{23} (2024), 705--735. \href{https://arxiv.org/abs/2110.09032}{arXiv:2110.09032}.
 \bibitem{XGL} H. Xiao, I. Grama, and Q. Liu, Moderate deviations and local limit theorems for the coefficients of random walks on the general linear group, \emph{Stochastic Process. Appl.} \textbf{158} (2023), 103--133. \href{https://arxiv.org/abs/2209.04628}{arXiv:2209.04628}.
+\bibitem{Barez} S. Barez, \emph{Sharp frequency-averaged Mott order in the localized Anderson model},
+\href{https://hexagonmath.org/2612.05872v1}{Hexagon 2612.05872v1}, 22 December 2026, Theorem 1 and Corollary 2.
 \end{thebibliography}
 \end{document}

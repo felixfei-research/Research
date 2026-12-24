@@ -6,12 +6,12 @@
 \usepackage{microtype}
 \usepackage[hidelinks,hypertexnames=false]{hyperref}
 \usepackage{bookmark}
-\setlength{\emergencystretch}{2em}
+\setlength{\emergencystretch}{4em}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \newtheorem{mainthm}{Theorem}
 \title{Sharp Schatten norms and extremizers for products of phase-insensitive bosonic Gaussian channels}
 \author{Felix Dongting Fei}
-\date{December 17, 2026}
+\date{December 24, 2026 (revised; original manuscript December 17, 2026)}
 \hypersetup{pdftitle={Sharp Schatten norms and extremizers for products of phase-insensitive bosonic Gaussian channels},pdfauthor={Felix Dongting Fei},pdflang={en-US}}
 \begin{document}
 \maketitle
@@ -19,7 +19,33 @@
 For finite products of one-mode phase-insensitive bosonic Gaussian channels with positive finite gains and finite noise, the ordinary Schatten norm from \(p\) to \(q\), for \(1<p<q<\infty\), is the product of the one-mode thermal maxima. The channels may differ by mode, and the inputs may be correlated, non-Gaussian, or nonpositive. For nonidentity active modes, all nonzero extremizers are scalar multiples of displaced product thermals; with a noiseless spectator the additional factor is an arbitrary rank-one dyad. The proof combines a joint Gaussian relative-entropy comparison with weak quantum taps and a common exponent path; equality uses a monitored remainder. Separate statements treat the increasing-exponent boundaries, equal exponents and zero-gain replacers.
 \end{abstract}
 
-Part I proves the norm theorem and states the exact Gao–Adesso relative-entropy input. Part II proves the equality theorem using Part I and the scalar transport and monitored remainder established in Part III. Part III includes the monitored calculation and its application to two special sectors; its Hilbert-input anchor is not used in the general norm or equality proofs of Parts I and II. Equation and section numbers are local to each part unless another part is named.
+\paragraph{Concurrent work and exact scope.}
+The original version was publicly available by 18 December 2026,
+00:39:57 UTC (\href{https://github.com/felixfei-research/Research/blob/735eca52d3fca7bf2aca922e17e0525fa29aa1f5/physics/quantum-information/thermal-gaussian-schatten-norms/proof.pdf}{fixed public version}). In
+concurrent work Y. Li,
+\href{https://arxiv.org/abs/2612.28990v1}{\emph{The Sharp Quantum Young
+Inequality for Bosonic Convolution}}, arXiv:2612.28990v1 (submitted
+17 December 2026), proves sharp quantum Young constants for identical
+mixing parameters in every mode. His Theorem 2 implies the
+identical-channel \(p\to q\) formula: set the environment input
+exponent to 1 and freeze that input in the product vacuum. In the
+scalar thermal maximum, raising its mean only raises the output
+thermal mean and supplies no norm gain, so the optimum is at zero.
+Output displacement noise gives the general thermal attenuator or
+amplifier, and additive noise is obtained by the limit of gain 1.
+We therefore make no priority claim for the common identical-channel
+norm formula. The additional scope here is a heterogeneous product
+with independently varying gains and noises, and classification of
+all nonzero operator extremizers, including quantum-limited modes
+and an arbitrary identity spectator. Li's Corollary 3 treats positive
+maximizing triples at positive displacement noise with all three
+orders greater than 1; it does not give this endpoint frozen-input
+equality classification. We do not assert coupled phase-sensitive
+channels.
+
+
+
+Part I proves the norm theorem and states the exact Gao--Adesso relative-entropy input. Part II proves the equality theorem using Part I and the scalar transport and monitored remainder established in Part III. Part III includes the monitored calculation and its application to two special sectors; its Hilbert-input anchor is not used in the general norm or equality proofs of Parts I and II. Equation and section numbers are local to each part unless another part is named.
 \part{Thermal taps and Schatten norms of products of
 phase-insensitive bosonic Gaussian
 channels}
@@ -578,7 +604,7 @@ For arbitrary finite-sector \(X\) use complete positivity on
 \(\left(\begin{smallmatrix}|X^\dagger|&X\\ X^\dagger&|X|\end{smallmatrix}\right)\ge0\).
 By positive block factorization the output off-diagonal block equals
 \(\Theta_q(|X^\dagger|)^{1/2}U\Theta_q(|X|)^{1/2}\) for a contraction
-\(U\). Schatten Hölder and the positive bound prove (20). Finite-sector
+\(U\). Schatten H\"{o}lder and the positive bound prove (20). Finite-sector
 operators are dense in Schatten \(p\); the bound gives the continuous
 extension and agrees on trace class with the physical channel by
 trace-norm approximation. There is no energy or trace condition on the
@@ -666,7 +692,7 @@ ordinary Schatten norm theorem.
 
 {[}3{]} G. De Palma, D. Trevisan, V. Giovannetti, \emph{The one-mode
 quantum-limited Gaussian attenuator and amplifier have Gaussian
-maximizers}, Ann. Henri Poincaré 19 (2018),
+maximizers}, Ann. Henri Poincar\'{e} 19 (2018),
 \href{https://arxiv.org/pdf/1610.09967v2}{arXiv:1610.09967v2}. The
 single-mode inequality, exponent method, adjoints and elementary channel
 formulas are antecedents, not the new contribution. In particular {[}3,
@@ -680,7 +706,7 @@ multi-mode channels},
 \(p=1,\ p=q\), and the divergence by a thermal test for \(p>q\), are not
 novelty claims.
 
-{[}5{]} Y. Gao and G. Adesso, \emph{Gaussian Is All You Need: Rényi
+{[}5{]} Y. Gao and G. Adesso, \emph{Gaussian Is All You Need: R\'{e}nyi
 Optimizers and Optical Channel Simulation},
 \href{https://arxiv.org/html/2611.33955v1}{arXiv:2611.33955v1,
 Supplemental Material SI, (S20), Theorem S3}. This is distinct from
@@ -848,7 +874,7 @@ active modes gives \begin{equation}
  \tag{E3}\label{eq:p2:E3}
 \end{equation} where the integral is on the positive orthant and \(C_\alpha\) is
 from Part I, (14). Thus the left side is log-convex in the sense of
-Hölder, including possible zeros.
+H\"{o}lder, including possible zeros.
 
 For a power \(0<\alpha<1\) put \[
  d_\alpha(t)=1-\alpha+\alpha t-t^\alpha,\qquad
@@ -874,7 +900,7 @@ the references. Indeed each deficit is
 Given any other vector \(\boldsymbol\beta\in(0,1)^d\), choose
 \(0<\theta<1\) small enough that
 \(\boldsymbol\gamma=(\boldsymbol\beta-\theta\boldsymbol\alpha)/(1-\theta)\)
-is still in the open cube. Applying Hölder in (E3) and then (E4) yields
+is still in the open cube. Applying H\"{o}lder in (E3) and then (E4) yields
 \begin{equation}
  \Delta_{\boldsymbol\beta}(\rho)\le C'
       \Delta_{\boldsymbol\alpha}(\rho)^\theta
@@ -1090,7 +1116,7 @@ adjoint maps the tests
 \(\int f(\xi)W(\xi)\,d^{2d}\xi,\ f\in C_c^\infty\), onto themselves by
 an invertible dilation and multiplication by a nowhere zero Gaussian,
 since all gains are positive. These trace-class tests separate bounded
-operators. In the Schrödinger representation their kernels arise by a
+operators. In the Schr\"{o}dinger representation their kernels arise by a
 partial Fourier transform and an invertible linear change of
 coordinates. Inverting these operations on Schwartz kernels and
 approximating Schwartz symbols by smooth compact cutoffs approximates
@@ -1117,7 +1143,7 @@ positive part of (E1).
 range}\label{p2:nonpositive-inputs-in-the-open-exponent-range}
 
 Let \(X\ne0\) be any extremizer. Complete positivity on the standard
-two-by-two block and Hölder, as in Part I, §6, imply that \(|X|\) and
+two-by-two block and H\"{o}lder, as in Part I, §6, imply that \(|X|\) and
 \(|X^\dagger|\) are both positive extremizers: their \(p\)-norms equal
 \(\|X\|_p\), and the two upper bounds must both be saturated. The
 support of \(|X|\) is therefore \(\mathcal F\otimes\mathbb Cw\), that of
@@ -1131,7 +1157,7 @@ The positive input factors are now trace class by §4. Set \[
  A=\Phi(|X_0|),\quad B=\Phi(|X_0^\dagger|),\quad
  Y=\Phi(X_0)=B^{1/2}V A^{1/2}
 \] with \(V\) a contraction by block positivity. Both \(A,B\) are
-faithful trace-class operators of equal \(q\)-norm. Hölder equality
+faithful trace-class operators of equal \(q\)-norm. H\"{o}lder equality
 implies \(\|V A^{1/2}\|_{2q}=\|A^{1/2}\|_{2q}\) and
 \(\|B^{1/2}V\|_{2q}=\|B^{1/2}\|_{2q}\). For instance
 \(A^{1/2}V^\dagger V A^{1/2}\le A\); equality of the finite \(q\)-norms
@@ -1142,7 +1168,7 @@ their traces and of the operators. Thus \(V^\dagger V=I\), and likewise
 Also \(C=V^\dagger B V=A\). To see this, take a unit \(S^{q'}\) norming
 functional \(F\) for \(C^{1/2}A^{1/2}\), in the pairing with
 \(F^\dagger\). Since
-\(\|C^{1/2}A^{1/2}\|_q=\|C^{1/2}\|_{2q}\|A^{1/2}\|_{2q}\), Hölder and
+\(\|C^{1/2}A^{1/2}\|_q=\|C^{1/2}\|_{2q}\|A^{1/2}\|_{2q}\), H\"{o}lder and
 uniqueness of norming functionals imply \(F A^{1/2}\) and \(C^{1/2}F\)
 are respectively positive scalar multiples of \(C^{q-1/2}\) and
 \(A^{q-1/2}\). The constants coincide by equal \(q\)-norms of \(C,A\).
@@ -1719,9 +1745,11 @@ and \[
 \] The Gaussian integral of the Kraus action is ordinary product loss,
 by expansion and \(\int\bar z^m z^n e^{-|z|^2}d^2z/\pi=\delta_{mn} n!\).
 In particular it preserves trace. If \(y_j=\eta_j x_j\), then \begin{equation}
+\begin{aligned}
  (a_j-\zeta_j)\rho_z-y_j\rho_z(a_j-\zeta_j)
- =\sqrt{\eta_j}\,K_z R_j K_z^\dagger/p_z,\qquad
- \zeta_j=\frac{\sqrt{\eta_j(1-\eta_j)}x_j z_j}{1-y_j}.
+ &=\sqrt{\eta_j}\,K_z R_j K_z^\dagger/p_z,\\
+ \zeta_j&=\frac{\sqrt{\eta_j(1-\eta_j)}x_j z_j}{1-y_j}.
+\end{aligned}
  \tag{18}\label{eq:p3:18}
 \end{equation} This follows from \(aK=\sqrt\eta K a\),
 \(K a^\dagger=\sqrt\eta\,a^\dagger K+\sqrt{1-\eta}\bar z K\). These
@@ -1943,7 +1971,7 @@ way to check even this full-space assertion is to test against
 supported, with \(W\) the Weyl representation. The adjoint maps these
 tests onto themselves since it rescales the arguments by the nonzero
 \(\sqrt{\eta_j}\) and multiplies by a nowhere vanishing Gaussian. These
-tests are trace class and separate bounded operators: in the Schrödinger
+tests are trace class and separate bounded operators: in the Schr\"{o}dinger
 representation their kernels are Schwartz by a partial Fourier transform
 and an invertible linear coordinate change. Conversely every Schwartz
 kernel has a Schwartz symbol by the inverse transformation; smooth
@@ -1968,14 +1996,14 @@ diagonal \(|X^*|,|X|\) and upper off-diagonal \(X\) gives \[
  A=\Phi(|X|),\quad B=\Phi(|X^*|),\quad \|T\|_\infty\le1 .
 \] Indeed positivity gives the bounded sesquilinear form on the two
 square-root ranges by Cauchy--Schwarz. This holds first on finite
-sectors and then by norm limits. Schatten Hölder bounds \(\|Y\|_q\) by
+sectors and then by norm limits. Schatten H\"{o}lder bounds \(\|Y\|_q\) by
 \(\sqrt{\|A\|_q\|B\|_q}\), proving the unrestricted upper bound.
 
 In case of equality both positive inputs are maximizers, hence by the
 preceding proof are faithful displaced thermal products of the same
 scale; \(U\) is unitary. The two outputs \(A,B\) are faithful
 trace-class operators of equal \(q\)-norm. Equality requires \(T\)
-unitary: from Hölder it requires both
+unitary: from H\"{o}lder it requires both
 \(\|T A^{1/2}\|_{2q}=\|A^{1/2}\|_{2q}\) and
 \(\|B^{1/2}T\|_{2q}=\|B^{1/2}\|_{2q}\). Positive order and faithfulness
 then give \(T^\dagger T=TT^\dagger=I\) (ordered compact positive
@@ -1984,7 +2012,7 @@ monotonicity and strictness, here also by equality of their traces). It
 also gives \(B=TAT^\dagger\). For clarity, put \(C=T^\dagger B T\);
 equality means \(\|C^{1/2}A^{1/2}\|_q=\sqrt{\|C\|_q\|A\|_q}\). Take a
 unit \(S^{q'}\) norming functional \(Z\) for \(C^{1/2}A^{1/2}\) in the
-pairing \(\operatorname{Tr}Z^\dagger C^{1/2}A^{1/2}\). Hölder with
+pairing \(\operatorname{Tr}Z^\dagger C^{1/2}A^{1/2}\). H\"{o}lder with
 \(1/(2q)'=1/q'+1/(2q)\) shows that \(Z A^{1/2}\) norms \(C^{1/2}\) up to
 its forced scale, and \(C^{1/2}Z\) norms \(A^{1/2}\) up to that same
 scale. By uniqueness of the Schatten norming functional, these are a
@@ -2029,12 +2057,12 @@ broader extension.
 
 {[}2{]} G. De Palma, D. Trevisan, V. Giovannetti, \emph{The one-mode
 quantum-limited Gaussian attenuator and amplifier have Gaussian
-maximizers}, Ann. Henri Poincaré 19 (2018),
+maximizers}, Ann. Henri Poincar\'{e} 19 (2018),
 \href{https://arxiv.org/pdf/1610.09967v2}{arXiv:1610.09967v2}. We use
 the one-mode norm, adjoint relation and standard loss/amplifier
 formulas, not a multimode same-side assertion.
 
-{[}3{]} Y. Gao and G. Adesso, \emph{Gaussian Is All You Need: Rényi
+{[}3{]} Y. Gao and G. Adesso, \emph{Gaussian Is All You Need: R\'{e}nyi
 Optimizers and Optical Channel Simulation},
 \href{https://arxiv.org/html/2611.33955}{arXiv:2611.33955v1,
 Supplemental Material SI, (S20), Theorem S3}. This is used at the

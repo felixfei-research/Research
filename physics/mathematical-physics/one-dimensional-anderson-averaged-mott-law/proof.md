@@ -2,6 +2,8 @@
 
 Felix Dongting Fei · 17 December 2026
 
+**Concurrent work.** [Sayed Barez, Hexagon 2612.05872v1](https://hexagonmath.org/2612.05872v1), Theorem 1, independently obtains matching orders up to constants under broader full-spectrum localization and stated density hypotheses, including positive temperature. The exact coefficient and joint energy measure in the stated one-dimensional setting are the additional focus of this paper. Our original PDF was publicly available by December 18, 2026, 00:39:57 UTC ([fixed version](https://github.com/felixfei-research/Research/blob/735eca52d3fca7bf2aca922e17e0525fa29aa1f5/physics/mathematical-physics/one-dimensional-anderson-averaged-mott-law/proof.pdf)). We do not claim absolute priority for the overlapping order or the original physics prediction.
+
 ## Abstract
 
 For the one-dimensional nearest-neighbor Anderson operator, we prove matching bounds of order
