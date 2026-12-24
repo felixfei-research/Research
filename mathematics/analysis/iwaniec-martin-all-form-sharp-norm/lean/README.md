@@ -64,3 +64,17 @@ After replaying the preceding section 2–3 package, run:
 ```sh
 lake env sh -c 'set -e; export LEAN_PATH="$PWD:$LEAN_PATH"; while IFS= read -r f; do lean -j 1 -o "${f%.lean}.olean" "$f" || exit 1; done < BUILD-ORDER-PERIODIC-CONTACT-GAUGE.txt; lean AuditIwaniecActualR345.lean'
 ```
+
+## Actual derivatives, concrete contact and angle
+
+Seventeen further Lean proof modules with 61 separately named native axiom checks. The true centered Fourier difference bounds give strong L² derivative existence, the measurable zero-set locality yields exterior contact, and the actual centered div–curl pairing and invariant constant pairing are checked. The normalized even smooth product mollifier on the Haar torus now has exact mass and scale-independent L¹ derivative cost, genuine convolution/Bochner average equality, and shrinking support. The actual weak gauge projection commutes with translations, inheriting the original smooth primitive's translation estimates. The same projected minimizer's contact and angle follow without imposing the earlier independent mollifier and primitive bounds. The product kernel is supported in a shrinking cube; the fixed-dimensional radius scaling is harmless.
+
+The physical exterior coefficients, minimizer/weak constraint input to the final contact theorem, complete §3 assembly and Euclidean sections 4–5 remain explicit. This does not assert the full Euclidean theorem.
+
+[Native audit](native-audit-concrete-contact-angle.json) · [Build order](BUILD-ORDER-CONCRETE-CONTACT-ANGLE.txt)
+
+After replaying the preceding packages, run:
+
+```sh
+lake env sh -c 'set -e; export LEAN_PATH="$PWD:$LEAN_PATH"; while IFS= read -r f; do lean -j 1 -o "${f%.lean}.olean" "$f" || exit 1; done < BUILD-ORDER-CONCRETE-CONTACT-ANGLE.txt; lean AuditIwaniecActualR67.lean'
+```
