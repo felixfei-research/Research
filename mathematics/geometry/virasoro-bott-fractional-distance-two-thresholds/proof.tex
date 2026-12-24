@@ -1,14 +1,15 @@
 \documentclass[11pt]{amsart}
 \usepackage[margin=1.08in]{geometry}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{1.5em}
 \newtheorem{theorem}{Theorem}
 \newcommand{\Vir}{\mathrm{Vir}}
 \title[Fractional distance on the Virasoro--Bott group]{Two thresholds for fractional Sobolev distance on the Virasoro--Bott circle group}
 \author{Felix Dongting Fei}
-\date{December 17, 2026}
+\date{December 17, 2026; prior-work clarification December 24, 2026}
 \begin{document}
 \begin{abstract}
-For the real-centered Virasoro--Bott extension of smooth circle diffeomorphisms, the right-invariant inhomogeneous $H^s$ distance vanishes identically for $s\le 1/2$, agrees with base distance and collapses exactly the center fibers for $1/2<s<3/2$, and separates points for $s\ge 3/2$. Exact high-frequency holonomy loops give the central collapse, and a critical Fourier transport bound gives separation at the endpoint.
+Consider the standard Virasoro--Bott extension of smooth orientation-preserving circle diffeomorphisms by the real center. For the right-invariant $H^s\oplus\mathbb R$ metric with inhomogeneous norm, the length pseudometric on piecewise smooth paths vanishes for $0\le s\le 1/2$, equals the base distance and collapses exactly the center fibers for $1/2<s<3/2$, and separates points for $s\ge 3/2$. Exact high-frequency holonomy loops give the central collapse, and a critical Fourier transport bound gives separation at the endpoint.
 \end{abstract}
 \maketitle
 
@@ -66,7 +67,7 @@ To prove this, write the Fourier sum with coefficient $i|k|l$ multiplying $\over
  \sum_{N\ge2}|u_N|^2\sum_{k=1}^{N-1}k(N-k)
    \le C\sum_{N\ge2}N^3 |u_N|^2 .
 \]
-Cauchy--Schwarz establishes \eqref{energy}, with the negative modes included.
+Cauchy--Schwarz establishes \eqref{energy}, with the negative modes included. The same type of off-diagonal Fourier matrix occurs in Nag's period-map variation \cite[Eq.~(52)]{nag}. Critical flow regularity and the $H^{1/2}$ log-derivative framework are established by Shen and Tang \cite[Theorems 1.2--1.3]{shenTang}. Here the estimate is used to quantify displacement of the Bott center, rather than to assert novelty for those flow or matrix structures.
 
 Since $\|u_x\|_{\dot H^{1/2}}=\|u\|_{\dot H^{3/2}}$, the energy estimate for \eqref{transport}, applied to a regularized square root at zero and then passed to the limit, gives
 \[
@@ -85,5 +86,7 @@ A nonzero pure central element cannot be reached by paths of arbitrarily small l
 \bibitem{survey} M. Bauer, M. Bruveris and P. W. Michor, Overview of the geometries of shape spaces and diffeomorphism groups, J. Math. Imaging Vis. \textbf{50} (2014), 60--97. \href{https://arxiv.org/abs/1305.1150v3}{arXiv:1305.1150v3}.
 \bibitem{bhp} M. Bauer, P. Harms and S. C. Preston, Vanishing distance phenomena and the geometric approach to SQG, \href{https://arxiv.org/abs/1805.04401}{arXiv:1805.04401}.
 \bibitem{critical} R. L. Jerrard and C. Maor, Geodesic distance for right-invariant metrics on diffeomorphism groups: critical Sobolev exponents, Ann. Global Anal. Geom. \textbf{56} (2019), 351--360. \href{https://arxiv.org/abs/1901.04121v2}{arXiv:1901.04121v2}.
+\bibitem{nag} S. Nag, On the tangent space to the universal Teichm\"uller space, Ann. Acad. Sci. Fenn. Ser. A I Math. \textbf{18} (1993), 377--393, Eq.~(52). \href{https://www.acadsci.fi/mathematica/Vol18/nag.pdf}{Full text}.
+\bibitem{shenTang} Y. Shen and S. Tang, Weil--Petersson Teichm\"uller space II: smoothness of flow curves of $H^{3/2}$-vector fields, \href{https://arxiv.org/abs/1801.10361v3}{arXiv:1801.10361v3}, Theorems 1.2--1.3.
 \end{thebibliography}
 \end{document}

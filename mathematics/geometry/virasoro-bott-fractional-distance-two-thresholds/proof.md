@@ -3,7 +3,7 @@
 Felix Dongting Fei · December 17, 2026
 
 
-For the real-centered Virasoro–Bott extension of smooth circle diffeomorphisms, the right-invariant inhomogeneous $H^s$ distance vanishes identically for $s\le 1/2$, agrees with base distance and collapses exactly the center fibers for $1/2<s<3/2$, and separates points for $s\ge 3/2$. Exact high-frequency holonomy loops give the central collapse, and a critical Fourier transport bound gives separation at the endpoint.
+For the real-centered Virasoro–Bott extension of smooth circle diffeomorphisms, the right-invariant inhomogeneous $H^s\oplus\mathbb R$ length pseudometric vanishes identically for $0\le s\le 1/2$, agrees with base distance and collapses exactly the center fibers for $1/2<s<3/2$, and separates points for $s\ge 3/2$. Exact high-frequency holonomy loops give the central collapse, and a critical Fourier transport bound gives separation at the endpoint.
 
 
 
@@ -83,3 +83,8 @@ A nonzero pure central element cannot be reached by paths of arbitrarily small l
 3.  M. Bauer, M. Bruveris and P. W. Michor, Overview of the geometries of shape spaces and diffeomorphism groups, J. Math. Imaging Vis. **50** (2014), 60–97. [arXiv:1305.1150v3](https://arxiv.org/abs/1305.1150v3).
 4.  M. Bauer, P. Harms and S. C. Preston, Vanishing distance phenomena and the geometric approach to SQG, [arXiv:1805.04401](https://arxiv.org/abs/1805.04401).
 5.  R. L. Jerrard and C. Maor, Geodesic distance for right-invariant metrics on diffeomorphism groups: critical Sobolev exponents, Ann. Global Anal. Geom. **56** (2019), 351–360. [arXiv:1901.04121v2](https://arxiv.org/abs/1901.04121v2).
+
+6. S. Nag, On the tangent space to the universal Teichmüller space, Ann. Acad. Sci. Fenn. Ser. A I Math. 18 (1993), 377–393, [Eq. (52)](https://www.acadsci.fi/mathematica/Vol18/nag.pdf#page=16), related off-diagonal Fourier matrix.
+7. Y. Shen and S. Tang, Weil–Petersson Teichmüller space II: smoothness of flow curves of $H^{3/2}$-vector fields, [Theorems 1.2–1.3](https://arxiv.org/html/1801.10361v3), critical log-derivative flow framework.
+
+The December 24 clarification credits these prior structures; the new result is the quantitative displacement of the Bott center and exact sharp central threshold.
