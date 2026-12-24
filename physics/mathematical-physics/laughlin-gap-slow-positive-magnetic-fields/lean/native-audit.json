@@ -1,0 +1,142 @@
+{
+  "status": "Lean kernel verification passed for this scoped supplement.",
+  "paper": {
+    "filename": "manuscript.tex",
+    "gitBlob": "d228ada4a972d98f22769c7e5289f92163590776",
+    "sha256": "d92a1ffa9dde4f3abe0887be6dd469d0b16e04eb64bb11a885644adc139c5765"
+  },
+  "lean": {
+    "version": "4.24.0",
+    "commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b"
+  },
+  "mathlib": {
+    "commit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7"
+  },
+  "verifiedModules": 2,
+  "namedAudits": 12,
+  "moduleOrder": [
+    "LaughlinActualWedgeTransport",
+    "LaughlinActualCoefficients"
+  ],
+  "modules": [
+    {
+      "file": "LaughlinActualCoefficients.lean",
+      "sha256": "4e3d2569425688958ec07059f698f4e792a3974e7fee5b7b37ae7356b399f6fd",
+      "bytes": 6860,
+      "namedAudits": [
+        {
+          "name": "LaughlinSlowField.actual_rate_moment",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "LaughlinSlowField.actual_three_integrand_split",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "LaughlinSlowField.actual_three_integrand_integrable",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "LaughlinSlowField.actual_three_body_coefficient",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "LaughlinSlowField.actual_three_integrand_nonnegative",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "LaughlinSlowField.actual_tail_telescope",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "LaughlinSlowField.actual_tail_finite_bound",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "LaughlinActualWedgeTransport.lean",
+      "sha256": "e79c950065b7b4ffa732f80237fe80b8385c816883d7020911babbda9e082e51",
+      "bytes": 4150,
+      "namedAudits": [
+        {
+          "name": "LaughlinSlowField.actual_gram_kernel",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "LaughlinSlowField.actual_gram_range",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "LaughlinSlowField.actual_zero_allowance_wedge_compression",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "LaughlinSlowField.actual_physical_jet_congruence",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "LaughlinSlowField.actual_laughlin_constant",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    }
+  ],
+  "verifiedScope": "The actual three-body coefficient integral at rate 4/3 is evaluated for every nonnegative integer, including the exceptional zero degree. The finite odd-tail truncations have the stated uniform bound of 61/4096. For the zero-allowance four-body step, the actual wedge Gram kernel and range identity yield the positive-operator inequality from the stated Gao matrix certificate; an arbitrary jet-map congruence preserves it. The final exact constant has a positive rational margin.",
+  "externalInputsAndLimitations": "The numerical entries and validity of Gao's supplied certificate, geometric Bergman and derivative estimates, finite-cutoff coefficient convergence and the infinite odd-tail sum, physical Fock-space and local-freezing identification, uniform errors, and global spectral conclusion remain external.",
+  "replay": [
+    "lake env lean -o LaughlinActualWedgeTransport.olean LaughlinActualWedgeTransport.lean",
+    "lake env lean -o LaughlinActualCoefficients.olean LaughlinActualCoefficients.lean"
+  ],
+  "allSourceExitCodesZero": true,
+  "containsSorryAx": false,
+  "standardAxiomsOnly": true
+}

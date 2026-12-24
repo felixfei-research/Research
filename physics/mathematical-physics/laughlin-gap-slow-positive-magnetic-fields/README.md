@@ -9,3 +9,5 @@ For a fixed smooth, strictly positive magnetic profile varied on a sufficiently 
 ## Citation
 
 Felix Dongting Fei. “A uniform Laughlin gap in slowly varying positive magnetic fields.” Research manuscript, 2026-12-19. [Public record](https://github.com/felixfei-research/Research/tree/main/physics/mathematical-physics/laughlin-gap-slow-positive-magnetic-fields).
+
+[Lean formalization](lean/) — scoped proof verification and replay.

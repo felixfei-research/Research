@@ -10,3 +10,5 @@ A computer-assisted proof that the collisionless Osipkov–Merritt Plummer equil
 - [Certificate and replay notes](./certificate/README.md)
 
 The date identifies the manuscript version.
+
+[Lean formalization](lean/) — scoped proof verification and replay.
