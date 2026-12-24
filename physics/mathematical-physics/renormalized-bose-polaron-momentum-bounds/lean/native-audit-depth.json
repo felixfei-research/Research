@@ -1,0 +1,142 @@
+{
+  "status": "Lean kernel verification passed for the additional scoped proof modules.",
+  "paper": {
+    "filename": "manuscript.tex",
+    "gitBlob": "9ac76995426f601eca3362b616a5f37cb97e5fa8",
+    "sha256": "b296f338504f87189b44916a4dea5fcba2a5885e620f6d6833f638d0adb4776c"
+  },
+  "lean": {
+    "version": "4.24.0",
+    "commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b"
+  },
+  "mathlib": {
+    "commit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7"
+  },
+  "verifiedModules": 3,
+  "namedAudits": 10,
+  "priorVerification": "native-audit.json",
+  "moduleOrder": [
+    "PolaronStrictAcoustic",
+    "PolaronAngularInfrared",
+    "PolaronSignedMomentum",
+    "PolaronSignedTailIntegral",
+    "PolaronSignedRadialLimit",
+    "PolaronMassiveExhaustion"
+  ],
+  "modules": [
+    {
+      "file": "PolaronSignedTailIntegral.lean",
+      "bytes": 4247,
+      "sha256": "9f5fcab7c628988338e5bb3b0b1d57151cf9f9fdc78af5047f53e92c033cf067",
+      "namedAudits": [
+        {
+          "name": "BosePolaronActual.actual_uv_radial_powers",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "BosePolaronActual.actual_uv_cross_cauchy",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "BosePolaronActual.actual_signed_shell_norm_bound",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "PolaronSignedRadialLimit.lean",
+      "bytes": 2947,
+      "sha256": "ebe6420325ff35beda653d381ea449709c82937713df71e048fa87c7bff958a2",
+      "namedAudits": [
+        {
+          "name": "BosePolaronActual.actual_signed_tail_tends_zero",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "BosePolaronActual.actual_signed_radial_limit",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "PolaronMassiveExhaustion.lean",
+      "bytes": 4725,
+      "sha256": "fe6f1ced52abf1858e1bdc94ff02449f4014d15f85b57d1fdb22981e13d34f43",
+      "namedAudits": [
+        {
+          "name": "BosePolaronActual.actual_many_phonon_acoustic",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "BosePolaronActual.actual_acoustic_from_splitting",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "BosePolaronActual.actual_hvz_iterate",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "BosePolaronActual.actual_massive_essential_gap",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "BosePolaronActual.actual_massive_denominator",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    }
+  ],
+  "verifiedScope": "The exact scalar odd-Weyl trial and supporting-line arguments yield the improved parabola and radial acoustic slack under the stated trial and support hypotheses. The actual dispersion and angular inequalities, cubic slack and singular angular integral give the infrared denominator estimate. Odd Bochner shell cancellation, full norm-square defect and signed velocity bound are verified; given the paper's signed-tail and weighted infrared estimates, the final inequality implies an explicit finite momentum bound. Further files establish the actual improper radial powers, L² Cauchy–Schwarz and the vector shell norm bound after even-profile cancellation, convergence for the entire real radial cutoff parameter from the stated four-term signed-tail estimate, and the exact many-phonon splitting, finite list comparison, and near/middle/far denominator bounds.",
+  "externalInputsAndLimitations": "Physical Fock, Weyl, resolvent and pull-through representations, uniform trial coefficient and actual support existence, spectral HVZ identification, regulator limits and compactness, quantitative physical signed-tail estimates (including radial measure and actual nesting), physical cutoff-domain and momentum recovery, and the full energy-threshold theorem remain external.",
+  "replay": [
+    "lake env lean -o PolaronStrictAcoustic.olean PolaronStrictAcoustic.lean",
+    "lake env lean -o PolaronAngularInfrared.olean PolaronAngularInfrared.lean",
+    "lake env lean -o PolaronSignedMomentum.olean PolaronSignedMomentum.lean",
+    "lake env lean -o PolaronSignedTailIntegral.olean PolaronSignedTailIntegral.lean",
+    "lake env lean -o PolaronSignedRadialLimit.olean PolaronSignedRadialLimit.lean",
+    "lake env lean -o PolaronMassiveExhaustion.olean PolaronMassiveExhaustion.lean"
+  ],
+  "allSourceExitCodesZero": true,
+  "containsSorryAx": false,
+  "standardAxiomsOnly": true
+}

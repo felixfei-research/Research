@@ -1,10 +1,10 @@
-# The explicit annular witness at n = 3
+# The explicit physical annular trial quotients
 
-Lean verification of the real integral estimates in [the manuscript](../manuscript.tex).
+Lean verification of the corresponding proof steps in [the manuscript](../manuscript.tex).
 
-For the explicit annular witness at n = 3, B = 6π and a = 2⁻¹²⁸, verifies the actual weights and cutoff functions, lower mass integrals, exact reciprocal integrals and upper hole costs, and the strictly negative three real trial numerators. Compact-interval continuity discharges all six integrability inputs of these estimates.
+The verified radial trial calculation uses the exact hole size a=2⁻¹²⁸, outer coordinate b=3+a, and the original logarithmic and reciprocal cutoffs. The first three files establish the exact integral bounds, strict signs and their integrability. The four further files verify the actual derivative and integral integration-by-parts identity, both physical boundary terms and the cancellation at the logarithmic kink x=1, all three exact Q−N differences, positive norm integrals, and the three complete scalar radial Rayleigh quotients B+2BQ/N<3B. For the manuscript's explicit n=3, B=6π witness, this proves the radial quotient estimates, including the previously separate integration identity.
 
-The radial ground-state transform and integration-by-parts identity, physical form domain, disk eigenvalue count and angular min–max remain external. This supplement does not prove the full arbitrary-n theorem or address the simply connected problem.
+The magnetic quadratic-form radial transform and its domain/admissibility, angular orthogonality and spectral min–max principle, and disk eigenvalue comparator remain external; the general n≥3 outer-gain asymptotic is not formalized.
 
 Replay using Lean 4.24.0 and Mathlib at revision `f897ebcf72cd16f89ab4577d0c826cd14afaafc7`:
 
@@ -12,6 +12,10 @@ Replay using Lean 4.24.0 and Mathlib at revision `f897ebcf72cd16f89ab4577d0c826c
 lake env lean -o BaurExplicitMass.olean BaurExplicitMass.lean
 lake env lean -o BaurExplicitCost.olean BaurExplicitCost.lean
 lake env lean -o BaurExplicitAllTrialSigns.olean BaurExplicitAllTrialSigns.lean
+lake env lean -o BaurPhysicalExplicitIBP.olean BaurPhysicalExplicitIBP.lean
+lake env lean -o BaurPhysicalTailTrial.olean BaurPhysicalTailTrial.lean
+lake env lean -o BaurPhysicalLogTrial.olean BaurPhysicalLogTrial.lean
+lake env lean -o BaurPhysicalRayleigh.olean BaurPhysicalRayleigh.lean
 ```
 
-[Verified statements and exact source hashes](native-audit.json).
+[Original verified statements and source hashes](native-audit.json). [Additional verified statements and exact source hashes](native-audit-depth.json).

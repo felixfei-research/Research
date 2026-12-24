@@ -1,0 +1,183 @@
+{
+  "status": "Lean kernel verification passed for the additional scoped proof modules.",
+  "paper": {
+    "filename": "manuscript.tex",
+    "gitBlob": "b36f59072c706df0de2ca4fdca3f93a6a38cad6a",
+    "sha256": "4d832ee68ccee2ed840ea906e01707059afa293b2d532979306b0be31285cf3b"
+  },
+  "lean": {
+    "version": "4.24.0",
+    "commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b"
+  },
+  "mathlib": {
+    "commit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7"
+  },
+  "verifiedModules": 4,
+  "namedAudits": 14,
+  "priorVerification": "native-audit.json",
+  "moduleOrder": [
+    "BaurExplicitMass",
+    "BaurExplicitCost",
+    "BaurExplicitAllTrialSigns",
+    "BaurPhysicalExplicitIBP",
+    "BaurPhysicalTailTrial",
+    "BaurPhysicalLogTrial",
+    "BaurPhysicalRayleigh"
+  ],
+  "modules": [
+    {
+      "file": "BaurPhysicalExplicitIBP.lean",
+      "bytes": 3812,
+      "sha256": "3a316844958f335955cb27bdc9056bdb622001ca8705fbaac78bc3f28726ed46",
+      "namedAudits": [
+        {
+          "name": "BaurAnnulus.physical_p_derivative",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "BaurAnnulus.physical_affine_residual",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "BaurAnnulus.physical_trial_boundary_derivative",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "BaurAnnulus.physical_explicit_interval_ibp",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "BaurPhysicalTailTrial.lean",
+      "bytes": 3359,
+      "sha256": "922d803e00d4e57cb8b9b37c7bc171acb26aa1b118ff74a9d151b2f164833618",
+      "namedAudits": [
+        {
+          "name": "BaurAnnulus.physical_tail_derivative",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "BaurAnnulus.physical_qn_tail_identity",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "BaurAnnulus.physical_tail_trial_1_2_negative",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "BaurPhysicalLogTrial.lean",
+      "bytes": 7648,
+      "sha256": "6061fc59421c66dbbc9959263db9da1139a2fc9a33afcc6bd2efb86cd7a2870f",
+      "namedAudits": [
+        {
+          "name": "BaurAnnulus.physical_log_cutoff_derivative",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "BaurAnnulus.physical_qn_and_mass_splits",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "BaurAnnulus.physical_qn_log_identity",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "BaurAnnulus.physical_log_trial_negative",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "BaurPhysicalRayleigh.lean",
+      "bytes": 5004,
+      "sha256": "fe894a0945defbb14d5434dabed21dd8e190ef900b32cfd9ae77b7ea6b22a363",
+      "namedAudits": [
+        {
+          "name": "BaurAnnulus.physical_trial_product_derivative",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "BaurAnnulus.physical_trial_norm_lower",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "BaurAnnulus.actual_three_annular_rayleigh_below_disk",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    }
+  ],
+  "verifiedScope": "The verified radial trial calculation uses the exact hole size a=2⁻¹²⁸, outer coordinate b=3+a, and the original logarithmic and reciprocal cutoffs. The first three files establish the exact integral bounds, strict signs and their integrability. The four further files verify the actual derivative and integral integration-by-parts identity, both physical boundary terms and the cancellation at the logarithmic kink x=1, all three exact Q−N differences, positive norm integrals, and the three complete scalar radial Rayleigh quotients B+2BQ/N<3B. For the manuscript's explicit n=3, B=6π witness, this proves the radial quotient estimates, including the previously separate integration identity.",
+  "externalInputsAndLimitations": "The magnetic quadratic-form radial transform and its domain/admissibility, angular orthogonality and spectral min–max principle, and disk eigenvalue comparator remain external; the general n≥3 outer-gain asymptotic is not formalized.",
+  "replay": [
+    "lake env lean -o BaurExplicitMass.olean BaurExplicitMass.lean",
+    "lake env lean -o BaurExplicitCost.olean BaurExplicitCost.lean",
+    "lake env lean -o BaurExplicitAllTrialSigns.olean BaurExplicitAllTrialSigns.lean",
+    "lake env lean -o BaurPhysicalExplicitIBP.olean BaurPhysicalExplicitIBP.lean",
+    "lake env lean -o BaurPhysicalTailTrial.olean BaurPhysicalTailTrial.lean",
+    "lake env lean -o BaurPhysicalLogTrial.olean BaurPhysicalLogTrial.lean",
+    "lake env lean -o BaurPhysicalRayleigh.olean BaurPhysicalRayleigh.lean"
+  ],
+  "allSourceExitCodesZero": true,
+  "containsSorryAx": false,
+  "standardAxiomsOnly": true
+}

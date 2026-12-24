@@ -1,0 +1,66 @@
+{
+  "status": "Lean kernel verification passed for the additional scoped proof modules.",
+  "paper": {
+    "filename": "om-plummer-quadrupole-linear-instability.tex",
+    "gitBlob": "40c775b1e76137a24942d30981c11a5bc4b94a72",
+    "sha256": "33dccc119be95b26c6a0225816a0e155f13dd404d941bdb624dbcb26029e0af5"
+  },
+  "lean": {
+    "version": "4.24.0",
+    "commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b"
+  },
+  "mathlib": {
+    "commit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7"
+  },
+  "verifiedModules": 1,
+  "namedAudits": 3,
+  "priorVerification": "native-audit.json",
+  "moduleOrder": [
+    "OMActualTurningChart",
+    "OMActualSignedResponse",
+    "OMActualTrialLaplacian"
+  ],
+  "modules": [
+    {
+      "file": "OMActualTrialLaplacian.lean",
+      "bytes": 2998,
+      "sha256": "73d767a068d664338ef684312c693945631cea48ab28d45061477fc7a92b6435",
+      "namedAudits": [
+        {
+          "name": "OMPlummer.actual_trial_first_derivative",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "OMPlummer.actual_trial_second_derivative",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "OMPlummer.actual_trial_degree_two_laplacian",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    }
+  ],
+  "verifiedScope": "The exact turning-point polynomial, energy and angular variables, action derivatives and positive Jacobian, orbit-chart rationalizations, and cancellation of the singular angular denominator are verified. The signed Floquet multiplier and twisted geometric sum give the adverse-frequency interval and finite-sum lower bound. The high-action exclusion, cross-term ratio and exact arithmetic of the Rayleigh lower bound are verified using the stated enclosure inputs. Given continuous spectral-top data with a later below-one value, there is a crossing beyond the test point. The additional file verifies the actual radial basis g_d(r), its first and second derivatives, and its degree-two negative radial Laplacian for d≠0 and r≠0.",
+  "externalInputsAndLimitations": "Physical orbit parametrization, phase-volume and harmonic identities, compact response and continuity, actual directed orbit quadrature and numerical enclosures, physical action-tail and trial norm estimates, and the Vlasov–Poisson eigenmode identification remain external. No directed numerical replay is claimed.",
+  "replay": [
+    "lake env lean -o OMActualTurningChart.olean OMActualTurningChart.lean",
+    "lake env lean -o OMActualSignedResponse.olean OMActualSignedResponse.lean",
+    "lake env lean -o OMActualTrialLaplacian.olean OMActualTrialLaplacian.lean"
+  ],
+  "allSourceExitCodesZero": true,
+  "containsSorryAx": false,
+  "standardAxiomsOnly": true
+}
