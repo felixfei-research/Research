@@ -1,7 +1,7 @@
 # Caflisch–Luke variance growth in scalar conductor and periodic Stokes models
 
 **Felix Dongting Fei**  
-December 17, 2026
+December 24, 2026 (revised; original manuscript December 17, 2026)
 
 **Abstract.** We prove particle-Palm variance lower bounds for two interacting sedimentation models in dimensions three and four. For the infinite stationary scalar floating-conductor model with exterior-only mass, finite-time sequential hard core and sufficiently large fixed separation, the lower bounds match the known upper orders: \(\sqrt T\) in dimension three and \(\log T\) in dimension four. For fully interacting mean-zero periodic rigid-particle Stokes flow, the directional variance is bounded below by order \(L\) and \(\log L\), respectively, under finite-time sequential hard core with fixed positive gap or under Matérn-I deletion. The vector lower bounds match the earlier upper orders wherever the original mixing hypotheses apply, in particular for Matérn-I.
 
@@ -209,7 +209,7 @@ A direct consequence, if phrased in the global stationary field language, is the
 
 ### 1. Setting and scope
 
-For \(d=3	ext{ or }4\) and side L, run the finite-time Poisson sequential hard-core process on the flat torus \(Q_L=(\mathbb R/L\mathbb Z)^d\). Raw proposals have intensity one on \(Q_L\times[0,\tau]\), \(\tau>0\) fixed. Accept a proposal when no earlier accepted center is at torus distance less than \(\rho\), where \(\rho>2\) is fixed. Denote the resulting set by P and the union of the unit-radius balls at its centers by I. One may alternatively use Matérn-I deletion: use a spatial Poisson process of any fixed positive intensity and retain exactly the points without any other raw point at distance less than \(\rho\). All results below expressly refer to the original law of the indicated process, not a thinning imposed on the Stokes equation to simplify its solution.
+For \(d\in\{3,4\}\) and side L, run the finite-time Poisson sequential hard-core process on the flat torus \(Q_L=(\mathbb R/L\mathbb Z)^d\). Raw proposals have intensity one on \(Q_L\times[0,\tau]\), \(\tau>0\) fixed. Accept a proposal when no earlier accepted center is at torus distance less than \(\rho\), where \(\rho>2\) is fixed. Denote the resulting set by P and the union of the unit-radius balls at its centers by I. One may alternatively use Matérn-I deletion: use a spatial Poisson process of any fixed positive intensity and retain exactly the points without any other raw point at distance less than \(\rho\). All results below expressly refer to the original law of the indicated process, not a thinning imposed on the Stokes equation to simplify its solution.
 
 Use the periodic, mean-zero, fully interacting Stokes suspension of [Duerinckx–Gloria, Ann. PDE **8**, Article 2 (2022)](https://doi.org/10.1007/s40818-021-00115-0), [author text](https://arxiv.org/html/2004.03240), (1.1)–(1.5), with rigid balls, equal gravitational force per unit particle volume, zero particle torques, and the compensating periodic backflow on the fluid. Write \(u_{P}\) for the full velocity (including rigid motions on balls), e for a fixed unit gravity, and \(V_x(u)=|B(x)|^{-1}\int_{B(x)}u\) for particle translation. The Palm law below selects a typical particle by intensity, not a typical spatial point.
 
@@ -242,7 +242,7 @@ Here the boundary rotations couple to the zero torque, and the second equality u
 $$
 a(w_P,v)=b\sum_{x\in P} e\cdot V_x(v)=\int_{Q_L}\mathbf1_I e\cdot v,\qquad v\in H_P. \tag{2}
 $$
-This removes exactly the random change in the compensating backflow when the particle count changes. Both equations are the unique mean-zero variational problems by coercivity in H. The solution is measurable in the random configuration, e.g. by Galerkin approximation on H followed by the penalty limit for the nonnegative term \(M\int_I |D(v)|^2\) as \(M\to\infty\); in that limit the energy bounds give the constraint and identify the unique mean-zero solution. Ball averages are continuous on \(H^1\) for fixed L and ball radius.
+The rescaling and rigid-space projection are prior: see [Duerinckx–Gloria (2022), Remark 1.1(a)](https://arxiv.org/html/2004.03240). This removes exactly the random change in the compensating backflow when the particle count changes. Both equations are the unique mean-zero variational problems by coercivity in H. The solution is measurable in the random configuration, e.g. by Galerkin approximation on H followed by the penalty limit for the nonnegative term \(M\int_I |D(v)|^2\) as \(M\to\infty\); in that limit the energy bounds give the constraint and identify the unique mean-zero solution. Ball averages are continuous on \(H^1\) for fixed L and ball radius.
 
 We need only the uniform energy bound
 $$ \mathbb E\|w_P\|_a^2\le C L^d. \tag{3} $$

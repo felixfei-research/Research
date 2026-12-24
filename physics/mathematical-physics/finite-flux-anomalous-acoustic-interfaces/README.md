@@ -1,10 +1,10 @@
 # Finite-flux classification of anomalous acoustic interfaces
 
-Felix Dongting Fei
+Felix Dongting Fei · December 19, 2026 (revised December 24, 2026)
 
 [Paper](finite-flux-acoustic-interfaces.pdf) · [LaTeX](finite-flux-acoustic-interfaces.tex) · [Lean](lean/) · [BibTeX](citation.bib)
 
-The manuscript classifies finite-flux interfaces in the stated even, measurable two-channel acoustic kinetic model, including the rank-two Boltzmann case. Matching the one-sided crossing intensity does not determine the full interface kernel. This is not a discrete noisy-chain limit, an experimental result, or a claim of nonzero net heat current.
+The manuscript classifies finite-flux interfaces for each stated even, measurable two-channel acoustic kinetic model and normalization, including the rank-two Boltzmann case. The normalized transfer measure is not a trajectory probability. Matching the one-sided crossing intensity does not determine the full interface kernel. This is not a discrete noisy-chain limit, an experimental result, or a claim of nonzero net heat current.
 
 ## Citation
 
