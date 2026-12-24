@@ -14,7 +14,7 @@ The manuscript proves `ind_R(u_n) <= n(n-1)` for every positive integer winding 
 - `del-pino-vortex-finite-inertia-outward-verifier-v1.py`: the lower-form and certified inertia check for all 171 degrees `9 <= n <= 179`.
 - `SHA256SUMS`: checksums of the six files above.
 
-There are no data files, downloaded tables, external executables or network calls in the three calculation sources. The literature steps at degrees 1–8 are mapped in Section 5 and are not part of this replay.
+There are no data files, downloaded tables, external executables or network calls in the three calculation sources. The literature steps at degrees 1–8 are mapped in Section 5 and are not part of this replay. In particular the degree-4 lower barrier is Rens' Lemma 4, Eq. (13), and the cited degree-4 and degree-5–8 upper certificates were not rerun in the December 24 independent check. The December 24 Mac arm64 replay directly ran the original outward interval verifier for 9–179 under Python 3.10.4 and NumPy 2.2.6 with all 34 bands passing and exit code 0; the universal/shifted profile coefficient signs were independently rederived with standard-library exact fractions, and the original rational tail calculation was replayed. This later check did not rerun the original SymPy routines.
 
 ## Run the checks
 
@@ -57,6 +57,6 @@ pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode manuscript.tex
 pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode manuscript.tex
 ```
 
-The supplied PDF uses a fixed build timestamp; small metadata or font differences across TeX installations do not affect the mathematics or the certificate.
+The supplied PDF is the corrected manuscript; small metadata or font differences across TeX installations do not affect the mathematics or the certificate.
 
 [Lean formalization](lean/) — scoped proof verification and replay.
