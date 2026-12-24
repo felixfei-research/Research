@@ -1,7 +1,7 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[margin=24mm]{geometry}
-\usepackage{fontspec}
-\setmainfont{Latin Modern Roman}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage[unicode,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
 \usepackage{xurl,microtype}
@@ -23,7 +23,7 @@
 \brokenpenalty=10000
 \title{Diffusive limit of an ordinary tagged particle in one-dimensional finite-range asymmetric exclusion}
 \author{Felix Dongting Fei}
-\date{22 December 2026}
+\date{24 December 2026 (revised; original manuscript 22 December 2026)}
 
 \begin{document}
 \maketitle
@@ -48,7 +48,7 @@ in the Skorokhod \(J_1\) topology, where \(B\) is Brownian motion of variance ra
 \]
 \end{theorem}
 
-The stationary asymmetric nearest-neighbor path theorem is classical \cite{Kipnis}; see also the Poisson approximation of Ferrari and Fontes \cite{FerrariFontes} and the functional proof of Gon\c{c}alves \cite[Theorem~2.3]{Goncalves}. Jara and Landim \cite{JaraLandim} give a current method for the symmetric nonstationary nearest-neighbor problem. For finite-range jumps with drift, Sethuraman \cite[Section~1, p.~309]{Sethuraman2006} obtained diffusive-order variance bounds in the Laplace-transform sense; his notes \cite[Section~10.5]{Sethuraman2026} list the non-nearest-neighbor case in \(d=1\) as open. The later deviations of Sethuraman and Varadhan \cite{SethuramanVaradhan} concern nearest-neighbor jumps, and Zhao \cite{Zhao} treats jumps of infinite power-law support and different scalings. Our new conclusions are the non-nearest-neighbor finite-range path limit and covariance convergence. The theorem does not concern an infinite-range or zero-mean kernel, nonstationary data, or a second-class particle.
+The stationary asymmetric nearest-neighbor path theorem is classical \cite{Kipnis}; see also the Poisson approximation of Ferrari and Fontes \cite{FerrariFontes} and the functional proof of Gon\c{c}alves \cite[Theorem~2.3]{Goncalves}. Jara and Landim \cite{JaraLandim} give a current method for the symmetric nonstationary nearest-neighbor problem. For finite-range jumps with drift, Sethuraman \cite[Section~1, p.~309]{Sethuraman2006} obtained diffusive-order variance bounds in the Laplace-transform sense; his notes \cite[Section~10.5]{Sethuraman2026} list the non-nearest-neighbor case in \(d=1\) as open. The later deviations of Sethuraman and Varadhan \cite{SethuramanVaradhan} concern nearest-neighbor jumps, and Zhao \cite{Zhao} treats jumps of infinite power-law support and different scalings. Peng~\cite[Theorems~1.1--1.2]{Peng2026} studies the characteristic KPZ height-field limit for finite-range asymmetric exclusion with the same class of jump kernels. The observable there is the occupation height, not the trajectory of the physically marked ordinary particle, and the space--time scaling is different. The original version of the present work was publicly available by 22 December 2026, 14:27:20 UTC (\href{https://github.com/felixfei-research/Research/blob/c37f41c6a4846d2bbac755cca2b4f330991ede7c/mathematics/probability/one-dimensional-finite-range-tagged-exclusion/one-dimensional-finite-range-tagged-exclusion.pdf}{fixed version}). Our new conclusions are the non-nearest-neighbor finite-range path limit and covariance convergence. The theorem does not concern an infinite-range or zero-mean kernel, nonstationary data, or a second-class particle.
 
 All energy norms below are for a stationary generator \(V\) and its indicated invariant law. For a cylinder \(f\), put \(\cE_V(f)=\langle f,-Vf\rangle\). The centered energy completion is denoted \(H^1_V\), and its dual \(H^{-1}_V\). These spaces refer to order coordinates unless the unlabelled occupation process is specified. If both energies are used together, the stationary law is the same.
 
@@ -128,7 +128,7 @@ If \(g_0=0\) and no vacancy is nearby, the two central ordered particles stay fi
 \]
 with \(M\) needed only for the zero-gap case. The initial gap and length of the relevant solid run have geometric tails under \(\nu\). This proves all inverse moments.
 
-By Hölder and \eqref{eq:Aweight}, \(\|\varphi_\lambda\|_r\le C_r\) for \(1<r<2\). On the same subsequence take a weak \(L^r\) limit \(\varphi\), with \(\E_\nu\varphi=1\). The finite conditional shift and update maps defining \(J\) are bounded on \(L^r\) by change of variables. Thus \(J_\lambda\) converges weakly there to \(J=J[\varphi]\), which is also its weak \(L^2\) limit. No sign condition on \(\varphi\) is used.
+By H\"older and \eqref{eq:Aweight}, \(\|\varphi_\lambda\|_r\le C_r\) for \(1<r<2\). On the same subsequence take a weak \(L^r\) limit \(\varphi\), with \(\E_\nu\varphi=1\). The finite conditional shift and update maps defining \(J\) are bounded on \(L^r\) by change of variables. Thus \(J_\lambda\) converges weakly there to \(J=J[\varphi]\), which is also its weak \(L^2\) limit. No sign condition on \(\varphi\) is used.
 \section{The rank invariance principle}\label{sec:kv}
 
 Use the stationary jump martingale isometry with the weak limit \(u\) in the energy spaces of \(L\) and \(U\). The ambient martingale \(M_t^U(u)\) is the one corresponding to the \(U\)-gradient. Set
@@ -222,7 +222,7 @@ in probability. The corresponding convergence at each fixed \(t\) also holds in 
 \end{lemma}
 
 \begin{proof}
-Begin under stationary unconditioned Bernoulli occupations. All error probabilities and mean squares also hold under the initial Palm conditioning, at cost at most \(1/\rho\). For \(C>1\) put \(L_T=T/(\log T)^C\). Mollify the piecewise-linear spatial interpolation of the centered height on scale \(L_T\), using a smooth compactly supported kernel of integral one. Along a characteristic of speed \(c_{\rm ch}\), the height time drift is a weighted current. The tent basis weights for this drift and the box weights for the spatial derivative of the interpolation differ in \(\ell^1\) by \(O(1/L_T)\), as do their finitely many shifted versions in the finite-range current. To see this, bound a unit shift of the mollifier by the \(\ell^1\) norm of its derivative; each weight is a unit length box or tent integral of that mollifier. The error in the integrated drift over \([0,HT]\) is \(O(T/L_T)=o(\sqrt T)\). Expanding each occupation–vacancy product about \(\rho\), the sum of constant terms is \(j\) and the coefficient of the weighted centered linear term is \(c_{\rm ch}\). The first cancels the centering and the second the moving spatial derivative, leaving the weighted local centered quadratic flux. A bounded jump changes the mollified height by \(O(1/L_T)\) and only \(O(L_T)\) clock sites contribute at any time. The mollified martingale then has quadratic variation \(O(T/L_T)\), giving an \(O(1/L_T)\) bound on its scaled squared maximum.
+Begin under stationary unconditioned Bernoulli occupations. All error probabilities and mean squares also hold under the initial Palm conditioning, at cost at most \(1/\rho\). For \(C>1\) put \(L_T=T/(\log T)^C\). Mollify the piecewise-linear spatial interpolation of the centered height on scale \(L_T\), using a smooth compactly supported kernel of integral one. Along a characteristic of speed \(c_{\rm ch}\), the height time drift is a weighted current. The tent basis weights for this drift and the box weights for the spatial derivative of the interpolation differ in \(\ell^1\) by \(O(1/L_T)\), as do their finitely many shifted versions in the finite-range current. To see this, bound a unit shift of the mollifier by the \(\ell^1\) norm of its derivative; each weight is a unit length box or tent integral of that mollifier. The error in the integrated drift over \([0,HT]\) is \(O(T/L_T)=o(\sqrt T)\). Expanding each occupation--vacancy product about \(\rho\), the sum of constant terms is \(j\) and the coefficient of the weighted centered linear term is \(c_{\rm ch}\). The first cancels the centering and the second the moving spatial derivative, leaving the weighted local centered quadratic flux. A bounded jump changes the mollified height by \(O(1/L_T)\) and only \(O(L_T)\) clock sites contribute at any time. The mollified martingale then has quadratic variation \(O(T/L_T)\), giving an \(O(1/L_T)\) bound on its scaled squared maximum.
 
 For a local centered quadratic flux \(q_x\), condition on the number of occupied sites in a block of radius \(\ell\) around \(x\). The centered remainder has variance \(O(1)\) and squared \(H^{-1}\) bound \(C\ell^2\) by the nearest-neighbor block spectral gap \cite{KL}; bounded exchange paths control the nearest-neighbor bulk form by the actual generating finite-range symmetric form. Summing the weighted estimates with \(O(\ell)\) overlaps gives \(C\ell^3/L_T\) for the squared dual norm. More explicitly, the blockwise dual pairing is bounded by \(C\ell\) times the square root of the block form. Apply Cauchy--Schwarz over the weights (whose squared sum is \(O(1/L_T)\)), then use the overlap bound on the sum of block forms. This estimate is uniform for the moving weights along the characteristic.
 
@@ -262,7 +262,7 @@ This proves Theorem~\ref{thm:tag} in the non-nearest-neighbor case. For nearest-
 \setlength{\parsep}{0pt}
 \bibitem[FF]{FerrariFontes} P. A. Ferrari and L. R. G. Fontes, \emph{Poissonian approximation for the tagged particle in asymmetric simple exclusion}, J. Appl. Probab. \textbf{33} (1996), 411--419, \href{https://doi.org/10.2307/3215064}{doi:10.2307/3215064}.
 \bibitem[G]{Goncalves} P. Gon\c{c}alves, \emph{Central limit theorem for a tagged particle in asymmetric simple exclusion}, Stochastic Process. Appl. \textbf{118} (2008), 474--502, \href{https://doi.org/10.1016/j.spa.2007.05.002}{doi:10.1016/j.spa.2007.05.002}.
-\bibitem[JL]{JaraLandim} M. Jara and C. Landim, \emph{Nonequilibrium central limit theorem for a tagged particle in symmetric simple exclusion}, Ann. Inst. H. Poincaré Probab. Statist. \textbf{42} (2006), 567--577, \href{https://arxiv.org/abs/math/0505091}{arXiv:math/0505091}.
+\bibitem[JL]{JaraLandim} M. Jara and C. Landim, \emph{Nonequilibrium central limit theorem for a tagged particle in symmetric simple exclusion}, Ann. Inst. H. Poincar\'e Probab. Statist. \textbf{42} (2006), 567--577, \href{https://arxiv.org/abs/math/0505091}{arXiv:math/0505091}.
 \bibitem[K]{Kipnis} C. Kipnis, \emph{Central limit theorems for infinite series of queues and applications to simple exclusion}, Ann. Probab. \textbf{14} (1986), 397--408, \href{https://doi.org/10.1214/aop/1176992523}{doi:10.1214/aop/1176992523}.
 \bibitem[KL]{KL} C. Kipnis and C. Landim, \emph{Scaling Limits of Interacting Particle Systems}, Grundlehren Math. Wiss., vol.~320, Springer, Berlin, 1999.
 \bibitem[KLO]{KLO} T. Komorowski, C. Landim and S. Olla, \emph{Time Symmetry and Martingale Approximation}, Grundlehren Math. Wiss., vol.~353, Springer, Berlin, 2012.
@@ -270,8 +270,9 @@ This proves Theorem~\ref{thm:tag} in the non-nearest-neighbor case. For nearest-
 \bibitem[S06]{Sethuraman2006} S. Sethuraman, \emph{Diffusive variance for a tagged particle in \(d\le2\) asymmetric simple exclusion}, ALEA \textbf{1} (2006), 305--332, \href{https://arxiv.org/abs/math/0701660}{arXiv:math/0701660}.
 \bibitem[S26]{Sethuraman2026} S. Sethuraman, \emph{Notes on hydrodynamic limits and related topics}, 2026, \href{https://arxiv.org/abs/2608.20252v1}{arXiv:2608.20252v1}.
 \bibitem[SV]{SethuramanVaradhan} S. Sethuraman and S. R. S. Varadhan, \emph{Atypical behaviors of a tagged particle in asymmetric simple exclusion}, Ann. Probab. \textbf{53} (2025), 1857--1896, \href{https://doi.org/10.1214/24-AOP1752}{doi:10.1214/24-AOP1752}.
-\bibitem[V]{Varadhan} S. R. S. Varadhan, \emph{Self-diffusion of a tagged particle in equilibrium for asymmetric mean zero random walk with simple exclusion}, Ann. Inst. H. Poincaré Probab. Statist. \textbf{31} (1995), 273--285, \href{https://numdam.org/item/AIHPB_1995__31_1_273_0/}{Numdam}.
+\bibitem[V]{Varadhan} S. R. S. Varadhan, \emph{Self-diffusion of a tagged particle in equilibrium for asymmetric mean zero random walk with simple exclusion}, Ann. Inst. H. Poincar\'e Probab. Statist. \textbf{31} (1995), 273--285, \href{https://numdam.org/item/AIHPB_1995__31_1_273_0/}{Numdam}.
 \bibitem[Z]{Zhao} L. Zhao, \emph{The motion of the tagged particle in the asymmetric exclusion process with long jumps}, Bernoulli \textbf{30} (2024), 2399--2422, \href{https://doi.org/10.3150/23-BEJ1678}{doi:10.3150/23-BEJ1678}.
+\bibitem[Peng]{Peng2026} X.~Peng, Hexagon 2612.02452v1, 15 December 2026, \href{https://hexagonmath.org/2612.02452v1}{public preprint}.
 \end{thebibliography}
 \endgroup
 \end{document}
