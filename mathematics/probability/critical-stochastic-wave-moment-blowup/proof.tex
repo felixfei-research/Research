@@ -1,13 +1,13 @@
 \documentclass[11pt]{amsart}
 \usepackage{amsmath,amssymb}
-\addtolength{\textheight}{0.6in}
+\usepackage[margin=1.10in]{geometry}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={Sharp moment blowup for the critical stochastic wave equation},pdfauthor={Felix Dongting Fei}}
 \newtheorem{theorem}{Theorem}
 \newcommand{\E}{\mathbb E}
 \title[Critical stochastic wave moments]{Sharp moment blowup for the critical stochastic wave equation}
 \author{Felix Dongting Fei}
-\date{December 17, 2026}
+\date{December 17, 2026; revised December 24, 2026}
 \begin{document}
 \raggedbottom
 \begin{abstract}
@@ -36,16 +36,24 @@ For each real \(p\ge2\) and each \(x\in\mathbb R^3\), the \(L^p\) norms of \(u_N
 \]
 \end{theorem}
 
-This is the pair of strict regimes in \cite[Remark~1.10, (1.18)]{bcc}. Their Theorems~1.7 and 5.1(iii) already give the subthreshold bound and the superthreshold \(p=2\) case. For \(p>2\), norm monotonicity also gives divergence for \(t>T_2(\theta)\). The missing region is \(T_p(\theta)<t\le T_2(\theta)\). The interpolation theorem of Chen and Eisenberg \cite[Thm.~1.6(2-i),(2-ii)]{ce} specializes to the same lower-time \(L^p\) existence threshold (their Example~2.3 and (2.4), with \(\nu=2\)); its superthreshold result is the divergence of the \(L^2\) chaos series for \(t>T_2\), not the missing higher-moment region. Neither limit at \(t=T_p(\theta)\) nor existence of a superthreshold solution is asserted here.
+This is the pair of strict regimes in \cite[Remark~1.10, (1.18)]{bcc}. Their Theorem~1.7(i) and Theorem~5.1(iii) give the subthreshold bound; the strict superthreshold \(p=2\) divergence is their Theorem~1.7(ii) (also Theorem~4.1(iii)). For \(p>2\), norm monotonicity also gives divergence for \(t>T_2(\theta)\). The missing region is \(T_p(\theta)<t\le T_2(\theta)\). The interpolation theorem of Chen and Eisenberg \cite[Thm.~1.6(2-i),(2-ii)]{ce} specializes to the same lower-time \(L^p\) existence threshold (their Example~2.3 and (2.4), with \(\nu=2\)); its superthreshold result is the divergence of the \(L^2\) chaos series for \(t>T_2\), not the missing higher-moment region. Neither limit at \(t=T_p(\theta)\) nor existence of a superthreshold solution is asserted here.
 
 \section{A positive deterministic dual test}
+The exponential-vector test is due to the original authors
+\cite[Prop.~6.3 and Section~6]{bcc}; see also the dual and scaling
+inequalities in \cite[Props.~6.2--6.3]{ce}. Their positive wave-kernel
+representation is used in the stated noncritical regimes. Here we
+apply the test to finite chaos truncations under Assumption C, before
+any limit, and use deterministic spectral growth to establish
+superthreshold divergence without assuming a superthreshold solution.
+
 Choose any nonnegative \(h\in C_c^\infty(\mathbb R^3)\) and write \(V=\sqrt\theta\,h\). For \(Z_h=\exp(W(h)-\|h\|_2^2/2)\), the Gaussian moment formula gives
 \[
  \|Z_h\|_{L^{p/(p-1)}}=\exp\bigl(\|h\|_2^2/[2(p-1)]\bigr).
 \]
 The exponential-vector identity is
 \(\E[I_n(f_n)Z_h]=\langle f_n,h^{\otimes n}\rangle\).
-Indeed the \(n\)-th chaos term of \(Z_h\) is \(I_n(h^{\otimes n})/n!\), and the \(n!\) from the Wiener isometry cancels its denominator. This calculation applies directly to finite truncations.
+Indeed the \(n\)-th chaos term of \(Z_h\) is \(I_n(h^{\otimes n})/n!\), and the \(n!\) from the Wiener isometry cancels its denominator. This calculation applies directly to finite truncations. Under Assumption C, \cite[Lem.~3.7]{bcc} guarantees the finite single-chaos kernels are admissible; in the white-noise case the Wiener inner product is the ordinary spatial \(L^2\) pairing.
 
 In dimension three the deterministic free wave operator \(S_s\) for initial velocity is convolution with surface measure on the sphere of radius \(s\) divided by \(4\pi s\), a positive measure of mass \(s\). Let \(U_V\) be the bounded-on-compact-times mild solution of
 \[
@@ -54,7 +62,7 @@ In dimension three the deterministic free wave operator \(S_s\) for initial velo
 \]
 Its iterates are \(1+\sum_{n\ge1}\mathcal K_V^n1\), where
 \((\mathcal K_V f)(t)=\int_0^t S_{t-s}(V f(s))\,ds\).
-Contracting each noise coordinate of \(f_n\) against \(h\) in the source's time-ordered kernels gives exactly
+The time-ordered iterated wave measures defining \(f_n\) give the same pairing by integration against the smooth tensor \(h^{\otimes n}\); symmetrization leaves it unchanged. Thus contracting each noise coordinate against \(h\) gives exactly
 \(\theta^{n/2}\langle f_n,h^{\otimes n}\rangle=(\mathcal K_V^n1)(t,x)\).
 This also follows by iterating this displayed mild map. The terms are nonnegative and bounded by \(\|V\|_\infty^n t^{2n}/(2n)!\), by induction using the mass of \(S_s\). Hence \(\E[u_N(t,x)Z_h]\uparrow U_V(t,x)\), and H\"older's inequality gives
 \begin{equation}
