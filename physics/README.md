@@ -4,14 +4,14 @@
 
 ## [Mathematical physics](mathematical-physics/README.md)
 
-**Stability of matter.** At [neutral coupling](mathematical-physics/fermionic-frohlich-critical-neutral-stability/README.md) the repulsion between electrons just cancels the long-range field contribution. Stability then depends on how much energy the remaining short-range fields can extract.
+**Stability of matter.** For fermionic Fröhlich polarons at [neutral coupling](mathematical-physics/fermionic-frohlich-critical-neutral-stability/README.md), a position-dependent decomposition of the phonon field cancels the Coulomb pair term and yields a uniform lower bound on the energy per electron.
 
-**Forces between atoms.** A pair law can be accurate for each pair and still leave an uncontrolled error in a large array. The [London estimate](mathematical-physics/uniform-exact-london-law/README.md) is uniform in the number and arrangement of well-separated hydrogen atoms. Subtracting exact dimer energies reveals the [three-body term](mathematical-physics/uniform-electronic-axilrod-teller/README.md).
+**Dispersion forces.** For finite arrays of neutral hydrogen, the relative error in the [London pair law](mathematical-physics/uniform-exact-london-law/README.md) tends to zero uniformly in the number and configuration of atoms as the minimum separation diverges. The leading residual after subtraction of exact isolated dimer energies is the [Axilrod–Teller–Muto term](mathematical-physics/uniform-electronic-axilrod-teller/README.md).
 
 ## [Statistical mechanics](statistical-mechanics/README.md)
 
-How rare are small cavity fields in a spin glass? In the zero-field Sherrington–Kirkpatrick model at zero temperature, the terminal density exhibits a [linear-order pseudogap](statistical-mechanics/sk-pankov-sharp-zero-temp-endpoint-order-linear-pseudogap/README.md). Near zero, $p_1(x)\asymp |x|$. The limiting slope remains open.
+In the pure zero-field Sherrington–Kirkpatrick model at zero temperature, the terminal cavity density exhibits a [linear-order pseudogap](statistical-mechanics/sk-pankov-sharp-zero-temp-endpoint-order-linear-pseudogap/README.md). The two-sided estimate $p_1(x)\asymp |x|$ near zero does not imply a limiting slope.
 
 ## [Quantum information](quantum-information/README.md)
 
-Do general measurements reveal steering that projective measurements miss? For [isotropic states](quantum-information/isotropic-steering/README.md) the two thresholds agree in sufficiently large finite dimension. A second line of work studies what [finite polynomial tests](quantum-information/finite-polynomial-separability/README.md) can detect about multipartite entanglement.
+For [isotropic states](quantum-information/isotropic-steering/README.md) in sufficiently large finite dimension, the steering thresholds for projective and arbitrary positive operator-valued measurements coincide. In multipartite systems, [finite conjunctions of necessary polynomial inequalities](quantum-information/finite-polynomial-separability/README.md) can fail to detect open sets of entangled states.

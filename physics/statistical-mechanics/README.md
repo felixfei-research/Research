@@ -2,21 +2,21 @@
 
 # Statistical mechanics
 
-## [The pseudogap at zero temperature](sk-pankov-sharp-zero-temp-endpoint-order-linear-pseudogap/README.md)
+## [The zero-temperature Sherrington–Kirkpatrick pseudogap](sk-pankov-sharp-zero-temp-endpoint-order-linear-pseudogap/README.md)
 
-For the pure zero-field Sherrington–Kirkpatrick model, the cavity density near the terminal time satisfies
+In the pure zero-field model, the cavity density satisfies the following two-sided estimate uniformly near $(t,x)=(1,0)$.
 
 $$
 p_t(x)\asymp \sqrt{1-t}+|x|.
 $$
 
-The terminal density therefore vanishes at linear order near zero. The comparison controls the order on both sides and leaves the limiting slope open. The argument connects moment identities for the Parisi minimizer to a formula for the inverse cavity flow.
+The terminal law has a continuous density with $p_1(x)\asymp |x|$ near zero. The proof combines moment identities for the Parisi minimizer, parabolic barriers and an inverse-flow representation of the density. The estimates do not determine an asymptotic slope.
 
 ## Order and correlations
 
-A [repulsive Bose–Hubbard chain](bose-hubbard-chain-all-temperatures/README.md) has exponential clustering at every positive temperature. Long-range interactions allow quite different behaviour, from [quenched coexistence on the Nishimori line](long-range-gaussian-nishimori-coexistence/README.md) to [algebraic upper bounds for planar XY correlations](marginal-xy-algebraic-decay/README.md).
+The [repulsive nearest-neighbour Bose–Hubbard chain](bose-hubbard-chain-all-temperatures/README.md) exhibits exponential clustering at every positive temperature. For one-dimensional Gaussian Ising interactions with decay exponent $1<\alpha<2$, [quenched coexistence on the Nishimori line](long-range-gaussian-nishimori-coexistence/README.md) holds at low temperature. In two dimensions, an inverse-fourth interaction envelope implies [algebraic upper bounds for ferromagnetic XY correlations](marginal-xy-algebraic-decay/README.md).
 
-The [thermodynamics of mobile dipoles](mobile-dipole-thermodynamics/README.md) separates a local bulk contribution from a term that retains the shape of the sample.
+The [thermodynamics of mobile dipoles](mobile-dipole-thermodynamics/README.md) separates the local bulk free energy from a nonlocal shape-dependent term.
 
 ## Relaxation and inference
 

@@ -16,15 +16,15 @@ $$
 H_N \geq \tfrac12 T-C_q(\alpha+\alpha^2)N.
 $$
 
-Here $T$ is the electronic kinetic energy and $q$ is the fixed spin multiplicity. Cancelling the pair interaction before bounding the short fields retains half of the kinetic energy.
+The constant $C_q$ depends only on the spin multiplicity $q$. Exact cancellation of the Coulomb pair term precedes the short-field estimates and preserves half of the electronic kinetic energy $T$ in the lower bound.
 
-For a single polaron the question changes. Compare the [edge of the Fröhlich mass shell](froehlich-polaron-minimal-mass-shell-edge/README.md) with [momentum bounds for the renormalized Bose polaron](renormalized-bose-polaron-momentum-bounds/README.md).
+The single-polaron results establish absence of a ground state at the [Fröhlich mass-shell edge](froehlich-polaron-minimal-mass-shell-edge/README.md) and [momentum bounds for the renormalized Bose polaron](renormalized-bose-polaron-momentum-bounds/README.md).
 
 ## Coulomb systems
 
-**How well do pairs describe an array?** The [London law for neutral hydrogen](uniform-exact-london-law/README.md) controls the relative error uniformly over finite arrays at large minimum separation. Subtract the exact isolated dimer energies instead and the leading residual is the [signed Axilrod–Teller–Muto term](uniform-electronic-axilrod-teller/README.md). Its error is measured on an absolute scale because triangle contributions can cancel.
+**Many-body dispersion.** The [London law for neutral hydrogen](uniform-exact-london-law/README.md) controls the relative error uniformly over finite arrays at large minimum separation. After subtraction of the exact isolated dimer energies, the leading residual is the [signed Axilrod–Teller–Muto term](uniform-electronic-axilrod-teller/README.md). Its error is measured on an absolute scale because triangle contributions can cancel.
 
-**Where does the density concentrate?** [Pointwise Scott asymptotics](pointwise-strong-scott-coulomb-core/README.md) resolve the electronic core near nuclei. At the opposite scale, [screening in unconfined jellium](macroscopic-screening-unconfined-jellium/README.md) describes the response to weak macroscopic probes.
+**Electronic density and screening.** [Pointwise Scott asymptotics](pointwise-strong-scott-coulomb-core/README.md) resolve the electronic core near nuclei. Macroscopic [screening in unconfined jellium](macroscopic-screening-unconfined-jellium/README.md) describes the response to weak external probes.
 
 <details>
 <summary>Density functionals, zero-point corrections and nuclear contact</summary>
@@ -49,9 +49,9 @@ For a single polaron the question changes. Compare the [edge of the Fröhlich ma
 
 ## Quantum matter
 
-The [charge gap at filling one](spinful-filling-one-coulomb-charge-gap/README.md) allows all spin sectors at zero Zeeman field. The [Laughlin contact-parent gap](laughlin-gap-slow-positive-magnetic-fields/README.md) concerns neutral excitations in a different Hamiltonian with a slowly varying positive magnetic field.
+For the Coulomb lowest Landau level on square tori, the uniform lower bound on the [charge gap at filling one](spinful-filling-one-coulomb-charge-gap/README.md) allows all spin sectors at zero Zeeman field. The [Laughlin contact-parent gap](laughlin-gap-slow-positive-magnetic-fields/README.md) remains uniformly positive for a fixed smooth positive magnetic profile varying on a sufficiently slow scale in the specified sectors.
 
-The [restricted spectral Landau velocity](bose-gas-zero-restricted-spectral-critical-velocity/README.md) vanishes for the stated homogeneous Bose gases when the thermodynamic limit precedes removal of the momentum cutoff. This leaves the dynamical stability of flow open.
+The [restricted spectral Landau velocity](bose-gas-zero-restricted-spectral-critical-velocity/README.md) vanishes in dimensions two and higher for periodic Bose gases at fixed density under the stated positive-type interaction assumptions. The thermodynamic limit precedes removal of the momentum cutoff.
 
 <details>
 <summary>Spin chains, winding, localization and stacking</summary>
@@ -66,11 +66,11 @@ The [restricted spectral Landau velocity](bose-gas-zero-restricted-spectral-crit
 
 ## Disorder
 
-For a class of one-dimensional Anderson models, the [Mott–Berezinskii calculation](one-dimensional-anderson-averaged-mott-law/README.md) identifies the coefficient of the **frequency-averaged** conductivity. The sharp order overlaps Barez’s concurrent work. For [random displacements](random-displacement-lifshitz-edge/README.md), the observables are the low-energy tail and local edge statistics.
+For a class of one-dimensional Anderson models, the [Mott–Berezinskii calculation](one-dimensional-anderson-averaged-mott-law/README.md) identifies the coefficient of the **frequency-averaged** conductivity. The sharp order overlaps Barez’s concurrent work. For the [continuum random displacement model](random-displacement-lifshitz-edge/README.md), full corner support yields Lifshitz bounds. Two regimes of corner probabilities admit exact tail rates and joint Poisson statistics for edge energies and localization centres.
 
 ## Transport
 
-The [Hairer–Mattingly chain](hairer-mattingly-equilibrium-relaxation/README.md) has an exact exponential relaxation threshold in the equilibrium Gibbs space. In [Mori–Zwanzig reduction](mori-zwanzig-observed-history/README.md), persistent modes decide whether cutting off memory gives a uniform approximation.
+For the [Hairer–Mattingly chain](hairer-mattingly-equilibrium-relaxation/README.md) with equal bath temperatures, exponential relaxation in the equilibrium Gibbs $L^2$ space holds exactly for $\Gamma\ge 0$. In [Mori–Zwanzig reduction](mori-zwanzig-observed-history/README.md), persistent modes characterize uniform convergence of memory truncations for the specified finite-dimensional responses.
 
 <details>
 <summary>Fluctuations, interfaces and kinetic limits</summary>
@@ -85,7 +85,7 @@ The [Hairer–Mattingly chain](hairer-mattingly-equilibrium-relaxation/README.md
 
 ## Spectral geometry
 
-A [disk minimizes the quantum-dot eigenvalue](simply-connected-quantum-dot-faber-krahn/README.md) in the simply connected class. For [higher magnetic Dirichlet eigenvalues](baur-magnetic-dirichlet-annulus-counterexample/README.md), an annulus can outperform the disk.
+Among bounded simply connected planar domains of fixed area with $C^2$ boundary, the [disk uniquely minimizes](simply-connected-quantum-dot-faber-krahn/README.md) the first $\bar\partial$-Robin eigenvalue for every positive parameter. For $n\ge 3$ and $B\ge 2\pi n$, a unit-area annulus has a strictly smaller [magnetic Dirichlet eigenvalue](baur-magnetic-dirichlet-annulus-counterexample/README.md) of index $n$ than the disk.
 
 - [Morse index of planar nonmagnetic vortices](planar-nonmagnetic-vortex-index/README.md)
 - [A growing quadrupole mode of the Plummer sphere](om-plummer-quadrupole-linear-instability/README.md)

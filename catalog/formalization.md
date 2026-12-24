@@ -1,16 +1,18 @@
 [Research](../README.md) / [All papers](index.md)
 
+<a name="formalization-materials"></a>
+
 # Lean proofs
 
-## [From a Gaussian law to Hausdorff measure](../mathematics/probability/critical-fbm-exact-hausdorff-gauge/lean/README.md)
+## [Hausdorff measure and the occupation identity](../mathematics/probability/critical-fbm-exact-hausdorff-gauge/lean/README.md)
 
 For critical fractional Brownian motion the [main declaration](../mathematics/probability/critical-fbm-exact-hausdorff-gauge/lean/CriticalRange/LiteralCriticalManuscriptFull.lean) takes a realization of the specified Gaussian law and proves the occupation identity simultaneously for all Borel sets. The [audit](../mathematics/probability/critical-fbm-exact-hausdorff-gauge/lean/AuditMainManuscript.lean) lists the declarations to check.
 
-## Two ways to inspect a proof
+## Theorem statements and hypotheses
 
-**Start with the statement.** For the [Coulomb counterexample](../chemistry/hartree-fock-kinetic-energy/lean/README.md), compare the [definitions](../chemistry/hartree-fock-kinetic-energy/lean/StatementAudit.lean) with the [existence theorem](../chemistry/hartree-fock-kinetic-energy/lean/Research/HFFullCounterexample.lean). For [quantum Pascal](../mathematics/quantum-pascal-conjecture/lean/README.md), the correspondence with the original character order is a separate step.
+**Theorem statements.** The [Coulomb counterexample](../chemistry/hartree-fock-kinetic-energy/lean/README.md) separates the [definitions](../chemistry/hartree-fock-kinetic-energy/lean/StatementAudit.lean) from the [existence theorem](../chemistry/hartree-fock-kinetic-energy/lean/Research/HFFullCounterexample.lean). The [quantum Pascal proof](../mathematics/quantum-pascal-conjecture/lean/README.md) includes the correspondence with the original character order.
 
-**Read the hypotheses.** The [symplectic rigidity proof](../mathematics/geometry/symplectic-polar-ehz-capacity-equality/lean-planar-santalo-reduction/README.md) takes six facts about capacity as inputs. The [Fröhlich calculation](../physics/mathematical-physics/fermionic-frohlich-critical-neutral-stability/lean/README.md) checks cancellation in one identity. The energy estimates needed for stability are in the paper.
+**External inputs.** The [symplectic rigidity proof](../mathematics/geometry/symplectic-polar-ehz-capacity-equality/lean-planar-santalo-reduction/README.md) takes six facts about capacity as inputs. The [Fröhlich calculation](../physics/mathematical-physics/fermionic-frohlich-critical-neutral-stability/lean/README.md) checks cancellation in one identity. The energy estimates needed for stability are in the paper.
 
 ## Proofs by subject
 

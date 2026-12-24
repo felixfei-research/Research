@@ -2,15 +2,15 @@
 
 # Approximation theory and pluripotential theory
 
-## [When is the Baran metric Riemannian?](baran-jordan-classification/README.md)
+## [Classification of Riemannian Baran metrics](baran-jordan-classification/README.md)
 
-Start with a convex body and maximize the Fisher form over finite affine measurements. The maximum recovers the squared Baran norm. Requiring that norm to come from an inner product characterizes, up to affine equivalence, the trace-one state bodies of Euclidean Jordan algebras.
+For a full-dimensional compact convex body, the squared Baran norm equals the maximum Fisher form over finite affine measurements. The norm is induced pointwise by an inner product precisely for affine images of the trace-one state bodies of Euclidean Jordan algebras.
 
 [Classification theorem](baran-jordan-classification/classification.pdf)
 
-## Two questions of Piazzon
+## Polynomial eigenfunctions and the Einstein condition
 
-Within this family, the polynomial eigenfunction property and the Einstein condition each pick out just the ellipsoids and simplices. The companion paper constructs counterexamples in every dimension from three onwards.
+Within this class, each of Piazzon’s two properties characterizes ellipsoids and simplices up to affine equivalence. Counterexamples to both proposed generalizations exist in every dimension at least three.
 
 [Companion paper](baran-jordan-classification/piazzon-counterexamples.pdf) · [The solid cone in Lean](baran-jordan-classification/lean-cone-einstein/README.md)
 

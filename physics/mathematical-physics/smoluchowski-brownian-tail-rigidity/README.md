@@ -6,7 +6,7 @@ Felix Dongting Fei · 2026-12-20 · revised 2026-12-24
 
 [**Paper**](manuscript.pdf) · [LaTeX](manuscript.tex) · [BibTeX](citation.bib)
 
-For each admissible continuous unit-mass similarity profile of the physical Brownian coagulation kernel, the tail with its own exponential decay removed converges under macroscopic rescaling to a*/(1+2π/(3√3)) times Lebesgue measure for that profile's own rate a*. The candidate constant is already present in [Niethammer–Velázquez](https://arxiv.org/html/1310.4732v1); the result here proves uniqueness of the Brownian-kernel limit. This gives a Cesàro asymptotic, not pointwise convergence, a common decay rate, or uniqueness of the full profile.
+For an admissible continuous unit-mass similarity profile of the Brownian coagulation kernel with exponential decay rate $a_*$, the exponentially renormalized tail converges under macroscopic rescaling to $a_*/(1+2\pi/(3\sqrt{3}))$ times Lebesgue measure. The candidate constant is already present in [Niethammer–Velázquez](https://arxiv.org/html/1310.4732v1); the result here proves uniqueness of the Brownian-kernel limit. This gives a Cesàro asymptotic, not pointwise convergence, a common decay rate, or uniqueness of the full profile.
 
 **Citation:** Felix Dongting Fei, “Rigidity of exponential-tail limits for Brownian coagulation,” 2026.
 

@@ -8,7 +8,7 @@ For every symmetric positional discipline in an empty-start Poisson M/G/1 queue 
 
 [Original problem](https://arxiv.org/html/2202.02366v1#S2) · [**Paper**](proof.pdf) · [LaTeX](proof.tex) · [Markdown source](proof.md) · [BibTeX](citation.bib)
 
-With [infinite service variance](../zwart-problem-2-fixed-annular-counterexample/README.md), even the existence of a full process limit can fail.
+For [Pareto service times with infinite variance](../zwart-problem-2-fixed-annular-counterexample/README.md), a fixed symmetric policy can preclude convergence of the queue-length process.
 
 <!-- proof packages -->
 

@@ -2,15 +2,15 @@
 
 # Geometry
 
-## [A spectral gap that depends on dimension](robin-fundamental-gap-dimension-dichotomy/README.md)
+## [Dimension dependence of the Robin fundamental gap](robin-fundamental-gap-dimension-dichotomy/README.md)
 
-At fixed diameter, the convex Robin gap stays uniformly positive in the plane, even as the nonnegative boundary parameter varies. In higher dimensions it can collapse with that parameter held fixed and positive.
+For planar convex domains of fixed diameter, the Robin fundamental gap admits a positive lower bound uniform in the nonnegative boundary parameter. In dimensions three and higher, its infimum is zero for each fixed positive parameter.
 
-Two planar shape problems pick out very different geometries. A [semidisk maximizes peak heat flux](semidisk-sharp-peak-heat-flux/README.md), while [high Steklov eigenvalues](sharp-high-index-steklov-isodiametric-asymptotics/README.md) lead to an asymptotic diameter problem.
+The [semidisk](semidisk-sharp-peak-heat-flux/README.md) uniquely maximizes normalized peak heat flux among bounded convex planar domains up to similarities. For unit-diameter convex planar domains, the supremum of the [Steklov eigenvalue](sharp-high-index-steklov-isodiametric-asymptotics/README.md) of index $k$ is asymptotic to $(\pi/\alpha)k$, where $\alpha\tanh\alpha=1$.
 
 ## Convexity and rigidity
 
-Equality in the [symplectic-polar capacity product](symplectic-polar-ehz-capacity-equality/README.md) forces a linear symplectic ball up to dilation, even for an initially nonsmooth origin-symmetric body. The [capillary Santaló inequality](capillary-santalo-all-acute/README.md) instead optimizes over horizontal centres and has spherical-cap equality for acute contact angles.
+Equality in the [symplectic-polar capacity product](symplectic-polar-ehz-capacity-equality/README.md) characterizes dilates of linear symplectic balls among origin-symmetric convex bodies without boundary regularity assumptions. The [capillary Santaló inequality](capillary-santalo-all-acute/README.md) holds for all acute contact angles after optimization over horizontal centres, with equality precisely for spherical caps in the smooth convex class.
 
 ## Metrics and curvature
 

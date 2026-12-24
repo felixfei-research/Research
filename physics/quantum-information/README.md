@@ -2,20 +2,20 @@
 
 # Quantum information
 
-## [How much can a general measurement improve steering?](isotropic-steering/README.md)
+## [Equality of projective and POVM steering thresholds](isotropic-steering/README.md)
 
-For isotropic states in sufficiently large finite dimension, allowing every positive operator-valued measure leaves the projective threshold unchanged. The proof extends to standard Borel outcome spaces.
+For isotropic states in all sufficiently large finite dimensions, projective measurements and arbitrary positive operator-valued measures have the same steering threshold. The equality extends to standard Borel outcome spaces.
 
-The [steering paper](isotropic-steering/isotropic-steering.pdf) gives the reduction. Its companion compares the [maxima of volume-sampled Gaussian families](isotropic-steering/gaussian-maxima.pdf).
+The [steering theorem](isotropic-steering/isotropic-steering.pdf) uses a relative comparison for [volume-sampled Gaussian maxima](isotropic-steering/gaussian-maxima.pdf).
 
 ## Separability
 
-[Finite lists of necessary polynomial inequalities](finite-polynomial-separability/README.md) can miss open sets of multipartite entangled states, even inside the separable region for each fixed bipartition. The bipartite classification overlaps concurrent work by Eriksson.
+[Finite lists of necessary polynomial inequalities](finite-polynomial-separability/README.md) are insufficient to characterize full separability for three or more nontrivial factors. The undetected states include open sets of entangled states interior to the separable set for every fixed bipartition. The bipartite classification overlaps concurrent work by Eriksson.
 
 <details>
 <summary>Gaussian channels</summary>
 
-[Heterogeneous channel products and extremizers](thermal-gaussian-schatten-norms/README.md) extend the question beyond identical channels. Li’s concurrent result covers the identical-channel norm formula. Independent review of the remaining claims is pending.
+The analysis of [heterogeneous channel products and extremizers](thermal-gaussian-schatten-norms/README.md) concerns products of phase-insensitive one-mode channels with different gains and noise levels. Li’s concurrent result covers the identical-channel norm formula. Independent review of the remaining claims is pending.
 
 </details>
 

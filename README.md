@@ -1,31 +1,37 @@
+<a name="research"></a>
+
 # Felix Fei Research
 
 <a name="mathematics"></a><a name="algebra-and-combinatorics"></a><a name="probability-and-stochastic-analysis"></a><a name="approximation-theory-and-pluripotential-theory"></a><a name="geometry"></a><a name="analysis-and-partial-differential-equations"></a><a name="partial-differential-equations"></a><a name="numerical-analysis"></a><a name="physics-and-quantum-information"></a><a name="quantum-information"></a><a name="statistical-mechanics"></a><a name="mathematical-physics"></a><a name="chemistry"></a>
-[Mathematics](mathematics/README.md) · [Physics](physics/README.md) · [Chemistry](chemistry/README.md) · [All papers](catalog/index.md) · [Lean](catalog/formalization.md)
+[Mathematics](mathematics/README.md) · [Physics](physics/README.md) · [Chemistry](chemistry/README.md) · [Index](catalog/index.md) · [Lean](catalog/formalization.md)
 
 Research manuscripts by Felix Fei and OpenAI Astra.
 
 <a name="featured-research"></a>
 
-## [Lieb’s 1983 question on fermionic densities](mathematics/analysis/lieb-density-openness/README.md)
+## Continuous lifting of fermionic densities
 
-If the prescribed one-particle density changes slightly, can the wave function follow it continuously, starting from **any** state with the original density?
+For $N\ge 2$ and fixed finite spin multiplicity, the square-root density map $p(\Psi)=\sqrt{\rho_\Psi}$ on normalized antisymmetric wave functions admits a [jointly continuous lift](mathematics/analysis/lieb-density-openness/README.md) in the strong $H^1$ topology. For every initial state $\Psi$ and admissible target $s$, the lift satisfies
 
-For two or more fermions the answer is yes in the strong $H^1$ topology on wave functions and square roots of densities. A single construction varies continuously with both inputs, keeps the spin space fixed and returns the starting state whenever its density already agrees.
+$$
+p(T(\Psi,s))=s,\qquad T(\Psi,p(\Psi))=\Psi.
+$$
+
+This resolves the many-fermion case of Lieb’s 1983 openness problem. The map is a Hurewicz fibration with contractible fibers.
 
 [Theorem 1 and proof](mathematics/analysis/lieb-density-openness/lieb-density-openness.pdf) · [Continuity of ground-state functionals](physics/mathematical-physics/spinless-fermionic-density-lifting/README.md)
 
 ---
 
-### [Hausdorff measure of critical fractional Brownian ranges](mathematics/probability/critical-fbm-exact-hausdorff-gauge/README.md)
+### Exact Hausdorff measure of critical fractional Brownian ranges
 
-At the critical dimension $Hd=N$, Talagrand proved finiteness at a proposed Hausdorff gauge and conjectured positivity. For isotropic fractional Brownian motion, the matching lower bound leads to an exact identity between Hausdorff measure on the range and occupation measure, up to a deterministic positive factor.
+For isotropic fractional Brownian motion with $N$ parameters in $\mathbb R^d$ and $Hd=N$, the [Hausdorff lower bound](mathematics/probability/critical-fbm-exact-hausdorff-gauge/README.md) at Talagrand’s gauge complements his finiteness theorem. The resulting Hausdorff measure on the range is almost surely a deterministic positive multiple of occupation measure.
 
 [Paper](mathematics/probability/critical-fbm-exact-hausdorff-gauge/critical-fbm-hausdorff-gauge.pdf) · [The occupation identity in Lean](mathematics/probability/critical-fbm-exact-hausdorff-gauge/lean/README.md)
 
-### [Fröhlich polarons at neutral coupling](physics/mathematical-physics/fermionic-frohlich-critical-neutral-stability/README.md)
+### Stability of fermionic Fröhlich polarons at neutral coupling
 
-Frank, Lieb, Seiringer and Thomas proved stability of Fröhlich polarons for $U>2\alpha$. At equality, a local decomposition of the phonon field cancels the Coulomb pair term exactly. For fermions of fixed finite spin multiplicity this gives a lower energy bound linear in particle number and a finite thermodynamic energy per particle.
+At $U=2\alpha$, the [fermionic Fröhlich Hamiltonian](physics/mathematical-physics/fermionic-frohlich-critical-neutral-stability/README.md) without an ultraviolet cutoff admits a lower bound linear in particle number for each fixed finite spin multiplicity. The ground-state energy per particle has a finite thermodynamic limit. This extends the stability theorem of Frank, Lieb, Seiringer and Thomas for $U>2\alpha$ to the fermionic endpoint.
 
 [Paper](physics/mathematical-physics/fermionic-frohlich-critical-neutral-stability/fermionic-frohlich-critical-neutral-stability.pdf) · [The cancellation in Lean](physics/mathematical-physics/fermionic-frohlich-critical-neutral-stability/lean/README.md)
 
@@ -33,4 +39,4 @@ Frank, Lieb, Seiringer and Thomas proved stability of Fröhlich polarons for $U>
 
 ---
 
-**Further reading** &nbsp; [Spectral geometry](mathematics/geometry/README.md) · [Spin glasses](physics/statistical-mechanics/README.md) · [Hydrogen arrays](physics/mathematical-physics/uniform-exact-london-law/README.md) · [Quantum steering](physics/quantum-information/isotropic-steering/README.md)
+**Further results** &nbsp; [Spectral geometry](mathematics/geometry/README.md) · [Spin glasses](physics/statistical-mechanics/README.md) · [Hydrogen arrays](physics/mathematical-physics/uniform-exact-london-law/README.md) · [Quantum steering](physics/quantum-information/isotropic-steering/README.md)

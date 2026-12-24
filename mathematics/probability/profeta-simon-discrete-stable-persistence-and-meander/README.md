@@ -8,7 +8,7 @@ Felix Dongting Fei · 17 December 2026
 
 For integrated random walks in the stated uncentered attraction to a nonmonotone strictly stable law with $0<\alpha<2$, the strict survival probability is regularly varying at the conjectured Profeta–Simon exponent. The full conditioned area–velocity path converges to the integrated stable meander. No slowly varying amplitude or conditioned bridge limit is asserted.
 
-For an exact survival equivalent under only finite variance, see [the centred walk](../integrated-random-walk-finite-variance/README.md).
+An exact survival equivalent holds for [centred walks of finite variance](../integrated-random-walk-finite-variance/README.md).
 
 <!-- proof packages -->
 

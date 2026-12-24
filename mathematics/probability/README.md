@@ -10,15 +10,15 @@
 
 ### [Exact measure of critical fractional Brownian ranges](critical-fbm-exact-hausdorff-gauge/README.md)
 
-For an isotropic field with $N$ parameters, values in $\mathbb R^d$ and $Hd=N$, the cost of a covering set of small diameter $r$ is
+For isotropic fractional Brownian motion with $N$ parameters, values in $\mathbb R^d$ and $Hd=N$, the exact Hausdorff gauge at small radii is
 
 $$
 \phi(r)=r^d\log(1/r)\log\log\log(1/r).
 $$
 
-At this gauge, a maximal estimate for occupation densities supplies the positive lower bound missing from Talagrand’s upper estimate. The occupation identity holds simultaneously for all Borel sets. Ordinary planar Brownian motion is the classical case.
+A maximal estimate for occupation densities yields positivity at the gauge for which Talagrand proved finiteness. Almost surely, Hausdorff measure on the range equals a deterministic positive multiple of occupation measure simultaneously on all Borel sets. The ordinary planar Brownian case is classical.
 
-**What does the driving path determine?** The [expected signature of stopped Brownian motion](lyons-ni-stopped-brownian-signature-determinacy/README.md) fixes its signature law under an exponential moment condition. For [Brownian membranes](brownian-membranes/README.md), uniqueness of the joint law can coexist with the absence of a strong solution.
+**Determination of laws.** A positive exponential moment of the stopping time suffices for the [expected Brownian signature](lyons-ni-stopped-brownian-signature-determinacy/README.md) to determine the signature law. In the [Brownian membrane examples](brownian-membranes/README.md), uniqueness of the joint law of solution and driver holds despite the absence of a strong solution.
 
 <details>
 <summary>Span sets, wedges and branching Brownian motion</summary>
@@ -31,14 +31,14 @@ At this gauge, a maximal estimate for occupation densities supplies the positive
 
 ## Persistence
 
-For a centred nondegenerate walk with finite variance, [survival of the integrated walk](integrated-random-walk-finite-variance/README.md) has an exact $n^{-1/4}$ asymptotic. In the [stable domain of attraction](profeta-simon-discrete-stable-persistence-and-meander/README.md) the question extends to the law of the conditioned path.
+For centred nondegenerate increments of finite variance, the [survival probability of the integrated walk](integrated-random-walk-finite-variance/README.md) is asymptotic to $c n^{-1/4}$ with $c>0$ at each reachable starting point and at the origin. In the [domain of attraction of a nonmonotone strictly stable law](profeta-simon-discrete-stable-persistence-and-meander/README.md) the conditioned area–velocity process converges to the integrated stable meander under the stated hypotheses.
 
 - [Strict comparison for complementary Hurst parameters](integrated-fbm-strict-persistence/README.md)
 - [Noncollision of accelerating walkers and the Xu–Schwarz bound](xu-schwarz-vicious-accelerating-walkers/README.md)
 
 ## Random media
 
-At the Hardy threshold, [uniqueness in the Mueller–Tribe moment class](mueller-tribe-second-moment-boundary/README.md) and [Gaussian fluctuations of spatial averages](hardy-critical-stochastic-heat-averages/README.md) ask different questions about the same stochastic heat equation.
+At the Hardy threshold, [uniqueness in the Mueller–Tribe moment class](mueller-tribe-second-moment-boundary/README.md) and [Gaussian fluctuations of spatial averages](hardy-critical-stochastic-heat-averages/README.md) hold for the stochastic heat equation with inverse-square spatial noise under the respective moment and initial-data hypotheses.
 
 <details>
 <summary>Stochastic waves, trees and lattice growth</summary>
@@ -56,21 +56,21 @@ At the Hardy threshold, [uniqueness in the Mueller–Tribe moment class](mueller
 
 ## Interacting particles
 
-For a tagged particle in stationary asymmetric exclusion, compare finite-range diffusion in [one dimension](one-dimensional-finite-range-tagged-exclusion/README.md) and [two dimensions](axis-biased-tagged-exclusion/README.md) with the [stable and critical limits for long jumps](one-dimensional-long-jump-tagged-exclusion/README.md).
+For stationary asymmetric exclusion with nonzero drift, tagged-particle diffusion holds for the finite-range kernels considered in [one dimension](one-dimensional-finite-range-tagged-exclusion/README.md) and [two dimensions](axis-biased-tagged-exclusion/README.md). For [exact power-law jumps with unequal tail constants in one dimension](one-dimensional-long-jump-tagged-exclusion/README.md), the limit is stable for $3/2\leq\alpha<2$ and Brownian at $\alpha=2$.
 
 - [Local equilibration in the one-dimensional FA-1f model](fa1f-local-equilibrium-all-densities/README.md)
 - [Hydrodynamics of asymmetric maximal-entropy exclusion](asymmetric-metasep-hydrodynamics/README.md)
 
 ## Spectra
 
-[Separated bulk energies of Wigner matrix polynomials](joint-bulk-wigner-polynomial-folding/README.md) have independent microscopic sine limits in the regular regime. For [near-critical Poisson trees](near-critical-poisson-gw-no-ac-spectrum/README.md) the question is whether an absolutely continuous spectral component exists at all.
+[Separated bulk energies of Wigner matrix polynomials](joint-bulk-wigner-polynomial-folding/README.md) have independent microscopic sine limits in the regular regime. The adjacency operator on [near-critical Poisson trees](near-critical-poisson-gw-no-ac-spectrum/README.md) has almost surely no absolutely continuous spectrum.
 
 - [Fisher–Hartwig fusion and negative powers in the spherical ensemble](spherical-fisher-hartwig-fusion-and-chaos/README.md)
 - [Microscopic limits at a collapsed Ginibre wall](fully-collapsed-ginibre-wall/README.md)
 
 ## Limit laws
 
-The [first Wasserstein coefficient in the central limit theorem](sharp-wasserstein-clt-coefficients/README.md) accounts for every lattice rank. In Zwart’s queueing problems the service tail changes the answer. A reflected Brownian limit holds for [finite service variance](zwart-symmetric-queues-heavy-traffic-problem-1/README.md), while one fixed policy [fails to have a full process limit for Pareto service times](zwart-problem-2-fixed-annular-counterexample/README.md).
+For centred isotropic i.i.d. summands with a finite $(p+2)$-moment, $1<p<\infty$, the [first Wasserstein coefficient in the central limit theorem](sharp-wasserstein-clt-coefficients/README.md) is determined for all lattice ranks. In Zwart’s heavy-traffic problem for symmetric queues, a reflected Brownian limit holds under [finite service variance](zwart-symmetric-queues-heavy-traffic-problem-1/README.md), whereas a fixed symmetric policy [admits no full process limit](zwart-problem-2-fixed-annular-counterexample/README.md) for Pareto service times of index between one and two.
 
 ---
 

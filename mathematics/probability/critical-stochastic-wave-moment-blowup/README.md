@@ -4,7 +4,7 @@
 
 Felix Dongting Fei · December 17, 2026 · revised December 24, 2026
 
-For the three-dimensional stochastic wave equation with time-independent spatial white noise, the truncated Wick chaos has diverging $L^p$ norm above the conjectured time for every real $p>2$. The subthreshold bound and second-moment threshold are prior; the new region is $p>2$, $T_p<t\le T_2$. The exponential-vector method follows BCC and Chen–Eisenberg, with the new critical finite-chaos spectral growth argument. No equality-time claim.
+For the three-dimensional stochastic wave equation with time-independent spatial white noise, the truncated Wick chaos has diverging $L^p$ norm above the conjectured time for every real $p>2$. The result extends the previously established second-moment threshold and subthreshold estimates to the blowup regime $p>2$, $T_p<t\le T_2$. The proof combines the exponential-vector method of BCC and Chen–Eisenberg with a critical finite-chaos spectral growth estimate. The endpoint $t=T_p$ is excluded.
 
 [Original conjecture](https://web.math.utk.edu/~xchen3/AIHP1207.pdf#page=5) · [**Paper**](proof.pdf) · [LaTeX](proof.tex) · [Proof guide](proof.md) · [BibTeX](citation.bib)
 

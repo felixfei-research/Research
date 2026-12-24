@@ -2,15 +2,15 @@
 
 # Analysis
 
-## [Prescribing a fermion density](lieb-density-openness/README.md)
+## [Continuous lifting of fermionic densities](lieb-density-openness/README.md)
 
-A small change in a density can be hard to realize by a small change in a given antisymmetric state. The construction inserts the missing mass near the full particle diagonal, in a single equal-spin component. Joint continuity makes the square-root density map a fibration with contractible fibers.
+For $N\ge 2$ and finite spin multiplicity, the square-root density map is a Hurewicz fibration with contractible fibers. A localized correction in a single equal-spin component near the full particle diagonal realizes the prescribed density without enlarging the spin space.
 
-The [ground-state functional paper](../../physics/mathematical-physics/spinless-fermionic-density-lifting/README.md) uses recovery of states to address a distinct continuity question.
+The companion paper establishes [continuity of the pure and mixed ground-state functionals](../../physics/mathematical-physics/spinless-fermionic-density-lifting/README.md) in the stated finite-energy classes.
 
 ## Spectra and shape
 
-[Chasman’s free plate](chasman-free-plate-isoperimetric/README.md) has a unique maximizer at fixed volume for positive tension and every interior admissible Poisson ratio. The proof first identifies the entire first positive eigenspace on the ball.
+For [Chasman’s free-plate problem](chasman-free-plate-isoperimetric/README.md), the ball uniquely maximizes the first positive eigenvalue at fixed volume, positive tension and every interior admissible Poisson ratio. The proof identifies the entire first positive eigenspace on the ball.
 
 - [Circumradius and the principal eigenvalue of the largest-Hessian operator](truncated-laplacian-circumradius-dirichlet/README.md)
 - [A Minkowski-measurable drum without a second Weyl coefficient](minkowski-measurable-jordan-drum-no-second-weyl-coefficient/README.md)

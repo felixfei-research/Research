@@ -6,7 +6,7 @@ Felix Dongting Fei · December 17, 2026
 
 [**Paper**](proof.pdf) · [LaTeX](proof.tex) · [Theorem and proof guide](proof.md) · [BibTeX](citation.bib)
 
-For arbitrary finite signed couplings and longitudinal fields, if the interaction matrix's spectral width w is less than the minimum transverse field η, the full quantum gap is at least 2√[η(η−w)]. A collective-spin sequence attains the bound asymptotically.
+For arbitrary finite signed couplings and longitudinal fields, if the spectral width $w$ of the interaction matrix is less than the minimum transverse field $\eta$, the full quantum gap is at least $2\sqrt{\eta(\eta-w)}$. A collective-spin sequence attains the bound asymptotically.
 
 [Lean: finite spectral-gap lower bound](lean/) · [Lean: subcritical saturation and critical zero for the uniform rank-one sequence](lean/COLLECTIVE-LIMITS.md). [Lean: effective dipole bounds and common-sign high-field gap](lean-effective-dipole/) for separated finite arrays of 3D point dipoles, not microscopic materials.
 

@@ -10,7 +10,7 @@ The result addresses [Chasman's conjecture and angular-mode question](https://do
 
 [**Paper**](chasman-free-plate-isoperimetric.pdf) · [LaTeX](chasman-free-plate-isoperimetric.tex) · [BibTeX citation](citation.bib)
 
-For an extremal problem in which a curved boundary meets a straight edge, see [peak heat flux](../../geometry/semidisk-sharp-peak-heat-flux/README.md).
+The semidisk uniquely maximizes [normalized peak boundary heat flux](../../geometry/semidisk-sharp-peak-heat-flux/README.md) among bounded convex planar domains up to similarities.
 
 <!-- proof packages -->
 

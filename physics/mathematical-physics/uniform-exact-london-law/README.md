@@ -6,9 +6,15 @@ Felix Dongting Fei · December 17, 2026
 
 [**Paper**](proof.pdf) · [LaTeX](proof.tex) · [Proof](proof.md) · [BibTeX](citation.bib)
 
-For neutral hydrogen with clamped protons, the exact electronic ground energy has the usual London pair term. The error divided by the sum of inverse sixth powers of internuclear distances tends to zero as the minimum separation grows, uniformly over all finite atom counts and configurations and in each allowed total-spin sector.
+For a neutral hydrogen array with clamped protons at positions $y_i$, the exact Born–Oppenheimer ground-energy shift satisfies
 
-After subtracting exact dimer energies the [three-body dispersion term](../uniform-electronic-axilrod-teller/README.md) becomes visible.
+$$
+\Delta E\sim -C_6\sum_{i<j}|y_i-y_j|^{-6}.
+$$
+
+The relative error tends to zero as the minimum separation diverges, uniformly in the number and configuration of atoms and in each allowed total-spin sector.
+
+After subtraction of the exact dimer energies, the [Axilrod–Teller–Muto term](../uniform-electronic-axilrod-teller/README.md) gives the leading three-body contribution.
 
 <!-- proof packages -->
 

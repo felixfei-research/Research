@@ -12,7 +12,7 @@ Related work: a [proposed radial local-potential counterexample](https://github.
 
 [Original release · 28 November 2026](https://github.com/felixfei-research/hartree-fock-kinetic-energy/releases/tag/v1.0.0) · [Downloads](https://github.com/felixfei-research/Research/releases/tag/hartree-fock-kinetic-energy/v1.0.1)
 
-A different test of Hartree–Fock theory measures the [energy cost of imposing its nodal wall on lithium](../../physics/mathematical-physics/coulomb-conditional-sign-lithium-fixed-node/README.md).
+The [Hartree–Fock nodal constraint in lithium](../../physics/mathematical-physics/coulomb-conditional-sign-lithium-fixed-node/README.md) entails a strictly positive energy penalty.
 
 <!-- proof packages -->
 

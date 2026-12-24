@@ -4,11 +4,11 @@
 
 ## [The zero-dispersion limit for Benjamin–Ono](periodic-benjamin-ono-zero-dispersion-real-l2/README.md)
 
-Periodic solutions converge weakly in L² to Mæhlen’s signed transport-collapse profile, locally uniformly in time. The initial datum can be any fixed real L² function, including one unbounded in both directions.
+For every fixed real $L^2$ initial datum, the periodic Benjamin–Ono flow converges weakly in $L^2$ to Mæhlen’s signed transport-collapse profile as the positive dispersion parameter tends to zero. The convergence is locally uniform in time.
 
 ## Waves and equilibria
 
-For [periodic Vlasov–Poisson](critical-regularity-bgk-waves/README.md), the critical Besov topology determines which equilibria admit nearby BGK waves. The stability construction concerns same-period linear perturbations near strictly Penrose-stable Schwartz backgrounds.
+For [periodic Vlasov–Poisson](critical-regularity-bgk-waves/README.md), periodic BGK waves are dense at critical regularity $s=1+1/p$ for finite Besov summability $q>1$. At $q=1$, accumulation is characterized by real neutral dielectric zeros at spatial harmonics. Near strictly Penrose-stable Schwartz backgrounds the approximating waves admit same-period linear stability up to modulation under the stated velocity-decay hypotheses.
 
 - [Simplicity and exact nodal counts on a sloshing free surface](planar-sloshing-nodal-count/README.md)
 - [Born–Infeld nonexistence with a bounded background and two charges](born-infeld-bounded-background/README.md)

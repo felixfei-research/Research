@@ -10,7 +10,7 @@ For the normalized first Dirichlet eigenfunction on every bounded convex planar 
 
 [Lean proof of semidisk model attainment](lean-first-mode/) gives the first Dirichlet Rayleigh eigenvalue and normalized first mode, and proves that the diameter midpoint attains the sharp semidisk flux ratio. It does not cover the universal bound or equality classification for convex domains.
 
-The [free-plate problem](../../analysis/chasman-free-plate-isoperimetric/README.md) instead maximizes an eigenvalue at fixed volume.
+The related [free-plate isoperimetric theorem](../../analysis/chasman-free-plate-isoperimetric/README.md) characterizes the ball as the unique maximizer of the first positive eigenvalue at fixed volume and positive tension.
 
 <!-- proof packages -->
 
