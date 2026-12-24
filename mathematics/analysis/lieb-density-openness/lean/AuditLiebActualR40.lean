@@ -1,0 +1,19 @@
+import LiebActualBosonicDiagonalEndpoint
+namespace LiebFiniteSpinSewing
+#print axioms actual_bosonic_filler_smooth_Dirichlet
+#print axioms actual_bosonic_filler_density_support_symmetry
+#print axioms actual_bosonic_filler_jet_bound
+#print axioms actual_bosonic_filler_joint_strong
+#print axioms actual_bosonic_filler_small
+#print axioms actual_bosonic_spin_embedded_filler_smooth_Dirichlet
+#print axioms actual_bosonic_spin_sewn_density
+#print axioms actual_bosonic_spin_sewn_normalized
+#print axioms actual_bosonic_spin_embedded_filler_exchange
+#print axioms actual_bosonic_sewn_full_exchange
+#print axioms actual_bosonic_spin_sewn_smooth_Dirichlet_exact_density
+#print axioms actual_bosonic_sewn_joint_positive_radius
+#print axioms actual_bosonic_fixed_sewing
+#print axioms actual_bosonic_sewn_diagonal_any_residual
+#print axioms actual_bosonic_positive_joint_endpoint
+#print axioms actual_bosonic_diagonal_endpoint
+end LiebFiniteSpinSewing

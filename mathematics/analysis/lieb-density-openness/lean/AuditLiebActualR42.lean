@@ -1,0 +1,18 @@
+import LiebActualH1BosonTheorem
+namespace LiebFiniteSpinSewing
+#print axioms actual_boson_rep_spec
+#print axioms actual_boson_rep_strong
+#print axioms actual_boson_root_exists
+#print axioms actual_boson_root_spec
+#print axioms actual_boson_root_strong
+#print axioms actual_bosonic_density_map_continuous
+#print axioms actual_H1_boson_lift_input_strong
+#print axioms actual_H1_boson_lift_graph_exists
+#print axioms actual_H1_boson_lift_graph_spec
+#print axioms actual_H1_boson_graph_to_class
+#print axioms actual_boson_lift_continuous
+#print axioms actual_bosonic_density_lift_right_inverse
+#print axioms actual_bosonic_density_lift_diagonal
+#print axioms actual_H1_bosonic_density_lifting_theorem
+#print axioms actual_H1_bosonic_density_hurewicz
+end LiebFiniteSpinSewing

@@ -1,0 +1,29 @@
+import LiebActualH1BosonSurjectivity
+namespace LiebFiniteSpinSewing
+#print axioms actual_boson_fibre_strong_deformation_retract
+#print axioms actual_boson_fibre_contracts_from_sphere_contraction
+#print axioms actual_symmetric_class_zero
+#print axioms actual_symmetric_class_add
+#print axioms actual_symmetric_class_scale
+#print axioms actual_symmetric_submodule_closed
+#print axioms actual_boson_linear_submodule_closed
+#print axioms actual_boson_linear_submodule_member
+#print axioms actual_boson_Hilbert_subspace_closed
+#print axioms actual_boson_Hilbert_class_mem
+#print axioms actual_boson_Hilbert_value_injective
+#print axioms actual_boson_Hilbert_nonzero_value
+#print axioms actual_boson_state_L2_norm
+#print axioms actual_boson_unnormalized_Hilbert_nonzero
+#print axioms actual_boson_unnormalized_Hilbert_continuous
+#print axioms actual_boson_normalized_class_continuous
+#print axioms actual_boson_normalized_class_recovers
+#print axioms actual_boson_normalized_class_positive_scaling
+#print axioms actual_ball_boson_state
+#print axioms actual_boson_disjoint_support_orthonormal
+#print axioms actual_boson_Hilbert_value_linear_map_unnormalized
+#print axioms actual_boson_Hilbert_infinite_dimension
+#print axioms actual_boson_state_sphere_contraction
+#print axioms actual_H1_bosonic_density_fibres_contractible
+#print axioms actual_H1_boson_continuous_section
+#print axioms actual_H1_boson_density_surjective
+end LiebFiniteSpinSewing

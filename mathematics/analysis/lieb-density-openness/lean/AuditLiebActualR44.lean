@@ -1,0 +1,8 @@
+import LiebActualComplexManuscriptTheorem
+namespace LiebFiniteSpinSewing
+#print axioms actual_manuscript_homotopy_lift
+#print axioms actual_complex_auxiliary_unit_exists
+#print axioms actual_complex_manuscript_fermion
+#print axioms actual_complex_manuscript_boson
+#print axioms actual_complex_manuscript_main
+end LiebFiniteSpinSewing
