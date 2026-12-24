@@ -1,0 +1,8 @@
+# Use pinned Lean and Mathlib in a built checkout. Compile in this order with LEAN_PATH including the current directory.
+lake env lean -o BOActualCompressedResolvent.olean BOActualCompressedResolvent.lean
+lake env lean -o BOActualResolventWeakCompression.olean BOActualResolventWeakCompression.lean
+lake env lean -o BOActualHardyKernelGeometry.olean BOActualHardyKernelGeometry.lean
+lake env lean -o BOActualHardyDiagonal.olean BOActualHardyDiagonal.lean
+lake env lean -o BOActualSpectralMass.olean BOActualSpectralMass.lean
+lake env lean -o BOActualScalarCauchyResolvent.olean BOActualScalarCauchyResolvent.lean
+lake env lean AuditBOActualR1.lean

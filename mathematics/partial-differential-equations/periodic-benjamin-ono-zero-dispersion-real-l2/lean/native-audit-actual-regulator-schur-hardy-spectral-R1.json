@@ -1,0 +1,202 @@
+{
+  "status": "Author Mac native Lean kernel checks passed. Independent mathematical/source/evidence review passed (read-only inspection, not independent compiler replay).",
+  "paper": {
+    "path": "mathematics/partial-differential-equations/periodic-benjamin-ono-zero-dispersion-real-l2/periodic-benjamin-ono-zero-dispersion-real-l2.tex",
+    "gitBlob": "916cceb690f7edd6affb252d3c34cf0cad8f9f89",
+    "pin": [
+      22960,
+      "ff3bcfb1466e09af502d1f016e5cca07c70fc2721e05dfc563a7fedb957d8c8a"
+    ],
+    "scope": "Original Lemma 1 Eq. (3), (5), (6), and bounded radial column product."
+  },
+  "toolchain": {
+    "lean": "4.24.0",
+    "leanCommit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+    "mathlibCommit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7"
+  },
+  "proof_sources": 6,
+  "distinct_named_checks": 29,
+  "moduleOrder": [
+    "BOActualCompressedResolvent",
+    "BOActualResolventWeakCompression",
+    "BOActualHardyKernelGeometry",
+    "BOActualHardyDiagonal",
+    "BOActualSpectralMass",
+    "BOActualScalarCauchyResolvent"
+  ],
+  "proofs": [
+    {
+      "file": "BOActualCompressedResolvent.lean",
+      "bytes": 3654,
+      "sha256": "cf54a06de7227d9ce7392f63a3866e7ef767990d692895cc9f3af3b0dbb3a15e",
+      "gitBlob": "5db4ba9b69b067a34eccaf037787634184b4a083",
+      "returnCode": 0,
+      "labels": [
+        "actual_compression_resolvent_lower",
+        "actual_compressed_resolvent_schur"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "terminalEvidenceSha256": "88265c122cd0fac351b661d4978d667e0f8b063d29372f456dbf4e037ae78346"
+    },
+    {
+      "file": "BOActualResolventWeakCompression.lean",
+      "bytes": 4985,
+      "sha256": "bb5326077bae2b6f20dc384b5c965911a3145573402f51e50f5ed925ad753f3f",
+      "gitBlob": "1625b678c0f1ec3c15fb45fb5a2a5f5c0ee5b223",
+      "returnCode": 0,
+      "labels": [
+        "actual_resolvent_perturbation_identity",
+        "actual_resolvent_perturbation_norm",
+        "actual_weak_operator_small_norm_perturbation",
+        "actual_schur_scalar_pair",
+        "actual_weak_compression_limit"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "terminalEvidenceSha256": "76b200b24a54de4e1042744aa75092fcebd83e0c91d20c45934092230cacfa79"
+    },
+    {
+      "file": "BOActualHardyKernelGeometry.lean",
+      "bytes": 4298,
+      "sha256": "a91fa0cbbd028433b3111456470fd6f0694a5aaa5793ff56c3df2b0228504d10",
+      "gitBlob": "fd7cb80aea035140859b8f3682f25001965d2d1a",
+      "returnCode": 0,
+      "labels": [
+        "actual_shift_basis_norm",
+        "actual_shift_series_summable",
+        "actual_raw_hardy_kernel_decomp",
+        "actual_hardy_normalization_pos",
+        "actual_hardy_kernel_decomp",
+        "actual_hardy_kernel_norm"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "terminalEvidenceSha256": "127a44304d12492c640a359967fcf70065410e50357a439199b48ca142966a4d"
+    },
+    {
+      "file": "BOActualHardyDiagonal.lean",
+      "bytes": 4711,
+      "sha256": "4d0c65a5102f7bed1f320a1be70a487710a9cd04c89216eab29002c213ad77f5",
+      "gitBlob": "16c8377ee3aa1a45ef9c1a5ce721aab63f1f3434",
+      "returnCode": 0,
+      "labels": [
+        "actual_hardy_diagonal_scalar_algebra",
+        "actual_hardy_kernel_diagonal",
+        "actual_hardy_column_product_bound"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "terminalEvidenceSha256": "07600125e4bf35eb3debc71f45c2b8a2cc06e042338e389df644ea0070a2d6c1"
+    },
+    {
+      "file": "BOActualSpectralMass.lean",
+      "bytes": 4725,
+      "sha256": "fba1f3b12135e317ed4b37dc4464ab20c7175c35699b4db03770262f690d8434",
+      "gitBlob": "704ec65090e19455186e5ee0870b53d80f301fb9",
+      "returnCode": 0,
+      "labels": [
+        "actual_moment_core_measurable",
+        "actual_spectral_core_mass",
+        "actual_Cauchy_imag_kernel_bounds",
+        "actual_Cauchy_imag_kernel_integrable",
+        "actual_Cauchy_imag_uniform_lower"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "terminalEvidenceSha256": "7779c4c8e30bbfe09ce712212a01fc8f0e720cff49bc9e32b125644ba0ea3fd8"
+    },
+    {
+      "file": "BOActualScalarCauchyResolvent.lean",
+      "bytes": 6816,
+      "sha256": "048d54814df2365904dc4996d6aaec370a140443c8d74141d52c3187d6250cac",
+      "gitBlob": "f36772c2fdab51cfb2d1745fc4a218e1479cb9ae",
+      "returnCode": 0,
+      "labels": [
+        "actual_Cauchy_denominator_norm",
+        "actual_Cauchy_kernel_norm",
+        "actual_Cauchy_kernel_integrable",
+        "actual_Cauchy_kernel_im",
+        "actual_Cauchy_transform_im",
+        "actual_Cauchy_limit_nonzero",
+        "actual_spectral_first_moment_bound",
+        "actual_Cauchy_imag_high_error"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "terminalEvidenceSha256": "8cddb6fc1f03a50c18d58aeb14365045378e7f76a344775bed356b3f40427017"
+    }
+  ],
+  "combinedAudit": {
+    "file": "AuditBOActualR1.lean",
+    "bytes": 1607,
+    "sha256": "7fe27b5e368042e671768306e41b867b25bf302ca6c619dcd1bf6ed39311f1b5",
+    "gitBlob": "4d7cb2ab18718a0ffcb71bf1f272847ef1b42e9d",
+    "returnCode": 0,
+    "labels": [
+      "actual_compression_resolvent_lower",
+      "actual_compressed_resolvent_schur",
+      "actual_resolvent_perturbation_identity",
+      "actual_resolvent_perturbation_norm",
+      "actual_weak_operator_small_norm_perturbation",
+      "actual_schur_scalar_pair",
+      "actual_weak_compression_limit",
+      "actual_shift_basis_norm",
+      "actual_shift_series_summable",
+      "actual_raw_hardy_kernel_decomp",
+      "actual_hardy_normalization_pos",
+      "actual_hardy_kernel_decomp",
+      "actual_hardy_kernel_norm",
+      "actual_hardy_diagonal_scalar_algebra",
+      "actual_hardy_kernel_diagonal",
+      "actual_hardy_column_product_bound",
+      "actual_moment_core_measurable",
+      "actual_spectral_core_mass",
+      "actual_Cauchy_imag_kernel_bounds",
+      "actual_Cauchy_imag_kernel_integrable",
+      "actual_Cauchy_imag_uniform_lower",
+      "actual_Cauchy_denominator_norm",
+      "actual_Cauchy_kernel_norm",
+      "actual_Cauchy_kernel_integrable",
+      "actual_Cauchy_kernel_im",
+      "actual_Cauchy_transform_im",
+      "actual_Cauchy_limit_nonzero",
+      "actual_spectral_first_moment_bound",
+      "actual_Cauchy_imag_high_error"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "terminalEvidenceSha256": "f0e151509d77dd30848a89e13221c50b1e6931bb4afd4cf979a014fb40895bb1"
+  },
+  "scope": [
+    "Actual common-domain unbounded operator A:D→ₗH (domain submodule) with resolvent mapping into D, lower compression inverse on D, B-domain invariance and codimension-one domain decomposition stated explicitly. The exact lower Schur equation is derived from the actual inverse equation and linear domain splitting, and the rank-one Eq. (5) with genuine adjoint row follows by evaluating at the vacuum and dividing by its nonzero scalar diagonal. No assumption of Eq. (5) in this theorem.",
+    "Derive the genuine resolvent perturbation identity and norm bound ||Q−R||≤|d| ||R|| ||K|| ||Q|| using actual inverse equations. Actual weak operator convergence defined via all Hilbert scalar pairings; norm-small perturbation and exact scalar rank-one identity imply the limiting version of Eq. (5) without multiplying weak operators. Input weak subsequence convergence and actual physical compression/adjoint identities remain interfaces.",
+    "For an isometric shift with unit vacuum perpendicular to range, the literal geometric Hardy vector is absolutely summable, normalized, and obeys k=c e+b Bk, c²=1−|b|². Prove Eq. (6) directly from this decomposition and the limiting scalar compression identity, using actual left/right column pairings divided by c and vacuum diagonal m. Derive the uniform radial product bound ||T|| |m|. This does not assume a self-adjoint closure of the minimal Toeplitz operator. The actual weighted Möbius boundary composition operator and D-domain realization are not yet constructed.",
+    "For literal positive probability spectral measures with bounded second moment, prove core mass≥1/2 by actual integral comparison, actual complex Cauchy kernel integrable and its imaginary part exact, a uniform strictly positive lower bound on the imaginary transform and thus nonzero weak limit denominator, from actual spectral measures. Derive actual first moment via variance and Eq. (3) error <= sqrt(second moment)/Y using Bochner integrals. This is not an axiom of limiting positivity."
+  ],
+  "remaining": [
+    "Physical Hardy space operators/Tφ/D and actual Kato–Rellich self-adjointness and spectral measure representation are external so far. B_a and W_a actual shift compression, domain and boundary realization remain; normal-family subsequence, Hardy analytic/anti-analytic product boundary upgrade and logarithmic mean (8)–(9), holomorphic quotient phase, diagonal uniqueness, spectral Cauchy uniqueness and actual finite-word/PDE identification remain to complete the original Lemma 1 and full paper. Existing finite word Lean not changed or repeated. No independent native replay."
+  ],
+  "independentReview": "Read-only independent mathematical/source/evidence review on 2026-12-24 at 12:49:46 UTC: all fourteen source/log artifacts size/SHA, seven source blob identities, 29 distinct standard-axiom checks, all six proof modules plus combined author RC0; no independent compiler replay. The Schur proof is on an actual abstract common domain with supplied compressed left inverse. The weak-limit theorem has explicit scalar WOT convergence and nonzero limiting denominator; neither physical spectral representation nor physical domain compression is proved by these hypotheses. The Eq. (6) column product bound is for the interior geometric vectors, not yet the boundary Hardy upgrade. The Eq. (3) actual probability Cauchy identity and uniform positive imaginary part are proved directly, with the physical spectral second moment identification still separate."
+}

@@ -1,0 +1,31 @@
+import BOActualScalarCauchyResolvent
+
+#print axioms BOActual.actual_compression_resolvent_lower
+#print axioms BOActual.actual_compressed_resolvent_schur
+#print axioms BOActual.actual_resolvent_perturbation_identity
+#print axioms BOActual.actual_resolvent_perturbation_norm
+#print axioms BOActual.actual_weak_operator_small_norm_perturbation
+#print axioms BOActual.actual_schur_scalar_pair
+#print axioms BOActual.actual_weak_compression_limit
+#print axioms BOActual.actual_shift_basis_norm
+#print axioms BOActual.actual_shift_series_summable
+#print axioms BOActual.actual_raw_hardy_kernel_decomp
+#print axioms BOActual.actual_hardy_normalization_pos
+#print axioms BOActual.actual_hardy_kernel_decomp
+#print axioms BOActual.actual_hardy_kernel_norm
+#print axioms BOActual.actual_hardy_diagonal_scalar_algebra
+#print axioms BOActual.actual_hardy_kernel_diagonal
+#print axioms BOActual.actual_hardy_column_product_bound
+#print axioms BOActual.actual_moment_core_measurable
+#print axioms BOActual.actual_spectral_core_mass
+#print axioms BOActual.actual_Cauchy_imag_kernel_bounds
+#print axioms BOActual.actual_Cauchy_imag_kernel_integrable
+#print axioms BOActual.actual_Cauchy_imag_uniform_lower
+#print axioms BOActual.actual_Cauchy_denominator_norm
+#print axioms BOActual.actual_Cauchy_kernel_norm
+#print axioms BOActual.actual_Cauchy_kernel_integrable
+#print axioms BOActual.actual_Cauchy_kernel_im
+#print axioms BOActual.actual_Cauchy_transform_im
+#print axioms BOActual.actual_Cauchy_limit_nonzero
+#print axioms BOActual.actual_spectral_first_moment_bound
+#print axioms BOActual.actual_Cauchy_imag_high_error
