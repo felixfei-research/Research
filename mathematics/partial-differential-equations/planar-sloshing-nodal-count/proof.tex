@@ -11,13 +11,18 @@
 \newtheorem{mainthm}{Theorem}
 \title{Simplicity and exact free-surface nodal counts for planar sloshing}
 \author{Felix Dongting Fei}
-\date{December 17, 2026}
+\date{December 24, 2026 (revised; public version available by December 18)}
 \hypersetup{pdftitle={Simplicity and exact free-surface nodal counts for planar sloshing},pdfauthor={Felix Dongting Fei},pdflang={en-US}}
 \begin{document}
 \maketitle
 \begin{abstract}
-Consider a bounded simply connected planar container with a single straight free interval and a piecewise smooth cusp-free wall lying strictly on the water side of the free line except at the two contact points. Every positive sloshing eigenvalue is simple, and the free-surface trace of every nonzero eigenfunction is nonzero at both contacts. The \(n\)-th positive mode has exactly \(n\) interior free-surface zeros, all simple; the constant mode is not counted. The proof first uses a monotone weight in a conformal half-plane chart to exclude contact zeros, then uses a streamline crosscut and conformal deformation to count interior zeros on the free interval. This answers the boundary count and simplicity questions of Kozlov, Kuznetsov and Motygin for this class without a John condition.
+Consider a bounded simply connected planar Lipschitz Jordan domain with a single straight free interval and a piecewise smooth cusp-free wall lying strictly on the water side of the free line except at the two contact points, with no double-sided wet crack. Every positive sloshing eigenvalue is simple, and the free-surface trace of every nonzero eigenfunction is nonzero at both contacts. The \(n\)-th positive mode has exactly \(n\) interior free-surface zeros, all simple; the constant mode is not counted. The proof first uses a monotone weight in a conformal half-plane chart to exclude contact zeros, then uses a streamline crosscut and conformal deformation to count interior zeros on the free interval. This answers the boundary count and simplicity questions of Kozlov, Kuznetsov and Motygin for this class without a John condition.
 \end{abstract}
+
+An earlier version containing the result was publicly available by
+18 December 2026, 00:39:57 UTC
+(\href{https://github.com/felixfei-research/Research/blob/735eca52d3fca7bf2aca922e17e0525fa29aa1f5/mathematics/partial-differential-equations/planar-sloshing-nodal-count/proof.pdf}{fixed public version});
+the date records availability, not an assertion of absolute priority.
 
 Part I proves endpoint nonvanishing and simplicity. Part II uses the same endpoint lemma on suitable cut domains and proves the exact boundary count. Equation and section numbers are local to each part unless another part is named.
 \part{Simplicity of the planar sloshing
@@ -29,8 +34,7 @@ spectrum}
 question}\label{p1:statement-and-relation-to-the-question}
 
 Let \(W\) be the bounded simply connected water cross-section in Kozlov,
-Kuznetsov and Motygin {[}1, equations (1.1)--(1.4){]}. Its boundary is
-piecewise smooth without cusps; its free surface \(F\) is one open
+Kuznetsov and Motygin {[}1, equations (1.1)--(1.4){]}. Its boundary is an ordinary piecewise smooth, cusp-free Jordan curve bounding a Lipschitz domain (in particular no crack with two wet faces); its free surface \(F\) is one open
 interval on a straight line, and the remaining wall \(B\) is strictly on
 the water side of that line except for the two contact points. Let
 \(\nu\) denote the outward unit normal. We use the energy formulation of
@@ -43,7 +47,10 @@ and the original mean-zero convention at positive eigenvalues. The
 additional zero eigenvalue in the unconstrained formulation consists of
 constants.
 
-\begin{mainthm}\label{thm:1} In the above class, the trace of every nonzero
+\begin{mainthm}\label{thm:1} In the above class of bounded simply connected
+Lipschitz Jordan domains with one straight free interval and a
+piecewise smooth cusp-free water-side wall without double-sided wet cracks,
+the trace of every nonzero
 eigenfunction in (1) has a continuous limit distinct from zero at either
 contact point. Consequently every positive sloshing eigenvalue is
 simple.\end{mainthm}
@@ -238,7 +245,7 @@ Kuznetsov and Motygin {[}2, §3.3 Lemma 3.1 and §5{]} use an endpoint
 singular coefficient in the constant-coefficient model. The
 bounded-container fundamental-eigenvalue statement and its proof history
 appear in {[}1,3{]}, with the general fundamental result clarified by
-{[}3{]}. The high-index simplicity result in {[}4, Corollary 1.2.10{]}
+{[}3{]}. The high-index simplicity result in {[}4, Corollary 1.6 of arXiv:1709.01891v5{]}
 has geometric angle hypotheses and leaves finite indices open. Ghimenti,
 Micheletti and Pistoia {[}5, Theorem 2{]} get simplicity after
 arbitrarily small generic perturbations, not for each specified
@@ -292,10 +299,10 @@ proof.
 \item
   M. Levitin, L. Parnovski, I. Polterovich and D. A. Sher,
   \emph{Sloshing, Steklov and corners: Asymptotics of sloshing
-  eigenvalues}, \url{https://arxiv.org/abs/1709.01891}.
+  eigenvalues}, \url{https://arxiv.org/abs/1709.01891v5}.
 \item
   M. Ghimenti, A. M. Micheletti and A. Pistoia, \emph{On the simplicity
-  of the sloshing eigenvalues}, \url{https://arxiv.org/abs/2603.09857}.
+  of the sloshing eigenvalues}, \url{https://arxiv.org/abs/2603.09857v1}.
 \item
   M. Fontelos, R. Lecaros, J. López-Ríos and A. A. Pérez, \emph{On the
   unique continuation property for the two-dimensional sloshing
@@ -325,7 +332,7 @@ mode}{Exactly n sign changes in the n-th planar sloshing mode}}
 normalization}\label{p2:statement-and-normalization}
 
 Let \(W\) be a bounded simply connected planar water domain of {[}KKM,
-(1.1)--(1.4){]}, with piecewise smooth cusp-free wall, and a single
+(1.1)--(1.4){]}, an ordinary Lipschitz Jordan boundary (no double-sided wet crack), with piecewise smooth cusp-free water-side wall, and a single
 straight free interval \(F=(a,b)\times\{0\}\). Take \(W\) in \(y<0\), so
 the outward normal on \(F\) points upwards. In the energy formulation, a
 positive mode has \begin{equation}
@@ -336,7 +343,8 @@ positive mode has \begin{equation}
 \(\lambda_1,\lambda_2,\ldots\), as in {[}KKM, (1.5){]}, not counting the
 constant eigenfunction as mode 1.
 
-\begin{mainthm}\label{thm:2} For every \(n\ge1\), a real eigenfunction for
+\begin{mainthm}\label{thm:2} On the same ordinary bounded simply connected
+Lipschitz Jordan class of Theorem~\ref{thm:1}, for every \(n\ge1\), a real eigenfunction for
 \(\lambda_n\) has exactly \(n\) zeros in the open interval \(F\), all
 simple. Its trace is nonzero at both contact points. In particular it
 has exactly \(n\) sign changes, strengthening the requested upper bound
@@ -724,9 +732,15 @@ boundary count here does not restore the false bottom-to-surface
 nodal-line assertion used in Kuttler's early proof; in particular the
 free-to-free nodal arcs exhibited by {[}KKM{]} are not excluded. The
 \(n=1\) boundary count is already in {[}K, Theorem 1.1{]}. The
+2011 KKM erratum established the fundamental-mode case with a John
+condition (see the Part I references); it must not be confused with
+the all-mode assertion. The
 high-index sloshing asymptotics of Levitin--Parnovski--Polterovich--Sher
-and the generic simplicity theorem of Ghimenti--Micheletti--Pistoia do
-not give this all-index, all-domain boundary count.
+(and their simplicity criterion under prescribed contact-angle conditions,
+Corollary~1.6 of arXiv:1709.01891v5) and the generic simplicity theorem
+of Ghimenti--Micheletti--Pistoia (Section~6.2 of arXiv:2603.09857v1),
+for perturbed domains rather than every given wall, do not give this
+all-index boundary count for the stated class.
 Fontelos--Lecaros--López-Ríos--Pérez previously use the conformal
 Hilbert representation for unique continuation and controllability; this
 paper uses the contact obstruction, a streamline crosscut and a
@@ -755,11 +769,11 @@ curved free surface, a slit with two wet faces, or three dimensions.
 \item
   M. Levitin, L. Parnovski, I. Polterovich, D. A. Sher, \emph{Sloshing,
   Steklov and corners: Asymptotics of sloshing eigenvalues},
-  \href{https://arxiv.org/abs/1709.01891}{arXiv:1709.01891}.
+  \href{https://arxiv.org/abs/1709.01891v5}{arXiv:1709.01891}.
 \item
   M. Ghimenti, A. M. Micheletti, A. Pistoia, \emph{On the simplicity of
   the sloshing eigenvalues},
-  \href{https://arxiv.org/abs/2603.09857}{arXiv:2603.09857}.
+  \href{https://arxiv.org/abs/2603.09857v1}{arXiv:2603.09857}.
 \item
   M. Fontelos, R. Lecaros, J. López-Ríos, A. A. Pérez, \emph{On the
   unique continuation property for the two-dimensional sloshing
