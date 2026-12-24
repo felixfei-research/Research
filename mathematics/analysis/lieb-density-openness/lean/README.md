@@ -167,3 +167,19 @@ After replaying preceding packages, run:
 ```sh
 lake env sh -c 'set -e; export LEAN_PATH="$PWD:$LEAN_PATH"; while IFS= read -r f; do lean -j 1 -o "${f%.lean}.olean" "$f" || exit 1; done < BUILD-ORDER-COMPLEX-HILBERT-MARGINAL-STRONG-CONTINUITY.txt; lean AuditLiebActualR1011.lean'
 ```
+
+## Actual full retained Euclidean complex root marginal and weak Sobolev continuity
+
+Sixteen further checked proof modules with 38 distinct named native axiom checks. This upgrade removes the single-retained-coordinate limitation of the preceding package. The actual common Fubini subsequence of a physical strong smooth approximation yields the value and coordinate derivative slices; the actual Lebesgue coordinate insertion/removal and product association preserve measure. Actual compact smooth scalar tests restrict to true one-coordinate tests. Integration by parts, removal of the actual Hilbert norm regularization and strong convergence yield the full retained-variable directional weak derivative. All actual Cartesian directions and the actual C∞ compact test Fréchet derivatives are connected, with exact mass and total kinetic inequality. The original complex Hilbert-valued case has the real-part inner-product derivative formula.
+
+Actual full L² wavefunction fibres and each coordinate jet are derived from the product field. Slice locality, measurable norm versions, and the full product measure give genuine full retained-space zero-set locality of each physical coordinate jet. Strong physical L² values and all retained coordinate derivatives therefore give strong L² square-root density and every actual gradient ratio. The sum of all squared gradient errors and the value error tends to zero; the complete literal scalar L² weak Sobolev graph of compact smooth physical tests contains the density and its jets and has this strong continuity.
+
+Ordinary physical strong compact-smooth approximation of the original wavefunction and its jets is explicit input. This establishes the full forward retained-space weak Sobolev density-map continuity, not the original inverse lifting T. The Dirichlet zero-trace/ideal characterization, remaining tensor and weighted product weak realizations, and diagonal Poincare/Hardy remain separate.
+
+[Native audit](native-audit-full-complex-marginal-weak-H1-strong.json) · [Build order](BUILD-ORDER-FULL-COMPLEX-MARGINAL-WEAK-H1-STRONG.txt)
+
+After replaying preceding packages, run:
+
+```sh
+lake env sh -c 'set -e; export LEAN_PATH="$PWD:$LEAN_PATH"; while IFS= read -r f; do lean -j 1 -o "${f%.lean}.olean" "$f" || exit 1; done < BUILD-ORDER-FULL-COMPLEX-MARGINAL-WEAK-H1-STRONG.txt; lean AuditLiebActualR1213.lean'
+```
