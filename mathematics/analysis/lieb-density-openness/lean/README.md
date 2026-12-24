@@ -134,3 +134,20 @@ After replaying the two preceding packages in the same project:
 ```sh
 lake env sh -c 'set -e; export LEAN_PATH="$PWD:$LEAN_PATH"; while IFS= read -r f; do lean -j 1 -o "${f%.lean}.olean" "$f" || exit 1; done < BUILD-ORDER-CONCRETE-LATTICE-HILBERT-NORM.txt; lean AuditLiebActualFullR67.lean'
 ```
+
+
+## Actual AC Harriman determinant and finite chamber gluing
+
+Twenty-two further proof sources and 88 distinct native axiom checks. The actual marginal CDF and its derivative vary uniformly under strong L² convergence of the one-dimensional root and derivative. The normalized Harriman orbitals, their literal differentiated terms, finite product, and determinant and each differentiated column are strongly continuous at positive mass. The AC interval-representative theorem removes the earlier assumption of everywhere classical differentiability.
+
+The literal determinant phase matrix with one column subtracted yields a quantitative wall-quotient L² bound from the marginal derivative energy, including the countable square-summed family. The smooth regularized sign derivative contribution disappears strongly in L². Actual smooth compactly supported tests are closed under multiplication by the regularized sign of a linear wall, with their actual product derivative. Strong weak-pairing closure proves the actual gradient and L²/gradient energy identities for the sign of the product of finitely many linear walls. No separate chamber trace-isometry hypothesis is imposed.
+
+The AC representative and its strong weak derivative must still be realized from the physical Hilbert-valued slice. Physical arbitrary-Sobolev orbital/tensor weak gradient membership, physical wall-null/locality and quotient inputs for the full configuration family, the Dirichlet ideal, diagonal Poincare–Hardy and complete jointly continuous sewing lift remain explicit. These checks are not a fully formalized proof of Theorem 1 or all of Lemma 3.
+
+[Native audit](native-audit-AC-harriman-chamber-gluing.json) · [Build order](BUILD-ORDER-AC-HARRIMAN-CHAMBER-GLUING.txt)
+
+After replaying the preceding packages, run:
+
+```sh
+lake env sh -c 'set -e; export LEAN_PATH="$PWD:$LEAN_PATH"; while IFS= read -r f; do lean -j 1 -o "${f%.lean}.olean" "$f" || exit 1; done < BUILD-ORDER-AC-HARRIMAN-CHAMBER-GLUING.txt; lean AuditLiebActualCoreR89.lean'
+```
