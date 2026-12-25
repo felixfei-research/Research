@@ -4,7 +4,7 @@
 
 Felix Dongting Fei · December 17, 2026 (clarified December 24, 2026)
 
-[**Paper**](proof.pdf) · [alphaXiv v2](https://www.alphaxiv.org/abs/2612.wasserstein-central-limit-lattice-rankv2.pdf) · [LaTeX](proof.tex) · [Earlier proof](proof.md) · [BibTeX](citation.bib) · [Exact arithmetic check](verify-hermite-gap.py)
+[**Paper**](proof.pdf) · [alphaXiv v3](https://www.alphaxiv.org/abs/2612.wasserstein-central-limit-lattice-rankv3.pdf) · [LaTeX](proof.tex) · [Earlier proof](proof.md) · [BibTeX](citation.bib) · [Exact arithmetic check](verify-hermite-gap.py)
 
 For centred isotropic i.i.d. summands with a finite moment of order $p+2$, $1\lt p\lt\infty$, the limit of $\sqrt n\,W_p$ between the normalized sum and the standard Gaussian is determined at every lattice rank. A torus transport problem accounts for the arithmetic contribution, including laws with only some lattice directions.
 

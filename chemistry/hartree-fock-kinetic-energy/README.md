@@ -4,7 +4,7 @@
 
 Felix Dongting Fei
 
-[**Paper**](preprint.pdf) · [alphaXiv v2](https://www.alphaxiv.org/abs/2612.coulombic-hartree-fock-kinetic-energyv2.pdf) · [Supplement](supplement.pdf) · [LaTeX](native-alpha-v2.zip) · [Numerics](numerics/) · [Zenodo edition 2](https://doi.org/10.5281/zenodo.24751095)
+[**Paper**](preprint.pdf) · [alphaXiv v3](https://www.alphaxiv.org/abs/2612.coulombic-hartree-fock-kinetic-energyv3.pdf) · [Supplement](supplement.pdf) · [LaTeX](native-alpha-v2.zip) · [Numerics](numerics/) · [Zenodo edition 2](https://doi.org/10.5281/zenodo.24751095)
 
 For two electrons in a four-centre Coulomb field, the Hartree–Fock kinetic energy can exceed the exact value without symmetry breaking, disproving the [Crisostomo–Levy–Burke conjecture](https://doi.org/10.1063/5.0105684).
 

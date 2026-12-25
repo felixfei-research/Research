@@ -4,7 +4,7 @@
 
 Felix Dongting Fei · December 17, 2026
 
-[**Paper**](proof.pdf) · [alphaXiv v3](https://www.alphaxiv.org/abs/2612.runge-kutta-energy-stability-orderv3.pdf) · [LaTeX](proof.tex) · [Earlier proof](proof.md) · [BibTeX](citation.bib) · [Exact arithmetic check](verify-rk4.py)
+[**Paper**](proof.pdf) · [alphaXiv v4](https://www.alphaxiv.org/abs/2612.runge-kutta-energy-stability-orderv4.pdf) · [LaTeX](proof.tex) · [Earlier proof](proof.md) · [BibTeX](citation.bib) · [Exact arithmetic check](verify-rk4.py)
 
 [Ranocha and Ketcheson (2020), §6](https://arxiv.org/html/1909.13215#S6) asked whether explicit energy-stable Runge–Kutta methods can attain order four or higher. For each fixed autonomous semibounded locally Lipschitz field and initial state, arbitrarily high order is possible when the step threshold may depend on both.
 

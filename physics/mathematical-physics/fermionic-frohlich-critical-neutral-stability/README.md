@@ -16,7 +16,7 @@ $$
 
 A position-dependent decomposition of the phonon field cancels the Coulomb pair term exactly before the short-range fields are estimated.
 
-[**Paper**](fermionic-frohlich-critical-neutral-stability.pdf) · [alphaXiv v3](https://www.alphaxiv.org/abs/2612.fermionic-frohlich-neutral-stabilityv3.pdf) · [LaTeX](fermionic-frohlich-critical-neutral-stability.tex) · [BibTeX citation](citation.bib)
+[**Paper**](fermionic-frohlich-critical-neutral-stability.pdf) · [alphaXiv v4](https://www.alphaxiv.org/abs/2612.fermionic-frohlich-neutral-stabilityv4.pdf) · [LaTeX](fermionic-frohlich-critical-neutral-stability.tex) · [BibTeX citation](citation.bib)
 
 The [one-polaron problem](../froehlich-polaron-minimal-mass-shell-edge/README.md) concerns the loss of a ground state at the edge of the mass shell.
 

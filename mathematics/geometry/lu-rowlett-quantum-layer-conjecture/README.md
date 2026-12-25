@@ -4,7 +4,7 @@
 
 Felix Dongting Fei · December 17, 2026
 
-[**Paper**](proof.pdf) · [alphaXiv v2](https://www.alphaxiv.org/abs/2612.lu-rowlett-signed-mean-curvaturev2.pdf) · [Earlier proof](proof.md) · [LaTeX](proof.tex) · [BibTeX](citation.bib)
+[**Paper**](proof.pdf) · [alphaXiv v3](https://www.alphaxiv.org/abs/2612.lu-rowlett-signed-mean-curvaturev3.pdf) · [Earlier proof](proof.md) · [LaTeX](proof.tex) · [BibTeX](citation.bib)
 
 [Lu and Rowlett’s Conjecture 3](https://arxiv.org/pdf/1110.6807v3#page=25) requires a lower bound for signed mean curvature. Their absolute-value estimate leaves open the possibility of cancellation when the curvature changes sign at infinity.
 

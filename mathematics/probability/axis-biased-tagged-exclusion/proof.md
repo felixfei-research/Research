@@ -1,6 +1,6 @@
 # Diffusive invariance principle for the ordinary tagged particle in two-dimensional finite-range asymmetric exclusion
 
-Felix Dongting Fei · December 17, 2026 · revised December 25, 2026 · alphaXiv v4
+Felix Dongting Fei · December 17, 2026 · revised December 25, 2026 · alphaXiv v5
 
 **The complete current proof is the [24-page PDF](proof.pdf) and its [native LaTeX](proof.tex).** This Markdown page is an overview and version index, not a second edited copy of the argument.
 
@@ -35,6 +35,8 @@ The earlier argument omitted this unpinned term. Section 4.1 proves the sector b
 The result is for the ordinary tag only, not density fluctuations or second-class particles. The companion [Lean certificate](lean/) verifies the vertical conveyor geometry from the earlier version, not these full analytic estimates or the stochastic limit.
 
 ## Version history and prior work
+
+[alphaXiv v5](https://www.alphaxiv.org/abs/2612.two-dimensional-tagged-particle-asymmetric-exclusionv5.pdf) restores the original public release date on the title page. The theorem and proof are unchanged.
 
 [alphaXiv v4](https://www.alphaxiv.org/abs/2612.two-dimensional-tagged-particle-asymmetric-exclusionv4.pdf) clarifies the distinction between variance bounds and the functional limit theorem in the abstract. The proof is unchanged.
 

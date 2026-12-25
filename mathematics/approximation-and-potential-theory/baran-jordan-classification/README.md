@@ -8,7 +8,7 @@ A full-dimensional compact convex body has a Riemannian Baran metric exactly whe
 
 The companion paper gives counterexamples to [Piazzon’s eigenpolynomial and Einstein questions](https://arxiv.org/abs/1703.08392) in every dimension at least three. Within this convex class, each property characterizes ellipsoids and simplices up to affine equivalence.
 
-- Classification of Convex Baran Bodies by Euclidean Jordan Algebras: [**Paper**](classification.pdf) · [alphaXiv v1](https://www.alphaxiv.org/abs/2612.convex-baran-bodies-jordan-algebrasv1.pdf) · [LaTeX](classification.tex) · [Cite](citation.bib)
+- Classification of Convex Baran Bodies by Euclidean Jordan Algebras: [**Paper**](classification.pdf) · [alphaXiv v2](https://www.alphaxiv.org/abs/2612.convex-baran-bodies-jordan-algebrasv2.pdf) · [LaTeX](classification.tex) · [Cite](citation.bib)
 - Counterexamples to Piazzon’s Baran Metric Conjecture and Einstein Question: [**Paper**](piazzon-counterexamples.pdf) · [LaTeX](piazzon-counterexamples.tex) · [Cite](citation.bib)
 
 ## Zenodo

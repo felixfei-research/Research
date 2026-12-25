@@ -4,7 +4,7 @@
 
 Felix Dongting Fei · December 17, 2026
 
-[**Paper**](proof.pdf) · [alphaXiv v2](https://www.alphaxiv.org/abs/2612.london-law-hydrogen-atomsv2.pdf) · [LaTeX](proof.tex) · [Earlier proof](proof.md) · [BibTeX](citation.bib)
+[**Paper**](proof.pdf) · [alphaXiv v3](https://www.alphaxiv.org/abs/2612.london-law-hydrogen-atomsv3.pdf) · [LaTeX](proof.tex) · [Earlier proof](proof.md) · [BibTeX](citation.bib)
 
 [Earlier remainder estimates](https://arxiv.org/abs/1308.4808v2) required the separation between atoms to increase with the number of atoms. For hydrogen, the London law holds uniformly over all finite arrays, with no relation between the atom count and the minimum separation.
 

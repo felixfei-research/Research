@@ -12,7 +12,7 @@ $$
 
 [Kotowski and Oszmaniec](https://arxiv.org/pdf/2501.09339#page=8) obtained the logarithmic order and asked whether the constant loss could be removed. A comparison of volume-sampled Gaussian maxima gives equality in each sufficiently large dimension, including for standard Borel outcome spaces. The proof gives no effective dimension cutoff.
 
-- Projective and All-POVM Isotropic Quantum Steering Thresholds Coincide in Sufficiently Large Dimensions: [**Paper**](isotropic-steering.pdf) · [alphaXiv v1](https://www.alphaxiv.org/abs/2612.isotropic-quantum-steering-thresholdsv1.pdf) · [LaTeX](isotropic-steering.tex) · [Cite](citation.bib)
+- Projective and All-POVM Isotropic Quantum Steering Thresholds Coincide in Sufficiently Large Dimensions: [**Paper**](isotropic-steering.pdf) · [alphaXiv v2](https://www.alphaxiv.org/abs/2612.isotropic-quantum-steering-thresholdsv2.pdf) · [LaTeX](isotropic-steering.tex) · [Cite](citation.bib)
 - A Relative Comparison for Volume-Sampled Gaussian Maxima in Isotropic Quantum Steering: [**Paper**](gaussian-maxima.pdf) · [LaTeX](gaussian-maxima.tex) · [Cite](citation.bib)
 
 ## Zenodo

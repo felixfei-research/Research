@@ -4,7 +4,7 @@
 
 Felix Dongting Fei · December 17, 2026 · Scope clarified December 24, 2026
 
-[**Paper**](proof.pdf) · [alphaXiv v3](https://www.alphaxiv.org/abs/2612.relative-entropy-inelastic-hard-sphere-gasesv3.pdf) · [LaTeX](proof.tex) · [Earlier proof](proof.md) · [BibTeX](citation.bib)
+[**Paper**](proof.pdf) · [alphaXiv v4](https://www.alphaxiv.org/abs/2612.relative-entropy-inelastic-hard-sphere-gasesv4.pdf) · [LaTeX](proof.tex) · [Earlier proof](proof.md) · [BibTeX](citation.bib)
 
 The proposed granular $H$-theorem of [García de Soria et al. (2015)](https://arxiv.org/abs/1508.06838v1) fails for the homogeneous freely cooling hard-sphere gas. For each restitution coefficient $0\lt e\lt 1$, smooth positive isotropic data in three dimensions can produce an increase in relative entropy to the radial cooling profile.
 

@@ -6,8 +6,8 @@ Felix Dongting Fei · December 17, 2026 (prior-work clarification December 24, 2
 
 A flat membrane and a circular membrane give negative answers to [Atar and Budhiraja’s Problems 1a and 1b](https://rami.net.technion.ac.il/files/2018/06/skewbm.pdf#page=4). Both examples have a unique joint law with the original Brownian driver(s), yet arbitrarily many common-filtration solutions distinct as path segments on every positive initial interval and atomless conditional path laws. The flat example uses ordinary-drift feedback; the circular example uses curvature-induced relative stochastic shear with no ordinary drift.
 
-- A Flat Brownian Membrane with No Strong Solution: Atar–Budhiraja Problem 1a: [**Paper**](flat-membrane.pdf) · [alphaXiv v2](https://www.alphaxiv.org/abs/2612.flat-brownian-membrane-strong-solutionv2.pdf) · [LaTeX](flat-membrane.tex) · [Cite](citation.bib)
-- A Circular Brownian Membrane with No Strong Solution: Atar–Budhiraja Problem 1b: [**Paper**](circle-membrane.pdf) · [alphaXiv v2](https://www.alphaxiv.org/abs/2612.circular-brownian-membrane-strong-solutionv2.pdf) · [LaTeX](circle-membrane.tex) · [Cite](citation.bib)
+- A Flat Brownian Membrane with No Strong Solution: Atar–Budhiraja Problem 1a: [**Paper**](flat-membrane.pdf) · [alphaXiv v3](https://www.alphaxiv.org/abs/2612.flat-brownian-membrane-strong-solutionv3.pdf) · [LaTeX](flat-membrane.tex) · [Cite](citation.bib)
+- A Circular Brownian Membrane with No Strong Solution: Atar–Budhiraja Problem 1b: [**Paper**](circle-membrane.pdf) · [alphaXiv v3](https://www.alphaxiv.org/abs/2612.circular-brownian-membrane-strong-solutionv3.pdf) · [LaTeX](circle-membrane.tex) · [Cite](citation.bib)
 
 ## Zenodo
 

@@ -4,7 +4,7 @@
 
 Felix Dongting Fei · 19 December 2026 · Revised 24 December 2026
 
-[**Paper**](integrated-fbm-strict-persistence.pdf) · [alphaXiv v3](https://www.alphaxiv.org/abs/2612.fractional-brownian-persistence-comparisonsv3.pdf) · [LaTeX](integrated-fbm-strict-persistence.tex) · [BibTeX](citation.bib)
+[**Paper**](integrated-fbm-strict-persistence.pdf) · [alphaXiv v4](https://www.alphaxiv.org/abs/2612.fractional-brownian-persistence-comparisonsv4.pdf) · [LaTeX](integrated-fbm-strict-persistence.tex) · [BibTeX](citation.bib)
 
 The one-sided persistence exponent of integrated fractional Brownian motion is strictly asymmetric at complementary Hurst indices. For $I_H(t)=\int_0^t B_H(u)\,du$, Theorem 1 gives
 

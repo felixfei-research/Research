@@ -4,7 +4,7 @@
 
 Felix Dongting Fei
 
-[**Paper**](manuscript.pdf) · [alphaXiv v3](https://www.alphaxiv.org/abs/2612.sharp-steklov-isodiametric-asymptoticsv3.pdf) · [LaTeX](manuscript.tex) · [BibTeX](citation.bib)
+[**Paper**](manuscript.pdf) · [alphaXiv v4](https://www.alphaxiv.org/abs/2612.sharp-steklov-isodiametric-asymptoticsv4.pdf) · [LaTeX](manuscript.tex) · [BibTeX](citation.bib)
 
 Every asymptotically optimal sequence of planar convex domains of unit diameter collapses to a diameter segment, as predicted by [Al Sayed, Bogosel, Henrot and Nacry (2021), Remark 4.1](https://doi.org/10.1137/20M1335042).
 
