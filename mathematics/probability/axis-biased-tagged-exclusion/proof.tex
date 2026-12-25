@@ -46,13 +46,26 @@ Sethuraman--Varadhan--Yau \cite{SVY} treats the higher-dimensional diffusive lim
 
 The proof first establishes the nearest-neighbor base with rates \(p(\pm e_j)\geq0\), \(p(e_j)+p(-e_j)>0\) for each \(j\), and both components of \(v\) allowed to be arbitrary real numbers. The last section extends the nearest-neighbor result to all admissible finite-range rates by a mean-zero form perturbation, keeping the vector drift fixed.
 
-\section{Geometry and norms}
-Let \(\nu_\rho\) be Bernoulli product on the untagged sites, and use the centered subspace of \(L^2(\nu_\rho)\). Write \(Q=-(L+L^*)/2\) for the nonnegative symmetric generator and \(E(u)=\langle u,Qu\rangle\) on cylinders. Define \(H^1\) as the completion of centered cylinders in this energy and \(Y=H^{-1}\) as its continuous dual with the centered \(L^2\) pairing. We use \(Q_0\) for the homogeneous nearest-neighbor exchange operator on the squeezed lattice and \(E_0\) for its quadratic form. For a degree-\(n\) cloud, \(E_n\) denotes the restriction of \(E_0\), and \(E_n(\cdot;K)\) its total-momentum fiber form. The constants in estimates with degree \(n\) displayed are uniform in \(n\) and in the indicated momenta or cutoffs; they may depend on \(\rho\), on the fixed rates, and on the finite geometry of the marked sites.
-Write \(X_\lambda\) for the completion in \(\lambda\|\cdot\|^2+E\), \(\lambda>0\), viewed in centered \(L^2\).
+\section{Environment, coefficient spaces and norms}
+Let \(\zeta_t\) be the occupation configuration in the frame of the tag, with coordinates \(\zeta_x\), \(x\in\mathbb Z^2\setminus\{0\}\). Write \(\zeta^{x,y}\) for exchange of two untagged occupations. For \(z\ne0\), the unconditional shift \(\tau_z\) is the permutation
+\[
+ (\tau_z\zeta)_{-z}=\zeta_z,\qquad
+ (\tau_z\zeta)_x=\zeta_{x+z}\quad(x\ne0,-z),
+\]
+and \(U_z f=f\circ\tau_z\). On the event \(\zeta_z=0\), this is precisely the recentered occupation update for a successful tagged jump by \(z\). The environment generator on cylinder observables is
+\begin{align*}
+ Lf(\zeta)={}&
+ \sum_{x,y\ne0}p(y-x)\zeta_x(1-\zeta_y)
+       [f(\zeta^{x,y})-f(\zeta)]\\
+ &+\sum_{z\ne0}p(z)(1-\zeta_z)[U_z f(\zeta)-f(\zeta)] .
+\end{align*}
+Here and below \(p(0)=0\). Denote multiplication by a function \(w\) by \(M_w\).
+Let \(\nu_\rho\) be Bernoulli product on the untagged sites, and use the centered subspace of \(L^2(\nu_\rho)\). Put \(\chi=\rho(1-\rho)\), \(\xi_x=(\zeta_x-\rho)/\sqrt\chi\). The orthonormal product basis \(\xi_A=\prod_{x\in A}\xi_x\), with \(A\) a finite set, identifies \(L^2(\nu_\rho)\) with the orthogonal sum of square-summable coefficient spaces on \(n\)-sets. The degree operator \(N\) acts on the \(n\)-th space by multiplication by \(n\); the constant subspace has degree zero. Write \(Q=-(L+L^*)/2\) for the nonnegative symmetric generator and \(E(u)=\langle u,Qu\rangle\) on cylinders. Define \(H^1\) as the completion of centered cylinders in this energy and \(Y=H^{-1}\) as its continuous dual with the centered \(L^2\) pairing. On the squeezed lattice defined below let \(S_{xy}\) act on coefficients by the transposition \(\sigma_{x,y}\) of the two reference sites. We take the positive homogeneous exchange operator \(Q_0=\sum_{\{x,y\}:\,|x-y|_1=1}(I-S_{xy})\) on coefficients, with unit undirected reference rates, and denote its quadratic form by \(E_0=\frac12\sum_{\{x,y\}}\|(S_{xy}-I)f\|^2\). The centered reference energy and dual spaces are denoted by \(H^1_{\mathrm{ref}}\) and \(H^{-1}_{\mathrm{ref}}\); their norms are the energy square root and its dual, respectively. The true \(H^1\) norm uses \(E\), as defined above. For a degree-\(n\) cloud, \(E_n\) denotes the restriction of \(E_0\), and \(E_n(\cdot;K)\) its total-momentum fiber form. The constants in estimates with degree \(n\) displayed are uniform in \(n\) and in the indicated momenta or cutoffs; they may depend on \(\rho\), on the fixed rates, and on the finite geometry of the marked sites.
+For \(\lambda>0\), write \(\|u\|_{1,\mathrm{true},\lambda}^2=\lambda\|u\|^2+E(u)\) and \(X_\lambda\) for its completion, viewed in centered \(L^2\). The zero-mass reference norm is \(\|u\|_{1,\mathrm{ref}}^2=E_0(u)\).
 Equivalent positive Dirichlet forms define the same completed \(H^1\) and \(Y\) with equivalent norms.
 A finite band of mean-zero chaos with \(K\) separated from zero lies in reference form domain and ordinary \(L^2\).
 All spectral multipliers below preserve constants or act only in the centered space.
-Delete the tag at origin by squeeze of the positive \(x\)-axis down one (elsewhere identity).
+For the reference exchange geometry identify the punctured lattice with the full \(\mathbb Z^2\) by moving the positive horizontal axis one unit left, leaving every other untagged site fixed. Let \(T_j\) denote ordinary translation by \(e_j\) in the coefficient convention on this full lattice.
 The principal horizontal unconditioned permutation is \(T=\text{translation by }e_1\).
 The other unconditioned tagged permutations \(U_z\) act by shifting each \(z\)-line, skipping the deleted origin on the line containing it. In the vertical nearest-neighbor direction the squeezed permutation factors into translation and a two-row permutation, as described in Section~\ref{sec:skew}.
 The symmetric nearest exchange graph on the squeezed lattice is uniformly comparable to the ordinary nearest-neighbor graph. Horizontal bonds are unchanged except at the gap left by the removed site, where a path around the adjacent unit squares connects the two endpoints. A distorted vertical bond between the squeezed row and its neighbor is represented by a vertical step followed or preceded by one horizontal step, and conversely the undistorted vertical bond has a path of the same bounded length in the squeezed graph. All paths remain in a fixed-radius neighborhood of their endpoint and have uniformly bounded overlap. A transposition of two path endpoints is a product of forward and backward adjacent transpositions (at most \(2m-1\) for a path of length \(m\)). Cauchy--Schwarz, invariance of product under each transposition and the bounded path overlap prove the energy comparison, independently of the particle degree.
@@ -64,7 +77,7 @@ For each degree \(n\),
 Fix an order of the successor orbits and, along each orbit, move occupied points in reverse height order (height increases by one through each successor, including the skipped-origin orbit). For a marked active edge, undo the already moved points on preceding orbits and the points downstream of the active point on its own orbit. Because the active destination is vacant, this uniquely reconstructs the initial cloud. Thus an oriented active exchange occurs at most once in the simultaneous-shift path sum. Cauchy--Schwarz on paths of length at most \(n\), followed by bounded-length exchange-path comparison for the finite-range active edges, proves \eqref{eq:degreepath}.
 Consequently \(Q\leq C(N+1)Q_0\) as forms. This upper comparison allows a degree-dependent bound on the collective shift.
 Define \(Q_{\mathrm{aux}}=C(N+1)Q_0\).
-Throughout \(K=(K_x,K_y)\) is \emph{full} total momentum modulo \(2\pi\), with \(|K|\) torus distance to zero; \(P_\delta\) is \(|K|\geq\delta\).
+The reference translations generate a joint spectral decomposition on each positive degree. Their joint total momentum is \(K=(K_x,K_y)\in\mathbb T^2=(\mathbb R/2\pi\mathbb Z)^2\), with \(|K|\) the shortest distance to the origin on that torus. We write \(P_I\) for projection on a measurable momentum set \(I\), and \(P_\delta=P_{\{|K|\ge\delta\}}\) for a gapped projection. Low disks are radial; projections on coordinate strips are used only to estimate such disks. Fiber energies and norms refer to this decomposition.
 Both coordinate translation paths give \(Q_0\geq c|K|^2/n\) fiberwise.
 \(Q_0\) commutes with both reference translations and degree. Horizontal derivatives may use \(K_x\), but the weight \(\Psi\) is based on the full drift multiplier \(d(K)\).
 \(L\) on any finite chaos band is bounded \(L^2\) into adjacent bands (finite-rate coefficient system, tagged shifts bounded on \(L^2\)).
@@ -78,7 +91,7 @@ The union bound for length-\(k\) paths is \(\leq C_f(Ct)^k/k!\), uniformly in in
 Thus the cylinder first-jump expansion in sup norm has error \(O_f(t^2)\), identifying both actual generators on cylinders.
 Product Palm is invariant: integration of directed bulk swap terms under product gives the finite occupancy imbalance at neighbors of the deleted origin (other divergences cancel by translation, first truncate beyond observable support); integration of each tag shift with landing vacancy, by its permutation change of variables, moves that vacancy to the reversed landing site, giving exactly the opposite imbalance.
 The same applies to reversed rates, so both actual semigroups contract \(L^2(\text{product})\).
-More explicitly, bulk adjoint of a bond term is the reversed directed bond term plus the diagonal multiplier \(p(z)(\eta_y-\eta_x)\); summing leaves only deleted-origin divergence.
+More explicitly, bulk adjoint of a bond term is the reversed directed bond term plus the diagonal multiplier \(p(z)(\zeta_y-\zeta_x)\); summing leaves only deleted-origin divergence.
 A tag term adjoint reverses the shift and uses reversed vacancy but keeps the original diagonal loss, so the net diagonal difference cancels that of the punctured bulk.
 This gives formal adjoint identity between forward and reverse cylinder generators.
 
@@ -105,10 +118,10 @@ Their symmetric energies \(\operatorname{Re}\langle h_j,-Gh_j\rangle\to0\).
 For each punctured nearest exchange, its individual nonnegative energy term is controlled by the total; the exchange map is \(L^2\) unitary under product, so \(h\) is invariant under each such exchange by the limit.
 The punctured \(d=2\) nearest graph is connected and edge transpositions generate every finite coordinate permutation.
 Hewitt--Savage makes \(h\) constant.
-This proves forward and backward ergodicity (and under stationarity the time-average ergodicity used for the bracket).
+Thus the invariant functions of either time-direction semigroup are constant. To pass to stationary path ergodicity, let \(A\) be a time-shift-invariant event of the stationary one-sided trajectory, and let \(\phi(\zeta_0)=\mathbb E[\mathbf1_A\mid\zeta_0]\). By the Markov property and invariance, \(\mathbb E[\mathbf1_A\mid\mathcal F_t]=\phi(\zeta_t)\); taking conditional expectation at time zero gives \(P_t\phi=\phi\). The function \(\phi\) is therefore constant. Letting \(t\to\infty\) in the bounded martingale \(\mathbb E[\mathbf1_A\mid\mathcal F_t]\) shows that \(\mathbf1_A\) itself is almost surely constant. This proves stationary path ergodicity, and the same argument holds for the reversed generator.
 \section{Decomposition of the antisymmetric generator}\label{sec:skew}
 After squeeze the horizontal tag permutations are \(T_x^\pm\).
-Write \(w_b=1-\eta_b\), \(U\) for the unconditional positive tag permutation and \(a=U^{-1}b\), with \(U\xi_a=\xi_b\).
+Write \(w_b=1-\zeta_b\), \(U\) for the unconditional positive tag permutation and \(a=U^{-1}b\), with \(U\xi_a=\xi_b\).
 For each \(j\) the tag skew is
 \begin{equation}\label{eq:tagskew}
 \frac{v_j}{2}\big[M_{w_b}(U-I)-(U^{-1}-I)M_{w_b}\big].
@@ -122,16 +135,16 @@ Each bounded cycle skew satisfies sector by finite product canonical-sector Poin
 For vertical \(a=L_0,b=H_0\), \(U=T_yP\), conveyor \(P\) preserves two rows \(L,M\) and runs \(L_{j+1}\to L_j\), \(L_0\to M_0\), \(M_j\to M_{j+1}\).
 The south permutation is its inverse. In the coefficient convention where \(P\) acts in the displayed successor direction, the two-row path runs from the positive end of row \(L\), through \(L_0\to M_0\), to the positive end of row \(M\); replacing both permutations by their inverses merely reverses the oriented path.
 
-For ordered horizontal telescoping, visit rows in decreasing vertical-coordinate order, and in each row visit occupied sites from right to left.
-At each step shift the particle one site right; those to its right in its row have already moved.
+For the ordered horizontal telescope, the rows are taken in decreasing vertical-coordinate order and occupied sites within each row from right to left.
+Each step shifts one particle a site to the right after all particles to its right in that row have moved.
 Given any admissible oriented horizontal exchange, its active row and rank identify the step: undo the one-site shifts of all higher-order rows and higher ranks in the active row.
 No collision occurs since the active destination is vacant.
 This reconstructs the unique initial cloud and each oriented edge belongs to one path.
-Subtract \(g(B)\) along \(B=C_0,\ldots,C_n=B+e_1\).
+Subtracting the initial value \(g(B)\) on the path \(B=C_0,\ldots,C_n=B+e_1\) gives the comparison of forms.
 The difference between the individual and collective translation forms is \(\sum_{B,k}[g(C_k)-g(B)]\Delta f(C_k)\).
 The triangular partial-sum matrix has \(\ell^2\) operator norm \(\leq n\) by its row and column sums.
 Cauchy and the edge bijection give \(Cn\sqrt{E_0(g)}\sqrt{E_0(f)}\).
-The reference fiber gap in the vertical direction uses the same path with coordinates interchanged, not a vertical bias.
+Interchanging the coordinate axes gives the vertical reference fiber gap.
 
 Homogeneous bulk raising and lowering cost \(C\sqrt{n(\log(n+2)+\log(2/|K|))}\) in true reference energy via pair trace/fiber.
 Preserving bulk minus the signed collective translations is degree-preserving, translation-invariant \(O(n)\) sector by ordered telescoping on both axes.
@@ -145,20 +158,38 @@ The vertical mean tag vacancy also contributes \((1-\rho)v_yR_P/2\), where
 \end{equation}
 We will bound this degree-preserving term separately, including its low-momentum matrix elements.
 Anchor creations have \(U_j^{\pm1}-I\) acting on the parent, and their adjoints, at the two endpoints of the corresponding connector.
-For each connector \(a\to b\), with \(\xi\) the standardized Bernoulli variable \(\chi=\rho(1-\rho)\), and \(\beta=(1-2\rho)/\sqrt\chi\), its skew is \(v_j\sqrt\chi M_{\xi_a-\xi_b}\sigma/2\).
+For a fixed pin \(z\), creation and annihilation on coefficients are the mutually adjoint maps
+\[
+ (a_z^*f)(B)=\mathbf1_{\{z\in B\}}f(B\setminus\{z\}),\qquad
+ (C_zh)(A)=\mathbf1_{\{z\notin A\}}h(A\cup\{z\}),
+\]
+and \(P_z=a_z^*C_z\) projects on clouds containing \(z\). Put \(\beta=(1-2\rho)/\sqrt\chi\). The identity \(\xi_z^2=1+\beta\xi_z\) gives \(M_{\xi_z}=a_z^*+C_z+\beta P_z\). For a reference connector \(a\to b\) in direction \(j\), the bond skew is \(v_j\sqrt\chi M_{\xi_a-\xi_b}\sigma_{a,b}/2\), using the sign convention in \eqref{eq:tagskew}.
 On cylinder products with neither pin the multiplier creates \(a\) minus \(b\); with \(a\) only it gives \(\xi_a\xi_b-1-\beta\xi_b\), with \(b\) only \(1+\beta\xi_a-\xi_a\xi_b\), and with both \(\xi_b-\xi_a\).
 Covariance \(U^{-1}a_b^*=a_a^*U^{-1}\) cancels the zero-derivative anchor pieces exactly.
-Surviving raising is
+In the raising block the centered tag shift contributes
+\(-v_j\sqrt\chi(a_b^*U-a_a^*U^{-1})/2\), by the creation covariance. The removed connector contributes
+\[
+ -\frac{v_j\sqrt\chi}{2}
+   \big[(a_a^*-a_b^*)+2(a_b^*P_a-a_a^*P_b)\big].
+\]
+Indeed for a cloud containing neither pin the connector creates \(a\) minus \(b\); on \(a\)-only it creates \(b\) with the opposite sign to \(a_a^*-a_b^*\), and on \(b\)-only it creates \(a\) with the opposite sign. The sum is therefore
 \begin{equation}\label{eq:raise}
--\frac{v_j\sqrt\chi}{2}\big[a_b^*(U-I)-a_a^*(U^{-1}-I)\big]
+ -\frac{v_j\sqrt\chi}{2}
+       \big[a_b^*(U-I)-a_a^*(U^{-1}-I)\big]
+ -v_j\sqrt\chi(a_b^*P_a-a_a^*P_b).
 \end{equation}
-plus double-pin cut.
+The last term is the double-pin cut: at a child \(B=A\cup\{a,b\}\), \(A\cap\{a,b\}=\varnothing\), its coefficient is a constant times \(f(A\cup\{a\})-f(A\cup\{b\})\), while at each other child it vanishes. It is thus a fixed transposition gradient on the parent paired with a two-pin restriction on the child.
 Mean-centered preserving is \(-v_j(1-2\rho)[C_b^*(U_{\mathrm{parent}}-I)C_a-\mathrm{h.c.}]/2\), from \(P_bU=C_b^*U_{\mathrm{parent}}C_a\) and the removed connector.
 Replace \(U-I\) by ordinary \(T_j-I\) plus \(T_j(P-I)\) (horizontal \(P=I\)).
-In ordinary raising replace each \(a_z^*\) by \(a_{\mathrm{common}}^*+(a_z^*-a_{\mathrm{common}}^*)\).
-Sum the common piece before estimates: the exact multiplier is proportional to \(d(K)\), not \(|K|\) or either individual axis.
+Fix a common pin \(z_*\) and write \(a_z^*=a_{z_*}^*+(a_z^*-a_{z_*}^*)\) in the ordinary translation part of \eqref{eq:raise}. The common part of the sum over the two axes is
+\[
+ -\frac{\sqrt\chi}{2}a_{z_*}^*
+              \sum_{j=1}^2v_j(T_j-T_j^{-1})
+ =-\frac{i\sqrt\chi}{\rho}\,a_{z_*}^*d(K_{\mathrm{parent}})
+\]
+in the Fourier sign convention of \eqref{eq:multiplier}. Thus its numerator is the full drift multiplier, even on momenta where the axis contributions cancel. The differences of the creation operators retain the individual translation derivatives.
 In differences, local \(C_z-C_{\mathrm{common}}\) is a fixed bounded path gradient when the parent avoids both, and two-pin masked otherwise.
-Angular \(d=0\) modes cancel in the common piece, not in differences, which are treated by true low-shift energy below.
+The common term vanishes at \(d(K)=0\); the remaining pin differences will be paired with the low-shift energy estimates below.
 For ordinary preserving use half shift on each pinned slice; each direction satisfies \(|\sin(K_{\mathrm{parent},j}/2)|\leq C|K_{\mathrm{parent}}|\).
 
 
@@ -271,14 +302,14 @@ Other orientations cost at most a factor two globally depending on edge-count co
 Standard unweighted energy on pair and single-particle product nearest graphs agrees up to universal factors.
 
 \section{True-to-free fixed-degree trace}
-Zero extension \(\Xi\) into symmetric free tuples gives \(E_{\mathrm{free}}=E_{\mathrm{true}}+\text{collision trace}\).
+For each degree \(n\), define \(\Xi_nu\) on ordered \(n\)-tuples to be \(u(\{x_1,\ldots,x_n\})/\sqrt{n!}\) when all coordinates are distinct, and zero otherwise. This is an isometric symmetric-tuple embedding. Let \(\theta(q)=2\sum_{j=1}^2(1-\cos q_j)\) and \(E_{\mathrm{free}}(q_1,\ldots,q_n)=\sum_{i=1}^n\theta(q_i)\) be the Fourier symbol of the free tuple exchange Laplacian. If \(p=(p_1,\ldots,p_{n-1})\), set \(K_p=\sum_i p_i\) modulo \(2\pi\) and \(E_p=\sum_i\theta(p_i)\). Likewise \(K=K_p+q\) includes the newcomer momentum \(q\). The reference distinct-cloud energy of \(u\) and the free energy of \(\Xi_nu\) differ by the edges entering the collision diagonal.
 On the full-vector \(K\) fibers, the true pair collision log estimate gives
 \begin{equation}\label{eq:true-free}
 \int\frac{E_{\mathrm{free}}(p,q)|\widehat H|^2}{\ell_n(K_p+q)}
-\leq CnE_{\mathrm{true}}(u),\qquad
+\leq CnE_n(u),\qquad
 \ell_n(K)=\log(2+n/|K|),\quad H=\Xi_nu.
 \end{equation}
-Here \(E_{\mathrm{true}}(K)\) denotes the translation-invariant reference exchange energy on distinct clouds, at fixed degree and full momentum, rather than the vacancy-restricted collective tagged energy. We record the degree dependence explicitly. Choose one representative of every finite-cloud translation orbit, with the usual counting norm on the fiber, and extend a fiber coefficient \(f\) covariantly by \(f(B+x)=e^{iK\cdot x}f(B)\) (the opposite Fourier convention gives the same estimates). For \(v\ne0\), define
+Here \(E_n(f;K)\) denotes the translation-invariant reference exchange energy on distinct clouds in the fixed-degree, full-momentum fiber. We record the degree dependence explicitly. Choose one representative of every finite-cloud translation orbit, with the usual counting norm on the fiber, and extend a fiber coefficient \(f\) covariantly by \(f(B+x)=e^{iK\cdot x}f(B)\) (the opposite Fourier convention gives the same estimates). For \(v\ne0\), define
 \[
 r(v)^2=\sum_{\substack{|B|=n\\\{0,v\}\subset B}} |f(B)|^2 .
 \]
@@ -288,16 +319,16 @@ For \(n=1\) the collision term is absent. For \(n\ge2\), an ordered choice of tw
 \]
 If \(v,v'\ne0\) are nearest neighbors, the swap \(\sigma_{v,v'}\) bijects the two sets in the sums defining \(r(v)\) and \(r(v')\). Thus the squared difference of their norms is bounded by the sum of \(|f(\sigma_{v,v'}B)-f(B)|^2\) over \(B\) containing \(0,v\). This comparison uses the covariantly extended coefficients, including the phase when the representative changes; no replacement of the fiber gradient by an unphased gradient has been made. Terms with both swapped sites occupied vanish. Summing the nonzero terms, each actual oriented exchange on an orbit of clouds has at most \(n-1\) choices for the stationary spectator translated to 0. Therefore, with a fixed convention for counting edges,
 \[
-  E_{\mathbb Z^2\setminus\{0\}}(r)\le C(n-1)E_{\mathrm{true}}(K).
+  E_{\mathbb Z^2\setminus\{0\}}(r)\le C(n-1)E_n(f;K).
 \]
-Fill \(r(0)\) with the mean of its four nearest-neighbor values. Jensen's inequality and paths around the origin of bounded length connect these neighbors without hitting it; the added gradient energy is controlled by the punctured energy, and the \(\ell^2\) norm squared is at most doubled. For \(K\ne0\), use \(\lambda_0=|K|^2/n^2\). The two-axis translation-path estimate gives \(\|f(K)\|^2\le Cn|K|^{-2}E_{\mathrm{true}}(K)\). Fourier Cauchy--Schwarz for this filled scalar function gives for each \(|e|_1=1\)
+Fill \(r(0)\) with the mean of its four nearest-neighbor values. Jensen's inequality and paths around the origin of bounded length connect these neighbors without hitting it; the added gradient energy is controlled by the punctured energy, and the \(\ell^2\) norm squared is at most doubled. For \(K\ne0\), use \(\lambda_0=|K|^2/n^2\). The two-axis translation-path estimate gives \(\|f(K)\|^2\le Cn|K|^{-2}E_n(f;K)\). Fourier Cauchy--Schwarz for this filled scalar function gives for each \(|e|_1=1\)
 \[
  \begin{split}
  |r(e)|^2
  &\le C\left(\int_{\mathbb T^2}
                \frac{\dd q}{\lambda_0+\theta(q)}\right)
        \left(E_{\mathbb Z^2}(r)+\lambda_0\|r\|^2\right)\\
- &\le Cn\log(2+n/|K|)E_{\mathrm{true}}(K).
+ &\le Cn\log(2+n/|K|)E_n(f;K).
  \end{split}
 \]
 Indeed the two-dimensional integral is at most \(C\log(2+1/\sqrt{\lambda_0})\). All constants here are independent of \(n,K\); the single fiber \(K=0\) has Haar measure zero. A zero-extended symmetric free tuple contributes an extra energy only when one nearest move coalesces two coordinates: modulo orbit translations the number of these oriented events at a cloud is the number of ordered adjacent pairs in it, whose weighted count is exactly \(\sum_{|e|_1=1}|r(e)|^2\). The factorial-normalized tuple convention cancels the number of orderings and gives the same unordered energy, up to fixed edge convention constants. This proves the collision bound and hence \eqref{eq:true-free} after division by \(\ell_n(K)\). The extension commutes with full translations.
@@ -313,14 +344,14 @@ The swap comparison just used gives \(E_{\mathbb Z^2}(s)\le C E_n(h)\) (a nonzer
 \]
 The marginal is applied to the high-band input before taking its trace. At \(\delta=C e^{-c(n+1)^\gamma}\) the one-pin norm costs \(O(n^{\gamma/2})\), as needed below.
  
-The homogeneous bulk raising form on adjacent degrees has a uniform degree estimate. Up to the fixed rate/density constants, its terms have a child cloud \(B\), an ordered adjacent pair \(a,b\in B\), and the parent difference \(f(B\setminus\{b\})-f(B\setminus\{a\})\), paired with \(h(B)\). This follows by expanding the two-site exclusion generator in centered Bernoulli coordinates. Each parent difference is an actual exchange with \(a\) occupied and \(b\) vacant (or the reverse); the child is recovered as the union, so the sum of squared parent differences is bounded by a fixed multiple of the parent exchange energy. On the common total \(K\)-fiber Cauchy--Schwarz and the preceding collision count for the child give
+Let \(A_+\) denote the block of the homogeneous reference bulk skew from degree \(n\) to degree \(n+1\) (not the common-pin creation term of \eqref{eq:raise}); the opposite skew block is \(-A_+^*\). Its degree estimate is obtained from the adjacent-pair trace. Up to the fixed rate/density constants, its terms have a child cloud \(B\), an ordered adjacent pair \(a,b\in B\), and the parent difference \(f(B\setminus\{b\})-f(B\setminus\{a\})\), paired with \(h(B)\). This follows by expanding the two-site exclusion generator in centered Bernoulli coordinates. Each parent difference is an actual exchange with \(a\) occupied and \(b\) vacant (or the reverse); the child is recovered as the union, so the sum of squared parent differences is bounded by a fixed multiple of the parent exchange energy. On the common total \(K\)-fiber Cauchy--Schwarz and the preceding collision count for the child give
 \[
  |\langle h,A_+ f\rangle_K|
  \le C\sqrt{(n+1)\log(2+(n+1)/|K|)}
               E_n(f;K)^{1/2}E_{n+1}(h;K)^{1/2}.
 \]
-Lowering is the adjoint with the same bound. This argument uses the original complex covariant exchange differences and therefore applies to arbitrary drift direction. The uniform degree-derivative cutoff estimate below controls precisely this square-root loss.
-For creation or anchor Cauchy in the newcomer \(q\), use
+The lowering block is the negative adjoint, with the same bound. This argument uses the original complex covariant exchange differences and therefore applies to arbitrary drift direction. The uniform degree-derivative cutoff estimate below controls precisely this square-root loss.
+For an anchored creation pairing, weighted Cauchy--Schwarz in the newcomer momentum \(q\) uses the bound
 \[
 \int \frac{\ell_n(K_p+q)}{E_p+\theta(q)}
 \leq C\log^2(2+n/E_p)
@@ -328,14 +359,13 @@ For creation or anchor Cauchy in the newcomer \(q\), use
 uniformly in \(K_p\): torus rearrangement (or comparison with radial decreasing Euclidean majorants) reduces to \(\int_0^C r\log(2+n/r)/(E_p+r^2)\dd r\).
 The weight in this pairing is evaluated at the child momentum \(K_p+q\).
 If \(|K_{\mathrm{out}}|\leq\delta\) and \(|K_p|\geq\sqrt\delta\), then \(|q|\geq|K_p|/2\) and the disk integral is \(\leq C\delta^2\log(2+n/\delta)/|K_p|^2\).
-Combine the horizontal derivative bounded by \(C|K_p|\) and the true two-axis fiber gap for the degree-band projected norm in (B); all \(n\) losses are polynomial.
-In unrestricted raising (A), the derivative is \(|e^{iK_{p,x}}-1|\); the log depends only on full \(|K_p|\).
+For an ordinary translation term in axis \(j\), the derivative is \(|e^{\pm iK_{p,j}}-1|\le C|K_p|\), uniformly for both axes. The same upper bound holds for the combined multiplier \(|d(K_p)|\le C|K_p|\). These bounds, together with the reference two-axis fiber gap, give the separated-band estimate (B) with polynomial degree factors. In (A) we retain the exact combined multiplier \(d(K_p)=\rho\sum_jv_j\sin K_{p,j}\) from \eqref{eq:raise}; the individual axis derivative is used only for the pin-difference terms. The logarithmic weight is in the full parent momentum modulus.
 \begin{enumerate}
 \item[(A)] For combined common-pin raising, squared \(H^{-1}\) norm is bounded by
 \[
 \operatorname{poly}(n)\int |d(K)|^2\log^2(2+n/|K|)\|u_n(K)\|^2\dd K.
 \]
-Obtain the exact numerator by summing the two axis contributions before taking norms. Pin differences use the local gradient plus two-pin mask estimate below, not this formula.
+The numerator is that of the common creation summand calculated above. The pin-difference terms instead use the local gradient and the two-pin estimates.
 \item[(B)] Output-low/input-\(|K|\geq\sqrt\delta\) \(H^1\to H^{-1}\) norm \(\leq\operatorname{poly}(n)\delta^\beta\), for some absolute \(\beta>0\) (moderate \(\delta\) is trivial).
 \item[(C)] On both high bands \(|K|\geq\delta_n=C e^{-c(n+1)^\gamma}\), exact ordinary-shift anchor pairing is bounded by
 \[
@@ -347,36 +377,42 @@ Conveyor raising instead uses true fixed-pin-plus-row trace, and costs \(O(n)\) 
 
 \section{True weighted trace and local lower block}
 \subsection{Same-degree anchored half-shift on both legs}\label{sec:halfshift}
-For \(u=P_{|K_{\mathrm{child}}|\leq\delta}u\), pin \(a\) at newcomer \(q\) and Fourier-transform the parent:
+For either axis \(j\in\{1,2\}\) and a child coefficient \(u=P_{|K_{\mathrm{child}}|\leq\delta}u\), pin \(a\) at newcomer \(q\) and Fourier-transform the parent:
 \[
 G_a(p)=\int e^{iq\cdot a}\widehat H(p,q)\dd q .
 \]
 The exact true \(C_a=\sqrt n\,G_a\) in the normalized symmetric-tuple convention; zero extension makes it zero on duplicate parent tuples and parents containing \(a\).
 Translation is applied to this zero-extended parent slice.
-The square of the half-shift norm is the integral of \(|\sin(K_{p,x}/2)|\,|G_a(p)|^2\).
+The square of the half-shift norm is the integral of \(|\sin(K_{p,j}/2)|\,|G_a(p)|^2\).
 By weighted Cauchy as above its scalar multiplier is
 \[
-|\sin(K_{p,x}/2)|\int_{|K_p+q|\leq\delta}\frac{\ell_n(K_p+q)}{E_p+\theta(q)}\dd q.
+|\sin(K_{p,j}/2)|\int_{|K_p+q|\leq\delta}\frac{\ell_n(K_p+q)}{E_p+\theta(q)}\dd q.
 \]
 For \(|K_p|\leq2\delta\), use unrestricted log squared and \(E_p\geq c|K_p|^2/n\), giving \(C\delta\log^2(2+n/\delta^2)\).
 For \(|K_p|>2\delta\), the disk estimate yields \(C\delta^2\log(2+n/\delta)/|K_p|\leq C\delta\log(2+n/\delta)\). Hence
 \begin{equation}
-\big\||\sin(K_{\mathrm{parent},x}/2)|^{1/2}C_aP_{\mathrm{low}}u\big\|^2
-\leq Cn^2\delta\log^2(2+n/\delta^2)E_{\mathrm{true}}(u);
+\big\||\sin(K_{\mathrm{parent},j}/2)|^{1/2}C_aP_{\mathrm{low}}u\big\|^2
+\leq Cn^2\delta\log^2(2+n/\delta^2)E_n(u);
 \end{equation}
 use the unrestricted multiplier \(\sup |K_p|\log^2(2+n/|K_p|^2)\leq C\log^2(2+n)\) for the other leg.
 This applies equally to \(a\) and \(b\).
-Pair \(C_b^*(T-I)C_a\) via polar factorization on the parent Fourier space, whose modulus is the horizontal half-shift on both legs, so one low child leg supplies a positive \(\delta\) power.
-The parent translation \(T\) preserves distinct tuples and hence acts directly on the two anchored slices.
+Pair \(C_b^*(T_j-I)C_a\) via polar factorization on the parent Fourier space, whose modulus is the axis-\(j\) half-shift on both legs, so one low child leg supplies a positive \(\delta\) power.
+Parent translation preserves distinct tuples and acts directly on the anchored slices.
 The high-high same-degree cutoff commutes because it is constant in \(K\) for both children.
 
-For the four-dimensional pair trace, pin \(q_1,q_2\) by integration and retain \(p\).
-The Cauchy first factor integrates the child weight divided by \(E_n\).
-Slice by \(s=(K_p+q_1+q_2)_x\bmod2\pi\); integrate \(q_{1x},q_{1y},q_{2y}\), with \(q_{2x}\) determined.
-The denominator is \(\geq c(q_{1x}^2+q_{1y}^2+q_{2y}^2)\) in torus representatives.
-This three-dimensional integral is uniformly finite in \(s,p\).
-\(\ell_n(K_{\mathrm{total}})\leq C\log(2+n/|s|)\); restricting \(|s|\leq\delta\) costs \(C\delta\log(2+n/\delta)\); with no restriction the bound is \(C\log(2+n)\).
-Multiply by at most \(n(n-1)\) from factorial normalization and weighted extension \(Cn\).
+For two distinct fixed pins \(a,b\), removing both gives the exact coefficient slice \(C_aC_bh\). In the normalized free-tuple representation this slice equals \(\sqrt{n(n-1)}\int e^{i(q_1\cdot a+q_2\cdot b)}\widehat H(p,q_1,q_2)\,dq_1dq_2\), with \(p\) the remaining momenta and \(H=\Xi_nh\); the zero extension ensures all forbidden parent configurations give zero. For \(n\ge2\) and \(|K_{\mathrm{total}}|\le\delta\), weighted Cauchy--Schwarz bounds the squared norm by \(n(n-1)\) times
+\[
+ \sup_{p}\int_{\{|K_p+q_1+q_2|\le\delta\}}
+   \frac{\ell_n(K_p+q_1+q_2)}{E_{\mathrm{free}}(p,q_1,q_2)}
+       \,dq_1dq_2
+\]
+times \(\int E_{\mathrm{free}}|\widehat H|^2/\ell_n\). Here \(E_{\mathrm{free}}\) is the free symbol, and the last integral is bounded by \(CnE_n(h)\) from \eqref{eq:true-free}. Slice the first integral by \(s=(K_p+q_1+q_2)_x\bmod 2\pi\), integrating \(q_{1x},q_{1y},q_{2y}\) with \(q_{2x}\) determined. The denominator is bounded below by \(c(q_{1x}^2+q_{1y}^2+q_{2y}^2)\) in torus representatives. The reciprocal is integrable in these three variables, uniformly in \(s,p\). Since \(\ell_n(K_{\mathrm{total}})\le C\log(2+n/|s|)\),
+\[
+ \|C_a C_b P_{\{|K|\le\delta\}}h\|^2
+ \le C n^2(n-1)\delta\log(2+n/\delta) E_n(h)
+ \qquad (0<\delta\le1).
+\]
+With no momentum restriction the same proof replaces \(\delta\log(2+n/\delta)\) by \(C\log(2+n)\). The restriction is on the child momentum; no momentum preservation is asserted for a pinned slice. There is no two-pin slice in degree one.
 Reference exchange energy \(E_0(C_zu)\) on parent bonds avoiding \(z\) lifts injectively to child bonds; bonds encountering a forbidden parent yield two fixed child anchors \(z,y\) for finitely many \(y\).
 \(C_{z'}-C_z\) on parents avoiding both is a finite-path exchange gradient; masks retain one fixed parent anchor with two fixed child anchors, so the pair trace bound and low-parent \(L^2\) orbital projection \(\sqrt{n\,\operatorname{area}(\text{low band})}\) give polynomial \(n\) times a power of \(\delta\).
 Zero extension is already zero on all forbidden tuple collisions.
@@ -430,9 +466,14 @@ F_R=\chi_1\!\left(\frac{\log(1+n/b_n)}{R}\right)\chi_2\!\left(\frac{\log(1+b_n)}
 \end{equation}
 with \(1/2<\gamma<1\) and smooth fixed plateaus near zero and compact upper supports. The displayed multiplier is on nonzero chaos degrees \(n\geq1\); extend it to full \(L^2\) by \(F_R1=1\) on the degree-zero constant subspace. This convention is needed when applying \(F_R\) to a vacancy-weighted shift, which need not be centered.
 For finite degree and \(K\)-gap, \(\chi_2\) bounds \(b_n\) by \(\exp(CR)\), \(\chi_1\) bounds \(n/b_n\) by \(\exp(CR)\); \(F_R\to1\).
-Degree derivative across adjacent \(n\) is bounded \(C/[R(n+1)]\) everywhere, since \(|\partial_nb_n|\leq Cb_n/(n+1)\).
-High-high plateau degree losses \(O(n)\) now give \(O(1/R)\); same degree has no commutator.
-For bulk scale \(\sqrt{n(\log n+\log(C/|K|))}\leq C\sqrt{nb_n}\), use sharper \(\chi_1\) derivative \(C/[R(n+b_n)]\) and \(\chi_2\) derivative zero unless \(n^\gamma\) dominates, yielding \(O(1/R)\) uniformly.
+The cutoff functions \(\chi_1,\chi_2\) take values in \([0,1]\), equal one near zero, and vanish above a fixed finite argument. Extend the degree variable continuously to \(n\ge1\). Away from the junction of the two branches of \(b_n\),
+\[
+ |\partial_n b_n|\le Cb_n/(n+1),\qquad
+ \left|\partial_n\log(1+n/b_n)\right|
+   =\frac{|b_n-n\partial_nb_n|}{b_n(n+b_n)}
+   \le\frac C{n+b_n}.
+\]
+The derivative of \(\log(1+b_n)\) is zero on the momentum branch and bounded by \(C/(n+1)\) on the power branch. These are almost-everywhere bounds for a locally Lipschitz function of the degree; integrate over adjacent degrees, using comparability of \(b_n,b_{n+1}\). Thus the adjacent-degree cutoff difference is bounded by \(C/[R(n+1)]\); the separate first-factor difference is bounded by \(C/[R(n+b_n)]\). On two high legs the scalar same-degree difference is zero and adjacent \(O(n)\) sector losses give \(O(1/R)\). For the homogeneous bulk common-fiber loss \(C\sqrt{nb_n}\), the first-factor difference is controlled by \(\sqrt{nb_n}/(n+b_n)\le1/2\); the second-factor derivative is supported on \(b_n=(n+1)^\gamma\), where \(\sqrt{nb_n}/(n+1)\le C\). This gives the uniform \(O(1/R)\) estimate.
 We now estimate the commutators with the degree and momentum cutoffs. Choose the degree-\(n\) low disk to contain the whole nonconstant-in-\(K\) part of \(F_{R,n}\), of radius \(\delta_n=C e^{-c(n+1)^\gamma}\) (enlarging it to the full torus for the finitely many small degrees if necessary). Adjacent degrees have radii comparable up to constants independent of \(n\). On both high legs the multiplier is the scalar in its respective degree; its difference is \(O(1/[R(n+1)])\) for adjacent degrees. For bulk raising/lowering at exactly the same \(K\) on adjacent degrees use instead the sharper derivative estimate above together with the common-fiber bound \(C\sqrt{(n+1)\log(2+(n+1)/|K|)}\le C\sqrt{(n+1)b_n(K)}\). Thus no variable-fiber cutoff is introduced for homogeneous bulk. Degree-preserving homogeneous parts commute exactly with \(F_R\). On both high legs ordinary anchored raising is bounded in the pair by the shift-cost \(\sqrt{n+1}\) and the high one-pin cost \(O((n+1)^{\gamma/2})\) proved above; conveyor and cut parts have \(O(n+1)\) bound. These factors are absorbed by the adjacent-degree difference. Same-degree high-high anchored pieces commute with the plateau scalar.
 
 For the common-pin creation/annihilation term, for all sufficiently large \(n\) we have \(\delta_n\le\sqrt{\delta_{n+1}}\) and \(\delta_{n+1}\le1/4\); the finitely many other degrees are bounded by (A) and \eqref{eq:ballistic} on the whole torus since \(x^{1-\alpha}\ell_n^2\) is bounded there. If the parent has \(|K|\le\sqrt{\delta_{n+1}}\), its exact drift numerator allows \eqref{eq:ballistic} with that radius: the factor \(x^{1-\alpha}\ell_n^2\) is bounded by a polynomial in \(n+1\) times a positive power of \(\delta_{n+1}\) on this disk. Tested against the other leg, the squared \(-1\) bound in (A) therefore uses only the product of the fixed reference energy and \(\Psi D\) graph norms, with a summable exponentially small degree prefactor after any polynomial loss. If instead the parent is outside the square-root disk and the child is low, use (B). In the bound underlying (B), the child weight integral is \(O(\delta_{n+1}^2\log(2+(n+1)/\delta_{n+1})/|K|^2)\); multiplying by the squared parent derivative and using the parent fiber gap on this band costs at most another factor \(C(n+1)/\delta_{n+1}\). The remaining positive power is sufficient for each fixed-degree estimate and for summing the energy tails.
@@ -448,8 +489,8 @@ To make the cancellation precise, for one skew block \(A_{m,n}\) with adjoint op
 \]
 For a same-degree block this is understood by antisymmetrizing with the adjoint. Insert the high/low decomposition on each side. On high-to-high both cutoffs are scalar; the two scalar factors differ by at most \(C/[R(n+1)]\) on adjacent degrees and coincide on the same degree. On low legs, first use reference and weighted graph bounds on each term separately, then strong convergence in the corresponding fixed-degree norms. This form of the cancellation does not require the cutoffs to commute with a nonhomogeneous block.
 
-Consequently every low-leg term, except the uniform fixed-gradient/true-low-shift pairing, is bounded by a fixed polynomial in \(n+1\) times a positive power of \(\delta_n\) or its square root times the relevant adjacent-degree energy/graph norms. The exceptional pairing is bounded by Cauchy in the square-summable low-\(V\) and local-gradient sequences. The factors \(F_R\) preserve these reference energy bounds; for the true low-\(V\) pairing the required convergence follows by the true energy convergence proved below, applied to \(F_Ru-u\) in the low-shift bound. The proof of symmetric convergence below uses only the low-shift estimate and thus precedes the skew limit. At each fixed degree the multipliers tend to one strongly on the finite relevant weighted Fourier norms, by dominated convergence; the low-disk common-pin bound controls any apparent logarithmic singularity even there. First truncate the degree sums and, if needed, the momentum away from zero to justify the form identities, then use these summable bounds on the tails. This proves convergence of the low-leg commutator form for a fixed \(u\) with finite true energy and weighted transport norm.
-For the symmetric \emph{environment exchange} part no nontranslation-invariant multiplier bound is needed in this fixed-input limit. The squeezed nearest-bond graph has a degree-independent upper energy comparison to \(Q_0\), by bounded-length swap paths with uniformly bounded congestion on the underlying graph. Since \(F_R\) commutes with the reference exchange energy \(Q_0\), is uniformly bounded and converges pointwise to one in \((n,K)\), spectral dominated convergence gives \(\|(F_R-I)u\|_{1,\mathrm{ref}}\to0\) for fixed \(u\) in the reference energy space. The upper comparison gives the same convergence for the actual symmetric environment exchange term. The vacancy-weighted collective shift is handled by the following estimates.
+Consequently every low-leg term, except the uniform fixed-gradient/true-low-shift pairing, is bounded by a fixed polynomial in \(n+1\) times a positive power of \(\delta_n\) or its square root times the relevant adjacent-degree energy/graph norms. The exceptional pairing is bounded by Cauchy in the square-summable low-\(V\) and local-gradient sequences. The factors \(F_R\) preserve these reference energy bounds; for the true low-\(V\) pairing the required convergence follows by the true energy convergence proved below, applied to \(F_Ru-u\) in the low-shift bound. The proof of symmetric convergence below uses only the low-shift estimate and thus precedes the skew limit. At each fixed degree the multipliers tend to one strongly on the finite relevant weighted Fourier norms, by dominated convergence; the low-disk common-pin bound controls any apparent logarithmic singularity even there. The form identities hold first on finite degree and gapped momentum truncations; the summable bounds permit their extension to the tails. This proves convergence of the low-leg commutator form for a fixed \(u\) with finite true energy and weighted transport norm.
+For the symmetric \emph{environment exchange} part, reference-energy convergence gives the needed fixed-input limit. The squeezed nearest-bond graph has a degree-independent upper energy comparison to \(Q_0\), by bounded-length swap paths with uniformly bounded congestion on the underlying graph. Since \(F_R\) commutes with the reference exchange energy \(Q_0\), is uniformly bounded and converges pointwise to one in \((n,K)\), spectral dominated convergence gives \(\|(F_R-I)u\|_{1,\mathrm{ref}}\to0\) for fixed \(u\) in the reference energy space. The upper comparison gives the same convergence for the actual symmetric environment exchange term. The vacancy-weighted collective shift is handled by the following estimates.
 
 \subsection{True vertical permutation geometry}
 Write \(U_y=T_yP\) with \(P\) a conveyor permutation supported on a bounded number of horizontal rows (for \(\pm e_2\), two half-rows and a finite connector); this follows by writing the squeeze of \(y=0\) before and after vertical shift: outside source and destination rows it cancels.
@@ -459,8 +500,12 @@ A marked bond gradient orbit under \(T_y\) intersects a finite set of affected r
 Thus \(\|(P-I)P_{\mathrm{low}}u_n\|\leq C\sqrt{n\delta}\|u_n\|_1\).
 For output low too, \(P-I\) is supported on configurations with a particle on affected rows; each vertical translation orbit of an \(n\)-set has \(\leq Cn\) such positions, hence
 \(\|P_{\mathrm{low}}\mathbf1_{\mathrm{rowhit}}\|_{2\to2}\leq C\sqrt{n\delta}\), and \(\|P_{\mathrm{low}}(P-I)u_n\|\leq Cn\sqrt\delta\|u_n\|_1\).
-All cutoffs are constant on the high band within degree, so \([P,F_n]\) splits into terms with low leg and gains powers; \([U,F]=T_y[P,F]\) since \(T_y\) commutes with full-vector cutoff.
-At fixed \(n\) each \(F_R\) tends strongly to one. Every difference from its high-band scalar is confined to \(|K|\leq\delta_n\) by definition of \(b_n\). The resulting commutators are dominated across degrees by \(Cn\sqrt{\delta_n}\).
+Write \(F_{R,n}=c_{R,n}+H_{R,n}\), where \(c_{R,n}\) is the scalar value on the high plateau and \(H_{R,n}\) is supported in the low disk, with \(\|H_{R,n}\|\le2\). If the disk covers the whole torus, take \(c_{R,n}\) to be the value obtained on the degree branch of \(b_n\); these finitely many degrees cause no change of bound. Then
+\[
+ [P,F_{R,n}]=(P-I)H_{R,n}-H_{R,n}(P-I),
+ \qquad [U,F_R]=T_y[P,F_R].
+\]
+The first term is controlled by the low-input bound \(C\sqrt{n\delta_n}\), the second by the low-output bound \(Cn\sqrt{\delta_n}\), in each case times \(E_n(u_n)^{1/2}\). Thus the squared norms are summable over \(n\) for a fixed reference-energy input. At each fixed degree \(F_{R,n}\to I\) strongly in reference energy and \(c_{R,n}\to1\), hence \((P-I)H_{R,n}u_n\to0\) by the energy-to-\(L^2\) shift bound. The second term tends to zero by strong \(L^2\) convergence of \(H_{R,n}\) applied to \((P-I)u_n\). Dominated convergence over degrees yields the desired shift commutator convergence.
 \subsection{Low-frequency unconditional shift under true vacancy energy}
 Let \(P_{\ell,n}=\mathbf1_{\{|K|\leq\delta_n\}}\), \(\delta_n=C e^{-c(n+1)^\gamma}\), and \(V_n=(U-I)u_n\).
 We claim \(\sum_n\|P_{\ell,n}V_n\|^2\leq C\|u\|_{1,\mathrm{true}}^2\), and the same separately for projecting each adjacent-degree piece \(P_{\ell,n}M_wV_m\), \(m=n,n\pm1\).
@@ -485,20 +530,28 @@ C_zV=(U_{\mathrm{parent}}-I)C_{z'}u+(C_{z'}-C_z)u .
 \]
 The first term splits \(T_y-I\) on the anchored slice and \(T_y(P-I)\) there.
 Output parent low for ordinary \(T_y-I\) gains \(\delta_n\operatorname{poly}(\log,n)\) by pinned-coordinate trace (free \(q\) integral log squared from zero-extension weighted energy, multiplied by \(|K_{\mathrm{parent},y}|\leq\delta_n\); handle masks as below).
-For the conveyor piece use low-output \(\sqrt{\delta_n}\) and \(E_n(C_{z'}u)\leq C(n+1)E_{n+1}(u)\). To see the latter, an exchange in a parent avoiding the pin \(z'\), and with both endpoints different from \(z'\), lifts injectively to the corresponding child exchange. At the finitely many bonds incident to \(z'\), one slice is zero on the forbidden parent and the occupied child on the other slice has both the pin and its neighboring endpoint. The two-fixed-pin estimate \eqref{eq:twopin} bounds the total remaining energy by \(C(n+1)E_{n+1}(u)\). This argument uses the full exchange energy on the parent, not its free-tuple zero-extension energy. The row-hit bound for the conveyor on that parent then gives \(C(n+1)^{3/2}\sqrt{\delta_n}E_{n+1}(u)^{1/2}\) in the low output.
+For the conveyor term, its low-output estimate contributes \(\sqrt{\delta_n}\), and \(E_n(C_{z'}u)\leq C(n+1)E_{n+1}(u)\). To see the latter, an exchange in a parent avoiding the pin \(z'\), and with both endpoints different from \(z'\), lifts injectively to the corresponding child exchange. At the finitely many bonds incident to \(z'\), one slice is zero on the forbidden parent and the occupied child on the other slice has both the pin and its neighboring endpoint. The two-fixed-pin estimate \eqref{eq:twopin} bounds the total remaining energy by \(C(n+1)E_{n+1}(u)\). This argument uses the full exchange energy on the parent, not its free-tuple zero-extension energy. The row-hit bound for the conveyor on that parent then gives \(C(n+1)^{3/2}\sqrt{\delta_n}E_{n+1}(u)^{1/2}\) in the low output.
  
 For the second term \(C_{z'}-C_z\), if the parent avoids both sites, the two corresponding child clouds differ by a transposition of those fixed sites. Express it by a fixed bounded string of nearest swaps (allowing exchanges with both sites occupied, which contribute zero). Cauchy and the bijective swaps along this fixed path control the coefficient norm by \(C E(u)^{1/2}\), independently of \(n\). If the parent contains exactly one pin, the only nonzero child contains both sites; then \eqref{eq:twopin} bounds the coefficient norm by \(C\sqrt{n+1}E(u)^{1/2}\). The parent is supported on configurations hitting one fixed pin, so the translation-orbit estimate above gains at most \(C\sqrt n\,\delta_n\) on low parent output. If both sites coincide, the difference is zero. Thus the unmasked difference has a uniform energy bound, and every larger degree factor in the masked term is accompanied by a positive power of \(\delta_n\).
 Horizontal \(U=T_x\) is simpler (no conveyor), with the same estimates.
-Thus the low-output \(M_wV_m\) square-sum bound, and subtracting diagonal identity obtains the low \(V\) bound.
-For a fixed input the \(n\)-independent local exchange energy bound suffices to control the degree sum. In degree zero set \(P_{\ell,0}=I\) and \(V_0=0\). A degree-one lowering output is a constant and is included in the same fixed-pin difference bound. In particular \(M_w(U-I)u\) need not be centered; its degree-zero component is retained throughout, with the convention \(F_R1=1\) above. 
+These estimates bound the separate low-output blocks of \(M_wV\). Taking the low projection of its degree-diagonal identity term and subtracting the three centered blocks gives the claimed square-summability of the low part of \(V\).
+The uniform local-exchange energy bound controls the remaining degree sum. In degree zero set \(P_{\ell,0}=I\) and \(V_0=0\). A degree-one lowering output is a constant and is included in the same fixed-pin difference bound. In particular \(M_w(U-I)u\) need not be centered; its degree-zero component is retained throughout, with the convention \(F_R1=1\) above. 
 
 \subsection{Symmetry at fixed input and the skew energy identity}
 For fixed \(u\) in completed true \(H^1\) with \(\Psi D\) bound, each individual \(V_n\) belongs to \(L^2\) via degree path comparison but total \(V\) need not.
 Split \(V_L=P_\ell V\), square-summable by the previous estimate.
 For \([M_w,F]V\), the commutator on the fixed low input \(V_L\) tends to zero by strong \(F\to1\) and bounded \(M_w\) on \(\ell^2\), including the constant output.
-For high-to-high, the \(K\)-plateau is scalar per degree, same-degree commutes and adjacent \(n\) variation is \(O(1/[R(n+1)])\) on active degrees; \(\|V_n\|\leq\sqrt n E_n^{1/2}\), dominated by energy.
-For high-to-low use separately square-summable \(P_{\ell,n}M_wP_{\mathrm{high},m}V_m\) for adjacent \(m\) (previous bound minus the low-input \(L^2\) piece); \(F\) on high is scalar \(c_m\) while low \(F_n\) is bounded.
-For fixed \(n\), both tend to one strongly; dominated over \(n\) by established \(\ell^2\).
+For high input write \(V_m^{\rm h}=P_{{\rm high},m}V_m\), with \(P_{{\rm high},m}=I-P_{\ell,m}\), and denote the degree-\((n,m)\) block of \(M_w\) by \(M_{nm}\). Only \(m=n,n\pm1\) occur. On the high-output part the commutator is
+\[
+ P_{{\rm high},n}[M_w,F_R]_{nm}V_m^{\rm h}
+    =(c_{R,m}-c_{R,n})P_{{\rm high},n}M_{nm}V_m^{\rm h}.
+\]
+For \(m=n\) it vanishes; otherwise the adjacent-degree difference is at most \(C/[R(n+1)]\). Since \(M_{nm}\) is bounded and \(\|V_m\|\le C\sqrt m E_m(u_m)^{1/2}\), summing squared norms (there are at most three input degrees per output) bounds the high-to-high commutator by \(C R^{-2}E_0(u)\) in squared norm. On low output its degree-\((n,m)\) block is
+\[
+ P_{\ell,n}[M_w,F_R]_{nm}V_m^{\rm h}
+      =(c_{R,m}I-F_{R,n})P_{\ell,n}M_{nm}V_m^{\rm h}.
+\]
+The vectors on the right before multiplication by \(c_{R,m}I-F_{R,n}\) are separately square-summable over adjacent degrees by the previous low-output estimate, subtracting the already square-summable low-input part. At fixed degrees \(c_{R,m}\to1\) and \(F_{R,n}\to I\) strongly on \(L^2\), so dominated convergence in the degree sum proves convergence of the low-output commutator as well.
 Writing \(D_U=U-I\) in the following identity to distinguish the shift from the drift multiplier \(D\),
 \[
 M_wD_U(Fu)=FM_wD_Uu+[M_w,F]D_Uu+M_w[D_U,F]u\to M_wD_Uu\quad\text{in }L^2
@@ -506,27 +559,28 @@ M_wD_U(Fu)=FM_wD_Uu+[M_w,F]D_Uu+M_w[D_U,F]u\to M_wD_Uu\quad\text{in }L^2
 gives true tag energy convergence, also for \(F^2\).
 The symmetric environment exchange term converges by the degree-independent reference comparison established above.
 
-For the skew energy identity test \(F^2u\): diagonal bulk/\(T\) commutes. The homogeneous bulk degree-changing terms pair the two legs at exactly the same \(K\); the sharper adjacent-degree \(\chi_1\) difference \(O(1/[R(n+b_n)])\) and the \(\chi_2\) difference only on the \(n^\gamma\) branch, used with the common-fiber norm \(\sqrt{(n+1)b_n(K)}\) as above, give the \(O(1/R)\) bound for these terms. The high-high ordinary and conveyor anchor terms use the scalar plateau degree differences \(O(1/[R(n+1)])\) and their \(O(n+1)\) bounds.
+To obtain the skew energy identity we test against \(F_R^2u\). The diagonal homogeneous bulk and translation terms commute with \(F_R\). The homogeneous bulk degree-changing terms pair the two legs at exactly the same \(K\); the sharper adjacent-degree \(\chi_1\) difference \(O(1/[R(n+b_n)])\) and the \(\chi_2\) difference only on the \(n^\gamma\) branch, used with the common-fiber norm \(\sqrt{(n+1)b_n(K)}\) as above, give the \(O(1/R)\) bound for these terms. The high-high ordinary and conveyor anchor terms use the scalar plateau degree differences \(O(1/[R(n+1)])\) and their \(O(n+1)\) bounds.
 Low legs use the weighted transport estimate, the disk traces, the anchored half-derivative bound, and the unpinned conveyor estimate \eqref{eq:mean-conveyor-sector}.
 The finite-degree, gapped vector \(h=F_R^2u\) belongs to \(L^2\), and is in the graph domain of \(L^*\): approximate by finite-support coefficient vectors in its finite-degree band, using the bounded \(L^2\)-action of \(L^*\) on that band. Also \(L^*h\in H^{-1}_{\mathrm{ref}}\). Indeed all fixed-degree polynomial form bounds apply, the homogeneous multiplier acts on the gapped input, common creation is bounded by (A), and for common lowering use the parent momentum derivative with the weighted one-pin trace as in \eqref{eq:rem-weighted}, \(r^\alpha\) now replaced by the gap on the child: when \(r\) is smaller than half the child gap, the newcomer momentum has distance from zero at least half that gap. The free pin integral is then bounded uniformly, since its denominator is \(\ge c\) times the gap squared and the child logarithm is bounded. Away from small parent momentum the usual bound applies. The symmetric form is bounded on fixed degrees by \(Q\le Q_{\rm aux}\).
 
 For an actual resolvent \(u_\lambda\) the identity against this graph-domain vector holds in \(L^2\). Along a weak \(H^1\) convergent sequence, \(\lambda\langle u_\lambda,h\rangle\to0\) by the uniform \(\sqrt{\lambda}\|u_\lambda\|\) bound, while the other pairing passes to the limit by \(L^*h\in H^{-1}_{\mathrm{ref}}\).
 Therefore every weak \(H^1\) limit \(u\) of the actual resolvents satisfies \(\langle f,h\rangle=-\langle u,L^*h\rangle\) for these tests.
-Let cutoffs exhaust to get \(\langle f,u\rangle=E_{\mathrm{true}}(u)\).
+Let cutoffs exhaust to obtain \(\langle f,u\rangle=E(u)\).
 The difference of two weak limits inherits finite \(\Psi D\) graph norm and homogeneous equation; use the same identity for uniqueness.
 From the resolvent energy
 \(\lambda\|u_\lambda\|^2+E(u_\lambda)=\langle f,u_\lambda\rangle\to E(u)\)
 and lower semicontinuity, deduce both true \(H^1\) strong convergence and \(\lambda\)-mass tending to zero.
 The fixed-input, two-cutoff identity suffices to establish the strong energy limit.
 
-For high-to-low cut \(\pm\) use the linear child two-pin Fourier strip (not the nonlinear marginal).
-For low input fixed-bond gradient use translation spectral localization: let \(G_j\) be the same marked exchange translated by \(j\in\mathbb Z^2\), with parent marked-input retranslation \(V_j\) unitary.
-Then \(G_0P_I=\sum_j\widehat{\mathbf1_I}(j)V_jG_{-j}\) in the weak \(\ell^2\) sense, since the input translations have spectral projector \(P_I\).
-Parseval and Cauchy give
+The high-to-low two-pin cut is controlled by the preceding linear Fourier strip bound on the child.
+A fixed-bond gradient admits a useful spectral localization bound. Let \(G_jf=(S_{a+j,b+j}-I)f\) for a fixed reference bond \(\{a,b\}\), and let \(V_j\) be simultaneous translation of its input and output clouds. Translation covariance gives \(G_0V_j=V_jG_{-j}\). The full momentum projection \(P_I\) is the Fourier multiplier by \(\mathbf 1_I\). Approximate it by the Fej\'er sums of this bounded function; on the \(n\)-cloud translation fibers these converge strongly on \(L^2\). After applying \(G_0\), the finite sums converge to the series
 \[
-\|G_0P_Iu\|^2\leq C|I|\sum_j\|G_ju\|^2\leq C|I|E_{\mathrm{ref}}(u)
+ G_0P_Iu=\sum_{j\in\mathbb Z^2}\widehat{\mathbf1_I}(j)V_jG_{-j}u.
 \]
-(each exchange counted uniformly).
+The series converges in \(L^2\) by Hilbert-space Cauchy--Schwarz, since \(\sum_j\|G_ju\|^2\le CE_0(u)\) and \(\sum_j|\widehat{\mathbf1_I}(j)|^2=|I|\) under normalized Haar measure. The same bound extends by completion to reference-energy inputs. In particular,
+\[
+ \|G_0P_Iu\|^2\le C|I|\sum_j\|G_ju\|^2\le C|I|E_0(u).
+\]
 Here \(|I|\) is torus area, \(O(\delta^2)\) for radial-low \(I\).
 Therefore low input against unrestricted true \(\sqrt n\) pair trace has a positive \(\delta\) power, and low output against unrestricted input gradient has a positive \(\delta\) power by the child strip.
 High-high uses unrestricted true pair marginal only.
@@ -543,16 +597,51 @@ For energy convergence the integrand is bounded by \(C(x^2+y^2)/(x^2+y^4)\) on t
 The bulk raise numerator is the sum over axes \(v_j[\sin(p_j)+\sin(q_j)]\), bounded by \(C|K|\) with \(K=p+q\); anchor common and pin-difference pieces have ordinary derivative at most \(C|K|\).
 The convolution traces require only integrability of \(|K|^2\log^2(C/e(K))/(e(K)^2+d(K)^2)\), which follows from the same coordinate-strip bound with the logarithmic weight. The Fourier integrand for a difference \(u_\lambda-u_{\lambda'}\) is dominated by a constant times this integrable majorant and tends to zero pointwise as both parameters tend to zero.
 All conveyor residues, including the unpinned mean term by \eqref{eq:mean-conveyor-sector}, are bounded in fixed-degree \(H^1\to H^{-1}\). The symmetric difference \(Q-Q_0\) has the same fixed-degree form bound. The local-cycle, pinned-slice and two-pin terms were estimated above, and dominated convergence of the weighted degree-one integral gives strong \(H^{-1}\) convergence of \(b_\lambda=(L-L_0)u_\lambda\).
-The endpoint and joint martingale arguments below remain applicable.
-For each coordinate choose \(u_\lambda=(\lambda-L_0)^{-1}F\), \(L_0=-Q_0+D\) on degree one; \(F+Lu_\lambda=\lambda u_\lambda+(L-L_0)u_\lambda\).
+For coordinate \(i\), the local centered tagged drift is
+\[
+ F_i(\zeta)=\sum_{z\ne0} z_i p(z)(1-\zeta_z)-(1-\rho)v_i
+          =-\sqrt\chi\sum_{z\ne0}z_i p(z)\xi_z.
+\]
+Fix a coordinate and write \(F=F_i\). Choose \(u_\lambda=(\lambda-L_0)^{-1}F\) on degree one with \(L_0=-Q_0+D\); \(F+Lu_\lambda=\lambda u_\lambda+(L-L_0)u_\lambda\).
 With \(\lambda=1/T\), decompose centered tag into the original compensated tag martingale plus the corrector Dynkin martingale, minus \([u_\lambda(\zeta_{Tt})-u_\lambda(\zeta_0)]\), plus the integral of \(\lambda u_\lambda+b_\lambda\).
 Corrector martingale gradients converge in the true energy, so their difference from the limiting stationary martingale is \(o(\sqrt T)\) in maximal \(L^2\) by Doob.
 Replace \(b_\lambda\) by \(b\) using the stationary forward/backward \(H^{-1}\) maximal inequality (common cylinder core above).
-We establish the maximal inequality, path tightness and the fixed-time martingale approximation directly, following the forward-backward method of \cite[Chapter~2]{KLO}. Write \(Q=-(L+L^*)/2\), the nonnegative generator for the true symmetric tagged environment. The common analytic cylinder-core argument above applies to that symmetric rate as well, whose closed quadratic form is the true energy. On the centered space its kernel is zero by the same exchange and Hewitt--Savage argument. For \(b\in L^2\cap Y\), the spectral cut
+We establish the maximal inequality, path tightness and the fixed-time martingale approximation directly, following the forward-backward method of \cite[Chapter~2]{KLO}. The true symmetric generator \(Q=-(L+L^*)/2\) has the common cylinder core established in Section 3. Its closed quadratic form is the true energy \(E\). On the centered space its kernel is zero by the same exchange and Hewitt--Savage argument. For \(b\in L^2\cap Y\), the spectral cut
 \[
  b_\epsilon=Q(\epsilon+Q)^{-1}b
 \]
 converges to \(b\) in both \(L^2\) and \(Y\), by the spectral theorem and dominated convergence for the weights \(1\) and \(Q^{-1}\). Since \((\epsilon+Q)^{-1}b\) lies in the generator domain, approximate it by cylinders in the \(Q\)-graph norm. Their \(Q\) images converge in \(L^2\); they converge also in \(Y\) because the \(Y\)-norm of \(Qh\) is exactly the \(Q^{1/2}\)-norm of \(h\), controlled by the graph norm. Thus the \(Q\)-images of cylinders approximate \(b\) in both spaces.
+
+\subsection{Stationary jump martingales and predictable brackets}
+For later use, let \(e\) run over the countable bulk exchange marks and the finite tagged displacement marks in the environment generator, with rate \(c_e(\zeta)\) and post-jump update \(\zeta^e\). The count \(N_e(t)\) of successful jumps of type \(e\), in the current tag frame, has predictable compensator \(\int_0^t c_e(\zeta_{s-})\,ds\), by the graphical construction. Define the jump-gradient norm by
+\[
+ \|G\|_{\rm jump}^2
+ =\int\sum_e c_e(\zeta)|G_e(\zeta)|^2\,d\nu_\rho(\zeta).
+\]
+For a cylinder \(h\), \(G^h_e=h(\zeta^e)-h(\zeta)\) has this norm squared equal to \(2E(h)\). The compensated martingale with integrand \(G\) is the square-integrable sum of the stochastic integrals of \(G_e(\zeta_{s-})\) against \(dN_e(s)-c_e(\zeta_{s-})ds\); the sum is defined by \(L^2\) limits over the finite mark sets. Distinct jump marks have no simultaneous jumps almost surely, and the martingale isometry gives \(\mathbb E |M_t(G)|^2=t\|G\|_{\rm jump}^2\). In particular this construction extends the Dynkin martingales to any \(h\) in the energy completion via the jump-gradient limit of cylinder approximants.
+
+For a finite vector of integrands \(G=(G^1,\ldots,G^k)\) in this jump space, the predictable covariation is
+\[
+ \langle M^i(G),M^j(G)\rangle_t
+   =\int_0^t \Gamma_{ij}(\zeta_{s-})\,ds,\qquad
+ \Gamma_{ij}(\zeta)=\sum_e c_e(\zeta)G^i_e(\zeta)G^j_e(\zeta).
+\]
+This identity holds first for finite mark sums and extends in \(L^1\) by the jump norm and Cauchy--Schwarz. Each \(\Gamma_{ij}\) is integrable under \(\nu_\rho\). Stationary path ergodicity, established in Section 3 for both time directions, gives
+\[
+ \frac1T\langle M^i(G),M^j(G)\rangle_{Tt}
+     \longrightarrow t\int \Gamma_{ij}\,d\nu_\rho
+ \quad\text{uniformly on bounded \(t\)-intervals almost surely}.
+\]
+Indeed the time integral of \(\Gamma_{ij}-\int\Gamma_{ij}\,d\nu_\rho\) is \(o(s)\) as \(s\to\infty\) by the ergodic theorem, and its supremum over a fixed initial time interval is finite. Splitting there gives uniform convergence after division by \(T\). This deterministic linear scaling limit is the bracket hypothesis of the martingale functional central limit theorem. For every \(H<\infty\) and \(\epsilon>0\), the expected predictable Lindeberg term is
+\[
+ \mathbb E\left[
+ \frac1T\int_0^{TH}\sum_e c_e(\zeta_{s-})|G_e(\zeta_{s-})|^2
+            \mathbf1_{\{|G_e(\zeta_{s-})|>\epsilon\sqrt T\}}\,ds
+ \right]
+ =H\int\sum_e c_e|G_e|^2\mathbf1_{\{|G_e|>\epsilon\sqrt T\}}\,d\nu_\rho
+ \longrightarrow0
+\]
+by stationarity and dominated convergence. Thus the conditional Lindeberg condition holds in probability, and the rescaled vector martingale is \(C\)-tight and converges to a Brownian motion with covariance matrix \((\int\Gamma_{ij}\,d\nu_\rho)\). The same construction and estimates apply under the reversed stationary generator \(L^*\). These statements apply both to cylinder gradients and their energy limits, and to the original tag compensated displacement integrand (value \(z_i\) on a tagged mark of jump \(z\), zero on the other marks).
 
 For a real cylinder \(h\), denote its forward Dynkin martingale by \(M^h\) and its backward Dynkin martingale on the same stationary path of length \(R\), under \(L^*\), by \(N^h\) (using the usual right-continuous version for the reversed path). Directly from their increments at each deterministic time \(0\le s\le R\),
 \[
@@ -564,26 +653,26 @@ The identity holds simultaneously at rational times by countability; the time in
        \left|\int_0^s Qh(\zeta_r)\dd r\right|^2
  \le C R E(h).
 \]
-Applying this bound to differences of the approximating \(Qh\)'s and identifying their limit by the \(L^2\) convergence on each finite time interval proves the same inequality with right side \(CR\|b\|_Y^2\) for \(b\in L^2\cap Y\), including the differences used above. For fixed \(h\), after scaling \(R=TT_0\) on any fixed horizon \(T_0\), the two martingales are \(C\)-tight by stationary ergodicity in their respective time directions, the bracket ergodic theorem and the finite second-moment Lindeberg bound. Time reversal of a \(C\)-tight family is \(C\)-tight (use the ordinary modulus on paths with asymptotically vanishing jumps), so the identity gives \(C\)-tightness for the scaled integral of \(Qh\). The displayed maximal bound for \(b-Qh\), made arbitrarily small uniformly over \(T\), gives \(C\)-tightness of the scaled integral of \(b\).
+Applying this bound to differences of the approximating \(Qh\)'s and identifying their limit by the \(L^2\) convergence on each finite time interval proves the same inequality with right side \(CR\|b\|_Y^2\) for \(b\in L^2\cap Y\), including the differences used above. For fixed \(h\), the stationary jump-martingale estimates above show \(C\)-tightness of the forward and reversed martingales after scaling \(R=TT_0\) on any fixed horizon \(T_0\). Time reversal of a \(C\)-tight family is \(C\)-tight (use the ordinary modulus on paths with asymptotically vanishing jumps), so the identity gives \(C\)-tightness for the scaled integral of \(Qh\). The displayed maximal bound for \(b-Qh\), made arbitrarily small uniformly over \(T\), gives \(C\)-tightness of the scaled integral of \(b\).
 
-For its stationary martingale approximation, use the actual resolvent \(v_\lambda=(\lambda-L)^{-1}b\), with \(\lambda=1/T\). The already proved strong true energy convergence yields a stationary limiting forward martingale from the \(L^2\) closure of the Dynkin martingales: the squared martingale distance over a time interval of length \(s\) is \(2s E(v_\lambda-v_{\lambda'})\). Its stationary increments carry the usual bracket and Lindeberg limits by the same energy completion. The resolvent Dynkin identity at a fixed scaled time gives the additive integral as that martingale plus \(\lambda\int v_\lambda\) minus the two endpoint values of \(v_\lambda\). Their scaled \(L^2\) norms tend to zero by \(\lambda\|v_\lambda\|^2\to0\) (stationarity and Cauchy--Schwarz). This proves the needed fixed-time \(L^2\) error, without asserting a maximal \(L^2\) bound for the endpoint remainder of an arbitrary \(b\). The preceding \(C\)-tightness replaces that stronger assertion.
-The approximating stationary martingale is \(C\)-tight by deterministic bracket from ergodicity and the martingale Lindeberg condition from finite stationary mean jump-square compensator.
+For its stationary martingale approximation, use the actual resolvent \(v_\lambda=(\lambda-L)^{-1}b\), with \(\lambda=1/T\). The already proved strong true energy convergence yields a stationary limiting forward martingale from the \(L^2\) closure of the Dynkin martingales: the squared martingale distance over a time interval of length \(s\) is \(2s E(v_\lambda-v_{\lambda'})\). The limiting integrand is the jump-gradient limit of \(v_\lambda\); its predictable bracket and Lindeberg limits follow from the stationary jump-martingale construction above. The resolvent Dynkin identity at a fixed scaled time gives the additive integral as that martingale plus \(\lambda\int v_\lambda\) minus the two endpoint values of \(v_\lambda\). Their scaled \(L^2\) norms tend to zero by \(\lambda\|v_\lambda\|^2\to0\) (stationarity and Cauchy--Schwarz). This proves the needed fixed-time \(L^2\) error, without asserting a maximal \(L^2\) bound for the endpoint remainder of an arbitrary \(b\). The preceding \(C\)-tightness replaces that stronger assertion.
+The limiting stationary gradient martingale is \(C\)-tight on diffusive scaling because its integrable predictable covariation has the deterministic linear scaling limit and its conditional Lindeberg term vanishes, as proved above.
 The difference is \(C\)-tight by joint tightness, with all subsequential continuous limits having zero finite-dimensional distributions by fixed-time Kipnis--Varadhan error; therefore its supremum tends to zero in probability.
 The original tag, limiting corrector and \(b\) martingales combine jointly by the vector martingale functional central limit theorem.
 Integrated \(\lambda u_\lambda\) is negligible in maximal \(L^2\) by Cauchy--Schwarz and \(\lambda\|u_\lambda\|^2\to0\).
-For variance convergence use fixed-time \(L^2\) errors, not uniform-in-time probability convergence.
+The covariance limit follows from the fixed-time \(L^2\) errors.
 Directional positivity follows via Sethuraman's projected resolvent comparison \cite{Sethuraman} and nondegenerate symmetric tagged diffusion in \(d=2\) \cite{KV}.
 
 For endpoint details, degree-one \(u_\lambda\) under stationary product is sub-Gaussian with variance proxy \(C\|u_\lambda\|^2\leq C\sqrt T\) for \(\lambda=T^{-1}\) (Hoeffding on centered independent bounded coordinates; pass finite sums in \(L^2\)).
 The maximum over \(O(T)\) deterministic integer times of \(|u_\lambda|/\sqrt T\) tends to zero.
-For unit intervals use the Dynkin martingale and drift: \(Lu_\lambda\) has uniformly bounded \(L^2\) because \(F,\lambda u_\lambda,b_\lambda\) do (\(b_\lambda\) fixed degrees \(\leq2\), \(Q_{\mathrm{ref}}\) bounded there converts \(H^{-1}\) to \(L^2\)), then bounded \(L^p\) by fixed-degree product hypercontractivity.
+For unit intervals use the Dynkin martingale and drift: \(Lu_\lambda\) has uniformly bounded \(L^2\) because \(F,\lambda u_\lambda,b_\lambda\) do (\(b_\lambda\) fixed degrees \(\leq2\), \(Q_0\) bounded there converts \(H^{-1}\) to \(L^2\)), then bounded \(L^p\) by fixed-degree product hypercontractivity.
 The carré du champ \(\Gamma\) is nonnegative and bounded-degree, with uniformly bounded \(L^1\) by true \(H^1\); hypercontractivity \(L^q\to L^p\) on this fixed-degree space plus interpolation with \(L^1\) gives uniform \(L^p\).
 Each bulk jump has magnitude at most a fixed multiple of its deterministic degree-one coefficient difference (uniformly bounded by true \(H^1\) using reference edge energy), so the \(p\)-compensator is bounded by a constant times the quadratic compensator.
 Tag jump is a one-chaos linear difference under bounded vacancy factor with uniformly bounded \(\ell^2\) coefficient (degree-one path inequality), hence the \(p\)-compensator is bounded.
 Dynkin/BDG pass from finite coefficient approximants in fixed \(\lambda\) graph norm; supremum increment \(p\) moments on each unit interval are uniformly bounded by stationarity.
 Union and Markov bounds give \(O(T^{1-p/2})\) for \(p>2\).
 At individual times \(\lambda\|u_\lambda\|^2\to0\) gives \(L^2\) directly.
-The sum of square-integrable stationary corrected martingales has deterministic linear bracket by ergodicity and satisfies Lindeberg by stationary finite mean quadratic jump compensator.
+The limiting tag displacement, explicit-corrector, and additive-functional martingales are realized by one vector of integrands on the same marked jump process. Their sum has integrable jump-square norm by the triangle inequality; the predictable covariation scaling and conditional Lindeberg limit proved above consequently apply to the sum, including all cross-covariations.
 The maximal \(L^2\) estimate used for replacing \(b_\lambda\) by \(b\), and the fixed-time martingale error plus \(C\)-tightness for \(b\), are distinct. These approximations are jointly usable with the tag and explicit-corrector martingales, applying the vector martingale functional central limit theorem to their sum.
 
 This concludes the nearest-neighbor base.

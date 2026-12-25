@@ -1,3 +1,5 @@
+See the [revised paper](proof.pdf) for the current proof.
+
 # Relative entropy can increase in homogeneous inelastic hard-sphere gases
 
 **Felix Dongting Fei**  

@@ -1,4 +1,4 @@
-"""Exact polynomial Gaussian moment check for Part III at p=4."""
+"""Exact polynomial Gaussian moment check for the strict Hermite gap at p=4."""
 from fractions import Fraction
 
 def add(*ps):

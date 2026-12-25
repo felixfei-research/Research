@@ -9,7 +9,7 @@
 \newtheorem{theorem}{Theorem}
 \title{The London law for separated hydrogen atoms, uniformly in the number of atoms}
 \author{Felix Dongting Fei}
-\date{December 17, 2026}
+\date{December 25, 2026}
 \hypersetup{pdftitle={The London law for separated hydrogen atoms, uniformly in the number of atoms},pdfauthor={Felix Dongting Fei},pdflang={en-US}}
 \begin{document}
 \maketitle
@@ -19,7 +19,17 @@ For clamped unit point nuclei with minimum separation \(R\), the exact Born--Opp
 
 \section{Statement and coefficient}
 
-Work in atomic units with electron kinetic energy \(-\Delta/2\). Let \(y_1,\ldots,y_N\in\mathbb R^3\), \(N\ge2\), be unit nuclei and write \(r_{ij}=|y_i-y_j|\), \(R=\min_{i\ne j}r_{ij}\). Let \(E_N(y)\) denote the infimum of the exact nonrelativistic Coulomb Hamiltonian with these fixed nuclei, \(N\) fermionic spin-\(1/2\) electrons, and the nuclear repulsion included. Define \(W_6(y)=\sum_{i<j}r_{ij}^{-6}\). With \(h=-\Delta/2-|x|^{-1}\), ground state \(g=\pi^{-1/2}e^{-|x|}\), and \(D_e(x,z)=x\cdot z-3(e\cdot x)(e\cdot z)\) for any unit vector \(e\), set
+Work in atomic units with electron kinetic energy \(-\Delta/2\). Let \(y_1,\ldots,y_N\in\mathbb R^3\), \(N\ge2\), be unit nuclei and write \(r_{ij}=|y_i-y_j|\), \(R=\min_{i\ne j}r_{ij}\). The electronic Hamiltonian with the nuclear repulsion included is
+\[
+ H_N(y)=\sum_{a=1}^N\left(-\tfrac12\Delta_{x_a}
+             -\sum_{i=1}^N|x_a-y_i|^{-1}\right)
+       +\sum_{a<b}|x_a-x_b|^{-1}+\sum_{i<j}r_{ij}^{-1}.
+\]
+Its quadratic form acts on the antisymmetric position--spin space
+\(\bigwedge^N L^2(\mathbb R^3;\mathbb C^2)\), with the usual Sobolev
+form domain; \(E_N(y)=\inf\sigma(H_N(y))\). The total-spin operator
+commutes with this Hamiltonian. Its sectors have spin
+\(S=N/2,N/2-1,\ldots\), ending at zero or one half. Define \(W_6(y)=\sum_{i<j}r_{ij}^{-6}\). With \(h=-\Delta/2-|x|^{-1}\), ground state \(g=\pi^{-1/2}e^{-|x|}\), and \(D_e(x,z)=x\cdot z-3(e\cdot x)(e\cdot z)\) for any unit vector \(e\), set
 \[
  C_6=\langle D_e(g\otimes g),(h\otimes 1+1\otimes h+1)^{-1}D_e(g\otimes g)\rangle .
 \]
@@ -30,10 +40,26 @@ There is a deterministic \(\omega(R)\to0\) independent of \(N\) and \(y\), such 
 \[
  \left|E_N(y)+\frac N2+C_6 W_6(y)\right|\le\omega(R) W_6(y)
 \]
-for all sufficiently large minimum separations \(R\). The same estimate holds for the infimum in each allowed total-spin sector. No density, diameter, or comparable-spacing hypothesis is imposed. This concerns clamped hydrogen and does not assert a force estimate or a thermodynamic phase.
+for all sufficiently large minimum separations \(R\). The same estimate holds for the infimum in each allowed total-spin sector. The estimate is uniform without any density, diameter or
+comparable-spacing assumption.
 \end{theorem}
 
-The fixed-count London coefficient and rigorous asymptotics are prior; see Anapolitanos and Sigal [4] and Anapolitanos [1, Theorems 1.4--1.5 and Remarks 3--4]. The joint count--separation problem is discussed by Anapolitanos and Hofacker [2, pp. 2--3]. Here the error is relative to the actual pair weight, even in highly nonuniform configurations.
+For fixed atom count, Anapolitanos and Sigal \cite[Theorem~1.2]{ref4}
+proved the London asymptotics for fixed spin symmetry types under
+conditions verified for hydrogen. The remainder bounds of Anapolitanos
+\cite[Theorems~1.4--1.5 and Remarks~3--4]{ref1} involve separation
+hypotheses depending on the particle count. Lieb and Thirring \cite{ref3}
+proved earlier molecular attraction upper estimates. The joint
+count--separation question is discussed by Anapolitanos and Hofacker
+\cite[pp.~2--3]{ref2}. The new feature here is an error relative to the
+actual pair weight, uniform even in highly nonuniform configurations.
+We estimate only the clamped-nucleus ground energy.
+
+Below \(C,c>0\) denote constants independent of the number and geometry
+of nuclei; they may change from line to line. A subscript records
+permitted additional dependence. All estimates denoted by \(o_R(1)\)
+tend to zero as \(R\to\infty\) uniformly in the number and geometry of
+nuclei, with any specified auxiliary parameters fixed.
 
 \section{A bounded grouping of the nuclei}
 
@@ -42,16 +68,48 @@ Put \(s_i=\min_{j\ne i}r_{ij}\). Associate each pair with its endpoint having sm
  \sum_{\substack{j:s_j\ge s_i\\r_{ij}>Qs_i}}r_{ij}^{-6}\le C Q^{-3}s_i^{-6},
  \qquad \sum_i s_i^{-6}\le 2W_6.
 \]
-The second inequality counts the nearest pair of every site at most twice. Dropping pairs farther than \(Q\min(s_i,s_j)\) therefore loses at most \(C Q^{-3}W_6\). Among the retained pairs, \(|\log s_i-\log s_j|\le\log Q\). Divide the logarithmic scales into bins of width \(B\) with uniform common offset; each such pair is split with probability at most \(\log Q/B\). Within a bin whose lower spacing is \(s\), divide the positions by a translated cubical grid of side \(KQe^B s\). Points in the bin are \(s\)-separated and each cube-bin group has size at most \(C(1+KQe^B)^3\). The length of a retained same-bin edge is at most \(Qe^B s\), so uniform translation and a coordinate union bound give split probability at most \(\sqrt3/K\). Choosing \(Q,B,K\) successively proves that for each \(\varepsilon>0\) there is a bounded-size partition with internal pair weight at least \((1-\varepsilon)W_6\), independent of the atom count and minimum separation. We may use all internal pairs, not only those in the intermediate selection. Ordinary packing also gives \(\sum_{j\ne i}r_{ij}^{-k}\le C_kR^{-k}\) for \(k>3\).
+For the first inequality, other associated sites in a ball of radius
+\(2^{k+1}Qs_i\) admit disjoint balls of radius \(s_i/2\), so their
+number is at most \(C(2^k Q)^3\). Multiplying by the maximal weight
+\((2^k Qs_i)^{-6}\) in each shell and summing over \(k\ge0\) gives the
+bound. The second inequality selects one nearest pair at each site and
+uses the fact that any unordered pair is selected at most twice. Dropping pairs farther than \(Q\min(s_i,s_j)\) therefore loses at most \(C Q^{-3}W_6\). Among the retained pairs, \(|\log s_i-\log s_j|\le\log Q\). Divide the logarithmic scales into bins of width \(B\) with uniform common offset; each such pair is split with probability at most \(\log Q/B\). Within a bin whose lower spacing is \(s\), divide the positions by a translated cubical grid of side \(KQe^B s\). Points in the bin are \(s\)-separated and each cube-bin group has size at most \(C(1+KQe^B)^3\). The length of a retained same-bin edge is at most \(Qe^B s\), so uniform translation and a coordinate union bound give split probability at most \(\sqrt3/K\). The expected lost weight in the two random partitioning steps is
+at most \((\log Q/B+\sqrt3/K)W_6\), by summation over pairs. Together
+with the discarded distant pairs, choosing \(Q,B,K\) successively
+allows a realization with lost weight at most \(\varepsilon W_6\).
+Thus there is a partition into groups of cardinality at most
+\(M_\varepsilon<\infty\), with internal pair weight at least
+\((1-\varepsilon)W_6\), independent of atom count and spacing. We may use all internal pairs, not only those in the intermediate selection. The same dyadic packing argument with all sites \(R\)-separated gives
+\(\sum_{j\ne i}r_{ij}^{-k}\le C_kR^{-k}\) for \(k>3\).
 
 \section{A correlated trial giving the uniform upper bound}
 
-Let \(\varphi_i(x)=c_i g(x)\chi(x/s_i)\) be normalized and radial in atom coordinates, with a smooth radial cutoff \(\chi=1\) for \(|x|\le1/20\) and \(\chi=0\) for \(|x|\ge1/10\). Then \(c_i=1+O(e^{-cs_i})\), the one-atom energy is \(-1/2+O(e^{-cs_i})\), and physical supports are disjoint. With an oriented separation vector \(r_{ij}e\), the exact interaction of two neutral units is
+From now on, in a cell with exactly one electron the variable \(x_i\)
+denotes its displacement from site \(y_i\). Let
+\(\varphi_i(x)=a_i g(x)\chi(x/s_i)\) be normalized and radial in atom coordinates, with a smooth radial cutoff \(\chi=1\) for \(|x|\le1/20\) and \(\chi=0\) for \(|x|\ge1/10\). Then \(a_i=1+O(e^{-cs_i})\). The identity
+\(\langle g\chi_i,(h+1/2)g\chi_i\rangle=\tfrac12\int g^2|\nabla\chi_i|^2\),
+obtained from \(hg=-g/2\), gives one-atom energy
+\(-1/2+O(e^{-cs_i})\). The physical supports are disjoint. With an oriented separation vector \(r_{ij}e\), the exact interaction of two neutral units is
 \[
  V_{ij}(x,z)=r_{ij}^{-1}+|r_{ij}e+z-x|^{-1}
     -|r_{ij}e+z|^{-1}-|r_{ij}e-x|^{-1}.
 \]
-Its mean in \(\varphi_i^2\otimes\varphi_j^2\) is exactly zero by Newton's theorem, twice. The mixed second-order Taylor term is \(r_{ij}^{-3}D_e(x,z)\). On the odd-in-each-coordinate subspace, the quadratic form \(h_1+h_2+1\) has a gap at least \(3/4\). Take a real, smooth, compactly supported odd-odd function \(\psi_e\) approximating its inverse applied to \(D_e(g\otimes g)\) in form norm, using smooth approximation and odd parity projection. Rotate one representative so that the support and norms are uniform in \(e\). By the positive quadratic form identity we may ensure
+The neutral radial charge \(\delta_0-\varphi_i^2\) has identically zero
+potential outside its support radius, by Newton's theorem. Since the
+atom supports are disjoint, the mean of \(V_{ij}\) in the product of the
+two radial references is exactly zero. Write \(f(u)=|u|^{-1}\) and \(a=r_{ij}e\). The interaction is the mixed
+difference \(f(a+z-x)-f(a+z)-f(a-x)+f(a)\), hence
+\[
+ V_{ij}(x,z)=-\int_0^1\!\int_0^1 x\cdot\nabla^2 f(a+t z-u x)z\,\mathrm dt\,\mathrm du.
+\]
+In particular its leading term is \(-x\cdot\nabla^2 f(a)z
+=r_{ij}^{-3}D_e(x,z)\), with an error bounded by
+\(C r_{ij}^{-4}|x||z|(|x|+|z|)\) on the atom supports. On the odd-in-each-coordinate subspace, the quadratic form \(h_1+h_2+1\) has a gap at least \(3/4\). Take a real, smooth, compactly supported odd-odd function \(\psi_e\) approximating its inverse applied to \(D_e(g\otimes g)\) in form norm, using smooth approximation and odd parity projection. Rotate one representative so that the support and norms are uniform in \(e\).
+Writing \(L=h_1+h_2+1\) on the odd--odd subspace and
+\(f_e=D_e(g\otimes g)\), the equality
+\(2\langle f_e,\psi\rangle-\langle\psi,L\psi\rangle=C_6-
+\|L^{1/2}(\psi-L^{-1}f_e)\|^2\) shows that the form approximation may be
+chosen to satisfy
 \[
  2\langle D_e(g\otimes g),\psi_e\rangle-
  \langle\psi_e,(h_1+h_2+1)\psi_e\rangle\ge C_6-\varepsilon .
@@ -64,108 +122,326 @@ For a group \(G\), put \(\Phi_G=\bigotimes_{i\in G}\varphi_i\), and let
        \psi_{e,ij}\!\bigotimes_{k\in G\setminus\{i,j\}}\!\varphi_k,
  \qquad \Psi_G=\frac{\Phi_G-\Xi_G}{\sqrt{1+\|\Xi_G\|^2}} .
 \]
-Distinct excited pairs are orthogonal with respect to the norm and the one-body form by their different parity labels. Relative to the baseline \(E_{\varphi,G}=\sum_{i\in G}\langle\varphi_i,h\varphi_i\rangle\), the diagonal atomic cost is a sum of the pair costs \(r_{ij}^{-6}\langle\psi_e,(h_1+h_2+1)\psi_e\rangle+O(e^{-cR}r_{ij}^{-6})\). The interaction cross term between \(\Phi_G\) and \(\Xi_G\) only sees the corresponding interacting pair. Single-label terms vanish by parity; Taylor expansion on the compact pair support gives the cross term
+Two distinct excited pairs differ at a site where one factor is odd
+and the other even. The one-body operators preserve these parities, so
+the pairs are orthogonal both in norm and in the one-body form. They are
+also orthogonal to \(\Phi_G\) in both senses. Relative to the baseline \(E_{\varphi,G}=\sum_{i\in G}\langle\varphi_i,h\varphi_i\rangle\),
+subtract \(E_{\varphi,G}(1+\|\Xi_G\|^2)\) before normalization.
+The diagonal atomic cost is then a sum of excited-pair costs \(r_{ij}^{-6}\langle\psi_e,(h_1+h_2+1)\psi_e\rangle+O(e^{-cR}r_{ij}^{-6})\). The interaction cross term between \(\Phi_G\) and \(\Xi_G\) only sees the corresponding interacting pair. For every other interacting pair, at least one of the two odd labels
+is integrated against an even orbital without an interaction factor,
+so that pairing is zero. On the compact pair support, the mixed
+Taylor expansion and \(\varphi_i=a_i g\) yield the cross term
 \[
  -2r_{ij}^{-6}\langle D_e(g\otimes g),\psi_e\rangle+
  O_\varepsilon(r_{ij}^{-7}+e^{-cR}r_{ij}^{-6}).
 \]
-The zero-order interaction of \(\Phi_G\) is zero. On the disjoint localized supports, \(\|V_G\|_\infty\le C M_\varepsilon^2/R\) and \(\|\Xi_G\|^2=\|\psi_e\|^2 W_6(G)\), where \(W_6(G)\) is the internal pair weight. Thus the pure quadratic interaction contributes at most \(C_\varepsilon R^{-1}W_6(G)\); normalization changes the relative correction by at most \(C_\varepsilon R^{-6}W_6(G)\). The within-group energy is at most
+The zero-order interaction of \(\Phi_G\) is zero. On the disjoint localized supports, \(\|V_G\|_\infty\le C M_\varepsilon^2/R\) and \(\|\Xi_G\|^2=\|\psi_e\|^2 W_6(G)\), where \(W_6(G)\) is the internal pair weight. Thus the pure quadratic interaction contributes at most \(C_\varepsilon R^{-1}W_6(G)\); since \(|G|\le M_\varepsilon\), we have
+\(\|\Xi_G\|^2\le C_\varepsilon R^{-6}\); normalization thus changes the
+relative correction of order \(W_6(G)\) by at most
+\(C_\varepsilon R^{-6}W_6(G)\). The within-group energy is at most
 \[
  E_{\varphi,G}-(C_6-\varepsilon-C_\varepsilon/R)W_6(G).
 \]
 
-In the product of group trials the marginal difference at site \(i\) is an even signed density \(\tau_i\) with zero total mass and second absolute moment at most \(C_\varepsilon\alpha_i\), where \(\alpha_i=\sum_{j\in G\setminus\{i\}}r_{ij}^{-6}\). Indeed the one-site trace kills all distinct-pair cross terms and ground/excited terms by integrating at least one odd label. Pair diagonals not containing \(i\) leave \(\varphi_i^2\); each remaining diagonal gives an even marginal with uniformly bounded second moment, less its trace times \(\varphi_i^2\). Between groups both radial reference neutral charges cancel outside their supports by Newton, leaving only the interaction between \(\tau_i\) and \(\tau_j\). Subtract the kernel Taylor terms of degree at most one in each of the two variables. The masses and dipoles cancel exactly; a fourth-derivative bound away from the singularity gives \(C_\varepsilon\alpha_i\alpha_jr_{ij}^{-5}\). By packing, \(\alpha_j\le C R^{-6}\) and \(\sum_{j\ne i}r_{ij}^{-5}\le C R^{-5}\), so the total cross-group contribution is at most \(C_\varepsilon R^{-11} W_6\).
+In the product of group trials the marginal difference at site \(i\) is an even signed density \(\tau_i\) with zero total mass and second absolute moment at most \(C_\varepsilon\alpha_i\), where \(\alpha_i=\sum_{j\in G\setminus\{i\}}r_{ij}^{-6}\). Indeed the one-site trace kills all distinct-pair cross terms and ground/excited terms by integrating at least one odd label. More explicitly, with \(m_{ij,i}(x)=\int|\psi_{e,ij}(x,z)|^2\,dz\),
+\[
+ \tau_i(x)=\frac{\sum_{j\in G\setminus\{i\}}r_{ij}^{-6}
+ (m_{ij,i}(x)-\|\psi_e\|^2\varphi_i(x)^2)}{1+\|\Xi_G\|^2}.
+\]
+The marginals \(m_{ij,i}\) are even and have mass \(\|\psi_e\|^2\);
+their second moments are bounded uniformly by the common compact
+support and norm of \(\psi_e\). Between groups both radial reference neutral charges cancel outside their supports by Newton, leaving only the interaction between \(\tau_i\) and \(\tau_j\). For the two signed densities, subtract the terms of degree zero and
+one first in \(x\), then in \(z\). All these subtracted terms integrate
+to zero by the mass and dipole cancellations. The repeated integral
+Taylor remainder has bound
+\(C|x|^2|z|^2 r_{ij}^{-5}\), since every mixed fourth derivative of
+\(|r_{ij}e+z-x|^{-1}\) is bounded by \(Cr_{ij}^{-5}\) on the intervening
+segments. Integrating this bound yields
+\(C_\varepsilon\alpha_i\alpha_j r_{ij}^{-5}\). By packing, \(\alpha_j\le C R^{-6}\) and \(\sum_{j\ne i}r_{ij}^{-5}\le C R^{-5}\), and \(\sum_i\alpha_i\le2W_6\); consequently the total cross-group
+contribution is bounded by \(C_\varepsilon R^{-11}W_6\).
 
-The one-electron-per-site supports become disjoint sectors under different label assignments. Multiply the spatial group product by any spin tensor and take the normalized joint antisymmetrization over the sectors. Disjoint supports and locality of the form preserve the trial energy exactly. This map intertwines simultaneous spin rotations, so it gives a trial in every allowed total-spin representation. Finally the sum of atomic cutoff errors is \(o_R(1)\sum_i s_i^{-6}=o_R(1)W_6\). For fixed \(\varepsilon\), combine the estimates and take \(R\to\infty\) uniformly; then let \(\varepsilon\downarrow0\). This proves the upper half of the theorem.
+The one-electron-per-site supports become disjoint sectors under different label assignments. Multiply the normalized spatial group product by any normalized site
+spin tensor and sum over joint position--spin permutations with the
+fermionic sign and factor \((N!)^{-1/2}\). The summands have disjoint
+spatial supports, including those of their gradients, so the map is
+isometric and its energy equals the energy in the assigned spatial
+sector. Since simultaneous spin rotations commute with all
+position--spin permutations, this map intertwines the tensor-product
+spin action with the physical spin action. A normalized spin tensor in
+any allowed representation therefore gives a trial in that sector. Finally
+\(\sum_i e^{-cs_i}\le (\sup_{u\ge R}u^6 e^{-cu})\sum_i s_i^{-6}
+=o_R(1)W_6\), so the atomic cutoff errors are relative to the same
+pair weight. For fixed \(\varepsilon\), combine the estimates and take \(R\to\infty\) uniformly; then let \(\varepsilon\downarrow0\). This proves the upper half of the theorem.
 
 \section{Adaptive localization and the cost of ionic defects}
 
-Fix a sufficiently large constant \(A\), and let \(\ell_i=A\log s_i\), where \(s_i\) is the nearest-neighbor separation defined above. For each fixed \(M\) used below, when \(R\) is large the radius \((M+10)\ell_i\) is at most \(s_i/100\), and the corresponding balls are disjoint. Take a one-electron smooth squared partition with radial \(\chi_i\) in the ball of radius \(\ell_i\), equal to one on the ball of half that radius, and an exterior part \(\chi_F\) supported at distances at least \(\ell_i/2\) from each site. A sine--cosine transition gives the one-particle IMS potential \(w=\frac12\sum|\nabla\chi|^2\). Its contribution in each atomic ball is a nonnegative radial shell \(w_i\), bounded by \(C\ell_i^{-2}\) and supported in \(\ell_i/2\le |x|\le\ell_i\). Product localization keeps fermionic antisymmetry within each assignment group. Let \(n_i\) denote the number of electrons assigned to atom \(i\) and \(n_F\) the number in the exterior. A neutral cell has \(n_i=1\); all other assigned cells, including empty ones, are ionic.
+Fix a sufficiently large constant \(A\), and let \(\ell_i=A\log s_i\), where \(s_i\) is the nearest-neighbor separation defined above. For each fixed smearing factor \(M\) used below, take \(R\) sufficiently
+large that \((2M+10)\ell_i\le s_i/100\) for every \(i\). This is uniform
+since \(\log s_i/s_i\to0\) for \(s_i\ge R\). All enlarged balls with
+radii at most \((2M+10)\ell_i\) are then disjoint. Choose a smooth angle \(\vartheta\) equal to zero on \([0,1/2]\), equal
+to \(\pi/2\) on \([1,\infty)\), with values between them. Set
+\(\chi_i(x)=\cos\vartheta(|x-y_i|/\ell_i)\) on the ball of radius
+\(\ell_i\), zero elsewhere, and \(\chi_F=\sin\vartheta\) on each
+corresponding ball (in its radial coordinate), equal to one outside the
+balls. They satisfy \(\sum_i\chi_i^2+\chi_F^2=1\), and the exterior
+function vanishes within distance \(\ell_i/2\) of site \(i\). The
+one-particle IMS potential is \(w=\frac12(\sum_i|\nabla\chi_i|^2+
+|\nabla\chi_F|^2)\). Its contribution in each atomic ball is a nonnegative radial shell \(w_i\), bounded by \(C\ell_i^{-2}\) and supported in \(\ell_i/2\le |x|\le\ell_i\). For an assignment \(\nu\) of the \(N\) labeled electrons to
+\(1,\ldots,N,F\), let \(\chi_{\nu}\) be the product of the
+assigned cutoffs. The product squares sum to one, and the Coulomb terms
+commute with them. Thus the IMS form identity is
+\[
+ H_N[\Psi]=\sum_{\nu}
+ \left(H_N[\chi_{\nu}\Psi]
+             -\sum_{a=1}^N\langle w(x_a)\rangle_{\chi_{\nu}\Psi}\right),
+\]
+where the bracket is an unnormalized quadratic form and \(x_a\) here
+is an absolute electron position. Each product cutoff is invariant
+under permutations within an assignment group, so its localized state
+retains full position--spin antisymmetry in that group and has zero
+Dirichlet trace in every localized cell. Let \(n_i\) denote the number of electrons assigned to atom \(i\) and \(n_F\) the number in the exterior. A neutral cell has \(n_i=1\); all other assigned cells, including empty ones, are ionic.
 
-In a neutral cell use \(h_i=h-w_i\) with Dirichlet boundary at radius \(\ell_i\), and write \(g_i\) for its positive normalized ground state, \(e_i\) for its energy. Radial symmetry and simplicity give radial \(g_i\). Uniformly as \(\ell_i\to\infty\), \(e_i=-1/2+O(e^{-c\ell_i})\), the spectral gap stays positive, and the zero extensions of \(xg_i\) converge to \(xg\) in \(L^2\). For the upper energy comparison cut off \(g\) in the ball. For the lower comparison project on the full-space hydrogen ground state: the small shell takes only a vanishing fraction of the \(3/8\) gap in the orthogonal subspace, and the coupling to \(g\) is controlled by \(\|w_i g\|_2=O(e^{-c\ell_i})\). This gives the exponential energy and \(L^2\) errors. The radius bound on multiplication by \(x\) and the exponential tail of \(g\) give weighted convergence; min--max gives the uniform gap. On the odd subspace the resolvents converge strongly, from exhaustion by Dirichlet balls and \(\|w_i\|_\infty\to0\).
+In a neutral cell use \(h_i=h-w_i\) with Dirichlet boundary at radius \(\ell_i\), and write \(g_i\) for its positive normalized ground state, \(e_i\) for its energy. Radial symmetry and simplicity give radial \(g_i\). Uniformly as \(\ell_i\to\infty\), \(e_i=-1/2+O(e^{-c\ell_i})\), the spectral gap stays positive, and the zero extensions of \(xg_i\) converge to \(xg\) in \(L^2\). For the upper energy comparison cut off \(g\) in the ball. For the lower estimate extend a normalized Dirichlet test by zero,
+write it as \(a g+u\) with \(u\perp g\), and use the full-space gap
+\(h+1/2\ge(3/8)(1-|g\rangle\langle g|)\). Since
+\(\|w_i\|_\infty=O(\ell_i^{-2})\), \(\|w_i g\|_2=O(e^{-c\ell_i})\),
+and \(\langle g,w_i g\rangle=O(e^{-c\ell_i})\), Young's inequality gives
+\[
+ \langle a g+u,(h-w_i+1/2)(a g+u)\rangle
+ \ge c_0\|u\|^2-Ce^{-c\ell_i}
+\]
+with fixed \(c_0>0\) for large \(R\). Applying this to \(g_i\) and using
+the upper bound gives the energy error and, since \(g_i,g>0\),
+\(\|g_i-g\|_2=O(e^{-c'\ell_i})\). Indeed, inside the ball the weighted difference is bounded by
+\(\ell_i\|g_i-g\|_2\), and outside by the hydrogen tail. The second
+Dirichlet eigenvalue of \(h_i\) is at least \(-1/8-\|w_i\|_\infty\)
+by domain monotonicity and the min--max principle, so the gap is uniform.
+On the odd spatial subspace, the zero-extended Dirichlet resolvents
+converge strongly to the full-space hydrogen resolvent by monotone
+exhaustion of the Dirichlet form domains; the bounded perturbations
+\(w_i\to0\) do not affect this convergence.
 
-For ionic comparisons keep only half the original on-site electronic repulsion. Denote the corresponding full-space infimum for \(n\) electrons by \(f_{1/2}(n)\), treating \(n=0,1\) exactly. Then \(f_{1/2}(2)>-1\): a minimizing sequence at \(-1\) would approach the ground product by the hydrogen gap; the expectation of the bounded, truncated half repulsion then has a strictly positive limit, a contradiction. For \(n\ge3\), Pauli with spin degeneracy two gives \(f_{1/2}(n)\ge-1-(n-2)/8\). Since the zero- and one-electron values are \(0,-1/2\), choose \(\mu=-1/2+\theta\) with \(0<\theta<\min(1/16,(f_{1/2}(2)+1)/2)\). The resulting strict uniform penalty is
+For ionic comparisons reserve half the original on-site electronic
+repulsion for electrostatic estimates. Denote the full-space infimum
+of the remaining atomic Hamiltonian
+\(\sum_{a=1}^n h_a+\frac12\sum_{a<b}|x_a-x_b|^{-1}\), on the
+antisymmetric spinful space, by \(f_{1/2}(n)\). Then \(f_{1/2}(2)>-1\): a minimizing sequence at \(-1\) would approach the ground product by the hydrogen gap; the expectation of the bounded, truncated half repulsion then has a strictly positive limit, a contradiction. For \(n\ge3\), the two spin ground-state slots at energy \(-1/2\) and
+the one-body bound \(-1/8\) on all remaining orbitals, by the Pauli
+principle, give \(f_{1/2}(n)\ge-1-(n-2)/8\) after dropping the
+nonnegative repulsion. Since the zero- and one-electron values are \(0,-1/2\), choose \(\mu=-1/2+\theta\) with \(0<\theta<\min(1/16,(f_{1/2}(2)+1)/2)\). For this \(\mu\), the excess over \(-1/2-\mu\) at \(n=0\) is \(\theta\),
+at \(n=2\) it is at least \(f_{1/2}(2)+1-\theta>0\), and for
+\(n\ge3\) it is at least
+\((3/8-\theta)(n-1)-3/8\ge(3/16-\theta)(n-1)\).
+Taking the minimum of these positive margins yields
 \[
  f_{1/2}(n)-\mu n\ge -1/2-\mu+c|n-1| .
 \]
-The shell cost \(C n_i/\ell_i^2\) and the exponential baseline shift can be absorbed when \(n_i\ne1\), because \(n_i\le2|n_i-1|\). Hence the ionic on-site lower bound is \(e_i+\mu(n_i-1)+c'|n_i-1|\). Summed over localized cells the chemical term is \(-\mu n_F>0\) unless \(n_F=0\), by neutrality. Exterior kinetic energy is nonnegative and its IMS cost is at most \(C n_F/\ell_{\min}^2\), with \(\ell_{\min}=\min_i\ell_i\). These are form bounds on assignment fibers, not assumptions about the existence of ionic bound states.
+The shell cost \(C n_i/\ell_i^2\) and the exponential baseline shift can be absorbed when \(n_i\ne1\), because \(n_i\le2|n_i-1|\). Hence the ionic on-site lower bound, with the other half of the
+repulsion still reserved, is \(e_i+\mu(n_i-1)+c'|n_i-1|\). Summed over localized cells the chemical term is \(-\mu n_F>0\) unless \(n_F=0\), by neutrality. Exterior kinetic energy is nonnegative and its IMS cost is at most \(C n_F/\ell_{\min}^2\), with \(\ell_{\min}=\min_i\ell_i\). These inequalities are variational bounds and apply on every
+assignment group, regardless of whether an atomic ion has a bound state.
 
 \section{Defect electrostatics and the neutral coupling}
 
-Fix a smooth normalized nonnegative radial blob \(\zeta\) supported in the unit ball, and let \(\zeta_s\) be its normalized dilation to radius \(s\). Choose \(M\) large before \(R\). At fixed defect coordinates smear each ionic nucleus and each of its assigned electrons at radius \(S_i=M\ell_i\), and each exterior electron at radius \(S_*=M\ell_{\min}\). Let \(\rho_D\) be their signed density, \(\Phi_D=\rho_D*|x|^{-1}\) its potential, and \(D\) the Coulomb energy including the factor \(1/2\). Only cross-defect interactions are compared here; intra-ionic interactions retain their exact original charges. Radial smearing decreases repulsion and preserves attractions when supports do not overlap, by Newton's theorem. For two localized cells the smeared supports are disjoint. A negative exterior charge can soften a positive ionic nuclear attraction only inside the ball of radius \(S_i+S_*\) about the ionic site. Those variable balls are disjoint, and on the exterior support the point attraction is at most \(2/\ell_i\). Thus all such losses cost at most \(C n_F/\ell_{\min}\). The cross-defect lower bound is
+Fix a smooth normalized nonnegative radial blob \(\zeta\) supported in the unit ball, and let \(\zeta_s\) be its normalized dilation to radius \(s\). Choose \(M\) large before \(R\). At fixed defect coordinates smear each ionic nucleus and each of its assigned electrons at radius \(S_i=M\ell_i\), and each exterior electron at radius \(S_*=M\ell_{\min}\). Let \(\rho_D\) be the sum of their signed densities and
+\(\Phi_D=\rho_D*|x|^{-1}\) its potential. For a signed smeared charge
+\(\rho\) write
+\(D(\rho)=\tfrac12\iint\rho(x)\rho(z)|x-z|^{-1}\,dx\,dz\). Only cross-defect interactions are compared here; intra-ionic interactions retain their exact original charges. Radial smearing decreases repulsion and preserves attractions when supports do not overlap, by Newton's theorem. For two localized cells the smeared supports are disjoint. A negative exterior charge can soften a positive ionic nuclear attraction only inside the ball of radius \(S_i+S_*\) about the ionic site. Those variable balls are disjoint, and on the exterior support the point attraction is at most \(2/\ell_i\). Thus all such losses cost at most \(C n_F/\ell_{\min}\). The cross-defect lower bound is
 \[
  D(\rho_D)-\sum_{\mathrm{ionic}\ i}D(\rho_{D,i})
       -n_FD(\zeta_{S_*})-C n_F/\ell_{\min},
 \]
-where \(\rho_{D,i}\) is the whole smear of one ionic cell. Its artificial self-energy is at most \(C(n_i+1)^2/S_i\) by the bounded convolved Coulomb kernel. For \(n_i\ge2\), at least \(n_i(n_i-1)/(4\ell_i)\) of real on-site repulsion is available, so a fixed large \(M\) absorbs the artificial self-cost in at most half that repulsion. For \(n_i=0\), the empty-site penalty pays the cost \(O(S_i^{-1})\). Exterior self-cost and softening losses are paid from the \(-\mu n_F\) term. The retained positive \(D(\rho_D)\) is common to the next comparison.
+where \(\rho_{D,i}\) is the whole smear of one ionic cell. Its artificial self-energy is at most \(C(n_i+1)^2/S_i\) by the bounded convolved Coulomb kernel. For \(n_i\ge2\), the full on-site pair repulsion is at least
+\(n_i(n_i-1)/(4\ell_i)\), because each distance is at most \(2\ell_i\).
+The half reserved above is therefore at least
+\(n_i(n_i-1)/(8\ell_i)\). Since \((n_i+1)^2/[n_i(n_i-1)]\) is uniformly
+bounded for \(n_i\ge2\), choosing \(M\) large enough makes the artificial
+self-cost no greater than this reserved half. For \(n_i=0\), the empty-site penalty pays the cost \(O(S_i^{-1})\). Exterior self-cost and softening losses are paid from the \(-\mu n_F\) term. The retained positive \(D(\rho_D)\) is common to the next comparison.
 
-At neutral site \(i\) also smear the nucleus and electron, at radius \(T_i=M\ell_i\). This gives site-dependent potential \(\Phi_i=\zeta_{T_i}*\Phi_D\), not a single site-independent smeared field. Interactions with other localized sites have no softened attraction because their support radii are small relative to the separation; like-charge repulsions can only decrease. Exterior electrons can soften neutral nuclear attraction in disjoint balls of radius \(T_i+S_*\), costing another \(C n_F/\ell_{\min}\). The cross lower bound is thus the sum of
+For the coupling to neutral site \(i\), smear its nucleus and electron
+at radius \(T_i=M\ell_i\). The convolution potential tested by that site
+is \(\Phi_i=\zeta_{T_i}*\Phi_D\). Interactions with other localized sites have no softened attraction because their support radii are small relative to the separation; like-charge repulsions can only decrease. Exterior electrons can soften neutral nuclear attraction in disjoint balls of radius \(T_i+S_*\), costing another \(C n_F/\ell_{\min}\). The cross lower bound is thus the sum of
 \[
  W_i(x_i)=\Phi_i(y_i)-\Phi_i(y_i+x_i)
 \]
-less this cost. Set \(t_i=\sup_{B(y_i,\ell_i)}|\nabla\Phi_i|\). Convolution Cauchy--Schwarz and disjoint enlarged balls give
+less this cost. Set \(t_i=\sup_{B(y_i,\ell_i)}|\nabla\Phi_i|\). For \(u\in B(y_i,\ell_i)\), the convolution determining
+\(\nabla\Phi_i(u)\) uses points of \(B(y_i,T_i+\ell_i)\); its kernel has
+squared \(L^2\) norm \(CT_i^{-3}\). Cauchy--Schwarz and disjointness of
+these enlarged balls therefore give
 \[
  t_i^2\le C T_i^{-3}
         \int_{B(y_i,T_i+\ell_i)}|\nabla\Phi_D|^2,\qquad
  \sum_i\ell_i^2 t_i^2\le C\ell_{\min}^{-1}D(\rho_D).
 \]
-Here \(\int|\nabla\Phi_D|^2=8\pi D(\rho_D)\). These bounds hold for arbitrary fixed defect coordinates and charges.
+The last step uses \(\ell_i^2/T_i^3=M^{-3}\ell_i^{-1}\) and
+\(\int|\nabla\Phi_D|^2=8\pi D(\rho_D)\), the Coulomb form identity. These bounds hold for arbitrary fixed defect coordinates and charges.
 
-Let \(P_i=|g_i\rangle\langle g_i|\) on the spatial neutral cell, with the spin identity understood, and \(Q_i=1-P_i\). The ground compression \(P_iW_iP_i=c_iP_i\) vanishes for every remote smeared source disjoint, after both smearings, from \(B(y_i,\ell_i)\), by harmonic averaging against the radial ground density. This includes all localized defect cells. An exceptional exterior electron affects at most one neutral neighborhood; its potential is bounded by \(C/S_*\), so \(\sum_i|c_i|\le C n_F/\ell_{\min}\). Since \(|W_i|\le\ell_i t_i\), the two mixed and excited terms in its form are bounded in absolute value by \(3\ell_it_i\|Q_i\psi\|\|\psi\|\) beyond the ground compression. Young's inequality gives the operator lower bound
+Let \(P_i=|g_i\rangle\langle g_i|\) on the spatial neutral cell, with the spin identity understood, and \(Q_i=1-P_i\). The ground compression \(P_iW_iP_i=d_iP_i\) vanishes for every remote smeared source disjoint, after both smearings, from \(B(y_i,\ell_i)\), by harmonic averaging against the radial ground density. This includes all localized defect cells. An exceptional exterior electron affects at most one neutral neighborhood: its center must be within
+\(T_i+\ell_i+S_*\) of the site, and these enlarged balls are disjoint.
+Its smeared potential is bounded by \(C/S_*\) by scaling of the radial
+blob. Hence \(\sum_i|d_i|\le C n_F/\ell_{\min}\). Since \(|W_i|\le\ell_i t_i\), decompose a vector into its \(P_i\) and
+\(Q_i\) components. The sum of the mixed expectations and excited
+expectation has absolute value at most
+\(\ell_i t_i(2\|P_i\psi\|\|Q_i\psi\|+\|Q_i\psi\|^2)
+\le3\ell_i t_i\|Q_i\psi\|\|\psi\|\). Young's inequality gives the operator lower bound
 \[
- W_i\ge-\beta_R Q_i-\bigl(|c_i|+C\beta_R^{-1}\ell_i^2t_i^2\bigr)I,\qquad
+ W_i\ge-\beta_R Q_i-\bigl(|d_i|+C\beta_R^{-1}\ell_i^2t_i^2\bigr)I,\qquad
  \beta_R=\ell_{\min}^{-1/2}.
 \]
-Summing first at fixed defects, then integrating, uses at most \(C\ell_{\min}^{-1/2}D(\rho_D)\) of the same retained positive Coulomb energy. The scalar costs fit into the exterior penalty. This leaves only a vanishing fraction of the neutral excitation energy sacrificed, uniformly in all ionic occupancies and exterior coordinates.
+Summing first at fixed defects, then integrating, uses at most \(C\ell_{\min}^{-1/2}D(\rho_D)\) of the same retained positive Coulomb energy. The scalar costs fit into the exterior penalty. The remaining excitation loss is \(\beta_R\sum_{i\,\mathrm{neutral}}Q_i\).
+It is at most \(o_R(1)\) times the neutral excitation energy by its
+uniform one-site gap. By increasing the lower bound on \(R\), all
+scalar losses from the defect comparison and the two cross comparisons
+are absorbed in the same available exterior and ionic penalties;
+all constants are independent of their occupancies.
 
 \section{The neutral lower bound at arbitrary spacings}
 
 On the neutral cells set \(H_0=\sum_i(h_i-e_i)\). By Newton averaging, \(P_iV_{ij}P_i=0\) as an operator on cell \(j\). Write
 \[
- T_{ij}=-\nabla^2|y_i-y_j|^{-1},\quad T_{ii}=0,\qquad
+ T_{ij}=-(\nabla^2 f)(y_i-y_j)\quad(i\ne j),\qquad T_{ii}=0,\qquad
  V_{ij}=x_i\cdot T_{ij}x_j+Z_{ij}.
 \]
-The notation \(T_{ij}\) denotes the negative Hessian of the inverse-distance kernel evaluated at \(y_i-y_j\). Taylor's theorem gives \(\|Z_{ij}\|\le C(\ell_i+\ell_j)^3r_{ij}^{-4}\le C_A(\log r_{ij})^3r_{ij}^{-4}\). Shell packing gives absolute row sums at most \(C_A(\log R)^3 R^{-4}\). Extract pair creation \(P_iP_j\to Q_iQ_j\) and its adjoint. All other \(Z_{ij}\) terms are supported on \(1-P_iP_j\) on both sides and are controlled in form by \(\|Z_{ij}\|(\langle Q_i\rangle+\langle Q_j\rangle)\), whose sum is \(o_R(1)H_0\) by the fixed gap.
+Here \(f(u)=|u|^{-1}\). The mixed Taylor estimate above gives
+\(\|Z_{ij}\|\le C(\ell_i+\ell_j)^3r_{ij}^{-4}\le
+C_A(\log r_{ij})^3r_{ij}^{-4}\), since \(s_i,s_j\le r_{ij}\).
+A dyadic shell of radii from \(2^kR\) to \(2^{k+1}R\) has at most
+\(C2^{3k}\) sites; summing its upper bound
+\(C_A2^{-k}R^{-4}(\log R+(k+1)\log2)^3\) gives the absolute row sum
+\(C_A(\log R)^3R^{-4}\). The compression \(P_i Z_{ij}P_i\) and its counterpart at \(j\) vanish:
+this holds for \(V_{ij}\) by the radial Newton average and for the
+dipole term by parity. Thus its only matrix block from \(P_iP_j\) goes
+to \(Q_iQ_j\). Extract this creation block and its adjoint; the
+remainder equals \((1-P_iP_j)Z_{ij}(1-P_iP_j)\). Its absolute form
+is bounded by \(\|Z_{ij}\|\langle1-P_iP_j\rangle\le
+\|Z_{ij}\|(\langle Q_i\rangle+\langle Q_j\rangle)\). Summing and
+using the gap costs \(o_R(1)H_0\).
 
-The dipole term is at the critical non-absolutely-summable power, so use a quadratic form bound instead. For finite vector coefficients \(p_i\), let \(F(x)=\sum_i p_i\zeta_{s_i/4}(x-y_i)\), with the normalized radial blobs on disjoint balls. Fourier representation of the Coulomb form gives
+The dipole term is at the critical non-absolutely-summable power, so use a quadratic form bound instead. For finite real vector coefficients \(p_i\), let \(F(x)=\sum_i p_i\zeta_{s_i/4}(x-y_i)\), with the normalized radial blobs on disjoint balls. The Fourier multiplier of the Coulomb energy on \(\operatorname{div}F\)
+is \(2\pi |\xi\cdot\widehat F(\xi)|^2/|\xi|^2\) in the unitary
+Fourier convention. By Plancherel and the disjoint blob supports this gives
 \[
  0\le D(\operatorname{div}F)\le C\|F\|_2^2
       \le C\sum_i |p_i|^2/s_i^3 .
 \]
-Off-diagonal coefficients are the exact intersite dipole tensor by integration by parts and two harmonic mean-value averages, and the diagonal has the same bound. Subtract the diagonal and polarize to obtain
+For distinct sites, integrating by parts in both variables gives the
+negative Hessian of the Coulomb kernel, averaged against the two blobs.
+The components of the Hessian are harmonic off their singularity, and
+both blob supports are disjoint; two radial mean-value averages give
+exactly \(T_{ij}\). The diagonal contribution of each blob is
+nonnegative and bounded by \(C|p_i|^2/s_i^3\) by the preceding Fourier
+bound. Subtracting the diagonal shows the off-diagonal real symmetric
+tensor is bounded in quadratic form between plus and minus this
+weighted norm. The resulting real symmetric matrix extends to the complex weighted
+space with the same norm. Polarization gives
 \[
  \left|\sum_{i,j}p_i^*T_{ij}q_j\right|
  \le C\Bigl(\sum_i|p_i|^2/s_i^3\Bigr)^{1/2}
        \Bigl(\sum_j|q_j|^2/s_j^3\Bigr)^{1/2}.
 \]
-The bound also holds for Hilbert-valued coordinates by basis extension. In each Cartesian component write \(x_i=b_i+b_i^\dagger+c_i\) with \(b_i=P_ix_iQ_i\) and \(c_i=Q_ix_iQ_i\). After taking out pair creation and annihilation, reorder only distinct sites so every remaining expectation is a pairing of Hilbert-valued vectors \(b_i\psi,c_i\psi\) against \(T_{ij}\) (for example \(b_ib_j^\dagger=b_j^\dagger b_i\)). Their squared weighted norms are bounded by \(C\sup_i(\ell_i^2/s_i^3)\sum_i\langle Q_i\rangle\). This costs \(o_R(1)H_0\), not an absolute dipole sum.
+The bound also holds for Hilbert-valued coordinates by basis extension. In each Cartesian component write \(x_i=b_i+b_i^\dagger+c_i\) with \(b_i=P_ix_iQ_i\) and \(c_i=Q_ix_iQ_i\). After taking out pair creation and annihilation, reorder only distinct sites so every remaining expectation is a pairing of Hilbert-valued vectors \(b_i\psi,c_i\psi\) against \(T_{ij}\) (for example \(b_ib_j^\dagger=b_j^\dagger b_i\)). In each Cartesian component, \(\|b_i\psi\|,\|c_i\psi\|\le
+\ell_i\|Q_i\psi\|\). Their squared weighted norms are consequently at
+most \(C\sup_i(\ell_i^2/s_i^3)\sum_i\langle Q_i\rangle\). The factor
+\(\sup_{u\ge R}(A\log u)^2/u^3\to0\) and the gap give a uniform
+\(o_R(1)H_0\) control of all the remaining dipole blocks.
 
 \section{A positive square for the pair creation term}
 
-Use real one-site eigenmodes in \(Q_i\), and write \(\mathcal A=\bigoplus_i(h_i-e_i)|_{Q_i}\). Its spectrum is separated from zero uniformly. Embed the neutral tensor product in an auxiliary boson Fock space by mapping each one-site ground state to the local vacuum and each excitation mode to a single boson in that mode. The image has at most one boson per site; spin is a separate factor. The compressed free and extracted pair terms are exactly those of \(d\Gamma(\mathcal A)\) and
+Use real orthonormal one-site eigenmodes in \(Q_i\) (the Dirichlet
+operators have compact resolvent), and write
+\(\mathcal A=\bigoplus_{i\,\mathrm{neutral}}(h_i-e_i)|_{Q_i}\).
+If there are fewer than two neutral sites, the extracted pair term is
+zero; the same lower bound applies directly. Its spectrum is separated from zero uniformly. Embed the neutral tensor product in an auxiliary boson Fock space by mapping each one-site ground state to the local vacuum and each excitation mode to a single boson in that mode. The image has at most one boson per site; spin is a separate factor. The compressed free and extracted pair terms are exactly those of \(d\Gamma(\mathcal A)\) and
 \[
  \frac12\sum_{\alpha,\gamma}K_{\alpha\gamma}
        (b_\alpha^\dagger b_\gamma^\dagger+b_\alpha b_\gamma).
 \]
-Here the off-diagonal site block of the real symmetric \(K\) is the coefficient array of \(Q_iQ_jV_{ij}g_i g_j\), and diagonal site blocks vanish. The dipole transition maps have norms at most \(\ell_i\). The weighted tensor bound just proved bounds their contribution to \(\|K\|\) by \(C\sup_i(\ell_i^2/s_i^3)\), and absolute Schur bounds the remainder by \(C_A(\log R)^3R^{-4}\). Thus \(\|K\|=o_R(1)\), and \(K\) is Hilbert--Schmidt for every finite site count, because each pair block is a two-site \(L^2\) vector.
+Here \(\alpha,\gamma\) range over the real site-excitation modes. For
+\(\alpha=(i,u),\gamma=(j,v)\) with \(i\ne j\), set
+\(K_{\alpha\gamma}=\langle u\otimes v,V_{ij}g_i\otimes g_j\rangle\),
+with zero diagonal site blocks. Thus \(K\) is real symmetric, and the
+ordered sum with factor one half counts each site pair once. Acting
+on two local vacua the product of creation operators has no additional
+occupation factor; projecting to at most one boson per site gives the
+exact creation block from \(P_iP_j\) to \(Q_iQ_j\). The map \(B_i:\mathbb R^3\to Q_i\) given by
+\(B_i v=Q_i(v\cdot x_i)g_i\) has norm at most \(\ell_i\). The dipole
+block is \(B_i T_{ij} B_j^*\). Inserting \(p_i=B_i^*u_i\) and
+\(q_j=B_j^*v_j\) into the weighted tensor estimate bounds this block
+operator by \(C\sup_i(\ell_i^2/s_i^3)\) in norm. The remainder is bounded
+by absolute Schur row and column sums \(C_A(\log R)^3R^{-4}\). Thus \(\|K\|=o_R(1)\), and \(K\) is Hilbert--Schmidt for every finite site count, because each pair block is a two-site \(L^2\) vector.
 
-Allocate the already estimated neutral form losses and an extra fraction \(C\|K\|^2\) of the free energy, leaving \(\mathcal A'=(1-o_R(1))\mathcal A\). Its gap remains uniform. The real symmetric operator
+Let \(\delta_R\to0\) control the fraction of \(H_0\) paid for all
+preceding neutral errors. In the positive-square estimate below choose
+\(\mathcal A'=(1-\delta_R-C_0\|K\|^2)\mathcal A\), with a sufficiently
+large constant \(C_0\) fixed uniformly. For sufficiently large \(R\)
+this factor exceeds \(1/2\), so the gap is uniform. We retain the extra
+\(C_0\|K\|^2\) of free excitation energy to pay the normal term below. The real symmetric operator
 \[
  X=\int_0^\infty e^{-t\mathcal A'}K e^{-t\mathcal A'}\,dt
 \]
-solves \(\mathcal A'X+X\mathcal A'=K\). The gap and \(\|(\mathcal A')^{1/2}e^{-t\mathcal A'}\|\le C t^{-1/2}e^{-gt/4}\) imply \(\|(\mathcal A')^{1/2}X(\mathcal A')^{-1/2}\|\le C_g\|K\|\). Therefore \(X\mathcal A'X\le C_g\|K\|^2\mathcal A'\), payable by the extra free fraction. Expand the positive form \((b+Xb^\dagger)^\dagger\mathcal A'(b+Xb^\dagger)\): the anomalous term is exactly the pair creation term by symmetrization of \(\mathcal A'X\), with added normal term \(d\Gamma(X\mathcal A'X)\) and scalar \(\operatorname{Tr}(X\mathcal A'X)\) from the bosonic commutators. The extracted free-plus-pair form is consequently bounded below by
+solves \(\mathcal A'X+X\mathcal A'=K\). If \(g_*>0\) is a uniform lower bound on the gap of \(\mathcal A'\),
+then spectral calculus gives
+\(\|(\mathcal A')^{1/2}e^{-t\mathcal A'}\|\le Ct^{-1/2}e^{-g_*t/2}\)
+and \(\|e^{-t\mathcal A'}(\mathcal A')^{-1/2}\|\le
+ g_*^{-1/2}e^{-g_*t}\). Integrating their product times \(\|K\|\)
+shows \(\|(\mathcal A')^{1/2}X(\mathcal A')^{-1/2}\|\le C_{g_*}\|K\|\). Therefore \(X\mathcal A'X\le C_{g_*}\|K\|^2\mathcal A'\) in form
+sense. Choose \(C_0\ge C_{g_*}\) using half the original uniform gap as
+\(g_*\), so the extra free fraction bounds this added term. In finite mode truncations expand the positive form
+\((b+Xb^\dagger)^\dagger\mathcal A'(b+Xb^\dagger)\). The mixed terms
+\(b^\dagger\mathcal A'Xb^\dagger\) and \(bX\mathcal A'b\) yield one
+half of the symmetrized coefficient \(\mathcal A'X+X\mathcal A'=K\).
+The last term \(bX\mathcal A'Xb^\dagger\) normal-orders as
+\(d\Gamma(X\mathcal A'X)+\operatorname{Tr}(X\mathcal A'X)\) by the
+canonical boson commutators, since the matrix is real symmetric.
+Thus positivity furnishes a lower bound for the free-plus-pair form
+once its normal term is paid by the reserved free energy. The extracted free-plus-pair form is consequently bounded below by
 \[
  -\operatorname{Tr}(X\mathcal A'X)
    =-\frac12\sum_{\alpha,\gamma}
         \frac{|K_{\alpha\gamma}|^2}{a'_\alpha+a'_\gamma}.
 \]
-Here \(a'_\alpha\) are the eigenvalues of \(\mathcal A'\); use the explicit entries of \(X\) and symmetry to get the identity. Truncate in the one-site eigenbasis first, using the uniform form bound and Hilbert--Schmidt convergence, then compress to the hard-core subspace. The ordered-pair factor \(1/2\) cancels the two orientations of each unordered site pair. No assertion of canonical boson commutators on the original hard-core excitations is needed.
+Here \(a'_\alpha\) are the eigenvalues of \(\mathcal A'\). In this
+basis \(X_{\alpha\gamma}=K_{\alpha\gamma}/(a'_\alpha+a'_\gamma)\), so
+\(\operatorname{Tr}(X\mathcal A'X)=\sum_{\alpha,\gamma}
+ a'_\gamma|K_{\alpha\gamma}|^2/(a'_\alpha+a'_\gamma)^2\);
+symmetry in the indices yields the displayed equality. The scalar is
+finite by the gap and Hilbert--Schmidt bound.
 
-For each site pair, the vector of \(K\) is \(r_{ij}^{-3}D_e(g_i\otimes g_j)\) plus an \(L^2\) error at most \(C_A(\log r_{ij})^3r_{ij}^{-4}\). The leading source is odd in each variable, and the weighted convergence \(xg_i\to xg\) and uniform odd-sector gap give convergence of the corresponding two-site resolvent expression to \(C_6\). This is uniform: any sequences of growing \(\ell_i,\ell_j\) have the same limit and rotations remove the orientation dependence. The error after division by \(r_{ij}^{-3}\) is bounded by \(C_A(\log r_{ij})^3/r_{ij}\), vanishing uniformly for \(r_{ij}\ge R\). The neutral lower bound relative to its own atomic ground sum is thus
+To pass from finite modes to the cell space, use the product of the
+finite one-site spectral projections including each ground state.
+These projections commute with \(H_0\), preserve the at-most-one-boson
+constraint, and converge strongly in the excitation form norm on
+its domain. For fixed finite atom count the extracted pair blocks are
+bounded two-site transition operators, whose truncations converge in
+operator norm by convergence of the corresponding \(L^2\) vectors.
+The finite-mode estimates have the same norm bound on \(K\), and their
+scalar sums tend to the full sum by monotone convergence of the
+nonnegative summands. The resulting form bound thus holds after
+compression to the cell subspace. The bosonic commutators were used only
+in the auxiliary Fock space. The ordered-pair factor \(1/2\) cancels
+the two orientations of each unordered pair.
+
+For each site pair, the vector of \(K\) is \(r_{ij}^{-3}D_e(g_i\otimes g_j)\) plus an \(L^2\) error at most \(C_A(\log r_{ij})^3r_{ij}^{-4}\). The leading source is odd in each variable. The two-site inverse on
+these sectors is the integral of the tensor product of the one-site
+semigroups for the shifted odd-sector operators. Under exhaustion of
+the two Dirichlet balls these zero-extended semigroups converge strongly
+for each positive time by the one-site strong resolvent convergence
+and \(e_i\to-1/2\). Their product has norm bounded by
+\(e^{-2g_*t}\) (with the projected subspaces understood), so the
+Laplace integral converges strongly by dominated convergence.
+Together with \(xg_i\to xg\) and the common scaling factor of
+\(\mathcal A'\), this proves convergence of the two-site resolvent
+quadratic form to \(C_6\). It is uniform as both radii tend to infinity:
+any two sequences of radii obey the same exhaustion limit, and radial
+symmetry removes dependence on the oriented unit vector. The error after division by \(r_{ij}^{-3}\) is bounded by \(C_A(\log r_{ij})^3/r_{ij}\), vanishing uniformly for \(r_{ij}\ge R\). The neutral lower bound relative to its own atomic ground sum is thus
 \[
  -(C_6+o_R(1))\sum_{\substack{i<j\\\text{both neutral}}}r_{ij}^{-6}.
 \]
-All per-pair coefficient errors are measured in the corresponding \(r_{ij}^{-6}\), not in the site count.
+Indeed, if the pair vector is \(r_{ij}^{-3}(u_{ij}+v_{ij})\) with
+\(\|v_{ij}\|=o_R(1)\) uniformly, the difference of the resolvent
+quadratic forms is bounded by
+\((2g_*)^{-1}(2\|u_{ij}\|\|v_{ij}\|+\|v_{ij}\|^2)r_{ij}^{-6}\),
+using the uniform bound on \(\|xg_i\|\). Hence the errors sum against
+the actual pair weight.
 
 Lastly,
 \[
@@ -173,15 +449,26 @@ Lastly,
     \le C\sum_i e^{-c\ell_i}
     =o_R(1)\sum_i s_i^{-6}=o_R(1)W_6
 \]
-by the choice \(cA>6\) and the nearest-pair count. Dropping the remaining nonnegative defect penalties and increasing the neutral pair sum to the full sum gives the uniform lower bound on each assignment fiber. Sum the exact IMS localization norms to one. The full-space lower bound applies to every spin sector, and the trial yields the upper bound in every such sector.
+by the choice \(cA>6\) and the nearest-pair count. Dropping the remaining nonnegative defect penalties and increasing the neutral pair sum to the full sum gives the uniform lower bound on each assignment fiber. The product IMS partition gives \(\sum_{\nu}\|\chi_{\nu}\Psi\|^2=1\),
+so summing the localized bounds proves the full-space lower estimate.
+It applies in every spin sector; the upper trial is also available in
+each sector. The ratio of either one-sided error to \(W_6>0\) is uniformly
+bounded for all sufficiently large \(R\). For every fixed upper accuracy
+parameter \(\varepsilon\), its uniform upper limit is at most
+\(C\varepsilon\), and the lower error tends to zero. Taking
+\(\varepsilon\downarrow0\), the supremum of the absolute relative
+error over configurations of minimum separation at least \(R\) and
+all allowed spin sectors defines the required deterministic \(\omega(R)\).
+
+\paragraph{AI acknowledgment.} GPT-6.3 Astra assisted the research.
 
 \begin{thebibliography}{9}
 
 
-\bibitem{ref1} I. Anapolitanos. \href{https://arxiv.org/abs/1308.4808v2}{Remainder estimates for the long range behavior of the van der Waals interaction energy}. Theorems 1.4--1.5 give the leading London coefficient with count-dependent separation hypotheses and remainders.
-\bibitem{ref2} I. Anapolitanos and M. Hofacker. \href{https://arxiv.org/abs/2611.20206}{Energy and radius estimates for molecules}, pp. 2--3. The joint-limit issue and separated-atom ionization setting.
-\bibitem{ref3} E. H. Lieb and W. E. Thirring. \href{https://doi.org/10.1103/PhysRevA.34.40}{Universal nature of van der Waals forces for Coulomb systems}. Phys. Rev. A 34 (1986), 40--46. Earlier molecular-attraction upper methods.
-\bibitem{ref4} I. Anapolitanos and I. M. Sigal. \href{https://publikationen.bibliothek.kit.edu/en/1000070276}{Long-range behavior of the van der Waals force}. Comm. Pure Appl. Math. 70 (2017), no. 9. Earlier exact fixed-count London asymptotics.
+\bibitem{ref1} I. Anapolitanos, \emph{Remainder estimates for the long range behavior of the van der Waals interaction energy}, \href{https://arxiv.org/abs/1308.4808v2}{arXiv:1308.4808v2}.
+\bibitem{ref2} I. Anapolitanos and M. Hofacker, \emph{Energy and radius estimates for molecules}, \href{https://arxiv.org/abs/2611.20206}{arXiv:2611.20206}.
+\bibitem{ref3} E. H. Lieb and W. E. Thirring, Universal nature of van der Waals forces for Coulomb systems, \emph{Phys. Rev. A} \textbf{34} (1986), 40--46, \href{https://doi.org/10.1103/PhysRevA.34.40}{doi:10.1103/PhysRevA.34.40}.
+\bibitem{ref4} I. Anapolitanos and I. M. Sigal, Long-range behavior of the van der Waals force, \emph{Comm. Pure Appl. Math.} \textbf{70} (2017), 1633--1671, \href{https://doi.org/10.1002/cpa.21695}{doi:10.1002/cpa.21695}.
 
 \end{thebibliography}
 \end{document}

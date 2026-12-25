@@ -4,7 +4,7 @@
 
 Among origin-symmetric convex bodies, equality in the Berezovik–Karasev capacity-product bound holds exactly for positive dilations of linear symplectic images of the Euclidean unit ball, with no boundary regularity assumption.
 
-[**Paper**](symplectic-polar-ehz-capacity-equality.pdf) · [alphaXiv v1](https://www.alphaxiv.org/abs/2612.symplectic-polar-capacity-equalityv1.pdf) · [LaTeX](symplectic-polar-ehz-capacity-equality.tex) · [Citation](citation.bib)
+[**Paper**](symplectic-polar-ehz-capacity-equality.pdf) · [alphaXiv v2](https://www.alphaxiv.org/abs/2612.symplectic-polar-capacity-equalityv2.pdf) · [LaTeX](symplectic-polar-ehz-capacity-equality.tex) · [Citation](citation.bib)
 
 Lean: [the full manuscript proof](lean-planar-santalo-reduction/) is kernel-verified relative to the six explicit standard/cited EHZ capacity properties. It includes both directions of the unnormalized equality classification, the capacity-product upper bound, and the self-polar capacity-π consequence. The EHZ capacity construction and proofs of those cited capacity properties remain external. [Contact-to-ellipsoid sources](lean/).
 

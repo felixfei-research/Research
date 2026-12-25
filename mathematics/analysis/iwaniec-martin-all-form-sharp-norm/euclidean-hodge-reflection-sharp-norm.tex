@@ -10,11 +10,12 @@
 \newcommand{\dd}{\mathrm{d}}
 \newcommand{\Lp}{L^p}
 \newtheorem{theorem}{Theorem}
+\numberwithin{equation}{section}
 \allowdisplaybreaks[2]
 \setlength{\emergencystretch}{2em}
 \title{The sharp norm of the Euclidean Hodge reflection}
 \author{Felix Dongting Fei}
-\date{21 December 2026 (manuscript date)}
+\date{21 December 2026; revised 24 December 2026}
 
 \begin{document}
 \maketitle
@@ -24,12 +25,13 @@ For every dimension \(n\geq2\) and \(1<p<\infty\), the exact-minus-coexact
 reflection on Euclidean differential forms has strong \(L^p\) norm
 \(\max\{p-1,(p-1)^{-1}\}\) on each degree \(1\leq k\leq n-1\) and on the whole
 exterior algebra with its pointwise Hilbert norm. This holds for real or
-complex coefficients. The two endpoint degrees alone have norm one.
-Following an extension announced by Agazzi et al.\ after their planar
-theorem, we give an all-form proof. Its main step is contact on the slack
-set of a constrained projection in a coclosed gauge. Even mollification
-gives a quadratic variational deficit against a perturbation linear in
-the smoothing length.
+complex coefficients. On degrees \(0\) and \(n\) separately the norm is
+one for every \(p\). Following the higher-dimensional direction announced
+by Agazzi et al.\ after their planar theorem, we prove the estimate on
+all exterior forms. The main step is a contact lemma for constrained
+primitives in a coclosed gauge: even mollification produces a quadratic
+variational deficit, while admissible perturbations have linear size
+in the smoothing length.
 \end{abstract}
 
 \section{Statement and relation to the planar result}
@@ -64,22 +66,21 @@ This gives Iwaniec--Martin's Conjecture 8.5 in the Euclidean norm
 \cite[\S8, Theorem 8.4 and Conjecture 8.5, p.~57]{IM}, including the
 vector-field case posed by Iwaniec--Sbordone
 \cite[\S9, Eqs.~(9.2) and (9.4), Conjecture 9.1, p.~538]{IS}.
-The norm convention is exact-minus-coexact; replacing \(S\) by \(-S\)
-would not change the norm.
+Earlier upper bounds on the whole algebra were obtained by
+Hyt\"onen \cite{Hyt} and Petermichl, Slavin and Wick \cite{PSW}.
 
 Agazzi et al.\ proved the sharp planar norm and developed the underlying
 projection and truncation argument \cite[Theorem 1, Corollary 2 and
 Lemmas 3--4]{Agazzi}. In \S1 of both versions, they explicitly announced
-higher-dimensional form-valued consequences and later papers, crediting
-the connections to Iwaniec--Martin and Iwaniec--Sbordone.
-Following their announced extension, we give an all-form proof.
-The planar contact proof uses a scalar cone and maximum/minimum
-argument. We instead prove contact by an even-mollification estimate and
-two opposite perturbations of an exterior primitive, reprojected into
-the coclosed gauge. The integrand and projection architecture are those
-of the planar argument; the upper estimate below acts on the joint
-Hilbert norm, rather than summing estimates degree by degree.
-The theorem is about the strong norm of this Euclidean operator only.
+higher-dimensional consequences for form-valued transforms. The planar
+contact proof uses a scalar cone and a maximum/minimum argument; the
+gradient-constrained approximation of Buccheri, Leonori and Rossi
+\cite[Theorems 1.1 and 2.6]{BLR} is another scalar precedent. We
+retain the planar truncation integrand and variational structure but
+prove contact by even mollification and two opposite perturbations of
+an exterior primitive. Reprojection into the coclosed gauge preserves
+the derivative of these perturbations. The resulting integral
+inequality acts directly on the joint Hilbert norm of all degrees.
 
 \section{Contact for the constrained exterior primitive}\label{sec:contact}
 
@@ -94,12 +95,17 @@ is zero at frequency zero, and at \(\xi\ne0\) is
 \[
  \Pi(\xi)=|\xi|^{-2}\iota_\xi(\xi\wedge).
 \]
-The identity
-\((\xi\wedge)\iota_\xi+\iota_\xi(\xi\wedge)=|\xi|^2 I\), together with
-\((\xi\wedge)^2=0\), gives \(d\Pi=d\) even distributionally. In degree
-zero \(\Pi\) just subtracts the mean. It may change a potential's
-support, but it preserves its derivative and hence the derivative's
-support, which is the support used in the constraint.
+Indeed, \(\Pi(\xi)\) is selfadjoint and idempotent and has range
+\(\ker\iota_\xi\), by the exterior-algebra identities
+\[
+ (\xi\wedge)\iota_\xi+\iota_\xi(\xi\wedge)=|\xi|^2 I,
+ \qquad (\xi\wedge)^2=\iota_\xi^2=0.
+\]
+They also give \((\xi\wedge)\Pi(\xi)=\xi\wedge\), so \(d\Pi=d\)
+distributionally, including the zero frequency. In degree zero
+\(\Pi\) subtracts the mean. The bounded Fourier multiplier preserves
+smoothness of smooth periodic inputs and preserves the support of
+their exterior derivative.
 
 Fix a constant \(a\in E\), \(R>0\) with \(|a|\le R\), and a smooth
 periodic \(\eta\in H\). Let \(\zeta\) be the \(L^2\) projection of
@@ -115,48 +121,61 @@ admit a weak-* subsequential limit (the \(L^1\) predual is separable).
 That representative has the same bound and agrees with the
 distributional limit. Set \(h=\eta-\zeta\). The projection gives
 \begin{equation}
- \int_Q h\cdot(\xi-\zeta)\le0\qquad(\xi\in C),\tag{2.1}\label{eq:proj}
+ \int_Q h\cdot(\xi-\zeta)\le0\qquad(\xi\in C),\label{eq:proj}
 \end{equation}
 where \(\xi\) denotes a test potential. We show
 \begin{equation}
- d\eta=d\zeta\quad\text{a.e. on }\{|a+d\zeta|<R\},\tag{2.2}\label{eq:contact}
+ d\eta=d\zeta\quad\text{a.e. on }\{|a+d\zeta|<R\},\label{eq:contact}
 \end{equation}
 and
 \begin{equation}
- \int_Q (a+d\zeta)\cdot(d\eta-d\zeta)\ge0.\tag{2.3}\label{eq:angle}
+ \int_Q (a+d\zeta)\cdot(d\eta-d\zeta)\ge0.\label{eq:angle}
 \end{equation}
 
 Translations \(\tau_y\) preserve \(H\) and \(C\). Projection onto \(C\)
 commutes with translations and is nonexpansive. Thus
-\(\|\tau_y\zeta-\zeta\|_2\le\|\tau_y\eta-\eta\|_2\);
-the difference-quotient characterization yields
-\(\zeta,h\in H^1\), with the coclosed constraint retained.
+\(\|\tau_y\zeta-\zeta\|_2\le\|\tau_y\eta-\eta\|_2\).
+Using \(y=te_j\), the right side is bounded by
+\(|t|\|\partial_j\eta\|_2\). The difference-quotient characterization
+therefore yields \(\zeta,h\in H^1\), with the coclosed constraint
+retained. Write \(\nabla\) for the coefficientwise Euclidean gradient.
 
 For \eqref{eq:contact}, choose a smooth, nonnegative even probability
 mollifier \(\rho_t\) supported in the ball of radius \(t\), periodized
 for \(t\) smaller than the injectivity radius. Put
 \(\zeta_t=\rho_t*\zeta\) and \(z_t=a+d\zeta_t=\rho_t*z\), where
 \(z=a+d\zeta\). Then \(\zeta_t\in C\), \(|z_t|\le R\), and
-\(\|Dz_t\|_\infty\le C R/t\). Evenness gives the exact identity
+\(\|\nabla z_t\|_\infty\le C R/t\). Evenness gives the exact identity
 \begin{equation}
 \begin{split}
  \int_Q h\cdot(\zeta_t-\zeta)
  &= -\tfrac12\int \rho_t(y)\!
         \left[\int_Q(\tau_y h-h)\cdot(\tau_y\zeta-\zeta)\right]\,\dd y\\
- &= O\!\big(t^2\|Dh\|_2\|D\zeta\|_2\big).
-\end{split}\tag{2.4}\label{eq:even}
+ &= O\!\big(t^2\|\nabla h\|_2\|\nabla\zeta\|_2\big).
+\end{split}\label{eq:even}
 \end{equation}
-The bound follows from the \(H^1\) translation inequalities and is on
-the absolute value; the left side is nonpositive by \eqref{eq:proj}.
+For the first equality, expand the product of differences, change
+variables in one cross term and use \(\rho_t(y)=\rho_t(-y)\).
+The absolute value is bounded by
+\(\frac12\|\nabla h\|_2\|\nabla\zeta\|_2
+ \int \rho_t(y)|y|^2\,\dd y\),
+and the left side is nonpositive by \eqref{eq:proj}.
 
 Fix \(0<\varepsilon<R/2\). Choose a smooth real cutoff \(\chi\) on \(E\)
-equal to one on \(\{|z|\le R-2\varepsilon\}\) and supported in
+with values in \([0,1]\), equal to one on
+\(\{|z|\le R-2\varepsilon\}\) and supported in
 \(\{|z|\le R-\varepsilon\}\). For any fixed smooth periodic test
 potential \(\phi\) take \(\psi_t=ct\chi(z_t)\phi\).
-The first-order product rule and the bound on \(t\|Dz_t\|_\infty\)
-give \(\|d\psi_t\|_\infty\le c C(R,\chi,\phi,n)\) for \(0<t\le1\).
-Moreover, \(d\psi_t\) vanishes off \(\{|z_t|\le R-\varepsilon\}\)
-because both \(\chi\) and its derivative vanish there.
+The product and chain rules give
+\[
+ \|d\psi_t\|_\infty\le c t\left(
+ C_n\|\nabla_E\chi\|_\infty\|\nabla z_t\|_\infty\|\phi\|_\infty
+ +\|\chi\|_\infty\|d\phi\|_\infty\right)\le c C(R,\chi,\phi,n),
+\]
+where \(\nabla_E\) differentiates the cutoff in the real coefficient
+space \(E\), and \(0<t\le1\) is small enough for periodization.
+Both summands of \(d\psi_t\) vanish off
+\(\{|z_t|\le R-\varepsilon\}\).
 Choose \(c>0\) independent of \(t\) to make this bound at most
 \(\varepsilon\). Then \(\zeta_t\pm\Pi\psi_t\in C\): their derivatives
 give \(z_t\pm d\psi_t\), which obey the constraint, and the projection
@@ -166,7 +185,7 @@ ensures membership in \(H\). Since \(h\in H\),
 \begin{equation}
  \left|\int_Q h\cdot\chi(z_t)\phi\right|
  \le \frac{-\int_Q h\cdot(\zeta_t-\zeta)}{ct}
- =O(t).\tag{2.5}\label{eq:perturb}
+ =O(t).\label{eq:perturb}
 \end{equation}
 Ordinary convolution gives \(z_t\to z\) almost everywhere, and bounded
 \(\chi\) and \(h\in L^2(Q)\) allow passage to the limit. The tests
@@ -185,9 +204,9 @@ The result is
  \int_Q(\tau_{te_j}h-h)\cdot(\tau_{te_j}\zeta-\zeta)\ge0.
 \]
 Divide by \(t^2\), let \(t\to0\) in \(H^1\) difference quotients and
-sum over \(j\). It follows that \(\int_Q Dh\cdot D\zeta\ge0\). The
+sum over \(j\). It follows that \(\int_Q \nabla h\cdot\nabla\zeta\ge0\). The
 periodic Hodge identity
-\(\int_Q Dh\cdot D\zeta=\int_Q dh\cdot d\zeta+\int_Q\delta h\cdot\delta\zeta\)
+\(\int_Q \nabla h\cdot\nabla\zeta=\int_Q dh\cdot d\zeta+\int_Q\delta h\cdot\delta\zeta\)
 holds by periodic integration by parts and \(H^1\) approximation,
 or at each frequency. Both potentials are coclosed. The constant
 \(a\) pairs to zero with \(dh\) by periodicity, giving
@@ -205,18 +224,17 @@ For \(X,Y\in E\) define
  \begin{cases}D,&u\le R,\\F_R,&u>R.\end{cases}
  \end{gathered}
 \]
-Here \(t\) is a norm, not the smoothing parameter. Comparing \(X+Y\)
-with \(Y-X\), and also summing \(X+Y\) and \(X-Y\), gives the
-inequalities in
+The triangle and reverse triangle inequalities applied to
+\(2X=(X+Y)+(X-Y)\), together with \(D=(s^2-t^2)/4\), give
 \begin{equation}
  F_R-D=-(R-u)\big(R-(s-t)/2\big),\qquad |s-t|/2\le |X|\le u.
- \tag{3.1}\label{eq:factor}
+ \label{eq:factor}
 \end{equation}
 Thus \(L_R\ge F_R\) everywhere, and
 \begin{equation}
  L_R(X,Y)=\sup\{Z\cdot(X+Y)-|Z|^2:\ |Z|=R
                        \ \text{or } Z=X\text{ with }|X|\le R\}.
- \tag{3.2}\label{eq:sup}
+ \label{eq:sup}
 \end{equation}
 Indeed the sphere gives \(F_R\), and the optional point gives \(D\).
 If \(u\le R\), the point is allowed and \(D\ge F_R\) by
@@ -228,7 +246,7 @@ integrand in \cite{Agazzi}.
 Let \(X=a+d\eta\) and \(Y=b+\delta\beta\) for smooth periodic
 potentials and constant \(a,b\in E\). We claim
 \begin{equation}
- \int_Q L_R(X,Y)\ge L_R(a,b).\tag{3.3}\label{eq:qc}
+ \int_Q L_R(X,Y)\ge L_R(a,b).\label{eq:qc}
 \end{equation}
 If \((|a+b|+|a-b|)/2\ge R\), apply convexity of \(F_R\) and its
 pointwise lower bound on \(L_R\), using the normalized means \(a,b\).
@@ -246,31 +264,31 @@ distributionally. This pairing holds in the full algebra as well.
 The second term is nonnegative by \eqref{eq:angle}. Likewise
 \(\int_Q D=a\cdot b\).
 
-For \(p>2\) an elementary pointwise integration gives
+For \(p>2\), \(L_R-D=Rs-R^2-D\) for \(R<u\) and is zero
+for \(R\ge u\). Integrating term by term gives
 \begin{equation}
 \begin{split}
  \int_0^\infty R^{p-3}(L_R-D)\,\dd R
  &= \frac{s u^{p-1}}{p-1}-\frac{u^p}{p}
                          -\frac{D u^{p-2}}{p-2}\\
  &=\frac{u^{p-1}\big((p-1)t-s\big)}{p(p-1)(p-2)}.
-\end{split}\tag{3.4}\label{eq:mellin}
+\end{split}\label{eq:mellin}
 \end{equation}
 Both sides are zero at \(u=0\). The integrand vanishes for \(R\ge u\);
 \(u\) is bounded for a smooth periodic pair, and \(R^{p-3}\) is
 integrable at zero. Fubini therefore applies to the signed integral.
-For \(a=b=0\), \(\int_Q D=0\), and \eqref{eq:qc} and
-\eqref{eq:mellin} imply
+For \(a=b=0\), \(\int_Q D=0\) and \(L_R(0,0)=0\).
+Integrate \eqref{eq:qc} against \(R^{p-3}\,\dd R\);
+by \eqref{eq:mellin} and multiplication by the positive constant
+\(2^{p-1}p(p-1)(p-2)\), we obtain
 \begin{equation}
- \int_Q\big((p-1)t-s\big)(s+t)^{p-1}\ge0.\tag{3.5}\label{eq:burkint}
+ \int_Q\big((p-1)t-s\big)(s+t)^{p-1}\ge0.\label{eq:burkint}
 \end{equation}
-One could also subtract the corresponding constant-field expression
-for nonzero \(a,b\), but only the zero-mean case is used below.
-
 Let \(b_p=p-1\) and \(c_p=p(1-1/p)^{p-1}\). The required
 Burkholder majorization, in this sign convention, is
 \begin{equation}
  s^p-b_p^p t^p\le c_p(s-b_p t)(s+t)^{p-1}\qquad (s,t\ge0).
- \tag{3.6}\label{eq:maj}
+ \label{eq:maj}
 \end{equation}
 When \(s+t>0\) normalize \(s+t=1\) and put \(x=s\).
 The left side minus the right side becomes
@@ -287,7 +305,7 @@ The case \(s+t=0\) is immediate.
 Integrating \eqref{eq:maj} with \eqref{eq:burkint} gives
 \begin{equation}
  \|X+Y\|_p\le(p-1)\|X-Y\|_p,\qquad a=b=0.
- \tag{3.7}\label{eq:torusnorm}
+ \label{eq:torusnorm}
 \end{equation}
 Changing \(Y\) to \(-Y\) preserves admissibility and reverses the
 roles of the two norms. All the pointwise norms are Hilbert norms.
@@ -298,7 +316,8 @@ Take a real or complex \(f\in C_c^\infty(\R^n;E)\) and use the
 scalar fundamental solution \(G\) for \(-\sum_j\partial_j^2\)
 (with its logarithmic form in \(n=2\)). Put \(U=\delta(G*f)\) and
 \(V=d(G*f)\). They are smooth, \(dU+\delta V=f\), and the two
-summands are the standard exact and coexact parts. Away from the
+summands are the standard exact and coexact parts, as follows
+from the Fourier symbols of \(d\delta G\) and \(\delta d G\). Away from the
 support of \(f\), for large \(|x|\), the first and second derivative
 bounds on \(G\) give
 \[
@@ -379,19 +398,8 @@ Duality gives sharpness for \(1<p<2\). The case \(p=2\) and the
 two extreme homogeneous degrees follow directly from the Fourier
 involution. This completes the proof of Theorem~\ref{thm:main}.
 
-\section{Scope and prior work}
-
-The proof above does not assert a weak-type bound, characterize
-equality cases, or apply to arbitrary elliptic complexes or
-non-Euclidean Hodge operators. The higher-dimensional form direction
-was already announced in the planar paper \cite[\S1]{Agazzi}.
-The present argument supplies a coclosed vector-valued contact step
-and uses it for the strong Euclidean reflection norm. Earlier
-whole-algebra upper bounds are due to Hyt\"onen \cite{Hyt}
-and Petermichl, Slavin and Wick \cite{PSW}. The scalar
-gradient-constrained approximation studied by Buccheri, Leonori and
-Rossi \cite[Theorems 1.1 and 2.6]{BLR} provides another relevant
-scalar precedent for the cone method.
+\paragraph{AI assistance.} GPT-6.3 Astra assisted the research;
+ChatGPT assisted with \LaTeX{} preparation.
 
 \begin{thebibliography}{99}
 \bibitem{Agazzi}

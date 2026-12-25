@@ -11,26 +11,34 @@
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \newtheorem{maintheorem}{Theorem}
 \newtheorem{lemma}{Lemma}
+\numberwithin{equation}{section}
 \allowdisplaybreaks
 \hypersetup{pdfauthor={Felix Dongting Fei},pdftitle={Equality in the symplectic-polar Ekeland–Hofer–Zehnder capacity product}}
 \title{Equality in the symplectic-polar Ekeland–Hofer–Zehnder capacity product}
 \author{Felix Dongting Fei}
-\date{22 December 2026}
+\date{22 December 2026; revised 24 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
 We characterize equality in the Berezovik--Karasev capacity-product bound for origin-symmetric convex bodies. With the Ekeland--Hofer--Zehnder capacity normalized to \(\pi\) on the unit ball, equality holds exactly for positive dilations of linear symplectic images of that ball. In particular, the origin-symmetric symplectically self-polar maximizers of capacity \(\pi\) are precisely the linear symplectic balls. No boundary regularity is assumed.
 \end{abstract}
 
-\section{Statement and exact scope}\label{statement-and-exact-scope}
+\section{Statement}\label{statement-and-exact-scope}
 
 Use a Euclidean inner product on \(\mathbb R^{2n}\), \(n\ge1\), and its standard orthogonal complex structure \(J\), with \(J^T=-J,\ J^2=-I\). Our convention is \(\omega(x,y)=\langle Jx,y\rangle\). For a convex body \(X\) with \(0\) in its interior, set
 
 \[
- X^\omega=\{y:\omega(x,y)\le1\text{ for every }x\in X\}=JX^\circ .
+ X^\omega=\{y:\omega(x,y)\le1\text{ for every }x\in X\}=JX^\circ ,
+ \qquad X^\circ=\{p:\langle x,p\rangle\le1\text{ for every }x\in X\}.
 \]
 
-Write \(c(X)=c_{\mathrm{EHZ}}(X)\), the Ekeland--Hofer--Zehnder capacity of its interior, normalized by \(c(B^{2n}(1))=\pi\). Closed-body notation is equivalent by monotonicity and dilation continuity.
+Write \(c(X)=c_{\mathrm{EHZ}}(\operatorname{int}X)\), the
+Ekeland--Hofer--Zehnder capacity normalized by \(c(B^{2n}(1))=\pi\),
+where \(B^{2n}(1)\) denotes the closed Euclidean unit ball.
+We use its monotonicity, symplectic invariance and homogeneity
+\(c(sX)=s^2c(X)\). For a convex body containing the origin in its
+interior, inclusions between slightly smaller and slightly larger
+homothetic copies give continuity in the Hausdorff metric.
 
 \begin{maintheorem}\label{thm:rigidity} For every origin-symmetric convex body \(X\) in \(\mathbb R^{2n}\), equality in the Berezovik--Karasev bound
 
@@ -38,92 +46,157 @@ Write \(c(X)=c_{\mathrm{EHZ}}(X)\), the Ekeland--Hofer--Zehnder capacity of its 
  c(X)c(X^\omega)\le\pi^2
 \]
 
-holds if and only if \(X=rS B^{2n}(1)\) for some \(r>0\) and linear symplectic \(S\). Consequently a symplectically self-polar convex body satisfies \(c(X)=\pi\) if and only if it is a linear symplectic image of the unit ball. There are no boundary regularity hypotheses, and the center for polarity is the origin. \end{maintheorem}
+holds if and only if \(X=rS B^{2n}(1)\) for some \(r>0\) and linear symplectic \(S\). Consequently a symplectically self-polar convex body satisfies \(c(X)=\pi\) if and only if it is a linear symplectic image of the unit ball. \end{maintheorem}
 
-Berezovik and Karasev \cite[Theorem~5.3]{ref-BK} proved the upper bound. Berezovik \cite[Remark~4.8]{ref-B} asked whether the Euclidean ball is the only symplectically self-polar maximizer up to a linear symplectic map in higher dimension. The theorem answers that question and classifies saturation of the product bound without a boundary regularity assumption.
+Berezovik and Karasev \cite[Theorem~5.3]{ref-BK} proved the
+upper bound using planar symplectic reduction.
+Berezovik \cite[Remark~4.8]{ref-B} asked whether in higher dimensions
+the ball is the only symplectically self-polar maximizer up to a
+linear symplectic map. We use all planar reductions to recover the
+norm on its symplectic contact planes, then exploit a rotation identity
+for a convex subgradient through a Lipschitz proximal map.
+
+Related smooth rigidity theorems were proved by Karasev and Sharipova
+\cite[Theorem~1.3]{ref-KS} under planarity of all characteristics,
+and by Berezovik and Bialy \cite[Theorem~4.5 and Corollaries~4.6--4.7]{ref-BB}
+under assumptions on maps preserving characteristics.
+Capacity saturation here supplies the plane-section identity without
+a characteristic or boundary smoothness hypothesis.
+For symmetric Lagrangian products, Tang and Zhang \cite{ref-TZ}
+study a different capacity comparison.
 
 \section{Planar reductions and norm reconstruction}\label{reduction-already-known-and-an-exact-norm-reconstruction}
 \begin{proof}[Proof of Theorem~\ref{thm:rigidity}]
 
-Write \(g_X\) for the Minkowski norm of an origin-symmetric \(X\). Fix any symplectic two-plane \(E\), not assumed compatible with the Euclidean \(J\). Its symplectic orthogonal complement \(F=E^\omega\) is symplectic, with \(\mathbb R^{2n}=E\oplus F\). Here the superscript on a subspace means symplectic orthogonal, not body polar. For any Lagrangian \(V\) in \(F\), \(V^\omega=E\oplus V\), and the symplectic reduction of \(X\) along \(V\) is
+Write \(g_X(w)=\inf\{t>0:w\in tX\}\) for the Minkowski
+norm of an origin-symmetric \(X\). Fix any symplectic two-plane \(E\), not assumed compatible with the Euclidean \(J\). Its symplectic orthogonal complement \(F=E^\omega\) is symplectic, with \(\mathbb R^{2n}=E\oplus F\). Here the superscript on a subspace means symplectic orthogonal, not body polar. For any Lagrangian \(V\) in \(F\), \(V^\omega=E\oplus V\), and the symplectic reduction of \(X\) along \(V\) is
 
 \[
  Y_V(X)=\operatorname{pr}_E(X\cap(E\oplus V)) \subset E.
 \]
 
-It is centrally symmetric with interior in \(E\); area on \(E\) is the symplectic area. The \(n=1\) case uses \(F=V=0\).
+Here \(\operatorname{pr}_E\) is the projection along \(F\).
+The reduced body is centrally symmetric with interior in \(E\);
+area on \(E\) means symplectic area. The \(n=1\) case uses \(F=V=0\).
 
-Capacity is nondecreasing under centrally symmetric linear reduction \cite[Theorem~5.2]{ref-K}, hence
+The capacity cannot decrease under a centrally symmetric linear
+reduction \cite[Theorem~5.2]{ref-K}. Applying that theorem to \(V\)
+gives
 
 \[
  c(Y_V(X))=\operatorname{area}_\omega(Y_V(X))\ge c(X).
 \]
 
-Equivalently, perform successive reductions along an isotropic flag in \(V\). Central symmetry is preserved at each step, and the iterated quotient is the one displayed above. Polarity commutes with this reduction \cite[Section~4]{ref-BK}; see also \cite[Lemma~2.1]{ref-B26}:
+One may equivalently reduce successively along an isotropic flag in
+\(V\). If \(V_1\subset V_2\subset V\), the orthogonality condition
+to \(V_2/V_1\) in \(V_1^\omega/V_1\) is exactly orthogonality to
+\(V_2\) of any lift. Thus the successive quotient of
+\(X\cap V_1^\omega\) coincides with
+\((X\cap V_2^\omega)/V_2\), and every intermediate body is centrally
+symmetric. The theorem applies to nonsmooth convex bodies as stated;
+its approximation from smooth strictly convex bodies preserves the
+inequality by homothetic inclusions, which are also preserved by
+linear reduction. Polarity commutes with reduction
+\cite[Section~4]{ref-BK}; see also \cite[Lemma~2.1]{ref-B26}:
 
-\[
- Y_V(X^\omega)=Y_V(X)^{\omega_E}.                                          \tag{2.1}\label{eq:polar-reduction}
-\]
+\begin{equation}
+ Y_V(X^\omega)=Y_V(X)^{\omega_E}.\label{eq:polar-reduction}
+\end{equation}
 
-For clarity, \(u\in E\) is in the right side if and only if the functional \(\omega(\cdot,u)\) on \(E\oplus V\) has \(g_X\)-dual norm at most one there. Since \(X=-X\), the one-sided and absolute bounds agree. Hahn--Banach extends it to \(\omega(\cdot,z)\) on the full space with the same bound, whence \(z\in X^\omega\) and \(z-u\in(E\oplus V)^\omega=V\). This puts \(u\) in the left side. The converse follows by restriction.
+To prove this identity, \(u\in E\) is in the right side if and only if the functional \(\omega(\cdot,u)\) on \(E\oplus V\) has \(g_X\)-dual norm at most one there. Since \(X=-X\), the one-sided and absolute bounds agree. Hahn--Banach extends it to \(\omega(\cdot,z)\) on the full space with the same bound, whence \(z\in X^\omega\) and \(z-u\in(E\oplus V)^\omega=V\).
+Then \(z\in E\oplus V\) and \(\operatorname{pr}_E z=u\), as required.
+Conversely, such a lift \(z\in X^\omega\cap(E\oplus V)\) gives the
+same functional on \(E\oplus V\), so its bound restricts to the
+one defining the polar of \(Y_V(X)\).
 
-A reconstruction fact is important:
+The original gauge is reconstructed from the quotient gauges by
 
-\[
+\begin{equation}
  g_X(w)=\sup_{V\subset F,\ V\ \mathrm{Lagrangian}} g_{Y_V(X)}(w),
-          \qquad w\in E.                                                   \tag{2.2}\label{eq:gauge-reconstruction}
-\]
+          \qquad w\in E.\label{eq:gauge-reconstruction}
+\end{equation}
 
 Indeed \(g_{Y_V(X)}(w)=\inf_{v\in V}g_X(w+v)\le g_X(w)\). For \(w\ne0\), choose a \(g_X\)-norming linear functional \(\ell\) with \(\ell(w)=g_X(w)\) and \(\ell\le g_X\). On \(F\), \(\ell(z)=\omega(z,a)\) for some \(a\in F\). Choose a Lagrangian \(V\subset F\) containing \(a\), possible by extending an isotropic line, or choose any \(V\) if \(a=0\). Then \(\ell|_V=0\), so \(g_X(w+v)\ge\ell(w+v)=g_X(w)\) for every \(v\in V\). This gives equality in \eqref{eq:gauge-reconstruction}; the case \(w=0\) is immediate. In particular the family of two-dimensional linear symplectic reductions determines \(X\), because every nonzero vector is in some symplectic two-plane.
 
 \section{Consequences of saturation}\label{consequences-of-saturation}
 
-By homogeneity and \((sX)^\omega=s^{-1} X^\omega\), normalize a product-equality body so that \(c(X)=c(X^\omega)=\pi\). This is possible since these capacities are finite and positive. Put \(Y=Y_V(X)\) for any \(E,V\) as above. By \eqref{eq:polar-reduction} and capacity monotonicity,
+For a product-equality body, replace \(X\) by \(sX\) with
+\(s=(\pi/c(X))^{1/2}\). Homogeneity, \((sX)^\omega=s^{-1}X^\omega\)
+and \(c(X)c(X^\omega)=\pi^2\) imply \(c(sX)=c((sX)^\omega)=\pi\).
+We now use \(X\) for this normalized body. Put \(Y=Y_V(X)\) for any \(E,V\) as above. By \eqref{eq:polar-reduction} and capacity monotonicity,
 
 \[
  \operatorname{area}_\omega(Y)\ge\pi,\quad
  \operatorname{area}_\omega(Y^{\omega_E})\ge\pi.
 \]
 
-In a symplectic basis of \(E\), \(\omega_E\)-polarity is Euclidean polarity followed by a determinant-one quarter turn. The planar symmetric Blaschke--Santaló inequality \cite{ref-S} and its equality case imply that the product of these two areas is \(\le\pi^2\), with equality only for centered ellipses. Thus \(Y\) is an ellipse of area \(\pi\), and \(Y=Y^{\omega_E}\): if \(Y=P B^2(1)\) with \(P\) orientation-preserving, \(\det P=1\), so \(P\) is symplectic in dimension two and commutes with polarity in the sense \((P B)^{\omega_E}=P B^{\omega_E}\). Consequently \(X=X^\omega\) by \eqref{eq:polar-reduction}--\eqref{eq:gauge-reconstruction}. The same ellipse property holds directly for any self-polar \(X\) of capacity \(\pi\). Self-polarity itself implies \(X=-X\) because \((X^\omega)^\omega=-X\).
+In a symplectic basis of \(E\), \(\omega_E\)-polarity is Euclidean polarity followed by a determinant-one quarter turn. The planar symmetric Blaschke--Santaló inequality \cite{ref-S} and its equality case imply that the product of these two areas is \(\le\pi^2\), with equality only for centered ellipses. Thus \(Y\) is an ellipse of area \(\pi\), and \(Y=Y^{\omega_E}\): if \(Y=P B^2(1)\) with \(P\) orientation-preserving, \(\det P=1\), so \(P\) is symplectic in dimension two and commutes with polarity in the sense \((P B)^{\omega_E}=P B^{\omega_E}\). Consequently \(X=X^\omega\) by \eqref{eq:polar-reduction}--\eqref{eq:gauge-reconstruction}. Conversely any self-polar \(X\) with \(c(X)=\pi\) is a
+product-equality body: \((X^\omega)^\omega=J(JX^\circ)^\circ=-X\),
+so self-polarity implies origin symmetry.
 
-Now take any \(x,y\in\partial X\) with \(\omega(x,y)=1\), and choose \(E=\operatorname{span}\{x,y\}\). For every \(V\subset E^\omega\) as above, \(Y_V(X)\) is an area-\(\pi\) ellipse containing \(x,y\). In the symplectic coordinates \(a x+b y\) write its quadratic matrix as \(Q=(Q_{ij})\). Area \(\pi\) means \(\det Q=1\), and containment implies \(Q_{11},Q_{22}\le1\). Positive definiteness and \(1=Q_{11}Q_{22}-Q_{12}^2\le1\) force \(Q=I\). Applying \eqref{eq:gauge-reconstruction} gives the exact plane-section statement
+Now take any \(x,y\in\partial X\) with \(\omega(x,y)=1\), and choose \(E=\operatorname{span}\{x,y\}\). For every \(V\subset E^\omega\) as above, \(Y_V(X)\) is an area-\(\pi\) ellipse containing \(x,y\). In the symplectic coordinates \(a x+b y\) write its quadratic matrix as \(Q=(Q_{ij})\). The symplectic area element in these coordinates is \(da\,db\)
+because \(\omega(x,y)=1\), so area \(\pi/\sqrt{\det Q}=\pi\)
+gives \(\det Q=1\). Containment implies \(Q_{11},Q_{22}\le1\). Positive definiteness and \(1=Q_{11}Q_{22}-Q_{12}^2\le1\) force \(Q=I\). Applying \eqref{eq:gauge-reconstruction} gives the exact plane-section statement
 
-\[
- g_X(a x+b y)=\sqrt{a^2+b^2}\quad(a,b\in\mathbb R).                         \tag{3.1}\label{eq:contact-plane}
-\]
+\begin{equation}
+ g_X(a x+b y)=\sqrt{a^2+b^2}\quad(a,b\in\mathbb R).\label{eq:contact-plane}
+\end{equation}
 
-It would not suffice merely to project \(X\) onto \(E\) or to observe that one reduction is elliptical; \eqref{eq:gauge-reconstruction} takes care of the possibly nonzero quotient lifts.
+In particular the section \(X\cap E\) is the unit disk in the
+coordinates \(x,y\).
 
-\section{Full subgradient graph rotates}\label{full-subgradient-graph-rotates}
+\section{Rotation of the subgradient graph}\label{full-subgradient-graph-rotates}
 
-Set \(H(u)=g_X(u)^2/2\), and for a Euclidean dual vector \(p\), let \(g_*(p)=\sup_{u\in X}\langle u,p\rangle\). The conjugate is \(H^*(p)=g_*(p)^2/2\), by optimizing the radius. Consequently
+Set \(H(u)=g_X(u)^2/2\), and for a Euclidean dual vector \(p\), let \(g_*(p)=\sup_{u\in X}\langle u,p\rangle\). For any fixed radius \(r\ge0\), the supremum of
+\(\langle u,p\rangle\) over \(g_X(u)\le r\) is \(rg_*(p)\).
+Optimizing \(rg_*(p)-r^2/2\) over \(r\ge0\) gives the conjugate
+\(H^*(p)=g_*(p)^2/2\). Consequently
 
-\[
+\begin{equation}
  p\in\partial H(u)
  \quad\Longleftrightarrow\quad
- g_*(p)=g_X(u)\ \ \text{and}\ \ \langle u,p\rangle=g_X(u)^2 .               \tag{4.1}\label{eq:fenchel}
-\]
+ g_*(p)=g_X(u)\ \ \text{and}\ \ \langle u,p\rangle=g_X(u)^2 .\label{eq:fenchel}
+\end{equation}
 
-Indeed Fenchel equality and \(\langle u,p\rangle\le g_X(u)g_*(p)\) force equality in that bound and equality of the two gauges. The converse is immediate.
-
-Use \(v=Jp\), so that \(g_X(v)=g_*(p)\) by self-polarity and \(\omega(u,v)=\langle u,p\rangle\). For \(u\ne0\) and \(p\in\partial H(u)\), the two vectors divided by \(g_X(u)\) are a contact pair as in \eqref{eq:contact-plane}. For real \(\theta\) put \(a=\cos\theta,\ b=\sin\theta\). Thus \(u_\theta=a u+bv,\ v_\theta=-b u+av\) have the same gauge as \(u\) and \(\omega(u_\theta,v_\theta)=\omega(u,v)\). By \eqref{eq:fenchel}, \(-Jv_\theta\in\partial H(u_\theta)\). At \(u=0\) the subgradient is the singleton zero, also covered by \eqref{eq:fenchel}. This proves exact rotation of \textbf{the full graph}, including every member of a multivalued subgradient, not a smooth dynamical assumption. In \((u,p)\) coordinates the rule is
-
+Indeed the Fenchel gap is
 \[
- (u,p)\longmapsto (a u+bJp,\ a p+bJu).                                    \tag{4.2}\label{eq:rotation}
+ H(u)+H^*(p)-\langle u,p\rangle
+ =\tfrac12(g_X(u)-g_*(p))^2
+      +g_X(u)g_*(p)-\langle u,p\rangle .
 \]
+Both terms are nonnegative; the gap vanishes exactly under the two
+conditions in \eqref{eq:fenchel}.
 
-\section{The nonsmooth rigidity step}\label{the-nonsmooth-rigidity-step}
+Use \(v=Jp\), so that \(g_X(v)=g_*(p)\) by self-polarity and \(\omega(u,v)=\langle u,p\rangle\). For \(u\ne0\) and \(p\in\partial H(u)\), the two vectors divided by \(g_X(u)\) are a contact pair as in \eqref{eq:contact-plane}. For real \(\theta\) put \(a=\cos\theta,\ b=\sin\theta\). Thus \(u_\theta=a u+bv,\ v_\theta=-b u+av\) have the same gauge as \(u\) and \(\omega(u_\theta,v_\theta)=\omega(u,v)\). By \eqref{eq:fenchel}, \(-Jv_\theta\in\partial H(u_\theta)\). At \(u=0\) the subgradient is the singleton zero, also covered by \eqref{eq:fenchel}. The argument applies to every \(p\in\partial H(u)\), so the
+full subgradient graph is invariant under the following rotation
+in \((u,p)\) coordinates:
 
-Let \(\Phi=(H+|\cdot|^2/2)^*\) and \(P(\xi)=\nabla\Phi(\xi)\). The map \(P\) is everywhere defined and 1-Lipschitz: the strictly convex coercive problem \(\min_u(H(u)+|u-\xi|^2/2)\) has a unique solution \(u=P(\xi)\), characterized by \(p=\xi-u\in\partial H(u)\). Monotonicity of \(\partial H\) then gives \(|P(\xi)-P(\eta)|^2\le\langle P(\xi)-P(\eta),\xi-\eta\rangle\); uniqueness in the conjugate supremum gives \(\nabla\Phi=P\). In particular \(\Phi\in C^{1,1}\) on the full space.
+\begin{equation}
+ (u,p)\longmapsto (a u+bJp,\ a p+bJu).\label{eq:rotation}
+\end{equation}
+
+\section{Quadratic rigidity from the proximal map}\label{the-nonsmooth-rigidity-step}
+
+Let \(\Phi=(H+|\cdot|^2/2)^*\). Define the proximal map
+\(P(\xi)\) as the unique minimizer of the strictly convex coercive
+problem \(\min_u(H(u)+|u-\xi|^2/2)\). Equivalently
+\(u=P(\xi)\) and \(p=\xi-u\in\partial H(u)\). Monotonicity of \(\partial H\) then gives \(|P(\xi)-P(\eta)|^2\le\langle P(\xi)-P(\eta),\xi-\eta\rangle\); the unique optimizing vectors in the conjugate give
+\[
+ \langle P(\xi),h\rangle
+ \le \Phi(\xi+h)-\Phi(\xi)
+ \le \langle P(\xi+h),h\rangle.
+\]
+Since \(P\) is 1-Lipschitz, the difference from
+\(\langle P(\xi),h\rangle\) is bounded by \(|h|^2\). Thus
+\(\nabla\Phi=P\) and \(\Phi\in C^{1,1}\) on the full space.
 
 In the Minty coordinate \(\xi=u+p\), \eqref{eq:rotation} sends \(\xi\) to \(R_\theta\xi\), \(R_\theta=aI+bJ\). Thus for all \(\xi\)
 
-\[
- P(R_\theta\xi)=a P(\xi)+bJ(\xi-P(\xi)).                                   \tag{5.1}\label{eq:minty-rotation}
-\]
+\begin{equation}
+ P(R_\theta\xi)=a P(\xi)+bJ(\xi-P(\xi)).\label{eq:minty-rotation}
+\end{equation}
 
-Fix \(\theta=\pi/4\) only. At almost every \(\xi\), \(A=DP(\xi)\) and \(DP(R_\theta\xi)\) exist and are symmetric. Existence follows from Lipschitz regularity and orthogonality of \(R_\theta\); symmetry is the weak Hessian of \(\Phi\). Differentiating \eqref{eq:minty-rotation} yields
+Take \(\theta=\pi/4\). At almost every \(\xi\), \(A=DP(\xi)\) and \(DP(R_\theta\xi)\) exist and are symmetric. Existence follows from Lipschitz regularity and orthogonality of \(R_\theta\); symmetry is the weak Hessian of \(\Phi\). Differentiating \eqref{eq:minty-rotation} yields
 
 \[
  DP(R_\theta\xi)=(aA+bJ(I-A))(aI-bJ)
@@ -136,20 +209,27 @@ The first two summands are symmetric and the last summand is skew symmetric; sin
  \Delta\Phi=n
 \]
 
-weakly on all of \(\mathbb R^{2n}\). There is no singular part of the second derivative because \(P\) is globally Lipschitz; in particular no boundary or origin exception is being discarded. By Weyl\textquotesingle s lemma, \(\Phi(\xi)-|\xi|^2/4\) is harmonic; its second derivatives are bounded by the Lipschitz bound on \(P\) and therefore constant by Liouville. It follows that \(\Phi(\xi)=\langle A_0\xi,\xi\rangle/2\) for a constant symmetric \(A_0\), since \(\Phi\) is even and \(\Phi(0)=0\). Norm equivalence \(m|u|^2/2\le H(u)\le M|u|^2/2\) with \(0<m\le M<\infty\) gives \((1+M)^{-1}I\le A_0\le(1+m)^{-1}I\) by conjugation. Inverting the conjugate, \(H(u)=\langle S_0u,u\rangle/2\) where \(S_0=A_0^{-1}-I>0\).
+weakly on all of \(\mathbb R^{2n}\). The weak Hessian of \(\Phi\) is represented by the almost-everywhere
+derivative of the Lipschitz map \(P\), hence its trace is \(n\) as a
+distribution. By Weyl's lemma,
+\(\Phi(\xi)-|\xi|^2/4\) is a smooth entire harmonic function.
+Its second derivatives are harmonic and bounded (the weak Hessian
+was bounded), and therefore constant by Liouville's theorem. It follows that \(\Phi(\xi)=\langle A_0\xi,\xi\rangle/2\) for a constant symmetric \(A_0\), since \(\Phi\) is even and \(\Phi(0)=0\). Norm equivalence \(m|u|^2/2\le H(u)\le M|u|^2/2\) with \(0<m\le M<\infty\) gives \((1+M)^{-1}I\le A_0\le(1+m)^{-1}I\) by conjugation. Inverting the conjugate, \(H(u)=\langle S_0u,u\rangle/2\) where \(S_0=A_0^{-1}-I>0\).
 
-Lastly \(A_0J+JA_0=J\) implies \((I-A_0)J(I-A_0)=A_0JA_0\), hence \(S_0JS_0=J\). The positive square root \(S_0^{1/2}\) is symplectic: conjugation by \(J\) maps \(S_0\) to \(S_0^{-1}\) and preserves positive square roots. Thus \(X=S_0^{-1/2}B^{2n}(1)\) in the normalized scale. Removing the initial scalar normalization gives exactly \(rS B^{2n}(1)\). Conversely, \((rS B)^\omega=r^{-1}S B\) for symplectic \(S\), so their capacity product is \(\pi^2\). This gives the self-polar maximizer claim as well.
+Lastly \(A_0J+JA_0=J\) implies
+\((I-A_0)J(I-A_0)=A_0JA_0\). Multiplication on the left and right
+by \(A_0^{-1}\) gives \(S_0JS_0=J\).
+Hence \(J^{-1}S_0J=S_0^{-1}\). Orthogonal conjugation by \(J\)
+preserves the positive square root, giving
+\(J^{-1}S_0^{1/2}J=S_0^{-1/2}\), or
+\(S_0^{1/2}J S_0^{1/2}=J\). Thus \(S_0^{1/2}\) is symplectic, and \(X=S_0^{-1/2}B^{2n}(1)\) in the normalized scale. Removing the initial scalar normalization gives exactly \(rS B^{2n}(1)\). Conversely, \((rS B)^\omega=r^{-1}S B\) for symplectic \(S\), so their capacity product is \(\pi^2\). This gives the self-polar maximizer claim as well.
 
 \end{proof}
-
-\section{Relation to earlier work}
-The capacity bound and planar reduction argument are due to Berezovik and Karasev \cite{ref-BK}. The equality proof uses all planar reductions to recover contact-plane sections, then treats the entire subgradient graph through a Lipschitz proximal map.
-
-Karasev and Sharipova \cite[Theorem~1.3]{ref-KS} proved rigidity for smooth strongly convex bodies when all boundary characteristics are planar. Berezovik and Bialy \cite[Theorem~4.5 and Corollaries~4.6--4.7]{ref-BB} proved related smooth rigidity under assumptions on maps that preserve characteristics. Here capacity saturation supplies the contact-plane identity directly; no characteristic or boundary smoothness hypothesis is needed. The result does not address equality for the Mahler minimum-volume problem or capacity agreement on general convex bodies. The symmetric Lagrangian product theorem of Tang and Zhang \cite{ref-TZ} has a different hypothesis and conclusion.
 
 \paragraph{AI acknowledgment.} GPT-6.3 Astra assisted the research.
 
 \begin{thebibliography}{99}
+\raggedright
 \bibitem[B]{ref-B} M. Berezovik, \emph{Symplectically self-polar polytopes of minimal capacity}, Ann. Math. Québec \textbf{49} (2025), 335--353, \href{https://doi.org/10.1007/s40316-025-00251-0}{doi:10.1007/s40316-025-00251-0}.
 \bibitem[B26]{ref-B26} M. Berezovik, \emph{Contractibility of space of symplectically self-polar convex bodies}, \href{https://arxiv.org/abs/2608.13280}{arXiv:2608.13280} (2026).
 \bibitem[BB]{ref-BB} M. Berezovik and M. Bialy, \emph{Outer billiards of symplectically self-polar convex bodies}, Math. Ann. \textbf{394} (2026), Article 5, \href{https://doi.org/10.1007/s00208-026-03400-0}{doi:10.1007/s00208-026-03400-0}.

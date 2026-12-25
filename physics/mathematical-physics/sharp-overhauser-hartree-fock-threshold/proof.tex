@@ -1,7 +1,8 @@
 \documentclass[11pt]{amsart}
 \usepackage{amsmath,amssymb,hyperref}
 \hypersetup{hidelinks}
-\setlength{\emergencystretch}{1.4em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
 \newcommand{\Tr}{\operatorname{Tr}}
@@ -11,25 +12,27 @@
 \newcommand{\F}{\mathcal F}
 \title[The logarithmic Overhauser threshold in Coulomb Hartree--Fock]{The Sharp Logarithmic Overhauser Threshold in High-Density Coulomb Hartree--Fock Jellium}
 \author{Felix Dongting Fei}
-\date{17 December 2026}
+\date{25 December 2026}
 \begin{document}
 \begin{abstract}
-In three-dimensional spin-\(\tfrac12\) Coulomb Hartree--Fock jellium, the supremal temperature for strict free-energy improvement over all translation-invariant states has the sharp high-density logarithmic exponent \(\pi^{3/2}\) in Fermi units. A tangent spin rotation gives the low-temperature gain. Global stability above that scale requires a separate finite-amplitude argument: an all-transfer opposite-sign estimate and a spectral split of the relative Fermi--Dirac entropy absorb the remaining exchange without an additive error. The result is variational and thermodynamic within Hartree--Fock, not a transition claim for the fully interacting gas.
+In three-dimensional spin-\(\tfrac12\) Coulomb Hartree--Fock jellium, the supremal temperature for strict free-energy improvement over all translation-invariant states has the sharp high-density logarithmic exponent \(\pi^{3/2}\) in Fermi units. A tangent spin rotation gives the low-temperature gain. Global stability above that scale requires a separate finite-amplitude argument: an opposite-sign estimate uniform in the momentum transfer and a spectral split of the relative Fermi--Dirac entropy absorb the remaining exchange without an additive error. The threshold concerns the thermodynamic Hartree--Fock variational problem.
 \end{abstract}
 \maketitle
 
 \section{Variational setting and result}
-In atomic units let \(k_F=(3\pi^2\rho_{\rm phys})^{1/3}\), \(g=k_F^{-1}\), and \(\tau=T/k_F^2\). Rescale momentum by \(k_F\), so the density is \(\rho_0=1/(3\pi^2)\), the kinetic symbol is \(|p|^2/2\), and the unscaled Coulomb multiplier is \(4\pi/|p|^2\); momentum measure throughout is \(dp/(2\pi)^3\), except when an operator kernel explicitly uses \(dp\). In a cubic periodic cell of side \(\ell\) take the usual neutralized Hartree--Fock free energy per volume of a spin density matrix \(0\le\Gamma\le1\) with trace per volume \(\rho_0\). Thus the kinetic, direct, exchange and entropy terms are
+In atomic units let \(k_F=(3\pi^2\rho_{\rm phys})^{1/3}\), \(g=k_F^{-1}\), and \(\tau=T/k_F^2\). Measuring momentum in units of \(k_F\), lengths in units of \(k_F^{-1}\), and free-energy density in units of \(k_F^5\), the density is \(\rho_0=1/(3\pi^2)\), the kinetic symbol is \(|p|^2/2\), and the interaction has coupling \(g\) and Coulomb multiplier \(4\pi/|p|^2\). Write \(d\nu(p)=dp/(2\pi)^3\) and use the reciprocal lattice \(\mathcal K_\ell=(2\pi/\ell)\mathbb Z^3\) in a rescaled periodic cell of side \(\ell\), with measure \(d\nu_\ell=\ell^{-3}\) times counting measure. The one-particle Hilbert space is \(\mathcal H=L^2((\mathbb R/\ell\mathbb Z)^3;\mathbb C^2)\), with normalized Fourier basis \(\ell^{-3/2}e^{ip\cdot x}\) in each spin. The neutralized Hartree--Fock free energy per volume of \(0\leq\Gamma\leq1\), \(\ell^{-3}\Tr\Gamma=\rho_0\), is
 \[
  \ell^{-3}\left\{\Tr\!\left(-\tfrac12\Delta\,\Gamma\right)
      +\tfrac g2 D_\ell(\rho_\Gamma-\rho_0)
      -\tfrac g2\Q_\ell(\Gamma)+\tau\Tr s(\Gamma)\right\}.
 \]
-Here \(s(x)=x\log x+(1-x)\log(1-x)\), and \(D_\ell\) is the Coulomb quadratic form of the density against the periodic Green function with zero mean; it is nonnegative. The quadratic exchange \(\Q_\ell\) integrates \(\operatorname{tr}_{\mathbb C^2}|A(x,y)|^2\) against that same function. We absorb the division by volume into traces and quadratic forms below. The admissible density matrices have finite kinetic energy and the corresponding finite terms. Large-cell variational bounds below are stated as liminf for arbitrary competitors and strict trial limsup, so they apply in the thermodynamic comparison without requiring a separate existence theorem for an unrestricted thermodynamic optimizer. Equivalently one can use the liminf of the periodic infima for the unrestricted variational value. The translation-invariant value is the continuum density-fixed minimum over all spin matrix symbols; its periodic infima converge to it as shown below.
+Here \(s(x)=x\log x+(1-x)\log(1-x)\), continuously extended at 0 and 1. The mean-zero periodic Green function \(G_\ell\) has Fourier series \(\ell^{-3}\sum_{k\in\mathcal K_\ell\setminus\{0\}}4\pi |k|^{-2}e^{ik\cdot x}\) in the distributional sense. With \(\rho_\Gamma(x)=\operatorname{tr}_{\mathbb C^2}\Gamma(x,x)\), the direct form \(D_\ell(f)=\int f(x)G_\ell(x-y)f(y)\,dx\,dy\) is nonnegative; the exchange is
+\(\Q_\ell(A)=\int G_\ell(x-y)\operatorname{tr}_{\mathbb C^2}(A(x,y)^*A(x,y))\,dx\,dy\).
+Below traces and quadratic forms are divided by the cell volume; Hilbert--Schmidt squared norms are normalized in the same way. Only density matrices of finite kinetic energy are considered. We take the unrestricted thermodynamic value to be the liminf of the periodic free-energy infima. The translation-invariant value is the continuum density-fixed minimum over spin matrix symbols \(0\leq B(p)\leq I_2\), \(\int\operatorname{tr}B\,d\nu=\rho_0\); the periodic translation-invariant minima converge to it by Section~\ref{sec:periodic}. The estimates will be established via a liminf for arbitrary competitors and a strict trial limsup.
 
 Let \(\tau_c(g)\) be the supremum of the positive scaled temperatures at which the unrestricted thermodynamic infimum is strictly less than this translation-invariant infimum.
 
-\begin{theorem}
+\begin{theorem}\label{thm:main}
 For each \(0<\Lambda_0<\pi^{3/2}<\Lambda_1\), and all sufficiently small \(g>0\),
 \[
  \begin{array}{ll}
@@ -44,14 +47,14 @@ In particular
 \end{equation}
 \end{theorem}
 
-Overhauser \cite{Over} identified zero-temperature instability. Delyon et al.~\cite{DBBH} refined the zero-temperature spin-wave trial. Gontier, Hainzl and Lewin \cite{GHL} proved bounds on the ground-state gain and on the high-temperature region. Their Eq.~(3), in these units and for small \(g\), gives
+Overhauser \cite{Over} identified zero-temperature instability. Delyon et al.~\cite{DBBH} refined the zero-temperature spin-density-wave trial. Gontier, Hainzl and Lewin \cite{GHL} proved bounds on the ground-state gain and on the high-temperature region. Their Eq.~(3), in these units and for small \(g\), gives
 \[
  \tau_c(g)\le\tfrac54\exp(-\sqrt{\pi/2}/\sqrt g),
 \]
-with a paramagnetic fluid above that bound. Their relative free-energy formula and entropy coercivity are inputs here. The result does not determine a prefactor, uniqueness, the exact thermal phase diagram at a fixed density, or a finite-cell transition. No conclusion is drawn for the fully correlated Coulomb gas.
+with a paramagnetic fluid above that bound. Here we used \(k_F=(9\pi/4)^{1/3}/r_s\) in their physical-temperature bound. Their relative free-energy formula and entropy coercivity provide the starting point for the global argument. Theorem~\ref{thm:main} determines the logarithmic high-density scale of the thermodynamic variational threshold; its prefactor remains a further question within Hartree--Fock.
 
 \section{The homogeneous reference}
-Use a continuum minimizing homogeneous symbol \(B\). By the spin reduction of Gontier--Lewin \cite[Theorem~2 and Lemma~1]{GL} and rearrangement, one can choose a fixed spin basis with radial nonincreasing occupations \(n_1,n_2\). In particular no paramagnetic assumption is made for their minimum. Let
+Let \(B\) be a continuum minimizing homogeneous symbol. The Fourier Coulomb kernel belongs to \(L^1+L^\infty\) and is positive and radially decreasing; hence Gontier--Lewin \cite[Lemma~1 and Theorem~2]{GL} give existence of a minimizer and a global spin basis in which \(B=\operatorname{diag}(n_1,n_2)\), with radial nonincreasing occupations. At each \(\tau>0\) the common chemical potential in their self-consistency equation gives
 \begin{equation}
  \begin{gathered}
  f_\tau(x)=(1+e^{x/\tau})^{-1},\qquad
@@ -63,15 +66,33 @@ Use a continuum minimizing homogeneous symbol \(B\). By the spin reduction of Go
 \end{equation}
 Here \(|p|=r\), and the chemical potential \(\mu\) is common by fixed total trace. Radial monotonicity of the convolution implies \(\varepsilon_i(r')-\varepsilon_i(r)\ge(r'^2-r^2)/2\) for \(r'\ge r\).
 
-For later uniformity, the homogeneous free energy lies above the free-sea Hartree--Fock energy plus \(c(\rho_1-\rho_2)^2-C\tau^2\) for small \(g,\tau\), where \(\rho_i=\int n_i\,dp/(2\pi)^3\). Indeed the Coulomb integral at fixed occupancy cap and mass is maximized by a ball: rearrange radially and apply the bathtub comparison to each of the two copies against a radial decreasing Coulomb convolution. Thus exchange is bounded in magnitude by \(C_x\sum_i\rho_i^{4/3}\). The ideal canonical free energy of each spin is at least \(C_k\rho_i^{5/3}-C\tau^2\): insert the zero-temperature chemical potential into the ideal variational dual. In the radial energy integral the error is bounded by \(C\tau\int_0^\infty\sqrt E\,e^{-|E-\mu_i|/\tau}\,dE=O(\tau^2)\), uniformly in the mass split, also at \(\mu_i=0\). The convexity defect of \(\sum_i\rho_i^{5/3}\) at equal split controls the defect of \(\sum_i\rho_i^{4/3}\) by a uniform ratio, positive in the limit at the equal split and continuous away from it. For small \(g\) the remaining defect bounds \(c(\rho_1-\rho_2)^2\), and equal balls realize the reference zero-temperature energy. The pure free sea is an admissible trial at positive temperature, hence \(\rho_i=\rho_0/2+O(\tau)\).
+Write \(\rho_i=\int n_i\,d\nu\). We first establish a uniform spin-mass bound for small \(g,\tau\). For a nonincreasing radial occupation \(0\leq n\leq1\) of given mass, let \(b_\rho\) be the indicator of the corresponding ball. Convolution with the radial decreasing Coulomb kernel \(V(p)=4\pi/|p|^2\) preserves radial monotonicity, so the bathtub inequality, applied twice, gives
+\[
+ \int n(V*n)\,d\nu\leq \int b_\rho(V*n)\,d\nu
+ =\int n(V*b_\rho)\,d\nu\leq\int b_\rho(V*b_\rho)\,d\nu .
+\]
+Here each convolution uses \(d\nu\). For general occupations the radial rearrangement can only increase the Coulomb integral. By scaling this integral for the ball is a fixed positive constant times \(\rho^{4/3}\).
 
-The convolution in \eqref{eq:disp} is uniformly bounded using \(0\le n_i\le1\) on a unit ball around \(p\) and mass outside it. The mass estimate and kinetic comparison yield \(\mu\to1/2\) as \(g,\tau\to0\) and actual Fermi radii \(R_i\in[1/2,2]\) with \(\xi_i(R_i)=0\). Indeed a chemical potential separated below or above \(1/2\) forces the masses, by comparison to ideal Fermi functions with \(O(g)\) shifts, away from \(\rho_0/2\). The bound
+For one spin at mass \(\rho\) the ideal canonical free energy has the lower bound obtained by inserting the zero-temperature chemical potential \(\mu_\rho=(6\pi^2\rho)^{2/3}/2\) in its Legendre variational formula:
+\[
+ \inf_{\int n\,d\nu=\rho}\int\left(\tfrac12|p|^2n+\tau s(n)\right)d\nu
+ \geq C_k\rho^{5/3}-C\tau\int_0^\infty
+                  \sqrt E\, e^{-|E-\mu_\rho|/\tau}\,dE .
+\]
+Indeed \(\tau\log(1+e^{(\mu_\rho-E)/\tau})=(\mu_\rho-E)_++\tau\log(1+e^{-|E-\mu_\rho|/\tau})\), and \(\log(1+u)\leq u\). The error is \(O(\tau^2)\), uniformly for \(0\leq\rho\leq\rho_0\): use \(E=\mu_\rho+\tau v\) and \(\sqrt E\leq \sqrt{\mu_\rho}+\sqrt{\tau|v|}\) on the integration range. Thus the homogeneous free energy is at least
+\[
+ C_k\sum_i\rho_i^{5/3}-g C_x\sum_i\rho_i^{4/3}-C\tau^2 .
+\]
+Both constants are the ball kinetic and exchange coefficients (including the exchange factor \(1/2\)). Put \(a=\rho_0/2\), \(d=(\rho_1-\rho_2)/2\) and \(\Delta_\alpha(d)=(a+d)^\alpha+(a-d)^\alpha-2a^\alpha\). For \(|d|\leq a\), \(\Delta_{5/3}(d)\geq c d^2\) and \(\Delta_{4/3}(d)\leq C d^2\): divide by \(d^2\), extend continuously at zero by the second derivatives, and use strict convexity and compactness. For sufficiently small \(g\) the energy lower bound therefore exceeds the energy of two equal occupied balls by \(c' d^2-C\tau^2\). The equal balls are admissible at temperature \(\tau\), with zero entropy, so
+\(\rho_i=\rho_0/2+O(\tau)\).
+
+The convolution in \eqref{eq:disp} is uniformly bounded using \(0\le n_i\le1\) on a unit ball around \(p\) and mass outside it. The mass estimate yields \(\mu\to1/2\) as \(g,\tau\to0\). Indeed \(f_\tau(|p|^2/2-\mu)\leq n_i(p)\leq f_\tau(|p|^2/2-\mu-Cg)\), and these ideal masses are increasing in \(\mu\) and converge at each fixed \(\mu>0\) to the corresponding ball masses as \(\tau\to0\). A fixed positive separation of \(\mu\) from \(1/2\) is therefore incompatible with the limiting masses. Continuity and radial strict increase of \(\varepsilon_i\) give unique zeros \(R_i\in[1/2,2]\), with \(\xi_i(R_i)=0\), for sufficiently small \(g,\tau\). The bound
 \begin{equation}
  |n_i(p)-\ind_{\{|p|<R_i\}}|
  \le e^{-||p|^2-R_i^2|/(2\tau)}
  \label{eq:steprad}
 \end{equation}
-then gives \(\rho_i=R_i^3/(6\pi^2)+O(\tau)\), and \(R_i=1+O(\tau)\). Finally the convolution in \eqref{eq:disp} has modulus \(C\delta(1+\log_+(1/\delta))\) for a displacement \(\delta\le1\): split distances at \(2\delta\) and \(1\), use the occupancy cap in the near and intermediate regions and the mass bound in the far region. All these constants are uniform towards the high-density, low-temperature limit.
+then gives \(\rho_i=R_i^3/(6\pi^2)+O(\tau)\) by radial integration with \(E=|p|^2/2\), uniformly in \(R_i\in[1/2,2]\). Hence \(R_i=1+O(\tau)\). Finally the convolution in~\eqref{eq:disp} has modulus \(C\delta(1+\log_+(1/\delta))\) for a displacement \(\delta=|p-p'|\leq1\). In the union of the balls of radius \(2\delta\) about \(p,p'\), the integrals of the singular kernels are \(O(\delta)\) by \(n_i\leq1\). Where \(2\delta\leq |p-q|\leq 2\), the kernel difference is bounded by \(C\delta|p-q|^{-3}\), giving \(C\delta\log_+(1/\delta)+O(\delta)\). Outside these regions use the same derivative bound and the fixed mass of \(n_i\). These constants are uniform toward the high-density, low-temperature limit.
 
 \section{Strict gain by a tangent spin rotation}
 Let \(0<\tau\le e^{-\Lambda_1/\sqrt g}\). Choose \(U\) with \(\pi^{3/2}/2<U<\Lambda_1/2\) and a small fixed \(\delta>0\). Set \(r=e^{-U/\sqrt g}\). Use pairs \(p=(-R_1+s,z)\) in spin one and \(p+Q\) in spin two, with
@@ -81,7 +102,25 @@ Let \(0<\tau\le e^{-\Lambda_1/\sqrt g}\). Choose \(U\) with \(\pi^{3/2}/2<U<\Lam
 \]
 The two radial displacements from their respective radii are of opposite sign and magnitude \(|s|(1+o(1))\); here \(r^2/|s|\to0\) uniformly. The occupation difference has magnitude \(1+o(1)\) by \(|s|/\tau\to\infty\). The energy difference has magnitude \(2|s|(1+o(1))\): the kinetic radial slopes sum to \(R_1+R_2=2+o(1)\), and the convolution modulus costs \(O(g|s|(1+\log(1/|s|)))=o(|s|)\).
 
-Rotate each pair by a small angle proportional to \(u(x)/|s|\), with \(u\ge0\) smooth compactly supported in the interval and the sign chosen so the first-order off-diagonal amplitudes agree in sign. The rotation leaves all occupations as eigenvalues, the total trace, and the constant charge density unchanged (the off-diagonal connects different spins). At fixed \(g,\tau\) it is a bounded-angle direction as the common angle multiplier tends to zero. The second-order cost from the linear reference Fock symbol is the integral of \(|n_1-n_2|\,|\varepsilon_2-\varepsilon_1|\,u(x)^2/|s|^2\). The negative exchange at the same order has the Coulomb kernel between pairs of first-order amplitudes; the two conjugate spin channels cancel the factor \(1/2\). The diagonal changes start at order two in the multiplier, and have no contribution to the quadratic exchange at this order. The entropy and direct terms are unchanged exactly.
+Choose \(u\geq0\) smooth and compactly supported in the stated longitudinal interval, and rotate the ordered pair of momentum-spin states by the angle \(\theta=\alpha\,\operatorname{sgn}(n_1(p)-n_2(p+Q))u(x)/|s|\). At fixed \(g,\tau\) this is uniformly small when \(\alpha\to0\). For the real rotation matrix \(U_\theta=\left(\begin{smallmatrix}\cos\theta&-\sin\theta\\ \sin\theta&\cos\theta\end{smallmatrix}\right)\), the change in the block \(U_\theta\operatorname{diag}(n_1,n_2)U_\theta^*-\operatorname{diag}(n_1,n_2)\) is
+\[
+ (n_1-n_2)
+ \begin{pmatrix}
+ -\sin^2\theta&\sin\theta\cos\theta\\
+ \sin\theta\cos\theta&\sin^2\theta
+ \end{pmatrix}.
+\]
+All pairs are disjoint as momentum-spin states. The rotation preserves their eigenvalues and total trace. Its off-diagonal entries join different spins, so they produce no charge-density interference, and the diagonal densities remain constant. Thus entropy and the direct term are unchanged. Expanding against the reference Fock operator and the quadratic exchange, the coefficient of \(\alpha^2\) is
+\[
+\begin{aligned}
+ &\int |n_1-n_2|\,|\varepsilon_2-\varepsilon_1|
+               \frac{u(x)^2}{|s|^2}\,d\nu(p)\\
+ &\quad-g\iint \frac{4\pi}{|p-p'|^2}
+       |n_1-n_2|\,|n'_1-n'_2|
+       \frac{u(x)u(x')}{|ss'|}\,d\nu(p)d\nu(p').
+ \end{aligned}
+\]
+In the first term the occupations and energies at both momenta refer to their paired states, and primes in the second term refer to \(p'\) and \(p'+Q\). The two conjugate spin channels cancel the exchange factor \(1/2\). The diagonal changes are \(O(\alpha^2)\), and so give no contribution to the quadratic exchange at order \(\alpha^2\). At fixed \(g,\tau\) the cap is bounded and separated from \(s=0\), so the expansion is justified by the local integrability of the Coulomb kernel. Section~\ref{sec:periodic} constructs these rotations in finite cells and passes to the displayed integrals.
 
 For the transverse disk \(D_r\), the integral normalized by its area of \((|z-z'|^2+d^2)^{-1}\) on \(D_r^2\) is at least \(2\pi\log(r/|d|)-C\) for \(0<|d|\le r\). In fact the overlap fraction of two disks displaced by \(w\), \(|w|\le r\), is at least \(1-C|w|/r\); integrate this bound in polar coordinates. Since \(|s-s'|\le2\max(|s|,|s'|)\), the result is at least \((2\pi/\sqrt g)(\min(x,y)-U)-C\). Removing the common transverse factor \(|D_r|/(2\pi)^3\), the positive cost is
 \[
@@ -91,10 +130,15 @@ The gain is at least
 \[
  \frac{4+o(1)}{\pi\sqrt g}\iint u(x)u(y)(\min(x,y)-U)\,dx\,dy.
 \]
-Here each longitudinal measure contributes \(dx/\sqrt g=|ds|/|s|\); the cost has two signs and the exchange four pairs of signs, with \(4\pi\,2\pi/(2\pi)^3=1/\pi\). The kernel \(\min(x,y)-U\) on \([U,2U]\) has top eigenvalue \(4U^2/\pi^2>\pi\), by the inverse of \(-d^2/dx^2\) with Dirichlet left and Neumann right condition. A nonnegative smooth \(u\) on a slightly smaller interval has quotient \(>\pi\) by approximation of the first sine. The quadratic term is therefore strictly negative uniformly for the stated temperature range at small \(g\), and at each fixed \(g,\tau\) a sufficiently small nonzero rotation proves strict gain. The periodic implementation and density adjustment are given below.
+Here each longitudinal measure contributes \(dx/\sqrt g=|ds|/|s|\); the cost has two signs and the exchange four pairs of signs, with \(4\pi\,2\pi/(2\pi)^3=1/\pi\). The kernel \(\min(x,y)-U\) on \([U,2U]\) has top eigenvalue \(4U^2/\pi^2>\pi\). In fact, after translating to \([0,U]\), integration twice shows that the integral operator with kernel \(\min(x,y)\) is the inverse of \(-d^2/dx^2\) with Dirichlet condition at zero and Neumann condition at \(U\). Its top eigenfunction is \(\sin(\pi x/(2U))\). A nonnegative smooth \(u\) on a slightly smaller interval has quotient \(>\pi\) by approximation of the first sine. The quadratic term is therefore strictly negative uniformly for the stated temperature range at small \(g\), and at each fixed \(g,\tau\) a sufficiently small nonzero rotation proves strict gain. The periodic implementation and density adjustment are given below.
 
 \section{A sharp opposite-sign exchange bound}
-Use the relative identity of \cite[Eq.~(18)]{GHL} and the entropy coercivity there (see also \cite[Lemma~1]{FHSS}). They give, with \(D=\Gamma-B\) and \(H\) the relative Fermi--Dirac entropy,
+Put \(D=\Gamma-B\). The relative free-energy identity of~\cite[Eq.~(18)]{GHL} follows by expanding the exchange around \(B\) and using \(s'(B)=\log(B/(1-B))=-\xi/\tau\). The reference Fock linear term is \(\Tr(\varepsilon D)=\Tr(\xi D)+\mu\Tr D\). Define the relative Fermi--Dirac entropy of the two contractions by
+\[
+ H=H(\Gamma|B)=\Tr\{\Gamma(\log\Gamma-\log B)
+                +(1-\Gamma)(\log(1-\Gamma)-\log(1-B))\}.
+\]
+The entropy plus the Fock linear term is then \(\tau H+\mu\Tr D\). The chemical term cancels at fixed density; the direct term is nonnegative because \(B\) has constant charge density. The relative entropy inequality of~\cite[p.~5]{GHL}, or \cite[Lemma~3, Eq.~(6.6) in the author version]{FHSS}, with \(B=(1+e^{\xi/\tau})^{-1}\), gives
 \begin{equation}
  \begin{gathered}
  \F(\Gamma)-\F(B)=\tau H-\tfrac g2\Q(D)+\text{nonnegative direct term},\\
@@ -102,14 +146,25 @@ Use the relative identity of \cite[Eq.~(18)]{GHL} and the entropy coercivity the
  \end{gathered}
  \label{eq:rel}
 \end{equation}
-Here \(W_i(p)=\xi_i(p)\coth(\xi_i(p)/(2\tau))\), continuously defined as \(2\tau\) at zero, and \(W\) is comparable to \(w=\tau+|\xi|\). The trace constraint cancels the chemical term. The identity is understood with the vanishing-density discretization errors treated below.
+Here \(W_i(p)=\xi_i(p)\coth(\xi_i(p)/(2\tau))\), continuously defined as \(2\tau\) at zero. With \(w=\tau+|\xi|\) we have \(c w\leq W\leq Cw\) componentwise. The identity is applied in periodic cells with the error tending to zero at each fixed \(g,\tau\), as justified in Section~\ref{sec:periodic}; the continuum channel estimates below control the corresponding periodic operators in that limit.
 
-Write \(D_o\) for the part joining opposite signs of \(\xi\) and \(D_d\) for the remaining part. For each transfer \(Q\) and ordered spin indices \(i,j\), the relevant opposite-sign susceptibility is
+For a matrix \(A\) write its ordered transfer channel as \(a_{ij,Q}(p)=\langle p,i|A|p+Q,j\rangle\). With the momentum measure just defined, Fourier expansion gives in a cell
+\begin{equation}\label{eq:channels}
+ \Q(A)=\sum_{i,j,Q}\iint_{p\ne p'}
+     \frac{4\pi}{|p-p'|^2}a_{ij,Q}(p)\overline{a_{ij,Q}(p')}\,
+                          d\nu_\ell(p)d\nu_\ell(p') .
+\end{equation}
+The condition \(p\ne p'\) omits the mean-zero Coulomb mode. For self-adjoint \(D\),
+\[
+ \Tr(WD^2)=\frac12\sum_{i,j,Q}\int
+      [W_i(p)+W_j(p+Q)]|d_{ij,Q}(p)|^2\,d\nu_\ell(p).
+\]
+Indeed \(\Tr(WD^2)\) sums the weights of the first indices, and reversing ordered pairs gives the equivalent weights of the second indices. Let \(D_o\) be the off-diagonal blocks for the decomposition into positive and nonpositive \(\xi\), and \(D_d\) the two complementary diagonal blocks. In the continuum, for each transfer \(Q\) and ordered spin indices \(i,j\), the opposite-sign susceptibility is
 \[
  m_{ij,Q}(p)=
  \frac{\ind_{\{\xi_i(p)\xi_j(p+Q)\le0\}}}{W_i(p)+W_j(p+Q)}.
 \]
-The zero sets are immaterial to the integral bound. In the Fourier exchange form, the transfer is preserved, while \(\Tr(WD^2)\) assigns weight \((W_i(p)+W_j(p+Q))/2\) per ordered channel entry. Thus
+The zero sets have measure zero in the continuum, and including them in this susceptibility is an upper bound for either assignment to sign blocks in a cell. The transformation \(a\mapsto\sqrt{W_i(p)+W_j(p+Q)}\,a\) on the opposite-sign channel gives
 \begin{equation}
  \begin{gathered}
  \frac g2\Q(D_o)\le b\,\Tr(WD^2),\\
@@ -120,10 +175,12 @@ The zero sets are immaterial to the integral bound. In the Fourier exchange form
  \end{gathered}
  \label{eq:BS}
 \end{equation}
-The displayed norm uses Lebesgue measure and the coefficient is \(4\pi g/(2\pi)^3\). We prove that for sequences \(g,\tau\to0\) with \(\sqrt g\log(1/\tau)\le\Lambda_0\), the right side has \(\limsup b\le\Lambda_0^2/\pi^3\).
+The displayed norm is the continuum estimate, using Lebesgue measure and the coefficient \(4\pi g/(2\pi)^3\). For a periodic cell the first inequality in~\eqref{eq:BS} holds with \(b\) replaced by the corresponding supremum of discrete channel norms, with measure \(d\nu_\ell\). The passage to the continuum bound is given in Section~\ref{sec:periodic}. We will establish for sequences \(g,\tau\to0\) with \(\sqrt g\log(1/\tau)\leq\Lambda_0\) that \(\limsup b\leq\Lambda_0^2/\pi^3\).
 
 \subsection*{Transfers away from tangency}
-Write \(q=|Q|\). If \(q\ge2+\eta\) for fixed \(\eta>0\), simultaneous small kinetic deviations from the two Fermi spheres are excluded by triangle inequality and \(R_i,R_j\to1\). Radial monotonicity in \eqref{eq:disp} bounds the two absolute dispersion deviations below by their respective kinetic deviations. Therefore \(m\le C_\eta/(1+|p|^2)\) (using the first kinetic term at large \(|p|\)); the Coulomb Schur test with factor \(\sqrt m\) gives \(O_\eta(g)\). Indeed \(|\cdot|^{-2}*(1+|\cdot|^2)^{-1}\) is bounded by a near/far split or radial rearrangement. For \(q\le2-\eta\), the same estimate applies away from simultaneous neighborhoods of the two Fermi surfaces. In such neighborhoods the normals cannot be antipodal. A uniformly finite cover by small cylinders can be taken with longitudinal direction having positive scalar product at least \(c_\eta\) with both radial normals, using the normalized sum of the normals and compactness of the pairs. Along each longitudinal line in a cylinder both dispersions are strongly increasing with slope at least \(c_\eta\); extend monotonically with this minimum slope outside the cylinder if a zero lies outside it. Opposite signs occur only between the two roots, and the sum of the absolute deviations there is at least \(c_\eta\) times their separation. Therefore \(\int m\,ds\le C_\eta\) along each longitudinal line. A ball of distance \(\tau\) from the evaluation point costs \(O(1)\) since \(m\le1/(4\tau)\); at perpendicular distance at least \(\tau\) integrate first in the longitudinal variable to get a planar log; at smaller perpendicular distance outside this ball use denominator \(\ge\tau^2\) and the line-integral bound. The operator norm is \(O_\eta(g(1+\log(1/\tau)))=o(1)\). This includes \(Q=0\).
+Write \(q=|Q|\). If \(q\ge2+\eta\) for fixed \(\eta>0\), simultaneous small kinetic deviations from the two Fermi spheres are excluded by triangle inequality and \(R_i,R_j\to1\). Radial monotonicity in \eqref{eq:disp} bounds the two absolute dispersion deviations below by their respective kinetic deviations. Therefore \(m\le C_\eta/(1+|p|^2)\) (using the first kinetic term at large \(|p|\)); the Coulomb Schur test with factor \(\sqrt m\) gives \(O_\eta(g)\). Indeed \(|\cdot|^{-2}*(1+|\cdot|^2)^{-1}\) is bounded by a near/far split or radial rearrangement. For \(q\le2-\eta\), the same estimate applies away from simultaneous neighborhoods of the two Fermi surfaces. In such neighborhoods the radial unit normals \(p/|p|,(p+Q)/|p+Q|\) have angle bounded away from \(\pi\) uniformly at \(q\leq2-\eta\), since both radii tend to one. Their normalized sum has positive scalar products bounded below by \(c_\eta>0\) with both normals. Compactness over the bounded \(p,Q\) in these neighborhoods, together with continuity of the normals, gives a cover by uniformly finitely many small cylinders, each with such a common longitudinal direction. Along any longitudinal segment both kinetic symbols increase with slope at least \(c_\eta\); radial monotonicity of the exchange convolution gives the same slope lower bound for both \(\xi\)'s. Extend each increasing function outside the longitudinal segment with this minimum slope, so it has a root. If these roots are \(a,b\), the opposite-sign part of the segment lies between them and there \(|\xi_i|+|\xi_j|\geq c_\eta|a-b|\). Since \(W_i+W_j\geq|\xi_i|+|\xi_j|\), the line integral of \(m\) on the cylinder is bounded by \(1/c_\eta\) (and is zero for coincident roots).
+
+For the Coulomb row bound at any evaluation point, the three-dimensional ball of radius \(\tau\) contributes \(C\tau^{-1}\int_0^\tau dr=O(1)\), since \(m\leq1/(4\tau)\). For perpendicular distances \(d\geq\tau\), the line-integral bound and denominator \(d^2\) give the planar integral \(C\int_\tau^{C_\eta} d^{-1}\,dd\), plus a bounded far contribution. At smaller perpendicular distance outside the three-dimensional ball, use denominator at least \(\tau^2\) and integrate over transverse area \(O(\tau^2)\). Thus the norm is \(O_\eta(g(1+\log(1/\tau)))\), which tends to zero, also for \(Q=0\).
 
 \subsection*{Near-tangent estimates}
 It remains to consider any sequence \(q\to2\), choosing \(Q=qe_1\). Set
@@ -136,7 +193,11 @@ The two kinetic deviations are
  \tfrac12(s^2+|z|^2-D_*)+us,\qquad
  \tfrac12(s^2+|z|^2-D_*)+(u+q)s.
 \]
-Here \(u\to-1\), \(u+q\to1\), \(D_*\to0\). The sum of their absolute values controls \(|s|\) by their difference, and \(\big||z|^2-D_*\big|\) for bounded \(s\) by subtracting \(s^2\). At large \(|s|\) it controls \(s^2\). Thus \(\int m(s,z)\,ds\le C(1+\log(1/\tau))\) uniformly. For \(D_*>0\) put \(r_0=\sqrt{D_*}\) and \(\ell(z)=||z|-r_0|\); for \(D_*\le0\) put \(\ell(z)=|z|\). On a dyadic transverse annulus \(\ell\asymp r\), define
+Here \(u\to-1\), \(u+q\to1\), \(D_*\to0\). Write \(a,b\) for the two deviations. The difference \(b-a=qs\) gives \(|a|+|b|\geq q|s|\). Since
+\[
+ |\,|z|^2-D_*|\leq |a+b|+|2u+q|\,|s|+s^2,
+\]
+the left side is at most \(C(|a|+|b|)\) on bounded \(s\)-intervals. At sufficiently large \(|s|\), both deviations are bounded below by \(s^2/2-C|s|-C\), independently of \(z\). Therefore \(m(s,z)\leq C/(\tau+|s|)\) for bounded \(s\) and \(m(s,z)\leq C/s^2\) at large \(|s|\), giving \(\int m(s,z)\,ds\leq C(1+\log(1/\tau))\) uniformly. For \(D_*>0\) put \(r_0=\sqrt{D_*}\) and \(\lambda(z)=||z|-r_0|\); for \(D_*\le0\) put \(\lambda(z)=|z|\). On a dyadic transverse annulus \(\lambda\asymp r\), define
 \[
  d_r=
  \begin{cases}
@@ -144,23 +205,52 @@ Here \(u\to-1\), \(u+q\to1\), \(D_*\to0\). The sum of their absolute values cont
  \tau+r^2+|D_*|,&D_*\le0 .
  \end{cases}
 \]
-The mismatch \(\big||z|^2-D_*\big|\) controls \(d_r-\tau\) up to uniform constants. Hence for \(|s|\le M d_r\), \(m\le C/d_r\) on a small annulus, with fixed \(M\). Globally \(m\le C/(\tau+|s|)\) and it decays quadratically at large \(|s|\). In the main range \(M d_r\le |s|\le C_1r\), with \(M\) large and \(r\) sufficiently small, the two kinetic deviations have opposite signs, and the sum of their absolute values is \(q|s|\). Radial monotonicity therefore gives the sharp \(m\le(q|s|)^{-1}\) there. Annuli bounded away from zero have bounds with constants depending on their fixed lower radius as \(r_0,D_*\to0\).
+The mismatch \(\big||z|^2-D_*\big|\) controls \(d_r-\tau\) up to uniform constants. Hence for \(|s|\le M d_r\), \(m\le C/d_r\) on a small annulus, with fixed \(M\). Globally \(m\le C/(\tau+|s|)\) and it decays quadratically at large \(|s|\). In the main range \(M d_r\leq |s|\leq C_1 r\), the common quadratic term in the deviations satisfies
+\[
+ \tfrac12|s^2+|z|^2-D_*|
+ \leq (C_1r/2+C/M)|s|.
+\]
+Choose \(M\) large and then a fixed small annulus cutoff \(r\) so that this coefficient is smaller than \(\min(-u,u+q)\), uniformly for \(q\) near 2. The deviations have opposite signs and their absolute sum is \(q|s|\). Radial monotonicity then gives the sharp \(m\leq(q|s|)^{-1}\). Annuli bounded away from zero have bounds with constants depending on their fixed lower radius as \(r_0,D_*\to0\).
 
-For clarity, the transverse estimates used to isolate the main log are as follows. For a disk of radius \(d\ge\epsilon>0\), the area of its intersection with \(\ell\le\epsilon\) is \(O(d\epsilon)\), uniformly in \(r_0\). Coarea reduces this to the bound \(O(d)\) for the length of a circle in a disk of radius \(d\); the degenerate-circle case is immediate. Use a dyadic partition \(\chi_j(\ell)\) with \(\sum\chi_j^2=1\) off the zero set. The localization error in the Coulomb form has factor \(\tfrac12\sum_j(\chi_j(\ell(z))-\chi_j(\ell(z')))^2\), bounded by \(C|z-z'|^2/\ell(z)^2\) for \(|z-z'|\le\ell(z)/2\), and by a constant otherwise. With Schur weight \(\sqrt m\,\ell^{-a}\), \(0<a<1\), drop the longitudinal denominator and integrate using the uniform bound on \(\int m\,ds\). In the near region the error factor cancels the transverse singularity. In a larger dyadic distance disk of radius \(d\), the integral of \(\ell(z')^{-a}\) is \(O(d^{2-a})\), by splitting \(\ell\ge d\) and using the thin-strip area below \(d\). The remaining weighted error on that scale is \(O((\ell(z)/d)^a)\), summable. Thus the error has norm \(O(g(1+\log(1/\tau)))\), and the localized form is bounded by the supremum of its annular norms.
+We record the transverse geometric estimate and the localization bound. For any transverse disk of radius \(d\geq\epsilon>0\), its intersection with \(\{\lambda\leq\epsilon\}\) has area at most \(C d\epsilon\), with \(C\) independent of the intersection radius \(r_0\). For the annulus defined by distance to the circle, use the coarea formula in \(|z|\): the length of any circle inside a disk of radius \(d\) is \(O(d)\). Indeed if its radius \(R\leq2d\) its whole circumference is \(O(d)\); if \(R>2d\) the arc inside the disk subtends an angle of order \(d/R\), by the chord-length bound. For distance to the origin use the area of the disk of radius \(\epsilon\).
+
+Take a smooth dyadic partition \(\chi_j(\lambda)\) with \(\sum_j\chi_j^2=1\) for \(\lambda>0\), support \(\lambda\asymp r_j=2^j\), finite overlap and \(|\chi_j'|\leq C/r_j\). The weighted Coulomb operator \(K=\sqrt m\,|p-p'|^{-2}\sqrt m\) decomposes as \(K=\sum_j\chi_j K\chi_j+E\), where \(E\) has the same kernel multiplied by
+\[
+ e(z,z')=\tfrac12\sum_j(\chi_j(\lambda(z))-\chi_j(\lambda(z')))^2 .
+\]
+The function \(\lambda\) is one-Lipschitz; finite overlap and the derivative bound yield
+\(e(z,z')\leq C|z-z'|^2/\lambda(z)^2\) for \(|z-z'|\leq\lambda(z)/2\), and \(e\leq C\) everywhere. Use Schur weight \(h(s,z)=\sqrt{m(s,z)}\,\lambda(z)^{-a}\) on the support of \(m\), \(0<a<1\). Dividing the row by \(h(s,z)\) and dropping the longitudinal part of the squared distance gives a bound by
+\[
+ C(1+\log(1/\tau))\int_{\mathbb R^2}
+          e(z,z')\,|z-z'|^{-2}
+          \left(\frac{\lambda(z)}{\lambda(z')}\right)^a dz'.
+\]
+For the near disk of radius \(\lambda(z)/2\), the ratio is bounded and the factor \(|z-z'|^2\) cancels the singularity, giving \(O(1)\). In the disk of radius \(d\geq\lambda(z)/2\), the integral of \(\lambda(z')^{-a}\) is \(O(d^{2-a})\): the part \(\lambda(z')\geq d\) is immediate, and in bands \(2^{-k-1}d\leq\lambda(z')<2^{-k}d\) use the area bound \(C2^{-k}d^2\) and sum \(2^{-k(1-a)}\). For a distance shell of radius \(d\) the remaining weighted error is therefore \(O((\lambda(z)/d)^a)\), whose dyadic sum is finite. By symmetry the Schur bound applies to both rows and columns. Multiplying by \(g\), the localization error is \(O(g(1+\log(1/\tau)))\). For the localized part, \(\sum_j\|\chi_j f\|^2=\|f\|^2\) bounds its quadratic form by the supremum of the norms of the operators restricted to their annular supports.
 
 On an annular support, the transverse kernel for fixed \(s,s'\) has row and column integrals at most
 \begin{equation}
  2\pi\log_+(Cr/|s-s'|)+C.
  \label{eq:trans}
 \end{equation}
-Within transverse distance \(Cr\) integrate the full planar disk. Beyond it the area per distance scale \(d\) is \(O(dr)\) by the strip estimate, so the excess contributes the summable \(O(r/d)\). Consequently the norm reduces to a longitudinal log bound. The additive constant in \eqref{eq:trans} costs \(O(1+\log(1/\tau))\) before multiplication by \(g\). On \(|s|\le M d_r\) the logarithmic kernel has Schur bound \(O(1+\log_+(r/d_r))\), using \(m\le C/d_r\) and the integral of a decreasing logarithmic kernel over an interval of length \(O(d_r)\). On \(|s|\ge C_1r\) use \(m\le C/|s|\) and log support of size \(O(r)\) to get \(O(1)\) for the log term. If the main interval is empty, these same two bounds cover it by splitting the overlapping low and high ranges. Annuli bounded away from zero satisfy the same desired \(o(g^{-1})\) pre-factor bound: \(m\le C/(r^2+s^2)\) up to constants depending on that lower radius, and the integrated log has size \(O(r)\), while the integrated \(m\) is \(O(1)\). The actual symmetrized Coulomb operator is positive semidefinite since the inverse Fourier transform of \(|p|^{-2}\) is positive. Its main/tail cross-block norms are bounded by the geometric means of the corresponding diagonal norms. The main bound below is \(O((1+\log(1/\tau))^2)\) before \(g\), so all these cross terms cost \(O(g(1+\log(1/\tau))^{3/2})=o(1)\).
+Within distance \(Cr\) the integral over the full planar disk is \(\pi\log(1+C^2r^2/|s-s'|^2)\), bounded above by (increasing \(C\) if needed) the expression in~\eqref{eq:trans}. Beyond it the area in a dyadic distance shell of radius \(d\) is \(O(dr)\) by the strip estimate, so the contribution is \(O(r/d)\) and the sum is bounded. These estimates hold for all \(s\ne s'\), with the logarithmic singularity integrable in the longitudinal variable.
+
+For each fixed \(s,s'\), the transverse operator estimate follows by the row-column Schur test from~\eqref{eq:trans}. More explicitly, if \(\bar m(s)\) bounds \(m(s,z)\) on the annulus, the transverse operator between the two \(s\)-fibres has norm at most
+\(\sqrt{\bar m(s)\bar m(s')}\,[2\pi\log_+(Cr/|s-s'|)+C]\).
+Its quadratic form on a full vector \(f(s,z)\) is therefore bounded by the longitudinal form on \(s\mapsto\|f(s,\cdot)\|_2\). The additive constant costs \(O(1+\log(1/\tau))\) before multiplication by \(g\), using the integrable envelope \(C/(\tau+|s|)\) for bounded \(s\) and \(C/s^2\) for large \(s\). On the low interval \(|s|\leq M d_r\), use \(\bar m=C/d_r\); the integral of the logarithm over an interval of length \(O(d_r)\) is at most \(C d_r[1+\log_+(r/d_r)]\). The logarithmic operator thus has Schur norm \(O(1+\log_+(r/d_r))\). On the high interval \(|s|\geq C_1r\), use \(\bar m\leq C/|s|\leq C/(C_1r)\) and the full integral \(\int\log_+(Cr/|v|)\,dv=2Cr\), giving \(O(1)\). If \(Md_r>C_1r\), choose a disjoint partition into one of the low and one of the high regions; the bounds hold on their respective subsets.
+
+For annuli \(r\) bounded away from zero as \(q\to2\), the two kinetic deviations give \(m\leq C/(r^2+s^2)\) on the support, with a constant depending on the fixed lower radius. For bounded \(r,s\) this follows from the mismatch \(\big||z|^2-D_*\big|\) and the control of \(|s|\); for large \(r\) or \(|s|\) it follows also from the quadratic kinetic terms, as \(u,u+q\) stay bounded and \(D_*\to0\). Thus the additive term has norm \(O(1/r)\) and the integral of the logarithm times the maximum weight is \(O(1/r)\). This gives a bounded contribution for all such annuli.
+
+The actual symmetrized Coulomb operator is positive semidefinite, as the inverse Fourier transform of \(|p|^{-2}\) is a positive multiple of \(|x|^{-1}\). For two subregions with projections \(P,P'\), positivity gives
+\(\|P K P'\|\leq\|PKP\|^{1/2}\|P'KP'\|^{1/2}\) by the quadratic-form Cauchy--Schwarz inequality. The low and high diagonal norms are \(O(1+\log(1/\tau))\) and, as shown next, the main diagonal norm is \(O((1+\log(1/\tau))^2)\), before \(g\). The finitely many cross terms therefore cost \(O(g(1+\log(1/\tau))^{3/2})=o(1)\).
 
 For the sharp main contribution use
 \[
  \log_+(Cr/|s-s'|)\le \log(C_2r/\max(|s|,|s'|))
       +\log_+(\max(|s|,|s'|)/|s-s'|),
 \]
-where \(C_2\) is large compared with \(C_1\) and \(C\). The last term is an upper error. Its Schur integral against \(ds'/|s'|\) is uniformly bounded: for disparate magnitudes it decays with their ratio, and for comparable magnitudes the diagonal logarithmic singularity is integrable. In logarithmic coordinates \(x=\log(C_2r/|s|)\), the leading log is \(\min(x,x')\). Both signs of \(s\) have weight at most \(ds/(q|s|)\); the all-ones two-sign matrix times \(1/q\) has norm \(2/q=1+o(1)\). The coordinate interval is contained in \([0,L_r]\) with \(L_r=\log_+(C_2r/(M d_r))\). Extension by zero to the full interval and the Dirichlet--Neumann calculation give norm at most \(4L_r^2/\pi^2\). Since \(d_r\ge r^2+\tau\), \(L_r\le\tfrac12\log(1/\tau)+O(1)\). Including the factor \(2\pi\) in \eqref{eq:trans} and \(g/(2\pi^2)\) in \eqref{eq:BS} gives
+where \(C_2\) is large compared with \(C_1\) and \(C\). The last term is an upper error whose Schur integral against \(ds'/|s'|\) is bounded independently of \(s\ne0\). To verify this, scale \(v=s'/s\). For \(|v|\leq1/2\) the logarithm is at most \(C|v|\); for \(|v|\geq2\) it is at most \(C/|v|\). On \(1/2\leq|v|\leq2\) the only singularity is bounded by \(C+\log_+(1/|v-1|)\), integrable on this region with measure \(dv/|v|\).
+
+In logarithmic coordinates \(x=\log(C_2r/|s|)\), the leading log is \(\min(x,x')\). More precisely the comparison \(\bar m(s)\leq1/(q|s|)\) and the unitary change from \(L^2(ds)\) on each sign to \(L^2(dx)\), multiplying by \(|s|^{1/2}\), give a leading operator bounded in norm by the kernel \(\min(x,x')/q\) in each of the four sign entries. The two-sign all-ones matrix has norm 2. The coordinate interval is contained in \([0,L_r]\), \(L_r=\log_+(C_2r/(M d_r))\). Extension by zero and the Dirichlet--Neumann calculation give norm at most \((2/q)4L_r^2/\pi^2\), where \(2/q=1+o(1)\). Since \(d_r\geq r^2+\tau\) and \(r/(r^2+\tau)\leq(2\sqrt{\tau})^{-1}\), we have \(L_r\leq\tfrac12\log(1/\tau)+O(1)\). Including the factor \(2\pi\) in \eqref{eq:trans} and \(g/(2\pi^2)\) in \eqref{eq:BS} gives
 \[
  \limsup b\le \limsup \frac{g}{\pi}\frac4{\pi^2}
                   \left(\tfrac12\log(1/\tau)\right)^2
@@ -175,27 +265,66 @@ Put \(\mathcal L=1+\log(1/\tau)\) for \(0<\tau<1\). We will use two estimates:
  \Q(X)\le C\mathcal L^2\Tr(wX^2)\quad(X=X^*).
  \label{eq:two}
 \end{equation}
-Here the first estimate is about positive contractions, not necessarily homogeneous. To prove it, let \(P_i\) project onto \(w\asymp \delta_i=2^i\tau\) and \(A_{ij}=P_iAP_j\). A Coulomb row integral from shell \(j\) is at most \(C\mathcal L\delta_j\): for small \(\delta_j\) use radial monotonicity, shell thickness \(O(\delta_j)\) and angular integration, which contributes at most a log; for \(\delta_j\gtrsim1\) the shell fits in a ball of radius \(O(\sqrt{\delta_j})\). Set \(E_i=\delta_i\Tr A_{ii}\). Within each transfer channel both momenta of \(A_{ij}\) are in their prescribed shells, so Schur gives
+The first estimate uses positivity of \(A\) and its contraction bound. In a periodic cell the exchange estimates using Cauchy--Schwarz below refer to the nonnegative shifted Green function described in Section~\ref{sec:periodic}; this bounds the physical exchange from above. In this section write \(P_i=\mathbf1_{\{\delta_i\leq w<2\delta_i\}}\) for the spectral shell of \(w\), \(\delta_i=2^i\tau\), \(i=0,1,\ldots\), including both spins, and \(A_{ij}=P_iAP_j\). We use the Coulomb row estimate
+\[
+ \sup_p\int_{\{\delta\leq w_j(q)<2\delta\}}\frac{dq}{|p-q|^2}
+ \leq
+ \begin{cases}
+ C\delta(1+\log_+(1/\delta)),&\tau\leq\delta\leq c_0,\\
+ C\sqrt{\delta},&\delta\geq c_0 ,
+ \end{cases}
+\]
+for either spin \(j\), with a fixed small \(c_0>0\). In fact the shell is contained in a radial annulus of thickness \(O(\delta)\) about the respective \(R_j\in[1/2,2]\) when \(\delta\) is small, by radial monotonicity and the kinetic lower bound for \(|\xi|\). For \(|p|\) in a fixed interval bounded away from zero and infinity, the angular integral is
+\[
+ \int_{\mathbb S^2}\frac{d\omega}{|p-r\omega|^2}
+  =\frac{2\pi}{|p|r}\log\frac{|p|+r}{||p|-r|}.
+\]
+The radial integral of the resulting logarithm over any interval of length \(O(\delta)\) is \(O(\delta[1+\log_+(1/\delta)])\); for \(|p|\) outside that interval the kernel denominator is bounded away from zero on the small shell. For larger \(\delta\), uniform boundedness of the exchange convolution places the shell inside a ball of radius \(C\sqrt\delta\), whose uniform row integral is \(O(\sqrt\delta)\) by radial rearrangement. Thus for every shell the row integral is at most \(C\mathcal L\delta\), with \(\mathcal L=1+\log(1/\tau)\).
+
+Set \(E_i=\delta_i\Tr A_{ii}\), so \(\sum E_i\leq\Tr(wA)\). Within each channel of~\eqref{eq:channels}, the two momenta of \(A_{ij}\) each lie in their prescribed shells. The translated support for the second momentum has the same row bound as its original shell (translate the evaluation point by \(Q\)). Applying the smaller of the two bounds and summing the channels gives
 \[
  \Q(A_{ij})\le C\mathcal L\min(\delta_i,\delta_j)\|A_{ij}\|_{\rm HS}^2
  \le C\mathcal L\,2^{-|i-j|}E_{\max(i,j)}
 \]
-by \(A^2\le A\). A second cross-term bound follows from \(A_{ij}=A_{ii}^{1/2}C_{ij}A_{jj}^{1/2}\) with \(\|C_{ij}\|\le1\) by positivity. For the momentum shift \(U_k\), trace Cauchy--Schwarz bounds the exchange integrand of \(A_{ij}\) and \(A_{mn}\) by
+The last inequality follows from \(\|A_{ij}\|_{\rm HS}^2\leq\min(\Tr A_{ii},\Tr A_{jj})\), since \(A^2\leq A\); using the trace of the shell of larger \(\delta\) gives the displayed bound.
+
+A second bound controls the interaction between blocks of different shell locations. Positivity of the \(2\times2\) compression of \(A\) to shells \(i,j\) gives a factorization \(A_{ij}=A_{ii}^{1/2}C_{ij}A_{jj}^{1/2}\) with \(\|C_{ij}\|\leq1\) (equivalently, apply the quadratic-form Cauchy--Schwarz inequality and extend the resulting bounded bilinear form on the square-root ranges). Let \(U_k\) be multiplication by \(e^{ik\cdot x}\), the translation by \(k\) in momentum. The polarized exchange is the integral, or reciprocal-lattice sum, of \(\Tr(A_{ij}U_k A_{mn}^*U_k^*)\) against the Coulomb multiplier. Substituting the two factorizations, cycling the trace and applying Hilbert--Schmidt Cauchy--Schwarz gives
 \[
- [\Tr(A_{ii}U_k A_{mm}U_k^*)\,\Tr(A_{jj}U_k A_{nn}U_k^*)]^{1/2}.
+ |\Tr(A_{ij}U_k A_{mn}^*U_k^*)|
+ \leq[\Tr(A_{ii}U_k A_{mm}U_k^*)\,\Tr(A_{jj}U_k A_{nn}U_k^*)]^{1/2}.
 \]
-Integrate in \(k\) with Coulomb weight and use Cauchy--Schwarz. For each diagonal pair the integrated bound is \(C\mathcal L\min(\delta_m\Tr A_{ii},\delta_i\Tr A_{mm})\), since each contraction is dominated by its shell projection. For a fixed internal offset \(j-i=n-m=e\), ordinary exchange Cauchy--Schwarz thus gives decay \(2^{-|e|}\), and the positive factorization gives decay \(2^{-|i-m|}\), with the corresponding square-root products of the \(E\)'s. Take the geometric mean of the bounds. For each fixed \(m-i\), the sum over \(i\) of the resulting product of four \(E\)'s to power \(1/4\) is at most \(\sum E_i\) by arithmetic--geometric mean, since each index is \(i\) plus a fixed shift. Sum the geometric external weight, then sum in \(e\) by the triangle inequality for \(\Q^{1/2}\). This proves the first estimate in \eqref{eq:two}. One may begin with finite shell truncations and pass by the resulting weighted bound.
+For example the two Hilbert--Schmidt factors can be taken as \(C_{ij}A_{jj}^{1/2}U_k A_{nn}^{1/2}\) and \(C_{mn}^*A_{mm}^{1/2}U_k^*A_{ii}^{1/2}\); the contractions do not increase their norms. Integrating in \(k\) and applying Cauchy--Schwarz bounds the polarized form by \((I_{im}I_{jn})^{1/2}\), where the row bound, \(A_{ii}\leq P_i,\ A_{mm}\leq P_m\), and trace cyclicity give
+\[
+\begin{aligned}
+ I_{im}&:=\int\frac{4\pi}{|k|^2}\Tr(A_{ii}U_k A_{mm}U_k^*)\,d\nu(k)\\
+ &\leq C\mathcal L\min(\delta_m\Tr A_{ii},\delta_i\Tr A_{mm})\\
+ &\leq C\mathcal L\,2^{-|i-m|}E_{\max(i,m)} .
+ \end{aligned}
+\]
+The analogous statements with discrete measure hold after the nonnegative periodic normalization in Section~\ref{sec:periodic}. Let \(A^{(e)}=\sum_i A_{i,i+e}\), taking nonexistent shell indices as zero. For the \(i,m\) interaction within \(A^{(e)}\), the first block estimate and exchange Cauchy--Schwarz give
+\[
+ C\mathcal L\,2^{-|e|}
+ (E_{\max(i,i+e)}E_{\max(m,m+e)})^{1/2},
+\]
+whereas the positive factorization gives
+\[
+ C\mathcal L\,2^{-|i-m|}
+ (E_{\max(i,m)}E_{\max(i+e,m+e)})^{1/2}.
+\]
+Take the geometric mean of these two upper bounds. For each fixed \(d=m-i\), the four indices of the resulting quarter-power product are shifts of \(i\) by fixed integers depending on \(d,e\). The arithmetic--geometric mean inequality bounds its sum over \(i\) by \(\sum_i E_i\). Summing \(2^{-|d|/2}\) gives \(\Q(A^{(e)})\leq C\mathcal L 2^{-|e|/2}\sum_i E_i\). Finally the triangle inequality for \(\Q^{1/2}\) and \(\sum_e2^{-|e|/4}<\infty\) give the first estimate in~\eqref{eq:two}. This proves the bound first for finitely many shells. The passage to the full positive contraction at finite weighted trace is given at the end of Section~\ref{sec:periodic}.
 
-For the second estimate apply the weighted Coulomb Schur test in each transfer channel using the weight \(w\) of one index, then sum and use self-adjointness. The needed row integral of \(|p-q|^{-2}/w(q)\) is bounded by \(C\mathcal L^2\): each small shell contributes \(C(1+\log(1/\delta_j))\) by the same angular integral, and larger shells contribute a summable \(C\delta_j^{-1/2}\). This proves \eqref{eq:two}.
+For the second estimate in~\eqref{eq:two}, the row integral of \(|p-q|^{-2}/w(q)\) is bounded by \(C\mathcal L^2\): each small shell contributes \(C(1+\log_+(1/\delta_i))\), summing to \(C\mathcal L^2\), and the other shells contribute the summable \(C\delta_i^{-1/2}\). Apply this Schur bound to the symmetrized kernel \(w_i(p)^{-1/2}|p-p'|^{-2}w_i(p')^{-1/2}\) with weight \(w_i^{-1/2}\) in each transfer channel, with \(w_i\) the first-index spin weight. Summing the bounds for \(\int w_i(p)|x_{ij,Q}(p)|^2\,d\nu\) gives \(\Tr(wX^2)\) for self-adjoint \(X\).
 
-Fix \(M>4\). The same-sign pieces with at least one momentum in the thermal core \(|\xi|\le M\tau\) have row bound \(CM\tau\mathcal L\) on that index. Hence their exchange is at most \(CM\mathcal L\Tr(wD^2)\), summing the finitely many left/right blocks using the exchange Cauchy--Schwarz inequality. Multiplication by \(g\) makes this \(o(\tau H)\) for fixed \(M\) in the regime \(g\mathcal L^2=O(1)\). In each far same-sign block write the difference up to sign as \(A-B_f\), with \(A\) a particle or a hole positive contraction and \(B_f=f_\tau(|\xi|)\le e^{-M}\). The relative entropy to \(B_f\) on each block is at most \(H\): pinching preserves the reference linear terms and reduces the convex trace entropy, and particle--hole exchange preserves the scalar relative entropy.
+Fix \(M>4\) and split each sign projection into its thermal core \(|\xi|\leq M\tau\) and far part. For each same-sign block with at least one index in the core, the core shell row bound is \(CM\tau\mathcal L\) on that index; summing channels gives at most \(CM\tau\mathcal L\|D_{\rm block}\|_{\rm HS}^2\leq CM\mathcal L\Tr(wD^2)\). There are only finitely many core/far blocks in this decomposition, independent of \(M,g,\tau\). Using exchange Cauchy--Schwarz to sum them and multiplying by \(g\), their contribution is \(o(\tau H)\) for fixed \(M\) in the regime \(g\mathcal L^2=O(1)\).
+
+On a far positive projection \(P\), write the compressed difference as \(A-B_f\), \(A=P\Gamma P\) on \(P\mathcal H\), \(B_f=PBP=f_\tau(|\xi|)\). On a far negative projection use instead the hole matrices \(A=P-P\Gamma P\), \(B_f=P-PBP=f_\tau(|\xi|)\); the compressed \(D\) has the opposite sign. In either case \(0\leq A\leq P\) and \(B_f\leq e^{-M}P\). Pinching \(\Gamma\) onto the sign/core/far blocks reduces the convex trace entropy \(\Tr s(\Gamma)\), since it is the average of conjugations by the diagonal block sign unitaries. The reference linear term is unchanged because the projections commute with \(B\). Consequently \(H(\Gamma|B)\) bounds the sum of the relative entropies of the compressed blocks. Each block entropy is nonnegative, and exchanging particles with holes leaves it unchanged. Thus the relative entropy \(H(A|B_f)\) on each far block is at most \(H\).
 
 Diagonalize \(A,B_f\) with eigenvalues \(a_u,b_v\). Relative entropy is exactly the sum of
 \[
  |\langle u,v\rangle|^2 h(a_u|b_v),\qquad
  h(a|b)=a\log(a/b)+(1-a)\log((1-a)/(1-b)).
 \]
-The formula follows by expanding the four spectral traces, and the summands are nonnegative (so spectral integration or finite truncation applies). Set \(x=|\xi_v|/\tau\ge M\). If \(a\ge\sqrt b\), then
+The formula follows by expanding the four spectral traces and using completeness of the two spectral resolutions. All summands are nonnegative by the scalar relative entropy inequality; this also gives the spectral integral version or passage by finite truncation. Set \(x=|\xi_v|/\tau\ge M\). If \(a\ge\sqrt b\), then
 \[
  h(a|b)\ge a\log(a/b)-a\ge a(x/2-1),
 \]
@@ -213,14 +342,30 @@ For \(\Lambda_0<\pi^{3/2}\), the bound \eqref{eq:BS} gives \(b\le b_*<1\) when \
 \[
  \Q(D_o+D_d)\le(1+\eta)\Q(D_o)+(1+\eta^{-1})\Q(D_d)
 \]
-with \((1+\eta)b_*<1\), and then the small bound on \(D_d\). The result is \(\F(\Gamma)-\F(B)\ge c_{\Lambda_0}\tau H\ge0\) in the thermodynamic comparison. Temperatures not tending to zero with \(g\) and, more generally, those above the stated Gontier--Hainzl--Lewin bound are already covered by \cite{GHL}. We have not replaced a finite-amplitude comparison with a Hessian test.
+with \((1+\eta)b_*<1\), and then the small bound on \(D_d\). Choose \(M\) first and then \(g\) so that the same-sign contribution is small compared with \(1-(1+\eta)b_*\). The relative formula~\eqref{eq:rel} yields the global bound \(\F(\Gamma)-\F(B)\geq c_{\Lambda_0}\tau H\geq0\), with the vanishing cell errors detailed below. Temperatures not tending to zero with \(g\) and, more generally, those above the stated Gontier--Hainzl--Lewin bound are covered by~\cite{GHL}.
 
-\section{Periodic implementation}
-Here are the limit details for these two bounds. Keep \(g,\tau\) fixed first. The homogeneous periodic symbols can be interpolated on momentum cubes, preserving density and entropy exactly. For bounded kinetic density the kinetic discrepancy is \(o(1)\) by the uniform grid displacement and Cauchy--Schwarz. Bounded kinetic suffices for homogeneous minimizing sequences: exchange is bounded at fixed density by the occupation cap and the local integrability of the Coulomb multiplier, and the ideal grand canonical bound controls the entropy by a fixed fraction of kinetic plus a constant. In exchange, cut out transfers \(|p-p'|<\epsilon\); their grid row integral is \(O(\epsilon)\) uniformly as mesh tends to zero. Away from the cutoff the smooth kernel and fixed total masses control interpolation. This proves the homogeneous liminf. Sampling \(B\) gives the upper bound, since it is continuous and has Gaussian tails at fixed temperature. One may correct the \(o(\ell^3)\) trace discrepancy on a bounded region of strictly fractional occupation, keeping energy and entropy density errors \(o(1)\).
+\section{Periodic implementation}\label{sec:periodic}
+We now pass the rotation and operator estimates to the thermodynamic comparison. Keep \(g,\tau\) fixed first. The homogeneous periodic symbols can be interpolated on momentum cubes, preserving density and entropy exactly. For bounded kinetic density the kinetic discrepancy is \(o(1)\) by the uniform grid displacement and Cauchy--Schwarz. Bounded kinetic suffices for homogeneous minimizing sequences: exchange is bounded at fixed density by the occupation cap and the local integrability of the Coulomb multiplier, and the ideal grand canonical bound controls the entropy by a fixed fraction of kinetic plus a constant. In exchange, cut out transfers \(|p-p'|<\epsilon\); their grid row integral is \(O(\epsilon)\) uniformly as mesh tends to zero. Away from the cutoff the smooth kernel and fixed total masses control interpolation. This proves the homogeneous liminf. Sampling \(B\) gives the upper bound, since it is continuous and has Gaussian tails at fixed temperature. One may correct the \(o(\ell^3)\) trace discrepancy on a bounded region of strictly fractional occupation, keeping energy and entropy density errors \(o(1)\).
 
 For the strict trial, approximate the transfer by a grid vector and the cap by grid blocks. At fixed \(g,\tau\) its boundaries are null and the rotation strengths bounded. Distinct momentum-spin pairs remain disjoint in the grid construction. The same integrable-kernel cutoff controls the exchange error, and the trace adjustment can be made in the homogeneous occupations before rotation; it does not introduce a nonconstant charge density. Thus the strict continuum gap gives a strict periodic trial limsup.
 
-For the lower bound use the sampled \(B\) as reference. Its Fock convolution converges uniformly by the near-diagonal \(O(\epsilon)\) bound, continuity away from the cutoff, and the mass/occupation tail bound. Its reference trace may differ by \(o(\ell^3)\) before the adjustment; the chemical term then changes the energy density by \(o(1)\). Because the Fock symbol error multiplies a trace-norm density bounded by \(\rho_\Gamma+\rho_B\), this replacement is uniform in the competitors. Use the continuum \(\xi\) and exact sampled Fermi occupations in the entropy identity. All row bounds in \eqref{eq:two} and on the core hold uniformly once the mesh is smaller than the fixed thermal width, by the same near-diagonal cube bound and layer estimates. For the sharper opposite-sign estimate, at fixed \(g,\tau\) remove a small diagonal neighborhood by the uniform row bound and \(m\le1/(4\tau)\); truncate large momenta using reciprocal kinetic decay in the channel, with tail-to-main terms controlled by positivity. For bounded transfers, the remaining cutoff kernels are bounded on compact sets. Reciprocal-grid cube approximations converge in Hilbert--Schmidt norm uniformly in the transfer: outside the sign boundaries this is uniform continuity, and a vanishing strip around each translated Fermi sphere has uniformly vanishing volume. For large transfers the bounded-away estimate already gives a uniform \(O(g)\) norm. Thus the strict margin below one holds in large cells with \(o(1)\) error in the norm. To use an exchange Cauchy--Schwarz inequality on a periodic cell, add \(O(\ell^{-1})\) to the position-space Coulomb Green function to make it nonnegative, using its scaling from the unit cell and bounded negative part. On matrices in the comparison this changes exchange density by \(o(1)\), since the Hilbert--Schmidt squared trace density is bounded by the trace density for particle contractions (and by the corresponding reference or weighted entropy bounds for the hole differences). It can equivalently be kept as the vanishing zero-transfer term in the channel estimates. The direct physical term remains the nonnegative mean-zero form. These bounds prove thermodynamic liminf relative to the homogeneous minimum for every admissible competitor sequence, including those not close to \(B\). They complete the theorem.
+For the global lower bound use the sampled \(B_\ell(p)=\operatorname{diag}(n_1(p),n_2(p))\) as the reference in the periodic cell. Its Fock convolution converges uniformly in \(p\) to the continuum one: exclude \(|p-p'|<\epsilon\) at cost \(O(\epsilon)\) for both the integral and lattice row, use bounded uniformly continuous cutoff kernels away from the diagonal, and the \(L^1\) convergence of the piecewise sampled occupations (continuity and Gaussian tails at fixed \(g,\tau\)). Its reference trace density differs from \(\rho_0\) by \(o(1)\); the chemical term in~\eqref{eq:rel} is therefore \(o(1)\). The Fock-symbol replacement has error bounded by the uniform symbol discrepancy times \(\Tr|D|\leq\rho_0+\Tr B_\ell\), uniformly in the competitors. We may thus use the exactly sampled Fermi function and the continuum \(\xi\) in the entropy identity.
+
+For the positivity estimates add \(c_\ell=C/\ell\) to \(G_\ell\), with \(C\) sufficiently large that the shifted Green function is nonnegative. Such a constant exists because \(G_\ell(x)=\ell^{-1}G_1(x/\ell)\), and \(G_1\) has a positive Coulomb singularity and is smooth elsewhere, hence is bounded below. The resulting exchange form is positive semidefinite on kernels and differs from the original by \(c_\ell\|A\|_{\rm HS}^2\). In~\eqref{eq:channels} this amounts to adding the diagonal term of coefficient \(c_\ell\) in every channel. All bounds on the shifted form follow from the same row bounds with an additional \(c_\ell\) in each row. For fixed \(g,\tau\) it is negligible, including after multiplication by \(w^{-1}\) or \(m\), which are bounded by constants times \(\tau^{-1}\). In particular the upper bounds on the nonnegative shifted exchange also bound the original one. The direct term in the variational energy uses the original mean-zero Green function throughout.
+
+For definiteness let \(h_\ell=2\pi/\ell\) be the mesh. On periodic momentum shells each discrete Coulomb row integral satisfies the continuum estimate with enlarged radial shells of width \(O(h_\ell)\) and a contribution \(O(h_\ell)\) from the nearest cubes. This follows by comparing the kernel on a reciprocal cube centered at \(p'\) to its value at the grid point whenever \(|p-p'|\geq2\sqrt3 h_\ell\), using the integrable singularity for the remaining finitely many cubes. For fixed \(g,\tau\), once \(h_\ell\ll\tau\) these enlargements are absorbed in the shell thickness \(O(\delta_i)\) with uniform constants, and the large shells use the corresponding ball bounds. This proves the row bounds for~\eqref{eq:two} and the core uniformly in sufficiently large cells.
+
+For the sharp opposite-sign bound, at fixed \(g,\tau\) define the lattice operator with susceptibility sampled on the grid and omitted diagonal. Removing \(|p-p'|<\epsilon\) changes the norm by \(O(g\epsilon/\tau)+o(1)\), by Schur and \(m\leq1/(4\tau)\); a smooth cutoff can be used. Truncating the momenta to a ball of radius \(R\) produces an arbitrarily small norm error, uniformly in the transfer: on \(|p|\geq R\), \(m(p)\leq C/|p|^2\) by the first kinetic term, and the Coulomb row integral against this weight over that tail is \(O(1/R)\). The latter follows by scaling the integral of \(|p-p'|^{-2}\mathbf1_{\{|p'|\geq R\}}/|p'|^2\), uniformly in the evaluation point, and the same cube comparison for lattice rows. Tail cross blocks are controlled by positive-form Cauchy--Schwarz for the full shifted operator; the full norm at fixed \(g,\tau\) is bounded by the preceding second estimate in~\eqref{eq:two}, or its weighted row proof. The diagonal shift adds an \(o(1)\) term to these norms.
+
+On the truncated momentum ball, for bounded transfers \(Q\), the remaining smoothly cutoff kernels are bounded. Identify the lattice space with cube-constant functions by the isometry using normalized cube volumes. The piecewise constant kernel converges to the continuum kernel in Hilbert--Schmidt norm uniformly in \(Q\): off the sign boundaries the cutoff kernel and weights are uniformly continuous on the compact parameter and momentum sets, and the volume of a thickness-\(O(h_\ell)\) neighborhood of either Fermi sphere, including any translate, tends uniformly to zero. The boundary of the truncation ball is treated by the same volume estimate. For large transfers the above-tangency estimate \(m\leq C/(1+|p|^2)\) gives a uniform \(O(g)\) bound in both lattice and continuum by the row comparison. In the order \(\ell\to\infty\) first, then \(\epsilon\to0\), \(R\to\infty\) at fixed \(g,\tau\), this proves that the lattice opposite-sign norm has the continuum upper bound for all bounded transfers, and is uniformly \(O(g)\) for the remaining ones. The strict margin below one thus holds in large cells. The same conclusion holds with the additional \(c_\ell\) diagonal term, which has norm \(o(1)\).
+
+For completeness the operator inequalities in a fixed cell can first be applied to finite momentum compressions. Let \(P_N\) project onto increasing momentum balls including both spins, and \(\Gamma_N=P_N\Gamma P_N,\ B_N=P_NB_\ell P_N\) be viewed as contractions on that finite-dimensional space. The trace entropy of \(\Gamma\) is finite: the variational inequality for the ideal Gibbs state bounds \(-\tau\Tr s(\Gamma)\) by a fixed positive multiple of the kinetic energy plus a finite ideal-gas trace. For \(\Gamma_N\), its descending eigenvalues converge individually to those of the compact \(\Gamma\) by norm convergence (extend by zero outside \(P_N\)). They are bounded above by the corresponding eigenvalues of \(\Gamma\) by the min--max principle. Since \(-s(x)\) increases for \(0\leq x\leq1/2\), the entropy eigenvalue tails are dominated by the summable entropy tail of \(\Gamma\), and hence \(\Tr s(\Gamma_N)\to\Tr s(\Gamma)\). The reference linear terms in \(H\) converge by monotone projection of the diagonal sums: \(|\log B_\ell|\leq C_{g,\tau}(1+|p|^2)\) and \(-\log(1-B_\ell)\) has a finite trace. Thus \(H(\Gamma_N|B_N)\to H(\Gamma|B_\ell)\).
+
+The exchange bound for \(X=X^*\) on finite compressions extends to \(X\) with \(\Tr(wX^2)<\infty\). Since \(w\) commutes with \(P_N\), \(\|w^{1/2}(X-P_NXP_N)\|_{\rm HS}\to0\), by Hilbert--Schmidt convergence of \(w^{1/2}X\) under left and right projections. The weighted row estimate for differences of finite compressions makes their kernels Cauchy in the Hilbert space with weight \(G_\ell+c_\ell\). They also converge in the unweighted Hilbert--Schmidt space, identifying the weighted limit with the kernel of \(X\) almost everywhere. This gives exchange convergence. A positive contraction with \(\Tr(wA)<\infty\) has \(\Tr(wA^2)\leq\Tr(wA)\), so its exchange bound passes in the same way. Shell truncations are also commuting projections tending to the identity. Particle and hole estimates on far blocks use this argument on the respective projected spaces; the hole projection is in the bounded Fermi ball. The off-diagonal and core block differences have finite weighted squared norm by the entropy coercivity or the kinetic bound, and hence the same finite-compression argument applies to all block estimates.
+
+Consequently the relative entropy and exchange bounds hold for every admissible competitor in a sufficiently large cell. The margin multiplying its relative entropy is independent of its distance from \(B_\ell\). The only additive \(o(1)\) terms are the uniform reference energy, Fock-symbol and trace-density errors. The limiting lower bound and the strict trial limsup prove Theorem~\ref{thm:main}.
+
+\paragraph{AI acknowledgment.} GPT-6.3 Astra assisted the research.
 
 \begin{thebibliography}{9}
 \bibitem{DBBH} F. Delyon, B. Bernu, L. Baguet and M. Holzmann, Upper bounds of spin-density wave energies in the homogeneous electron gas, \emph{Phys. Rev. B} \textbf{92} (2015), 235124. \href{https://doi.org/10.1103/PhysRevB.92.235124}{DOI}.

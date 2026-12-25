@@ -14,7 +14,7 @@ $$
 
 The proof cancels the long-range pair term before estimating the short fields. Stability for $U>2\alpha$ was proved by [Frank, Lieb, Seiringer and Thomas](https://doi.org/10.1007/s10240-011-0031-5).
 
-[**Paper**](fermionic-frohlich-critical-neutral-stability.pdf) · [alphaXiv v1](https://www.alphaxiv.org/abs/2612.fermionic-frohlich-neutral-stabilityv1.pdf) · [LaTeX](fermionic-frohlich-critical-neutral-stability.tex) · [BibTeX citation](citation.bib)
+[**Paper**](fermionic-frohlich-critical-neutral-stability.pdf) · [alphaXiv v2](https://www.alphaxiv.org/abs/2612.fermionic-frohlich-neutral-stabilityv2.pdf) · [LaTeX](fermionic-frohlich-critical-neutral-stability.tex) · [BibTeX citation](citation.bib)
 
 The [one-polaron problem](../froehlich-polaron-minimal-mass-shell-edge/README.md) concerns the loss of a ground state at the edge of the mass shell.
 

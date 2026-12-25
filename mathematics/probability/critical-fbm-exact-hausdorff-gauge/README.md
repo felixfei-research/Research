@@ -14,7 +14,7 @@ $$
 
 The occupation identity holds simultaneously for all Borel sets. The proof does not evaluate the multiplier. The ordinary planar Brownian case is classical.
 
-[**Paper**](critical-fbm-hausdorff-gauge.pdf) · [alphaXiv v1](https://www.alphaxiv.org/abs/2612.critical-fractional-brownian-hausdorff-gaugev1.pdf) · [LaTeX](critical-fbm-hausdorff-gauge.tex) · [BibTeX](citation.bib)
+[**Paper**](critical-fbm-hausdorff-gauge.pdf) · [alphaXiv v2](https://www.alphaxiv.org/abs/2612.critical-fractional-brownian-hausdorff-gaugev2.pdf) · [LaTeX](critical-fbm-hausdorff-gauge.tex) · [BibTeX](citation.bib)
 
 **Citation:** Felix Dongting Fei, “The exact Hausdorff gauge of critical fractional Brownian ranges,” 2026.
 

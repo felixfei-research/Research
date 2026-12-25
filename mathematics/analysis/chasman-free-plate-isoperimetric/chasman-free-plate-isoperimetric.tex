@@ -1,63 +1,17 @@
-% Options for packages loaded elsewhere
-\PassOptionsToPackage{unicode}{hyperref}
-\PassOptionsToPackage{hyphens}{url}
-%
-\documentclass[
-  11pt,
-]{article}
-\usepackage{amsmath,amssymb}
-\usepackage{iftex}
-\ifPDFTeX
-  \usepackage[T1]{fontenc}
-  \usepackage[utf8]{inputenc}
-  \usepackage{textcomp} % provide euro and other symbols
-\else % if luatex or xetex
-  \usepackage{unicode-math} % this also loads fontspec
-  \defaultfontfeatures{Scale=MatchLowercase}
-  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
-\fi
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
 \usepackage{lmodern}
-\ifPDFTeX\else
-  % xetex/luatex font selection
-\fi
-% Use upquote if available, for straight quotes in verbatim environments
-\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
-\IfFileExists{microtype.sty}{% use microtype if available
-  \usepackage[]{microtype}
-  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
-}{}
-\makeatletter
-\@ifundefined{KOMAClassName}{% if non-KOMA class
-  \IfFileExists{parskip.sty}{%
-    \usepackage{parskip}
-  }{% else
-    \setlength{\parindent}{0pt}
-    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
-}{% if KOMA class
-  \KOMAoptions{parskip=half}}
-\makeatother
-\usepackage{xcolor}
 \usepackage[margin=1.05in]{geometry}
-\setlength{\emergencystretch}{3em} % prevent overfull lines
-\providecommand{\tightlist}{%
-  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
-\setcounter{secnumdepth}{5}
-\ifLuaTeX
-  \usepackage{selnolig}  % disable illegal ligatures
-\fi
-\usepackage{bookmark}
-\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
-\urlstyle{same}
-\hypersetup{
-  pdftitle={The Free-Plate Isoperimetric Inequality at Every Admissible Poisson Ratio},
-  pdfauthor={Felix Dongting Fei},
-  hidelinks,
-  pdfcreator={LaTeX via pandoc}}
-
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={The Free-Plate Isoperimetric Inequality at Every Admissible Poisson Ratio},pdfauthor={Felix Dongting Fei},pdflang={en-US}}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}
 \title{The Free-Plate Isoperimetric Inequality at Every Admissible
 Poisson Ratio}
 \author{Felix Dongting Fei}
-\date{}
+\date{25 December 2026}
 
 \begin{document}
 \maketitle
@@ -68,15 +22,14 @@ fixed volume for every positive tension and all \(-1/(d-1)<\sigma<1\).
 Equality holds only for balls. We also prove that on a ball the entire
 first positive eigenspace consists of degree-one angular modes with a
 common radial profile. The proof identifies the ball mode and constructs
-radial trial functions for both signs of the Poisson ratio. It does not
-treat zero tension or endpoint Poisson parameters.
+radial trial functions for both signs of the Poisson ratio. The tension is strictly positive and the Poisson parameters lie in
+the open admissible interval.
 \end{abstract}
 
-\section{Original question and
-theorem}\label{original-question-and-theorem}
+\section{Introduction and main result}\label{original-question-and-theorem}
 
-Let \(d\ge2\), let \(\Omega\subset\mathbb R^d\) be a bounded smoothly
-bounded connected domain, and fix real parameters \[
+For an integer \(d\ge2\), let \(\Omega\subset\mathbb R^d\) be a bounded connected
+domain with smooth boundary, and fix real parameters \[
  \tau>0,\qquad -1/(d-1)<\sigma<1 .
 \] Use the natural free-boundary form, with no Dirichlet or clamped
 constraint: \[
@@ -87,52 +40,65 @@ constraint: \[
  \qquad
  \omega_1(\Omega)=\inf_{0\ne u\in H^2(\Omega),\,\int_\Omega u=0}Q_\Omega[u].
  \tag{1}
-\] Real test functions suffice. \textbf{Theorem.} If \(\Omega^*\) is a
+\] Here \(|D^2u|\) is the Frobenius norm of the Hessian, and \(\Delta u\)
+is its trace. Real test functions suffice. Since connectedness and
+\(\tau>0\) make the kernel of the nonnegative form exactly the constants,
+\(\omega_1\) in (1) is its first positive eigenvalue (by form compactness and Poincar\'e's
+inequality).
+
+\begin{theorem} If \(\Omega^*\) is a
 ball of the same volume, then \(\omega_1(\Omega)\le\omega_1(\Omega^*)\),
 with equality precisely for balls up to translation. Moreover on a ball
 the entire first positive eigenspace is the degree-one angular sector
 with a common radial profile, for this full parameter range.
+\end{theorem}
 
-This is the §2 isoperimetric conjecture of L. M. Chasman,
-\href{https://doi.org/10.1080/00036811.2015.1068299}{Applicable Analysis
-95 (2016), 1700--1735, DOI 10.1080/00036811.2015.1068299},
-\href{https://arxiv.org/html/1412.4152v1}{author arXiv:1412.4152v1},
-with the actual variational quotient (2). Its separate degree-one
-angular question is in §8; the §3 Theorem 3.1 assumes degree-one
-behavior and covers specified parameter regimes. The original
-nonzero-Poisson publisher abstract describes a partial result. The proof
-here uses the older Weinberger--Chasman centered coordinate trial idea,
-but not Theorem 3.1 or any unresolved monotonicity lemma of that paper.
-In (1), the largest required class is the original smoothly bounded
-region; connectedness makes (1) the first \emph{positive} mode after the
-constant kernel. If disconnected open sets are allowed but (1) is
-retained literally, (1) is zero, not the first strictly positive
-eigenvalue on the union. No assertion about that distinct indexing,
-\(\tau=0\), endpoint Poisson parameters, or clamped plates is made.
+This resolves Chasman's conjecture in Section~2 of \cite{Cnon}, with
+its variational quotient (2), and the angular-mode question in Section~8.
+For \(\sigma=0\) both conclusions were established in \cite{Ciso,Cmode}.
+For nonzero Poisson ratio, Theorem~3.1 of \cite{Cnon} assumes degree-one
+behavior and requires \(\sigma>-51/97\) or
+\(\tau\ge3(1-\sigma)/(1+\sigma)\) for \(d=2\); it covers \(d=3\)
+and requires \(\sigma\le0\) or \(\tau\ge(d+2)/2\) for \(d\ge4\).
+Buoso, Chasman and Provenzano \cite[Remark~3.2]{BCP} discuss quantitative
+extensions subject to parameter restrictions. Here we use the established
+Weinberger--Chasman centered coordinate trials and Chasman's ball
+boundary and Bessel formulas, but compare a single energy-minus-mass
+density with continuations matched to the free bending moment. We work
+with the mean-zero quotient on connected domains; on disconnected
+domains it would have additional zero modes.
 
-Let \(R=(|\Omega|/|B_1|)^{1/d}\). Scaling \(u(Rx)\) takes \(\tau\) to
-\(R^2\tau>0\) and scales the eigenvalue by \(R^4\), keeping \(\sigma\)
-fixed. It is sufficient to prove the same-volume unit-ball case. Write
+Let \(B_1\) be the unit ball and \(R=(|\Omega|/|B_1|)^{1/d}\).
+For \(v(x)=u(Rx)\) on \(R^{-1}\Omega\), the Rayleigh quotient at tension
+\(R^2\tau\) is exactly \(R^4Q_\Omega[u]\) at tension \(\tau\), by
+change of variables in the Hessian, gradient and squared mass integrals. The zero-mean
+constraint is unchanged, so it is sufficient to prove the same-volume
+unit-ball case. Write
 \(B_*=B_1\), \(D=d+2\), and \(\omega=\omega_1(B_*)\).
 
 \section{Identifying the exact ball
 eigenspace}\label{identifying-the-exact-ball-eigenspace}
 
-For a real symmetric \(d\)-by-\(d\) matrix \(M\), the bending integrand
+For a real symmetric \(d\)-by-\(d\) matrix \(S\), the bending integrand
 equals \[
- (1-\sigma)\left|M-(\operatorname{tr}M)I/d\right|^2+
- \frac{1+(d-1)\sigma}{d}(\operatorname{tr}M)^2.
+ (1-\sigma)\left|S-(\operatorname{tr}S)\operatorname{Id}/d\right|^2+
+ \frac{1+(d-1)\sigma}{d}(\operatorname{tr}S)^2.
  \tag{2}
-\] Both coefficients are positive. The form plus the \(L^2\) norm
-controls \(H^2\), and compact Sobolev embedding gives a minimizing
-eigenfunction on the ball. The kernel for \(\tau>0\) consists only of
-constants, and \(\omega>0\). The affine test \(u=x_i\) has no bending
+\] Both coefficients are positive. The bending form controls the squared
+Hessian norm, and the tension term controls the gradient. Thus the form
+plus the squared \(L^2\) norm controls the \(H^2\) norm. A normalized
+mean-zero minimizing sequence is bounded in \(H^2(B_*)\), has a weakly
+convergent subsequence with strong \(L^2\) convergence by compact Sobolev
+embedding, and has a minimizing limit by weak lower semicontinuity.
+Poincar\'e's inequality gives \(\omega>0\). The Euler equation is the
+weak eigenvalue equation for every \(H^2\) test: a constant test has
+both energy and mass pairing zero. The affine test \(u=x_i\) has no bending
 and gives \[
  \omega\le \tau(d+2)=\tau D .
  \tag{3}
 \] Here the unit-ball mean of \(x_i^2\) equals \(1/(d+2)\).
 
-The form is rotation and reflection invariant. Orthogonal projections to
+The form is invariant under the orthogonal group \(O(d)\). Orthogonal projections to
 each degree of the spherical harmonics are bounded on \(H^2(B_*)\) and
 commute with the form and its eigenvalue equation: they are the isotypic
 projections of the natural orthogonal-group representation, obtained by
@@ -144,19 +110,25 @@ of the angular gradient with weight \(r^{-2}\) and \(r\le1\). It is
 strictly larger than that number for every nonzero component, since
 \(r^{-2}>1\) in \(0<r<1\). Consequently by (2) its plate quotient is
 \(> 2d\tau\ge D\tau\). There is no such component of a first minimizer.
-These estimates apply to the whole degree space by orthogonal angular
-integration.
+For a radial coefficient expansion in an orthonormal harmonic basis,
+these inequalities follow by summing the radial integrals
+\(\int_0^1 l(l+d-2)r^{-2}|f(r)|^2r^{d-1}\,dr\); thus they cover the
+entire degree space.
 
 For a radial mean-zero component the lowest available Neumann Laplace
 quotient is the first positive radial Neumann eigenvalue. In dimension
 \(d\) its square root is the first positive zero of \(J_{d/2}\): the
-regular radial solution at frequency \(k>0\) is proportional to
-\(r^{1-d/2}J_{d/2-1}(kr)\), and its radial derivative at 1 is
-proportional to \(-k J_{d/2}(k)\). Put \(\beta=d/2\). For
+regular solution of the radial equation
+\(u''+(d-1)u'/r+k^2u=0\) at frequency \(k>0\) is proportional to
+\(r^{1-d/2}J_{d/2-1}(kr)\), by the Bessel substitution. The identity
+\((z^{-\alpha}J_\alpha(z))'=-z^{-\alpha}J_{\alpha+1}(z)\) shows that its
+radial derivative at 1 is proportional to \(-k J_{d/2}(k)\). Its vanishing
+is the Neumann condition. Put \(\beta=d/2\). For
 \(0<k^2\le4(\beta+1)=2D\), the successive absolute term ratios of the
-series for \(J_\beta(k)\) are \(k^2/[4(j+1)(j+\beta+1)]\). The first two
-terms have nonnegative sum, and the subsequent positive-negative pairs
-have strictly positive sum. Therefore the first positive root lies above
+series for \(J_\beta(k)\) are \(k^2/[4(j+1)(j+\beta+1)]\). The first two terms have nonnegative sum; every subsequent
+positive-negative pair has strictly positive sum because the consecutive
+ratios decrease strictly after the first. Absolute convergence then
+ensures the series is strictly positive on that interval. Therefore the first positive root lies above
 \(\sqrt{2D}\). This radial gradient quotient is thus \(>D\), which
 excludes the radial mean-zero component by (2)--(3). It follows that the
 first eigenspace uses degree one only, with no change of angular order
@@ -166,12 +138,15 @@ Set \(m=d-1\), \(c=m\sigma\in(-1,m)\). Write the first eigenvalue
 uniquely as \[
  \omega=s b^2,\qquad s=a^2>0,\quad b^2=s+\tau.
  \tag{4}
-\] Then \(s<D\), and (3) gives \[
+\] Since \(s(s+\tau)\le\tau D\), it follows that \(s<D\) and
+\(s^2\le\tau(D-s)\); equivalently \[
  \frac{\tau}{s}\ge \frac{s}{D-s}.
  \tag{5}
 \] For \(\nu_0=d/2-1\) write \(j_l(t)=t^{-\nu_0}J_{\nu_0+l}(t)\),
 \(i_l(t)=t^{-\nu_0}I_{\nu_0+l}(t)\), with their smooth values at zero
-when relevant. The radial degree-one factor can be written \[
+when relevant. The Bessel functions \(J_\alpha\) and \(I_\alpha\) are respectively of
+ordinary and modified first kind. The radial degree-one factor can be
+written \[
  \rho(r)=j_1(ar)+\gamma i_1(br),\qquad 0\le r\le1.
  \tag{6}
 \] To justify (6), factor the interior operator as
@@ -182,8 +157,7 @@ at the origin by interior elliptic regularity. Their degree-one regular
 radial solutions are (respectively) \(j_1(ar)\) and \(i_1(br)\). The
 radial solutions extend to \(r=1\) by the regular ODE there. The free
 normal bending moment will show the coefficient of \(j_1\) is nonzero
-and fixes \(\gamma\), so that the radial profile is common to the whole
-first eigenspace.
+and fixes \(\gamma\), so that the radial profile is common to the whole first eigenspace.
 
 We also need \(j_1'(ar)>0\) on \([0,1]\). Let \(p_{\rm N}\) be the first
 positive zero of \(j_1'\), that is, the frequency of the degree-one
@@ -212,29 +186,41 @@ For a scalar degree-one radial factor \(\rho\), define \[
  L_1\rho=p-mq .
  \tag{7}
 \] Thus \(L_1\) is the radial part of the Laplacian on degree one and
-\(B'=-q\), \(q'=-(p+2q)/r\). The exact free boundary conditions for the
-eigenfunction on the unit ball are \[
+\(B'=-q\), \(q'=-(p+2q)/r\). The exact free boundary conditions for the eigenfunction on the unit ball
+are \[
  p(1)-c q(1)=0,\qquad \tau A(1)-(L_1\rho)'(1)=(m-c)q(1).
  \tag{8}
-\] For clarity, integration by parts of (1) gives the two boundary
+\] Integration by parts in the polarized energy form gives the two boundary
 coefficients \[
- M=(1-\sigma)u_{\nu\nu}+\sigma\Delta u,\qquad
- V=\tau u_\nu-(\Delta u)_\nu-(1-\sigma)\operatorname{div}_{\partial B_*}\!\left(P_{\partial B_*}(D^2u\,\nu)\right).
-\] This follows by two integrations in the Hessian or Laplacian terms,
-then one tangential integration of the tangential coefficient of
-\(\nabla\phi\) on the boundary, in testing against arbitrary smooth
-\(\phi\). At \(r=1\) its independent value and normal derivative can be
-chosen arbitrarily, so \(M=V=0\). For \(u=\rho(r)Y_1(\theta)\),
+ \mathcal M u=(1-\sigma)u_{\nu\nu}+\sigma\Delta u,\qquad
+ \mathcal V u=\tau u_\nu-(\Delta u)_\nu-(1-\sigma)\operatorname{div}_{\partial B_*}\!\left(P_{\partial B_*}(D^2u\,\nu)\right).
+\] Indeed, for a smooth test \(\phi\), the Hessian term has boundary
+pairing \(\int_{\partial B_*}[(D^2u\,\nu)\cdot\nabla\phi
+-(\Delta u)_\nu\phi]\); the Laplacian term has boundary pairing
+\(\int_{\partial B_*}[(\Delta u)\phi_\nu-(\Delta u)_\nu\phi]\).
+Decomposing the first gradient into normal and tangential components
+and integrating the latter on the closed sphere yields the displayed
+coefficients after adding the tension contribution. Here \(\nu\) is the
+outward normal and \(P_{\partial B_*}\) is the tangential orthogonal
+projection. On the sphere the value and normal derivative of the test can
+be prescribed independently, so \(\mathcal M u=\mathcal V u=0\). For \(u=\rho(r)Y_1(\theta)\),
 \(P_{\partial B_*}(D^2u\,\nu)=(A-B)\nabla_S Y_1\). Since
 \(-\Delta_S Y_1=mY_1\), its surface divergence is \(m qY_1\) at \(r=1\).
-The displayed conditions give (8), in agreement with Chasman Proposition
-7.2, Eqs. (13)--(14). The prior preprint's introductory schematic
-boundary equations should not be substituted for its correct Proposition
-7.2 form at nonzero \(\sigma\).
+The conditions give (8), in agreement with \cite[Proposition~7.2,
+Eqs.~(13)--(14)]{Cnon}. All degree-one harmonics satisfy the same
+radial equations and boundary conditions.
 
-Write \(J(r)=j_1(ar)\), \(I(r)=i_1(br)\), with \(q_J,q_I\) their
-expressions (7). In the Taylor expansion for \(J(r)\), the absolute
-consecutive coefficient ratio at powers \(r^{2j+1},r^{2j+3}\) is
+Write \(J(r)=j_1(ar)\), \(I(r)=i_1(br)\), and let \(q_J,q_I\) denote
+(7) applied to these factors. For a radial function \(f\) denote its
+first boundary functional by \(\mathcal M f=f''(1)-c q_f(1)\).
+The Bessel series
+\[
+ j_l(t)=\sum_{j\ge0}\frac{(-1)^j t^{l+2j}}
+ {2^{\nu_0+l+2j}j!\,\Gamma(\nu_0+l+j+1)},
+\]
+and its positive-coefficient analogue for \(i_l(t)\), show that in the
+Taylor expansion for \(J(r)\), the absolute consecutive coefficient
+ratio at powers \(r^{2j+1},r^{2j+3}\) is
 \(s/[2(j+1)(D+2j)]\), with alternating signs. A monomial \(r^{2j+1}\)
 contributes \(2j(2j+1+c)\) to the first boundary functional
 \(p(1)-c q(1)\). Thus the leading nonzero term of that functional
@@ -242,11 +228,16 @@ applied to \(J\) is negative (at \(j=1\)). For \(j\ge1\) the consecutive
 term ratio of the functional is at most \[
  \frac{s}{2j(D+2j)}\frac{2j+3+c}{2j+1+c}
  \le \frac{s(j+1)}{2j^2(D+2j)}<1 ,
-\] using \(c>-1\) and \(s<D\). Hence \(M J<0\). Applied to \(I\), the
-same monomial factors are positive for \(j\ge1\) and its Taylor
-coefficients are positive, hence \(M I>0\). This proves
-\(\gamma=-M J/M I>0\) and justifies the normalization (6). It also
-proves \(A>0\), since \(j_1'(ar)>0\) and the \(i_1\) Taylor series has
+\] using \(c>-1\) and \(s<D\). Hence \(\mathcal M J<0\). Applied to \(I\), the same monomial factors
+are positive for \(j\ge1\) and its Taylor coefficients are positive,
+hence \(\mathcal M I>0\). Thus the coefficient of \(J\) in a nonzero
+radial solution is nonzero and \(\gamma=-\mathcal M J/\mathcal M I>0\).
+This proves the normalization (6) for every nonzero degree-one
+component. As at least one such harmonic occurs in an eigenfunction,
+the common radial factor satisfies both boundary equations; multiplying
+it by any degree-one harmonic gives an eigenfunction with the same
+\(\omega\), by the interior and boundary equations. In particular the
+whole eigenspace has dimension \(d\). The profile satisfies \(A>0\) since \(j_1'(ar)>0\) and the \(i_1\) Taylor series has
 positive coefficients. In particular \(\rho>0\) when \(r>0\).
 
 Set \[
@@ -260,22 +251,25 @@ It follows that \(J/r\) is strictly decreasing and \(I/r\) strictly
 increasing, so \(h/r\) is strictly decreasing.
 
 Let \(C=m-c>0\). At \(r=1\), suppressing \((1)\) in \(J,I,q_J,q_I\), the
-first boundary equation is \(M J+\gamma M I=0\), with \(M J=Cq_J-sJ\),
-\(M I=Cq_I+b^2I>0\). Therefore \[
- h(1)=\frac{C(sJq_I+b^2 Iq_J)}{M I}>0 .
+first boundary equation is \(\mathcal M J+\gamma\mathcal M I=0\), with
+\(\mathcal M J=Cq_J-sJ\), \(\mathcal M I=Cq_I+b^2I>0\).
+Elimination of \(\gamma\) yields \[
+ h(1)=\frac{C(sJq_I+b^2 Iq_J)}{\mathcal M I}>0 .
  \tag{9}
 \] For the strict sign use the consecutive-order recurrences \[
  \frac{q_J}{sJ}=\frac{j_2(a)}{a j_1(a)}
   =\frac{1+j_3(a)/j_1(a)}{D}>\frac1D,\qquad
  \frac{-q_I}{b^2 I}=\frac{i_2(b)}{b i_1(b)}
   =\frac{1-i_3(b)/i_1(b)}{D}<\frac1D.
-\] This establishes (9). Thus \(h>0\) on \(0<r\le1\). Substitution
+\] The two inequalities show \(sJq_I+b^2Iq_J>0\). Since \(h/r\) is
+decreasing, \(h(1)>0\) gives \(h>0\) on \(0<r\le1\). Substitution
 \(p=mq-h\) into \(q'=-(p+2q)/r\) gives \[
  q(r)=r^{-(d+1)}\int_0^r t^d h(t)\,dt>0.
 \] There is no integration constant at zero because the regular analytic
 radial profile has \(\rho(r)=O(r)\), with only odd powers and hence
-\(q(r)=O(r)\). Also \(q(r)/r=\int_0^1 u^{d+1}h(ru)/(ru)\,du\) is
-decreasing, by the decrease of \(h/r\), so \[
+\(q(r)=O(r)\). Also changing variables \(t=ru\) gives
+\(q(r)/r=\int_0^1 u^{d+1}h(ru)/(ru)\,du\), which is decreasing since
+\(h/r\) is decreasing, so \[
  q'\le q/r.
  \tag{10}
 \]
@@ -286,33 +280,33 @@ consecutive-term estimates give \[
  j_2(ar)\le (C_1/D)(ar)^2
 \] with the same \(C_1=2^{-d/2}/\Gamma(d/2+1)\) from the leading \(j_1\)
 coefficient. For \(j_1\) the first ratio is \(z/2\); for \(j_2\) use its
-leading coefficient and alternating series. Combining \(q\le q_J\) and
-\(B\ge J/r\) gives \[
+leading coefficient and alternating series. Since \(\gamma>0\), \(q_I<0\) and \(I>0\), we have \(q\le q_J\) and
+\(B\ge J/r\). With \(q_J=a j_2(ar)/r\), the preceding estimates give \[
  0<x:= r q/B=1-A/B<1,\qquad x\le \frac{z}{1-z/2}.
  \tag{11}
 \]
 
-\section{A single interior monotonicity
-inequality}\label{a-single-interior-monotonicity-inequality}
+\section{Interior energy-minus-mass comparison}\label{a-single-interior-monotonicity-inequality}
 
-Take the vector trial map \(u_i(x)=\rho(r) x_i/r\), \(r=|x|\). Summing
+Consider the vector trial map \(u_i(x)=\rho(r) x_i/r\), \(r=|x|\). Summing
 quadratic densities over \(i\) gives \[
  \sum_i u_i^2=\rho^2,\quad
  \sum_i|\nabla u_i|^2=A^2+mB^2,\quad
  \sum_i(\Delta u_i)^2=(p-mq)^2,\quad
  \sum_i|D^2u_i|^2=p^2+3m q^2 .
-\] For example at \(x=re_1\), the first Hessian has entries \(p\) in the
-radial diagonal and \(-q\) in its other diagonal entries. The other
-\(m\) Hessians each have two off-diagonal entries \(-q\); rotating
-verifies the summed identity everywhere. Completing the square, the
-exact total energy minus \(\omega\) times total mass is \[
+\] At \(x=re_1\), the gradient of the vector map has diagonal entries
+\(A,B,\ldots,B\). The first Hessian has diagonal entries \(p,-q,\ldots,-q\),
+and for every \(i>1\) the only nonzero entries of the \(i\)-th Hessian are
+the two off-diagonal entries \(-q\) at \((1,i)\) and \((i,1)\).
+Their traces and squared norms sum to the stated identities; rotations
+preserve these sums. The bending density is \(p^2-2c p q+[3m-3c+mc]q^2\). Completing its
+square, the total energy minus \(\omega\) times total mass is \[
  F(r)=(p-cq)^2+G(r),\qquad
  G(r)=Kq^2+\tau(A^2+mB^2)-\omega\rho^2,\qquad
  K=(m-c)(3+c)>0.
  \tag{12}
 \] Here \(K\le D^2/4\) because the two positive factors sum to
-\(D=m+3\). By (8), \(F(1)=G(1)\). We may discard the nonnegative square
-on the \emph{inside} only and prove \(G'(r)<0\) there: \[
+\(D=m+3\). By (8), \(F(1)=G(1)\). For \(0<r<1\), we show that \(G(r)>G(1)\). Differentiation gives \[
  \tfrac12 G'=K q q'+\tau(Ap-mBq)-\omega\rho A .
 \] If \(q'\le0\), \(p=mq-h\), \(B>A\), and \(h>0\) imply
 \(Ap-mBq=-Ah-m(B-A)q\le0\). The last term is strictly negative.
@@ -330,127 +324,121 @@ If \(q'>0\), then \(p<-2q<0\) and by (10) \[
        \ \ge\ \frac{s^2 r B^2}{4(1-z)} .
  \end{split}
  \tag{13}
-\] The first strict inequality is \((1-z/2)^2>1-z\) at \(z>0\). This
-proves \(G'(r)<0\) without a dimension or parameter split. It follows
-that \(F(r)>F(1)\) on \(0<r<1\). The comparison is on the
-\emph{combined} energy-minus-mass density, not on the two integrands
-separately.
+\] The first strict inequality is \((1-z/2)^2>1-z\) at \(z>0\). This proves \(G'(r)<0\) throughout the interior. Since \(F(r)\ge G(r)\)
+and \(F(1)=G(1)\), we obtain \(F(r)>F(1)\) for \(0<r<1\).
 
-\section{Two exterior continuations matched to the actual boundary
-moment}\label{two-exterior-continuations-matched-to-the-actual-boundary-moment}
+\section{Exterior continuation and comparison}\label{two-exterior-continuations-matched-to-the-actual-boundary-moment}
 
-Write \(A_1=A(1)>0,\ B_1=B(1)=\rho(1)>0,\ q_1=q(1)=B_1-A_1>0\). The
-exterior extension of \(\rho\) will be \(C^2\) across \(r=1\), with
-\(p(1)=c q_1\), so (12) has the same boundary value on both sides. We
-prove \(F(r)<F(1)\) for every \(r>1\). Unlike the linear extension,
-neither extension below incurs an upward jump of the discarded square
-across \(r=1\).
+Write \(A_b=A(1)>0,\ B_b=B(1)=\rho(1)>0,\ q_b=q(1)=B_b-A_b>0\). We choose an exterior extension of \(\rho\) that is \(C^2\) across
+\(r=1\) and matches the curvature \(p(1)=c q_b\). The density (12) is
+then continuous across the sphere. We prove \(F(r)<F(1)\) for every
+\(r>1\).
 
-\subsection{\texorpdfstring{Nonnegative
-\(c\)}{Nonnegative c}}\label{nonnegative-c}
+\subsection{Nonnegative Poisson ratio}\label{nonnegative-c}
 
 For \(r\ge1\), use \[
- q=q_1r^{-c-2},\qquad
- B=B_1-\frac{q_1}{1+c}(1-r^{-c-1}),\qquad \rho=rB .
+ q=q_br^{-c-2},\qquad
+ B=B_b-\frac{q_b}{1+c}(1-r^{-c-1}),\qquad \rho=rB .
 \] Then \(B'=-q\), \(A=B-rq\), \(p=cq\). These match the inside values
-\(B_1,A_1,cq_1\); \(A\) is nondecreasing, so \(0<A<B\), and
+\(B_b,A_b,cq_b\); \(A\) is nondecreasing, so \(0<A<B\), and
 \(q>0,q'<0\). The square in (12) is zero. The tension contribution has
 derivative \(2\tau q(cA-mB)<0\) by \(c<m\); the bending contribution
 decreases, and \(-\omega\rho^2\) has negative derivative. Thus \(F\) is
 strictly decreasing outside.
 
-\subsection{\texorpdfstring{Negative
-\(c\)}{Negative c}}\label{negative-c}
+\subsection{Negative Poisson ratio}\label{negative-c}
 
-Put \(\nu=-c\in(0,1)\), \(k=\nu q_1/A_1>0\) and define \[
- \rho(r)=B_1+A_1\int_1^r t^{-k}\,dt .
+Put \(\eta=-c\in(0,1)\), \(k=\eta q_b/A_b>0\) and define \[
+ \rho(r)=B_b+A_b\int_1^r t^{-k}\,dt .
  \tag{14}
-\] Now \(A=A_1r^{-k}>0,\ p=-kA/r\), so the curvature matches
-\(p(1)=-\nu q_1=cq_1\). The derivative of \(\rho-rA\) is \(-rp=kA>0\),
+\] Now \(A=A_br^{-k}>0,\ p=-kA/r\), so the curvature matches
+\(p(1)=-\eta q_b=cq_b\). The derivative of \(\rho-rA\) is \(-rp=kA>0\),
 and thus \(q>0\) outside. Define \(y=kA/(rq)=-p/q\), initially
-\(y(1)=\nu\). Direct logarithmic differentiation gives \[
+\(y(1)=\eta\). Using \(B'=-q\), \(q'=-(p+2q)/r\), and \(r A'/A=-k\)
+gives \[
  r q'/q=y-2,\qquad r y'=y(1-k-y).
-\] The positive solution stays in \(0<y<1\) because its scalar
-autonomous equation in \(\log r\) has zero as an invariant and its
-vector field at 1 is strictly negative.
+\] The scalar autonomous equation in \(\log r\) has zero as an invariant
+solution and a strictly negative vector field at 1 (since \(k>0\)). By
+uniqueness and the initial value \(\eta\in(0,1)\), its solution remains
+in \((0,1)\).
 
-The second boundary condition (8) is \(\tau A_1+h'(1)=(m+\nu)q_1\).
+The second boundary condition (8) is \(\tau A_b+h'(1)=(m+\eta)q_b\).
 Since \(h'=sJ'-b^2\gamma I'\le s(J'+\gamma I')=s A\), it follows that \[
- k\le \frac{\nu(\tau+s)}{m+\nu}\le\frac{\tau+s}{d}.
+ k\le \frac{\eta(\tau+s)}{m+\eta}\le\frac{\tau+s}{d}.
  \tag{15}
-\] The bending density in (12) is now \(q^2((y-\nu)^2+K)\). Multiplying
+\] The bending density in (12) is now \(q^2((y-\eta)^2+K)\). Multiplying
 half of its derivative by \(r/q^2\) gives \[
- (y-2)((y-\nu)^2+K)+(y-\nu)y(1-k-y)\le -K+(1+k)/4.
-\] Indeed for \(y\ge\nu\) the second term is \(\le y(1-y)\le1/4\); for
-\(y<\nu\) it is \(\le k(\nu-y)y\le k/4\). The tension density
-contributes at most \(-\tau m r^2\le-\tau m\) in the same units, since
-\(p<0,\ B=A+rq\ge rq\). The derivative of the negative mass term is
-negative. With \(K=(m+\nu)(3-\nu)>2m\), \(s<D\), and (15), the
+ (y-2)((y-\eta)^2+K)+(y-\eta)y(1-k-y)\le -K+(1+k)/4.
+\] The first term is at most \(-K\) since \(y-2<-1\). For \(y\ge\eta\) the
+second term is \(\le y(1-y)\le1/4\); for \(y<\eta\) write it as
+\((\eta-y)y(k+y-1)\le k(\eta-y)y\le k/4\). The tension density contributes \(\tau r(Ap-mBq)/q^2\) in the same
+units; this is at most \(-\tau m r^2\le-\tau m\) since \(p<0\) and
+\(B=A+rq\ge rq\). The derivative of the negative mass term is
+negative. With \(K=(m+\eta)(3-\eta)>2m\), \(s<D\), and (15), the
 corresponding derivative of \(F\) is strictly negative: \[
  \frac{r F'}{2q^2}
  \le -K+(1+k)/4-\tau m
  <-2m+\frac14+\frac{D}{4d}+\tau\!\left(\frac{1}{4d}-m\right)<0 .
-\] This proves the exterior comparison also in the auxetic range,
-including arbitrarily close to the lower admissible Poisson endpoint.
+\] The final inequality follows from \(m=d-1\ge1\), \(D/d\le2\), and
+\(1/(4d)-m<0\); it proves the strict exterior comparison for negative
+Poisson ratio.
 
 \section{Same-volume comparison and
 equality}\label{same-volume-comparison-and-equality}
 
-The piecewise function \(\rho\) just constructed is positive and
-increasing on \(r>0\), with a finite positive lower bound after \(r=1\).
+The piecewise function \(\rho\) is positive and increasing on \(r>0\)
+and hence bounded below by \(\rho(1)>0\) for \(r\ge1\).
 It is regular with odd power series at zero, and \(C^2\) at the matching
 radius. There is a center \(y\) with \[
  \int_\Omega \rho(|x-y|)\frac{x-y}{|x-y|}\,dx=0:
 \] minimize the differentiable coercive function
-\(y\mapsto\int_\Omega \int_0^{|x-y|}\rho(t)\,dt\,dx\). At the origin of
-the radial map the integrand is defined continuously; differentiability
-under the integral on each bounded set of \(y\) follows from local
-bounds and regularity. Translate so this center is zero. The coordinate
-trials then belong to \(H^2(\Omega)\) with zero means. Summing their
+\(y\mapsto\int_\Omega \int_0^{|x-y|}\rho(t)\,dt\,dx\). The primitive is coercive since \(\rho\ge\rho(1)>0\) beyond radius 1 and
+\(\Omega\) is bounded. It is continuously differentiable at zero with
+radial derivative \(\rho(0)=0\); local boundedness of this derivative
+justifies differentiation under the integral. Its gradient in \(y\) is the
+negative of the displayed vector integral, and vanishes at a minimizer. Translate so this center is zero. The coordinate trials belong to \(H^2(\Omega)\) with zero means:
+near the origin \(\rho(r)/r\) is a smooth even function of \(r\), and
+across \(r=1\) the functions and derivatives through order two match. Summing their
 variational inequalities using (12) gives \[
   (\omega_1(\Omega)-\omega)\int_\Omega\rho^2\,dx\le\int_\Omega F(|x|)\,dx.
 \] On \(B_*\) each trial is a true first eigenfunction by (6), so
 \(\int_{B_*}F=0\). Since \(F>F(1)\) on \(0<r<1\) and \(F<F(1)\) on
 \(r>1\), and the two difference sets
-\(\Omega\setminus B_*, B_*\setminus\Omega\) have equal measure, one gets
-\(\int_\Omega F\le\int_{B_*}F=0\), strictly if the symmetric difference
-has positive measure. The denominator \(\int_\Omega\rho^2\) is positive.
+\(\Omega\setminus B_*, B_*\setminus\Omega\) have equal measure, subtraction of the common boundary density gives
+\[
+ \int_\Omega F-\int_{B_*}F
+ =\int_{\Omega\setminus B_*}(F-F(1))\,dx
+ -\int_{B_*\setminus\Omega}(F-F(1))\,dx\le0,
+\]
+with strict inequality if either difference set has positive measure. The denominator \(\int_\Omega\rho^2\) is positive.
 Smooth domains that coincide almost everywhere coincide as open sets:
 they are the interiors of their closures by their one-sided smooth local
-graph structure. This gives exactly the ball equality case. The scaling
-in §1 finishes the theorem.
+graph structure. This proves the ball equality case. The scaling in Section~1 finishes the theorem.
 
-\section{Scope and prior work}\label{scope-and-prior-work}
+\paragraph{AI acknowledgment.} GPT-6.3 Astra assisted the research.
 
-\begin{itemize}
-\tightlist
-\item
-  \href{https://arxiv.org/abs/1004.3318}{Chasman CMP 303 (2011),
-  421--449, arXiv:1004.3318}, establishes the same isoperimetric
-  conclusion when \(\sigma=0\);
-  \href{https://arxiv.org/abs/1004.3316}{Applicable Analysis 90 (2011),
-  arXiv:1004.3316}, establishes degree-one modes in that setting. These
-  are exact overlapping special cases, and the centered coordinate trial
-  construction is their established methodology.
-\item
-  \href{https://arxiv.org/html/1412.4152v1}{Chasman AA 95, author
-  version 1412.4152v1}, §2 and §8 are the sources for the two stated
-  questions. Her §5 affine estimate overlaps (3); §7.2 and §8 give the
-  free boundary and Bessel setups; her §10 Eq. (16) gives the summed
-  Rayleigh density before our combined subtraction. The §3 Theorem 3.1
-  remains conditional on degree-one behavior and parameter restrictions
-  (in particular, negative \(\sigma\) near \(-1\) in dimension 2, and
-  positive \(\sigma\) at small \(\tau\) in dimensions \(\ge4\), are
-  excluded from that generally stated range).
-\item
-  \href{https://ems.press/content/serial-article-files/33662}{Buoso--Chasman--Provenzano,
-  J. Spectral Theory 8 (2018), 843--869},
-  \href{https://arxiv.org/html/1607.04163}{arXiv authors' text}
-  explicitly describes the nonzero-Poisson non-quantitative result as
-  partial; its nonzero-Poisson quantitative discussion after the main
-  theorem says it carries the same parameter restrictions and sometimes
-  worse quantitative ones. No quantitative stability estimate is claimed
-  here.
-\end{itemize}
+\begin{thebibliography}{9}
+\bibitem{Cnon} L. M. Chasman, \emph{An isoperimetric inequality for
+fundamental tones of free plates with nonzero Poisson's ratio},
+Applicable Analysis \textbf{95} (2016), 1700--1735.
+\href{https://doi.org/10.1080/00036811.2015.1068299}{DOI};
+\href{https://arxiv.org/abs/1412.4152v1}{arXiv:1412.4152v1}.
+
+\bibitem{Ciso} L. M. Chasman, \emph{An isoperimetric inequality for
+fundamental tones of free plates}, Communications in Mathematical
+Physics \textbf{303} (2011), 421--449.
+\href{https://arxiv.org/abs/1004.3318}{arXiv:1004.3318}.
+
+\bibitem{Cmode} L. M. Chasman, \emph{Vibrational modes of circular free
+plates under tension}, Applicable Analysis \textbf{90} (2011).
+\href{https://arxiv.org/abs/1004.3316}{arXiv:1004.3316}.
+
+\bibitem{BCP} D. Buoso, L. M. Chasman and L. Provenzano,
+\emph{On the stability of some isoperimetric inequalities for the
+fundamental tones of free plates}, Journal of Spectral Theory
+\textbf{8} (2018), 843--869.
+\href{https://ems.press/content/serial-article-files/33662}{Publisher};
+\href{https://arxiv.org/abs/1607.04163}{arXiv:1607.04163}.
+\end{thebibliography}
 
 \end{document}

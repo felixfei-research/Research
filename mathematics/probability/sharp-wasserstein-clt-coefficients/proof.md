@@ -1,3 +1,5 @@
+See the [revised paper](proof.pdf) for the current proof.
+
 # Sharp Wasserstein central limit coefficients at every lattice rank
 
 **Felix Dongting Fei**  

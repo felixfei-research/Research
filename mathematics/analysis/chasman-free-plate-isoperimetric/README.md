@@ -8,7 +8,7 @@ Among smooth connected bounded domains of a fixed volume, the ball uniquely maxi
 
 The result addresses [Chasman's conjecture and angular-mode question](https://doi.org/10.1080/00036811.2015.1068299). It does not include zero tension, endpoint Poisson parameters, or quantitative stability.
 
-[**Paper**](chasman-free-plate-isoperimetric.pdf) · [alphaXiv v1](https://www.alphaxiv.org/abs/2612.free-plate-isoperimetric-poisson-ratiov1.pdf) · [LaTeX](chasman-free-plate-isoperimetric.tex) · [BibTeX citation](citation.bib)
+[**Paper**](chasman-free-plate-isoperimetric.pdf) · [alphaXiv v2](https://www.alphaxiv.org/abs/2612.free-plate-isoperimetric-poisson-ratiov2.pdf) · [LaTeX](chasman-free-plate-isoperimetric.tex) · [BibTeX citation](citation.bib)
 
 The semidisk uniquely maximizes [normalized peak boundary heat flux](../../geometry/semidisk-sharp-peak-heat-flux/README.md) among bounded convex planar domains up to similarities.
 

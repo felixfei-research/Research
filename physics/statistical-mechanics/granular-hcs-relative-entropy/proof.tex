@@ -7,835 +7,479 @@
 \usepackage[hidelinks,hypertexnames=false]{hyperref}
 \usepackage{bookmark}
 \setlength{\emergencystretch}{2em}
-\renewcommand{\thesubsection}{\arabic{subsection}}
-\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \newtheorem{mainthm}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\D}{\mathcal D}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Lip}{\operatorname{Lip}}
 \title{Relative entropy can increase in homogeneous inelastic hard-sphere gases}
 \author{Felix Dongting Fei}
-\date{December 17, 2026; scope clarified December 24, 2026}
+\date{December 25, 2026}
 \hypersetup{pdftitle={Relative entropy can increase in homogeneous inelastic hard-sphere gases},pdfauthor={Felix Dongting Fei},pdflang={en-US}}
 \begin{document}
 \maketitle
 \begin{abstract}
 For the three-dimensional homogeneous inelastic hard-sphere Boltzmann equation, relative entropy with respect to the genuine radial homogeneous cooling profile can increase for smooth positive isotropic data of the same mass, mean velocity and temperature. This holds for every restitution coefficient \(0<e<1\), both with instantaneous-temperature normalization and in the distinct constant Gaussian anti-drift equation. For instantaneous normalization the initial entropy can be arbitrarily small and its lower right slope arbitrarily large; a separate construction gives increasing entropy arbitrarily close in \(L^1(1+|v|^3)\). For constant anti-drift, the leading positive contribution to the entropy rate comes from hot--cold collisions, for data converging to the reference in a weak exponential weight and each fixed Sobolev norm. In the known near-elastic attraction range the same data converge at long times to that reference.
 \end{abstract}
-Parts I and II treat the same instantaneous-temperature equation, including the local extension in the third-moment norm. Part III uses a different, constant drift and a different mechanism. The entropy comparisons are for the actual one-particle equation. Equation and section numbers are local to each part.
-\part{Relative entropy can increase in a freely cooling granular
-gas}\setcounter{subsection}{0}
 
-\textbf{Part summary.}
+\section{Introduction}
 
-For a freely cooling homogeneous gas, Megías and Santos proposed that
-the relative entropy of the velocity law, after normalizing by its
-\textbf{instantaneous} thermal speed, is nonincreasing relative to the
-homogeneous cooling state. We disprove this for the spatially
-homogeneous physical hard-sphere Boltzmann equation in three dimensions.
-For every fixed restitution coefficient \(0<e<1\), we construct smooth,
-strictly positive isotropic initial data of the same mass, mean velocity
-and temperature as a smooth radial cooling profile, for which the
-entropy strictly increases for small positive times. The initial entropy
-can be arbitrarily small and its lower right slope arbitrarily large. A
-sparse population at large speed changes the instantaneous energy
-dissipation, a cubic relative-velocity moment, while the direct
-collision contribution to the entropy rate is uniformly controlled by
-the second moment. The entropy comparison follows for the actual weak
-solution; no formal entropy chain rule or approximation of the cooling
-profile is used.
+The analogue of Boltzmann's \(H\)-theorem for dissipative hard-sphere gases was proposed in terms of relative entropy to a homogeneous cooling profile rather than to a Maxwellian. For a homogeneous freely cooling gas, García de Soria et al.~\cite[Eqs.~(30), (42)]{GdS} formulated this conjecture in self-similar variables with constant Gaussian anti-drift. Their Eq.~(31) is the distinct stochastic thermostat model. Megías and Santos~\cite[Eq.~(8), Eq.~(36), Sec.~3.2]{MS} use the evolving thermal speed, normalizing the second moment at each time to \(d/2\). Their simulation results~\cite[Sec.~3.3.2]{MS} and companion paper~\cite{MS2} support entropy decrease relative to the homogeneous cooling state (HCS), contrasting it with the Maxwellian reference. They explicitly leave open the possibility of a counterexample~\cite[Conclusion]{MS}.
 
-\subsection{The question and its
-scope}\label{p1:the-question-and-its-scope}
+We show that relative entropy can initially increase in either of these one-particle Boltzmann equations, for every \(0<e<1\) in three dimensions. The mechanisms are different. With instantaneous normalization, a small population of fast particles modifies the cubic dissipation moment, magnifying the anti-drift term while the direct collision pairing remains controlled by the second moment. This gives the unbounded initial slope and also a local counterexample in the third-moment norm. With constant anti-drift, hot--cold collisions themselves supply the leading increase, through the growth of the sum of speeds and the linear logarithmic cost of the actual cooling tail. The perturbations are in \emph{absolute} weighted norms; the logarithmic ratio to the reference may be large at high velocities. In the known near-elastic stability range they still converge to the same reference at long times.
 
-Megías and Santos,
-\href{https://doi.org/10.3390/e22111308}{\emph{Kullback--Leibler
-Divergence of a Freely Cooling Granular Gas}, Entropy 22 (2020), 1308},
-Eq. (8), normalize the velocities by the time-dependent thermal scale so
-that the second moment stays \(d/2\). Their Eq. (36) and §3.2 propose
-nonincrease of \(D(\varphi(\cdot,s)\|\varphi_{\mathrm H})\), with
-\(\varphi_{\mathrm H}\) the normalized homogeneous cooling state.
-Section 3.3.2 and \href{https://arxiv.org/abs/2011.12792}{their
-companion simulation paper} support this using selected initial laws.
-They distinguish this reference from the Maxwellian, for which a failure
-was already known; Appendix C of the first paper gives a formal
-entropy-rate identity and the conclusion leaves open a counterexample.
-We keep the genuine cooling profile as reference and work in the exact
-nonlinear one-particle equation, not in a closure by finitely many
-moments.
+We work with the full nonlinear one-particle equation and a stationary profile from the hard-sphere existence theorem~\cite{MMII}. The statements concern those specific equations and that entropy; the distinct finite-\(N\) Markov entropy in~\cite{GdS}, the stochastic thermostat, and the Lyapunov functional of~\cite[Proposition~6.9]{MM09} are separate models or functionals.
 
-A distinction from the earlier
-\href{https://doi.org/10.1088/1742-5468/2015/11/P11009}{García de Soria,
-Maynar, Mischler, Mouhot, Rey and Trizac, \emph{Towards an H-theorem for
-granular gases} (2015), Eqs. (12), (30) and (42)} matters here. That
-work derives a one-particle free-cooling equation with a
-\textbf{constant} rescaling/anti-drift coefficient \(B/2\), rather than
-the instantaneous-temperature rescaling coefficient of Eq. (8) in
-Megías--Santos. The two conventions agree for a suitable self-similar
-orbit or asymptotically, not on every transient. Our result does not
-assert failure of the fixed-anti-drift conjecture, of the stochastic
-thermostat conjecture, or of the distinct \(N\)-particle entropy result
-in the 2015 work.
+\section{Equations and the weak entropy test}\label{sec:model}
 
-\subsection{Exact equation and reference
-state}\label{p1:exact-equation-and-reference-state}
-
-Write \(e\) for the constant normal restitution coefficient. Let \(Q_e\)
-be the physical three-dimensional hard-sphere operator, with the time
-unit chosen to remove the common collision prefactor. Write \(u=v-w\),
-\(n\in\mathbb S^2\), and \[
-v'=v-\tfrac{1+e}{2}(u\cdot n)n,\qquad
-w'=w+\tfrac{1+e}{2}(u\cdot n)n .
-\] For a test function \(\psi\) its weak form is \begin{equation}
-\langle Q_e(f,f),\psi\rangle
-=\tfrac12\iint f(v)f(w)
+For \(e\in(0,1)\), write \(u=v-w\) and \(q=(1+e)/2\). For an impact direction \(n\in\mathbb S^2\) put
+\[
+ v'=v-q(u\cdot n)n,\qquad w'=w+q(u\cdot n)n .
+\]
+We take the physical hard-sphere collision time unit in which the common constant prefactor is one. In the weak form of the homogeneous collision operator, \(dn\) denotes standard surface measure and
+\begin{equation}\label{eq:weak}
+ \langle Q_e(f,f),\psi\rangle
+ =\frac12\iint f(v)f(w)
    \int_{\mathbb S^2}(u\cdot n)_+
     [\psi(v')+\psi(w')-\psi(v)-\psi(w)]\,dn\,dv\,dw .
-\tag{1}\label{eq:p1:1}
-\end{equation} In particular \(|v'|^2+|w'|^2-|v|^2-|w|^2=-(1-e^2)(u\cdot n)^2/2\).
-With standard surface measure,
-\(\int_{\mathbb S^2}(u\cdot n)_+^3\,dn=(\pi/2)|u|^3\). Thus the energy
-dissipation and the normalized gain coefficient are \begin{equation}
-\begin{gathered}J_e(f):=-\langle Q_e(f,f),|v|^2\rangle
-=c_e\iint f(v)f(w)|v-w|^3\,dv\,dw,\qquad
-c_e=\frac{\pi(1-e^2)}8>0,\\
-a(f):=\frac{J_e(f)}{2E},\quad E=\tfrac32 .\end{gathered}
-\tag{2}\label{eq:p1:2}
-\end{equation} Multiplying the collision kernel by a different fixed positive
-normalization only changes the time unit and multiplies both \(Q_e\) and
-\(a\) by that constant.
+\end{equation}
+The corresponding symmetric bilinear pairing is obtained by polarizing the two density factors. In particular if \(f=h+p\), the cross pairing of \(h\) and \(p\) has twice the factor of the polarized form. The collision rules preserve the sum of velocities and give
+\[
+ |v'|^2+|w'|^2-|v|^2-|w|^2=-\frac{1-e^2}{2}(u\cdot n)^2.
+\]
+As \(\int_{\mathbb S^2}(u\cdot n)_+^3\,dn=(\pi/2)|u|^3\), the energy dissipation of a unit-mass density is
+\begin{equation}\label{eq:J}
+ J_e(f):=-\langle Q_e(f,f),|v|^2\rangle
+       =c_e\iint f(v)f(w)|v-w|^3\,dv\,dw,\qquad
+ c_e=\frac{\pi(1-e^2)}8>0.
+\end{equation}
+Hereafter write \(\|f\|_{L^1_k}=\int |f(v)|(1+|v|^k)\,dv\) for \(k\geq1\); the equivalent weights used in the cited Cauchy theory give the same spaces. For probability densities \(f,h\) the bound \(|v-w|^3\leq4(|v|^3+|w|^3)\) and the product expansion give
+\begin{equation}\label{eq:Jlip}
+ |J_e(f)-J_e(h)|\leq C_e(\|f\|_{L^1_3}+\|h\|_{L^1_3})
+                                  \|f-h\|_{L^1_3}.
+\end{equation}
 
-For clarity, start with the unnormalized free solution \(F(t,V)\) with
-\(\partial_tF=Q_e(F,F)\). Set \[
-r(t)=\left(\frac{\int |V|^2F(t,V)\,dV}{E}\right)^{1/2},
-\qquad \tau(t)=\int_0^t r(u)\,du,\qquad
-f(\tau(t),v)=r(t)^3 F(t,r(t)v).
-\] Hard-sphere homogeneity gives
-\(\partial_t[f(\tau(t),\cdot)]=r(t)Q_e(f,f)+(\dot r/r)\nabla_v\cdot(vf)\).
-Also \(2E r\dot r=-r^3J_e(f)\), hence \(\dot r/r=-r a(f)\). The
-resulting equation is \begin{equation}
-\partial_\tau f=Q_e(f,f)-a(f)\nabla_v\cdot(vf).
-\tag{3}\label{eq:p1:3}
-\end{equation} For finite smooth moments these identities follow also by change of
-variables in weak tests. Equation (3) conserves the reduced energy
-\(E\), and is the journal Eq. (8), with \(a(f)=\mu_2(s)/d\) and
-\(\tau=2s/\kappa\). In particular a positive sign in \(\tau\) has the
-same sign in the authors' collision time \(s\) and locally in physical
-time. No physical thermostat is introduced: the anti-drift in (3) is the
-result of continually normalizing velocities by the evolving
-temperature.
+\subsection{Instantaneous and constant rescaling}
 
-For the reference \(g\), use
-\href{https://doi.org/10.1007/s10955-006-9097-8}{Mischler and Mouhot,
-\emph{Cooling process \ldots{} II} (2006), Eqs. (1.5)--(1.6), (1.16),
-and Theorem 1.1} (\href{https://arxiv.org/html/math/0607536}{open
-text}). For each \(0<e<1\) their theorem covers the physical
-three-dimensional kernel in (1). Indeed the change of scattering
-direction \(\omega=\hat u-2(\hat u\cdot n)n\) on the hemisphere
-\(\hat u\cdot n>0\) replaces \((u\cdot n)\,dn\) by \(|u|\,d\omega/4\),
-the constant angular kernel in dimension three. The theorem provides a
-radial strictly positive smooth fixed-rescaling profile \(G\) with mass
-one, mean zero, and two-sided exponential bounds. Dilate \(G\) to energy
-\(E\): for \(g(v)=\ell^3G(\ell v)\) one has \(E(g)=\ell^{-2}E(G)\), and
-\(Q_e(g,g)=\ell^{-1}\nabla_v\cdot(vg)\) if the coefficient for \(G\) was
-one. The second-moment equation identifies this coefficient with
-\(a(g)\). We therefore use \begin{equation}
-Q_e(g,g)=a(g)\nabla_v\cdot(vg),\qquad
-k_1 e^{-k_2|v|}\le g(v)\le k_3e^{-k_4|v|},
-\tag{4}\label{eq:p1:4}
-\end{equation} for positive constants depending on the profile. The statement below
-applies to every radial, smooth profile satisfying (4).
-\href{https://doi.org/10.1007/s00220-009-0773-9}{Mischler and Mouhot
-(2009), Theorem 1.1 and the convergence result} identify the unique,
-attracting rescaled profile for a nonempty interval of inelasticities
-near \(e=1\); normalized by \(E\) this is unambiguously the physical
-homogeneous cooling state. Hence the counterexample does not rely on any
-choice among competing profiles. We do not invoke uniqueness at stronger
-inelasticities.
+Let \(F(t,V)\) be the unnormalized free solution \(\partial_t F=Q_e(F,F)\), with unit mass and zero momentum. For the instantaneous temperature model set \(E=3/2\) and
+\[
+ r(t)=\left(\frac{\int |V|^2 F(t,V)\,dV}{E}\right)^{1/2},\qquad
+ \tau(t)=\int_0^t r(u)\,du,\qquad
+ f(\tau(t),v)=r(t)^3 F(t,r(t)v).
+\]
+If \(F(V)=r^{-3}f(V/r)\), the collision formula gives \(Q_e(F,F)(rv)=r^{-2}Q_e(f,f)(v)\). In particular \(2E r\dot r=-r^3 J_e(f)\). Differentiation of the rescaling (equivalently a change of variables in the weak tests) yields
+\[
+ \partial_t[f(\tau(t),\cdot)]=r(t)Q_e(f,f)+(\dot r/r)\nabla_v\cdot(vf),
+ \qquad \dot r/r=-r\,J_e(f)/(2E).
+\]
+Thus the normalized equation is
+\begin{equation}\label{eq:instant}
+ \partial_\tau f=Q_e(f,f)-a(f)\nabla_v\cdot(vf),\qquad
+ a(f)=\frac{J_e(f)}{2E}.
+\end{equation}
+This conserves the normalized second moment \(E\). In the notation of Megías--Santos~\cite[Eqs.~(6)--(8)]{MS}, \(a(f)=\mu_2(s)/d\), \(\tau=2s/\kappa\), with \(d=3\) and \(\kappa>0\) the constant in their nominal collision frequency. The initial positive sign in \(\tau\) therefore has the same sign in their collision time and in physical time for a positive initial temperature.
 
-\subsection{A compact perturbation that detects the normalization
-drift}\label{p1:a-compact-perturbation-that-detects-the-normalization-drift}
+The constant anti-drift equation of García de Soria et al.~\cite[Eqs.~(12), (30)]{GdS} is instead
+\begin{equation}\label{eq:constant}
+      \partial_t f=Q_e(f,f)-a\nabla_v\cdot(vf),\qquad a>0
+\end{equation}
+with \(a=B/2\) in their notation, for the hard-sphere choice \(\gamma=1\). A common positive collision-time prefactor may be absorbed into the time unit and changes \(a\) correspondingly. Its solution is obtained from the free solution by
+\begin{equation}\label{eq:constant-scaling}
+ f(t,v)=e^{-3at}F\big((e^{at}-1)/a,e^{-at}v\big).
+\end{equation}
+The energy of this equation varies for general initial data; at a stationary profile the coefficient equals the normalized dissipation at that profile. Equations~\eqref{eq:instant} and~\eqref{eq:constant} coincide on such stationary trajectories but generally differ away from them.
 
-Let \(B(v)=-v\cdot\nabla\log g(v)\), a continuous radial function. It is
-not of the form \(b_0+b_1|v|^2\): integrating that radial differential
-equation would give \[
-g(r)=C r^{-b_0}\exp(-b_1r^2/2).
-\] The value \(0<g(0)<\infty\) would force \(b_0=0\); integrability
-would force \(b_1>0\); and the exponential lower bound in (4) rules out
-that Gaussian.
+\subsection{Stationary cooling profiles}
 
-Thus three positive radii can be chosen on which the rows
-\((1,r^2,B(r))\) form a nonsingular matrix. Take three smooth radial
-probability bumps near these radii. The matrix of their integrals
-against \(1,|v|^2,B\) remains nonsingular by continuity. An exact linear
-combination gives a radial \(\chi\in C_c^\infty(\mathbb R^3)\)
-satisfying \begin{equation}
-\int\chi=0,\qquad \int |v|^2\chi(v)\,dv=0,\qquad \int B\chi=1 .
-\tag{5}\label{eq:p1:5}
-\end{equation} For each sufficiently small fixed \(\epsilon>0\),
-\(f_\epsilon=g+\epsilon\chi\) is positive, radial and
-\(f_\epsilon\ge3g/4\). It has the required mass and energy (and zero
-momentum by radiality).
+For any \(a>0\) there exists a strictly positive smooth radial unit-mass profile of zero momentum satisfying
+\begin{equation}\label{eq:HCS}
+ Q_e(g,g)=a\nabla_v\cdot(vg),\qquad
+ k_1 e^{-k_2|v|}\leq g(v)\leq k_3 e^{-k_4|v|}
+\end{equation}
+with positive constants. This is the profile theorem of Mischler--Mouhot~\cite[Theorem~1.1]{MMII} at \(a=1\), and then velocity dilation: for the unit-coefficient profile \(G\), \(g(v)=a^{-3}G(v/a)\) satisfies the stationary equation at \(a\) by the degree-one collision scaling. The theorem applies to our precise kernel: on \(\hat u\cdot n>0\), make the scattering parametrization \(\sigma=\hat u-2(\hat u\cdot n)n\). In three dimensions, writing \(t=\hat u\cdot n\), the surface measure is \(dn=dt\,d\theta\), while \(\hat u\cdot\sigma=1-2t^2\). Thus \((u\cdot n)\,dn=|u|\,d\sigma/4\) as a positive measure, and the postcollisional relative velocity is \((1-q)u+q|u|\sigma\). The resulting constant angular kernel is bounded, positive, nondecreasing and convex, satisfying \cite[Eqs.~(1.5)--(1.6)]{MMII}.
 
-If \(f-g\) is smooth, compactly supported, of zero mass, and \(f>0\),
-put \(\psi_f=\log(f/g)\), which is itself smooth and compactly
-supported. An identity used throughout is \begin{equation}
-A(f):=\int f(v)\,v\cdot\nabla\psi_f(v)\,dv
-   =\int (f-g) B\,dv .
-\tag{6}\label{eq:p1:6}
-\end{equation} Indeed \(f\nabla\psi_f=\nabla(f-g)-(f-g)\nabla\log g\), and the
-integral of \(v\cdot\nabla(f-g)\) equals \(-3\int(f-g)=0\). This avoids
-assuming a pointwise derivative estimate on the cooling tail. For
-\(f_\epsilon\), \(A(f_\epsilon)=\epsilon\).
+For the instantaneous equation take any such radial profile and dilate to energy \(E=3/2\), choosing the factor \(a=\sqrt{E/E(G)}\). The second-moment equation in~\eqref{eq:HCS} gives \(J_e(g)=2aE\); hence it is stationary for~\eqref{eq:instant}. For the constant equation the prescribed \(a\) is fixed and we retain the energy of its stationary profile. The arguments below apply to every radial positive smooth stationary profile with the bounds in~\eqref{eq:HCS}. Uniqueness and attraction in the near-elastic regime are known from~\cite{MM09} and will be used in Section~\ref{sec:attraction} to identify the long-time reference.
 
-\subsection{The sparse fast shell}\label{p1:the-sparse-fast-shell}
+Write
+\[
+ D(f\|g)=\int f(v)\log(f(v)/g(v))\,dv ,
+ \qquad B_g(v)=-v\cdot\nabla\log g(v).
+\]
+The relative entropy is nonnegative for unit-mass profiles. We will use a weak entropy test at initial data that agree with \(g\) outside a compact set.
 
-Let \(\eta\) be a nonnegative radial \(C_c^\infty\) probability density
-supported in \(1<|v|<2\), with energy
-\(E_\eta=\int |v|^2\eta(v)\,dv>0\). Let \(\eta_R(v)=R^{-3}\eta(v/R)\)
-and \(\delta_R=R^{-5/2}\). Pick two fixed nonnegative smooth compact
-radial probability bumps \(\rho_0,\rho_1\) with energies \(E_0<E_1\).
-Form \begin{equation}
-f_R=f_\epsilon+\delta_R\eta_R+\gamma_0(R)\rho_0+\gamma_1(R)\rho_1,
-\tag{7}\label{eq:p1:7}
-\end{equation} where the unique compensators satisfy \(\gamma_0+\gamma_1=-\delta_R\)
-and \(E_0\gamma_0+E_1\gamma_1=-\delta_R R^2 E_\eta\). In particular
-\(\gamma_1=-\delta_R(R^2E_\eta-E_0)/(E_1-E_0)\) and
-\(\gamma_0=-\delta_R-\gamma_1\). Both are \(O(\delta_R R^2)=o(1)\). The
-laws \(f_R\) are smooth, radial, probability densities with energy
-exactly \(E\). For all large \(R\), the possibly negative corrections
-act where \(g\) has a positive minimum, so \(f_R\ge g/2\). Moreover
-\(\sup_R\|f_R\|_\infty<\infty\), and each \(f_R=g\) outside a compact
-set. These data have all moments and the same eventual exponential tail
-as \(g\).
+\begin{lemma}\label{lem:entropy-test}
+Let \(f_0>0\) be smooth with \(f_0-g\in C_c^\infty(\RR^3)\), of the same unit mass and zero momentum as \(g\), and with energy \(E\) for~\eqref{eq:instant}. Put \(\psi_0=\log(f_0/g)\). For the corresponding solution to either equation,
+\begin{equation}\label{eq:diniform}
+ \liminf_{t\downarrow0}\frac{D(f(t)\|g)-D(f_0\|g)}{t}
+ \geq \langle Q_e(f_0,f_0),\psi_0\rangle
+           +b(f_0)\int f_0 v\cdot\nabla\psi_0\,dv ,
+\end{equation}
+where \(t\) denotes the time of the chosen equation and \(b(f_0)=a(f_0)\) in~\eqref{eq:instant}, \(b(f_0)=a\) in~\eqref{eq:constant}. The entropy is finite on a small time interval.
+\end{lemma}
+\begin{proof}
+All such data are in \(L^1_k\) for every finite \(k\) by~\eqref{eq:HCS}, and in \(L^p\) for every \(1<p<\infty\), since they are bounded. The homogeneous Cauchy theorem~\cite[Theorem~1.2]{MMR} gives the free solution continuous in \(L^1_2\). The moment propagation estimate~\cite[Proposition~3.1 and the construction in Sec.~3.3]{MMR} bounds its fourth moment on compact time intervals. Interpolation by Cauchy--Schwarz implies
+\[
+ \int |v|^3|F(t)-F(0)|\,dv
+ \leq
+ \left(\int |v|^2|F(t)-F(0)|\right)^{1/2}
+ \left(\int |v|^4|F(t)-F(0)|\right)^{1/2}\longrightarrow0 .
+\]
+The same estimate at nearby times gives \(L^1_3\) continuity. The free kinetic energy is positive near zero; the temperature scale and time change are continuous, with increasing normalized time. Velocity dilation is strongly continuous in each \(L^1_k\) (first check compact smooth functions and use density and the local boundedness of dilation norms). Hence both rescaled solutions are continuous in \(L^1_3\) near zero. By~\eqref{eq:Jlip} the variable coefficient in~\eqref{eq:instant} is continuous there.
 
-Write \(\psi_R=\log(f_R/g)\). By (4) and the bounds just shown, \begin{equation}
-|\psi_R(v)|\le C(1+|v|)
-\tag{8}\label{eq:p1:8}
-\end{equation} with \(C\) independent of \(R\); separately, for each \(R\),
-\(\psi_R\) is compactly supported. The contribution of the added shell
-to \(A(f_R)\) is small. In fact \begin{equation}
-\left|\int \eta_R B\right|
-=\left|\int \log g(v)\,\nabla_v\cdot(v\eta_R(v))\,dv\right|
-\le C_\eta(1+R).
-\tag{9}\label{eq:p1:9}
-\end{equation} Here \(\|\nabla\cdot(v\eta_R)\|_1=\|\nabla\cdot(v\eta)\|_1\), and (4)
-bounds \(|\log g|\) linearly on the shell. Equations (5)--(7) therefore
-show \(A(f_R)=\epsilon+o(1)\).
+Since \(\psi_0\) is compactly supported and smooth, the weak collision bracket integrated in \(n\) has absolute bound \(C\|\psi_0\|_\infty(|v|+|w|)\). Thus the product expansion and \(L^1_1\) continuity give continuity of the collision pairing, and boundedness of \(v\cdot\nabla\psi_0\) gives continuity of the drift test. Integrating either weak equation against \(\psi_0\), the right derivative of \(\int f(t)\psi_0\) at zero is the right side of~\eqref{eq:diniform}.
 
-The direct collision pairing remains bounded on both sides: \begin{equation}
-\left|\langle Q_e(f_R,f_R),\psi_R\rangle\right|\le C' ,
-\tag{10}\label{eq:p1:10}
-\end{equation} uniformly in large \(R\). To see this, in (1) use (8),
-\(|v'|+|w'|\le \sqrt2(|v|+|w|)\), and \((u\cdot n)_+\le |v|+|w|\). The
-product is bounded by a constant times \(1+|v|^2+|w|^2\), integrable
-with uniform integral due to the exact mass and energy constraints. In
-contrast, restricting (2) to one velocity in the shell and the other in
-\(|w|\le1\) gives \begin{equation}
-a(f_R)\ge C''\delta_R(R-1)^3\longrightarrow+\infty .
-\tag{11}\label{eq:p1:11}
-\end{equation} The constant is positive for each fixed \(e<1\) and contains the
-\(g/2\) mass of the unit ball. Equation (11) uses the true cubic
-dissipation moment, not the bound on the rate of single hard-sphere
-collisions. Together (6), (9), (10), (11) prove \begin{equation}
-\Gamma_R:=\langle Q_e(f_R,f_R),\psi_R\rangle+a(f_R)A(f_R)\longrightarrow+\infty .
-\tag{12}\label{eq:p1:12}
-\end{equation} The parameters can be chosen with arbitrarily small initial entropy:
-for fixed \(\epsilon\), \(f_R\to f_\epsilon\) in \(L^1(1+|v|^2)\),
-\(\psi_R\to\psi_\epsilon\) pointwise and (8) bounds the logarithms
-uniformly. To pass to the entropy limit, split the difference into
-\(\int(f_R-f_\epsilon)\psi_R\) (bounded by weighted \(L^1\)) and
-\(\int f_\epsilon(\psi_R-\psi_\epsilon)\) (dominated convergence). Then
-\(D(f_R\|g)\to D(f_\epsilon\|g)\), which tends to zero as
-\(\epsilon\downarrow0\) because \(f_\epsilon-g\) is small on a fixed
-compact set.
+The \(L^p\) control for the unit-coefficient fixed rescaling follows from~\cite[Theorem~1.3(i)]{MMII}. Formula~\eqref{eq:constant-scaling}, or the same free solution followed by the locally bounded instantaneous dilation, gives a local \(L^p\) bound in either equation. Consequently \(\int f(t)\log^+ f(t)<\infty\). Its negative entropy part is integrable as well: split \(0<f<1\) into \(f\geq e^{-1-|v|}\), where \(-f\log f\leq (1+|v|)f\), and the smaller values, where \(-f\log f\leq (1+|v|)e^{-1-|v|}\). The logarithmic reference term is integrable by \(|\log g(v)|\leq C(1+|v|)\) and the moment bound.
 
-\subsection{Strict entropy increase for the actual
-solution}\label{p1:strict-entropy-increase-for-the-actual-solution}
+For \(z\geq0\), \(z\log z-z+1\) has a supporting line at \(z_0=f_0(v)/g(v)>0\) with slope \(\log z_0\). Multiplying the convexity inequality by \(g(v)\) and integrating, using the equal masses, yields
+\begin{equation}\label{eq:support}
+ D(f(t)\|g)-D(f_0\|g)\geq
+     \int \psi_0(v)[f(t,v)-f_0(v)]\,dv .
+\end{equation}
+Divide by \(t>0\) and use the weak derivative to obtain~\eqref{eq:diniform}.
+\end{proof}
 
-Fix one \(R\) large enough that (12) is positive. The homogeneous
-hard-sphere Cauchy theory of
-\href{https://doi.org/10.1007/s10955-006-9096-9}{Mischler, Mouhot and
-Rodríguez Ricard (2006), Theorem 1.2 and Proposition 3.1}
-(\href{https://arxiv.org/html/math/0607535}{open text}) gives a solution
-\(F(t)\) continuous in \(L^1_2\) at \(t=0\), with a locally bounded
-fourth moment since \(f_R\) has one. Interpolation gives continuity in
-\(L^1_3\) near zero. The energy is positive there, and the normalization
-in §2 preserves this continuity. For the fixed compact smooth
-\(\psi_R\), the collision pairing is continuous at zero by (1) and
-\(L^1_1\) continuity, and the drift coefficient is continuous by (2) and
-\(L^1_3\) continuity. Thus the weak evolution
-\(L_R(\tau)=\int f(\tau,v)\psi_R(v)\,dv\) has right derivative
-\(\Gamma_R\) at zero. Equivalently, to obtain only a lower derivative
-one can use \(L^1_2\) continuity and lower semicontinuity of the
-nonnegative cubic-dissipation integral, since the multiplier
-\(\int f(\tau) v\cdot\nabla\psi_R\) is continuous and strictly positive
-near zero. Finite small-time \(D(f(\tau)\|g)\) follows from the local
-\(L^p\) bound for some \(p>1\) (e.g.~Mischler--Mouhot 2006 II, Theorem
-1.3(i) in fixed-drift variables and a local dilation) and the moment
-bound in combination with the lower bound on \(g\) in (4).
+\section{Increasing entropy with instantaneous-temperature normalization}\label{sec:instant}
 
-Use the pointwise supporting inequality for the convex function
-\(z\log z-z+1\), applied with \(z=f(\tau,v)/g(v)\) and base point
-\(f_R(v)/g(v)>0\). Integration gives \begin{equation}
-D(f(\tau)\|g)-D(f_R\|g)
-\ge
-\int \psi_R(v)[f(\tau,v)-f_R(v)]\,dv .
-\tag{13}\label{eq:p1:13}
-\end{equation} Consequently
-\(\liminf_{\tau\downarrow0}[D(f(\tau)\|g)-D(f_R\|g)]/\tau\ge\Gamma_R>0\).
-In particular the actual entropy increases relative to its initial value
-for every sufficiently small positive time. This establishes the
-counterexample without assuming an entropy chain rule for the full
-solution. For any prescribed positive entropy tolerance and any
-prescribed right-slope lower bound, first select \(\epsilon\) and then
-sufficiently large finite \(R\) as in §4. This proves the quantitative
-claims in the abstract.
+\begin{mainthm}\label{thm:instant}
+Fix \(0<e<1\), and let \(g\) be a profile satisfying~\eqref{eq:HCS} with unit mass, zero momentum and energy \(E=3/2\). For~\eqref{eq:instant} there exist smooth strictly positive radial initial densities agreeing with \(g\) outside a compact set, with the same mass, momentum and energy as \(g\), with the following properties.
+\begin{enumerate}
+\item For every \(\zeta>0\) and \(L>0\) one can choose the datum \(f_0\) so that \(D(f_0\|g)<\zeta\) and
+\[
+ \liminf_{\tau\downarrow0}\frac{D(f(\tau)\|g)-D(f_0\|g)}{\tau}>L.
+\]
+\item For every \(\zeta>0\) one can choose a datum \(f_0\) with
+\[
+ \|f_0-g\|_{L^1_3}<\zeta,\qquad D(f_0\|g)<\zeta,\qquad
+ \liminf_{\tau\downarrow0}\frac{D(f(\tau)\|g)-D(f_0\|g)}{\tau}>0 .
+\]
+In particular \(a(f_0)\to a(g)\) along these latter witnesses as \(\zeta\to0\).
+\end{enumerate}
+\end{mainthm}
 
-\subsection{Interpretation and
-limits}\label{p1:interpretation-and-limits}
+\subsection{The score of the stationary profile}
 
-Thermal scaling puts most velocities on a moving scale. A small
-population of fast particles can dominate the instantaneous loss of
-temperature because collision frequency contributes one factor of
-relative speed and the energy loss contributes two. For these data the
-direct collision pairing at the initial state has only a quadratic
-growth bound: the logarithm of the exact reference density grows at most
-linearly. The difference of the moment orders allows the temperature
-normalization term to dominate with the opposite sign. The non-Gaussian
-score of the cooling profile supplies the required sign through a
-perturbation which does not change temperature.
+The radial continuous function \(B_g\) cannot be a linear combination of \(1,|v|^2\). Otherwise integrating \(-r(\log g)'=b_0+b_1r^2\) gives \(g(r)=C r^{-b_0}e^{-b_1r^2/2}\). Smoothness and strict positivity at zero force \(b_0=0\); integrability gives \(b_1>0\), contradicting the exponential lower bound in~\eqref{eq:HCS}.
 
-The result negates the universal sign proposed in the
-instantaneous-temperature-normalized one-particle hard-sphere model; it
-does not invalidate simulations of the particular initial states in the
-source papers or preclude convergence to the cooling profile. It does
-not claim a counterexample to the exact finite-particle Markov
-statement, or to \(e=1\), for
-which (2) vanishes. The model used is specifically the physical
-three-dimensional hard-sphere operator; analogous statements in other
-dimensions/binary collision models need appropriate existence and tail
-bounds for the selected cooling profile. Part II proves the local strengthening in the third-moment norm. Part III addresses constant anti-drift separately.
+Choose three positive radii for which the rows \((1,r^2,B_g(r))\) form a nonsingular matrix. This is possible because the first two coordinates are independent functions on \((0,\infty)\) and the third is not in their span. Smooth radial probability bumps supported in small neighborhoods of these radii have a nonsingular matrix of their integrals against these three functions, by continuity. Solve the three linear equations for a combination \(\chi\) of the bumps such that
+\begin{equation}\label{eq:chi}
+ \chi\in C_c^\infty(\RR^3),\qquad
+ \int\chi=0,\quad\int |v|^2\chi(v)\,dv=0,\quad\int B_g\chi=1 .
+\end{equation}
+For sufficiently small \(\epsilon>0\), \(g_\epsilon=g+\epsilon\chi\geq 3g/4\), still radial and with the prescribed moments.
 
+For a positive smooth mass-preserving compact perturbation \(f\) of \(g\), put \(\psi_f=\log(f/g)\), and define
+\begin{equation}\label{eq:A}
+ A(f)=\int f(v)v\cdot\nabla\psi_f(v)\,dv
+      =\int(f-g)B_g\,dv.
+\end{equation}
+Indeed \(f\nabla\psi_f=\nabla(f-g)-(f-g)\nabla\log g\) and the first term integrates to \(-3\int(f-g)=0\). In particular \(A(g_\epsilon)=\epsilon\).
 
-\part{Local failure of the granular HCS entropy in the third-moment
-norm}\setcounter{subsection}{0}
+\subsection{A shell with exact mass and energy compensation}
 
-\subsection{Statement}\label{p2:statement}
+Fix a nonnegative radial \(C_c^\infty\) probability density \(\eta\) supported in \(1<|v|<2\); set \(\eta_R(v)=R^{-3}\eta(v/R)\). Write \(E_\eta=\int |v|^2\eta(v)\,dv\), \(M_3=\int|v|^3\eta(v)\,dv\), both positive. For a mass \(\delta_R>0\), choose two fixed smooth nonnegative compact radial probability bumps \(\rho_0,\rho_1\) with energies \(E_0<E_1\), and set
+\begin{equation}\label{eq:fR}
+ f_{\epsilon,R}=k_{\epsilon,R}+\delta_R\eta_R,\qquad
+ k_{\epsilon,R}=g_\epsilon+\gamma_0(R)\rho_0+\gamma_1(R)\rho_1 .
+\end{equation}
+The requirements \(\gamma_0+\gamma_1=-\delta_R\) and \(E_0\gamma_0+E_1\gamma_1=-\delta_R R^2E_\eta\) give
+\[
+ \gamma_1=-\frac{\delta_R(R^2E_\eta-E_0)}{E_1-E_0},\qquad
+ \gamma_0=-\delta_R-\gamma_1 .
+\]
+Thus the coefficients are \(O(\delta_R R^2)\), and the resulting densities have exactly the mass and energy of \(g\) and zero momentum by radiality. In the two constructions below \(\delta_R R^2\to0\). Since \(g\) has a positive minimum on the common supports of the compact compensators and \(\chi\), for each fixed sufficiently small \(\epsilon\) and all large \(R\) these densities satisfy \(f_{\epsilon,R}\geq g/2\) and are uniformly bounded in \(L^\infty\). Each agrees with \(g\) outside a compact set. For \(\psi_{\epsilon,R}=\log(f_{\epsilon,R}/g)\), the exponential reference bounds give a uniform estimate
+\begin{equation}\label{eq:logenv}
+ |\psi_{\epsilon,R}(v)|\leq C(1+|v|).
+\end{equation}
+The estimate uses \(f_{\epsilon,R}/g\geq1/2\) for the lower side and the uniform upper bound for \(f_{\epsilon,R}\) for the upper side. Furthermore
+\begin{equation}\label{eq:score-shell}
+ \left|\int\eta_R B_g\right|
+ =\left|\int \log g\,\nabla_v\cdot(v\eta_R)\,dv\right|
+ \leq C_\eta(1+R)
+\end{equation}
+by integration by parts and \(\|\nabla\cdot(v\eta_R)\|_1=\|\nabla\cdot(v\eta)\|_1\). In conjunction with~\eqref{eq:A}, this shows \(A(f_{\epsilon,R})=\epsilon+o(1)\).
 
-Consider the physical homogeneous inelastic hard-sphere model in three
-dimensions at any fixed restitution coefficient \(0<e<1\). Let \(g\) be
-a positive smooth radial HCS as in
-\href{https://arxiv.org/html/math/0607536}{Mischler--Mouhot 2006,
-Theorem 1.1}, normalized to unit mass, zero momentum, and second moment
-\(E=3/2\). Write \(Q_e\) for the hard-sphere operator, \(D(f\|g)\) for
-relative entropy, \(a(f)=c_e(2E)^{-1}\iint f(v)f(w)|v-w|^3\,dv\,dw\)
-with \(c_e>0\), and evolve \begin{equation}
-\partial_\tau f=Q_e(f,f)-a(f)\,\nabla_v\cdot(vf).
-\tag{S1}\label{eq:p2:S1}
-\end{equation} This is the instantaneous-temperature rescaling in
-\href{https://doi.org/10.3390/e22111308}{Megías--Santos 2020, Eq. (8)
-and §3.2}, not constant anti-drift. For every \(\zeta>0\) there is a
-positive smooth radial initial density \(f_0\) of the same mass,
-momentum and energy, agreeing with \(g\) outside a compact set, such
-that \begin{equation}
-\|f_0-g\|_{L^1(1+|v|^3)}<\zeta,\qquad D(f_0\|g)<\zeta,
-\qquad
-\liminf_{\tau\downarrow0}
-\frac{D(f(\tau)\|g)-D(f_0\|g)}{\tau}>0 .
-\tag{S2}\label{eq:p2:S2}
-\end{equation} In particular this failure of the entropy sign does not require an
-unbounded initial cooling coefficient. The map \(a\) is Lipschitz on
-bounded subsets of the mass-one \(L^1(1+|v|^3)\) space, and the witness
-coefficients tend to \(a(g)\) as the neighborhood shrinks.
+For logarithms as in~\eqref{eq:logenv}, the absolute value of the angular integral in~\eqref{eq:weak} is bounded by \(C(1+|v|^2+|w|^2)\): use \((u\cdot n)_+\leq |v|+|w|\) and the energy inequality \(|v'|+|w'|\leq\sqrt{2}(|v|+|w|)\). In particular
+\begin{equation}\label{eq:direct-bdd}
+ |\langle Q_e(f_{\epsilon,R},f_{\epsilon,R}),\psi_{\epsilon,R}\rangle|\leq C'
+\end{equation}
+uniformly at fixed \(\epsilon\), since the mass and second moment are fixed. A useful consequence is the following convergence: if \(f_{\epsilon,R}\to g_\epsilon\) in \(L^1_2\), then
+\begin{equation}\label{eq:coll-limit}
+ \langle Q_e(f_{\epsilon,R},f_{\epsilon,R}),\psi_{\epsilon,R}\rangle
+ \longrightarrow \langle Q_e(g_\epsilon,g_\epsilon),\psi_\epsilon\rangle,
+ \qquad \psi_\epsilon=\log(g_\epsilon/g).
+\end{equation}
+Indeed the product-density difference tends to zero in the weighted integral with weight \(1+|v|^2+|w|^2\). Once the densities are fixed at \(g_\epsilon\), dominated convergence follows from pointwise convergence of the compact log tests at every fixed velocity, including the postcollisional velocities, and the same bound on the weak collision integrand. Under the same \(L^1_2\) convergence,
+\begin{equation}\label{eq:entropy-limit}
+ D(f_{\epsilon,R}\|g)\longrightarrow D(g_\epsilon\|g).
+\end{equation}
+Here split the difference into \(\int(f_{\epsilon,R}-g_\epsilon)\psi_{\epsilon,R}\), bounded by weighted \(L^1\) convergence and~\eqref{eq:logenv}, and \(\int g_\epsilon(\psi_{\epsilon,R}-\psi_\epsilon)\), which tends to zero by dominated convergence. The right side is \(O(\epsilon^2)\) as \(\epsilon\to0\), since \(z\log z-z+1\) vanishes to second order at one and the perturbation is on a fixed compact set with \(g\) bounded away from zero.
 
-\subsection{First-order drift signal and second-order baseline
-rate}\label{p2:first-order-drift-signal-and-second-order-baseline-rate}
+\subsection{Arbitrarily steep initial increase}
 
-Write \(B(v)=-v\cdot\nabla\log g(v)\). The positive finite value of
-\(g(0)\) and its exponential lower bound show
-\(B\notin\operatorname{span}\{1,|v|^2\}\): the radial solution for an
-affine \(B\) would be a Gaussian times a power, with the power forced to
-vanish at zero, inconsistent with the lower tail bound. Fix a radial
-\(\chi\in C_c^\infty\) with \(\int\chi=\int |v|^2\chi=0\) and
-\(\int \chi B=1\); it is constructed from three bumps at radii where the
-evaluation matrix is nonsingular. For sufficiently small \(\epsilon>0\),
-put \(g_\epsilon=g+\epsilon\chi\), \(\psi_\epsilon=\log(g_\epsilon/g)\).
-The logarithms have one common compact support and
-\(\|\psi_\epsilon\|_{C^1}\le C\epsilon\).
+Take \(\delta_R=R^{-5/2}\) in~\eqref{eq:fR}. The data tend to \(g_\epsilon\) in \(L^1_2\), while restricting the nonnegative cubic dissipation integral~\eqref{eq:J} to one velocity in the added shell and the other in \(\{|w|\leq1\}\) gives
+\[
+ a(f_{\epsilon,R})\ \geq\ \frac{c_e}{2E}\,
+       \delta_R(R-1)^3 \int_{|w|\leq1}\frac{g(w)}2\,dw
+       \ \longrightarrow+\infty .
+\]
+This uses the lower bound \(f_{\epsilon,R}\geq g/2\), and on the shell \(f_{\epsilon,R}\geq\delta_R\eta_R\). Together~\eqref{eq:score-shell}, \eqref{eq:direct-bdd} and~\eqref{eq:A} give
+\[
+ {\cal P}(f_{\epsilon,R})
+ :=\langle Q_e(f_{\epsilon,R},f_{\epsilon,R}),\psi_{\epsilon,R}\rangle
+       +a(f_{\epsilon,R}) A(f_{\epsilon,R})
+       \longrightarrow+\infty .
+\]
+Choose \(\epsilon\) first so that \(D(g_\epsilon\|g)<\zeta/2\), and then \(R\) sufficiently large that the initial entropy is below \(\zeta\) by~\eqref{eq:entropy-limit} and \({\cal P}(f_{\epsilon,R})>L\). Applying Lemma~\ref{lem:entropy-test} proves the first assertion of Theorem~\ref{thm:instant}.
 
-For any smooth positive compact perturbation \(f\) of \(g\) preserving
-mass, set \(\psi_f=\log(f/g)\). The identity \[
-A(f):=\int f\,v\cdot\nabla\psi_f=\int(f-g)B
-\] follows from \(f\nabla\psi_f=\nabla(f-g)-(f-g)\nabla\log g\),
-integrating the first term by parts. In particular
-\(A(g_\epsilon)=\epsilon\). Define \[
-\Gamma(f)=\langle Q_e(f,f),\psi_f\rangle+a(f)A(f).
-\] The unperturbed profile satisfies \(Q_e(g,g)-a(g)\nabla\cdot(vg)=0\).
-Test this stationary equation against the new test \(\psi_\epsilon\)
-before subtracting it: \begin{equation}
-\begin{aligned}
-\Gamma(g_\epsilon)
-={}&\langle Q_e(g_\epsilon,g_\epsilon)-Q_e(g,g),\psi_\epsilon\rangle\\
-&+[a(g_\epsilon)-a(g)]\int g\,v\cdot\nabla\psi_\epsilon
-+a(g_\epsilon)\int(g_\epsilon-g)v\cdot\nabla\psi_\epsilon.
-\end{aligned}
-\tag{S3}\label{eq:p2:S3}
-\end{equation} The weak collision formula gives an upper bound for the absolute
-value of the first line by
-\(C\|\psi_\epsilon\|_\infty\|g_\epsilon-g\|_{L^1_1}\): the collision
-kernel integrated in the angular direction is at most constant times
-\(|v|+|w|\). The cubic-moment formula similarly gives
-\(|a(g_\epsilon)-a(g)|\le C\epsilon\), using
-\(|v-w|^3\le 4(|v|^3+|w|^3)\) and the product expansion. The remaining
-integrals are \(O(\epsilon)\) and \(O(\epsilon^2)\), respectively, due
-to the common compact support and the \(C^1\) log estimate. Thus for a
-constant \(C_0\), independent of small \(\epsilon\), \begin{equation}
-|\Gamma(g_\epsilon)|\le C_0\epsilon^2 .
-\tag{S4}\label{eq:p2:S4}
-\end{equation} This subtraction is necessary: the separate collision and
-normalization terms can each be first order in \(\epsilon\).
+\subsection{Third-moment local counterexamples}
 
-\subsection{A shell with vanishing second-moment cost and fixed
-controlled cooling
-increment}\label{p2:a-shell-with-vanishing-second-moment-cost-and-fixed-controlled-cooling-increment}
+The baseline rate at \(g_\epsilon\) is of second order. Set \({\cal P}(f)=\langle Q_e(f,f),\psi_f\rangle+a(f)A(f)\). Stationarity of \(g\) tested with \(\psi_\epsilon\) gives
+\begin{align}
+ {\cal P}(g_\epsilon)
+ &=\langle Q_e(g_\epsilon,g_\epsilon)-Q_e(g,g),\psi_\epsilon\rangle \notag\\
+ &\quad+[a(g_\epsilon)-a(g)]\int g\,v\cdot\nabla\psi_\epsilon
+       +a(g_\epsilon)\int(g_\epsilon-g)v\cdot\nabla\psi_\epsilon .
+ \label{eq:base-rate}
+\end{align}
+The \(\psi_\epsilon\) have a common compact support and norm \(\|\psi_\epsilon\|_{C^1}\leq C\epsilon\). The first line of~\eqref{eq:base-rate} is bounded in absolute value by \(C\|\psi_\epsilon\|_\infty\|g_\epsilon-g\|_{L^1_1}\), using the weak collision kernel and product expansion. Also \(|a(g_\epsilon)-a(g)|\leq C\epsilon\) by~\eqref{eq:Jlip}; the last two integrals without their scalar coefficients are \(O(\epsilon)\) and \(O(\epsilon^2)\), respectively. Hence for some fixed \(C_0\),
+\begin{equation}\label{eq:base-bound}
+ |{\cal P}(g_\epsilon)|\leq C_0\epsilon^2 .
+\end{equation}
 
-Let \(\eta\) be a smooth radial probability density supported in
-\(1<|v|<2\), \(\eta_R(v)=R^{-3}\eta(v/R)\), with
-\(M_3=\int |v|^3\eta(v)>0\). Now use mass \(\delta_R=M\epsilon R^{-3}\),
-for a positive constant \(M\) chosen below. Set \[
-f_{\epsilon,R}=k_{\epsilon,R}+\delta_R\eta_R,\qquad
-k_{\epsilon,R}=g_\epsilon+\gamma_0(R)\rho_0+\gamma_1(R)\rho_1 ,
-\] with fixed radial compact probability densities \(\rho_0,\rho_1\) of
-distinct energies, and solve the two linear conditions that
-\(f_{\epsilon,R}-g_\epsilon\) has zero mass and energy. The two
-coefficients are \(O(M\epsilon/R)\). Fix \(M\) and small \(\epsilon>0\)
-and take \(R\) large. These data satisfy \(f_{\epsilon,R}\ge g/2>0\),
-have uniformly bounded ordinary \(L^\infty\) norm, and agree with \(g\)
-outside a compact set for each \(R\) individually. Also \begin{equation}
-\begin{aligned}
-&k_{\epsilon,R}\to g_\epsilon \text{ in }L^1(1+|v|^3),\qquad
- f_{\epsilon,R}\to g_\epsilon \text{ in }L^1(1+|v|^2),\\
-&\limsup_{R\to\infty}\|f_{\epsilon,R}-g\|_{L^1(1+|v|^3)}
-\le \epsilon\|\chi\|_{L^1(1+|v|^3)}+M\epsilon M_3 .
-\end{aligned}
-\tag{S5}\label{eq:p2:S5}
-\end{equation} These statements use the exact mass-energy compensation and the fact
-that \(\int |v|^q\eta_R=R^q\int |u|^q\eta(u)\,du\).
+Now use \(\delta_R=M\epsilon R^{-3}\) in~\eqref{eq:fR}, with a positive fixed \(M\) to be chosen. The compact compensators are \(O(M\epsilon/R)\), so \(k_{\epsilon,R}\to g_\epsilon\) in \(L^1_3\), \(f_{\epsilon,R}\to g_\epsilon\) in \(L^1_2\), and
+\begin{equation}\label{eq:L13}
+ \limsup_{R\to\infty}\|f_{\epsilon,R}-g\|_{L^1_3}
+ \leq \epsilon\|\chi\|_{L^1_3}+M\epsilon M_3 .
+\end{equation}
+The exact cooling increment follows by expanding the two factors in~\eqref{eq:J}:
+\begin{equation}\label{eq:a-inc}
+ a(f_{\epsilon,R})\longrightarrow
+          a(g_\epsilon)+\frac{c_e}{E}M_3 M\epsilon .
+\end{equation}
+The term with both factors \(k_{\epsilon,R}\) converges by~\eqref{eq:Jlip}. The core-shell term after extracting the factor \(2\delta_R R^3\) is
+\[
+ \iint k_{\epsilon,R}(w)\eta(u)|u-w/R|^3\,du\,dw
+ \longrightarrow M_3 .
+\]
+For the component \(g_\epsilon\) this follows by dominated convergence, since \(|u-w/R|^3\leq C(1+|w|^3)\) on the fixed support of \(\eta\) and \(g_\epsilon\) has mass one. The compact corrections vanish by their \(L^1_3\) convergence to zero. The shell-shell term is \(O(\delta_R^2R^3)=o(1)\). Multiplication by \(c_e/(2E)\) gives~\eqref{eq:a-inc}.
 
-Expansion of the two factors in the dissipation integral gives \begin{equation}
-a(f_{\epsilon,R})\longrightarrow a(g_\epsilon)+\frac{c_e}{E}M_3 M\epsilon .
-\tag{S6}\label{eq:p2:S6}
-\end{equation} Indeed, the term with both factors \(k_{\epsilon,R}\) converges by
-(S5) in \(L^1(1+|v|^3)\). Dividing the core-shell cross term before
-multiplication by \(2\delta_R\) by \(R^3\) leaves \[
-\iint k_{\epsilon,R}(w)\eta(u)|u-w/R|^3\,du\,dw\longrightarrow M_3
-\] by dominated convergence for \(g_\epsilon\) and the vanishing compact
-correction; the limiting core mass is one. The shell-shell term is
-\(O(\delta_R^2 R^3)=o(1)\). This gives (S6) with the factor \(c_e/(2E)\)
-in (S1) and the factor two from the cross term.
+The collision pairing converges by~\eqref{eq:coll-limit}, and \(A(f_{\epsilon,R})\to\epsilon\) by~\eqref{eq:score-shell}. Consequently
+\[
+ {\cal P}(f_{\epsilon,R})\longrightarrow
+       {\cal P}(g_\epsilon)+\frac{c_e}{E}M_3 M\epsilon^2 .
+\]
+Choose \(M\) with \(c_e M_3 M/E>C_0+1\), so the limit is at least \(\epsilon^2\). First choose \(\epsilon\) sufficiently small to make the bound in~\eqref{eq:L13} and \(D(g_\epsilon\|g)\) smaller than the prescribed tolerance; then choose finite \(R\) large enough for those tolerances and \({\cal P}(f_{\epsilon,R})>\epsilon^2/2\). Lemma~\ref{lem:entropy-test} proves the second assertion of Theorem~\ref{thm:instant}, and~\eqref{eq:Jlip} proves its final coefficient statement.
 
-The direct collision entropy pairing has a different limit. Write
-\(\psi_{\epsilon,R}=\log(f_{\epsilon,R}/g)\). It tends pointwise to
-\(\psi_\epsilon\), is smooth and compactly supported for each \(R\), and
-satisfies the uniform \(C(1+|v|)\) envelope from the two-sided bounds
-for \(g\) and the comparison \(f_{\epsilon,R}\ge g/2\). For this
-envelope the integrated weak collision test in Part I, (1) is
-bounded by \(C(1+|v|^2+|w|^2)\). Therefore the difference replacing
-\(f_{\epsilon,R}f_{\epsilon,R}\) by \(g_\epsilon g_\epsilon\) inside the
-pairing tends to zero by the weighted \(L^1_2\) convergence and the
-product expansion. With the density factors fixed, the test evaluated at
-any fixed pre- and postcollisional velocities converges pointwise, and
-the same envelope gives dominated convergence in the three integration
-variables. It follows that \begin{equation}
-\langle Q_e(f_{\epsilon,R},f_{\epsilon,R}),\psi_{\epsilon,R}\rangle
-\longrightarrow
-\langle Q_e(g_\epsilon,g_\epsilon),\psi_\epsilon\rangle .
-\tag{S7}\label{eq:p2:S7}
-\end{equation} Also \(A(f_{\epsilon,R})\to A(g_\epsilon)=\epsilon\): the compact
-corrections vanish on the bounded part of \(B\), and
-\(\int \eta_R B=\int\log g\,\nabla\cdot(v\eta_R)=O(1+R)\), so the shell
-contribution vanishes.
+\section{Increasing entropy with constant Gaussian anti-drift}\label{sec:constant}
 
-Combining (S4), (S6), and (S7), \begin{equation}
-\Gamma(f_{\epsilon,R})\ \longrightarrow\
-\Gamma(g_\epsilon)+\frac{c_e}{E}M_3 M\epsilon^2 .
-\tag{S8}\label{eq:p2:S8}
-\end{equation} Choose \(M\) so that \(c_e M_3 M/E>C_0+1\). The limit is at least
-\(\epsilon^2\). In particular, after fixing small \(\epsilon\), some
-finite sufficiently large \(R\) gives
-\(\Gamma(f_{\epsilon,R})>\epsilon^2/2\). First choosing \(\epsilon\)
-arbitrarily small and then taking this \(R\) gives the weighted
-proximity in (S2) from (S5). The entropy proximity follows from
-pointwise log convergence, the linear envelope, and \(L^1_2\)
-convergence, which give \(D(f_{\epsilon,R}\|g)\to D(g_\epsilon\|g)\).
-The latter is \(O(\epsilon^2)\) because the perturbation is supported in
-a fixed compact set with \(g\) bounded away from zero there, and
-\(z\log z-z+1\) vanishes to second order at one.
+The variable coefficient in~\eqref{eq:instant} was essential to the preceding two constructions. We now use a different mechanism for the constant coefficient in~\eqref{eq:constant}. Let \(g\) be a profile satisfying~\eqref{eq:HCS} for the prescribed \(a>0\); write \(E_g=\int |v|^2g(v)\,dv\).
 
-Finally the existence and weak short-time testing in Part I, Section 5, apply to each \(f_{\epsilon,R}\) (smooth with finite moments
-and the eventual HCS tail). The convex support inequality at its compact
-log test gives lower right Dini slope at least
-\(\Gamma(f_{\epsilon,R})\), proving the strict sign in (S2).
+\begin{mainthm}\label{thm:constant-drift}
+For every fixed \(0<e<1\), \(a>0\), there exist \(s_0>0\) and a sequence of smooth strictly positive radial initial densities \(f_R\), with unit mass, zero momentum and second moment \(E_g\), agreeing with \(g\) outside a compact set, such that
+\begin{equation}\label{eq:weak-close}
+ \|f_R-g\|_{L^1(e^{s_0|v|})}+\|f_R-g\|_{H^k}+D(f_R\|g)\longrightarrow0
+ \qquad\text{for every fixed }k\geq0 .
+\end{equation}
+For every sufficiently large member of this sequence the solution of~\eqref{eq:constant} satisfies
+\begin{equation}\label{eq:const-sign}
+ \liminf_{t\downarrow0}
+ \frac{D(f(t)\|g)-D(f_R\|g)}{t}>0 .
+\end{equation}
+In the near-elastic attraction range of~\cite[Proposition~6.4]{MM09}, at the corresponding fixed rescaling or after a fixed dilation to any \(a>0\), these same data converge under the evolution to \(g\).
+\end{mainthm}
 
-The key separation in (S6)--(S7) is convergence in the collision pairing
-versus a controlled nonzero change of the cubic moment. It shows the
-obstruction is local in the natural temperature-dissipation norm, but
-does not determine the sign for all substantially stronger perturbation
-norms or for the older fixed anti-drift formulation. No numerical
-certificate is used.
+\subsection{A shell with controlled logarithmic oscillation}
 
+Write \(\Phi(v)=-\log g(v)=\Phi_0(|v|)\). The bounds~\eqref{eq:HCS} imply \(|\Phi(v)|\leq C(1+|v|)\) and
+\begin{equation}\label{eq:tail-liminf}
+ \beta=\liminf_{r\to\infty}\frac{\Phi_0(r)}{r}\in(0,\infty).
+\end{equation}
+A one-sided derivative bound follows from the stationary equation. Decompose \(Q_e(g,g)=Q_e^+(g,g)-\nu_g g\), with \(Q_e^+\geq0\) and \(\nu_g(v)=\pi\int |v-w|g(w)\,dw\leq C(1+|v|)\). Using \(a\nabla\cdot(vg)=ag(3-r\Phi_0'(r))\), we obtain
+\[
+ a r\Phi_0'(r)=3a+\nu_g(r)-Q_e^+(g,g)(r)/g(r)\leq C(1+r).
+\]
+This identity holds almost everywhere; the bound extends by smoothness and strict positivity of \(g\). In particular \(\Phi_0'(r)\leq C\) for \(r\geq1\).
 
-\part{Failure of the granular one-particle H conjecture with the
-original constant Gaussian
-thermostat}\setcounter{subsection}{0}
+Choose a sequence \(R\to\infty\) with \(\Phi_0(R)/R\to\beta\); throughout this part \(R\) runs along that sequence. On the outward shells \([R,R+1]\),
+\begin{equation}\label{eq:osc}
+ \sup_{[R,R+1]}\Phi_0\leq\Phi_0(R)+C,\qquad
+ \operatorname{osc}_{[R,R+1]}\Phi_0=o(R).
+\end{equation}
+The upper bound is obtained by integrating the one-sided derivative bound. For the lower bound,~\eqref{eq:tail-liminf} gives \(\Phi_0(r)\geq(\beta-o(1))r\) for all \(r\geq R\), and \(\Phi_0(R)=(\beta+o(1))R\). Thus the whole shell has logarithmic cost \(\beta R+o(R)\).
 
-García de Soria, Maynar, Mischler, Mouhot, Rey and Trizac conjectured
-that the one-particle relative entropy with respect to the homogeneous
-cooling profile is nonincreasing in their constant anti-drift
-self-similar Boltzmann model. We construct counterexamples in that exact
-model, for every physical inelastic hard-sphere restitution coefficient
-\(0<e<1\), relative to its smooth radial cooling profile. The initial
-data can have precisely the reference mass, momentum and energy and
-converge to it in a weak exponential weight and in every fixed Sobolev
-norm. In the proven near-elastic attraction range, the reference is the
-actual long-time limit of these same data. The mechanism is a
-\emph{direct collisional} increase: a hot--cold collision can increase
-the sum of the speeds while decreasing the sum of the squares, and the
-reference has a linear logarithmic high-velocity cost. The thermostat
-coefficient is not changed between states.
+\subsection{Preparing the constant-drift perturbation}
 
-\subsection{The original problem and the
-result}\label{p3:the-original-problem-and-the-result}
+Choose a fixed \(\lambda>0\) sufficiently small, as specified below, and set \(m_R=e^{-\lambda R}\), \(S_R=m_R R^2\). Take a fixed nonnegative nonzero smooth function \(h\) supported in \((0,1)\) and define the radial probability density
+\[
+ H_R(v)=\frac{h(|v|-R)}{4\pi\int_0^1 h(s)(R+s)^2\,ds},\qquad
+ p_R=m_R H_R .
+\]
+Let \(b\in C_c^\infty(\RR^3)\) be radial with \(0\leq b\leq1\), \(b=1\) on \(|v|\leq2\), \(b=0\) for \(|v|\geq3\), and put
+\[
+ b_R(v)=e^{-2\lambda R}b(v/R),\qquad P_R=p_R+b_R .
+\]
+The latter addition supplies a small positive floor on a ball containing the relevant outgoing velocities. In particular a change of variables gives
+\begin{equation}\label{eq:Pmom}
+ \|p_R\|_{L^1_2}\asymp S_R,\qquad
+ \|P_R\|_{L^1_1}=o(S_R),\qquad
+ \|b_R\|_{L^1_2}=o(S_R).
+\end{equation}
+Indeed the shell contributes \(m_R(1+O(R^k))\) to the \(k\)-th weighted norm, and the added floor contributes \(O(e^{-2\lambda R}(R^3+R^{3+k}))\). Use two fixed nonnegative smooth compact radial probability bumps with distinct second moments, as in~\eqref{eq:fR}, to choose \(w_R\) so that \(f_R=g+w_R+P_R\) has the mass and energy of \(g\). Explicitly, if their energies are \(E_0<E_1\), the coefficients satisfy
+\[
+ \gamma_1=-\frac{\int |v|^2 P_R-E_0\int P_R}{E_1-E_0},
+ \qquad \gamma_0=-\int P_R-\gamma_1.
+\]
+They are \(O(S_R)\) by~\eqref{eq:Pmom}. Put \(G_R=g+w_R\); then \(G_R\geq g/2\) for all sufficiently large \(R\), by the positive compact minimum of \(g\), and the \(f_R\) are smooth, positive radial probability densities agreeing with \(g\) outside compact sets.
 
-The unforced one-particle equation (30) of
-\href{https://arxiv.org/pdf/1508.06838v1\#page=5}{García de Soria et
-al., \emph{Towards an H-theorem for granular gases}, J. Stat. Mech.
-P11009 (2015)} is \begin{equation}
-           \partial_t f=Q_e(f,f)-a\nabla_v\cdot(vf),\qquad a=B/2>0
- \tag{1}\label{eq:p3:1}
-\end{equation} with \emph{constant} \(a\); the effective thermal scale is defined in
-their (12). We use the physical three-dimensional hard-sphere choice
-\(\gamma=1\) with constant restitution \(e\). Their central conjecture
-in §IV, particularly (42), is that the relative entropy to the steady
-profile in these variables is nonincreasing. Equations (30) and (31) are
-different models: we use the unforced constant Gaussian anti-drift (30),
-not the stochastically driven model (31). Equation (30) also differs
-away from self-similar trajectories from instantaneous-temperature
-normalization, which replaces \(a\) by the current cubic dissipation
-coefficient. Parts I and II give counterexamples for the instantaneous-temperature model.
+For any \(0<s_0<\lambda/2\) sufficiently small also that \(g\in L^1(e^{s_0|v|})\), the shell perturbation has exponentially small weighted mass bounded by \(C e^{(-\lambda+s_0)R}\), while the support of \(b_R\) is in the ball of radius \(3R\), giving bound \(C R^3 e^{(-2\lambda+3s_0)R}\). The compact correction is \(O(S_R)\) there. For integer \(j\geq0\), on the width-one shell the derivatives of \(H_R\) of order \(j\) are \(O_j(R^{-2})\), since the normalization is comparable to \(R^2\) and derivatives of \(|v|\) are bounded there. Its volume is \(O(R^2)\), so \(\|\partial^j p_R\|_2\leq C_j m_R/R\). Also \(\|\partial^j b_R\|_2=O_j(e^{-2\lambda R}R^{3/2-j})\). The compact correction tends to zero in every Sobolev norm. This proves the two norm convergences in~\eqref{eq:weak-close}, first for integer \(k\) and then any fixed real \(k\geq0\) by comparison to a larger integer norm.
 
-Let \(g\) be a smooth radial positive stationary profile of mass one and
-zero mean for (1), with \begin{equation}
-         C_1^{-1}e^{-C_2|v|}\ \le\ g(v)\ \le\ C_3e^{-C_4|v|}
-             \qquad(v\in\mathbb R^3)
- \tag{2}\label{eq:p3:2}
-\end{equation} for positive constants. Existence of such a profile at \(a=1\) for
-every \(0<e<1\) is
-\href{https://arxiv.org/pdf/math/0607536\#page=8}{Mischler--Mouhot,
-\emph{Cooling process for inelastic Boltzmann equations for hard spheres
-II}, Theorem 1.1}. A fixed spatial dilation in velocity gives it for any
-\(a>0\), by hard-sphere degree-one scaling: if \(g_1\) is the unit-drift
-profile, \(g_a(v)=a^{-3}g_1(v/a)\) gives
-\(Q_e(g_a,g_a)=a\nabla\cdot(vg_a)\). Let \(D(f\Vert g)=\int f\log(f/g)\)
-for mass-one \(f\).
+Write the compactly supported log tests
+\begin{equation}\label{eq:dR}
+ \psi_R=\log(f_R/g),\qquad
+ \psi_R^0=\log(G_R/g),\qquad
+ d_R=\psi_R-\psi_R^0=\log(1+P_R/G_R)\geq0 .
+\end{equation}
+On the fixed support of \(w_R\) the reference has a positive minimum and smooth logarithm, so \(\|\psi_R^0\|_{C^1}=O(S_R)\) and \(\psi_R\geq-C S_R\). Uniform boundedness of \(f_R,G_R\) and~\eqref{eq:HCS} give
+\begin{equation}\label{eq:psienv}
+ |\psi_R(v)|+|d_R(v)|\leq C(1+|v|),\qquad
+ d_R(v)\to0 \quad\hbox{pointwise}.
+\end{equation}
+By dominated convergence against \(g\), \(\int g\psi_R\to0\); \(\big|\int(f_R-g)\psi_R\big|\leq C\|w_R+P_R\|_{L^1_1}\to0\). This proves the last convergence in~\eqref{eq:weak-close}.
 
-\begin{mainthm}\label{thm:constant-drift} For each fixed \(e\in(0,1)\) and \(a>0\) there is an
-\(s_0>0\) and a sequence of smooth, strictly positive, radial mass-one
-initial densities \(f_R\) having energy \(\int |v|^2g(v)\,dv\) and
-agreeing with \(g\) outside a compact set, such that \begin{equation}
- \|f_R-g\|_{L^1(e^{s_0|v|})}+\|f_R-g\|_{H^k}+D(f_R\Vert g)\longrightarrow0
-                     \quad\text{for every fixed }k\ge0.
- \tag{3}\label{eq:p3:3}
-\end{equation} For every sufficiently large member of this sequence, the actual
-solution of (1) has \begin{equation}
-        \liminf_{t\downarrow0}
-        \frac{D(f(t)\Vert g)-D(f_R\Vert g)}{t}>0 .
- \tag{4}\label{eq:p3:4}
-\end{equation} \end{mainthm}
+\subsection{Hot--cold collisions give the leading positive term}
 
-For the near-elastic range in Proposition 6.4 of
-\href{https://arxiv.org/pdf/math/0701449\#page=58}{Mischler--Mouhot,
-\emph{Stability, convergence to self-similarity and elastic limit},
-Commun. Math. Phys. 288 (2009), 431--502}, \(g\) can be taken as their
-unique attracting profile; the solutions just constructed converge to
-it. Outside that known attraction range, the assertion is (4) relative
-to the displayed stationary cooling profile, not a new global
-convergence or uniqueness theorem.
+In the angular integral~\eqref{eq:weak} use the probability measure \(d\omega_{\hat u}(n)=(\hat u\cdot n)_+\,dn/\pi\). Then
+\[
+ \langle Q_e(f,f),\psi\rangle
+ =\frac{\pi}{2}\iint f(v)f(w)|u|\int\Delta\psi\,d\omega_{\hat u}(n)\,dv\,dw ,
+ \quad
+ \Delta\psi=\psi(v')+\psi(w')-\psi(v)-\psi(w).
+\]
+Under this angular probability the variable \(t=\hat u\cdot n\in[0,1]\) has density \(2t\). For a collision starting at \((u,0)\), the outgoing speeds divided by \(|u|\) are
+\[
+ s_1(t)=\sqrt{1-q(2-q)t^2},\qquad s_2(t)=qt .
+\]
+They obey \(s_1(t)+s_2(t)>1\) for \(0<t<1\), since
+\(1-q(2-q)t^2-(1-qt)^2=2qt(1-t)>0\) and \(1-qt\geq0\). It follows that
+\begin{equation}\label{eq:Ae}
+ A_e=\int (s_1+s_2-1)\,d\omega_{\hat u}
+     =\int_0^1 2t(s_1(t)+s_2(t)-1)\,dt>0 .
+\end{equation}
+This increase in the sum of speeds is compatible with the decrease of the sum of squares. Fix \(0<\lambda<\beta A_e/16\).
 
-\subsection{The logarithmic cost of the steady
-tail}\label{p3:the-logarithmic-cost-of-the-steady-tail}
+Fix \(W<\infty\). For \(R\leq|v|\leq R+1\) and \(|w|\leq W\), nonincrease of the sum of squares bounds both outgoing speeds by \(2R\) once \(R\) is sufficiently large. Since \(f_R\geq b_R=e^{-2\lambda R}\) there, we have
+\begin{equation}\label{eq:out-log}
+ \psi_R(v')+\psi_R(w')\geq \Phi_0(|v'|)+\Phi_0(|w'|)-4\lambda R .
+\end{equation}
+For every fixed \(\varepsilon>0\), the tail liminf gives \(\Phi_0(r)\geq(\beta-\varepsilon)r-C_\varepsilon\) for all \(r\geq0\), including small outgoing speeds. The pair \((v,w)\) is the translate by \(w\) of \((u,0)\), so the actual outgoing speeds differ from \(|u|s_1,|u|s_2\) by at most \(W\) each. Moreover \(|u|=R+O_W(1)\), and by~\eqref{eq:osc} and boundedness of \(f_R\), \(\psi_R(v)\leq(\beta+o(1))R\); by~\eqref{eq:psienv} the other incoming log is \(O_W(1)\). Combining the estimates,
+\[
+ \liminf_{R\to\infty}
+ \inf_{\substack{R\leq|v|\leq R+1\\ |w|\leq W}}
+ \frac1R\int\Delta\psi_R\,d\omega_{\hat u}
+ \ \geq\ (\beta-\varepsilon)(1+A_e)-\beta-4\lambda .
+\]
+This uses the independence of \(A_e\) from \(\hat u\). By our choice of \(\lambda\) and then a sufficiently small \(\varepsilon>0\), the right side is strictly greater than \(\beta A_e/2\). Therefore, for all large \(R\) at this \(W\),
+\begin{equation}\label{eq:positive-pair}
+ \frac1R\int\Delta\psi_R\,d\omega_{\hat u}
+ \geq \tfrac12\beta A_e
+ \qquad(R\leq |v|\leq R+1,\ |w|\leq W).
+\end{equation}
+All lower bounds are uniform within the stated regions.
 
-Write \(\chi(v)=-\log g(v)=\chi_0(|v|)\). By (2),
-\(|\chi_0(r)|\le C(1+r)\) and \begin{equation}
-              \Gamma=\liminf_{r\to\infty}\frac{\chi_0(r)}r
-                         \quad\text{satisfies }0<\Gamma<\infty .
- \tag{5}\label{eq:p3:5}
-\end{equation} We do \emph{not} assume or need a sharp radial tail equivalent. To
-find a usable shell, we also need a one-sided derivative bound. Write
-\(Q_e(g,g)=Q_e^+(g,g)-\nu_g g\), where \(Q_e^+\ge0\) and
-\(\nu_g(v)\le C(1+|v|)\) by unit mass and finite first moment. The
-radial stationary equation gives \[
-    a r\chi_0'(r)=3a+\nu_g(r)-Q_e^+(g,g)(r)/g(r)\le C(1+r).
-\] Thus \(\chi_0'(r)\le C\) for \(r\ge1\). This equation may be read
-first a.e.; its one-sided consequence extends by the smooth positive
-\(g\). Choose \(R\to\infty\) along any sequence with
-\(\chi_0(R)/R\to\Gamma\). On each outward shell \([R,R+1]\) we have both
-\begin{equation}
- \sup_{R\le r\le R+1}\chi_0(r)\le \chi_0(R)+C,\qquad
- \operatorname{osc}_{[R,R+1]}\chi_0=o(R).
- \tag{6}\label{eq:p3:6}
-\end{equation} For the lower side of the oscillation bound, (5) supplies
-\(\chi_0(r)\ge(\Gamma-o(1))r\) for all \(r\ge R\), while
-\(\chi_0(R)=(\Gamma+o(1))R\). Thus even an unknown negative derivative
-cannot create a leading adverse drift signal across this shell.
+For arbitrary \(v,w\), the log envelope and the energy inequality give
+\begin{equation}\label{eq:cross-envelope}
+ |u|\int|\Delta\psi_R|\,d\omega_{\hat u}\leq C(1+|v|+|w|)^2
+\end{equation}
+uniformly in \(R\). The cross term between \(p_R\) and \(G_R\) is twice the polarized pairing, so the prefactor is \(\pi\). Restricted to \(|w|\leq W\), inequality~\eqref{eq:positive-pair} and \(|u|/R\to1\) give a lower bound of order \(S_R\) with positive coefficient proportional to the \(G_R\) mass there. For \(W\) above the support of the compact correction we have \(G_R=g\) on the complement; by~\eqref{eq:cross-envelope} the absolute value of the cross term on \(|w|>W\) is at most
+\[
+ C S_R\int_{|w|>W}(1+|w|)^2g(w)\,dw .
+\]
+Choose \(W\) large enough to make this coefficient smaller than half a fixed positive lower bound for the contribution inside \(|w|\leq W\), then let \(R\) be large. The positive lower bound can be chosen independently of such \(W\) because \(\int_{|w|\leq W}G_R(w)\,dw\to\int_{|w|\leq W}g(w)\,dw\), which exceeds \(1/2\) for large \(W\). The cross term thus exceeds \(c_{g,e}S_R\).
 
-\subsection{Preparing the data}\label{p3:preparing-the-data}
+The shell self-interaction is \(O(m_R^2R^2)=o(S_R)\) by~\eqref{eq:cross-envelope}. All terms involving \(b_R\) are bounded using its \(L^1_2\) norm and the bounded second moments of the other factors, hence are \(o(S_R)\) by~\eqref{eq:Pmom}. Consequently
+\begin{equation}\label{eq:direct-pos}
+ \langle Q_e(f_R,f_R)-Q_e(G_R,G_R),\psi_R\rangle
+          \geq c'_{g,e} S_R
+\end{equation}
+for all sufficiently large elements of the sequence. The added floor \(b_R\) is what permits the logarithmic lower bound at both outgoing velocities.
 
-Choose a small fixed \(\lambda>0\), specified in §4, and let
-\(m_R=e^{-\lambda R}\), \(\eta_R=m_R R^2\). A smooth radial probability
-bump \(H_R\) is supported in \(R<|v|<R+1\). More precisely take a fixed
-nonnegative smooth function of \(|v|-R\), compactly supported in
-\((0,1)\) and not zero, and divide it by its three-dimensional integral.
-Its normalization is comparable to \(R^2\). Set \[
-   p_R=m_R H_R,\qquad B_R=e^{-2\lambda R}\,b(v/R),\qquad P_R=p_R+B_R ,
-\] where \(b\in C_c^\infty(\mathbb R^3)\) is radial, \(0\le b\le1\),
-identically 1 on \(|v|\le2\), zero for \(|v|\ge3\). The auxiliary
-\(B_R\) only supplies a polynomial-in-\(R\) volume of small positive
-density at possible outgoing velocities; its second moment is
-\(o(\eta_R)\). In particular \begin{equation}
- \|p_R\|_{L^1(1+|v|^2)}\asymp \eta_R,\qquad
- \|P_R\|_{L^1(1+|v|)}=o(\eta_R),\qquad
- \|B_R\|_{L^1(1+|v|^2)}=o(\eta_R).
- \tag{7}\label{eq:p3:7}
-\end{equation} Fix two radial smooth compact probability bumps with different second
-moments. Take the unique real linear combination \(w_R\) of these bumps
-so that \(f_R=g+w_R+P_R\) has the mass and energy of \(g\); the
-coefficients are \(O(\eta_R)\) by invertibility of the two-by-two moment
-matrix. Radial symmetry gives zero momentum. Write \(G_R=g+w_R\). For
-sufficiently large \(R\), \(G_R\ge g/2\) everywhere by positivity of
-\(g\) on the fixed support. Thus \(f_R>0\) and both \(G_R-g\) and
-\(f_R-g\) are smooth and compactly supported. The second moment
-correction affects neither the positivity nor the exact exponential
-tails of \(g\) outside the modifications.
+\subsection{The constant drift and the other collision terms}
 
-For any \(s_0<\lambda/2\) small enough also that
-\(g\in L^1(e^{s_0|v|})\), the tail perturbations converge to zero in
-this norm: the exponents are at most \((-\lambda+s_0)R+O(1)\) for the
-shell and \((-2\lambda+3s_0)R\) for the filler, in addition to
-polynomial volume factors. They also tend to zero in every fixed Sobolev
-norm, since the shell derivatives are polynomially bounded and the two
-amplitudes are exponentially small. The compact correction tends to zero
-in all these norms by its \(O(\eta_R)\) coefficients.
+For a smooth density \(F\) whose log ratio to \(g\) is compactly supported, define the initial weak pairing
+\[
+ {\cal R}(F)=\langle Q_e(F,F),\log(F/g)\rangle
+              +a\int F v\cdot\nabla\log(F/g)\,dv .
+\]
+The drift pairings for \(f_R\) and \(G_R\) differ by
+\begin{equation}\label{eq:drift-small}
+ a\int P_R(v)(B_g(v)-3)\,dv .
+\end{equation}
+This follows from \(Fv\cdot\nabla\log(F/g)=v\cdot\nabla F+F B_g\), subtracting at the two densities and integrating the compactly supported difference \(P_R\) by parts. Thus no absolute pointwise derivative bound on \(\Phi\) is needed. Since \(B_g=v\cdot\nabla\Phi\), integrate the shell term by parts after subtracting a constant:
+\[
+ \left|\int p_R B_g\right|
+ =\left|\int\nabla\cdot(vp_R)(\Phi(v)-\Phi_0(R))\,dv\right|
+ \leq C m_R R\,\operatorname{osc}_{[R,R+1]}\Phi_0=o(S_R).
+\]
+Here \(\|\nabla\cdot(vp_R)\|_1\leq C m_R R\) from the explicit width-one shell. Similarly, \(\|\nabla\cdot(vb_R)\|_1\leq C e^{-2\lambda R}R^3\) and \(|\Phi|\leq C(1+R)\) on its support, so the floor term is \(o(S_R)\). The term \(-3\int P_R\) is \(o(S_R)\) by~\eqref{eq:Pmom}. Equation~\eqref{eq:drift-small} is therefore \(o(S_R)\) in absolute value.
 
-Let \begin{equation}
- \psi_R=\log(f_R/g),\qquad \psi_R^0=\log(G_R/g),\qquad
- d_R=\psi_R-\psi_R^0=\log(1+P_R/G_R)\ge0 .
- \tag{8}\label{eq:p3:8}
-\end{equation} These functions are smooth and compactly supported for each fixed
-\(R\). We have \begin{equation}
-  \|\psi_R^0\|_{C^1}=O(\eta_R),\qquad
-  \psi_R\ge-C\eta_R,\qquad
-  |\psi_R(v)|+|d_R(v)|\le C(1+|v|),\qquad
-  d_R(v)\to0\quad\text{pointwise}.
- \tag{9}\label{eq:p3:9}
-\end{equation} The uniform upper bounds use (2) and the uniform upper bounds on
-\(f_R,G_R\). On the fixed support of \(w_R\), \(g\) has a positive lower
-bound and a smooth logarithm. As a consequence \(D(f_R\Vert g)\to0\):
-integrate \(\psi_R\) against \(g\) by dominated convergence, and use
-(7), (9) for the tail and the compact correction. This completes (3).
-
-\subsection{An increase comes directly from binary
-collisions}\label{p3:an-increase-comes-directly-from-binary-collisions}
-
-For clarity use the impact-direction expression for the
-three-dimensional hard-sphere weak form. Write \(u=v-w,\ q=(1+e)/2\),
-let \(n\) be a unit impact vector, and put \[
-      v'=v-q(u\cdot n)n,\qquad w'=w+q(u\cdot n)n .
-\] The angular probability \(\omega_{\hat u}(dn)\) has density
-proportional to \((\hat u\cdot n)_+\) with respect to sphere area. A
-positive constant \(c_{\rm hs}\) includes the angular normalizer and the
-conventional collision time scale. Defining
-\(\Delta\psi=\psi(v')+\psi(w')-\psi(v)-\psi(w)\), the weak quadratic
-form is
-\(c_{\rm hs}\,\iint f(v)f(w)|u|\int\Delta\psi\,d\omega_{\hat u}/2\),
-with the diagonal harmless. This is the same physical kernel as the
-constant angular kernel in the corresponding
-postcollisional-relative-direction parametrization in dimension three.
-The cross term between two distinct densities has the factor two from
-symmetry, so no \(1/2\) remains in that term.
-
-For a fast \(v\) and a bounded \(w\), write \(t=\hat u\cdot n\in[0,1]\)
-on the impact hemisphere. Then the corresponding postcollisional speeds
-for the pair \((u,0)\), divided by \(|u|\), are \[
-      s_1(t)=\sqrt{1-q(2-q)t^2},\qquad s_2(t)=qt .
-\] They satisfy \(s_1+s_2>1\) at \(0<t<1\), since
-\(1-q(2-q)t^2-(1-qt)^2=2qt(1-t)>0\). Thus \begin{equation}
-     A_e=\int (s_1(t)+s_2(t)-1)\,d\omega_{\hat u}(n)>0
- \tag{10}\label{eq:p3:10}
-\end{equation} independently of \(\hat u\). Choose \(0<\lambda<\Gamma A_e/16\) in
-§3, further decreasing it if needed for (3). The geometric fact (10)
-concerns the \emph{sum} of speeds, not the energy: the inelastic
-collision is still energy-dissipating.
-
-Fix a bound \(W<\infty\) for the background velocity. For
-\(R\le|v|\le R+1\) and \(|w|\le W\), both \(|v'|\) and \(|w'|\) are at
-most \(2R\) for sufficiently large \(R\), by nonincrease of the sum of
-squares. Thus \(B_R(v'),B_R(w')=e^{-2\lambda R}\), and \begin{equation}
-      \psi_R(v')+\psi_R(w')\ge \chi_0(|v'|)+\chi_0(|w'|)-4\lambda R.
- \tag{11}\label{eq:p3:11}
-\end{equation} For each fixed \(\varepsilon>0\), by (5) we have
-\(\chi_0(r)\ge(\Gamma-\varepsilon)r-C_\varepsilon\) for every \(r\ge0\),
-so this works also when one outgoing speed is small. The actual speeds
-differ from \(|u|s_1,|u|s_2\) by at most \(|w|\) each: the pair starting
-at \((v,w)\) is the translated pair starting at \((u,0)\). Also
-\(|u|/R\to1\) uniformly in this bounded-\(w\) comparison. By (6) and the
-boundedness of \(f_R\), the incoming \(\psi_R(v)\) is at most
-\((\Gamma+o(1))R\); the incoming \(\psi_R(w)\) is \(O_W(1)\). These
-estimates and (10)--(11) show, first choosing \(\varepsilon\) small,
-then taking \(R\) large for this \(W\), that \begin{equation}
-       \frac1R\int\Delta\psi_R\,d\omega_{\hat u}(n)
-                       \ge \tfrac12 \Gamma A_e>0
-              \quad(R\le |v|\le R+1,\ |w|\le W).
- \tag{12}\label{eq:p3:12}
-\end{equation} A smaller fixed positive constant would suffice.
-
-For any \(v,w\), (9) and the energy inequality give \begin{equation}
-   |u|\int|\Delta\psi_R|\,d\omega_{\hat u}\ \le C(1+|v|+|w|)^2
- \tag{13}\label{eq:p3:13}
-\end{equation} with \(C\) independent of \(R\). Hence the part of the cross integral
-between \(p_R\) and \(G_R\) on \(|w|>W\), in absolute value, is at most
-\(C\eta_R\int_{|w|>W} (1+|w|)^2g(w)\,dw\) for \(W\) above the compact
-correction, by (13). Choose \(W\) sufficiently large to make this
-smaller than half the positive coefficient from (12) and \(|u|/R\to1\)
-(the background mass inside \(W\) tends to that of \(g\)). With that
-\(W\) fixed take \(R\) large. Thus this cross term is bounded below by
-\(c_{g,e}\eta_R\). The tail self-interaction \(p_R\) with itself has
-absolute contribution \(O(m_R^2R^2)=o(\eta_R)\); all interactions
-involving \(B_R\) are \(o(\eta_R)\) by (7), (13) and the uniform bound
-on the total second moment. We have proved the direct positivity \begin{equation}
-           \langle Q_e(f_R,f_R)-Q_e(G_R,G_R),\psi_R\rangle
-                              \ge c_{g,e}'\eta_R
- \tag{14}\label{eq:p3:14}
-\end{equation} for large \(R\) along the chosen sequence. Unlike the earlier
-instantaneous-drift construction, the hot--cold collision contribution
-here has the leading sign; the added filler prevents losing \(-\log g\)
-at the two outgoing velocities through the logarithm of the trial
-density.
-
-\subsection{The fixed drift and all remaining terms are
-smaller}\label{p3:the-fixed-drift-and-all-remaining-terms-are-smaller}
-
-For a smooth density \(F\) with compactly supported log ratio to \(g\),
-write \[
-       {\cal P}(F)=
-       \langle Q_e(F,F)-a\nabla\cdot(vF),\log(F/g)\rangle .
-\] We use this as a weak pairing at the initial datum; no entropy chain
-rule for solutions is assumed. Let \(B_g(v)=v\cdot\nabla\chi(v)\). The
-drift pairings for \(f_R\) and \(G_R\) differ by exactly \begin{equation}
-       a\int P_R(v)(B_g(v)-3)\,dv .
- \tag{15}\label{eq:p3:15}
-\end{equation} Indeed in \(Fv\cdot\nabla\log(F/g)\) the term from
-\(Fv\cdot\nabla\log F\) is \(v\cdot\nabla F\), and its \emph{difference}
-here integrates to \(-3\int P_R\), by compact support of
-\(P_R=f_R-G_R\); the other term is \(FB_g\). Thus (15) does not require
-assuming an absolute bound on the radial log derivative of \(g\).
-Integrate it by parts on the hot shell after subtracting the constant
-\(\chi_0(R)\): \[
- \left|\int p_R B_g\right|=
- \left|\int\nabla\cdot(vp_R)(\chi(v)-\chi_0(R))\,dv\right|
-      \le C m_R R\,\operatorname{osc}_{[R,R+1]}\chi_0
-      =o(\eta_R).
-\] Here \(\|\nabla\cdot(vp_R)\|_1\le C m_R R\) by the explicit width-one
-bump. Similarly \(\|\nabla\cdot(vB_R)\|_1\le C e^{-2\lambda R}R^3\), and
-\(|\chi|\le C(1+R)\) on its support, so the filler's contribution to
-(15) is \(o(\eta_R)\). The term \(-3\int P_R\) is also smaller. This
-proves (15) is \(o(\eta_R)\) in absolute value, not just in sign.
-
-By stationarity of \(g\), bilinearity of \(Q_e\), and
-\(\|\psi_R^0\|_{C^1}=O(\eta_R)\), the background pairing
-\({\cal P}(G_R)\) is \(O(\eta_R^2)\). The remaining collision test
-changes are \[
+By stationarity of \(g\), the compact support and \(C^1\) bound on \(\psi_R^0\) yield \({\cal R}(G_R)=O(S_R^2)\): subtract the stationary equation tested against \(\psi_R^0\), and use the bilinear collision pairing bound \(C\|\psi_R^0\|_\infty \|w_R\|_{L^1_1}\) and the analogous drift estimate. The remaining difference in collision tests is
+\[
  \langle Q_e(G_R,G_R),d_R\rangle
-     = \langle Q_e(G_R,G_R)-Q_e(g,g),d_R\rangle
+  = \langle Q_e(G_R,G_R)-Q_e(g,g),d_R\rangle
        +\langle Q_e(g,g),d_R\rangle.
-\] The first term is \(o(\eta_R)\) by (9), dominated convergence for
-each bilinear pairing with the fixed compact bump basis and \(g\), and
-the \(O(\eta_R)\) coefficients of \(w_R\). For the second term one needs
-a one-sided bound, not a fictitious uniform bound on the gain relative
-to \(g\). Because \(d_R\ge0\), \(Q_e^+\ge0\), \(\nu_g\le C(1+|v|)\), and
-\(g\,d_R\le gP_R/G_R\le2P_R\), we have \begin{equation}
-       \langle Q_e(g,g),d_R\rangle
-                 \ge -C\|P_R\|_{L^1(1+|v|)}=o(\eta_R)
-                    \quad\hbox{as a lower bound}.
- \tag{16}\label{eq:p3:16}
-\end{equation} Equations (14)--(16) give \({\cal P}(f_R)\ge c''_{g,e}\eta_R>0\) for
-all sufficiently large \(R\) in the sequence. In particular no varying
-normalization term is used to obtain the positive sign.
+\]
+The first term is \(o(S_R)\): \(w_R\) is a combination of fixed compact bumps with coefficients \(O(S_R)\), and each polarized pairing of a fixed bump and \(g\) against \(d_R\) tends to zero by~\eqref{eq:psienv}, the bound~\eqref{eq:cross-envelope} for the corresponding log differences, and dominated convergence. The bump-bump pairings have bounded integrands and coefficients \(O(S_R^2)\).
 
-\subsection{Actual solutions and the asymptotic
-reference}\label{p3:actual-solutions-and-the-asymptotic-reference}
+For the second term, \(d_R\geq0\) allows use of gain positivity and the loss bound. From~\eqref{eq:dR}, \(g\,d_R\leq g P_R/G_R\leq 2P_R\). Hence
+\[
+ \langle Q_e(g,g),d_R\rangle
+ \geq -\int \nu_g g\,d_R
+ \geq-C\|P_R\|_{L^1_1}=-o(S_R).
+\]
+The resulting decomposition of the full pairing,
+\begin{align*}
+ {\cal R}(f_R)
+ &= {\cal R}(G_R)
+   +\langle Q_e(f_R,f_R)-Q_e(G_R,G_R),\psi_R\rangle\\
+ &\quad+\langle Q_e(G_R,G_R),d_R\rangle
+   +a\int P_R(B_g-3)\,dv ,
+\end{align*}
+and~\eqref{eq:direct-pos} give \({\cal R}(f_R)\geq c''_{g,e}S_R>0\) for all sufficiently large members. Lemma~\ref{lem:entropy-test}, now for the fixed coefficient \(a\), gives~\eqref{eq:const-sign}.
 
-For each fixed \(R\), apply the usual homogeneous inelastic hard-sphere
-Cauchy theory
-\href{https://arxiv.org/pdf/math/0607535\#page=10}{Mischler--Mouhot--Rodríguez
-Ricard, \emph{Cooling process \ldots{} I}, Theorem 1.2} for finite third
-moment, zero momentum, and fixed restitution. Its physical solution
-\(F(\tau,v)\) is continuous in \(L^1_2\) for finite times. The change
-\(f(t,v)=e^{-3at}F((e^{at}-1)/a,e^{-at}v)\) gives the solution to
-precisely (1) by degree-one collision scaling, with the same continuity
-at zero. The weak pairing against each fixed \(\psi_R\) is continuously
-differentiable at the initial time: the collision pairing is continuous
-by (13) or the smaller bound for a bounded test and \(L^1_2\)
-continuity, and the drift test is bounded and has fixed compact support.
-Relative entropy is finite on a small time interval: e.g.~the
-\(L^p,\ p>1\), control in
-\href{https://arxiv.org/pdf/math/0607536}{Mischler--Mouhot II, Theorem
-1.3(i)} for the fixed-drift rescaled solutions (change fixed scales for
-other \(a\)), together with the second moment and (2), suffices.
-Alternatively keep the following lower inequality with extended real
-entropy; it needs no global entropy chain rule.
+\subsection{Attraction to the same reference}\label{sec:attraction}
 
-For the convex function \(z\log z-z+1\), the supporting line at
-\(z=f_R(v)/g(v)>0\) gives \[
- D(f(t)\Vert g)-D(f_R\Vert g)
-                   \ge \int \psi_R(v)\,[f(t,v)-f_R(v)]\,dv.
-\] The quotient of the right-hand side by \(t\downarrow0\) tends to the
-positive \({\cal P}(f_R)\) just proved. This gives (4) for the actual
-Boltzmann solution.
+Consider first \(a=\tau_e=1-e\) at mass one, in the normalization~\cite[Eq.~(1.29)]{MM09}. For each \(e\) in the local stability interval of~\cite[Proposition~6.4]{MM09} within the uniqueness range of Theorem~1.1(i), the constructed radial \(g\) is their stationary profile. Proposition~2.1 of that work places it in \(H^k\) for every integer \(k\), with an exponential moment; the latter also follows from~\eqref{eq:HCS}. Their weight has the form \(m(v)=e^{-a_1|v|^s}\) with \(a_1>0\) and \(0<s<1\). Given their finite required orders \(k_1,q_1\), the ordinary exponential weight \(e^{s_0|v|}\) controls \(m^{-q_1}\), since \(q_1 a_1 |v|^s-s_0|v|\) is bounded above. Accordingly~\eqref{eq:weak-close} gives a uniform bound on the initial \(H^{k_1}\cap L^1(m^{-q_1})\) norm and an arbitrarily small perturbation in \(L^1(m^{-1})\). The mass and momentum conditions hold exactly. Choosing a fixed \(M_0\) above this norm bound, their smallness threshold applies for all sufficiently large \(R\). The two exponential decay estimates in~\cite[Eqs.~(6.6)--(6.7)]{MM09}, whose exponent \(\mu_e\) is strictly negative in that range, give convergence to \(g\) in \(L^1(m^{-1})\).
 
-Finally to identify the long-time reference where attraction is known,
-take \(a=\tau_e=1-e\) at mass one, as in
-\href{https://arxiv.org/pdf/math/0701449\#page=58}{Mischler--Mouhot
-2009, (1.29), Theorem 1.1(i), and Proposition 6.4}, or transfer by a
-fixed dilation to another \(a>0\). For \(e\) in the interval of
-Proposition 6.4, the mass-one zero-mean stationary state is unique, so
-by Theorem 1.1(i) it is the constructed radial \(g\). That proposition
-asks for bounded \(H^{k_1}\cap L^1(m^{-q_1})\) and small \(L^1(m^{-1})\)
-perturbation from \(g\), for a weight \(m=\exp(-a_1 |v|^s)\), \(0<s<1\),
-with the same mass and momentum. These are satisfied for all
-sufficiently large \(R\) by (3), including every fixed power of the
-subexponential weight. Its strict spectral decay in this range proves
-convergence to \(g\). Even with that asymptotic reference and even at
-the same initial temperature, the one-particle entropy first increases.
+For a different fixed \(a>0\), set \(L=a/\tau_e\). If \(f_\star(t,v)\) solves the equation at \(\tau_e\), the rescaled density \(f_a(t,v)=L^{-3} f_\star(Lt,v/L)\) solves it at \(a\), since the hard-sphere collision operator is homogeneous of degree one. The corresponding reference is \(g_a(v)=L^{-3}g_\star(v/L)\), and the relative entropy is invariant under this common velocity dilation. The moment constraints, positivity, compact perturbation, weighted-norm proximity and positive initial slope are preserved (the lower slope is multiplied by \(L\)). In particular, applying the inverse dilation to the witnesses constructed at \(a\) gives initial data near the unique profile at \(\tau_e\) in the same required spaces, so the stability conclusion also holds for those witnesses. This finishes Theorem~\ref{thm:constant-drift}.
 
-\subsection{Precedence and limits}\label{p3:precedence-and-limits}
+\section{Discussion}
 
-The target is García de Soria et al.~(2015), §III Eq. (30) and §IV Eq.
-(42), in its constant anti-drift, physical hard-sphere, one-particle
-setting. Their perturbative quasi-elastic discussion following
-(43)--(44) explicitly does not settle functional-space regularity or
-uniformity; our localized perturbations are small in (3) but need not be
-small in a strong pointwise \emph{relative} topology. We do not claim to
-negate the linear finite-\(N\) Markov entropy decrease proved there, the
-distinct diffusively driven equation (31), or the different Lyapunov
-functional constructed by Mischler--Mouhot (2009), Proposition 6.9.
-\href{https://doi.org/10.3390/e22111308}{Megías--Santos,
-\emph{Kullback--Leibler Divergence of a Freely Cooling Granular Gas},
-Entropy 22 (2020), 1308, Eq. (8)} normalize by the instantaneous
-temperature; Parts I and II disprove the monotonicity in that formulation by changing the variable cooling coefficient with a fast tail. The
-present constant-coefficient counterexample uses (10)--(14) with no
-change in thermostat. The existence, exponential tail bounds and
-near-elastic stability of \(g\) are all old, assumed only in the exact
-scopes cited above; an exact value or a limit for its logarithmic slope
-is not required. There is no claim about elastic collisions, experiment,
-general dimension without the stated hard-sphere model, or every other
-entropy functional.
+In the original constant anti-drift model of~\cite{GdS}, the reference can thus be the actual asymptotic limit even though relative entropy increases initially. In the instantaneous-temperature model of~\cite{MS}, an arbitrarily small population can change the dissipation moment without a comparable change of the collision entropy test. The counterexamples local in \(L^1_3\) use a controlled change of that moment rather than a divergent one. These two results concern distinct nonlinear evolutions and establish failure of the universal monotonicity in their respective one-particle settings. The perturbative quasi-elastic discussion in~\cite[Eqs.~(43)--(44)]{GdS} leaves functional-space uniformity open; small perturbations in a pointwise relative topology are a separate question from the absolute weighted-norm proximity proved here.
+
+\paragraph{AI acknowledgment.} GPT-6.3 Astra assisted the research.
+
+\begin{thebibliography}{9}
+\bibitem{GdS}
+M.~I.~García de Soria, P.~Maynar, S.~Mischler, C.~Mouhot, T.~Rey and E.~Trizac,
+\emph{Towards an H-theorem for granular gases}, J. Stat. Mech. (2015), P11009.
+\href{https://doi.org/10.1088/1742-5468/2015/11/P11009}{DOI}; \href{https://arxiv.org/abs/1508.06838v1}{arXiv:1508.06838v1}.
+\bibitem{MS}
+A.~Megías and A.~Santos, \emph{Kullback--Leibler divergence of a freely cooling granular gas}, Entropy \textbf{22} (2020), 1308.
+\href{https://doi.org/10.3390/e22111308}{DOI}.
+\bibitem{MS2}
+A.~Megías and A.~Santos, \emph{Relative entropy of freely cooling granular gases. A molecular dynamics study}, EPJ Web Conf. \textbf{249} (2021), 04006.
+\href{https://arxiv.org/abs/2011.12792}{arXiv:2011.12792}.
+\bibitem{MMR}
+S.~Mischler, C.~Mouhot and M.~Rodríguez Ricard,
+\emph{Cooling process for inelastic Boltzmann equations for hard spheres, Part I: The Cauchy problem}, J. Stat. Phys. \textbf{124} (2006), 655--702.
+\href{https://doi.org/10.1007/s10955-006-9096-9}{DOI}; \href{https://arxiv.org/abs/math/0607535}{arXiv:math/0607535}.
+\bibitem{MMII}
+S.~Mischler and C.~Mouhot, \emph{Cooling process for inelastic Boltzmann equations for hard spheres, Part II: Self-similar solutions and tail behavior}, J. Stat. Phys. \textbf{124} (2006), 703--746.
+\href{https://doi.org/10.1007/s10955-006-9097-8}{DOI}; \href{https://arxiv.org/abs/math/0607536}{arXiv:math/0607536}.
+\bibitem{MM09}
+S.~Mischler and C.~Mouhot, \emph{Stability, convergence to self-similarity and elastic limit for the Boltzmann equation for inelastic hard spheres}, Commun. Math. Phys. \textbf{288} (2009), 431--502.
+\href{https://doi.org/10.1007/s00220-009-0773-9}{DOI}; \href{https://arxiv.org/abs/math/0701449}{arXiv:math/0701449}.
+\end{thebibliography}
 \end{document}
+

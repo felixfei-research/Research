@@ -1,8 +1,8 @@
 # Diffusive invariance principle for the ordinary tagged particle in two-dimensional finite-range asymmetric exclusion
 
-Felix Dongting Fei · December 17, 2026 · revised December 24, 2026 · alphaXiv v2
+Felix Dongting Fei · December 17, 2026 · revised December 25, 2026 · alphaXiv v3
 
-**The complete current proof is the [21-page PDF](proof.pdf) and its [native LaTeX](proof.tex).** This Markdown page is an overview and version index, not a second edited copy of the argument.
+**The complete current proof is the [24-page PDF](proof.pdf) and its [native LaTeX](proof.tex).** This Markdown page is an overview and version index, not a second edited copy of the argument.
 
 ## Main theorem
 
@@ -36,6 +36,6 @@ The result is for the ordinary tag only, not density fluctuations or second-clas
 
 ## Version history and prior work
 
-The corrected [alphaXiv v2 manuscript](https://www.alphaxiv.org/abs/2612.two-dimensional-tagged-particle-asymmetric-exclusionv2.pdf) supersedes [GitHub version 3](https://github.com/felixfei-research/Research/blob/afc0a1f5a2458b578dc625cd32e9d67bf97e41c4/mathematics/probability/axis-biased-tagged-exclusion/proof.pdf) (alphaXiv v1). The theorem and hypotheses are unchanged. [Version 2 full Markdown](https://github.com/felixfei-research/Research/blob/735eca52d3fca7bf2aca922e17e0525fa29aa1f5/mathematics/probability/axis-biased-tagged-exclusion/proof.md) and [original PDF](https://github.com/felixfei-research/Research/blob/735eca52d3fca7bf2aca922e17e0525fa29aa1f5/mathematics/probability/axis-biased-tagged-exclusion/proof.pdf) remain in the immutable public record.
+[alphaXiv v3](https://www.alphaxiv.org/abs/2612.two-dimensional-tagged-particle-asymmetric-exclusionv3.pdf) expands the estimates for the vertical shift and the finite-range argument. The corrected [alphaXiv v2 manuscript](https://www.alphaxiv.org/abs/2612.two-dimensional-tagged-particle-asymmetric-exclusionv2.pdf) supersedes [GitHub version 3](https://github.com/felixfei-research/Research/blob/afc0a1f5a2458b578dc625cd32e9d67bf97e41c4/mathematics/probability/axis-biased-tagged-exclusion/proof.pdf) (alphaXiv v1). The theorem and hypotheses are unchanged. [Version 2 full Markdown](https://github.com/felixfei-research/Research/blob/735eca52d3fca7bf2aca922e17e0525fa29aa1f5/mathematics/probability/axis-biased-tagged-exclusion/proof.md) and [original PDF](https://github.com/felixfei-research/Research/blob/735eca52d3fca7bf2aca922e17e0525fa29aa1f5/mathematics/probability/axis-biased-tagged-exclusion/proof.pdf) remain in the immutable public record.
 
 Sethuraman, [Diffusive variance for a tagged particle in d≤2 asymmetric simple exclusion](https://alea.impa.br/articles/v1/01-13.pdf) (2006), is the low-dimensional tagged variance and open invariance-principle antecedent. The cited zero-mean tagged sector and form comparisons are in [Sethuraman 2003](https://archive.math.arizona.edu/sethuram/papers/2003_comp_H%28-1%29_AP.pdf). Moulard [arXiv:2610.18847](https://arxiv.org/abs/2610.18847) concerns density and second-class fluctuations, not the ordinary tag. The complete bibliography is in the current PDF.

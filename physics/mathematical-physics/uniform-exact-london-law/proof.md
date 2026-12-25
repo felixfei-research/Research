@@ -1,3 +1,5 @@
+See the [revised paper](proof.pdf) for the current proof.
+
 # The London law for separated hydrogen atoms, uniformly in the number of atoms
 
 **Felix Dongting Fei**  

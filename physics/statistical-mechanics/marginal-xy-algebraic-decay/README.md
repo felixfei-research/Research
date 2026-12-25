@@ -4,7 +4,7 @@
 
 Felix Dongting Fei · December 17, 2026
 
-[**Paper**](proof.pdf) · [alphaXiv v1](https://www.alphaxiv.org/abs/2612.xy-model-inverse-fourth-correlationsv1.pdf) · [Proof](proof.md) · [LaTeX](proof.tex) · [BibTeX](citation.bib)
+[**Paper**](proof.pdf) · [alphaXiv v2](https://www.alphaxiv.org/abs/2612.xy-model-inverse-fourth-correlationsv2.pdf) · [Earlier proof](proof.md) · [LaTeX](proof.tex) · [BibTeX](citation.bib)
 
 For every positive temperature, planar ferromagnetic XY interactions dominated by an inverse-fourth envelope satisfy a volume-uniform bound on the two-point function,
 

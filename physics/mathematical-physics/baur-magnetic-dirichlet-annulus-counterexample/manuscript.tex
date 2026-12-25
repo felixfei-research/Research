@@ -1,18 +1,40 @@
 \documentclass[11pt]{amsart}
 \usepackage{amsmath,amssymb}
 \usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Annular counterexamples to Baur's magnetic Dirichlet eigenvalue conjecture on bounded open sets},pdfauthor={Felix Dongting Fei}}
 \allowdisplaybreaks[2]
 \newtheorem{theorem}{Theorem}
 \title[Magnetic Dirichlet eigenvalues of annuli]{Annular counterexamples to Baur's magnetic Dirichlet eigenvalue conjecture on bounded open sets}
 \author{Felix Dongting Fei}
-\date{20 December 2026 (manuscript date); revised 24 December 2026}
+\date{20 December 2026; revised 24 December 2026}
 \begin{document}
 \begin{abstract}
 At unit area, for every \(n\ge3\) and every fixed field \(B\ge2\pi n\), a smooth annulus with sufficiently small central hole has strictly smaller \(n\)th magnetic Dirichlet eigenvalue than the disk. The gain from enlarging the outer radius is first order in the removed area, whereas the cost of the hole for the relevant angular mode is higher order. We give an explicit annulus at \(n=3\), \(B=6\pi\). This refutes the bounded-open formulation of Baur's conjecture, not the simply connected formulation.
 \end{abstract}
 \maketitle
 
-Baur's Conjecture 4.2 \cite[Section 4]{Baur}, in both author versions, asserts disk optimality over bounded open unit-area domains for \(n\ge2\) and \(B\ge2\pi n\). The annuli below are not simply connected and do not refute the separate simply connected formulation of Lotoreichik and Morin \cite{LM}. In a contemporaneous preprint, Jin \cite[Theorem~1]{Jin} claims the affirmative simply connected comparison for all \(n\ge2\) and \(B|\Omega|\ge2\pi n\); AIM's 23 December AI audit accepted that claim. Its topological hypothesis is essential for distinguishing it from the annular counterexamples here. The vanishing-order mechanism has a nonmagnetic small-hole analogue in \cite{AFHL}; here the proof gives direct radial estimates in a fixed globally smooth magnetic gauge.
+For a bounded open \(\Omega\subset\mathbb R^2\) and a constant
+field \(B>0\), let \(\lambda_n(\Omega,B)\) be the eigenvalues, in
+nondecreasing order with multiplicity, of the Friedrichs operator
+associated with
+\[
+ \int_\Omega|(-i\nabla+A)u|^2\,dx,\qquad
+ A(x_1,x_2)=\tfrac B2(-x_2,x_1),\qquad
+ u\in H^1_0(\Omega;\mathbb C).
+\]
+The operator has compact resolvent by boundedness of \(A\) on
+\(\Omega\) and the compact Dirichlet Sobolev embedding.
+
+Baur's Conjecture 4.2 \cite[Section 4]{Baur}, in both preprint
+versions, asserts disk optimality over bounded open unit-area domains
+for \(n\ge2\) and \(B\ge2\pi n\). Lotoreichik and Morin
+\cite[Conjecture 1]{LM} restrict the question to simply connected
+domains; Jin \cite[Theorem~1]{Jin} states the affirmative comparison
+in that class for all \(n\ge2\) and \(B|\Omega|\ge2\pi n\).
+Our annuli have a central hole and address the original
+bounded-open formulation. The vanishing-order mechanism has a
+nonmagnetic small-hole analogue in \cite{AFHL}; here the radial
+estimates use the same smooth magnetic gauge on the disk and annulus.
 
 \begin{theorem}
 Let \(R=1/\sqrt{\pi}\). For every integer \(n\ge3\) and every fixed \(B\ge2\pi n\), put
@@ -24,7 +46,9 @@ Then \(\Omega_\varepsilon\) has area one and
 \end{theorem}
 
 \section{Radial forms and sorted disk eigenvalues}
-Use \(A=(B/2)(-y,x)\) on the whole plane, restricting the same gauge to each domain. For the operator \((-i\nabla+A)^2\), the modes \(e^{-im\theta}\), \(m\in\mathbb Z\), give the radial operators
+In polar coordinates \((r,\theta)\), decompose the operator into
+the modes \(e^{-im\theta}\), \(m\in\mathbb Z\). In the chosen gauge
+the radial operators are
 \[
 H_m=-\partial_r^2-r^{-1}\partial_r+(m/r-Br/2)^2
 \]
@@ -32,9 +56,47 @@ in \(L^2(r\,dr)\). Fourier decomposition is orthogonal for the form and norm. Fo
 \[
 Q_m(v)=\int_I p_m|v'|^2,\qquad N_m(v)=\int_I w_m|v|^2 .
 \]
-The ground-state transform, \(r\,dr=dx/B\), and \(v_r'=Brv_x'\) give the quotient \(B+2BQ_m/N_m\). This follows first by integration by parts and then by form closure. At the disk origin the regular solution is analytic in \(x\); the alternate logarithmic solution at \(m=0\) is excluded by the physical \(H^1\) form, and the alternate \(r^{-m}\) solution for \(m\ge1\) is excluded by radial \(L^2\). Thus the origin contributes no endpoint boundary term below.
+Here \(I\) is the transformed radial interval with Dirichlet condition
+at its positive boundary points. For a disk, take the form closure
+of smooth angular-mode functions that are regular at the origin.
+For such functions the ground-state identity is
+\[
+ \begin{aligned}
+ &\int\left(|u'|^2+(m/r-Br/2)^2|u|^2-B|u|^2\right)r\,dr\\
+ &\qquad=\int r g_m^2\left|\partial_r(u/g_m)\right|^2\,dr .
+ \end{aligned}
+\]
+Indeed the terms involving derivatives of \(g_m\) cancel against the
+potential by \(H_mg_m=Bg_m\); the remaining boundary term is
+\([rg_mg_m'|u/g_m|^2]\), zero at Dirichlet radii and at the
+origin (of order \(r^{2m}\) for \(m\ge1\), and \(r^2\) for
+\(m=0\)). The angular projections of \(C_c^\infty(\Omega)\) are
+dense in the corresponding physical sector form, so the identity
+extends by closure. Since \(r\,dr=dx/B\) and
+\(\partial_r v=Br\partial_xv\), the physical Rayleigh quotient
+is \(B+2B Q_m(v)/N_m(v)\). At the disk origin the regular
+eigenfunction is analytic in \(x\); the alternate logarithmic solution
+at \(m=0\) is excluded by the physical \(H^1\) form, and the
+alternate \(r^{-m}\) solution for \(m\ge1\) is excluded by radial
+\(L^2\). These conditions also ensure that endpoint boundary terms
+in the eigenfunction identities vanish.
 
-Let \(\nu_m(b)\) be the first eigenvalue of \(Q_m/N_m\) on \((0,b)\) with the regular origin and outer Dirichlet condition. It is positive and simple, with positive eigenfunction, by the first minimizer and uniqueness of the regular solution. The differential expression is \(L_m=-x\partial_x^2-(m+1-x)\partial_x\). At eigenvalue 1 its regular solution with value 1 at zero is \(1-x/(m+1)\). At \(b=m+1\) this is the first eigenfunction. The first eigenvalue strictly decreases as \(b\) increases: zero extension gives the weak ordering, and equality would make the extended first eigenfunction an eigenfunction vanishing on an interior interval, impossible by ODE uniqueness. For \(b>m+1\), the codimension-one restriction \(v(m+1)=0\) splits the form. On the right interval the positive function \(x/(m+1)-1\) solves \(L_mv=v\), and its ground-state transform gives \(Q_m\ge N_m\) by closure from compact tests. The left interval has first eigenvalue 1. Min--max gives the second eigenvalue at least 1, and equality is excluded because the unique regular solution at 1 does not vanish at \(b\). For \(b\le m+1\), simplicity and the first-eigenvalue comparison already give the count. Finally \(H_{-m}=H_m+2Bm\) for \(m\ge1\), so negative labels contribute nothing at or below \(3B\).
+Let \(\nu_m(b)\) be the first eigenvalue of \(Q_m/N_m\) on \((0,b)\) with the regular origin and outer Dirichlet condition. It is positive and simple, with positive eigenfunction, by the first minimizer and uniqueness of the regular solution. The differential expression is \(L_m=-x\partial_x^2-(m+1-x)\partial_x\). At eigenvalue 1 its regular solution with value 1 at zero is \(1-x/(m+1)\). At \(b=m+1\) this is the first eigenfunction. The first eigenvalue strictly decreases as \(b\) increases: zero extension gives the weak ordering, and equality would make the extended first eigenfunction an eigenfunction vanishing on an interior interval, impossible by ODE uniqueness. For \(b>m+1\), evaluation at the interior point \(m+1\) is
+continuous in the form norm by the local \(H^1\) embedding. Imposing
+\(v(m+1)=0\) therefore gives a codimension-one subspace that splits
+into the left and right interval forms. The positive function
+\(x/(m+1)-1\) on the right solves \(L_mv=v\); for a compactly
+supported test \(f\) there, the ground-state identity reads
+\[
+ Q_m(f)-N_m(f)=\int p_m\left(x/(m+1)-1\right)^2
+         \left|\left(\frac{f}{x/(m+1)-1}\right)'\right|^2\ge0 .
+\]
+Closure extends the inequality to its Dirichlet form. The left interval
+has first eigenvalue 1. Thus min--max gives the second eigenvalue
+at least 1, and equality is excluded because the unique regular
+solution at 1 does not vanish at \(b\). For \(b\le m+1\),
+simplicity and the first-eigenvalue comparison give the same strict
+bound for the higher eigenvalues. Finally \(H_{-m}=H_m+2Bm\) for \(m\ge1\), so negative labels contribute nothing at or below \(3B\).
 
 At fixed \(b\), normalize \(v_m(0)=1\). The equation gives
 \[
@@ -62,14 +124,45 @@ For \(m\ge1\), set \(v=v_m(\cdot;b)\) and let \(\chi_a\) be zero at \(a\), linea
 Q_m(\chi_av)-\nu_m(b)N_m(\chi_av)
  =\int_a^b p_m v^2|\chi_a'|^2\le 2^{m+1} C^2 a^m .
 \]
-The identity is the eigenfunction equation tested against \(\chi_a^2v\); the bound uses uniform \(|v|\le C\) on the compact parameter neighborhood. A fixed interior interval of positivity bounds the denominator away from zero. For \(m=0\), use instead \(\chi_a=\min(1,\log(x/a)/\log(1/a))\). Its derivative is \(1/[x\log(1/a)]\) on \((a,1)\), giving loss at most \(C^2/\log(1/a)\), with the norm bounded below on an interior interval beyond 1. In particular all lower sector trial energies tend to their respective disk values, which are strictly below the target. The target loss is \(O(a^{n-1})\).
+The identity is the eigenfunction equation tested against
+\(\chi_a^2v\). The compact set of parameters \(b\) near \(\beta\)
+and the analytic regular solutions give a uniform bound \(|v|\le C\).
+On the transition interval \((a,2a)\),
+\(p_m\le(2a)^{m+1}\) and \(|\chi_a'|=1/a\), which gives the displayed
+power. Choose a fixed compact interval \(J\subset(1,\beta)\);
+the eigenfunction \(v_m(\cdot;\beta)\) has a positive minimum on
+\(J\), retained up to a factor of two for small \(a\) by continuity in
+\(b\). Since the cutoff equals one there, \(N_m(\chi_av)\) is
+bounded below by a positive constant independent of \(a\).
+For \(m=0\), use instead
+\(\chi_a=\min(1,\log(x/a)/\log(1/a))\). Its derivative is
+\(1/[x\log(1/a)]\) on \((a,1)\), so the energy defect is at most
+\[
+ \frac{C^2}{\log^2(1/a)}\int_a^1\frac{dx}{x}
+ =\frac{C^2}{\log(1/a)}.
+\]
+The denominator is bounded below using the same \(J\). Hence the trial
+quotients in every sector \(m<m_*\) converge to the corresponding
+disk values, separated strictly from \(B+2B\nu_{m_*}(\beta)\).
+The trial quotient in the target sector exceeds its enlarged-disk
+value by at most \(C_{n,B} a^{n-1}\). By continuity and the
+strict finite list of gaps at \(b=\beta\), for sufficiently small
+\(a\) each lower-sector trial quotient is below the enlarged-disk
+target value.
 
-The \(n\) trial modes have distinct angular labels, hence the quotient on their span is a weighted average of the individual quotients. Min--max and inclusion in the enlarged disk give
+The \(n\) trial modes have distinct angular labels, hence the quotient
+on their span is a weighted average of the individual quotients. They
+belong to \(H^1_0(\Omega_\varepsilon)\), since the cutoffs vanish at
+the inner boundary and the eigenfunctions at the outer one. Min--max
+gives the upper bound below; domain monotonicity in the fixed gauge
+gives the lower bound.
 \[
 0\le \lambda_n(\Omega_\varepsilon,B)-\lambda_n(D_{\sqrt{R^2+\varepsilon^2}},B)
  \le C_{n,B}a^{n-1}.
 \]
-As \(n-1\ge2\), the loss is \(o(a)\), which proves the strict inequality for each fixed \(n,B\). No uniform threshold, assertion for \(n=2\), or identification of an optimizer follows.
+As \(n-1\ge2\), the loss is \(o(a)\), whereas the gain in the
+enlarged disk is \(2BDa+o(a)\). This proves the strict inequality
+for each fixed \(n,B\).
 
 \section{Explicit witness}
 Take \(n=3\), \(B=6\pi\), \(a=2^{-128}\), \(b=3+a\), and \(\varepsilon=\sqrt{2a/B}\). The disk has \(\lambda_3=3B\). In each sector \(m=0,1,2\) use \(v=h\eta_m\), with \(h=1-x/b\) and
@@ -84,12 +177,15 @@ Q_m(v)-N_m(v)=-\frac{b-m-1}{b}\int_a^b w_m h\eta_m^2
 \]
 Here \(b<4\) and, on \([1,2]\), \(h\ge1/3\), \(e^{-x}>1/9\), \(x^m\ge1\). For \(m=0\), \(\eta_0=1\) there, so the negative term is less than \(-1/54\); the positive term is at most \(1/\log(1/a)\le1/64\). For \(m=1,2\), \(\eta_m\ge1/2\) on this interval, so the first integral exceeds \(1/108\). For \(m=1\), its coefficient is at least \(1/4\), while the positive term is at most \(a^2\int_a^b x^{-2}\,dx<a\). Thus the difference is less than \(-1/432+a<0\). For \(m=2\), the coefficient is at least \(a/4\), and the positive term is at most \(a^2\int_a^b x^{-1}\,dx\le130a^2\), using \(b<4\) and \(\log2<1\). Hence the difference is less than \(-a/432+130a^2<0\), since \(130\cdot432<2^{16}\). The three quotients are therefore strictly below \(3B\), and angular orthogonality completes the explicit min--max argument.
 
+\paragraph{AI assistance.} GPT-6.3 Astra assisted the research.
+
 \begin{thebibliography}{9}
 \bibitem{Baur} M. Baur, \emph{Numerical optimization of eigenvalues of the planar magnetic Dirichlet Laplacian with constant magnetic field}, J. Math. Phys. \textbf{66} (2025), 072104. \href{https://arxiv.org/abs/2412.06533v2}{arXiv:2412.06533v2}; \href{https://doi.org/10.1063/5.0253311}{doi:10.1063/5.0253311}.
 \bibitem{BW} M. Baur and T. Weidl, \emph{Eigenvalues of the magnetic Dirichlet Laplacian with constant magnetic field on disks in the strong field limit}, Anal. Math. Phys. \textbf{15} (2025), 9. \href{https://arxiv.org/abs/2402.01474}{arXiv:2402.01474}.
 \bibitem{AFHL} L. Abatangelo, V. Bonnaillie-No\"el, C. L\'ena, and P. Musolino, \emph{Asymptotic behavior of \(u\)-capacities and singular perturbations for the Dirichlet-Laplacian}, \href{https://arxiv.org/abs/1911.06686}{arXiv:1911.06686}.
 \bibitem{LM} V. Lotoreichik and L. Morin, \emph{On shape optimization with large magnetic fields in two dimensions}, J. Geom. Anal. \textbf{36} (2026), 120, Conjecture 1. \href{https://doi.org/10.1007/s12220-026-02363-7}{doi:10.1007/s12220-026-02363-7}.
-\bibitem{Jin} K.~Jin, \emph{Disk minimization of higher magnetic Dirichlet eigenvalues at high flux}, preprint, AIM pull request 245 (2026), \href{https://github.com/MColbrook/AIM/pull/245}{public review and manuscript record}.\end{thebibliography}
+\bibitem{Jin} K.~Jin, \emph{Disk minimization of higher magnetic Dirichlet eigenvalues at high flux}, preprint, AIM pull request 245 (2026), \href{https://github.com/yuiyuiui/AIM/blob/58c9e3365585968b822eb1a9d0140b847c6db868/research/solutions/105-baur-high-field-disk/paper/main.pdf}{preprint}, \href{https://github.com/MColbrook/AIM/pull/245}{public review record}.
+\end{thebibliography}
 \end{document}
 
 

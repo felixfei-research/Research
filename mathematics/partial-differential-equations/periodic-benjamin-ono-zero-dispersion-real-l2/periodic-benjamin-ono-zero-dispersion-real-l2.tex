@@ -9,19 +9,22 @@
 \setlength{\emergencystretch}{2em}
 \newtheorem{maintheorem}{Theorem}
 \newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
 \allowdisplaybreaks[1]
 \brokenpenalty=10000
 \hypersetup{pdfauthor={Felix Dongting Fei},pdftitle={The periodic Benjamin–Ono zero-dispersion limit for arbitrary real L² data}}
 \title{The periodic Benjamin–Ono zero-dispersion limit for arbitrary real L² data}
 \author{Felix Dongting Fei}
-\date{22 December 2026}
+\date{25 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
 For each fixed real \(L^2\) datum on the circle, the positive-dispersion Benjamin--Ono solutions converge to the signed transport-collapse curve, weakly in \(L^2\) and uniformly on compact time intervals against each fixed test. The result extends Mæhlen's periodic theorem without a boundedness or one-sided semiboundedness assumption. The proof identifies the weak resolvent selected by the differential regulator and uses a rank-one shift commutator to pass to the limit in the finite words of the explicit solution formula.
 \end{abstract}
 
-\begin{maintheorem} Equip \(\mathbb T=\mathbb R/2\pi\mathbb Z\) with normalized Haar measure. For each fixed real \(u_0\in L^2(\mathbb T)\), let \(u^\varepsilon\in C(\mathbb R,L^2(\mathbb T;\mathbb R))\) be the ordinary global periodic Benjamin--Ono solution
+Equip \(\mathbb T=\mathbb R/2\pi\mathbb Z\) with normalized Haar measure \(d\mu=dx/(2\pi)\). We write \(\widehat f(k)=\int f(x)e^{-ikx}\,d\mu(x)\), and use the Fourier multipliers \(D=-i\partial_x\) and \(|D|\), with symbols \(k\) and \(|k|\), respectively.
+
+\begin{maintheorem}\label{thm:main} For each fixed real \(u_0\in L^2(\mathbb T)\), let \(u^\varepsilon\in C(\mathbb R,L^2(\mathbb T;\mathbb R))\) be the periodic Benjamin--Ono solution given by the standard global \(L^2\) flow (the continuous extension of the smooth flow)
 
 \[
 \partial_t u^\varepsilon+\partial_x (u^\varepsilon)^2
@@ -37,17 +40,18 @@ Z[u_0](t,x)=\int_{\mathbb R}\!
        -\mathbf1_{u_0(x-2ty)<y<0}\right)\,dy. \tag{1}
 \]
 
+Here compact-time convergence in the weak topology means convergence uniformly on each compact time interval after pairing with any fixed \(L^2\) test function.
 \end{maintheorem}
 
-This is the full fixed-real-\(L^2\) extension of Mæhlen's Theorem 1.1, in the case asked about in \cite[Remark~2.3]{ref-M}. The transport-collapse map and its strong \(L^2\)-continuity are already established in \cite[Theorem~1.2]{ref-M}; new here is convergence of the actual regularized flows with no one-sided semiboundedness of \(u_0\).
+Mæhlen \cite[Theorem~1.1 and Remark~2.3]{ref-M} proves the periodic theorem for bounded data and observes its extension to one-sided semibounded data. The signed transport-collapse map \(Z\) and its strong \(L^2\)-continuity are established in \cite[Theorem~1.2]{ref-M}. We establish the convergence of the regularized flows for arbitrary fixed real \(L^2\) data.
 
-The proof has two main points. First, the actual differential regulator \(\varepsilon D+T_\phi\) selects the classical generalized Toeplitz resolvent in the \emph{weak} operator topology, even when the minimal Toeplitz operator on the circle has no identified self-adjoint limit. Second, weak operator convergence suffices for the shift words in the explicit BO formula because of a bounded rank-one commutator. Products of weak limits are never taken.
+The argument first identifies the weak resolvent selected by the differential term in the Hardy-space Lax operator with the classical generalized Toeplitz resolvent. A rank-one commutator then converts this single-operator limit into a limit for the shift words occurring in Gérard's explicit formula. This approach accommodates real \(L^2\) symbols whose minimal Toeplitz operators are not essentially self-adjoint, as in the Hartman--Wintner example discussed in \cite[Appendix~A]{ref-GP}.
 
 \section{Two regulators with the same weak resolvent}\label{two-regulators-with-the-same-weak-resolvent}
 
-Write \(\mathcal H=H^2(\mathbb T)\) for the nonnegative-frequency Hardy space, \(\Pi\) for the orthogonal projection, \(e_n(\xi)=\xi^n\), \(S f=\xi f\), \(D=-i\partial_x\) on \(H^1_+(\mathbb T)\), and \((f,g)=\int f\overline g\) (linear in the first variable). If \(\phi\) is real and \(L^2\), write \(T_\phi f=\Pi(\phi f)\) on \(H^1_+\) as needed; this does not assume a self-adjoint closure. Use \(p\otimes q:f\mapsto(f,q)p\).
+Let \(\xi=e^{ix}\) and write \(\mathcal H=H^2(\mathbb T)\) for the nonnegative-frequency Hardy space, with orthonormal basis \(e_n(\xi)=\xi^n\), \(n\ge0\). Let \(\Pi:L^2(\mathbb T)\to\mathcal H\) be the orthogonal projection, \(Sf(\xi)=\xi f(\xi)\) the unilateral shift, and \(H^1_+=H^1(\mathbb T)\cap\mathcal H\) the domain of the self-adjoint restriction of \(D\) to \(\mathcal H\). The inner product is \((f,g)=\int f\overline g\,d\mu\), linear in the first variable. For a real symbol \(\phi\in L^2\) define the symmetric Toeplitz operator \(T_\phi f=\Pi(\phi f)\) on \(H^1_+\); when \(\phi\in L^\infty\) we use its bounded realization on \(\mathcal H\). Denote the rank-one operator \(f\mapsto(f,q)p\) by \(p\otimes q\). Weak operator convergence throughout means convergence of the scalar pairings for every fixed pair of vectors in \(\mathcal H\).
 
-\begin{lemma} Suppose \(d_j\ge0\), \(d_j\to0\), and real \(\phi_j\to\phi\) in \(L^2(\mathbb T)\). For \(d_j>0\), take the self-adjoint \(A_j=d_jD+T_{\phi_j}\) on \(H^1_+\); if \(d_j=0\), require \(\phi_j\in L^\infty\) and take its bounded Toeplitz realization. For each nonreal \(z\), \(R_j(z)=(A_j-z)^{-1}\) has a weak operator limit \(R(z)\) depending only on \(\phi\). Thus the family with \(d_j=\varepsilon_j,\phi_j=\phi\) and the bounded-symbol truncation family with \(d_j=0\) select the same \(R\).
+\begin{lemma}\label{lem:res} Suppose \(d_j\ge0\), \(d_j\to0\), and real \(\phi_j\to\phi\) in \(L^2(\mathbb T)\). For \(d_j>0\), take the self-adjoint \(A_j=d_jD+T_{\phi_j}\) on \(H^1_+\); if \(d_j=0\), require \(\phi_j\in L^\infty\) and take its bounded Toeplitz realization. For each nonreal \(z\), \(R_j(z)=(A_j-z)^{-1}\) has a weak operator limit \(R(z)\) depending only on \(\phi\). Thus the family with \(d_j=\varepsilon_j,\phi_j=\phi\) and the bounded-symbol truncation family with \(d_j=0\) select the same \(R\).
 
 The diagonal of this limit, for the normalized Hardy reproducing vector \(k_a(\xi)=\sqrt{1-|a|^2}/(1-\bar a\xi)\), is
 
@@ -57,9 +61,30 @@ The diagonal of this limit, for the normalized Hardy reproducing vector \(k_a(\x
 \quad |a|<1,\qquad P_a=|k_a|^2. \tag{2}
 \]
 
-For \(\Im z>0\) the logarithm uses argument in \((-\pi,0)\), and the other half-plane is its reflected counterpart. Formula (2) is the diagonal of the generalized resolvent constructed by Rovnyak \cite{ref-R}, not a new generalized-resolvent formula; the claim here is selection by the differential regulator. \end{lemma}
+For \(\Im z>0\) the logarithm uses argument in \((-\pi,0)\), and the other half-plane is its reflected counterpart. The limit is the generalized Toeplitz resolvent constructed by Rovnyak \cite[Theorems~1 and~7]{ref-R}; in particular (2) identifies the differential and bounded-symbol regularizations.
+\end{lemma}
 
-\textbf{Domain and subsequence.} For \(d_j>0\), the estimate \(\|T_{\phi_j}f\|_2\le\|\phi_j\|_2\|f\|_\infty\), and \(H^1\hookrightarrow L^\infty\) with an arbitrarily small relative \(D\)-bound, give the stated self-adjointness by Kato--Rellich. For the small-bound assertion, split the Fourier series at a large integer \(N\): the low coefficients are bounded in their sum by \(\sqrt{N+1}\|f\|_2\) and the high ones by \((\sum_{n>N}n^{-2})^{1/2}\|Df\|_2\). In all cases \(\|R_j(z)\|\le|\Im z|^{-1}\), and \(A_j f\to T_\phi f\) for every \(f\in H^1_+\). Extract a simultaneous subsequence of weak operator convergence, locally uniformly in \(z\) off the real axis on each matrix element, by normal families on a countable basis and the uniform local operator bound. It suffices to identify any such limit. It is holomorphic on matrix elements and satisfies \(R(\bar z)=R(z)^*\). For each fixed \(h\in H^1_+\), its positive scalar spectral measures for the \(A_j\) have second moments \(\|A_jh\|_2^2\) uniformly bounded, since \(A_jh\) converges. In particular, for \(\|h\|=1\), half the mass lies in one bounded interval uniformly in \(j\); the imaginary part of \((R_j(z)h,h)\) in the upper half-plane then has a strictly positive lower bound for each fixed \(z\). The analogous lower-half-plane statement follows from conjugation. Also
+\begin{proof}
+
+\medskip\noindent\emph{Domains and compactness.} For \(d_j>0\), the estimate \(\|T_{\phi_j}f\|_2\le\|\phi_j\|_2\|f\|_\infty\), and \(H^1\hookrightarrow L^\infty\) with an arbitrarily small relative \(D\)-bound, give the stated self-adjointness by Kato--Rellich. Indeed, splitting the Fourier series after its \(N\)-th term gives
+\[
+ \|f\|_\infty\le\sqrt{N+1}\,\|f\|_2+
+  \left(\sum_{n>N}n^{-2}\right)^{1/2}\|Df\|_2.
+\]
+For each \(j\) with \(d_j>0\), choose \(N\) large enough that the second coefficient after multiplication by \(\|\phi_j\|_2\) is less than \(d_j\). In all cases \(\|R_j(z)\|\le|\Im z|^{-1}\), and
+\[
+ \|A_j f-T_\phi f\|_2
+ \le d_j\|Df\|_2+\|\phi_j-\phi\|_2\|f\|_\infty\longrightarrow0
+ \qquad(f\in H^1_+).
+\]
+By Montel's theorem and diagonal extraction on the countable basis \(e_n\), every subsequence has a further subsequence on which each matrix element of \(R_j(z)\) converges locally uniformly off the real axis. The operator bound extends the limits to all vector pairings, defining a bounded \(R(z)\) with \(\|R(z)\|\le|\Im z|^{-1}\). Its scalar pairings are holomorphic and \(R(\bar z)=R(z)^*\).
+
+Let \(\nu_{j,h}\) be the positive scalar spectral measure of \(A_j\) at a unit vector \(h\in H^1_+\). Its second moment is \(\|A_jh\|_2^2\), bounded uniformly in \(j\). Choose \(M\ge1\) with \(M^2\ge2\sup_j\|A_jh\|_2^2\). Then \(\nu_{j,h}([-M,M])\ge1/2\), and for \(z=x+iy\), \(y>0\),
+\[
+ \Im(R_j(z)h,h)=\int\frac{y}{(s-x)^2+y^2}\,d\nu_{j,h}(s)
+ \ge\frac{y}{2((M+|x|)^2+y^2)}.
+\]
+Thus the diagonal pairing is nonzero in either half-plane, also after passage to the limit. Also
 
 \[
 \big|1+iY(R_j(iY)h,h)\big|\le \|A_jh\|/Y,\qquad Y>0,\quad \|h\|=1, \tag{3}
@@ -67,13 +92,22 @@ For \(\Im z>0\) the logarithm uses argument in \((-\pi,0)\), and the other half-
 
 by the scalar spectral theorem, using \(|s/(s-iY)|\le |s|/Y\).
 
-\textbf{Shift compression.} Fix any \(a\) in the open disk. Let \(b_a(\xi)=(\xi-a)/(1-\bar a\xi)\) and \(B_a\) be multiplication by \(b_a\) on \(\mathcal H\). This is an isometry with range \(k_a^\perp\). The weighted-composition unitary
+\medskip\noindent\emph{Shift compression.} Fix any \(a\) in the open disk. Let \(b_a(\xi)=(\xi-a)/(1-\bar a\xi)\) and \(B_a\) be multiplication by \(b_a\) on \(\mathcal H\). This is an isometry with range \(k_a^\perp\). The weighted-composition unitary
 
 \[
 (W_a f)(\xi)=k_a(\xi)\, f(b_a(\xi))
 \]
 
-satisfies \(W_a e_0=k_a\), \(W_a S=B_a W_a\); it extends as a unitary on the full boundary \(L^2\), preserves the Hardy subspace, and the change of variables on the circle has derivative \(P_a\). Thus \(W_a^* T_\phi W_a=T_{\phi\circ b_a^{-1}}\) on polynomials (where \(W_a f\) is smooth). All rational inner multipliers in this line are smooth on the circle. On \(H^1_+\), the Leibniz rule and \(\bar b_a D b_a=P_a\) give
+satisfies \(W_a e_0=k_a\) and \(W_a S=B_a W_a\). The angular derivative of \(b_a\) on the unit circle is \(P_a\); hence
+\[
+ \int_{\mathbb T}|W_a f|^2\,d\mu
+ =\int_{\mathbb T}|f(b_a(\xi))|^2P_a(\xi)\,d\mu(\xi)=\|f\|_2^2 .
+\]
+The inverse weighted composition uses \(b_a^{-1}\) and the reciprocal of \(k_a\circ b_a^{-1}\), which is analytic and bounded in the disk. Both maps preserve the Hardy subspace, by applying them first to polynomials and then using density. Thus \(W_a\) is unitary on the full boundary \(L^2\) and restricts to a unitary on \(\mathcal H\); it commutes with the Hardy projection in the sense \(W_a^*\Pi W_a=\Pi\). For analytic polynomials \(p,q\), the same change of variables gives
+\[
+ (T_\phi W_a p,W_a q)=\int(\phi\circ b_a^{-1})p\overline q\,d\mu .
+\]
+Here \(W_a p\) and \(W_a q\) are smooth boundary functions and \(\widetilde\phi=\phi\circ b_a^{-1}\in L^2\), since \(P_a\) is bounded. In particular \(W_a^*T_\phi W_a p=T_{\widetilde\phi}p\). On \(H^1_+\), the Leibniz rule and \(\bar b_a D b_a=P_a\) give
 
 \[
 B_a^* D B_a=D+T_{P_a},\qquad B_a^* T_{\phi_j}B_a=T_{\phi_j}. \tag{4}
@@ -89,9 +123,13 @@ With the decomposition \(\mathcal H=\mathbb C k_a\oplus B_a\mathcal H\), conjuga
           {m_{j,a}(z)}. \tag{5}
 \]
 
-Indeed, writing the lower off-diagonal vector as \(h\), the lower component of \(R_j(z)k_a\) is \(-m_{j,a}(z)(C_{j,a}-z)^{-1}h\), and the corresponding formula at \(\bar z\) gives the row. The norm difference between \((C_{j,a}-z)^{-1}\) and \(R_j(z)\) is at most \(d_j\|P_a\|_\infty/|\Im z|^2\). Thus (5) passes to the weak limit, the rank-one product passing because each matrix element is a product of two scalar pairings. The limit denominator \(m_a(z)=(R(z)k_a,k_a)\ne0\) by the second-moment bound above; \(a\) is fixed before this limit.
+To see the block calculation, write \(c=(A_jk_a,k_a)\), \(h=B_a^*A_jk_a\), and \(G=(C_{j,a}-z)^{-1}\). For input \((b,f)\), solving
+\[
+ (c-z)\alpha+(u,h)=b,\qquad h\alpha+(C_{j,a}-z)u=f
+\]
+gives \(u=Gf-\alpha Gh\) and \(\alpha=m_{j,a}(z)[b-(Gf,h)]\), with \(m_{j,a}(z)=[c-z-(Gh,h)]^{-1}\). In particular the lower part of \(R_j(z)k_a\) is \(-m_{j,a}(z)Gh\). At \(\bar z\) it is \(-\overline{m_{j,a}(z)}G^*h\), so the lower block acts as \(Gf+m_{j,a}(z)(f,G^*h)Gh\), exactly (5). This uses the stated convention for the inner product. The norm difference between \((C_{j,a}-z)^{-1}\) and \(R_j(z)\) is at most \(d_j\|P_a\|_\infty/|\Im z|^2\). Thus (5) passes to the weak limit, the rank-one product passing because each matrix element is a product of two scalar pairings. The limit denominator \(m_a(z)=(R(z)k_a,k_a)\ne0\) by the second-moment bound above; \(a\) is fixed before this limit.
 
-\textbf{Determination of the diagonal without assuming self-adjointness of \(T_\phi\).} Work in the unitary \(W_a\)-coordinates. Set \(\widetilde R(z)=W_a^*R(z)W_a\), \(\widetilde\phi=\phi\circ b_a^{-1}\in L^2\), \(m=m_a(z)\), \(v=\widetilde R(z)1\) and \(w=\widetilde R(\bar z)1\). Their constant coefficients are \(m,\bar m\). In these coordinates the limiting version of (5) gives the recurrence
+\medskip\noindent\emph{Determination of the diagonal.} Work in the unitary \(W_a\)-coordinates. Set \(\widetilde R(z)=W_a^*R(z)W_a\), \(\widetilde\phi=\phi\circ b_a^{-1}\in L^2\), \(m=m_a(z)\), \(v=\widetilde R(z)1\) and \(w=\widetilde R(\bar z)1\). Their constant coefficients are \(m,\bar m\). In these coordinates the limiting version of (5) gives the recurrence
 
 \[
 \widetilde R_{i+1,j+1}(z)
@@ -99,7 +137,7 @@ Indeed, writing the lower off-diagonal vector as \(h\), the lower component of \
 \widetilde R_{ij}=(\widetilde R e_j,e_i).
 \]
 
-Iterating it down to the first row or column yields
+The initial row and column are \(\widetilde R_{i0}=v_i\) and \(\widetilde R_{0j}=\overline{w_j}\). Since \(v_0=m\) and \(w_0=\bar m\), iterating the recurrence gives
 
 \[
 \widetilde R_{ij}
@@ -112,7 +150,13 @@ Consequently for normalized Hardy kernels in these coordinates,
 (\widetilde R(z)k_\eta,k_\eta)=v(\eta)\overline{w(\eta)}/m,\qquad |\eta|<1. \tag{6}
 \]
 
-This is the geometric series in the common index \(\ell\); all series converge absolutely at fixed \(|\eta|<1\). By the operator norm bound, \(v\bar w\) has essentially bounded boundary values, by taking radial limits in (6).
+Indeed, for \(|\eta|<1\), inserting the matrix formula into the kernel pairing gives
+\[
+ \frac{1-|\eta|^2}{m}\sum_{\ell\ge0}|\eta|^{2\ell}
+ \left(\sum_{i\ge0}v_i\eta^i\right)
+ \left(\sum_{j\ge0}\overline{w_j}\bar\eta^j\right).
+\]
+Each scalar series converges absolutely by Cauchy--Schwarz, and the common-index series is geometric. By the operator norm bound in (6), \(|v(\eta)\overline{w(\eta)}|\le|m|/|\Im z|\). Taking radial limits, the same bound holds for the boundary product almost everywhere.
 
 We also have the Toeplitz equations for the two columns in the sense of Fourier coefficients:
 
@@ -120,15 +164,26 @@ We also have the Toeplitz equations for the two columns in the sense of Fourier 
  \Pi[(\widetilde\phi-z)v]=1,\qquad \Pi[(\widetilde\phi-\bar z)w]=1. \tag{7}
 \]
 
-Here the boundary products are \(L^1\) and \(\Pi\) in (7) just specifies nonnegative Fourier coefficients. To verify (7), test \((R_j(z)k_a,(A_j-\bar z)W_a p)=(k_a,W_a p)\) with any analytic polynomial \(p\). Since \(W_a p\in H^1_+\), the second vector converges strongly. Transform back with \(W_a\); the argument at \(\bar z\) is identical. In particular \(q_+=(\widetilde\phi-z)\bar w\) is the boundary value of an \(H^1\) function with constant value 1 at the origin, and \(q_-=(\widetilde\phi-z)v\) is anti-\(H^1\) with constant coefficient 1. The Hardy claim for these \(L^1\) functions follows by taking their Poisson integrals, using the one-sided Fourier support in (7).
+The boundary products belong to \(L^1\); the equations mean that their zeroth Fourier coefficients are \(1\) and their positive coefficients are zero. To verify (7), test \((R_j(z)k_a,(A_j-\bar z)W_a p)=(k_a,W_a p)\) with any analytic polynomial \(p\). Since \(W_a p\in H^1_+\), the second vector converges strongly. Transform back with \(W_a\); the argument at \(\bar z\) is identical. In particular \(q_+=(\widetilde\phi-z)\bar w\) is the boundary value of an \(H^1\) function with constant value 1 at the origin, and \(q_-=(\widetilde\phi-z)v\) is anti-\(H^1\) with constant coefficient 1. The Poisson integral of a boundary \(L^1\) function with nonnegative Fourier support is analytic and has \(L^1\) radial norms bounded by the boundary \(L^1\) norm. Thus \(q_+\) and the conjugate of \(q_-\) are in the analytic Hardy space \(H^1(\mathbb D)\); here and below \(H^p(\mathbb D)\) denotes the analytic Hardy class, rather than a boundary Sobolev space.
 
-The common boundary expression \(v q_+=q_-\bar w\) is in \(L^2\) because \(\widetilde\phi\in L^2\) and \(v\bar w\) is bounded by (6). Its analytic and anti-analytic representatives are in \(H^{2/3}\) and anti-\(H^{2/3}\) by Hölder on each radius. Each representative is in \(H^2\) or anti-\(H^2\), respectively, by the standard Hardy upgrade from \(H^p\), \(p>0\), with \(L^2\) boundary values: use inner--outer factorization and Jensen's inequality to bound the square of the modulus by the Poisson integral of the square of the boundary modulus. Thus this common function is constant. Its constant coefficient is the value \(v(0)q_+(0)=m\), giving
+The common boundary expression \(v q_+=q_-\bar w\) is in \(L^2\) because \(\widetilde\phi\in L^2\) and \(v\bar w\) is bounded by (6). Its analytic and anti-analytic representatives are in \(H^{2/3}\) and anti-\(H^{2/3}\) by Hölder on each radius. To verify the resulting \(H^2\) regularity, let \(F\) denote either analytic product \(v q_+\) or \(w\overline{q_-}\), and \(F^*\) its radial boundary value. If \(F\) is nonzero, the inner--outer factorization for \(H^{2/3}(\mathbb D)\), followed by Jensen's inequality for the outer factor, gives
+\[
+ |F(\eta)|^2\le
+ \exp\!\left(\int P_\eta\log|F^*|^2\,d\mu\right)
+ \le\int P_\eta |F^*|^2\,d\mu .
+\]
+Integrating over \(\eta=re^{ix}\), \(0<r<1\), shows that its \(L^2\) radial norms are bounded by \(\|F^*\|_2\). The zero function has the same conclusion. Hence both representatives are in \(H^2(\mathbb D)\). Their common boundary expression is analytic and anti-analytic, so all its nonzero Fourier coefficients vanish. Its constant coefficient is the value \(v(0)q_+(0)=m\), giving
 
 \[
  (\widetilde\phi-z)v\bar w=m . \tag{8}
 \]
 
-Inside the disk \(v q_+=m\) and \(w\overline{q_-}=\bar m\), with \(\overline{q_-}\) interpreted as analytic. Thus \(v,w\) are zero-free and their inverses lie in \(H^1\). Both obey the boundary logarithmic mean identity: for example, \(\log|v|\) is harmonic in the disk, and its radial family is uniformly integrable since \(|\log s|^2\le C(s^2+s^{-1})\), \(v\in H^2\), and \(1/v\in H^1\). Hence \(\int\log|v|=\log|v(0)|=\log|m|\), and the same holds for \(w\). Taking absolute logarithms of (8) and integrating shows
+Inside the disk \(v q_+=m\) and \(w\overline{q_-}=\bar m\), where the conjugate boundary function is represented by its analytic Poisson extension. Since \(m\ne0\), both \(v,w\) are zero-free and their inverses belong to \(H^1(\mathbb D)\). In particular \(\log|v|\) is harmonic in the disk. The inequality \(|\log s|^2\le C(s^2+s^{-1})\) for \(s>0\) gives
+\[
+ \sup_{0<r<1}\int_{\mathbb T}|\log|v(r\xi)||^2\,d\mu(\xi)
+ \le C\bigl(\|v\|_{H^2}^2+\|1/v\|_{H^1}\bigr)<\infty .
+\]
+Radial boundary values of \(v\) and \(1/v\) are finite almost everywhere and have product 1 there. Therefore the logarithms converge almost everywhere, and the bound implies uniform integrability. The harmonic mean-value identity passes to the boundary to give \(\int\log|v|\,d\mu=\log|v(0)|=\log|m|\). The same argument applies to \(w\). Taking absolute logarithms of (8) and integrating shows
 
 \[
  |m_a(z)|=\exp\left(-\int\log|\widetilde\phi-z|\,d\mu\right)
@@ -137,13 +192,18 @@ Inside the disk \(v q_+=m\) and \(w\overline{q_-}=\bar m\), with \(\overline{q_-
 
 All logs are integrable: \(|\widetilde\phi-z|\) is bounded below by \(|\Im z|\) and its positive log is integrable by \(L^2\).
 
-The exponential on the right side of (2) is holomorphic and nonzero on the upper half-plane and has modulus (9). The same holds for \(m_a\), so their quotient is constant of modulus one. By (3), \(iY m_a(iY)\to-1\). This also holds for the exponential: the identity \(\log(\phi-iY)-\log(-iY)=\log(1+i\phi/Y)\) in the chosen branches and the bound \(|\log(1+i s)|\le |s|\) for real \(s\) give it. Thus the quotient is 1. The lower half-plane follows by conjugation. At this step no choice of a self-adjoint extension of the zero-dispersion Toeplitz expression and no uniqueness assertion for an individual factor \(v\) or \(w\) is required.
+The exponential on the right side of (2) is holomorphic and nonzero on the upper half-plane and has modulus (9). The same holds for \(m_a\), so their quotient is constant of modulus one. By (3), \(iY m_a(iY)\to-1\). This also holds for the exponential: the identity \(\log(\phi-iY)-\log(-iY)=\log(1+i\phi/Y)\) in the chosen branches and the bound \(|\log(1+i s)|\le |s|\) for real \(s\) give it. Thus the quotient is 1. The lower half-plane follows by conjugation.
 
-The diagonal values (2) determine a bounded operator: for fixed \(z\), divide \((R(z)k_a,k_a)\) by \(1-|a|^2\) and expand \(\sum_{i,j\ge0}(R(z)e_j,e_i)a^i\bar a^j\); the coefficients of this convergent real-analytic series are unique. Therefore all extracted subsequences have the same limit. Normal-family compactness implies that the full original sequence converges to it. This completes Lemma 1. Comparing with the bounded cutoff (or with \cite[Theorem~1]{ref-R}) identifies this \(R\) as the classical generalized resolvent. The spectral family need not be projection-valued on \(\mathcal H\) itself.
+The diagonal values (2) determine a bounded operator: for fixed \(z\), divide \((R(z)k_a,k_a)\) by \(1-|a|^2\) to obtain the absolutely convergent series
+\(\sum_{i,j\ge0}(R(z)e_j,e_i)a^i\bar a^j\).
+At \(a=re^{i\theta}\), its \(k\)-th angular Fourier coefficient is the sum over \(i-j=k\) with powers \(r^{i+j}\); uniqueness of the power series in \(r\) recovers each matrix element. Consequently all subsequential limits agree, which by the initial compactness argument proves convergence of the full sequence.
+
+To identify the generalized resolvent explicitly, put \(a\) in both kernel arguments in Rovnyak's formula \cite[Theorem~1, (1) and (3)]{ref-R}. The product of its analytic logarithmic factors, using \(\log(\phi-\bar z)=\overline{\log(\phi-z)}\), gives precisely (2) after kernel normalization. The hypothesis \(\log^+|\phi|\in L^1\) follows from \(\phi\in L^2\). For a nonconstant symbol, Rovnyak's Theorem~7 identifies this family as a generalized resolvent of the closed symmetric operator obtained by closing \(T_\phi\) on analytic polynomials. This is also the closure of its restriction to \(H^1_+\), since Fourier polynomial approximation in \(H^1_+\) implies convergence in its Toeplitz graph norm. For the constant symbol \(\phi=c\), (2) determines \(R(z)=(c-z)^{-1}I\), the ordinary bounded resolvent.
+\end{proof}
 
 \section{From weak resolvents to the actual shift words}\label{from-weak-resolvents-to-the-actual-shift-words}
 
-For each real \(s\), the weak operator limits of \(U_j(s)=e^{isA_j}\) exist and depend only on \(\phi\). Indeed, for each \(f\in H^1_+\) the scalar spectral measures of \(A_j\) at \(f\) are uniformly tight by \(\sup_j\|A_j f\|^2<\infty\). All limit measures have the same Cauchy transform \((R(z)f,f)\) by Lemma 1 and are therefore equal. Pairing against \(\exp(is\lambda)\), then polarizing on \(H^1_+\), and using density and \(\|U_j(s)\|=1\) proves the assertion for arbitrary test vectors. It also holds for strongly convergent input and output vectors by these bounds. We do not need or assert that the resulting family is a unitary group or that convergence is strong.
+We next derive a consequence of Lemma~\ref{lem:res} for finite products. In its notation let \(U_j(s)=e^{isA_j}\). For each real \(s\), the weak operator limits of \(U_j(s)\) exist and depend only on \(\phi\). Indeed, for each \(f\in H^1_+\) the scalar spectral measures of \(A_j\) at \(f\) are uniformly tight by \(\sup_j\|A_j f\|^2<\infty\). All limit measures have the same Cauchy transform \((R(z)f,f)\) by Lemma 1 and are therefore equal. Pairing against \(\exp(is\lambda)\), then polarizing on \(H^1_+\), and using density and \(\|U_j(s)\|=1\) proves the assertion for arbitrary test vectors. The conclusion also holds for norm-convergent input and output vectors, by the unitary norm bound. The limit is a family of bounded operators, at this point characterized only in the weak operator topology.
 
 Write \(B=S^*\) and \(g_j=-S^*\Pi\phi_j\). On \(H^1_+\), or on all of \(\mathcal H\) in the bounded \(d_j=0\) case, the exact rank-one identity is
 
@@ -159,13 +219,36 @@ For \(T_{\phi_j}\) this is immediate on basis functions by checking \(e_0\) sepa
                   U_j(s)(g_j\otimes1)U_j(t-s)\,ds. \tag{11}
 \]
 
-The integrals are oriented for negative \(t\). Differentiate on the invariant domain (its invariance follows by the spectral theorem); the commutator is bounded, so the integrated identity extends to the whole space. One may also differentiate on each fixed domain vector by difference quotients, since \(B\) maps the domain into itself, then extend the strongly continuous bounded identity. There is no differentiation of a limiting family.
+For a vector in the domain of \(A_j\), the spectral theorem gives invariance under \(U_j(t)\) and differentiability of its orbit. Since \(B\) preserves this domain, the product rule yields
+\[
+ \frac{d}{dt}\left[U_j(t)BU_j(-t)\right]
+ =-id_j U_j(t)BU_j(-t)+iU_j(t)(g_j\otimes1)U_j(-t)
+\]
+on domain vectors, with the right side bounded on \(\mathcal H\). Multiplying by the scalar integrating factor \(e^{id_jt}\) and integrating, then multiplying on the right by \(U_j(t)\), gives (11). The integration is along the oriented interval from \(0\) to \(t\), also for \(t<0\), and extends by density to all of \(\mathcal H\).
 
-We claim every scalar pairing of a fixed finite word formed from \(B\) and \(U_j(t_\ell)\), with every \(t_\ell\) real and fixed, has a limit depending only on \(\phi\) and the limiting test vectors. Prove by induction on the number of \(B\)'s. With no \(B\), collapse consecutive propagators by the group law \emph{before} taking a weak limit. In general move each \(B\) to the left by (11); in the first term this decreases the finite number of inversions (a propagator to the left of a \(B\)); all adjacent propagators can again be combined. In the integral term the rank-one insertion splits the scalar pairing into two scalar pairings, each a word with strictly fewer \(B\)'s than before (the particular \(B\) was removed). The extra input vectors there are \(g_j\to -S^*\Pi\phi\) and \(1\). Induction gives pointwise limits of the scalar integrands for every \(s\); the integrands are bounded by the product of the vector norms because all unitaries and shifts are contractions and the \(g_j\) are bounded in norm. Dominated convergence gives the integral limits, and \(d_j\to0\) fixes the scalar phases. Finally a fully reordered word \(B^r U_j(t)\) has the single-propagator limit already established, with a fixed adjoint shift on the output vector. This proves the claim for strongly convergent input/output vectors as well. In particular, two families with different generators but the same limiting \(\phi\) and \(d_j\to0\) have exactly the same limiting scalar shift words.
+\begin{proposition}\label{prop:words}
+Let \(F_j\) be any finite word in \(B\) and \(U_j(t_\ell)\), where the pattern of operators and all \(t_\ell\in\mathbb R\) are fixed. For norm-convergent vectors \(f_j\to f\), \(h_j\to h\) in \(\mathcal H\), the scalar \((F_j f_j,h_j)\) has a limit depending only on \(\phi\), the word pattern and times, and \(f,h\).
+\end{proposition}
+\begin{proof}
+Induct lexicographically on the number of occurrences of \(B\) and the number of inversions, counting pairs in which a propagator precedes a \(B\). When there is no inversion, adjacent propagators combine by the group law to give \(B^r U_j(t)\), whose pairing reduces to a single propagator with output vector \((B^*)^r h_j\). This includes words with no shift and with no propagator.
+
+Otherwise choose an adjacent pair \(U_j(t)B\) and write \(F_j=L_j U_j(t)B M_j\) with left and right words \(L_j,M_j\). By (11),
+\begin{align*}
+ (F_j f_j,h_j)
+ &=e^{-id_jt}(L_j B U_j(t)M_j f_j,h_j)\\
+ &\quad+i\int_0^t e^{-id_j(t-s)}
+ (U_j(t-s)M_j f_j,1)
+ (L_j U_j(s)g_j,h_j)\,ds .
+\end{align*}
+The first word has the same shift count and one fewer inversion. Each pairing in the second line contains strictly fewer shifts than \(F_j\). Moreover \(g_j\to -S^*\Pi\phi\) in norm, and for fixed \(s\) all times in the two words are fixed real numbers. The induction hypothesis gives a limit for both pairings. Their product is bounded by
+\(\|f_j\|\,\|g_j\|\,\|h_j\|\), uniformly in \(s,j\), because each word is a contraction. Dominated convergence on the finite oriented interval, together with \(d_j\to0\), gives the integral limit and completes the induction.
+\end{proof}
+
+In particular the two regularizations in Lemma~\ref{lem:res} have identical limiting scalar shift words.
 
 \section{Identification for BO}\label{identification-for-bo}
 
-For real data, Gérard's explicit periodic BO formula \cite[Theorem~3 and Remark~1]{ref-G}, in the scaling of \cite[(12)]{ref-M}, gives for \(k\ge0\)
+Gérard's explicit periodic BO formula \cite[Theorem~3 and Remark~1]{ref-G} applies to real \(L^2\) data at unit dispersion. If \(v\) denotes the unit-dispersion solution with datum \(u_0/\varepsilon\), then \(u^\varepsilon(t)=\varepsilon v(\varepsilon t)\) is the solution with dispersion \(\varepsilon\) and datum \(u_0\). Substitution into the Fourier formula gives, as in \cite[(12)]{ref-M}, for \(k\ge0\)
 
 \[
  \widehat {u^\varepsilon(t)}(k)
@@ -173,9 +256,14 @@ For real data, Gérard's explicit periodic BO formula \cite[Theorem~3 and Remark
       \left(\left[e^{2it(\varepsilon D-T_{u_0})} S^*\right]^k\Pi u_0,1\right). \tag{12}
 \]
 
-One can use \cite[Remark~1]{ref-G} directly for fixed positive \(\varepsilon\). Alternatively, at that fixed \(\varepsilon\) start with bounded smooth approximations to \(u_0\); the associated self-adjoint operators converge in strong resolvent because they converge on the common domain \(H^1_+\) to the self-adjoint fixed-\(\varepsilon\) operator there. More explicitly, test the resolvent difference on \((\varepsilon D-T_{u_0}-z)f\) with \(f\in H^1_+\) and use the uniform resolvent bound. The unitary groups then converge strongly, and fixed-\(\varepsilon\) BO continuity in \(L^2\) gives (12). This argument takes no uniform continuity in \(\varepsilon\) for granted.
+For clarity, the extension of this formula from smooth data can also be made at each fixed \(\varepsilon>0\). Take real smooth \(u_{0,n}\to u_0\) in \(L^2\), and set \(A_n=\varepsilon D-T_{u_{0,n}}\), \(A=\varepsilon D-T_{u_0}\). They are self-adjoint on \(H^1_+\) by the same relative bound used in Lemma~\ref{lem:res}. For \(f\in H^1_+\) and \(z\notin\mathbb R\),
+\[
+ [(A_n-z)^{-1}-(A-z)^{-1}](A-z)f
+ =(A_n-z)^{-1}(A-A_n)f\longrightarrow0 .
+\]
+The range of \(A-z\) is all of \(\mathcal H\), which gives strong resolvent convergence. Consequently \(e^{itA_n}\to e^{itA}\) strongly for fixed \(t\) by self-adjoint functional calculus. Uniform bounds on the factors allow passage to the finite words in (12), and \(L^2\)-continuity of the BO flow at fixed dispersion identifies the left side.
 
-Let \(u_M\) be the signed clipping of \(u_0\) at height \(M\), so \(u_M\to u_0\) in \(L^2\). Apply the comparison of shift words to \(A_\varepsilon=\varepsilon D-T_{u_0}\) and \(A_M=-T_{u_M}\). Both have limiting symbol \(\phi=-u_0\); the first vectors are respectively \(\Pi u_0,\Pi u_M\). By \cite[Proposition~2.2, (14), and Theorem~1.1]{ref-M} the paired word for \(A_M\) equals \(\widehat{Z[u_M](t)}(k)\). Mæhlen's strong \(L^2\)-continuity of the transport-collapse map \cite[Theorem~1.2]{ref-M} gives its limit \(\widehat{Z[u_0](t)}(k)\). The remaining phase in (12) tends to 1. Negative Fourier modes follow by reality. This shows convergence at every fixed time and every mode.
+Let \(u_M\) be the signed clipping of \(u_0\) at height \(M\), so \(u_M\to u_0\) in \(L^2\). Apply Proposition~\ref{prop:words} to \(A_\varepsilon=\varepsilon D-T_{u_0}\) and \(A_M=-T_{u_M}\). Both have limiting symbol \(\phi=-u_0\); the first vectors are respectively \(\Pi u_0,\Pi u_M\). Taking any sequence \(\varepsilon_j\downarrow0\) on the one hand and any sequence \(M_j\to\infty\) on the other, the corresponding scalar word limits coincide. By \cite[Proposition~2.2, (14), and Theorem~1.1]{ref-M} the paired word for \(A_M\) equals \(\widehat{Z[u_M](t)}(k)\). Mæhlen's strong \(L^2\)-continuity of the transport-collapse map \cite[Theorem~1.2]{ref-M} gives its limit \(\widehat{Z[u_0](t)}(k)\). The remaining phase in (12) tends to 1. Negative Fourier modes follow by reality. This shows convergence at every fixed time and every mode.
 
 For completeness, the integral in (1) is defined almost everywhere for each fixed \(t\): by Tonelli and the invariance of Haar measure under \(x\mapsto x-2ty\), the integral of the absolute indicator difference over \((x,y)\) equals \(\|u_0\|_1\). The same argument for the difference of two such signed indicators bounds the \(L^1\) difference of their profiles by \(\|u_0-v_0\|_1\). Thus the bounded truncations converge in \(L^1\) to the literal integral in (1), which is the \(L^2\) limit already obtained.
 
@@ -186,13 +274,11 @@ To get the asserted compact-time weak topology, for each fixed integer \(k\) the
  \le |k|\,\|u_0\|_2^2 +\varepsilon |k|^2\|u_0\|_2 .
 \]
 
-Indeed the quadratic convolution is bounded by the \(L^1\) norm of \((u^\varepsilon)^2\), and the Fourier coefficient of the dispersive term is \(\varepsilon ik|k|\widehat{u^\varepsilon}(k)\). This yields compact-time equicontinuity of each coefficient (with \(k=0\) constant). Since the limiting curve is continuous, pointwise convergence is locally uniform for each mode. Approximate any fixed \(L^2\) test function by a trigonometric polynomial, using the uniform \(L^2\) bound of \(u^\varepsilon\) and \(\|Z[u_0](t)\|_2\le\|u_0\|_2\) from \cite{ref-M}; this upgrades the result to \(C(\mathbb R,L^2_{\rm w})\). No subsequence, small-time restriction, smoothness, or assumption on unbounded signs remains. This proves (1).
+Indeed the quadratic convolution is bounded by the \(L^1\) norm of \((u^\varepsilon)^2\), and the Fourier coefficient of the dispersive term is \(\varepsilon ik|k|\widehat{u^\varepsilon}(k)\). This yields compact-time equicontinuity of each coefficient (with \(k=0\) constant). Since the limiting curve is continuous, pointwise convergence is locally uniform for each mode. Approximate any fixed \(L^2\) test function by a trigonometric polynomial, using the uniform \(L^2\) bound of \(u^\varepsilon\) and \(\|Z[u_0](t)\|_2\le\|u_0\|_2\) from \cite{ref-M}; this gives convergence against every fixed test, uniformly on compact time intervals, and proves Theorem~\ref{thm:main}.
 
 \section{Relation to earlier work}
 
-For periodic bell-shaped data, convergence was proved by Gassot \cite{ref-Gassot}. Mæhlen \cite[Theorems~1.1--1.2 and Remark~2.3]{ref-M} proved the bounded case and observed the one-sided semibounded extensions. The signed transport-collapse formula and its continuity in \(L^2\) are inputs here. The new result is convergence of the positive-dispersion flow for every fixed real \(L^2\) circle datum. On the line, Gérard \cite{ref-GerardLine} treats bounded \(L^2\) data, and Chen \cite[Theorem~1.4]{ref-Chen} extends the limit to some unbounded, locally bounded data with sublinear growth. These are not periodic results. See also Gassot, Gérard and Miller \cite[Section~3.1]{ref-Survey} for the real-line explicit formula and its small-dispersion applications.
-
-Rovnyak \cite[Theorems~1 and~7]{ref-R} constructs the generalized Toeplitz resolvent and obtains it by weak bounded-symbol approximation. Equation~(2) is the same kernel diagonal. The added step is selection by \(\varepsilon D\), and the argument for words needed in the actual periodic BO formula. The commutator in (10) is not new; see Gérard \cite[Section~2]{ref-G}. As explained in Gérard and Pushnitski \cite[Appendix~A]{ref-GP}, the Hartman--Wintner example has a real \(L^2\) symbol for which the minimal Toeplitz operator is not essentially self-adjoint. It rules out using essential self-adjointness for every symbol; it is not a counterexample to convergence proved here. No strong convergence of the BO solutions or weak solution property for post-shock Burgers dynamics is asserted.
+The periodic bell-shaped setting was studied by Gassot \cite{ref-Gassot}. On the line, Gérard \cite{ref-GerardLine} treats \(L^2\cap L^\infty\) data, and Chen \cite[Theorem~1.4]{ref-Chen} treats real \(L^2\) data which are locally bounded and of sublinear growth at infinity. See also Gassot, Gérard and Miller \cite[Section~3.1]{ref-Survey} for the real-line explicit formula and its small-dispersion applications. The commutator underlying Proposition~\ref{prop:words} is present in Gérard's derivation of the periodic solution formula \cite[Section~2]{ref-G}. In combination with the differential selection result of Lemma~\ref{lem:res}, it yields the full fixed-datum periodic extension. The limiting curve is the signed transport-collapse curve, whose relation to the Burgers entropy evolution is discussed in \cite[Theorem~1.2]{ref-M}.
 
 \paragraph{AI acknowledgment.} GPT-6.3 Astra assisted the research.
 

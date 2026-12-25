@@ -1,3 +1,5 @@
+See the [revised paper](proof.pdf) for the current proof.
+
 # The Lu–Rowlett conjecture on signed mean curvature at infinity
 
 Felix Dongting Fei · December 17, 2026

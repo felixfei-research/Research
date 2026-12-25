@@ -1,63 +1,19 @@
-% Options for packages loaded elsewhere
-\PassOptionsToPackage{unicode}{hyperref}
-\PassOptionsToPackage{hyphens}{url}
-%
-\documentclass[
-  11pt,
-]{article}
-\usepackage{amsmath,amssymb}
-\usepackage{iftex}
-\ifPDFTeX
-  \usepackage[T1]{fontenc}
-  \usepackage[utf8]{inputenc}
-  \usepackage{textcomp} % provide euro and other symbols
-\else % if luatex or xetex
-  \usepackage{unicode-math} % this also loads fontspec
-  \defaultfontfeatures{Scale=MatchLowercase}
-  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
-\fi
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
 \usepackage{lmodern}
-\ifPDFTeX\else
-  % xetex/luatex font selection
-\fi
-% Use upquote if available, for straight quotes in verbatim environments
-\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
-\IfFileExists{microtype.sty}{% use microtype if available
-  \usepackage[]{microtype}
-  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
-}{}
-\makeatletter
-\@ifundefined{KOMAClassName}{% if non-KOMA class
-  \IfFileExists{parskip.sty}{%
-    \usepackage{parskip}
-  }{% else
-    \setlength{\parindent}{0pt}
-    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
-}{% if KOMA class
-  \KOMAoptions{parskip=half}}
-\makeatother
-\usepackage{xcolor}
+\usepackage{amsmath,amssymb,amsthm}
 \usepackage[margin=1.02in]{geometry}
-\setlength{\emergencystretch}{3em} % prevent overfull lines
-\providecommand{\tightlist}{%
-  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
-\setcounter{secnumdepth}{5}
-\ifLuaTeX
-  \usepackage{selnolig}  % disable illegal ligatures
-\fi
-\usepackage{bookmark}
-\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
-\urlstyle{same}
-\hypersetup{
-  pdftitle={Lifting a Prescribed One-Particle Density through an Arbitrary Fermionic Wave Function},
-  pdfauthor={Felix Dongting Fei},
-  hidelinks,
-  pdfcreator={LaTeX via pandoc}}
-
+\usepackage[colorlinks=false,hidelinks]{hyperref}
+\hypersetup{pdftitle={Lifting a Prescribed One-Particle Density through an Arbitrary Fermionic Wave Function},pdfauthor={Felix Dongting Fei},pdflang={en-US}}
+\usepackage{microtype}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
 \title{Lifting a Prescribed One-Particle Density through an Arbitrary
 Fermionic Wave Function}
 \author{Felix Dongting Fei}
-\date{}
+\date{25 December 2026}
 
 \begin{document}
 \maketitle
@@ -66,84 +22,92 @@ For every \(N\ge 2\) and every finite spin multiplicity, we construct a
 jointly continuous operation that changes the density of a normalized
 fermionic \(H^1\) wave function to any admissible prescribed density. It
 returns the starting wave function unchanged when the density already
-agrees. The approximation is strong in \(H^1\) and does not enlarge the
+agrees. The dependence is in the strong \(H^1\) topology and does not enlarge the
 spin space. This answers the many-fermion part of Lieb's openness
 question. It also makes the square-root density map a Hurewicz fibration
 with contractible fibers. The construction uses a single equal-spin
-component near the full particle diagonal to insert a localized pure
-state with the residual density. It applies in every spatial dimension,
+component near the full particle diagonal to insert a localized
+antisymmetric wave function carrying the remaining density. It applies in every spatial dimension,
 with homogeneous Dirichlet conditions on an open domain and the usual
 \(H^1\) convention on the whole space.
 \end{abstract}
 
 \section{Question and results}\label{question-and-results}
 
-Lieb {[}L, p.~247, Question 2{]} asked whether convergence in the
+Lieb \cite[p.~247, Question 2]{L} asked whether convergence in the
 square-root Sobolev norm of one-particle densities can be lifted to
 strong Sobolev convergence to a particular prescribed wave function.
 Surjectivity onto the densities and continuity in the opposite direction
-are not enough. In the symmetric setting, Bindini and De Pascale {[}BDP,
-Theorems 1.1--1.2{]} established strong lifting for spinless nonnegative
+are not enough. In the symmetric setting, Bindini and De Pascale \cite[Theorems 1.1--1.2]{BDP} established strong lifting for spinless nonnegative
 or real starting states. Their work also already uses removal of excess
-marginal mass and a product residual at the \(L^2\) level {[}BDP, §2,
-Theorem 2.1{]}. The cumulative-coordinate orbital construction used
-below is due to Harriman {[}H{]}; compare {[}L, Theorem 1.2{]}.
+marginal mass and a product residual at the \(L^2\) level \cite[Sec.~2, Theorem 2.1]{BDP}. The cumulative-coordinate orbital construction used
+below is due to Harriman \cite{H}; compare \cite[Theorem 1.2]{L}.
 
-The earlier spinless manuscript {[}F{]} gives sequential exact lifting
-with a fixed auxiliary fibre. Here the spin labels are part of the
+In \cite{F} the spinless construction gives sequential exact lifting
+with a fixed auxiliary fibre. Here the spin labels are included in the
 permutation action, and the lift is jointly continuous in the given
-state and the target root density. We present the many-particle lifting
-theorem and its topological consequence. No one-particle classification
-or constrained-search continuity theorem is claimed in this paper;
-Garrigue's continuity question {[}G, Conjecture 3.8{]} is a distinct
-problem.
+state and the target square-root density. We study the space of all
+normalized Sobolev wave functions; the continuity of constrained-search
+energy functionals (Garrigue \cite[Conjecture 3.8]{G}) is a separate question.
 
-Let \(\Omega\subset\mathbb R^d\) be a nonempty open set, \(q\ge1\) a
+Let \(d\ge1\) and let \(\Omega\subset\mathbb R^d\) be a nonempty open set. Let \(q\ge1\) be a
 finite integer and \(K\) a nonzero separable complex Hilbert space.
-Usually \(K=\mathbb C\); the auxiliary value space is fixed throughout.
-Take normalized wave functions \[
+The case \(K=\mathbb C\) has no auxiliary value space. We keep \(K\)
+fixed throughout.
+For an integer \(N\ge2\), take normalized wave functions \[
  \Psi\in H^1_0(\Omega^N;(\mathbb C^q)^{\otimes N}\otimes K),
  \qquad \|\Psi\|_2=1,
 \] antisymmetric (\(-\)) or symmetric (\(+\)) under simultaneous
 permutations of position and spin labels, leaving \(K\) alone. Write
 \(\mathcal X_\pm\) for the corresponding spaces, with strong \(H^1\)
-topology. Under the integral below the norm includes \textbf{all} spin
-and auxiliary indices. For possibly unnormalized \(U\) put \[
+topology. The norm in the marginal integral is the norm in
+\((\mathbb C^q)^{\otimes N}\otimes K\). For possibly unnormalized \(U\) put \[
  \rho_U(x)=N\int_{\Omega^{N-1}} |U(x,X')|^2\,dX',\qquad
  p(U)=\sqrt{\rho_U}.
 \] Thus \(\|p(U)\|_2^2=N\|U\|_2^2\). Define \[
  \mathcal D=\{s\in H^1_0(\Omega;\mathbb R): s\ge0,\ \|s\|_2^2=N\}
 \] with the strong \(H^1\) topology. In the whole space \(H^1_0=H^1\).
 
-\textbf{Theorem 1.} For \(N\ge2\), on \(\mathcal X_-\) in every
+\begin{theorem}\label{thm:lift} For \(N\ge2\), on \(\mathcal X_-\) in every
 dimension, and on \(\mathcal X_+\) if \(d(N-1)>2\), there is a
 continuous map \[
  T:\mathcal X_\pm\times\mathcal D\longrightarrow\mathcal X_\pm,\qquad
  p(T(\Psi,s))=s,\qquad T(\Psi,p(\Psi))=\Psi .
  \tag{1}
-\] In particular \(p\) is open. The construction does not claim
-covariance under all spin rotations or global phases, or preservation of
-an additional spin subspace.
+\] In particular \(p\) is open.
+\end{theorem}
+The map uses a fixed spin component and a fixed unit vector in \(K\); it
+need not respect spin rotations, global phases or further spin constraints.
 
-\textbf{Corollary 2.} In the cases of Theorem 1, \(p\) is a Hurewicz
+\begin{corollary} In the cases of Theorem~\ref{thm:lift}, \(p\) is a Hurewicz
 fibration and every fiber is contractible.
+\end{corollary}
+\begin{proof}
 
-Indeed, any homotopy of target densities \(s(a,t)\) with initial lift
+The wave-function space is nonempty: a determinant of \(N\) smooth
+orthonormal orbitals of disjoint support in \(\Omega\) supplies a fermionic
+state, and a normalized tensor power supplies a bosonic state. Equation~(1)
+then implies surjectivity. Any homotopy of target densities \(s(a,t)\) with initial lift
 \(\Psi(a)\) lifts by \(T(\Psi(a),s(a,t))\), for any parameter space. For
 a fixed \(s_0\), apply (1) to the normalized segment \[
  \sqrt N\,\frac{(1-t)p(\Psi)+t s_0}{\|(1-t)p(\Psi)+t s_0\|_2}.
 \] This strongly deformation retracts the wave-function sphere onto the
 fiber over \(s_0\). The sphere is contractible: radial normalization
 identifies it with the unit sphere of the infinite-dimensional separable
-Sobolev Hilbert subspace. In an orthonormal basis, first interpolate the
+Sobolev Hilbert subspace, which is infinite-dimensional since \(\Omega\)
+contains infinitely many disjoint open balls giving mutually orthogonal
+families of such determinants or tensor powers. In an orthonormal basis, first interpolate the
 identity to the unilateral shift and then the shift to the constant
-first basis vector, normalizing throughout. The first segment cannot hit
-zero since the shift has no eigenvector; the second cannot by
-orthogonality.
+first basis vector, normalizing throughout. For the first segment, \((1-t)u+tSu=0\) for \(0<t\le1\) would
+make a nonzero \(u\) an eigenvector of the unilateral shift \(S\), which
+has no eigenvectors. For the second, \(Su\) is orthogonal to the first
+basis vector, so the convex combination does not vanish. Restriction of
+this sphere contraction followed by the retraction contracts the fiber.
+\end{proof}
 
 \subsection{Sobolev conventions}\label{sobolev-conventions}
 
-We use zero extension of \(H^1_0\) functions. For Hilbert-valued \(U\),
+We use zero extension of \(H^1_0\) functions. For a Hilbert-valued Sobolev function \(U\),
 \(U\mapsto |U|\) is continuous from \(H^1\) to \(H^1\): the derivative
 is the real scalar product of \(\partial U\) with \(U/|U|\), taken to be
 zero at zeros. The derivative of \(U\) vanishes almost everywhere on its
@@ -151,17 +115,21 @@ zero set by scalar Sobolev locality in countably many coordinates.
 Strong convergence of the derivatives and dominated convergence along an
 a.e. convergent subsequence give the claim, by the subsequence
 criterion. In particular \(p\) is continuous by taking the remaining
-variables as Hilbert indices. We use the analogous usual continuity of
+variables and the spin and auxiliary values as Hilbert indices. If
+\(U\in H^1_0(\Omega^N)\) with those values, approximate \(U\) by compactly
+supported smooth functions with finite-dimensional values. Their marginal
+roots are supported on compact subsets of \(\Omega\), and continuity gives
+\(p(U)\in H^1_0(\Omega)\). We use the analogous usual continuity of
 positive parts, minima and maxima. These operations preserve zero
 boundary values, by approximation. We also use the elementary ideal
 property: if \(u\in H^1(\Omega)\) and \(|u|\le v\in H^1_0(\Omega)\),
 then \(u\in H^1_0\). For scalar real \(u\), clip it between \(\pm v_j\)
 for nonnegative compactly supported Sobolev approximants to \(v\) and
-pass to the limit; for Hilbert values use coordinates and finite-rank
-approximation.
+pass to the limit; the same clipping applies to the imaginary part of a complex scalar.
+For a Hilbert-valued \(u\), its scalar coordinates are thus in \(H^1_0\),
+and finite orthogonal projections converge strongly to \(u\) in \(H^1\).
 
-\section{A pure filler with small configuration
-diameter}\label{a-pure-filler-with-small-configuration-diameter}
+\section{Localized pure-state density representation}\label{a-pure-localized wave function-with-small-configuration-diameter}
 
 For \(X=(x_1,\ldots,x_N)\) let \[
  \bar x=N^{-1}\sum_i x_i,\qquad
@@ -169,7 +137,7 @@ For \(X=(x_1,\ldots,x_N)\) let \[
 \] This is distance to the full diagonal in Euclidean configuration
 space. We need the following localized form of representability.
 
-\textbf{Lemma 3.} For \(\ell>0\), \(w\in H^1_0(\Omega)\) nonnegative,
+\begin{lemma}\label{lem:local} For \(\ell>0\), \(w\in H^1_0(\Omega)\) nonnegative,
 one can choose a scalar real antisymmetric
 \(F_\ell(w)\in H^1_0(\Omega^N)\) continuously in \((\ell,w)\), such that
 \[
@@ -178,9 +146,8 @@ one can choose a scalar real antisymmetric
  C_{d,N}\big(\|\nabla w\|_2^2+\ell^{-2}\|w\|_2^2\big).
  \tag{2}
 \] There is a symmetric version obtained by taking absolute value.
-
-\emph{Proof.} First recall the Harriman--Lieb orbital construction {[}H,
-L, Theorem 1.2{]}. For a nonnegative \(f\in H^1_0(\Omega)\) of mass
+\end{lemma}
+\begin{proof} First recall the Harriman--Lieb orbital construction \cite{H,L}. For a nonnegative \(f\in H^1_0(\Omega)\) of mass
 \(m=\|f\|_2^2>0\), use its zero extension and set, with \(t\) the first
 Cartesian coordinate, \[
  a(t)=\left(\int_{\mathbb R^{d-1}} f(t,y)^2\,dy\right)^{1/2},
@@ -220,23 +187,36 @@ dilate the whole partition by a fixed multiple of \(\ell\). Put
 \(H^1_0(\Omega^N;\ell^2)\), with squared gradient bounded by the right
 hand side of (2), by the preceding estimate and the partition bounds.
 Every component vanishes outside \(R\le\ell\) since all particles in its
-support lie in the same ball. The vector is continuous in \((\ell,w)\):
-each component is, and for \(\ell\) in a compact subinterval of
-\((0,\infty)\) the tail estimates reduce to the \(H^1\) tails of \(w\)
-outside growing balls, locally uniformly along convergent sequences.
+support lie in the same ball. For \(\ell\) in a compact interval \([a,b]\subset(0,\infty)\), the supports of
+\(\eta_{z,\ell}\) with \(|z|>M\) lie outside a ball of radius \(c_aM-C_b\).
+The partition bounds and the determinant estimate give
+\[
+ \sum_{|z|>M}\|D(f_z)\|_{H^1}^2
+ \le C_{a,b,d,N}\int_{|x|>c_aM-C_b} (|\nabla w|^2+|w|^2)\,dx.
+\]
+For \(w_j\to w\) strongly in \(H^1\), these tails tend to zero uniformly
+along the sequence as \(M\to\infty\). Each of the finitely many remaining
+components is continuous in \((\ell,w)\); this proves the vector continuity.
 
 Let \(M=(\sum_z|D(f_z)|^2)^{1/2}\). It is symmetric, depends
 continuously on the inputs in \(H^1\), and has zero trace on all the
-above planes. This follows first for finite families by traces and the
-Lipschitz norm map, then by approximation. Define \[
+above planes. For a finite family, the trace of its Hilbert norm is the norm of its
+trace (approximate in \(H^1\) and use the trace theorem on each hyperplane).
+The assertion for the infinite family follows from \(H^1\) continuity of
+the norm and continuity of the trace. Define \[
  F_\ell(w)(X)=\operatorname{sgn}\left(\prod_{i<j}(x_j^1-x_i^1)\right) M(X).
 \] On the zero-trace subspace this multiplication is an \(H^1\)
-isometry: glue the chambers with matching zero traces after zero
-extension, or integrate by parts separately there. The ideal property
-gives the Dirichlet condition. The norm derivative inequality gives the
-gradient bound, and \(p(F_\ell(w))^2=\sum_z f_z^2=w^2\). In particular
-the squares have been added \textbf{without creating distinct
-statistical components}. This finishes the proof.
+isometry. Indeed the hyperplanes partition the full configuration space
+into finitely many chambers, each a polyhedral Lipschitz domain. After
+zero extension of \(M\), the signed restrictions have agreeing zero traces
+on their intervening faces, hence their distributional gradient is the
+piecewise signed gradient, with no surface term. The ideal property
+gives the Dirichlet condition. The gradient estimate follows from the
+norm derivative inequality, and Tonelli's theorem gives
+\(p(F_\ell(w))^2=\sum_z f_z^2=w^2\). Thus the construction gives a
+single scalar wave function with this density, rather than a statistical
+mixture.
+\end{proof}
 
 \section{Removing excess mass without losing Sobolev
 control}\label{removing-excess-mass-without-losing-sobolev-control}
@@ -260,33 +240,43 @@ by one, converges pointwise along a subsequence wherever the limiting
 \] Set \(\theta=0\) where \(r=0\). Thus \(h\ge\delta\) and
 \(b\ge\delta s\).
 
-\textbf{Lemma 4.} Write \(a_0=\theta\), \(a_1=h\) and, for
-\(\alpha\in\{0,1\}^N\), \[
+\begin{lemma}\label{lem:truncate} Write \(a_0=\theta\), \(a_1=h\) and, for
+\(\alpha\in\{0,1\}^N\) (with \(\underline{0}=(0,\ldots,0)\)), \[
  U_\alpha(X)=\Psi(X)\prod_{j=1}^N a_{\alpha_j}(x_j).
 \] The \(U_\alpha\) are jointly continuous \(H^1_0\)-valued functions of
-\((\Psi,s)\), taking the values \(U_{\boldsymbol 0}=\Psi\) and all other
+\((\Psi,s)\), taking the values \(U_{\underline{0}}=\Psi\) and all other
 \(U_\alpha=0\) when \(s=r\). Also \(b\) is continuous into \(H^1_0\),
-taking value zero there. For \(V=U_{\boldsymbol 0}\) the initial
+taking value zero there. For \(V=U_{\underline{0}}\) the initial
 residual \[
  w_0=\sqrt{s^2-\rho_V}
 \] is well defined, continuous in \(H^1_0\), and satisfies
 \(\|w_0\|_2^2\le C_N E\).
-
-\emph{Proof.} The weighted derivatives, defined first on \(\{r>0\}\) and
+\end{lemma}
+\begin{proof} The weighted derivatives, defined first on \(\{r>0\}\) and
 zero elsewhere, satisfy \[
  r\nabla\theta=c\big(\nabla m-(m/r)\nabla r\big),
  \qquad r\nabla h=-(\theta/h)\,r\nabla\theta .
-\] The first has \(L^2\) norm at most \(E\), by
-\(\nabla m-\nabla r=-\nabla(r-s)_+\); the second has norm at most
+\] Indeed with \(u=(r-s)_+\) we have \(m=r-u\), so that
+\(r\nabla\theta=c[-\nabla u+(u/r)\nabla r]\). The Sobolev chain rule
+implies \(\|\nabla u\|_2\le\|\nabla(r-s)\|_2\); hence the first
+weighted derivative has \(L^2\) norm at most \(E\), and the second has norm at most
 \(E/\delta\). Both depend continuously in \(L^2\) when \(E>0\), by the
 same argument as for \(E\), and tend to zero when \(E\to0\).
 
-Here is a justification of the product rule and continuity even at
-nodes. Replace \(\theta\) by \(c\,m/(r+\varepsilon)\) and \(h\) by the
+The product rule extends across the nodal set as follows. Replace \(\theta\) by \(c\,m/(r+\varepsilon)\) and \(h\) by the
 associated square root. These bounded factors have locally
-square-integrable derivatives, and the weighted derivatives converge in
-\(L^2\) as \(\varepsilon\downarrow0\) by the formulas and domination by
-a constant times \(|\nabla m|+|\nabla r|\) for fixed \(\delta>0\).
+square-integrable derivatives, and their weighted derivatives converge in
+\(L^2\) as \(\varepsilon\downarrow0\): explicitly,
+\[
+ r\nabla\theta_\varepsilon
+ =c\left(\frac{r}{r+\varepsilon}\nabla m
+       -\frac{rm}{(r+\varepsilon)^2}\nabla r\right),
+ \qquad r\nabla h_\varepsilon
+ =-\frac{\theta_\varepsilon}{h_\varepsilon}r\nabla\theta_\varepsilon .
+\]
+Since \(m\le r\), the two fractions in the first expression are bounded by
+one; also \(h_\varepsilon\ge\delta\). Both converge by dominated convergence
+and Sobolev locality.
 Product rules hold locally in \(W^{1,1}\), and every
 differentiated-factor term is in \(L^2\) since \[
  \big\|\Psi\,\nabla a(x_j)\big\|_2^2
@@ -324,14 +314,17 @@ on \(s\le r\) use \(b=\delta s\). On \(s>r\) write \[
  \nabla b=\frac{s}{b}(\nabla s-\nabla r)+
  \frac{s-c^2r}{b}\nabla r.
 \] The first term has norm at most \(E/\delta\). The second multiplier
-lies in \([0,1]\) and tends to zero at positive limiting \(r\) as
-\(E\to0\), since it is bounded by \(\sqrt{(s-r)/s}+\delta\). Again use
+lies in \([0,1]\), since \((s-c^2r)^2\le s^2-c^2r^2\) for \(0\le r<s\),
+and tends to zero at positive limiting \(r\) as
+\(E\to0\), since writing the numerator as \((s-r)+\delta^2r\) and using
+\(b^2\ge s(s-r)\) and \(b\ge\delta s\) bounds it by
+\(\sqrt{(s-r)/s}+\delta\). Again use
 locality at zero. The bound \[
  \|b\|_2^2\le\delta^2 N+2\sqrt N\,\|s-r\|_2
 \] and \(b\le s\) settle the norm and boundary assertions.
 
 Finally the identity \(\theta^2+h^2=1\) gives \[
- s^2-\rho_V=b^2+\sum_{\alpha\ne\boldsymbol0,\ \alpha_1=0}
+ s^2-\rho_V=b^2+\sum_{\alpha\ne\underline{0},\ \alpha_1=0}
  N\int |U_\alpha(x,X')|^2\,dX'.
  \tag{4}
 \] Taking the Hilbert norm of this list of components proves the
@@ -341,10 +334,11 @@ As \(s\) and \(r\) have equal mass in square, \[
  =N\int |\Psi|^2(1-\prod_j\theta(x_j)^2)
  \le N\int_\Omega r^2(1-\theta^2)
  =N\|b\|_2^2.
-\] This proves the lemma.
+\] Since \(\delta^2\le E\) and \(\|s-r\|_2\le E\), the preceding
+bound on \(b\) yields \(\|w_0\|_2^2\le C_NE\).
+\end{proof}
 
-\section{A tube for the residual and completion of Theorem
-1}\label{a-tube-for-the-residual-and-completion-of-theorem-1}
+\section{Localization near the full diagonal and proof of Theorem~\ref{thm:lift}}
 
 Let \(P\) project onto the component in which all spin labels are \(1\),
 retaining all auxiliary indices. This projection commutes with the
@@ -355,9 +349,12 @@ antisymmetric. For every such function \(A\) after zero extension, \[
  \tag{5}
 \] Indeed use orthogonal coordinates consisting of the scaled center of
 mass and \(D=d(N-1)\) relative coordinates, in which \(R\) is the
-relative radius. At fixed center the integral of \(A\) over the relative
-ball vanishes by a transposition. Apply the scaled mean-zero Poincaré
-inequality on the ball and integrate over the center. This includes
+relative radius. Every particle permutation preserves the center and acts orthogonally
+on the relative space. At almost every fixed center the Bochner integral
+of \(A\) over the relative ball vanishes, since a transposition changes its
+sign while preserving the ball and Lebesgue measure. Apply the mean-zero
+Poincaré inequality on the ball of radius \(2\ell\), coordinatewise in the
+value Hilbert space, and integrate over the center. This includes
 \(D=1\). For bosons with \(D>2\), replace (5) by \[
  \ell^{-2}\int_{R<2\ell}|A|^2
  \le 4\int_{R<2\ell} |A|^2/R^2,\qquad
@@ -366,9 +363,12 @@ inequality on the ball and integrate over the center. This includes
 \] the ordinary Hardy inequality on the same relative space. Thus for
 either statistics the left side is \(o(1)\) as \(\ell\downarrow0\) even
 for a strongly \(H^1\) convergent family \(A\) of the specified
-symmetry. For (5) use absolute continuity of the integral for the
-limiting gradient; for (6) use strong convergence after division by
-\(R\).
+symmetry. For (5), if \(A_j\to A\) in \(H^1\) and \(\ell_j\to0\), then the
+right-hand side is bounded by
+\(2C_{d,N}(\|\nabla(A_j-A)\|_2^2+\int_{R<2\ell_j}|\nabla A|^2)\),
+which tends to zero. For (6), the Hardy inequality similarly implies
+\(A_j/R\to A/R\) in \(L^2\); absolute continuity of the integral gives the
+same conclusion.
 
 If \(E>0\), set \(\ell=E^{1/4}\). Take a smooth angle
 \(\gamma:[0,\infty)\to[0,\pi/2]\) equal to zero on \([0,1]\) and
@@ -380,73 +380,58 @@ If \(E>0\), set \(\ell=E^{1/4}\). Take a smooth angle
  w=(w_0^2+\rho_B)^{1/2}.
 \] This is continuous in \(H^1_0\) away from \(E=0\) and satisfies
 \(w^2=s^2-\rho_G\). Along any convergent sequence tending to
-\(s=p(\Psi)\), Lemma 4 gives \(V\to\Psi\) in \(H^1\). Estimates (5) or
-(6) with \(A=PV\) absorb the \(O(\ell^{-1})\) derivatives of the cutoff.
-Consequently \[
+\(s=p(\Psi)\), Lemma~\ref{lem:truncate} gives \(V\to\Psi\) in \(H^1\). Indeed \(B\) and \(G-V\) are supported in the tube \(R<2\ell\)
+and have pointwise norm bounded by \(|PV|\). Their gradients there are
+bounded by \(|\nabla PV|+C\ell^{-1}|PV|\), since \(R\) is a distance
+function. The shrinking-tube estimate and strong convergence of \(PV\)
+therefore give \[
  G\to\Psi,\quad B\to0\quad\text{in }H^1,\qquad
  \ell^{-2}\|B\|_2^2\to0 .
-\] The norm map, (4), and \(\ell^{-2}\|w_0\|_2^2\le C_N\sqrt E\) now
-give \[
+\] The Hilbert norm representation (4) and the preceding convergence give
+\(w_0\to0\) and \(p(B)\to0\) in \(H^1\). Also
+\(\|w\|_2^2=\|w_0\|_2^2+N\|B\|_2^2\), where
+\(\ell^{-2}\|w_0\|_2^2\le C_N\sqrt E\). Thus \[
  \|w\|_{H^1}\to0,\qquad \ell^{-2}\|w\|_2^2\to0 .
  \tag{7}
 \]
 
-Embed the filler from Lemma 3 in the all-\(1\) spin component and a
+Embed the localized wave function from Lemma~\ref{lem:local} in the all-\(1\) spin component and a
 fixed unit direction in \(K\), using its symmetric version for bosons.
 Call this embedding \(J\). Set \[
  T(\Psi,s)=G+J F_\ell(w)\quad(E>0),\qquad T(\Psi,r)=\Psi .
-\] There is no interference: on the filler's support \(PG=0\) and other
-spin components are orthogonal. Hence \(p(T)^2=\rho_G+w^2=s^2\), giving
+\] The cross term vanishes pointwise: on the support of \(JF_\ell(w)\),
+\(PG=0\), and the remaining spin components are orthogonal to its spin
+component. Hence \(p(T)^2=\rho_G+w^2=s^2\), giving
 normalization as well. Permutation symmetry and Dirichlet conditions are
 preserved. Away from equality, continuity follows from the lemmas and
 the cutoff formulas; at equality it follows from (2) and (7). This
 proves (1). Fixing \(\Psi\) and varying \(s\) near \(r\) proves
 openness.
 
-\section{References and scope}\label{references-and-scope}
+\paragraph{AI acknowledgment.} GPT-6.3 Astra assisted the research.
 
-\begin{itemize}
-\tightlist
-\item
-  {[}L{]} E. H. Lieb,
-  \href{https://doi.org/10.1002/qua.560240302}{Density functionals for
-  Coulomb systems}, International Journal of Quantum Chemistry
-  \textbf{24} (1983), 243--277. See (1.6), Theorem 1.2, p.~247 Questions
-  1 and 2, and Theorem 1.3. Continuity in the forward direction is
-  classical.
-\item
-  {[}H{]} J. E. Harriman,
-  \href{https://doi.org/10.1103/PhysRevA.24.680}{Orthonormal orbitals
-  for the representation of an arbitrary density}, Physical Review A
-  \textbf{24} (1981), 680. The cumulative-coordinate orbital method is
-  not new.
-\item
-  {[}BDP{]} U. Bindini and L. De Pascale,
-  \href{https://doi.org/10.1007/s00205-026-02207-2}{From Wave-Functions
-  to Single Boson Densities}, Archive for Rational Mechanics and
-  Analysis \textbf{250} (2026), article 44. See §1 for the lifting
-  question and their bosonic results.
-\item
-  {[}G{]} L. Garrigue,
-  \href{https://arxiv.org/pdf/2101.01127v2\#page=13}{Building Kohn--Sham
-  potentials for ground and excited states}, arXiv:2101.01127v2. See §2
-  and Conjecture 3.8 for ground-state constrained-search continuity, a
-  separate assertion.
-  \href{https://doi.org/10.1007/s00205-022-01804-1}{Journal version}.
-\item
-  {[}F{]} F. D. Fei,
-  \href{https://github.com/felixfei-research/Research/tree/76d83e54546fc557dc6c6b93ce7336979ab50f98/physics/mathematical-physics/spinless-fermionic-density-lifting}{Strong
-  lifting of spinless fermionic densities and continuity of the
-  Levy--Lieb and Lieb functionals}, manuscript (2026). The strong
-  lifting in that version is spinless with fixed ancillary fibres.
-\end{itemize}
+\begin{thebibliography}{9}
+\bibitem{L} E. H. Lieb, \emph{Density functionals for Coulomb systems},
+International Journal of Quantum Chemistry \textbf{24} (1983), 243--277.
+\href{https://doi.org/10.1002/qua.560240302}{DOI}.
 
-The central construction is the continuous, exact change of density
-through the given pure state, using the weighted two-component
-truncation, a low-cost diagonal channel, and a single localized filler.
-It is distinct from choosing one determinant for each density, finding a
-ground-state representing potential, or transporting only a nonnegative
-configuration probability. For bosons the many-particle argument above
-makes no claim for \(d(N-1)\le2\).
+\bibitem{H} J. E. Harriman, \emph{Orthonormal orbitals for the
+representation of an arbitrary density}, Physical Review A \textbf{24}
+(1981), 680--682. \href{https://doi.org/10.1103/PhysRevA.24.680}{DOI}.
 
+\bibitem{BDP} U. Bindini and L. De Pascale, \emph{From Wave-Functions
+to Single Boson Densities}, Archive for Rational Mechanics and Analysis
+\textbf{250} (2026), article 44.
+\href{https://doi.org/10.1007/s00205-026-02207-2}{DOI};
+\href{https://arxiv.org/abs/1907.02024}{arXiv:1907.02024}.
+
+\bibitem{G} L. Garrigue, \emph{Building Kohn--Sham potentials for ground
+and excited states}, \href{https://arxiv.org/abs/2101.01127v2}{arXiv:2101.01127v2}.
+\href{https://doi.org/10.1007/s00205-022-01804-1}{Journal version}.
+
+\bibitem{F} F. D. Fei, \emph{Strong lifting of spinless fermionic
+densities and continuity of the Levy--Lieb and Lieb functionals},
+manuscript (2026).
+\href{https://github.com/felixfei-research/Research/tree/76d83e54546fc557dc6c6b93ce7336979ab50f98/physics/mathematical-physics/spinless-fermionic-density-lifting}{GitHub}.
+\end{thebibliography}
 \end{document}

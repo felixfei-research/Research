@@ -6,7 +6,7 @@
 \title[Algebraic decay in the marginal XY model]{Algebraic decay of correlations in the two-dimensional XY model with inverse-fourth interactions}
 \author{Felix Dongting Fei}
 \hypersetup{pdftitle={Algebraic decay of correlations in the two-dimensional XY model with inverse-fourth interactions},pdfauthor={Felix Dongting Fei}}
-\date{December 17, 2026}
+\date{December 17, 2026; revised December 24, 2026}
 \begin{document}
 \begin{abstract}
 For the ferromagnetic classical XY model on finite subsets of the square lattice with free boundary, or on square tori, inverse-fourth upper bounds on the interactions imply a volume-uniform algebraic upper bound on spin correlations at every positive temperature. A correlation-dependent estimate of the cost of complex rotation turns the marginal logarithmic bound first into summable decay on logarithmic distance scales and then into algebraic decay. The result excludes a positive logarithmic-power asymptotic in free or periodic limits of the pure inverse-fourth model.
@@ -32,7 +32,7 @@ The same bound holds in every free or periodic thermodynamic limit with this env
 \end{theorem}
 Messager, Miracle-Sol\'e and Ruiz \cite[Theorem 1(c) and pp.~87--88]{MMR} obtained a negative power of the logarithm at the inverse-fourth endpoint and asked about the marginal distinction from faster-decaying interactions. Gagnebin and Velenik \cite[Section~1.4]{GV} establish algebraic bounds for a broad class with faster interaction decay, but do not give this marginal estimate. The present result concerns ferromagnetic XY interactions and the indicated boundary limits.
 
-In particular it applies to \(J(z)=|z|^{-4}\), and also to the periodic interaction formed by summing its images: with a shortest displacement representative on a square torus of side \(L\), finitely many nearby images are bounded by a constant times the shortest-distance inverse fourth power, and the other images sum to \(O(L^{-4})\). For this exact cosine model, the upper bound is incompatible with \(C(r)\sim c(\log r)^{-\eta}\) with \(c,\eta>0\), the low-temperature asymptotic proposed by Pan, Fan and Deng \cite{PFD}. This includes the positive nearest-neighbor and long-range choices in their Eqs.~(28)--(30), and the uniform model of Eq.~(35): its scale \(A_L\) is uniformly bounded because the normalization sum includes the nearest neighbors. An angular average retains the same upper bound. The contradiction is only to a positive pure logarithmic-power asymptotic of the indicated infinite-volume correlation, not to finite-distance numerical fits. We do not identify an exact exponent, a universality class, or a transition mechanism. See \cite{WWK} for a different physical picture of the crossover.
+In particular it applies to \(J(z)=|z|^{-4}\), and also to the periodic interaction formed by summing its images: with a shortest displacement representative on a square torus of side \(L\), finitely many nearby images are bounded by a constant times the shortest-distance inverse fourth power, and the other images sum to \(O(L^{-4})\). For this exact cosine model, the upper bound is incompatible with \(C(r)\sim c(\log r)^{-\eta}\) with \(c,\eta>0\), the low-temperature asymptotic proposed by Pan, Fan and Deng \cite{PFD}. This includes the positive nearest-neighbor and long-range choices in their Eqs.~(28)--(30), for which a next-nearest-neighbor term bounds the normalization denominator below and hence bounds the long-range prefactor uniformly, and the uniform model of Eq.~(35), whose scale \(A_L\) is bounded by the nearest-neighbor terms. An angular average retains the upper bound. Thus a positive logarithmic-power law cannot be the infinite-volume asymptotic of the specified cosine models; finite-distance fits need not reproduce the asymptotic behavior. The upper bound does not determine the decay exponent or the transition mechanism. See \cite{WWK} for a different physical picture of the crossover.
 
 \section{A correlation-dependent complex rotation}
 For every \(B\ge0\), let \(F_B(r)\) be the supremum of the correlation over the stated finite families and pairs with \(d(x,y)\ge r\). It is nonincreasing in \(r\) and is bounded by one. It is nonnegative by the expansion
@@ -54,10 +54,18 @@ Translate each angle contour by \(ia_u\) as in McBryan and Spencer \cite{MS}. Th
            \frac{Z((K_{uv}\cosh(a_u-a_v))_{uv})}{Z(K)},\qquad
  C_{xy}=\langle\cos(\theta_x-\theta_y)\rangle_K.
 \]
-The derivative of \(\log Z\) in a bond coupling is its cosine correlation. Write \(b_0=\cosh1\). First interpolate the bonds with \(|a_u-a_v|\le1\), leaving the others unchanged. Throughout this stage all couplings obey the envelope with \(b_0B\), so the derivative for bond \(\{u,v\}\) is at most \(F_{b_0B}(d(u,v))\). Only afterward interpolate the remaining bonds, for which the derivative is bounded by one. Thus no bound on the global envelope of the most strongly boosted bonds is needed.
+The derivative of \(\log Z\) in a bond coupling is its cosine correlation. Write \(b_0=\cosh1\). First interpolate the bonds with \(|a_u-a_v|\le1\), leaving the others unchanged. Throughout this stage all couplings obey the envelope with \(b_0B\), so the derivative for bond \(\{u,v\}\) is at most \(F_{b_0B}(d(u,v))\). Only afterward interpolate the remaining bonds, for which the derivative is bounded by one. Writing \(\mathcal L=\{\{u,v\}:|a_u-a_v|\le1\}\) and \(\mathcal H\) for its complement among the bonds, integration of these derivative bounds gives
+\[
+ \begin{aligned}
+ &\log\frac{Z((K_{uv}\cosh(a_u-a_v))_{uv})}{Z(K)}\\
+ &\quad\le\sum_{\{u,v\}\in\mathcal L}K_{uv}(\cosh s_{uv}-1)F_{b_0B}(d(u,v))\\
+ &\qquad+\sum_{\{u,v\}\in\mathcal H}K_{uv}(\cosh s_{uv}-1).
+ \end{aligned}
+\]
+where \(s_{uv}=|a_u-a_v|\).
 
 \section{Summing the cost of rotation}
-Write \(s_{uv}=|a_u-a_v|\). When \(u\in S_j,v\in S_k\) with \(j\le k\le j+1\), the logarithm is Lipschitz on the interval of radii and \(|r_u-r_v|\le d(u,v)\). Also the length of that logarithmic interval is at most two. Hence
+When \(u\in S_j,v\in S_k\) with \(j\le k\le j+1\), the logarithm is Lipschitz on the interval of radii and \(|r_u-r_v|\le d(u,v)\). Also the length of that logarithmic interval is at most two. Hence
 \[
  s_{uv}\le C\varepsilon(g_j+g_{j+1})
                   \min\{1,d(u,v)/2^j\}.
@@ -76,7 +84,7 @@ Use \(\cosh s-1\le Cs^2e^{s}\) and Cauchy--Schwarz on the intervening sum. The s
  \sum_{\substack{j,k\ge0\\k-j\ge2}}
  2^{-2(k-j)}e^{\varepsilon(k-j+1)}(k-j+1)\sum_{i=j}^k g_i^2.
 \]
-For a fixed gap \(k-j\), each index \(i\) can occur in at most \(k-j+1\) such pairs of shells. The geometric sum is finite uniformly for sufficiently small fixed upper bound on \(\varepsilon\). Thus the separated-shell cost is bounded by \(CB\varepsilon^2\sum_i g_i^2\), even for shells arbitrarily far beyond the cutoff in the rotation profile.
+For a fixed gap \(h=k-j\), each index \(i\) can occur in at most \(h+1\) pairs of shells. The resulting series \(\sum_{h\ge2}(h+1)^2 2^{-2h}e^{\varepsilon(h+1)}\) is bounded uniformly for \(0<\varepsilon\le\log 2\). Thus the separated-shell cost is bounded by \(CB\varepsilon^2\sum_i g_i^2\), even for shells arbitrarily far beyond the cutoff in the rotation profile.
 
 Combining both costs gives the uniform inequality
 \[
@@ -87,7 +95,7 @@ Combining both costs gives the uniform inequality
 if \(C_{xy}=0\), interpret the logarithm as \(-\infty\).
 
 \section{Three choices of profile}
-First use \(F_{b_0B}\le1\) and \(g_i=(1+i)^{-1}\). The positive term is at most \(C B\varepsilon^2\sum g_i\). For sufficiently small \(\varepsilon=\varepsilon(B)>0\) it uses at most half the negative term. The harmonic sum then gives
+First use \(F_{b_0B}\le1\) and \(g_i=(1+i)^{-1}\). The positive term is at most \(C B\varepsilon^2\sum g_i\). For sufficiently small \(\varepsilon=\varepsilon(B)>0\) it uses at most half the negative term. Since \(\sum_{i<m}(1+i)^{-1}\ge\log(1+m)\), this gives
 \[
  F_B(r)\le C_B(1+\log(1+r))^{-a_B},\qquad 0<a_B\le\tfrac12,
 \]
@@ -97,7 +105,9 @@ Next use that bound at \(b_0B\). With \(a=a_{b_0B}\), the bracket in the uniform
 \[
  F_B(r)\le C_B\exp\!\{-c_B(\log(1+r))^{a_{b_0B}}\}.
 \]
-Finally apply this bound at \(b_0B\). The dyadic sequence \(F_{b_0B}(2^\ell)\) is summable, so the bracket is bounded independently of \(i\). Set \(g_i=1\) for \(i<m\). With a suitable \(\varepsilon>0\) the same inequality gives a cost at most half the gain, which is linear in \(m\). Thus \(F_B(r)\le C_B(1+r)^{-\delta_B}\) for some \(\delta_B>0\). Every step uses a uniform result for another finite coupling envelope, not temperature induction or a thermodynamic-limit interchange. Passing to free or periodic limits is valid for the bounded local two-point observable.
+Finally apply this bound at \(b_0B\). The dyadic sequence \(F_{b_0B}(2^\ell)\) is summable, so the bracket is bounded independently of \(i\). Set \(g_i=1\) for \(i<m\). With a suitable \(\varepsilon>0\) the same inequality gives a cost at most half the gain, which is linear in \(m\). Thus \(F_B(r)\le C_B(1+r)^{-\delta_B}\) for some \(\delta_B>0\). The first estimate holds for every finite envelope \(B\); the second applies the first at \(b_0B\), and the third applies the second at that enlarged envelope. All three estimates hold in finite volume with constants depending only on the fixed envelope. Passing to free or periodic limits is valid for the bounded local two-point observable.
+
+\paragraph{AI assistance.} GPT-6.3 Astra assisted the research.
 
 \begin{thebibliography}{9}
 \bibitem{MMR} A. Messager, S. Miracle-Sol\'e and J. Ruiz. \href{https://www.numdam.org/article/AIHPA_1984__40_1_85_0.pdf}{Upper bounds on the decay of correlations in \(\mathrm{SO}(N)\)-symmetric spin systems with long range interactions}. Ann. Inst. H. Poincar\'e A 40 (1984), 85--96.

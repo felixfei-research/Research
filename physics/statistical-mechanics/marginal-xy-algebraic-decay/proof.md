@@ -1,3 +1,5 @@
+See the [revised paper](proof.pdf) for the current proof.
+
 # Algebraic decay of correlations in the two-dimensional XY model with inverse-fourth interactions
 
 Felix Dongting Fei · December 17, 2026

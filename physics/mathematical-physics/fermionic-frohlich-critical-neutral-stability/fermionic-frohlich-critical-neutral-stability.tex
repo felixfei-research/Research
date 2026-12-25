@@ -1,63 +1,17 @@
-% Options for packages loaded elsewhere
-\PassOptionsToPackage{unicode}{hyperref}
-\PassOptionsToPackage{hyphens}{url}
-%
-\documentclass[
-  11pt,
-]{article}
-\usepackage{amsmath,amssymb}
-\usepackage{iftex}
-\ifPDFTeX
-  \usepackage[T1]{fontenc}
-  \usepackage[utf8]{inputenc}
-  \usepackage{textcomp} % provide euro and other symbols
-\else % if luatex or xetex
-  \usepackage{unicode-math} % this also loads fontspec
-  \defaultfontfeatures{Scale=MatchLowercase}
-  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
-\fi
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
 \usepackage{lmodern}
-\ifPDFTeX\else
-  % xetex/luatex font selection
-\fi
-% Use upquote if available, for straight quotes in verbatim environments
-\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
-\IfFileExists{microtype.sty}{% use microtype if available
-  \usepackage[]{microtype}
-  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
-}{}
-\makeatletter
-\@ifundefined{KOMAClassName}{% if non-KOMA class
-  \IfFileExists{parskip.sty}{%
-    \usepackage{parskip}
-  }{% else
-    \setlength{\parindent}{0pt}
-    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
-}{% if KOMA class
-  \KOMAoptions{parskip=half}}
-\makeatother
-\usepackage{xcolor}
 \usepackage[margin=1.03in]{geometry}
-\setlength{\emergencystretch}{3em} % prevent overfull lines
-\providecommand{\tightlist}{%
-  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
-\setcounter{secnumdepth}{5}
-\ifLuaTeX
-  \usepackage{selnolig}  % disable illegal ligatures
-\fi
-\usepackage{bookmark}
-\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
-\urlstyle{same}
-\hypersetup{
-  pdftitle={Stability of the Fermionic Fröhlich Hamiltonian at Exactly Neutral Coupling},
-  pdfauthor={Felix Dongting Fei},
-  hidelinks,
-  pdfcreator={LaTeX via pandoc}}
-
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Stability of the Fermionic Fröhlich Hamiltonian at Exactly Neutral Coupling},pdfauthor={Felix Dongting Fei},pdflang={en-US}}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}
 \title{Stability of the Fermionic Fröhlich Hamiltonian at Exactly
 Neutral Coupling}
 \author{Felix Dongting Fei}
-\date{}
+\date{25 December 2026}
 
 \begin{document}
 \maketitle
@@ -71,12 +25,11 @@ kinetic energy. The unrestricted-space ground energy per particle
 therefore has a finite limit equal to its infimum. The proof uses a
 position-dependent decomposition of the real-space phonon field to
 cancel the full Coulomb pair term before estimating the remaining short
-fields. It concerns the full fermionic model, not the Pekar--Tomasevich
-approximation, bosonic stability, or binding.
+fields. It concerns the full fermionic model, rather than the Pekar--Tomasevich
+approximation.
 \end{abstract}
 
-\section{Exact statement and original
-question}\label{exact-statement-and-original-question}
+\section{Introduction and main result}\label{exact-statement-and-original-question}
 
 Let \(q\ge1\) be a fixed integer, \(\alpha>0\), and \(N\ge1\). On
 \(\bigwedge^N L^2(\mathbb R^3;\mathbb C^q)\otimes\mathcal F_s(L^2(\mathbb R^3))\)
@@ -84,23 +37,36 @@ use the translation-invariant Fröhlich form in the
 Frank--Lieb--Seiringer--Thomas (FLST) convention: \[
 \begin{aligned}
  H_{N,U,\alpha}&=T+UV+\mathcal N+\sqrt\alpha\sum_i\phi(x_i),\\
- T&=-\sum_i\Delta_{x_i},\qquad V=\sum_{i<j}|x_i-x_j|^{-1},\\
+ T&=\sum_{i,\ell}p_{i,\ell}^2,\quad p_{i,\ell}=-i\partial_{x_i^\ell},\quad
+ V=\sum_{i<j}|x_i-x_j|^{-1},\\
  \phi(x)&=\frac{1}{\sqrt2\,\pi}\int_{\mathbb R^3}
               \frac{e^{ik\cdot x}a(k)+e^{-ik\cdot x}a^\dagger(k)}{|k|}\,dk .
 \end{aligned}
-\] Here \(\mathcal N\) is phonon number, i.e.~the dispersion is
-identically one. The opposite field sign is equivalent by phonon-number
-parity. No external fields are included.
+\] Here \(\mathcal F_s\) is the symmetric Fock space, \(X=(x_1,\ldots,x_N)\),
+and \(\mathcal N=d\Gamma(1)\) is phonon number, so the phonon dispersion is
+identically one, and \(a(k),a^\dagger(k)\) denote the operator-valued
+annihilation and creation distributions satisfying
+\([a(k),a^\dagger(k')]=\delta(k-k')\). The opposite sign of the field is
+unitarily equivalent by phonon-number parity. We use no external fields.
+For a normalized vector \(\Psi\), write \(\langle A\rangle_\Psi\) for its
+expectation of \(A\) and \(T[\Psi]\) for the kinetic form value.
+Throughout, \(C\) denotes a finite universal constant which may change
+between estimates; constants with subscript \(q\) may depend on the fixed
+spin multiplicity. Estimates for the form domain in Section~2 may depend
+on the fixed values of \(N,U,\alpha\).
 
-\textbf{Theorem.} For some \(C_q<\infty\) independent of \(\alpha,N\),
+\begin{theorem}\label{thm:stability} For some \(C_q<\infty\) independent of \(\alpha,N\),
 as quadratic forms, \[
  H_{N,2\alpha,\alpha}\ge \tfrac12 T-C_q(\alpha+\alpha^2)N.
 \] Moreover, \(E_{N,2\alpha,\alpha}/N\), where
 \(E_{N,U,\alpha}=\inf\sigma(H_{N,U,\alpha})\), has a finite limit equal
 to its infimum over \(N\). The lower bound also holds for
-\(U\ge2\alpha\) by positivity of \(V\). This covers physical \(q=2\),
-not bosons or an unbounded number of spin states. It does not identify
-the limiting energy or prove absence of binding.
+\(U\ge2\alpha\).
+\end{theorem}
+The spin multiplicity \(q\) is fixed throughout. The result concerns the
+existence and finiteness of the energy per particle, rather than its
+value or the binding energies of finite clusters. The extension to
+\(U\ge2\alpha\) follows from positivity of \(V\).
 
 Frank--Lieb--Seiringer--Thomas (FLST), Theorem 3 and the following
 paragraph on journal p.~42, prove stability for \(U>2\alpha\) and ask
@@ -110,7 +76,7 @@ question for the full fermionic model. Their field coefficient is
 \(1/(2\pi)\), so their parameter satisfies \(\alpha_{\rm BFL}=2\alpha\)
 when expressed in the convention above. The coherent-state variational
 comparison and their Theorem 1.1 already give instability for bosons at
-neutrality. This paper concerns the fermionic endpoint.
+neutrality. The theorem resolves the fermionic endpoint at fixed finite spin multiplicity.
 
 \section{Core and real-space field}\label{core-and-real-space-field}
 
@@ -129,47 +95,68 @@ distances. Translation reduces the inner integral to
 \(\lambda=|x_i-x_j|\sqrt{t(1-t)}\); integration in \(t\) multiplies by
 \(\pi\). The two factors \(\pi^{-3/2}\) give (2.1).
 
-Use \(\mathcal D\) consisting of finite sums of products of smooth
+Let \(\mathcal D\) consist of finite sums of products of smooth
 compactly supported electronic spinors, antisymmetric and supported off
 \(\Delta=\cup_{i<j}\{x_i=x_j\}\), and finite phonon-sector vectors with
-smooth compactly supported symmetric position coefficients. This is a
-core of the \textbf{untruncated} form. Here are domain details. For
-every fixed \(N\), in momentum space the tail \(|k|>\Lambda\) is a sum
-of electronic derivatives of field coefficients proportional to
-\(k_\ell |k|^{-3}e^{-ik\cdot x_i}\mathbf1_{|k|>\Lambda}\). The squared
-\(L^2_k\) norms sum over \(i,\ell\) to \(O(N/\Lambda)\) for unit
-coupling. Integration by parts in the electronic variable, the field
-creation/annihilation bounds and Cauchy--Schwarz bound the tail as a
-form by \(C\sqrt{N/\Lambda}\,(T+\mathcal N+1)\), also uniformly for a
-finite upper truncation. The low part has \(L^2_k\) coefficients and is
+smooth compactly supported symmetric position coefficients. This is a form core of the Hamiltonian without an ultraviolet cutoff. For every fixed \(N\), use a finite upper cutoff \(M>\Lambda\) and
+set
+\[
+ f_{i,\ell}(k;X)=\frac{k_\ell e^{-ik\cdot x_i}}{\sqrt2\,\pi |k|^3}
+             \mathbf{1}_{\{\Lambda<|k|\le M\}}.
+\]
+With the usual antilinear annihilation smearing convention,
+\[
+ \sum_\ell\partial_{x_i^\ell} f_{i,\ell}
+ =-\frac{i e^{-ik\cdot x_i}}{\sqrt2\,\pi|k|}\mathbf{1}_{\{\Lambda<|k|\le M\}}.
+\]
+Consequently the tail of \(\sum_i\phi(x_i)\) is
+\[
+ \sum_{i,\ell}i[p_{i,\ell},-i(a(f_{i,\ell})-a^\dagger(f_{i,\ell}))]:
+\]
+\(i[p_{i,\ell},\cdot]\) differentiates the coefficient and the
+annihilation smearing is antilinear. Moreover,
+\(\sum_{i,\ell}\|f_{i,\ell}\|_2^2\le CN/\Lambda\), uniformly in \(M\), by radial integration.
+For each coefficient, the bounds
+\(\|a(f)\Phi\|\le\|f\|_2\|\mathcal N^{1/2}\Phi\|\) and
+\(\|a^\dagger(f)\Phi\|\le\|f\|_2\|(\mathcal N+1)^{1/2}\Phi\|\)
+and integration by parts give a commutator pairing of magnitude at most
+\(C\|p_{i,\ell}\Psi\|\|f_{i,\ell}\|_2\|(\mathcal N+1)^{1/2}\Psi\|\).
+Cauchy--Schwarz in \((i,\ell)\), followed by the arithmetic-geometric
+mean inequality, bounds the field tail as a form by
+\(C\sqrt{N/\Lambda}(T+\mathcal N+1)\). The low part has \(L^2_k\) coefficients and is
 infinitesimally \(\mathcal N\)-form bounded at fixed \(N,\Lambda\).
 Taking \(\Lambda\) large proves infinitesimal relative form boundedness
 of the field and convergence in relative form norm upon cutoff removal.
-Each Coulomb term is infinitesimally \(T\)-form bounded by one-center
-Hardy in relative coordinates. Hence the standard closed form has the
-same domain and an equivalent shifted form norm to \(T+\mathcal N\).
-Compare Anapolitanos--Hott, arXiv:1601.05272v1, Theorem 2.7 for the
-spinful form core.
+Each Coulomb term is infinitesimally \(T\)-form bounded by
+one-center Hardy in the three relative coordinates and
+\(\langle |x_i-x_j|^{-1}\rangle\le
+\||x_i-x_j|^{-1}\Psi\|\|\Psi\|\), followed by Young's inequality. Hence by the KLMN theorem the closed form has domain
+\(D(T^{1/2})\cap D(\mathcal N^{1/2})\) and an equivalent shifted form norm
+to \(T+\mathcal N\).
+See also Anapolitanos--Hott, arXiv:1601.05272v1, Theorem 2.7, for
+construction of the spinful form.
 
 In the usual finite-sector smooth core, multiply the electronic test by
 a smooth symmetric product of pair-distance cutoffs, zero for distance
 \(\le\eta\) and one outside distance \(2\eta\). At fixed \(N\) and
 compact support each excluded tube has volume \(O(\eta^3)\), the new
 gradient is \(O(\eta^{-1})\), and the \(H^1\) error tends to zero.
-Smooth compact phonon position coefficients are dense on every finite
-sector. This proves the stated core; there the field is the ordinary
+The truncated vector converges also in the number form norm, since the
+cutoff acts only on electronic variables and the number of phonons is
+bounded for every test vector. Smooth compact phonon position coefficients
+are dense on every finite sector. This proves the stated core; there the field is the ordinary
 distributional pairing against smooth compact annihilation matrix
 elements, with the same value as the limit of its momentum
-regularization. No momentum cutoff is applied in the subsequent
-disjoint-support estimates.
+regularization. The remaining estimates are performed on \(\mathcal D\) in position
+space for the full form.
 
-\section{Moving each singularity to a disjoint short
-field}\label{moving-each-singularity-to-a-disjoint-short-field}
+\section{Disjoint localized short fields}\label{moving-each-singularity-to-a-disjoint-short-field}
 
 At configuration \(X\notin\Delta\), put \(d_i=\min_{j\ne i}|x_i-x_j|\),
 with \(d_1=\infty\) if \(N=1\), and \(R_i=\min(R_*,d_i/4)\), where
-\(R_*>0\) is a fixed cap. Each partial gradient of \(R_i\) in an
-electronic coordinate has norm at most \(1/4\) almost everywhere. The
+\(R_*>0\) is a fixed cap. As a capped and rescaled minimum of distance functions, \(R_i\) is
+Lipschitz and has weak first derivatives; each electronic-coordinate gradient
+has norm at most \(1/4\) almost everywhere (for \(N=1\) it is zero). The
 \(R_i\) are Lipschitz and bounded below on compact subsets off
 collisions. The balls \(B_i=B(x_i,R_i)\) are disjoint:
 \(R_i+R_j\le |x_i-x_j|/2\).
@@ -192,12 +179,22 @@ near \(x_i\), and is \(v_i\) outside \(B_i\). Scaling gives \[
  \|L_i\|_2^2\le C/R_i,\quad
  \|\partial_{x_i^\ell}L_i\|_2\le CR_i^{-3/2},\quad
  \left|\int\psi_i L_i\right|\le C/R_i.                                     \tag{3.1}
-\] The \(x_i\) derivative is the full coefficient derivative, including
-the radius. In the singular inner region \(h_i\) is independent of
-radius at fixed center, so its radius derivative has no singularity
-there. For \(j\ne i\), \(\partial_{x_i^\ell}L_j\) is supported in
-\(B_j\): the center of \(v_j\) is independent of \(x_i\), so only the
-derivative of the short part through \(R_j\) remains.
+\] To see the scaling bounds explicitly, put \(z=(y-x_i)/R_i\) and
+\(\ell_0(z)=v(z)-\psi(z)\), which is smooth at zero, decays as
+\(|z|^{-2}\) at infinity, and lies in \(H^1\). Thus
+\(L_i=R_i^{-2}\ell_0(z)\) and
+\[
+ \partial_R h_i=-R_i^{-2}(h+z\cdot\nabla h)(z),\qquad
+ \partial_R L_i=-R_i^{-3}(2\ell_0+z\cdot\nabla\ell_0)(z).
+\]
+The first profile vanishes near zero by the homogeneity of the inner
+field \(h\); the second vanishes near zero and outside the unit ball.
+The center derivative of \(L_i\) is \(-R_i^{-3}\partial_\ell\ell_0(z)\).
+Together with \(|\partial_{x_i^\ell}R_i|\le1/4\), these identities give
+the stated full coordinate derivative in (3.1). The self integral is
+\(R_i^{-1}\int\psi\ell_0\), which is finite.
+For \(j\ne i\), only the radius in \(L_j\) depends on \(x_i\), and hence
+\(\partial_{x_i^\ell}L_j\) is supported in \(B_j\).
 
 \section{Exact pair cancellation followed by a shifted-field
 commutator}\label{exact-pair-cancellation-followed-by-a-shifted-field-commutator}
@@ -217,17 +214,18 @@ The identity of fiberwise quadratic forms is \[
  \mathcal N+\sqrt\alpha\sum_i\phi(x_i)
  =G_X+\sqrt\alpha\sum_i B_X(\psi_i)-
               \alpha\bigl(\|L\|_2^2+2\sum_i\int \psi_i L\bigr).             \tag{4.1}
-\] It does not apply a position-dependent unitary to \(T\). In the
+\] This is an identity in the phonon fibers; the electronic kinetic term
+has not been conjugated. In the
 scalar in parentheses, \[
  \|L\|_2^2+2\sum_i\int\psi_i L
    =\sum_i(\|L_i\|_2^2+2\int\psi_i L_i)+2\sum_{i<j}\int v_i v_j.            \tag{4.2}
 \] This uses \(\psi_i\psi_j=0\) at distinct labels; the cross integrals
-are finite. The last term cancels \(2\alpha V\) by (2.1),
-\textbf{before} estimation of any fraction of \(G_X\). The remaining
+are finite. By (2.1) the last term is exactly \(2V\), so it cancels the full bare
+Coulomb repulsion at neutrality. The remaining
 scalar costs at most \(C\alpha\sum_iR_i^{-1}\).
 
-Write \(p_{i,\ell}=-i\partial_{x_i^\ell}\),
-\(r_i=\nabla_{x_i}R_i\cdot\partial_{R_i}h_i\). Then \[
+Put \(r_i=\nabla_{x_i}R_i\cdot\partial_{R_i}h_i\), with the dot product
+in the three vector components. Then \[
  \sum_\ell\partial_{x_i^\ell}h_{i,\ell}=-\psi_i+r_i,\qquad
  \operatorname{supp}r_i\subset B_i,\quad \|r_i\|_2^2\le C/R_i .
 \] In form sense on \(\mathcal D\) the exact commutator is \[
@@ -238,13 +236,19 @@ Write \(p_{i,\ell}=-i\partial_{x_i^\ell}\),
 \] Indeed \(i[p,\cdot]\) differentiates a multiplying coefficient. The
 coefficient derivative of \(B_X(h_{i,\ell})\) is
 \(B_X(\partial_{x_i^\ell}h_{i,\ell})+2\sqrt\alpha\langle h_{i,\ell},\partial_{x_i^\ell}L\rangle\).
-Verify this on smooth matrix elements by the change of variables
-\(y=x_i+R_i z\) and the weak chain rule in \(R_i\); the translation
-derivative of \(h_i\) is \(O(|y-x_i|^{-2})\), locally integrable, though
-not in \(L^2\). No derivative of the tie set is taken; only a first weak
-derivative of a Lipschitz radius is used. No boundary term occurs from
-\(B_i\) since the short profiles are compactly supported strictly inside
-its dilate. For each \((i,\ell)\) the pairing with
+The differentiated matrix elements are justified as follows. The short
+field \(h_i\), with locally integrable weak spatial derivative
+\(O(|y-x_i|^{-2})\), has compact support. For electronic variables on a
+compact set off collisions, \(R_i\) is bounded below; changing variables
+\(y=x_i+R_i z\) in its pairing with a smooth phonon test differentiates
+an integral against the fixed integrable profile \(h(z)\). The weak
+chain rule gives precisely the translation and radius derivatives above.
+Equivalently one may integrate the translation derivative against the
+test by parts in \(y\). The boundary flux at the origin vanishes, and
+there is no boundary term at the outer edge of the short support. The
+only derivatives of the radii are their almost-everywhere first
+Lipschitz derivatives. The scalar pairing with \(L\) is differentiable
+by the same argument, using its smooth local profile and (3.1). For each \((i,\ell)\) the pairing with
 \(\partial_{x_i^\ell}L_j\), \(j\ne i\), vanishes by disjoint support,
 regardless of how \(R_j\) changes. The remaining scalar pairing sums to
 an error at most \(C\alpha\sum_iR_i^{-1}\) after multiplying by
@@ -254,17 +258,21 @@ On a normalized \(\Psi\in\mathcal D\), the expectation of the \(r_i\)
 term multiplied by \(\sqrt\alpha\) costs at most
 \(G[\Psi]/4+C\alpha\langle\sum_iR_i^{-1}\rangle_\Psi\): the disjointness
 gives \(\|\sum_i r_i\|_2^2=\sum_i\|r_i\|_2^2\), and a real field
-expectation is twice the real annihilation expectation. Cauchy in
-\(y,X\) and Young's inequality apply without a vacuum term for this
-expectation.
+expectation is twice the real annihilation expectation. Writing \(r=\sum_i r_i\), the integrated expectation of the shifted
+annihilation term has magnitude at most
+\(G[\Psi]^{1/2}(\int\|r(X)\|_2^2\|\Psi_X\|^2\,dX)^{1/2}\).
+Twice this bound times \(\sqrt\alpha\) and Young's inequality yield the
+stated estimate, without a vacuum contribution.
 
 For the commutator, at each \(X\) the one-particle Gram operator
 \(\sum_{i,\ell}|h_{i,\ell}\rangle\langle h_{i,\ell}|\) has operator norm
 at most \(CR_*\). Its blocks on the disjoint \(B_i\) each have trace at
-most \(CR_i\). Apply the bound to the \(\mathcal F\)-valued annihilation
-map defining \(G_X\); the sum of squared norms of
-\(b_X(h_{i,\ell})\Psi_X\) is at most \(CR_*G_X[\Psi_X]\). Passing to
-\(b_X^\dagger\) adds exactly
+most \(CR_i\). Apply the bound, tensored with the identity, to the \(\mathcal F\)-valued
+function \(y\mapsto(a(y)+\sqrt\alpha L(y))\Psi_X\in L^2_y(\mathcal F)\)
+defining \(G_X\); the sum of squared norms of
+\(b_X(h_{i,\ell})\Psi_X\) is at most \(CR_*G_X[\Psi_X]\). By the CCR,
+\(\|b_X^\dagger(f)\Psi_X\|^2=\|b_X(f)\Psi_X\|^2+\|f\|^2\|\Psi_X\|^2\),
+so passing to \(b_X^\dagger\) adds exactly
 \(\sum_{i,\ell}\|h_{i,\ell}\|_2^2\|\Psi_X\|^2\le CR_*N\|\Psi_X\|^2\).
 Thus the sum of integrated squared norms of \(B_X(h_{i,\ell})\Psi_X\) is
 at most \(CR_*(G[\Psi]+N)\). The form commutator expectation is bounded
@@ -276,8 +284,8 @@ by \(2\|p_{i,\ell}\Psi\|\|B_X(h_{i,\ell})\Psi\|\); Cauchy across all
 \(C\alpha R_*\le1/4\). The exact neutral form then satisfies \[
  H_{N,2\alpha,\alpha}[\Psi]\ge \tfrac34 T[\Psi]+\tfrac12 G[\Psi]
             -C\alpha\langle\sum_i R_i^{-1}\rangle_\Psi-C\alpha R_*N.      \tag{4.4}
-\] So far this holds irrespective of particle statistics; the next step
-uses exclusion.
+\] We now use fermionic statistics to bound the remaining reciprocal
+distances.
 
 \section{All-spin nearest-neighbor Hardy and the uniform lower
 bound}\label{all-spin-nearest-neighbor-hardy-and-the-uniform-lower-bound}
@@ -285,22 +293,21 @@ bound}\label{all-spin-nearest-neighbor-hardy-and-the-uniform-lower-bound}
 For fixed \(q\), the needed inequality is \[
   T[\Psi]\ge b_q\langle\sum_i d_i^{-2}\rangle_\Psi,\qquad b_q>0,             \tag{5.1}
 \] including distances across different spins. The spinless inequality
-is classical, e.g.~Frank--Hoffmann-Ostenhof--Laptev--Solovej, \emph{J.
+is classical; see, for example,~Frank--Hoffmann-Ostenhof--Laptev--Solovej, \emph{J.
 Spectr. Theory} \textbf{14} (2024), 805--835 (Proposition 7 in the
 arXiv:2403.12640 preprint, citing Lieb--Yau, \emph{Comm. Math. Phys.}
 \textbf{118} (1988), Theorem 5, DOI 10.1007/BF01218577). Duong--Nam,
-https://arxiv.org/html/2501.00866v1, Remark 2, Eq. (15), and Appendix A,
-Lemma 14 and Eqs. (84)--(86), already give the scalar split-label
-conditional Hardy/Lieb--Thirring proof, building on Lieb--Yau. The
-fixed-spin and Bernoulli-label steps below are routine adaptations,
-recorded for completeness. We use one-center Hardy and the established
-kinetic Lieb--Thirring inequality with spin factor \(q^{-2/3}\),
-e.g.~FLST (5.11).
+\href{https://arxiv.org/abs/2501.00866v1}{arXiv:2501.00866v1}, Remark 2, Eq. (15), and Appendix A,
+Lemma 14 and Eqs. (84)--(86), give the scalar split-label
+conditional Hardy/Lieb--Thirring proof, building on Lieb--Yau. We give the conditional estimate for the full position-spin
+antisymmetry and sum over all label partitions. We use one-center Hardy and the established kinetic Lieb--Thirring
+inequality \(T\ge K q^{-2/3}\int\rho^{5/3}\) for a normalized antisymmetric
+spinor, with universal \(K>0\) (FLST (5.11)).
 
 Fix distinct anchors \(Y=(y_j)\), write \(D_Y(x)=\min_j|x-y_j|\),
 \(e_j=\min_{k\ne j}|y_j-y_k|\), and take measurable Voronoi cells
 \(V_j\). If there are at least two anchors, set \(s_j=e_j/4\) and
-\(W_Y(x)=\sum_j{\bf1}_{V_j}\min(|x-y_j|^{-2},s_j^{-2})\). Then \[
+\(W_Y(x)=\sum_j\mathbf{1}_{V_j}\min(|x-y_j|^{-2},s_j^{-2})\). Then \[
  \int D_Y^{-2}|f|^2\le C\int|\nabla f|^2+C\int W_Y|f|^2,\qquad
  \int W_Y^{5/2}\le C\sum_j e_j^{-2}.                                       \tag{5.2}
 \] Indeed the disjoint \(B(y_j,s_j)\) lie inside their own Voronoi
@@ -308,13 +315,16 @@ cells. On each half ball, use Hardy on \(\chi_j f\), where \(\chi_j\) is
 one on the half ball, zero outside the ball, and
 \(|\nabla\chi_j|\le C/s_j\). Sum the gradient costs over disjoint balls.
 The cutoff error is bounded by \(C W_Y\) on each ball since
-\(W_Y=s_j^{-2}\) there; outside the half balls \(D_Y^{-2}\le4W_Y\). For
-the second estimate integrate each cap
-\(\min(|x-y_j|^{-2},s_j^{-2})^{5/2}\) over the whole space, giving
-\(Cs_j^{-2}\). A single anchor uses global one-center Hardy with
+\(W_Y=s_j^{-2}\) there; outside the half balls \(D_Y^{-2}\le4W_Y\). For the second estimate, extend each cap from its Voronoi cell to the
+whole space and integrate in polar coordinates:
+\[
+ 4\pi\left(s_j^{-5}\int_0^{s_j}r^2\,dr+\int_{s_j}^\infty r^{-3}\,dr\right)
+  =\frac{10\pi}{3}s_j^{-2}.
+\] A single anchor uses global one-center Hardy with
 \(W_Y=0,e_1=\infty\); zero anchors use \(D_Y=\infty,W_Y=0\).
 
-Split electron labels into anchors \(J\) and probes \(I=J^c\). Condition
+Split electron labels into anchors \(J\) and probes \(I=J^c\), and put
+\(T_I=\sum_{i\in I,\ell}p_{i,\ell}^2\). Condition
 on the anchor positions and spins; if there are Fock-valued
 coefficients, expand in a fixed phonon basis and sum the scalar spinor
 inequalities. Each probe wavefunction is still antisymmetric in the full
@@ -326,8 +336,10 @@ universal \(b>0\) sufficiently small gives \[
 spin-summed density \(\rho\), the right side is at least \[
  \int\!\left[\tfrac K2 q^{-2/3}\rho^{5/3}-C bW_Y\rho\right]dx
  \ge-C' q b^{5/2}\int W_Y^{5/2}\ge-C'' q b^{5/2}\sum_{j\in J}e_j^{-2}.
-\] This is pointwise minimization over \(\rho\ge0\); for an unnormalized
-spinor multiply the scalar lower bound by its squared norm. Integrate
+\] Indeed for \(A=Kq^{-2/3}/2\) and \(B=CbW_Y\), the minimum
+of \(A t^{5/3}-Bt\) over \(t\ge0\) is
+\(-\tfrac25(3/5)^{3/2}A^{-3/2}B^{5/2}\). For an unnormalized
+spinor multiply the resulting scalar lower bound by its squared norm. Integrate
 the anchor variables and sum the conditional components.
 
 Average over label partitions where each label is an anchor
@@ -335,11 +347,9 @@ independently with probability \(1/2\). At each configuration and for
 each \(i\), the event that \(i\) is a probe and one chosen closest other
 label is an anchor has probability \(1/4\); on it \(D_Y(x_i)=d_i\). Also
 \(e_j\ge d_j\) for anchors. Thus \[
-  \tfrac12 T\ \ge\ \bigl(b/4-C''q b^{5/2}/2\bigr)\sum_i d_i^{-2}.
-\] Taking \(b=b(q)>0\) small proves (5.1). Ties cause no change because
-any closest label can be chosen, and \(N=1\) is trivial. The only use of
-fermionic statistics in (4.4)--(5.1) is this conditional kinetic
-Lieb--Thirring step.
+  \tfrac12 T[\Psi]\ \ge\ \bigl(b/4-C''q b^{5/2}/2\bigr)\left\langle\sum_i d_i^{-2}\right\rangle_\Psi.
+\] Taking \(b=b(q)>0\) small proves (5.1). For ties fix a measurable choice of closest label, for example the
+smallest among the minimizers; for \(N=1\) the weight vanishes.
 
 Now \(R_i^{-1}\le R_*^{-1}+4/d_i\). Young's inequality
 \(4C\alpha/d_i\le (b_q/4)d_i^{-2}+C_q\alpha^2\) and (5.1) absorb a
@@ -350,8 +360,7 @@ quarter of \(T\) in (4.4). Dropping nonnegative \(G/2\) gives \[
 \(C_q'(\alpha+\alpha^2)\). Core density extends the inequality to the
 standard untruncated form domain.
 
-\section{Finite thermodynamic limit with actual spin
-antisymmetry}\label{finite-thermodynamic-limit-with-actual-spin-antisymmetry}
+\section{Subadditivity and the thermodynamic limit}\label{finite-thermodynamic-limit-with-actual-spin-antisymmetry}
 
 For fixed \(N,M\), take normalized variational states in \(\mathcal D\),
 each with all electronic positions and phonon positions in bounded sets.
@@ -369,23 +378,25 @@ derivatives). The cross bare Coulomb energy tends to zero as
 vertex restricted to the other cluster's fixed-volume phonon support is
 \(O(|z|^{-2})\), uniformly on its electronic support. The cross field
 expectations therefore tend to zero by the annihilation bound, and the
-complement-vacuum expectations are zero. The resulting norms and
-expectations can equally be computed before antisymmetrizing within the
-separated support sectors. Taking \(|z|\to\infty\), then optimizing the
+complement-vacuum expectations are zero. More explicitly, the wedge embedding of the two localized electronic
+spaces is given by the normalized sum over choices of which \(N\) labels
+occupy the first cluster. These terms and their electronic gradients
+have disjoint supports. Since the form is invariant under simultaneous
+position-spin permutations, the expectation equals that in one labeled
+sector, with the cross-cluster terms estimated above. Taking \(|z|\to\infty\), then optimizing the
 two tests, yields \(E_{N+M}\le E_N+E_M\) at fixed \(q,\alpha,U\), in
-agreement with FLST (1.9) and Griesemer--Møller Theorem 1.4. The proved
+agreement with FLST (1.9) (journal version) and Griesemer--Møller Theorem 1.4. The proved
 lower bound and Fekete's lemma give the finite limit at neutrality.
 
 \section{Relation to earlier results}\label{relation-to-earlier-results}
 
-FLST's strict-repulsion proof in §3 uses spatial localization but has a
+FLST's strict-repulsion proof in Section~3 uses spatial localization but has a
 loss in the repulsion margin. Section 4, equations (4.1)--(4.3) and
 Lemma 5, already localizes the electrons according to nearest-neighbor
 distance. Appendix A, equations (A.2)--(A.6), uses the same real-space
 vertex and shifted phonon squares for prelocalized particles in separate
-half-spaces. The spinful neutral estimate in §5.1, equations
-(5.11)--(5.13), is for the Pekar--Tomasevich model. The
-unrestricted-space subadditivity argument is also already in FLST (1.9).
+half-spaces. The spinful neutral estimate in Section~5.1, equations
+(5.11)--(5.13), is for the Pekar--Tomasevich model. Subadditivity is discussed in FLST (1.9) (journal version).
 The distinction here is the exact Coulomb cancellation in the
 untruncated quantum-field form using disjoint, zero-mean short fields at
 the actual configuration-dependent radii. We then control the
@@ -393,7 +404,7 @@ commutator, including the derivatives of those radii.
 
 Griesemer--Møller's Theorems 1.2 and 1.4 already yield an endpoint lower
 estimate with superlinear error and subadditivity, respectively, and
-their §3 uses a momentum-space commutator and square completion. Their
+their Section~3 uses a momentum-space commutator and square completion. Their
 neutral line is \(U=\sqrt{2}\alpha_{\rm GM}\) in their coupling
 convention. Anapolitanos--Hott, Theorems 1.1 and 2.7 in the cited
 version, treat the spinful strong-coupling comparison and standard form
@@ -404,25 +415,25 @@ The scalar nearest-neighbor kinetic estimate used in Section 5 has
 earlier versions. Duong--Nam's Remark 2 and Appendix A, Lemma 14 and
 equations (84)--(86), use a partition into fixed centers and probes,
 with a conditional kinetic inequality and an average over partitions.
-Section 5 makes the finite-spin kinetic factor explicit and uses
-independent label splits. This adaptation is not a claim of a new scalar
-inequality.
+Their estimate concerns scalar antisymmetry. Section 5 uses the
+finite-spin kinetic factor and independent label splits to obtain the
+form bound for arbitrary fixed finite spin multiplicity.
+
+\paragraph{AI acknowledgment.} GPT-6.3 Astra assisted the research.
 
 \section{References}\label{references}
 
 \begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\tightlist
 \item
   R. L. Frank, E. H. Lieb, R. Seiringer, and L. E. Thomas,
   \emph{Stability and absence of binding for multi-polaron systems},
   Publ. Math. IHÉS \textbf{113} (2011), 39--67.
   \href{https://pmihes.centre-mersenne.org/articles/10.1007/s10240-011-0031-5/}{Publisher}
-  · \href{https://arxiv.org/abs/1004.4892}{Author preprint}.
+  ; \href{https://arxiv.org/abs/1004.4892}{Author preprint}.
 \item
   R. D. Benguria, R. L. Frank, and E. H. Lieb, \emph{Ground state energy
   of large polaron systems}, J. Math. Phys. \textbf{56} (2015), 021901.
-  \href{https://doi.org/10.1063/1.4908125}{Article} ·
+  \href{https://doi.org/10.1063/1.4908125}{Article};
   \href{https://arxiv.org/html/1409.5415v1}{Author preprint, Remark
   1.2}.
 \item

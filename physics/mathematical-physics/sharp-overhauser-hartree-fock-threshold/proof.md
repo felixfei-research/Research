@@ -1,3 +1,5 @@
+See the [revised paper](proof.pdf) for the current proof.
+
 # The Sharp Logarithmic Overhauser Threshold in High-Density Coulomb Hartree–Fock Jellium
 
 Felix Dongting Fei · 17 December 2026

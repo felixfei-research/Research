@@ -1,3 +1,5 @@
+See the [revised paper](proof.pdf) for the current proof.
+
 # Energy stability and the order of explicit Runge–Kutta methods
 
 **Felix Dongting Fei**  

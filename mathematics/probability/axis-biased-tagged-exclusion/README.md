@@ -2,9 +2,9 @@
 
 # Diffusive limit of the ordinary tagged particle in 2D finite-range asymmetric exclusion
 
-Felix Dongting Fei · December 17, 2026 · Corrected 24 December 2026
+Felix Dongting Fei · December 17, 2026 · Corrected 24 December 2026 · Revised 25 December 2026
 
-[**Paper**](proof.pdf) · [alphaXiv v2](https://www.alphaxiv.org/abs/2612.two-dimensional-tagged-particle-asymmetric-exclusionv2.pdf) · [LaTeX](proof.tex) · [Overview and version history](proof.md) · [BibTeX](citation.bib)
+[**Paper**](proof.pdf) · [alphaXiv v3](https://www.alphaxiv.org/abs/2612.two-dimensional-tagged-particle-asymmetric-exclusionv3.pdf) · [LaTeX](proof.tex) · [Overview and version history](proof.md) · [BibTeX](citation.bib)
 
 For two-dimensional asymmetric exclusion under the stationary Bernoulli Palm law, the centred path of the ordinary tagged particle converges under diffusive scaling to Brownian motion with positive-definite covariance. The rescaled covariance converges to the same matrix. The theorem holds for finite-range rates with generating symmetrized support and nonzero drift.
 

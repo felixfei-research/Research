@@ -7,7 +7,8 @@
   pdftitle={The exact Hausdorff gauge of critical fractional Brownian ranges},
   pdfauthor={Felix Dongting Fei},
   pdfsubject={Critical Gaussian ranges and occupation measure},
-  pdfkeywords={fractional Brownian motion, exact Hausdorff measure, critical dimension}
+  pdfkeywords={fractional Brownian motion, exact Hausdorff measure, critical dimension},
+  pdflang={en-US}
 }
 \allowdisplaybreaks[2]
 \AtBeginDocument{%
@@ -37,7 +38,7 @@
 
 \title[Critical fractional Brownian ranges]{The exact Hausdorff gauge of critical fractional Brownian ranges}
 \author{Felix Dongting Fei}
-\date{20 December 2026 (manuscript date)}
+\date{25 December 2026}
 \subjclass[2020]{Primary 60G15, 60G60; Secondary 28A78, 42B25}
 \keywords{Fractional Brownian motion, exact Hausdorff measure, critical dimension,
 occupation measure, strong local nondeterminism}
@@ -45,13 +46,14 @@ occupation measure, strong local nondeterminism}
 \begin{document}
 
 \begin{abstract}
-We prove a positive Hausdorff lower bound for the range of classical
-isotropic fractional Brownian motion in the critical dimension \(Hd=N\).
+We prove a positive Hausdorff lower bound for the range of
+\(\mathbb R^d\)-valued isotropic fractional Brownian motion with an
+\(N\)-dimensional parameter in the critical dimension \(Hd=N\).
 The gauge
 \[
  r^d\log(1/r)\log\log\log(1/r)
 \]
-matches the known upper bound. Our maximal estimate
+matches the known upper bound. A truncated maximal estimate
 compares occupation densities at all radii above a cutoff with moments
 of a single smoothed density. We also identify the Hausdorff measure on
 the range as a deterministic positive multiple of occupation measure.
@@ -113,23 +115,36 @@ range gauge \(r^{N/H}\log\log(1/r)\) for \(N<Hd\). In the critical
 case Talagrand \cite[Theorem~1.3]{Tal98} proved finiteness at the
 gauge \eqref{eq:gauge} for every compact parameter set and conjectured
 positivity for sets with nonempty interior. Xiao \cite[\S~6(i)]{Xiao}
-reiterated this question. Hakiki, Lee, and Xiao
+reiterated the lower-bound question.
+
+Talagrand's covariance is twice \eqref{eq:covariance}; scaling the
+range by \(\sqrt2\) changes its Hausdorff mass by a fixed factor, since
+\(\phi(ar)/\phi(r)\to a^d\). His upper bound and positivity question
+therefore apply to the normalization used here. His Theorem~1.4 also
+implies nullity of multiply visited points for \(\Hh^\phi\): the gauge
+there for \(k=2\) is \(r^d(\log(1/r)\log\log\log(1/r))^2\), whose cost
+dominates \(\phi\) by a ratio tending to infinity. A countable choice of
+separation and distance-from-origin parameters covers all pairs of
+distinct nonzero parameter points; the possible image of the origin
+is a singleton. We shall obtain this nullness as well in proving the
+occupation identity.
+
+Hakiki, Lee, and Xiao
 \cite[Theorem~1.5]{HLY} extend the upper bound to log-corrected
 fields; we use the deterministic cover bound from their equation~(73). The analogous
 identification of exact Hausdorff mass with time spent on ordinary
 Brownian paths is classical; see also \cite[\S~6.13]{BP}.
 
-The difficulty in the lower bound is to control the occupation measure
-near a typical point of the range at \emph{every} small radius.
-The critical moments have a logarithmic divergence, so the useful
-sequence of radii is too widely spaced to interpolate an estimate
-at single radii. We interpolate instead through a truncated maximal
-operator. The occupation identity then follows from exact scaling,
+To establish the lower bound it suffices to control the occupation
+measure near a typical point of the range at all sufficiently small
+radii. The critical moments grow logarithmically with inverse radius;
+a truncated maximal operator transfers a single smoothed-density
+estimate to every radius above the cutoff. The occupation identity then
+follows from exact scaling,
 subadditivity in expectation, and decay of correlations between
-distant increment fields. No value of \(c_{N,d,H}\) is evaluated.
-The results concern this isotropic range only, not the graph, the
-Brownian sheet, or the broader anisotropic critical problem discussed
-in \cite[Remark~1.2]{LX}.
+distant increment fields. The constant \(c_{N,d,H}\) is specified by the mass of a unit parameter
+cube. We consider the isotropic range, as distinguished from the
+anisotropic critical problem in \cite[Remark~1.2]{LX}.
 
 \section{Proof of the critical lower bound}
 
@@ -145,7 +160,10 @@ put
           \frac{\mu(B(x,r))}{v_dr^d}.
 \]
 Write \(M\) for the centered Hardy--Littlewood maximal operator on
-Lebesgue measure.
+Lebesgue measure, namely \(Mf(y)=\sup_{u>0}(v_du^d)^{-1}
+\int_{B(y,u)}|f(z)|\,\mathrm dz\).
+For finite \(\mu\), the function \(f_\epsilon\) belongs to every
+\(L^p(\R^d)\), \(1\le p\le\infty\), by its mass and uniform bound.
 
 \begin{lemma}\label{lem:max}
 For a constant \(C_d\) depending only on \(d\), every integer \(m\ge1\)
@@ -172,7 +190,11 @@ After taking the supremum in \(r\), integrate the \(m\)-th power
 against \(g_\epsilon(y-x)\dd y\,\mu(\mathrm d x)\).
 Symmetry of \(g_\epsilon\) and Tonelli's theorem give the upper bound
 \(3^{dm}\int(Mf_\epsilon)^m f_\epsilon\dd y\).
-H\"older's inequality uses the maximal norm at exponent \(p=m+1\).
+H\"older's inequality gives, at exponent \(p=m+1\),
+\[
+ \int (Mf_\epsilon)^m f_\epsilon\dd y
+ \le \|Mf_\epsilon\|_{m+1}^m\|f_\epsilon\|_{m+1}.
+\]
 
 For uniformity in \(m\), write \(A_d\) for the centered weak \((1,1)\)
 constant and apply that inequality to \(f\one_{\{f>\lambda/2\}}\) for
@@ -185,18 +207,21 @@ Consequently, for \(p>1\), the layer-cake formula gives
  &=2^p A_d\frac{p}{p-1}\|f\|_p^p .
 \end{align*}
 Thus \(\|M\|_{L^p\to L^p}\) is bounded uniformly over \(p\ge2\),
-proving \eqref{eq:max}. The supremum defining \(\Mm_\epsilon\) is
-unchanged if taken over rational \(r>\epsilon\): for each original
-radius use rational radii decreasing to it and the inclusion of balls.
-This also gives joint measurability for the random occupation
-measures used below.
+proving \eqref{eq:max}. The supremum defining \(\Mm_\epsilon\) is unchanged if it is taken
+only over rational radii \(u>\epsilon\). For any original radius \(r\),
+choose rational \(u_j\downarrow r\) and use
+\(\mu(B(x,u_j))/(v_du_j^d)\ge\mu(B(x,r))/(v_du_j^d)\); the lower bound
+tends to the ratio at \(r\). For a random occupation measure, the
+countable supremum is jointly measurable since each ball mass is an
+integral of the jointly measurable indicator
+\(\one_{\{|X(t)-x|<u\}}\) in \(t\).
 \end{proof}
 
 \subsection{Critical occupation moments}
 
 We record the local nondeterminism bound for \eqref{eq:covariance}.
-It is classical for this field (see Pitt \cite{Pitt}); the short Fourier
-argument also verifies the precise hypothesis of the upper theorem.
+This classical property (see Pitt \cite{Pitt}) also verifies the
+hypotheses of the upper bound used here. We include its Fourier proof.
 For \(t,s_1,\ldots,s_k\in\R^N\), put
 \(\delta=\min(|t|,|t-s_1|,\ldots,|t-s_k|)\). Then
 \begin{equation}\label{eq:slnd}
@@ -205,9 +230,13 @@ For \(t,s_1,\ldots,s_k\in\R^N\), put
 Indeed, \eqref{eq:covariance} has the spectral representation with
 factors \(e^{it\cdot\xi}-1\) and measure
 \(a_{N,H}|\xi|^{-N-2H}\dd\xi\), with \(a_{N,H}>0\) and no linear term.
-This follows by rotation, scaling, and polarization from the integral
-of \(|e^{it\cdot\xi}-1|^2|\xi|^{-N-2H}\), which is finite for
-\(0<H<1\). When \(\delta>0\), take
+To see this, the integral of
+\(|e^{it\cdot\xi}-1|^2|\xi|^{-N-2H}\) is finite: at zero the radial
+integrand is \(O(r^{1-2H})\), at infinity it is \(O(r^{-1-2H})\).
+Rotation and radial scaling show that it equals a positive constant
+times \(|t|^{2H}\) for \(t\ne0\); choose \(a_{N,H}\) to normalize this
+constant to one. The covariance follows by polarization and symmetry
+of the spectral measure. When \(\delta>0\), take
 \(\psi\in C_c^\infty(B(0,1))\) on \(\R^N\) with \(\psi(0)=1\)
 and \(g(u)=\psi((u-t)/\delta)\). Thus \(g(t)=1\) while
 \(g(0)=g(s_j)=0\). For arbitrary coefficients \(a_j\), put
@@ -225,15 +254,21 @@ gives \(\int F\widehat g\dd\xi=(2\pi)^N\). Hence
  \left(\int |F|^2|\xi|^{-N-2H}\dd\xi\right)
  \left(\int |\widehat g|^2|\xi|^{N+2H}\dd\xi\right).
 \]
-The second factor is a constant times \(\delta^{-2H}\), so the Gaussian
-linear projection formula yields \eqref{eq:slnd}. When \(\delta=0\)
+Indeed \(\widehat g(\xi)=\delta^N e^{-it\cdot\xi}\widehat\psi(\delta\xi)\),
+so the second factor equals
+\[
+ \delta^{-2H}\int |\widehat\psi(\zeta)|^2|\zeta|^{N+2H}\dd\zeta,
+\]
+which is finite and independent of the conditioning points. The variance
+of a Gaussian linear prediction error is \(a_{N,H}\int |F|^2
+|\xi|^{-N-2H}\dd\xi\), and the conditional variance is its infimum over
+linear predictors. This gives \eqref{eq:slnd}. When \(\delta=0\)
 the inequality is automatic. The same bound with \(\delta\) replaced
 by \(r\) holds when conditioning on all values with
-\(r\le |t-s|\le\delta_0\) and \(r\le|t|\). This follows by closure of
-the linear span of the Gaussian conditioning variables. Along with
-the exact canonical metric \(|s-t|^H\), the spectral representation
-and this annulus bound give Assumptions~1.1 and~1.3 of \cite{HLY}
-with \(\sigma(r)=r^H\).
+\(r\le |t-s|\le\delta_0\) and \(r\le|t|\). This follows by taking the infimum over finite linear combinations and completing
+their span in the Gaussian \(L^2\) space. The exact canonical metric \((\E|Y(s)-Y(t)|^2)^{1/2}=|s-t|^H\),
+the spectral representation without a linear term, and this annulus bound
+are Assumptions~1.1 and~1.3 of \cite{HLY} with \(\sigma(r)=r^H\).
 
 Choose a cube \(J\subset I\) of positive volume. Let \(\mu\) be the
 pushforward under \(X\) of \(\Vol|_J/\Vol(J)\), and let \(f_\epsilon\)
@@ -263,12 +298,15 @@ Thus the left side of \eqref{eq:mom} is bounded by
 \end{equation}
 
 By stationary increments the differences have the same joint law
-as \((X(t_i-t_0))_{i=1}^m\). Conditional on the preceding differences, the coordinates at \(i\) remain independent normals,
-each with variance at least \(c_{N,H}\delta_i^{2H}\) by
+as \((X(t_i-t_0))_{i=1}^m\). The coordinate processes are independent, so conditioning on the
+preceding vector differences leaves independent scalar normal coordinates
+at \(i\), each with variance at least \(c_{N,H}\delta_i^{2H}\) by
 \eqref{eq:slnd}, where
-\(\delta_i=\min_{0\le j<i}|t_i-t_j|\). A density bound uniform in the
-conditional mean, capped by \(1\), bounds the \(i\)-th conditional
-small-ball probability by
+\(\delta_i=\min_{0\le j<i}|t_i-t_j|\). The conditional density is at most
+\((2\pi c_{N,H}\delta_i^{2H})^{-d/2}\), uniformly in the conditional
+mean. Multiplying by the volume of the ball of radius \(2\epsilon\)
+and capping by one bounds the \(i\)-th conditional small-ball
+probability by
 \[
  q_\epsilon(\delta_i),\qquad
  q_\epsilon(u)=\min(1,C\epsilon^d u^{-N})\quad(u>0),\qquad
@@ -285,9 +323,14 @@ q_\epsilon(|t_i-t_j|)\). For fixed \(t_0,\ldots,t_{i-1}\),
        \int_{|u|\le\diam J}\min(1,C\epsilon^d |u|^{-N})\dd u\\
  &\le i C'_J\epsilon^d(1+\log(1/\epsilon)).
 \end{align*}
-The last estimate splits the radial integral at
-\((C\epsilon^d)^{1/N}\); outside that radius the integral is a
-constant times \(\epsilon^d\int \mathrm dr/r\).
+For the last estimate let \(a=(C\epsilon^d)^{1/N}\) and take
+\(\epsilon\) small enough that \(a<\diam J\). In polar coordinates the
+integral is bounded by
+\[
+ C_N\left(\frac{a^N}{N}+C\epsilon^d\log\frac{\diam J}{a}\right)
+ \le C_{N,d,J}\epsilon^d(1+\log(1/\epsilon)).
+\]
+The smallness threshold is independent of \(i\) and \(m\).
 Integrate \(t_m,\ldots,t_1\) successively in that order and
 absorb \(v_d^{-1}\) into the constant to obtain \eqref{eq:mom}.
 \end{proof}
@@ -303,8 +346,12 @@ and \(A_\epsilon=1+\log(1/\epsilon)\),
  \le m!\,(CA_\epsilon)^m \qquad (m\ge1).
 \]
 Normalization of \(\mu_\omega\) makes \(\Qp\) a probability measure.
-Expanding the exponential and using Tonelli's theorem shows that
-\(\E_{\Qp}[\exp(\Mm_\epsilon\mu/(2CA_\epsilon))]\le2\). In particular,
+Expanding the exponential in nonnegative terms gives
+\[
+ \E_{\Qp}\exp\!\left(\frac{\Mm_\epsilon\mu}{2CA_\epsilon}\right)
+ \le 1+\sum_{m\ge1}2^{-m}=2
+\]
+by Tonelli's theorem. In particular,
 \begin{equation}\label{eq:tail}
  \Qp\{\Mm_\epsilon\mu>2CA_\epsilon u\}\le 2 e^{-u}
  \qquad (u\ge0).
@@ -312,8 +359,8 @@ Expanding the exponential and using Tonelli's theorem shows that
 
 Let \(\epsilon_n=\exp(-e^n)\) for \(n\ge2\). Apply \eqref{eq:tail}
 at cutoff \(\epsilon_{n+1}\) and \(u=2\log n\).
-The resulting probabilities are summable. The Borel--Cantelli
-lemma and Fubini's theorem show that almost surely, for
+The resulting probabilities are at most \(2n^{-2}\). Borel--Cantelli
+on \(\Qp\) gives a set of full \(\Qp\)-measure; Fubini's theorem then shows that almost surely, for
 \(\mu\)-almost every \(x\), all sufficiently large \(n\) satisfy
 \[
  \Mm_{\epsilon_{n+1}}\mu(x)
@@ -330,20 +377,23 @@ It follows that for the indicated \(x\) and all sufficiently small
 \begin{equation}\label{eq:density}
  \mu(B(x,r))\le C_*\phi(r)
 \end{equation}
-for a deterministic \(C_*\).
+for a deterministic \(C_*\) (depending on \(J,N,d,H\)); the maximum
+admissible radius may depend on the sample and \(x\).
 
 To pass to Hausdorff measure, let \(E_j\subset X(J)\) consist of the
 points satisfying \eqref{eq:density} for every rational
 \(0<r<1/j\). These are Borel sets; by increasing rational radii to a
 given radius, the same estimate holds at every real radius in the
 interval. Almost surely \(\mu(E_j)\to1\). Take \(j\) with
-\(\mu(E_j)\ge1/2\) and sufficiently large for the doubling bound
+\(\mu(E_j)\ge1/2\) and sufficiently large that \(1/j\) is in the range
+of the doubling bound
 \(\phi(2r)\le C_\phi\phi(r)\) to hold below \(1/j\).
 For a cover of \(E_j\), each member \(U\) of positive diameter
 \(D<1/(2j)\) meeting \(E_j\) has \(U\cap E_j\subset B(x,2D)\)
 for some \(x\in U\cap E_j\). Countably many diameter-zero members
 contribute no \(\mu\)-mass on \(E_j\), by \eqref{eq:density}
-as \(r\downarrow0\). Subadditivity therefore gives
+as \(r\downarrow0\). The enclosing balls provide a measurable cover of all but the null
+singleton contributions, and hence
 \[
  \tfrac12\le \mu(E_j)\le C_*C_\phi\sum_U\phi(\diam U).
 \]
@@ -384,13 +434,23 @@ random element of \(C(J,\R^d)\), since a countable dense family of
 evaluations generates its Borel sigma-field. Hence \(M(J)\) is
 measurable.
 
-We also need integrability of \(M(Q)\), not just almost sure
-finiteness. The proof of \cite[Theorem~1.5, equation~(73)]{HLY}
-gives, almost surely, a sequence of covers of \(X(Q)\) of vanishing
-maximum diameter whose costs have a deterministic finite upper
-bound in the limit: the bound in (73) is a fixed multiple of the
-volume of a fixed enlargement of \(Q\), plus terms tending to
-zero. In particular
+The covering proof of \cite[Theorem~1.5, equations~(66)--(73)]{HLY}
+provides a deterministic upper bound, rather than merely almost-sure
+finiteness. More precisely, let \(Q_2=\{t:\operatorname{dist}(t,Q)\le2\}\).
+On their probability-one event, for all sufficiently large \(p\) there
+exist covers \(\mathcal C_p\) of \(X(Q)\) of maximum ball radius
+\(C R_p\to0\) by (62), (68), and (69). Take the modulus (61) on a fixed
+compact box containing \(Q_2\) to include the dyadic cells. With
+\(\gamma=0\), (73) bounds the costs by
+\[
+ \sum_{A\in\mathcal C_p}\phi(2r_A)
+ \le C\Vol(Q_2)(1+o(1))+C\ell_p^{-d/2}\log\log\ell_p,
+\]
+where \(\ell_p\to\infty\) by (70). The constants come from the
+sojourn-time cover-cost bounds (66) and (67), the deterministic
+modulus scale (69), and the cube-count bound (72); they do not depend on the sample, although the
+index beyond which the estimates hold may do so. Taking the limit
+proves a deterministic finite upper bound for \(M(Q)\). In particular
 \begin{equation}\label{eq:boundedZ}
   0<M(Q)\le B<\infty \qquad\text{almost surely}
 \end{equation}
@@ -398,9 +458,11 @@ for a deterministic \(B\), where positivity is
 Theorem~\ref{thm:lower}. Thus \(M(Q)\) is square integrable.
 
 For \(a>0\), the ratio \(\phi(ar)/\phi(r)\) tends to \(a^d\) as
-\(r\downarrow0\). Taking scaled covers in both directions gives
-\(\Hh^\phi(aK)=a^d\Hh^\phi(K)\) exactly, also when the mass is zero
-or infinite. Translation leaves the measure unchanged. Since
+\(r\downarrow0\). For each \(\eta\in(0,a^d)\) this ratio lies between \(a^d-\eta\) and
+\(a^d+\eta\) for all sufficiently small positive diameters. Apply
+these inequalities to scaled covers in both directions, take the
+limit of the diameter cutoff and then \(\eta\downarrow0\). This gives
+\(\Hh^\phi(aK)=a^d\Hh^\phi(K)\) exactly, including zero and infinite mass. Translation leaves the measure unchanged. Since
 \eqref{eq:covariance} gives stationary increments and \(H\)-self-similarity
 as laws on continuous path spaces,
 \begin{equation}\label{eq:scaling}
@@ -416,9 +478,9 @@ Subadditivity over the images of unit cubes gives
 \begin{equation}\label{eq:equal}
  m^{-N}M(mQ)\le m^{-N}\sum_{k\in F_m}Z_k .
 \end{equation}
-Both sides have expectation \(\E Z\) by \eqref{eq:scaling}, so
-equality holds almost surely for every \(m\). In particular no
-prior control of overlap between the images is needed.
+Their expectations both equal \(\E Z\) by \eqref{eq:scaling}. The
+nonnegative difference is integrable and has expectation zero, hence
+equality holds almost surely for every integer \(m\).
 
 We next prove that \(\Cov(Z_0,Z_k)\to0\) as \(|k|\to\infty\).
 Write \(V_k(s)=X(k+s)-X(k)\) on \(Q\). The \(V_k\) are stationary
@@ -432,23 +494,39 @@ stationarity. For one coordinate the cross covariance between
  |k+t|^{2H}-|k|^{2H}-|k+t-s|^{2H}+|k-s|^{2H}
  \bigr).
 \]
-Integrating the Hessian of \(|u|^{2H}\) along the two displacements
-\(s,t\) bounds this by \(O(|k|^{2H-2})\), uniformly on \(Q\times Q\).
+If \(g(u)=|u|^{2H}\), then the cross covariance is
+\[
+ \tfrac12\int_0^1\int_0^1 s^{\mathsf T}\nabla^2 g(k+a t-b s)t\,\mathrm da\,\mathrm db.
+\]
+For \(|k|>4\sqrt N\), the Hessian has norm at most
+\(C_H|k|^{2H-2}\) throughout the integral. Since \(s,t\in Q\), the bound
+is uniform in both variables.
 Cross covariances between distinct coordinates vanish. Thus the joint
 law of finite samples of the two paths converges to the product of
-the unchanged Gaussian marginals. To pass to the bounded
-path functional, condition \(Z\) on successive finite subsets of
-a fixed dense grid in \(Q\). The conditional expectations converge
-to \(Z\) in \(L^2\); each in turn is approximated in \(L^2\) by
-bounded continuous functions of the grid variables. Use the same
-approximating functions for \(V_k\); their errors are uniform in
-\(k\) because the marginal laws agree. Cauchy--Schwarz and the
-finite-dimensional convergence give the stated covariance decay.
+the unchanged Gaussian marginals. Let \(F\) denote the bounded measurable mass functional. Condition
+\(F(V_0)\) on successive finite subsets of a dense grid in \(Q\). The
+conditional expectations converge to \(F(V_0)\) in \(L^2\) by the
+martingale convergence theorem, since grid evaluations generate the
+path-space Borel sigma-field. Bounded continuous functions are dense
+in \(L^2\) of each finite-dimensional marginal, so a diagonal choice
+gives bounded continuous cylinder functions \(F_j\) with
+\(\|F_j(V_0)-F(V_0)\|_2\to0\). Stationarity gives the same error for \(V_k\)
+and uniform \(L^2\) bounds. Cauchy--Schwarz bounds the difference between
+the two product expectations by
+\(\|F-F_j\|_2(\|F\|_2+\|F_j\|_2)\) in the common marginal law. For each
+fixed \(j\), the product expectation of the cylinder functions tends
+to the product of their marginal expectations. First let \(|k|\to\infty\)
+and then \(j\to\infty\) to obtain the covariance decay.
 
-By stationarity, the variance of the right side of \eqref{eq:equal}
-tends to zero. For each fixed \(R\), lags of length at most \(R\)
-give a contribution \(O_R(m^{-N})\), and the other lags are bounded
-by \(\sup_{|k|>R}|\Cov(Z_0,Z_k)|\). On the other hand,
+By stationarity the variance of the average is
+\[
+ m^{-2N}\sum_{k,l\in F_m}\Cov(Z_0,Z_{l-k}).
+\]
+For each fixed \(R\), the number of pairs with \(|k-l|\le R\) is at
+most \(C_Rm^N\). Since \(Z\) is bounded, these pairs contribute
+\(O_R(m^{-N})\) in absolute value. The other pairs contribute at most
+\(\sup_{|h|>R}|\Cov(Z_0,Z_h)|\). Taking first \(m\to\infty\) and then
+\(R\to\infty\) gives variance tending to zero. On the other hand,
 \eqref{eq:equal} and \eqref{eq:scaling} show that this average has
 law \(Z\) for each \(m\). Thus \(Z=\E Z=:c_{N,d,H}\) almost surely,
 and \eqref{eq:boundedZ} gives \(0<c_{N,d,H}<\infty\).
@@ -465,9 +543,10 @@ these cubes and cells have the mass just proved. Write
 sum of the masses \(\nu_\ell(X(C))=c\Vol(C)\) of the cell images
 equals \(\nu_\ell(X(J_\ell))\), as the parameter cell boundaries
 have \(\Vol\)-measure zero. The images are compact and cover
-\(X(J_\ell)\). Equality of the total and the sum implies their
-pairwise intersections are \(\nu_\ell\)-null. In particular
-closed parameter cells cause no unaccounted boundary mass.
+\(X(J_\ell)\). The sum of the cell-image indicators minus the indicator of their
+union is a nonnegative integer-valued function with integral zero.
+Consequently distinct cell images have pairwise \(\nu_\ell\)-null
+intersections, including those arising from common boundaries.
 
 If \(f\) is continuous on the compact \(X(J_\ell)\), uniform
 continuity of \(f\circ X\) on \(J_\ell\) implies that the oscillation
@@ -487,7 +566,9 @@ The two finite Borel measures thus agree:
 Let \(D\) be the countable union over all these subdivisions of
 pairwise intersections of images of distinct cells at the same
 level. This is Borel and \(\Hh^\phi(D)=0\).
-Equation~\eqref{eq:box-meas} gives \(\Vol(X^{-1}(D))=0\).
+Apply \eqref{eq:box-meas} to \(D\) on each exhausting cube:
+\(\Vol(J_\ell\cap X^{-1}(D))=0\) for every \(\ell\), and therefore
+\(\Vol(X^{-1}(D))=0\).
 Every point with two distinct preimages lies in \(D\): take an
 exhausting cube containing both preimages, and choose a level
 with cell diameters smaller than the distance between them.
@@ -505,6 +586,9 @@ the restriction. Finally, apply this formula to \(A\cap X^{-1}(E)\):
 its image is \(X(A)\cap E\). All the deductions hold on the same event
 for every Borel \(A,E\), proving Corollary~\ref{cor:identity}.
 
+\paragraph{AI acknowledgment.} GPT-6.3 Astra assisted the research.
+
+\enlargethispage{4\baselineskip}
 \begin{thebibliography}{99}
 
 \bibitem{BP}
@@ -552,7 +636,7 @@ M.~Talagrand,
 \emph{Multiple points of trajectories of multiparameter fractional
 Brownian motion},
 Probab. Theory Related Fields \textbf{112} (1998), no.~4, 545--563,
-\href{https://doi.org/10.1007/s004400050200}{doi:10.1007/s004400050200}.
+\href{https://doi.org/10.1007/s004400050200}{DOI}.
 
 \bibitem{Taylor}
 S.~J.~Taylor,
