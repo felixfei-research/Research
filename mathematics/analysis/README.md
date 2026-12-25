@@ -4,25 +4,42 @@
 
 ## [Continuous lifting of fermionic densities](lieb-density-openness/README.md)
 
-For $N\ge 2$ and finite spin multiplicity, the square-root density map is a Hurewicz fibration with contractible fibers. A localized correction in a single equal-spin component near the full particle diagonal realizes the prescribed density without enlarging the spin space.
+[Lieb’s Question 2 (1983)](https://doi.org/10.1002/qua.560240302) concerns strong approximation of a prescribed state as its one-particle density varies. [Bindini and De Pascale](https://doi.org/10.1007/s00205-026-02207-2) established earlier lifting results for bosons.
 
-The companion paper establishes [continuity of the pure and mixed ground-state functionals](../../physics/mathematical-physics/spinless-fermionic-density-lifting/README.md) in the stated finite-energy classes.
+For $N\ge 2$ and fixed finite spin multiplicity, the fermionic lift $T$ is jointly continuous in the strong Sobolev topologies. With $p(\Psi)=\sqrt{\rho_\Psi}$,
+
+$$
+p(T(\Psi,s))=s,\qquad T(\Psi,p(\Psi))=\Psi.
+$$
+
+The square-root density map is a Hurewicz fibration with contractible fibers. A companion paper treats [continuity of the pure and mixed ground-state functionals](../../physics/mathematical-physics/spinless-fermionic-density-lifting/README.md).
 
 ## Spectra and shape
 
-For [Chasman’s free-plate problem](chasman-free-plate-isoperimetric/README.md), the ball uniquely maximizes the first positive eigenvalue at fixed volume, positive tension and every interior admissible Poisson ratio. The proof identifies the entire first positive eigenspace on the ball.
+### [Chasman’s free-plate conjecture](chasman-free-plate-isoperimetric/README.md)
 
-- [Circumradius and the principal eigenvalue of the largest-Hessian operator](truncated-laplacian-circumradius-dirichlet/README.md)
-- [A Minkowski-measurable drum without a second Weyl coefficient](minkowski-measurable-jordan-drum-no-second-weyl-coefficient/README.md)
+[Chasman](https://arxiv.org/abs/1412.4152) proposed the isoperimetric inequality for the full admissible range of Poisson ratios. Among smooth bounded connected domains of fixed volume, the ball uniquely maximizes the first positive free-plate eigenvalue for positive tension and every interior admissible ratio. The proof identifies the entire first positive eigenspace on the ball.
+
+### Spectral asymptotics and extremal domains
+
+**[A Minkowski-measurable drum without a second Weyl coefficient](minkowski-measurable-jordan-drum-no-second-weyl-coefficient/README.md).** [Endo](https://arxiv.org/abs/2612.17027v2) exhibited distinct limiting coefficients for two Jordan drums. Here a single planar Jordan domain has two distinct subsequential limits for its normalized Dirichlet remainder.
+
+For the [largest-Hessian operator](truncated-laplacian-circumradius-dirichlet/README.md), the generalized principal eigenvalue on a convex domain is determined by its circumradius.
 
 ## Sharp inequalities and stability
 
-The [all-form Hodge reflection estimate](iwaniec-martin-all-form-sharp-norm/README.md) develops the higher-dimensional extension announced by Agazzi et al. after their planar theorem. The key step is a contact argument in a coclosed gauge.
+**[Iwaniec–Martin and sharp Hodge reflection norms](iwaniec-martin-all-form-sharp-norm/README.md).** [Agazzi et al.](https://arxiv.org/html/2609.28311v2#S1) established the planar theorem and announced the extension to higher-dimensional forms. The all-form proof derives contact in a coclosed gauge.
+
+**[The Klein–Gordon Stokes series](klein-gordon-stokes-series-pure-cubic/README.md).** The proof establishes the series representation conjectured by Gomide, Guardia, Seara and Zeng. In the pure cubic case a nonzero Stokes coefficient excludes sufficiently small single-bump breathers under the stated localization hypotheses.
+
+<details>
+<summary>Variational estimates and local stability</summary>
 
 - [Quartic Gaussian stability at four degenerate Strichartz thresholds](schrodinger-strichartz-gaussian-all-five-thresholds/README.md)
-- [Stokes coefficients and the exclusion of small pure-cubic Klein–Gordon breathers](klein-gordon-stokes-series-pure-cubic/README.md)
 - [Linear stability versus global minimality of the radial hedgehog](oseen-frank-radial-hedgehog/README.md)
 - [Conical sheets with a free centre](conical-thin-sheets-position-only/README.md) · Independent proof of a bound also obtained by Conti and Dondl.
+
+</details>
 
 ---
 

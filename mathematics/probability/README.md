@@ -2,7 +2,7 @@
 
 # Probability and stochastic analysis
 
-[Persistence](#persistence) · [Random paths](#random-paths) · [Random media](#random-media) · [Interacting particles](#interacting-particles) · [Spectra](#spectra) · [Limit laws](#limit-laws)
+[Persistence](#persistence) · [Random paths](#random-paths) · [Interacting particles](#interacting-particles) · [Random media](#random-media) · [Spectra](#spectra) · [Limit laws](#limit-laws)
 
 <!-- topics -->
 
@@ -16,15 +16,15 @@ $$
 \theta_I(H)>\theta_I(1-H),\qquad 0 \lt H \lt \tfrac{1}{2}.
 $$
 
-The proof strengthens Molchan’s non-strict comparison by a uniform spectral dilation. More generally, the persistence exponent of fractionally integrated fractional Brownian noise is strictly decreasing in the integration order $\alpha>1-H$ at fixed $H$.
+[Aurzada and Kilian](https://arxiv.org/abs/2007.01254) obtained endpoint asymptotics consistent with the conjecture. A uniform spectral dilation strengthens [Molchan’s non-strict comparison](https://arxiv.org/abs/2509.10265v12) to a strict inequality throughout the interval. More generally, the persistence exponent of fractionally integrated fractional Brownian noise is strictly decreasing in the integration order $\alpha>1-H$ at fixed $H$.
 
 [Theorems 1 and 2](integrated-fbm-strict-persistence/integrated-fbm-strict-persistence.pdf) · [Spectral dilation in Lean](integrated-fbm-strict-persistence/lean/README.md)
 
 ### Integrated random walks
 
-For centred nondegenerate increments of finite variance, the [survival probability of the integrated walk](integrated-random-walk-finite-variance/README.md) is asymptotic to $c n^{-1/4}$ with $c>0$ at each reachable starting point and at the origin. In the [domain of attraction of a nonmonotone strictly stable law](profeta-simon-discrete-stable-persistence-and-meander/README.md) the conditioned area–velocity process converges to the integrated stable meander under the stated hypotheses.
+[Denisov and Wachtel](https://arxiv.org/abs/1207.2270) obtained the exit-time asymptotic under a moment assumption above order two. For centred nondegenerate i.i.d. increments of finite variance alone, the [survival probability of the integrated walk](integrated-random-walk-finite-variance/README.md) is asymptotic to $c n^{-1/4}$ with $c>0$ at each reachable starting point and at the origin. In the [domain of attraction of a nonmonotone strictly stable law](profeta-simon-discrete-stable-persistence-and-meander/README.md) the conditioned area–velocity process converges to the integrated stable meander under the stated hypotheses.
 
-- [Noncollision of accelerating walkers and the Xu–Schwarz bound](xu-schwarz-vicious-accelerating-walkers/README.md)
+For [accelerating Brownian walkers](xu-schwarz-vicious-accelerating-walkers/README.md), the persistence exponent is strictly below the Xu–Schwarz pair-count bound for all $N\ge3$.
 
 ## Random paths
 
@@ -36,9 +36,15 @@ $$
 \phi(r)=r^d\log(1/r)\log\log\log(1/r).
 $$
 
-A maximal estimate for occupation densities yields positivity at the gauge for which Talagrand proved finiteness. Almost surely, Hausdorff measure on the range equals a deterministic positive multiple of occupation measure simultaneously on all Borel sets. The ordinary planar Brownian case is classical.
+A maximal estimate for occupation densities yields positivity at the gauge for which [Talagrand proved finiteness in 1998](https://doi.org/10.1007/s004400050200). Almost surely, Hausdorff measure on the range equals a deterministic positive multiple of occupation measure simultaneously on all Borel sets. The ordinary planar Brownian case is classical.
 
-**Determination of laws.** A positive exponential moment of the stopping time suffices for the [expected Brownian signature](lyons-ni-stopped-brownian-signature-determinacy/README.md) to determine the signature law. In the [Brownian membrane examples](brownian-membranes/README.md), uniqueness of the joint law of solution and driver holds despite the absence of a strong solution.
+### [Determinacy of stopped Brownian signatures](lyons-ni-stopped-brownian-signature-determinacy/README.md)
+
+[Lyons and Ni](https://arxiv.org/abs/1101.5902) studied Brownian motion stopped on leaving a bounded domain. For any stopping time with a positive exponential moment, the expected signature determines the signature law among all Borel probability measures on the entire group-like tensor space. The result removes the analytic conditions on competing laws in [Liu, Lyu and Ni, Corollary 3.28](https://arxiv.org/abs/2609.06980).
+
+### Pathwise uniqueness and random sets
+
+**[Brownian membranes](brownian-membranes/README.md).** The flat and circular examples answer Atar and Budhiraja’s Problems 1a and 1b. Joint uniqueness in law holds despite the absence of a strong solution.
 
 <details>
 <summary>Span sets, wedges and branching Brownian motion</summary>
@@ -49,14 +55,32 @@ A maximal estimate for occupation densities yields positivity at the gauge for w
 
 </details>
 
+## Interacting particles
+
+<a name="diffusion-of-the-ordinary-tagged-particle-in-two-dimensional-asep"></a>
+
+### Tagged-particle diffusion in low dimensions
+
+[Sethuraman](https://arxiv.org/abs/math/0701660) identified two outstanding cases for finite-range asymmetric exclusion with drift. Under stationary Bernoulli Palm initial data and generating symmetrized support, the centred ordinary tagged particle has a Brownian functional limit and its rescaled covariance converges.
+
+**[Two dimensions](axis-biased-tagged-exclusion/README.md).** The limiting covariance is positive definite. The [corrected proof](axis-biased-tagged-exclusion/proof.md) controls the unpinned term in the vertical tag shift.
+
+**[One dimension](one-dimensional-finite-range-tagged-exclusion/README.md).** Non-nearest-neighbour jumps permit overtaking. The argument controls the rank of the tagged particle as well as the particle current.
+
+For [power-law jumps with unequal tail constants in one dimension](one-dimensional-long-jump-tagged-exclusion/README.md), the limit is stable for $3/2\leq\alpha\lt 2$ and Brownian at $\alpha=2$.
+
+- [Local equilibration in the one-dimensional FA-1f model](fa1f-local-equilibrium-all-densities/README.md)
+- [Hydrodynamics of asymmetric maximal-entropy exclusion](asymmetric-metasep-hydrodynamics/README.md)
+
 ## Random media
 
 At the Hardy threshold, [uniqueness in the Mueller–Tribe moment class](mueller-tribe-second-moment-boundary/README.md) and [Gaussian fluctuations of spatial averages](hardy-critical-stochastic-heat-averages/README.md) hold for the stochastic heat equation with inverse-square spatial noise under the respective moment and initial-data hypotheses.
 
-<details>
-<summary>Stochastic waves, trees and lattice growth</summary>
+**[Moment blowup for the stochastic wave equation](critical-stochastic-wave-moment-blowup/README.md).** In three dimensions with static spatial white noise, the truncated Wick chaos diverges in $L^p$ above the predicted time for every real $p>2$.
 
-- [Superthreshold moment blowup for the stochastic wave equation](critical-stochastic-wave-moment-blowup/README.md)
+<details>
+<summary>Trees, lattice walks and growth</summary>
+
 - [Cover times and positive local times on compact real trees](compact-real-tree-cover-local-times/README.md)
 - [Cover-time moments on conditioned Galton–Watson trees](critical-gw-cover-time-moments/README.md)
 - [Spanning trees at critical disorder](makowiec-critical-disorder-spanning-tree-local-limit/README.md)
@@ -66,17 +90,6 @@ At the Hardy threshold, [uniqueness in the Mueller–Tribe moment class](mueller
 - [Axial fluctuations in planar internal DLA](idla-planar-positive-axis/README.md)
 
 </details>
-
-## Interacting particles
-
-### [Diffusion of the ordinary tagged particle in two-dimensional ASEP](axis-biased-tagged-exclusion/README.md)
-
-For a stationary Bernoulli Palm initial law, finite-range rates with generating symmetrized support and nonzero drift yield a Brownian functional limit with positive-definite covariance. The rescaled finite-time covariance converges to the same matrix. The [revised proof](axis-biased-tagged-exclusion/proof.md) includes the unpinned term from the vertical tag shift.
-
-The [one-dimensional finite-range theorem](one-dimensional-finite-range-tagged-exclusion/README.md) permits overtaking. For [power-law jumps with unequal tail constants](one-dimensional-long-jump-tagged-exclusion/README.md), the limit is stable for $3/2\leq\alpha<2$ and Brownian at $\alpha=2$.
-
-- [Local equilibration in the one-dimensional FA-1f model](fa1f-local-equilibrium-all-densities/README.md)
-- [Hydrodynamics of asymmetric maximal-entropy exclusion](asymmetric-metasep-hydrodynamics/README.md)
 
 ## Spectra
 

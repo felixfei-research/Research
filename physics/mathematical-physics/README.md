@@ -2,52 +2,74 @@
 
 # Mathematical physics
 
-[Polarons](#polarons) · [Coulomb systems](#coulomb-systems) · [Quantum matter](#quantum-matter) · [Disorder](#disorder) · [Transport](#transport) · [Spectral geometry](#spectral-geometry)
+[Transport](#transport) · [Polarons](#polarons) · [Disorder](#disorder) · [Quantum matter](#quantum-matter) · [Coulomb systems](#coulomb-systems) · [Spectral geometry](#spectral-geometry)
 
 <!-- topics -->
+
+## Transport
+
+### [The Caflisch–Luke prediction for sedimentation fluctuations](caflisch-luke-variance-growth/README.md)
+
+[Caflisch and Luke (1985)](https://doi.org/10.1063/1.865095) predicted a divergence of the velocity variance in a random suspension. In the periodic Stokes model, [Duerinckx and Gloria](https://arxiv.org/abs/2004.03240) established upper bounds. For the velocity component along gravity at a typical particle, the lower bounds in a box of side $L$ are
+
+$$
+\mathrm{Var}^{0}(V_{\parallel})\ge
+\begin{cases}
+cL & d=3,\\
+c\log L & d=4.
+\end{cases}
+$$
+
+They hold for finite-time sequential hard-core placement with a fixed positive gap and for Matérn type I thinning. For the latter process the orders match. A separate theorem treats [Gloria’s scalar conductor model](https://arxiv.org/abs/1907.08182). The results concern prescribed particle distributions and leave the dynamics of screening open.
+
+[Paper](caflisch-luke-variance-growth/proof.pdf) · [Periodic lower bounds in Lean and their inputs](caflisch-luke-variance-growth/lean-periodic-stokes-palm-rates/README.md)
+
+### Equilibrium relaxation and memory
+
+For the [Hairer–Mattingly chain](hairer-mattingly-equilibrium-relaxation/README.md) at equal bath temperatures, exponential relaxation in the equilibrium Gibbs $L^2$ space holds exactly for $\Gamma\ge 0$. In [Mori–Zwanzig reduction](mori-zwanzig-observed-history/README.md), persistent modes characterize uniform convergence of memory truncations for the specified finite-dimensional responses.
+
+<details>
+<summary>Fluctuations, interfaces and kinetic limits</summary>
+
+- [The Arrhenius exponent for two-dimensional Wilson U(1)](wilson-u1-exact-arrhenius-exponent/README.md)
+- [Tail rigidity for Brownian coagulation](smoluchowski-brownian-tail-rigidity/README.md)
+- [Acoustic interfaces with finite flux](finite-flux-anomalous-acoustic-interfaces/README.md)
+- [Steady wall-to-wall heat transport](steady-planar-wall-to-wall-optimal-heat-transport/README.md) · Alternative proof of Titov’s bound.
+
+</details>
 
 ## Polarons
 
 ### [Stability at the neutral Fröhlich coupling](fermionic-frohlich-critical-neutral-stability/README.md)
 
-At $U=2\alpha$, the full fermionic Hamiltonian without an ultraviolet cutoff satisfies the form bound
+[Frank, Lieb, Seiringer and Thomas](https://arxiv.org/pdf/1004.4892#page=3) established stability for $U>2\alpha$ with a bound that degenerates as the coupling approaches equality. At $U=2\alpha$, the full fermionic Hamiltonian without an ultraviolet cutoff satisfies the form bound
 
 $$
 H_N \geq \tfrac12 T-C_q(\alpha+\alpha^2)N.
 $$
 
-The constant $C_q$ depends only on the spin multiplicity $q$. Exact cancellation of the Coulomb pair term precedes the short-field estimates and preserves half of the electronic kinetic energy $T$ in the lower bound.
+The constant $C_q$ depends only on the fixed finite spin multiplicity $q$. Exact cancellation of the Coulomb pair term precedes the short-field estimates and preserves half of the electronic kinetic energy $T$ in the lower bound.
+
+### Single-polaron dispersion
 
 The single-polaron results establish absence of a ground state at the [Fröhlich mass-shell edge](froehlich-polaron-minimal-mass-shell-edge/README.md) and [momentum bounds for the renormalized Bose polaron](renormalized-bose-polaron-momentum-bounds/README.md).
 
-## Coulomb systems
+## Disorder
 
-### [Dispersion forces in finite hydrogen arrays](uniform-exact-london-law/README.md)
+### [The frequency-averaged Mott–Berezinskii coefficient](one-dimensional-anderson-averaged-mott-law/README.md)
 
-For clamped protons at positions $y_i$ with diverging minimum separation, the leading electronic energy shift is $-C_6\sum_{i<j}|y_i-y_j|^{-6}$. The relative error is uniform in the atom count and geometry in each allowed spin sector. Subtracting the exact isolated dimer energies gives the [signed Axilrod–Teller–Muto term](uniform-electronic-axilrod-teller/README.md) on the absolute error scale specified in the three-body theorem.
+For the Anderson model, [Klein, Lenoble and Müller](https://annals.math.princeton.edu/2007/166-2/p07) obtained an upper bound with one additional logarithmic power. At the symmetry centre of a class of one-dimensional disorder laws, the zero-temperature conductivity measure satisfies
 
-**Electronic density and screening.** [Pointwise Scott asymptotics](pointwise-strong-scott-coulomb-core/README.md) resolve the electronic core near nuclei. Macroscopic [screening in unconfined jellium](macroscopic-screening-unconfined-jellium/README.md) describes the response to weak external probes.
+$$
+\frac{\Sigma_0((0,\nu])}{\nu}
+\sim \frac{\pi n_0^2}{6\gamma_0^3}\,\nu^2\log^2(1/\nu).
+$$
 
-<details>
-<summary>Density functionals, zero-point corrections and nuclear contact</summary>
+Here $n_0$ is the density of states and $\gamma_0$ the Lyapunov exponent. The disorder density is even, bounded, compactly supported, bounded below by a positive constant near zero and continuous except at finitely many points. [Barez](https://hexagonmath.org/2612.05872v1) independently obtained the averaged order up to constants under different hypotheses. The formula concerns frequency averages only.
 
-- [Pure and mixed ground-state functionals](spinless-fermionic-density-lifting/README.md) · Companion to [finite-spin density lifting](../../mathematics/analysis/lieb-density-openness/README.md).
-- [A next coefficient for a radial nodal density](coulomb-zero-point-nodal-remainder-counterexample/README.md)
-- [Additive corrections across radial support gaps](coulomb-radial-support-gap-correction/README.md)
-- [A quantitative remainder for an explicit non-Monge family](non-monge-coulomb-quantitative-remainder/README.md)
-- [Instability of nuclear contact under dispersion data](nuclear-contact-instability-coulomb-dispersion/README.md)
-- [The bound branch at the critical two-electron charge](two-electron-critical-charge-bound-branch/README.md)
+### [Lifshitz tails and Poisson edge statistics](random-displacement-lifshitz-edge/README.md)
 
-</details>
-
-<details>
-<summary>Hartree–Fock theory and nodal constraints</summary>
-
-- [High-density temperature exponent for Overhauser instability](sharp-overhauser-hartree-fock-threshold/README.md)
-- [The equal-radius nodal wall in lithium](coulomb-conditional-sign-lithium-fixed-node/README.md)
-- [Energy cost of spin-separated signs](weak-coupling-spin-separated-fermion-signs/README.md)
-
-</details>
+For the continuum random displacement model, full corner support yields Lifshitz bounds. Two regimes of corner probabilities admit exact tail rates and joint Poisson statistics for edge energies and localization centres.
 
 ## Quantum matter
 
@@ -66,13 +88,15 @@ An integer-occupation estimate converts a unit change in particle number into a 
 
 [Paper](spinful-filling-one-coulomb-charge-gap/proof.pdf) · [Square-torus theorem in Lean](spinful-filling-one-coulomb-charge-gap/lean-entire-physical-square-LLL/README.md)
 
+<a name="excitation-spectra-and-localization"></a>
+
+### [Restricted spectral Landau velocity](bose-gas-zero-restricted-spectral-critical-velocity/README.md)
+
+The restricted critical velocity vanishes in dimensions two and higher for periodic Bose gases at fixed density under the stated positive-type interaction assumptions. The thermodynamic limit precedes removal of the momentum cutoff. This refutes a positivity prediction in [Cornean, Dereziński and Ziń](https://doi.org/10.1063/1.3129489) for this spectral definition. The theorem does not address dynamical stability of flow.
+
 ### [A sharp gap bound for signed transverse-field Ising interactions](signed-tfim-spectral-width-quantum-gap/README.md)
 
 If the interaction spectral width $w$ is smaller than the minimum transverse field $\eta$, the quantum gap is at least $2\sqrt{\eta(\eta-w)}$ for arbitrary longitudinal fields. A collective-spin sequence attains the bound asymptotically.
-
-### Excitation spectra and localization
-
-The [restricted spectral Landau velocity](bose-gas-zero-restricted-spectral-critical-velocity/README.md) vanishes in dimensions two and higher for periodic Bose gases at fixed density under the stated positive-type interaction assumptions. The thermodynamic limit precedes removal of the momentum cutoff.
 
 <details>
 <summary>Dimerization, winding, localization and stacking</summary>
@@ -84,22 +108,35 @@ The [restricted spectral Landau velocity](bose-gas-zero-restricted-spectral-crit
 
 </details>
 
-## Disorder
+## Coulomb systems
 
-For a class of one-dimensional Anderson models, the [Mott–Berezinskii calculation](one-dimensional-anderson-averaged-mott-law/README.md) identifies the coefficient of the **frequency-averaged** conductivity. The sharp order overlaps Barez’s concurrent work. For the [continuum random displacement model](random-displacement-lifshitz-edge/README.md), full corner support yields Lifshitz bounds. Two regimes of corner probabilities admit exact tail rates and joint Poisson statistics for edge energies and localization centres.
+### [Dispersion forces in finite hydrogen arrays](uniform-exact-london-law/README.md)
 
-## Transport
+Earlier [London estimates](https://arxiv.org/abs/1308.4808v2) imposed a relation between the atom count and the minimum separation. The uniform estimate removes this restriction for hydrogen arrays. For clamped protons at positions $y_i$ with diverging minimum separation, the leading electronic energy shift is $-C_6\sum_{i<j}|y_i-y_j|^{-6}$. The relative error is uniform in the atom count and geometry in each allowed spin sector. Subtracting the exact isolated dimer energies gives the [signed Axilrod–Teller–Muto term](uniform-electronic-axilrod-teller/README.md) on the absolute error scale specified in the three-body theorem.
 
-For the [Hairer–Mattingly chain](hairer-mattingly-equilibrium-relaxation/README.md) with equal bath temperatures, exponential relaxation in the equilibrium Gibbs $L^2$ space holds exactly for $\Gamma\ge 0$. In [Mori–Zwanzig reduction](mori-zwanzig-observed-history/README.md), persistent modes characterize uniform convergence of memory truncations for the specified finite-dimensional responses.
+### Electronic density and screening
+
+[Pointwise Scott asymptotics](pointwise-strong-scott-coulomb-core/README.md) resolve the electronic core near nuclei. Macroscopic [screening in unconfined jellium](macroscopic-screening-unconfined-jellium/README.md) describes the response to weak external probes.
+
+**[Overhauser instability in Hartree–Fock jellium](sharp-overhauser-hartree-fock-threshold/README.md).** The high-density threshold temperature has logarithmic exponent $\pi^{3/2}$. The result sharpens the [earlier temperature bound](https://arxiv.org/abs/1811.12461v2) for the unrestricted spinful Coulomb model.
 
 <details>
-<summary>Fluctuations, interfaces and kinetic limits</summary>
+<summary>Density functionals, zero-point corrections and nuclear contact</summary>
 
-- [The Arrhenius exponent for two-dimensional Wilson U(1)](wilson-u1-exact-arrhenius-exponent/README.md)
-- [Caflisch–Luke variance growth in conductor and Stokes models](caflisch-luke-variance-growth/README.md)
-- [Acoustic interfaces with finite flux](finite-flux-anomalous-acoustic-interfaces/README.md)
-- [Tail rigidity for Brownian coagulation](smoluchowski-brownian-tail-rigidity/README.md)
-- [Steady wall-to-wall heat transport](steady-planar-wall-to-wall-optimal-heat-transport/README.md) · Alternative proof of Titov’s bound.
+- [Pure and mixed ground-state functionals](spinless-fermionic-density-lifting/README.md) · Companion to [finite-spin density lifting](../../mathematics/analysis/lieb-density-openness/README.md).
+- [A next coefficient for a radial nodal density](coulomb-zero-point-nodal-remainder-counterexample/README.md)
+- [Additive corrections across radial support gaps](coulomb-radial-support-gap-correction/README.md)
+- [A quantitative remainder for an explicit non-Monge family](non-monge-coulomb-quantitative-remainder/README.md)
+- [Instability of nuclear contact under dispersion data](nuclear-contact-instability-coulomb-dispersion/README.md)
+- [The bound branch at the critical two-electron charge](two-electron-critical-charge-bound-branch/README.md)
+
+</details>
+
+<details>
+<summary>Nodal constraints and spin</summary>
+
+- [The equal-radius nodal wall in lithium](coulomb-conditional-sign-lithium-fixed-node/README.md)
+- [Energy cost of spin-separated signs](weak-coupling-spin-separated-fermion-signs/README.md)
 
 </details>
 

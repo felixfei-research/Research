@@ -98,13 +98,25 @@ def project(work, title):
     return "\n\n".join(parts) + (tail or "\n"), len(proofs)
 
 
-def groups(section):
+def subject_order(slug):
+    guide = read(Path(slug) / "README.md")
+    names = re.findall(r"\]\(([a-z0-9-]+)/README\.md\)", guide)
+    order = {name: i for i, name in enumerate(dict.fromkeys(names))}
+
+    def position(work):
+        folder = work["path"].partition("/")[2].partition("/")[0]
+        return order.get(folder, len(order))
+
+    return position
+
+
+def groups(section, subject_position):
     # Reuse the reading order and headings of long guides instead of a second taxonomy.
     by_topic = defaultdict(list)
 
     def position(work):
         path = Path(work["path"])
-        return path.parent, read(path.parent / "README.md").find(f"]({path.name}/README.md)")
+        return subject_position(work), read(path.parent / "README.md").find(f"]({path.name}/README.md)")
 
     for work in sorted(section["works"], key=position):
         path = Path(work["path"])
@@ -121,7 +133,7 @@ def groups(section):
 def listing(works, topic, lean):
     rows = []
     anchors = []
-    for work in sorted(works, key=lambda w: w["title"].casefold()):
+    for work in works:
         path = work["path"]
         name = work["title"]
         suffix = ""
@@ -158,7 +170,12 @@ def render(catalog):
         guides.add(Path(slug) / "README.md")
         for page in (index, formal):
             page.extend(["## " + discipline["title"], ""])
-        for section in discipline["sections"]:
+        subject_position = subject_order(slug)
+
+        def section_position(section):
+            return min(map(subject_position, section["works"]), default=0)
+
+        for section in sorted(discipline["sections"], key=section_position):
             for work in section["works"]:
                 path = Path(work["path"])
                 if not re.fullmatch(rf"{slug}/(?:{SLUG}/)*{SLUG}", str(path)) or path in projects:
@@ -182,7 +199,7 @@ def render(catalog):
                         raise ValueError(f"Check the README digest in {sums}")
                     if updated != read(sums):
                         pages[sums] = updated
-            topics = groups(section)
+            topics = groups(section, subject_position)
             for page in (index, formal):
                 if section.get("title"):
                     for alias in section.get("aliases", []):

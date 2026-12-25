@@ -4,27 +4,35 @@
 
 ## [Probability and stochastic analysis](probability/README.md)
 
-### [Disproof of the one-sided Molchan–Khokhlov conjecture](probability/integrated-fbm-strict-persistence/README.md)
+<a name="disproof-of-the-one-sided-molchan-khokhlov-conjecture"></a>
 
-For integrated fractional Brownian motion, the persistence exponents at $H$ and $1-H$ are strictly ordered for $0<H<1/2$. A spectral comparison after time dilation establishes the strict inequality for the full interval.
+**[The Molchan–Khokhlov conjecture](probability/integrated-fbm-strict-persistence/README.md).** Strict ordering of the one-sided persistence exponents at distinct complementary Hurst indices disproves the proposed formula for integrated fractional Brownian motion.
 
-For the [range of isotropic fractional Brownian motion](probability/critical-fbm-exact-hausdorff-gauge/README.md) in critical dimension, Hausdorff measure at Talagrand’s gauge is proportional to occupation measure. For [stopped Brownian motion](probability/lyons-ni-stopped-brownian-signature-determinacy/README.md), a positive exponential moment of the stopping time suffices for the expected signature to determine the signature law.
+**[Talagrand’s critical range problem](probability/critical-fbm-exact-hausdorff-gauge/README.md).** At the critical dimension, the Hausdorff measure of the range of isotropic fractional Brownian motion is proportional to occupation measure at the conjectured gauge.
+
+**[Tagged particles in asymmetric exclusion](probability/README.md#interacting-particles).** A functional central limit theorem and covariance convergence extend diffusive variance bounds to the path level in dimensions one and two.
 
 <a name="analysis-and-partial-differential-equations"></a><a name="partial-differential-equations"></a>
 
 ## [Analysis](analysis/README.md) and [partial differential equations](partial-differential-equations/README.md)
 
-### [Continuous lifting and Lieb’s 1983 openness problem](analysis/lieb-density-openness/README.md)
+<a name="continuous-lifting-and-liebs-1983-openness-problem"></a>
 
-The fermionic lift is jointly continuous in the initial state and the target square-root density. The resulting fibration has contractible fibers.
+**[Lieb’s 1983 openness problem](analysis/lieb-density-openness/README.md).** For $N\ge 2$ and fixed finite spin multiplicity, the square-root density map admits a jointly continuous lift through any prescribed normalized antisymmetric state. Its fibers are contractible.
 
-Among smooth bounded connected domains of fixed volume, the ball uniquely maximizes the first positive [free-plate eigenvalue](analysis/chasman-free-plate-isoperimetric/README.md) at positive tension for every Poisson ratio in the open admissible interval.
+**[Chasman’s free-plate conjecture](analysis/chasman-free-plate-isoperimetric/README.md).** At fixed volume the ball uniquely maximizes the first positive eigenvalue among smooth bounded connected domains, for positive tension and every Poisson ratio in the open admissible interval.
+
+**[The Iwaniec–Martin norm conjecture](analysis/iwaniec-martin-all-form-sharp-norm/README.md).** The proof develops the extension to differential forms announced by Agazzi et al. after their planar theorem.
 
 ## [Geometry](geometry/README.md)
 
-**[Equality in the symplectic-polar capacity product](geometry/symplectic-polar-ehz-capacity-equality/README.md).** Among origin-symmetric convex bodies, the extremizers are precisely dilates of linear symplectic images of the unit ball. No boundary regularity is required.
+For convex domains of fixed diameter and positive Robin parameter, the [Robin fundamental gap](geometry/robin-fundamental-gap-dimension-dichotomy/README.md) has a uniform positive lower bound in the plane and can collapse in higher dimensions. In symplectic geometry, [equality in the capacity product](geometry/symplectic-polar-ehz-capacity-equality/README.md) characterizes dilates of linear symplectic balls among origin-symmetric convex bodies.
 
-**[The Wang–Hoskins–Rachh–Barnett conjecture](geometry/semidisk-sharp-peak-heat-flux/README.md).** The semidisk uniquely maximizes normalized peak boundary heat flux among bounded convex planar domains up to similarities.
+<a name="numerical-analysis"></a>
+
+## [Numerical analysis](numerical-analysis/README.md)
+
+For [explicit Runge–Kutta methods](numerical-analysis/explicit-runge-kutta-energy-stability/README.md), pointwise autonomous energy stability permits arbitrarily high order. A uniform state-Lipschitz step restriction imposes a sharp order-four bound.
 
 <a name="approximation-theory-and-pluripotential-theory"></a>
 
@@ -36,6 +44,3 @@ The [classification of quadratic Baran metrics](approximation-and-potential-theo
 
 <a name="algebra-and-combinatorics"></a>
 **Algebra and combinatorics** &nbsp; [Quantum Pascal and Euclidean descent](quantum-pascal-conjecture/README.md)
-
-<a name="numerical-analysis"></a>
-**[Numerical analysis](numerical-analysis/README.md)** &nbsp; [Energy stability of explicit Runge–Kutta methods](numerical-analysis/explicit-runge-kutta-energy-stability/README.md). Pointwise autonomous stability permits arbitrarily high order. A uniform state-Lipschitz step restriction imposes a sharp order-four bound.
