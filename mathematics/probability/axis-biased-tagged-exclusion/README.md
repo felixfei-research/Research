@@ -4,7 +4,7 @@
 
 Felix Dongting Fei · December 17, 2026 · Corrected 24 December 2026 · Revised 25 December 2026
 
-[**Paper**](proof.pdf) · [alphaXiv v3](https://www.alphaxiv.org/abs/2612.two-dimensional-tagged-particle-asymmetric-exclusionv3.pdf) · [LaTeX](proof.tex) · [Overview and version history](proof.md) · [BibTeX](citation.bib)
+[**Paper**](proof.pdf) · [alphaXiv v4](https://www.alphaxiv.org/abs/2612.two-dimensional-tagged-particle-asymmetric-exclusionv4.pdf) · [LaTeX](proof.tex) · [Overview and version history](proof.md) · [BibTeX](citation.bib)
 
 [Sethuraman (2006)](https://arxiv.org/pdf/math/0701660#page=2) established diffusive-order variance bounds for the ordinary tagged particle in two-dimensional asymmetric exclusion. We prove a functional central limit theorem for the entire centred trajectory and convergence of its rescaled covariance to the same positive-definite Brownian covariance matrix.
 

@@ -1,6 +1,6 @@
 # Diffusive invariance principle for the ordinary tagged particle in two-dimensional finite-range asymmetric exclusion
 
-Felix Dongting Fei · December 17, 2026 · revised December 25, 2026 · alphaXiv v3
+Felix Dongting Fei · December 17, 2026 · revised December 25, 2026 · alphaXiv v4
 
 **The complete current proof is the [24-page PDF](proof.pdf) and its [native LaTeX](proof.tex).** This Markdown page is an overview and version index, not a second edited copy of the argument.
 
@@ -35,6 +35,8 @@ The earlier argument omitted this unpinned term. Section 4.1 proves the sector b
 The result is for the ordinary tag only, not density fluctuations or second-class particles. The companion [Lean certificate](lean/) verifies the vertical conveyor geometry from the earlier version, not these full analytic estimates or the stochastic limit.
 
 ## Version history and prior work
+
+[alphaXiv v4](https://www.alphaxiv.org/abs/2612.two-dimensional-tagged-particle-asymmetric-exclusionv4.pdf) clarifies the distinction between variance bounds and the functional limit theorem in the abstract. The proof is unchanged.
 
 [alphaXiv v3](https://www.alphaxiv.org/abs/2612.two-dimensional-tagged-particle-asymmetric-exclusionv3.pdf) expands the estimates for the vertical shift and the finite-range argument. The corrected [alphaXiv v2 manuscript](https://www.alphaxiv.org/abs/2612.two-dimensional-tagged-particle-asymmetric-exclusionv2.pdf) supersedes [GitHub version 3](https://github.com/felixfei-research/Research/blob/afc0a1f5a2458b578dc625cd32e9d67bf97e41c4/mathematics/probability/axis-biased-tagged-exclusion/proof.pdf) (alphaXiv v1). The theorem and hypotheses are unchanged. [Version 2 full Markdown](https://github.com/felixfei-research/Research/blob/735eca52d3fca7bf2aca922e17e0525fa29aa1f5/mathematics/probability/axis-biased-tagged-exclusion/proof.md) and [original PDF](https://github.com/felixfei-research/Research/blob/735eca52d3fca7bf2aca922e17e0525fa29aa1f5/mathematics/probability/axis-biased-tagged-exclusion/proof.pdf) remain in the immutable public record.
 

@@ -14,7 +14,7 @@ $$
 
 The terminal density is continuous with $p_1(x)\asymp |x|$ near zero. The corresponding orders of the Parisi minimizer and its derivative are $\gamma(t)\asymp(1-t)^{-1/2}$ and $\gamma'(t)\asymp(1-t)^{-3/2}$. The two-sided bounds leave the limiting slope undetermined.
 
-[**Paper**](./sk-pankov-sharp-zero-temp-endpoint-order-linear-pseudogap.pdf) · [alphaXiv v2](https://www.alphaxiv.org/abs/2612.sherrington-kirkpatrick-cavity-field-pseudogapv2.pdf) · [LaTeX](./sk-pankov-sharp-zero-temp-endpoint-order-linear-pseudogap.tex) · [Citation (BibTeX)](./CITATION.bib)
+[**Paper**](./sk-pankov-sharp-zero-temp-endpoint-order-linear-pseudogap.pdf) · [alphaXiv v3](https://www.alphaxiv.org/abs/2612.sherrington-kirkpatrick-cavity-field-pseudogapv3.pdf) · [LaTeX](./sk-pankov-sharp-zero-temp-endpoint-order-linear-pseudogap.tex) · [Citation (BibTeX)](./CITATION.bib)
 
 The date identifies the manuscript version, not a publication date.
 

@@ -1,6 +1,6 @@
 # The isolated wall cusp and strict ground-space penalty
 
-Lean verification of the corresponding proof steps in [the manuscript](../coulomb-conditional-sign-lithium-fixed-node.tex).
+Lean verification of the corresponding proof steps in [the audited manuscript](https://github.com/felixfei-research/Research/blob/165a361ad13f4140f1fa6574ac3b16256b5e234b/physics/mathematical-physics/coulomb-conditional-sign-lithium-fixed-node/coulomb-conditional-sign-lithium-fixed-node.tex).
 
 Verifies the actual one-sided cusp cancellation and quadratic vanishing, the positive derivative of the exponential Hopf comparison along the inward normal and the resulting contradiction with quadratic vanishing given the comparison inequality. It also verifies the compact finite-dimensional ground sphere, strict separation from a closed positively homogeneous cone disjoint from it, the actual orthogonal projection estimate d²/(1+d²), and the consequent strict energy penalty under the stated spectral lower bound. The equal-radius signed-modulus orientation swaps sign and is one-signed in the tag fibre.
 

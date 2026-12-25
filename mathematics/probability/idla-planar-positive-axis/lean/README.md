@@ -1,6 +1,6 @@
 # The random filled-radius comparison and finite stack accounting
 
-Lean verification of the corresponding proof steps in [the manuscript](../idla-planar-positive-axis.tex).
+Lean verification of the corresponding proof steps in [the audited manuscript](https://github.com/felixfei-research/Research/blob/165a361ad13f4140f1fa6574ac3b16256b5e234b/mathematics/probability/idla-planar-positive-axis/idla-planar-positive-axis.tex).
 
 Verifies the actual killed-probe upper and outer-bump lower sums, the exact signed disk-mean estimate for a radius on either side of the nominal radius, the penalized selection and no-near-predecessor comparison, and the inner and outer contradictions at the same random center. It also verifies the finite legal stack least-action and final configuration equality, the actual reference radial square integral and the quadratic exponential inequality.
 

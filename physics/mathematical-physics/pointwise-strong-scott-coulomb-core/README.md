@@ -8,7 +8,7 @@ The [strong Scott theorem of Iantchenko, Lieb and Siedentop](https://arxiv.org/a
 
 For large neutral Coulomb systems with a fixed number of separated clamped nuclei of comparable charges, the estimate holds throughout balls of radius $Z^{-2/3-\varepsilon}$ for fixed $0\lt\varepsilon\lt1/3$. Both the nuclear positions and the charge fractions may vary with total charge $Z$ within the stated class.
 
-[**Paper**](pointwise-strong-scott-coulomb-core.pdf) · [alphaXiv v2](https://www.alphaxiv.org/abs/2612.scott-asymptotics-coulomb-coresv2.pdf) · [LaTeX](pointwise-strong-scott-coulomb-core.tex) · [Citation](citation.bib)
+[**Paper**](pointwise-strong-scott-coulomb-core.pdf) · [alphaXiv v3](https://www.alphaxiv.org/abs/2612.scott-asymptotics-coulomb-coresv3.pdf) · [LaTeX](pointwise-strong-scott-coulomb-core.tex) · [Citation](citation.bib)
 
 <!-- proof packages -->
 

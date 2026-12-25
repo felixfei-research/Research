@@ -4,7 +4,7 @@
 
 Felix Dongting Fei · 17 December 2026
 
-[**Paper**](proof.pdf) · [alphaXiv v2](https://www.alphaxiv.org/abs/2612.overhauser-threshold-coulomb-hartree-fock-jelliumv2.pdf) · [LaTeX](proof.tex) · [Earlier proof](proof.md) · [BibTeX](citation.bib)
+[**Paper**](proof.pdf) · [alphaXiv v3](https://www.alphaxiv.org/abs/2612.overhauser-threshold-coulomb-hartree-fock-jelliumv3.pdf) · [LaTeX](proof.tex) · [Earlier proof](proof.md) · [BibTeX](citation.bib)
 
 Matching instability and stability estimates determine the high-density logarithmic temperature exponent $\pi^{3/2}$ for unrestricted spinful Coulomb Hartree–Fock jellium in three dimensions.
 

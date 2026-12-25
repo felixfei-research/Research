@@ -4,7 +4,7 @@
 
 Felix Dongting Fei · December 17, 2026 (revised December 24, 2026)
 
-[**Paper**](proof.pdf) · [alphaXiv v2](https://www.alphaxiv.org/abs/2612.hard-core-dipoles-shape-thermodynamicsv2.pdf) · [Proof](proof.md) · [LaTeX](proof.tex) · [BibTeX](citation.bib)
+[**Paper**](proof.pdf) · [alphaXiv v3](https://www.alphaxiv.org/abs/2612.hard-core-dipoles-shape-thermodynamicsv3.pdf) · [Proof](proof.md) · [LaTeX](proof.tex) · [BibTeX](citation.bib)
 
 We derive a shape-dependent thermodynamic limit for **mobile hard-core dipoles in an applied field**, addressing the continuum problem described by [Lebowitz in 2022](https://arxiv.org/pdf/2202.01760#page=7). A local convex free-energy cost couples to the whole-space longitudinal projection, allowing both density and polarization to vary across the sample.
 
