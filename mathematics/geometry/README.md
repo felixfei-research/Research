@@ -2,9 +2,11 @@
 
 # Geometry
 
-## [Dimension dependence of the Robin fundamental gap](robin-fundamental-gap-dimension-dichotomy/README.md)
+<a name="dimension-dependence-of-the-robin-fundamental-gap"></a>
 
-For planar convex domains of fixed diameter, the Robin fundamental gap admits a positive lower bound uniform in the nonnegative boundary parameter. In dimensions three and higher, its infimum is zero for each fixed positive parameter.
+## Spectral geometry
+
+**[Dimension dependence of the Robin fundamental gap](robin-fundamental-gap-dimension-dichotomy/README.md).** For planar convex domains of fixed diameter, the Robin fundamental gap admits a positive lower bound uniform in the nonnegative boundary parameter. In dimensions three and higher, its infimum is zero for each fixed positive parameter.
 
 The [semidisk](semidisk-sharp-peak-heat-flux/README.md) uniquely maximizes normalized peak heat flux among bounded convex planar domains up to similarities. For unit-diameter convex planar domains, the supremum of the [Steklov eigenvalue](sharp-high-index-steklov-isodiametric-asymptotics/README.md) of index $k$ is asymptotic to $(\pi/\alpha)k$, where $\alpha\tanh\alpha=1$.
 

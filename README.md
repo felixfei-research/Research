@@ -31,7 +31,7 @@ $$
 
 [Paper](mathematics/probability/integrated-fbm-strict-persistence/integrated-fbm-strict-persistence.pdf) · [Spectral dilation in Lean](mathematics/probability/integrated-fbm-strict-persistence/lean/README.md)
 
-### Exact Hausdorff measure of critical fractional Brownian ranges
+## Exact Hausdorff measure of critical fractional Brownian ranges
 
 At $Hd=N$, the [Hausdorff lower bound](mathematics/probability/critical-fbm-exact-hausdorff-gauge/README.md) for isotropic fractional Brownian motion complements Talagrand’s finiteness theorem. The resulting measure on the range is almost surely a deterministic positive multiple of occupation measure.
 
@@ -43,16 +43,16 @@ At $U=2\alpha$, the [fermionic Fröhlich Hamiltonian](physics/mathematical-physi
 
 [Paper](physics/mathematical-physics/fermionic-frohlich-critical-neutral-stability/fermionic-frohlich-critical-neutral-stability.pdf) · [Pair cancellation in Lean](physics/mathematical-physics/fermionic-frohlich-critical-neutral-stability/lean/README.md)
 
-### Uniform charge gap in the Coulomb lowest Landau level
+## Uniform charge gap in the Coulomb lowest Landau level
 
 At filling one and zero Zeeman energy, the [charge activation energy](physics/mathematical-physics/spinful-filling-one-coulomb-charge-gap/README.md) on square tori has a strictly positive lower bound uniform in large magnetic flux. The minimization includes all spin sectors.
 
-### Algebraic decay in the two-dimensional XY model
+## Algebraic decay in the two-dimensional XY model
 
 Under an inverse-fourth interaction bound, [ferromagnetic spin correlations](physics/statistical-mechanics/marginal-xy-algebraic-decay/README.md) satisfy a volume-uniform algebraic upper bound at every positive temperature. This excludes a positive inverse power of the logarithm as the leading large-distance asymptotic.
 
 <a name="research-by-discipline"></a>
 
----
+## Further results
 
-**Further results** &nbsp; [Spectral geometry](mathematics/geometry/README.md) · [Spin glasses](physics/statistical-mechanics/README.md) · [Hydrogen arrays](physics/mathematical-physics/uniform-exact-london-law/README.md) · [Quantum steering](physics/quantum-information/isotropic-steering/README.md)
+[Spectral geometry](mathematics/geometry/README.md#spectral-geometry) · [Spin glasses](physics/statistical-mechanics/sk-pankov-sharp-zero-temp-endpoint-order-linear-pseudogap/README.md) · [Hydrogen arrays](physics/mathematical-physics/uniform-exact-london-law/README.md) · [Quantum steering](physics/quantum-information/isotropic-steering/README.md)

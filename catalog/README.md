@@ -9,7 +9,7 @@ Keep the project path, author credit, original dates, citations and earlier vers
 
 Add one record to [research.json](research.json) and link the project’s README from the appropriate subject guide. Use a short context note where a title alone could misstate priority. Group related papers by subject. For long guides, add a `<!-- topics -->` marker to group both indexes by second-level heading.
 
-Use descriptive headings and concise mathematical statements. State the hypotheses, conclusion and relation to prior work. Reassess the homepage and subject guides when a new result changes the scope, significance or attribution of an existing entry. Discuss overlapping cases and alternate proofs together.
+Give independent results the same heading level. Use subheadings for genuine subdivisions and link each topic directly to its section or project. State the hypotheses, conclusion and relation to prior work. Reassess the homepage and subject guides when a new result changes the scope, significance or attribution of an existing entry. Discuss overlapping cases and alternate proofs together.
 
 For a paper also on alphaXiv, link the numbered PDF beside its GitHub counterpart. Compare the files byte for byte before changing the link. Preserve the original date and link earlier editions by commit. For a proof correction, identify the affected step and state whether the theorem changed.
 
