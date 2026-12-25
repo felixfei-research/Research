@@ -6,7 +6,11 @@ Felix Dongting Fei · December 17, 2026
 
 [**Paper**](proof.pdf) · [LaTeX](proof.tex) · [Proof](proof.md) · [BibTeX](citation.bib)
 
-For a stationary ordinary tagged particle in one-dimensional asymmetric exclusion with exact power-law jumps, unequal positive/negative tail constants, and 3/2 ≤ α ≤ 2, the centered path converges in Skorokhod J₁ law to an α-stable process below 2 and to Brownian motion at 2. At the endpoint the scaling is √(T log T) and the Brownian variance rate is (1−ρ)(c₊+c₋)/2. This completes the interval isolated by [Zhao, Theorem 2.4 and Remark 2.5](https://arxiv.org/html/2301.00398) for the overlapping one-sided model. No second-moment convergence, zero-drift claim, or finite-range one-dimensional result is made.
+[Zhao, Theorem 2.4 and Remark 2.5](https://arxiv.org/html/2301.00398) left the one-dimensional interval $3/2\le\alpha\le2$ open. The invariance principle here covers that interval for the stationary ordinary tagged particle and extends to exact power-law jumps of exponent $1+\alpha$ with unequal tail constants.
+
+The centred path converges in the Skorokhod $J_1$ topology to an $\alpha$-stable Lévy process below 2. At $\alpha=2$ the limit is Brownian motion on the scale $\sqrt{T\log T}$, with variance rate $(1-\rho)(c_++c_-)/2$.
+
+The theorem concerns convergence in law for asymmetric long jumps. It gives no second-moment limit.
 
 Build with `pdflatex proof.tex` twice. This manuscript has no DOI.
 

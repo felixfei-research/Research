@@ -6,7 +6,7 @@ Felix Dongting Fei · December 17, 2026
 
 [**Paper**](proof.pdf) · [alphaXiv v2](https://www.alphaxiv.org/abs/2612.xy-model-inverse-fourth-correlationsv2.pdf) · [Earlier proof](proof.md) · [LaTeX](proof.tex) · [BibTeX](citation.bib)
 
-For every positive temperature, planar ferromagnetic XY interactions dominated by an inverse-fourth envelope satisfy a volume-uniform bound on the two-point function,
+At the inverse-fourth interaction threshold, the two-dimensional ferromagnetic XY model satisfies an algebraic correlation bound at every positive temperature. This strengthens the logarithmic estimate of [Messager, Miracle-Solé and Ruiz (1984)](https://www.numdam.org/article/AIHPA_1984__40_1_85_0.pdf). For the spin two-point function,
 
 $$
 0\le C(x,y)\le A(1+d(x,y))^{-\delta},\qquad \delta>0.
@@ -16,9 +16,9 @@ The constants depend only on the temperature-scaled envelope. The estimate appli
 
 ## The marginal interaction
 
-Messager, Miracle-Solé and Ruiz obtained an inverse logarithmic power at this endpoint. A correlation-dependent estimate for the cost of complex rotation first yields summability on logarithmic distance scales and then algebraic decay.
+In the inverse-fourth cosine model this excludes the positive inverse-logarithmic power law proposed by [Pan, Fan and Deng, Eq. (35)](https://arxiv.org/abs/2609.39267v2) as a leading asymptotic in the free and periodic thermodynamic limits.
 
-For the inverse-fourth cosine model this rules out the positive logarithmic-power asymptotic proposed by [Pan, Fan and Deng, Eq. (35)](https://arxiv.org/abs/2609.39267v2). The result neither specifies a sharp decay exponent nor determines the transition mechanism.
+A correlation-dependent estimate for the cost of complex rotation first gives summability on logarithmic distance scales and then algebraic decay. The bound leaves the optimal exponent and the transition mechanism undetermined.
 
 <!-- proof packages -->
 

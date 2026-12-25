@@ -6,7 +6,9 @@ Felix Dongting Fei · 17 December 2026
 
 [**Paper**](proof.pdf) · [LaTeX](proof.tex) · [Proof](proof.md) · [BibTeX](citation.bib)
 
-Among bounded simply connected planar domains with $C^2$ boundary and fixed area, the disk uniquely minimizes the first $\bar\partial$-Robin eigenvalue for every positive scalar parameter. This gives the corresponding strict quantum-dot Dirac inequality for nonnegative mass and interior boundary angles. Multiply connected domains and the endpoint operators are not covered.
+We prove the simply connected cases of [Conjectures 1.1 and 1.3 of Duran, Mas and Sanz-Perela](https://arxiv.org/abs/2507.18698v2). Among bounded simply connected planar domains with $C^2$ boundary and fixed area, the disk uniquely minimizes the first $\bar\partial$-Robin eigenvalue for every positive scalar parameter.
+
+The equivalence established by Duran, Mas and Sanz-Perela gives the corresponding strict quantum-dot Dirac inequality for nonnegative mass and interior boundary angles. The argument uses continuation of nonvanishing in the Robin parameter.
 
 In the [magnetic Dirichlet problem](../baur-magnetic-dirichlet-annulus-counterexample/README.md), annuli yield counterexamples to the disk inequality for higher eigenvalues at sufficiently large magnetic field.
 

@@ -6,7 +6,9 @@ Felix Dongting Fei
 
 [**Paper**](proof.pdf) · [LaTeX](proof.tex) · [Proof](proof.md) · [BibTeX](citation.bib)
 
-The fixed-nucleus two-electron Coulomb eigenvalue has an all-orders integer-power expansion as the binding threshold is approached from the bound side. Squared-factorial coefficient and remainder bounds give an exponentially small truncation error of order $e^{-c/\sqrt\varepsilon}$. No resonance continuation or convergence of the expansion is asserted.
+The threshold state and the energy slope on the bound side were known from [earlier work](https://doi.org/10.1007/s00205-026-02167-7). We prove an integer-power expansion to every order for the fixed-nucleus two-electron Coulomb eigenvalue as the charge approaches the binding threshold from the bound side.
+
+Squared-factorial coefficient and remainder estimates give an exponentially small error of order $e^{-c/\sqrt\varepsilon}$ at optimal truncation. The expansion is asymptotic and requires no resonance continuation into the unbound regime.
 
 <!-- proof packages -->
 

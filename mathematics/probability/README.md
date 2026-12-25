@@ -10,7 +10,7 @@
 
 ### [The Molchan–Khokhlov conjecture for integrated fractional Brownian motion](integrated-fbm-strict-persistence/README.md)
 
-Molchan and Khokhlov’s one-sided conjecture implies the symmetric exponent $H(1-H)$. For $I_H(t)=\int_0^t B_H(u)\,du$, the strict comparison is
+The one-sided conjecture of Molchan and Khokhlov, [first circulated in 2002](https://arxiv.org/abs/math/0212281) and [published in 2004](https://doi.org/10.1023/B:JOSS.0000012512.18060.a5), implies the symmetric exponent $H(1-H)$. For $I_H(t)=\int_0^t B_H(u)\,du$, the strict comparison is
 
 $$
 \theta_I(H)>\theta_I(1-H),\qquad 0 \lt H \lt \tfrac{1}{2}.
@@ -40,7 +40,7 @@ A maximal estimate for occupation densities yields positivity at the gauge for w
 
 ### [Determinacy of stopped Brownian signatures](lyons-ni-stopped-brownian-signature-determinacy/README.md)
 
-[Lyons and Ni](https://arxiv.org/abs/1101.5902) studied Brownian motion stopped on leaving a bounded domain. For any stopping time with a positive exponential moment, the expected signature determines the signature law among all Borel probability measures on the entire group-like tensor space. The result removes the analytic conditions on competing laws in [Liu, Lyu and Ni, Corollary 3.28](https://arxiv.org/abs/2609.06980).
+[Lyons and Ni](https://arxiv.org/abs/1101.5902) posed the determinacy problem for Brownian motion stopped on leaving a bounded domain in 2011. For any stopping time with a positive exponential moment, the expected signature determines the signature law among all Borel probability measures on the entire group-like tensor space. The result removes the analytic conditions on competing laws in [Liu, Lyu and Ni, Corollary 3.28](https://arxiv.org/abs/2609.06980).
 
 ### Pathwise uniqueness and random sets
 
@@ -61,7 +61,7 @@ A maximal estimate for occupation densities yields positivity at the gauge for w
 
 ### Tagged-particle diffusion in low dimensions
 
-[Sethuraman](https://arxiv.org/abs/math/0701660) identified two outstanding cases for finite-range asymmetric exclusion with drift. Under stationary Bernoulli Palm initial data and generating symmetrized support, the centred ordinary tagged particle has a Brownian functional limit and its rescaled covariance converges.
+[Sethuraman (2006)](https://arxiv.org/abs/math/0701660) obtained diffusive-order variance bounds for two low-dimensional cases of finite-range asymmetric exclusion with drift. The path limits remained open. Under stationary Bernoulli Palm initial data and generating symmetrized support, the centred ordinary tagged particle has a Brownian functional limit and its rescaled covariance converges.
 
 **[Two dimensions](axis-biased-tagged-exclusion/README.md).** The limiting covariance is positive definite. The [corrected proof](axis-biased-tagged-exclusion/proof.md) controls the unpinned term in the vertical tag shift.
 
@@ -69,14 +69,19 @@ A maximal estimate for occupation densities yields positivity at the gauge for w
 
 For [power-law jumps with unequal tail constants in one dimension](one-dimensional-long-jump-tagged-exclusion/README.md), the limit is stable for $3/2\leq\alpha\lt 2$ and Brownian at $\alpha=2$.
 
-- [Local equilibration in the one-dimensional FA-1f model](fa1f-local-equilibrium-all-densities/README.md)
-- [Hydrodynamics of asymmetric maximal-entropy exclusion](asymmetric-metasep-hydrodynamics/README.md)
+### Local equilibrium and hydrodynamics
+
+The [one-dimensional FA-1f theorem](fa1f-local-equilibrium-all-densities/README.md) resolves [Martinelli, Shapira and Toninelli’s two conjectures](https://arxiv.org/pdf/2510.20461#page=2) at every vacancy density in $(0,1)$. Exponential convergence follows from an exponential tail on the distance to the nearest initial vacancy.
+
+For [asymmetric maximal-entropy exclusion](asymmetric-metasep-hydrodynamics/README.md) on the ring, a second Fourier mode distinguishes totally asymmetric dynamics from the symmetric evolution even after translation and time rescaling. This gives a counterexample to the proposed reduction in [Offret’s 2026 work](https://arxiv.org/abs/2603.03910).
 
 ## Random media
 
-At the Hardy threshold, [uniqueness in the Mueller–Tribe moment class](mueller-tribe-second-moment-boundary/README.md) and [Gaussian fluctuations of spatial averages](hardy-critical-stochastic-heat-averages/README.md) hold for the stochastic heat equation with inverse-square spatial noise under the respective moment and initial-data hypotheses.
+**[The Mueller–Tribe moment problem](mueller-tribe-second-moment-boundary/README.md).** For the stochastic heat equation with inverse-square spatial covariance, uniqueness in law extends to the initial-energy boundary, including the Hardy coupling. Above that threshold there is no nonnegative solution in the stated local second-moment class.
 
-**[Moment blowup for the stochastic wave equation](critical-stochastic-wave-moment-blowup/README.md).** In three dimensions with static spatial white noise, the truncated Wick chaos diverges in $L^p$ above the predicted time for every real $p>2$.
+**[Gaussian fluctuations at criticality](hardy-critical-stochastic-heat-averages/README.md).** A quantitative central limit theorem for spatial averages at the Hardy coupling resolves the problem in [Kuzgun and Tao’s Remark 1.3](https://arxiv.org/abs/2411.09058v2).
+
+**[Moment blowup for the stochastic wave equation](critical-stochastic-wave-moment-blowup/README.md).** In three dimensions with static spatial white noise, the truncated Wick chaos diverges in $L^p$ above the time conjectured by Balan, Le Chen and Xia Chen for every real $p>2$.
 
 <details>
 <summary>Trees, lattice walks and growth</summary>
@@ -102,7 +107,13 @@ At the Hardy threshold, [uniqueness in the Mueller–Tribe moment class](mueller
 
 **[Sharp Wasserstein coefficients in the central limit theorem](sharp-wasserstein-clt-coefficients/README.md).** For centred isotropic i.i.d. summands with a finite $(p+2)$-moment, $1<p<\infty$, the first Gaussian transport coefficient is determined at every lattice rank.
 
-**Symmetric queues.** In Zwart’s heavy-traffic problems, a reflected Brownian limit holds under [finite service variance](zwart-symmetric-queues-heavy-traffic-problem-1/README.md). For Pareto service times of index between one and two, a fixed symmetric policy [admits no full process limit](zwart-problem-2-fixed-annular-counterexample/README.md).
+### Zwart’s heavy-traffic problems for symmetric queues
+
+[Zwart (2022)](https://arxiv.org/html/2202.02366v1#S2) asked whether queue-length processes converge across symmetric positional disciplines. The answer for an initially empty queue depends on the service-time distribution.
+
+**[Problem 1. Finite variance](zwart-symmetric-queues-heavy-traffic-problem-1/README.md).** Every symmetric positional discipline gives a reflected Brownian limit.
+
+**[Problem 2. Infinite variance](zwart-problem-2-fixed-annular-counterexample/README.md).** For each Pareto index between one and two in the strictly subcritical regime, a fixed symmetric policy has no full process limit, despite discipline-independent fixed-time laws.
 
 ---
 

@@ -6,11 +6,13 @@ Felix Dongting Fei · December 17, 2026 · Corrected 24 December 2026 · Revised
 
 [**Paper**](proof.pdf) · [alphaXiv v3](https://www.alphaxiv.org/abs/2612.two-dimensional-tagged-particle-asymmetric-exclusionv3.pdf) · [LaTeX](proof.tex) · [Overview and version history](proof.md) · [BibTeX](citation.bib)
 
-For two-dimensional asymmetric exclusion under the stationary Bernoulli Palm law, the centred path of the ordinary tagged particle converges under diffusive scaling to Brownian motion with positive-definite covariance. The rescaled covariance converges to the same matrix. The theorem holds for finite-range rates with generating symmetrized support and nonzero drift.
+[Sethuraman (2006)](https://arxiv.org/pdf/math/0701660#page=2) established diffusive-order variance bounds for the ordinary tagged particle in two-dimensional asymmetric exclusion. We prove a functional central limit theorem for the entire centred trajectory and convergence of its rescaled covariance to the same positive-definite Brownian covariance matrix.
+
+The theorem assumes stationary Bernoulli Palm initial data and finite-range jump rates with nonzero drift and generating symmetrized support.
 
 ## Correction to the proof
 
-The [previous manuscript](https://github.com/felixfei-research/Research/blob/afc0a1f5a2458b578dc625cd32e9d67bf97e41c4/mathematics/probability/axis-biased-tagged-exclusion/proof.pdf) (GitHub version 3, alphaXiv v1) omitted a degree-preserving term in the vertical part of the antisymmetric generator. The corrected proof in [§4.1](proof.pdf#page=5) controls the two-row permutation in the energy norm and at low momentum. Section 8 incorporates these estimates into the commutator bounds. The statement of Theorem 1.1 is unchanged.
+The [previous manuscript](https://github.com/felixfei-research/Research/blob/afc0a1f5a2458b578dc625cd32e9d67bf97e41c4/mathematics/probability/axis-biased-tagged-exclusion/proof.pdf) (GitHub version 3, alphaXiv v1) omitted a degree-preserving term in the vertical part of the antisymmetric generator. The corrected proof in [§4.1](proof.pdf#page=6) controls the two-row permutation in the energy norm and at low momentum. Section 8 incorporates these estimates into the commutator bounds. The statement of Theorem 1.1 is unchanged.
 
 [Earlier source](https://github.com/felixfei-research/Research/blob/afc0a1f5a2458b578dc625cd32e9d67bf97e41c4/mathematics/probability/axis-biased-tagged-exclusion/proof.tex) · [Version 2](https://github.com/felixfei-research/Research/tree/735eca52d3fca7bf2aca922e17e0525fa29aa1f5/mathematics/probability/axis-biased-tagged-exclusion) · [One-dimensional finite-range exclusion](../one-dimensional-finite-range-tagged-exclusion/README.md)
 

@@ -6,7 +6,9 @@ Felix Dongting Fei, 21 December 2026
 
 [**Paper**](coulomb-conditional-sign-lithium-fixed-node.pdf) · [LaTeX](coulomb-conditional-sign-lithium-fixed-node.tex) · [BibTeX](citation.bib)
 
-In every nuclear-free spatial ball, a real Coulomb eigenfunction with an antisymmetric spectator pair changes sign in the tagged coordinate on a nonempty open set of common spectator configurations. The resulting variational obstruction gives a strict energy penalty for imposing the equal-radius Hartree–Fock wall on the neutral lithium ground state at fixed spin projection.
+Imposing the equal-radius Hartree–Fock nodal wall on neutral lithium at fixed spin projection strictly raises the ground energy. [Rasch and Mitas (2015)](https://doi.org/10.1103/PhysRevB.92.045122) estimated a small bias by diffusion Monte Carlo. The variational proof establishes its sign independently of numerical precision.
+
+The obstruction follows from a local sign-change theorem. In every nuclear-free spatial ball, a real Coulomb eigenfunction with an antisymmetric spectator pair changes sign in the tagged coordinate for a nonempty open set of common spectator configurations.
 
 For a comparison of kinetic energies without imposing a nodal wall, see the [four-centre Coulomb example](../../../chemistry/hartree-fock-kinetic-energy/README.md).
 

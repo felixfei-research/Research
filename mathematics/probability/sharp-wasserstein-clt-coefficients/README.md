@@ -6,7 +6,9 @@ Felix Dongting Fei · December 17, 2026 (clarified December 24, 2026)
 
 [**Paper**](proof.pdf) · [alphaXiv v2](https://www.alphaxiv.org/abs/2612.wasserstein-central-limit-lattice-rankv2.pdf) · [LaTeX](proof.tex) · [Earlier proof](proof.md) · [BibTeX](citation.bib) · [Exact arithmetic check](verify-hermite-gap.py)
 
-For a fixed centred isotropic iid summand law with a finite (p+2)-moment, the paper identifies the first Gaussian Wasserstein coefficient for every finite p>1, including laws with only some lattice directions. In the nonlattice case it characterizes equality with the Hermite coefficient for p≥2. A smooth two-dimensional product law gives a strict gap for every p>2, without contradicting Bonis's upper bound or improving the universal multiplier.
+For centred isotropic i.i.d. summands with a finite moment of order $p+2$, $1\lt p\lt\infty$, the limit of $\sqrt n\,W_p$ between the normalized sum and the standard Gaussian is determined at every lattice rank. A torus transport problem accounts for the arithmetic contribution, including laws with only some lattice directions.
+
+For nonlattice laws and $p\ge2$, the proof characterizes equality in the Hermite bound. A smooth two-dimensional product law gives a strict gap for every $p>2$.
 
 Run the Python 3 standard-library script to check the rational order-four example. It reproduces the Gaussian moment matrix and strict rational inequality; it does not prove the transport limit.
 

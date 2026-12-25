@@ -6,13 +6,17 @@ Felix Dongting Fei · December 17, 2026
 
 [**Paper**](proof.pdf) · [LaTeX](proof.tex) · [Proof](proof.md) · [BibTeX](citation.bib)
 
+At filling one and zero Zeeman energy, the combined energy cost of adding and removing an electron stays bounded away from zero as the magnetic flux grows. The bound holds after minimization over **all spin sectors**.
+
+[Sondhi and collaborators (1993)](https://doi.org/10.1103/PhysRevB.47.16419) described charged spin textures in a long-wavelength model. The microscopic estimate here requires no assumption about the spin texture of a lowest-energy charged excitation.
+
 Let $E_M(n)$ denote the ground energy of $n$ electrons in the lowest Landau level on the square torus of area $2\pi M$, with two spin states, zero twists and zero Zeeman energy. For the zero-mean periodic Coulomb interaction there is a constant $c>0$ such that, for all sufficiently large integer fluxes $M$,
 
 $$
 E_M(M+1)+E_M(M-1)-2E_M(M)\ge c.
 $$
 
-The bound holds after minimization over all spin sectors. It controls charge activation at filling one. The [neutral excitation gap for a Laughlin contact parent](../laughlin-gap-slow-positive-magnetic-fields/README.md) concerns a different Hamiltonian.
+The [neutral excitation gap for a Laughlin contact parent](../laughlin-gap-slow-positive-magnetic-fields/README.md) concerns a different interaction and a fixed particle number.
 
 ## Proof
 

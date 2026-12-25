@@ -24,7 +24,7 @@ Each title opens the project with its papers, references and supporting material
 <details>
 <summary>Random paths (6)</summary>
 
-- [Exact Hausdorff measure of critical fractional Brownian ranges](../mathematics/probability/critical-fbm-exact-hausdorff-gauge/README.md)
+- [Talagrand’s positivity conjecture for critical fractional Brownian ranges and the occupation identity](../mathematics/probability/critical-fbm-exact-hausdorff-gauge/README.md)
 - [Expected signatures determine stopped Brownian signature laws](../mathematics/probability/lyons-ni-stopped-brownian-signature-determinacy/README.md)
 - [Atar–Budhiraja problems 1a and 1b: Brownian membranes without strong solutions](../mathematics/probability/brownian-membranes/README.md)
 - [Brownian span set: boundary dimension 1/2 and ranked-gap exponent −2](../mathematics/probability/brownian-span-gaps/README.md)
@@ -36,8 +36,8 @@ Each title opens the project with its papers, references and supporting material
 <details>
 <summary>Interacting particles (5)</summary>
 
-- [Diffusive limit of the ordinary tagged particle in 2D finite-range asymmetric exclusion](../mathematics/probability/axis-biased-tagged-exclusion/README.md)
-- [Diffusive limit of an ordinary tagged particle in one-dimensional finite-range asymmetric exclusion](../mathematics/probability/one-dimensional-finite-range-tagged-exclusion/README.md)
+- [Brownian path limit and covariance convergence for the ordinary tagged particle in two-dimensional ASEP](../mathematics/probability/axis-biased-tagged-exclusion/README.md)
+- [Brownian limit for the tagged particle with overtaking in one-dimensional finite-range asymmetric exclusion](../mathematics/probability/one-dimensional-finite-range-tagged-exclusion/README.md)
 - [Tagged-particle invariance principles for 1D long-range asymmetric exclusion](../mathematics/probability/one-dimensional-long-jump-tagged-exclusion/README.md)
 - [Proof of Martinelli–Shapira–Toninelli conjectures 1 and 2 for the 1D FA-1f model](../mathematics/probability/fa1f-local-equilibrium-all-densities/README.md)
 - [Finite-density hydrodynamics of asymmetric maximal-entropy exclusion](../mathematics/probability/asymmetric-metasep-hydrodynamics/README.md)
@@ -85,8 +85,8 @@ Each title opens the project with its papers, references and supporting material
 <details>
 <summary>Papers (13)</summary>
 
-- [Lieb’s 1983 question: continuous fermionic density lifting](../mathematics/analysis/lieb-density-openness/README.md)
-- [Proof of Chasman’s free-plate conjecture at positive tension](../mathematics/analysis/chasman-free-plate-isoperimetric/README.md)
+- [A continuous fermionic lift resolves Lieb’s 1983 openness problem for N ≥ 2](../mathematics/analysis/lieb-density-openness/README.md)
+- [Chasman’s free-plate conjecture for every positive tension and admissible Poisson ratio](../mathematics/analysis/chasman-free-plate-isoperimetric/README.md)
 - [A Minkowski-measurable Jordan drum with no second Weyl coefficient](../mathematics/analysis/minkowski-measurable-jordan-drum-no-second-weyl-coefficient/README.md)
 - [Exact principal eigenvalue of the largest-Hessian operator on convex domains](../mathematics/analysis/truncated-laplacian-circumradius-dirichlet/README.md)
 - [Higher-form Iwaniec–Martin sharp Hodge reflection norm following Agazzi et al.](../mathematics/analysis/iwaniec-martin-all-form-sharp-norm/README.md) · Extension announced by Agazzi et al.
@@ -107,9 +107,9 @@ Each title opens the project with its papers, references and supporting material
 <summary>Papers (8)</summary>
 
 - [Robin fundamental gap: planar lower bound and higher-dimensional collapse](../mathematics/geometry/robin-fundamental-gap-dimension-dichotomy/README.md)
-- [Sharp high-index Steklov isodiametric asymptotics for planar convex domains](../mathematics/geometry/sharp-high-index-steklov-isodiametric-asymptotics/README.md)
+- [Sharp planar Steklov asymptotics and collapse of near-maximizers to a segment](../mathematics/geometry/sharp-high-index-steklov-isodiametric-asymptotics/README.md)
 - [Proof of the Wang–Hoskins–Rachh–Barnett semidisk conjecture](../mathematics/geometry/semidisk-sharp-peak-heat-flux/README.md)
-- [Equality in the symplectic-polar Ekeland–Hofer–Zehnder capacity product](../mathematics/geometry/symplectic-polar-ehz-capacity-equality/README.md)
+- [Berezovik’s rigidity question and equality in the symplectic capacity product](../mathematics/geometry/symplectic-polar-ehz-capacity-equality/README.md)
 - [Sharp capillary Blaschke–Santaló inequality for all acute contact angles](../mathematics/geometry/capillary-santalo-all-acute/README.md)
 - [Two thresholds for fractional Sobolev distance on the Virasoro–Bott circle group](../mathematics/geometry/virasoro-bott-fractional-distance-two-thresholds/README.md)
 - [Proof of the Lu–Rowlett signed mean-curvature conjecture](../mathematics/geometry/lu-rowlett-quantum-layer-conjecture/README.md)
@@ -120,7 +120,7 @@ Each title opens the project with its papers, references and supporting material
 ### Numerical analysis
 
 
-- [Runge–Kutta energy stability: unbounded pointwise autonomous order and sharp uniform order-four barrier](../mathematics/numerical-analysis/explicit-runge-kutta-energy-stability/README.md)
+- [Explicit Runge–Kutta energy stability beyond order four and the sharp uniform barrier](../mathematics/numerical-analysis/explicit-runge-kutta-energy-stability/README.md)
 
 ### Approximation theory and pluripotential theory
 
@@ -139,11 +139,11 @@ Each title opens the project with its papers, references and supporting material
 <details>
 <summary>Papers (8)</summary>
 
-- [Linear-order pseudogap in the zero-temperature Sherrington–Kirkpatrick model](../physics/statistical-mechanics/sk-pankov-sharp-zero-temp-endpoint-order-linear-pseudogap/README.md)
-- [Hard-core dipoles in an applied field: bulk and shape-dependent thermodynamics](../physics/statistical-mechanics/mobile-dipole-thermodynamics/README.md)
-- [Algebraic correlation upper bounds for 2D XY models with inverse-fourth interactions](../physics/statistical-mechanics/marginal-xy-algebraic-decay/README.md)
+- [Linear pseudogap in the zero-temperature Sherrington–Kirkpatrick model at zero field](../physics/statistical-mechanics/sk-pankov-sharp-zero-temp-endpoint-order-linear-pseudogap/README.md)
+- [Shape-dependent thermodynamic limit for mobile hard-core dipoles in an applied field](../physics/statistical-mechanics/mobile-dipole-thermodynamics/README.md)
+- [Power-law correlation bound at the inverse-fourth XY threshold at every positive temperature](../physics/statistical-mechanics/marginal-xy-algebraic-decay/README.md)
 - [Exact cubic spectral-gap asymptotics of the zero-field Rubinstein–Duke model](../physics/statistical-mechanics/rubinstein-duke-zero-field-renewal-gap/README.md)
-- [Failure of relative-entropy monotonicity in inelastic hard-sphere gases](../physics/statistical-mechanics/granular-hcs-relative-entropy/README.md)
+- [Failure of relative-entropy monotonicity for inelastic hard spheres at every restitution coefficient in (0, 1)](../physics/statistical-mechanics/granular-hcs-relative-entropy/README.md)
 - [Counterexample to van Enter–Fernández–Sokal Conjecture 5.1(i) on Gibbs fits](../physics/statistical-mechanics/exact-gibbs-fit-divergence/README.md)
 - [Exponential clustering and analytic pressure in the repulsive 1D Bose–Hubbard chain](../physics/statistical-mechanics/bose-hubbard-chain-all-temperatures/README.md)
 - [Low-temperature order and quenched coexistence on the long-range Gaussian Nishimori line](../physics/statistical-mechanics/long-range-gaussian-nishimori-coexistence/README.md)
@@ -155,7 +155,7 @@ Each title opens the project with its papers, references and supporting material
 <details>
 <summary>Transport (7)</summary>
 
-- [Caflisch–Luke variance growth in scalar conductor and periodic Stokes models](../physics/mathematical-physics/caflisch-luke-variance-growth/README.md)
+- [Caflisch–Luke divergence in periodic Stokes suspensions and variance growth in the scalar conductor model](../physics/mathematical-physics/caflisch-luke-variance-growth/README.md)
 - [Exact equilibrium relaxation threshold of the Hairer–Mattingly heat chain](../physics/mathematical-physics/hairer-mattingly-equilibrium-relaxation/README.md)
 - [Mori–Zwanzig reduction: exact observed-history dynamics and memory cutoffs](../physics/mathematical-physics/mori-zwanzig-observed-history/README.md)
 - [Exact Poincaré exponent for 2D Wilson U(1) gauge theory](../physics/mathematical-physics/wilson-u1-exact-arrhenius-exponent/README.md)
@@ -185,7 +185,7 @@ Each title opens the project with its papers, references and supporting material
 <details>
 <summary>Quantum matter (8)</summary>
 
-- [Uniform charge gap of the spinful filling-one Coulomb lowest Landau level](../physics/mathematical-physics/spinful-filling-one-coulomb-charge-gap/README.md)
+- [Uniform Coulomb charge gap at filling one across all spin sectors at zero Zeeman energy](../physics/mathematical-physics/spinful-filling-one-coulomb-charge-gap/README.md)
 - [Uniform Laughlin contact-parent gap in slowly varying positive magnetic fields](../physics/mathematical-physics/laughlin-gap-slow-positive-magnetic-fields/README.md)
 - [Zero restricted spectral Landau critical velocity for homogeneous Bose gases](../physics/mathematical-physics/bose-gas-zero-restricted-spectral-critical-velocity/README.md)
 - [Sharp quantum gap bound for signed transverse-field Ising couplings](../physics/mathematical-physics/signed-tfim-spectral-width-quantum-gap/README.md)

@@ -6,9 +6,11 @@ Felix Dongting Fei · December 17, 2026 (revised December 24, 2026)
 
 [**Paper**](proof.pdf) · [LaTeX](proof.tex) · [Proof](proof.md) · [BibTeX](citation.bib)
 
-In three and four dimensions, the variance at a typical particle in the infinite-volume scalar floating-conductor model grows as √T and log T, respectively, for fixed finite-time sequential hard core with sufficiently large separation. For fully interacting periodic rigid-particle Stokes flow the directional variance is bounded below by order L and log L. The periodic result covers finite-time sequential hard core with a fixed positive gap and Matérn-I deletion. It gives matching orders under the original upper-bound hypotheses, in particular for Matérn-I.
+[Caflisch and Luke (1985)](https://doi.org/10.1063/1.865095) predicted that the velocity variance of sedimenting particles diverges as the suspension grows. For periodic Stokes flow, [Duerinckx and Gloria](https://arxiv.org/html/2004.03240) proved upper bounds and [identified the remaining lower-bound problem](https://arxiv.org/pdf/2607.09995#page=75).
 
-The earlier [Duerinckx–Gloria rescaling and upper bounds](https://arxiv.org/html/2004.03240) are prior work; the new vector result proves the matching physical directional lower bounds in the stated processes.
+**Periodic Stokes flow.** For a typical particle in a box of side $L$, the velocity variance along gravity grows at least as $L$ in three dimensions and $\log L$ in four. The estimates hold for finite-time sequential hard-core placement with a fixed positive gap and for Matérn type I thinning. They match the upper orders under the earlier mixing hypotheses, in particular for Matérn type I.
+
+**Scalar conductor model.** For the infinite stationary floating-conductor problem with exterior mass regularization, finite-time sequential hard-core placement and sufficiently large fixed separation, the variance has order $\sqrt{T}$ in three dimensions and $\log T$ in four. These bounds match [Gloria’s upper estimates](https://arxiv.org/abs/1907.08182).
 
 <!-- proof packages -->
 

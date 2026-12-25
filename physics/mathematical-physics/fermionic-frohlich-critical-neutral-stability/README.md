@@ -4,7 +4,9 @@
 
 Felix Dongting Fei
 
-The ultraviolet-untruncated many-fermion Fröhlich Hamiltonian is stable at the neutral coupling $U=2\alpha$ for fixed finite spin multiplicity. The ground-state energy has a linear lower bound in particle number and a finite thermodynamic energy per particle.
+We resolve the fermionic endpoint of the stability problem posed by [Frank, Lieb, Seiringer and Thomas](https://doi.org/10.1007/s10240-011-0031-5) in 2011. Their lower bound for $U>2\alpha$ tends to minus infinity as $U$ decreases to $2\alpha$.
+
+At equality, the Fröhlich Hamiltonian without an ultraviolet cutoff has a lower bound linear in particle number for every fixed finite spin multiplicity. The ground-state energy per particle has a finite thermodynamic limit.
 
 With electronic kinetic energy $T$ and spin multiplicity $q$, the quadratic form satisfies
 
@@ -12,7 +14,7 @@ $$
 H_{N,2\alpha,\alpha}\geq \tfrac12 T-C_q(\alpha+\alpha^2)N.
 $$
 
-The proof cancels the long-range pair term before estimating the short fields. Stability for $U>2\alpha$ was proved by [Frank, Lieb, Seiringer and Thomas](https://doi.org/10.1007/s10240-011-0031-5).
+A position-dependent decomposition of the phonon field cancels the Coulomb pair term exactly before the short-range fields are estimated.
 
 [**Paper**](fermionic-frohlich-critical-neutral-stability.pdf) · [alphaXiv v2](https://www.alphaxiv.org/abs/2612.fermionic-frohlich-neutral-stabilityv2.pdf) · [LaTeX](fermionic-frohlich-critical-neutral-stability.tex) · [BibTeX citation](citation.bib)
 

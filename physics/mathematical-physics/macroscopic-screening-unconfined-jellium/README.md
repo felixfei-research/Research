@@ -6,7 +6,9 @@ Felix Dongting Fei
 
 [**Paper**](macroscopic-screening-unconfined-jellium.pdf) · [LaTeX](macroscopic-screening-unconfined-jellium.tex) · [BibTeX](citation.bib)
 
-The manuscript proves macroscopic electrostatic screening for unconfined quantum jellium under bounded fields and weak probes, using neutral harmonic continuation and the regime R|t_R| → ∞. It does not treat the fixed-size or zero-field-first limit, the microscopic screening layer, optics, or concentration estimates.
+[Martin and Oguey (1986)](https://doi.org/10.1103/PhysRevA.33.4191) derived quantum screening sum rules under spatial clustering assumptions. For ground states of unconfined quantum jellium, neutral harmonic continuation gives a macroscopic screening law without assuming clustering or confining the electrons to the positive background.
+
+The theorem treats bounded fields and weak probes in the regime $R|t_R|\to\infty$. The response is macroscopic and the order of limits is essential.
 
 ## Citation
 

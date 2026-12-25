@@ -4,9 +4,9 @@
 
 Felix Dongting Fei
 
-At deterministic time $\lfloor\pi r^2\rfloor$ in nearest-neighbor planar internal DLA, the first vacancy and last occupied site on the positive coordinate axis have the same limiting Gaussian displacement after centering at $r$ and scaling by $\sqrt{\log r}$. The limiting variance is $1/(2\pi)$; each fixed absolute moment also converges.
+[Jerison, Levine and Sheffield](https://arxiv.org/pdf/1010.2483v2#page=29) asked for the fluctuation scale of planar internal DLA along a fixed ray. On the positive coordinate axis, the first vacancy and the last occupied site have the **same Gaussian displacement in the limit**.
 
-The two ray observables and the order of their standard deviations were posed by [Jerison, Levine and Sheffield](https://arxiv.org/pdf/1010.2483v2#page=29). The theorem concerns a single coordinate ray, not all directions.
+At deterministic time $\lfloor\pi r^2\rfloor$, centring both locations at $r$ and scaling by $\sqrt{\log r}$ gives limiting variance $1/(2\pi)$. Every fixed absolute moment also converges.
 
 [**Paper**](idla-planar-positive-axis.pdf) · [LaTeX](idla-planar-positive-axis.tex) · [BibTeX citation](citation.bib)
 

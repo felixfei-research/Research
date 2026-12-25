@@ -6,7 +6,9 @@ Felix Dongting Fei
 
 [**Paper**](proof.pdf) · [LaTeX](proof.tex) · [Proof](proof.md) · [BibTeX](citation.bib)
 
-For each $1<D<2$, a bounded planar Jordan domain has equal positive finite interior and full $D$-dimensional Minkowski contents, yet its normalized Dirichlet counting remainder has two distinct finite subsequential limits. The boundary has Hausdorff dimension one. This differs from [Endo’s two Jordan drums](https://arxiv.org/abs/2612.17027v2) with distinct, individually convergent coefficients.
+For every $1\lt D\lt2$, we construct a bounded planar Jordan domain whose normalized Dirichlet counting remainder has two distinct finite subsequential limits. The interior and full $D$-dimensional Minkowski contents agree and are positive and finite. The boundary has Hausdorff dimension one.
+
+[Endo’s two Jordan drums](https://arxiv.org/abs/2612.17027v2) disprove universality of the modified Weyl–Berry formula with two different, individually convergent second coefficients. Here the coefficient fails to exist for a single drum.
 
 <!-- proof packages -->
 

@@ -6,6 +6,8 @@ Felix Dongting Fei · December 17, 2026
 
 [**Paper**](proof.pdf) · [alphaXiv v2](https://www.alphaxiv.org/abs/2612.london-law-hydrogen-atomsv2.pdf) · [LaTeX](proof.tex) · [Earlier proof](proof.md) · [BibTeX](citation.bib)
 
+[Earlier remainder estimates](https://arxiv.org/abs/1308.4808v2) required the separation between atoms to increase with the number of atoms. For hydrogen, the London law holds uniformly over all finite arrays, with no relation between the atom count and the minimum separation.
+
 For a neutral hydrogen array with clamped protons at positions $y_i$, the exact Born–Oppenheimer ground-energy shift satisfies
 
 $$

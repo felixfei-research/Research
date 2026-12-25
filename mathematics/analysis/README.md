@@ -18,17 +18,17 @@ The square-root density map is a Hurewicz fibration with contractible fibers. A 
 
 ### [Chasman’s free-plate conjecture](chasman-free-plate-isoperimetric/README.md)
 
-[Chasman](https://arxiv.org/abs/1412.4152) proposed the isoperimetric inequality for the full admissible range of Poisson ratios. Among smooth bounded connected domains of fixed volume, the ball uniquely maximizes the first positive free-plate eigenvalue for positive tension and every interior admissible ratio. The proof identifies the entire first positive eigenspace on the ball.
+[Chasman](https://arxiv.org/abs/1412.4152) formulated the full isoperimetric conjecture in 2014. The earlier nonzero-Poisson-ratio theorem assumed the angular form of the first mode. Identifying the entire first positive eigenspace on the ball removes that assumption and yields the sharp inequality for every positive tension and every interior admissible Poisson ratio.
 
 ### Spectral asymptotics and extremal domains
 
 **[A Minkowski-measurable drum without a second Weyl coefficient](minkowski-measurable-jordan-drum-no-second-weyl-coefficient/README.md).** [Endo](https://arxiv.org/abs/2612.17027v2) exhibited distinct limiting coefficients for two Jordan drums. Here a single planar Jordan domain has two distinct subsequential limits for its normalized Dirichlet remainder.
 
-For the [largest-Hessian operator](truncated-laplacian-circumradius-dirichlet/README.md), the generalized principal eigenvalue on a convex domain is determined by its circumradius.
+For the [largest-Hessian operator](truncated-laplacian-circumradius-dirichlet/README.md), the circumradius formula $\pi^2/(4R^2)$ for the generalized principal eigenvalue settles the three minimization conjectures of Parini, Rossi and Salort.
 
 ## Sharp inequalities and stability
 
-**[Iwaniec–Martin and sharp Hodge reflection norms](iwaniec-martin-all-form-sharp-norm/README.md).** [Agazzi et al.](https://arxiv.org/html/2609.28311v2#S1) established the planar theorem and announced the extension to higher-dimensional forms. The all-form proof derives contact in a coclosed gauge.
+**[Iwaniec–Martin and sharp Hodge reflection norms](iwaniec-martin-all-form-sharp-norm/README.md).** [Agazzi et al.](https://arxiv.org/html/2609.28311v2#S1) established the planar theorem and announced its extension to higher-dimensional forms. A contact argument in a coclosed gauge gives the norm formula conjectured by Iwaniec and Martin in 1993.
 
 **[The Klein–Gordon Stokes series](klein-gordon-stokes-series-pure-cubic/README.md).** The proof establishes the series representation conjectured by Gomide, Guardia, Seara and Zeng. In the pure cubic case a nonzero Stokes coefficient excludes sufficiently small single-bump breathers under the stated localization hypotheses.
 

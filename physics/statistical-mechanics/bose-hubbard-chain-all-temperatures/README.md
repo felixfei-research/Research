@@ -6,7 +6,9 @@ Felix Dongting Fei · December 17, 2026
 
 [**Paper**](proof.pdf) · [Proof](proof.md) · [LaTeX](proof.tex) · [BibTeX](citation.bib)
 
-The open and periodic grand-canonical Gibbs ensembles of the repulsive nearest-neighbor Bose–Hubbard chain have the same locally normal bulk limit at every positive temperature. Bounded local observables cluster exponentially, and the pressure is analytic throughout the positive-temperature, positive-hopping, repulsive parameter domain.
+[Tong, Kuwahara and Gong, §8](https://doi.org/10.1007/s00220-026-05730-1) asked for a bosonic analogue of Araki’s all-temperature clustering theorem for spin chains. For the repulsive nearest-neighbour Bose–Hubbard chain, bounded local observables cluster exponentially at every positive temperature.
+
+The open and periodic grand-canonical Gibbs ensembles have the same locally normal bulk limit. The pressure is analytic throughout the region of positive temperature, hopping and repulsion.
 
 For conditioning on large currents, see [extreme spatial winding](../../mathematical-physics/bose-hubbard-extreme-spatial-winding/README.md).
 

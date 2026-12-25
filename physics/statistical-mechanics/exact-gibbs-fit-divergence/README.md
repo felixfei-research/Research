@@ -6,7 +6,9 @@ Felix Dongting Fei · December 17, 2026
 
 [**Paper**](proof.pdf) · [LaTeX](proof.tex) · [Proof](proof.md) · [BibTeX](citation.bib)
 
-A one-dimensional binary pair interaction of arbitrarily small norm gives a counterexample to van Enter, Fernández and Sokal’s Conjecture 5.1(i): the exact fits over a chosen strictly nested dense sequence of finite-range subspaces can diverge at any prescribed rate, even modulo physical equivalence. The result does not concern the standard full range cutoff.
+In [Conjecture 5.1(i) (1993)](https://arxiv.org/pdf/hep-lat/9210032v1#page=157), van Enter, Fernández and Sokal proposed convergence of exact Gibbs fits along increasing families of finite-range interaction spaces with dense union. For one-dimensional binary spins, the fitting error can instead grow at any prescribed rate, even modulo physical equivalence.
+
+The target pair interaction has arbitrarily small norm. The counterexample relies on the choice of nested subspaces and does not apply to the conventional full-range cutoff.
 
 <!-- proof packages -->
 

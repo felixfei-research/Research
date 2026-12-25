@@ -4,7 +4,9 @@
 
 Felix Dongting Fei · December 17, 2026
 
-For every symmetric positional discipline in an empty-start Poisson M/G/1 queue with finite service variance, the rescaled queue-length process converges to reflected Brownian motion. The proof establishes uniform workload/queue-length collapse and allows every real heavy-traffic drift.
+Zwart’s 2022 Problem 1 asks for a common heavy-traffic limit across symmetric service disciplines. For an initially empty Poisson M/G/1 queue with finite service variance, the rescaled queue-length process converges to reflected Brownian motion under every symmetric positional discipline.
+
+The proof establishes uniform state-space collapse between workload and queue length and permits arbitrary real heavy-traffic drift.
 
 [Original problem](https://arxiv.org/html/2202.02366v1#S2) · [**Paper**](proof.pdf) · [LaTeX](proof.tex) · [Markdown source](proof.md) · [BibTeX](citation.bib)
 

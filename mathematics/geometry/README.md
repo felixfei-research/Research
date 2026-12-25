@@ -10,16 +10,18 @@
 
 **[Steklov eigenvalues at fixed diameter](sharp-high-index-steklov-isodiametric-asymptotics/README.md).** For unit-diameter convex planar domains, the supremum of the eigenvalue of index $k$ is asymptotic to $(\pi/\alpha)k$, where $\alpha\tanh\alpha=1$. Asymptotically optimal domains collapse to a diameter segment.
 
-The [semidisk](semidisk-sharp-peak-heat-flux/README.md) uniquely maximizes normalized peak heat flux among bounded convex planar domains up to similarities.
+The [semidisk](semidisk-sharp-peak-heat-flux/README.md) uniquely maximizes normalized peak heat flux among bounded convex planar domains up to similarities, proving the conjecture of Wang, Hoskins, Rachh and Barnett.
 
 ## Convexity and rigidity
 
-Equality in the [symplectic-polar capacity product](symplectic-polar-ehz-capacity-equality/README.md) characterizes dilates of linear symplectic balls among origin-symmetric convex bodies without boundary regularity assumptions. The [capillary Santaló inequality](capillary-santalo-all-acute/README.md) holds for all acute contact angles after optimization over horizontal centres, with equality precisely for spherical caps in the smooth convex class.
+Equality in the [symplectic-polar capacity product](symplectic-polar-ehz-capacity-equality/README.md) characterizes dilates of linear symplectic balls among origin-symmetric convex bodies without boundary regularity assumptions. For self-polar bodies this settles Berezovik’s 2025 uniqueness question.
+
+The [capillary Santaló inequality](capillary-santalo-all-acute/README.md) holds for every acute contact angle after optimization over horizontal centers. This proves the acute-angle part of Mei, Wang and Weng’s Conjecture 2.13 without imposing horizontal symmetry.
 
 ## Metrics and curvature
 
 - [Two distance thresholds on the Virasoro–Bott group](virasoro-bott-fractional-distance-two-thresholds/README.md)
-- [Signed mean curvature and discrete spectrum in quantum layers](lu-rowlett-quantum-layer-conjecture/README.md)
+- [Lu–Rowlett’s signed mean-curvature conjecture and discrete spectrum in quantum layers](lu-rowlett-quantum-layer-conjecture/README.md)
 - [Large systoles and isometries of nonorientable orbifold covers](regular-nonorientable-orbifold-covers/README.md)
 
 ---

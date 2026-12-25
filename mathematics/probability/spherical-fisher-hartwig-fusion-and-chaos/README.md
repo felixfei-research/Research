@@ -6,7 +6,9 @@ Felix Dongting Fei · 17 December 2026 (clarified December 24, 2026)
 
 [**Paper**](proof.pdf) · [LaTeX](proof.tex) · [Proof](proof.md) · [BibTeX](citation.bib)
 
-An exact regularized determinant describes attractive singularities on a fixed clustered shape in the spherical ensemble, uniformly across arbitrarily fast fusion, microscopic separation and mesoscopic separation. A separate finite-N close-pair estimate proves the missing normalized negative-power chaos range $1\le\gamma<2$ from [Keleş–Lambert, Remark 1.5](https://arxiv.org/abs/2612.26791v1). Their separated formula and one-charge constants are used as inputs. No varying-shape, individually critical charge or other-ensemble result.
+For the spherical ensemble, a finite-matrix estimate on close pairs establishes convergence to normalized negative-power Gaussian multiplicative chaos throughout the range $1\le\gamma\lt2$ left open in [Keleş–Lambert, Remark 1.5](https://arxiv.org/abs/2612.26791v1).
+
+For a fixed cluster shape with individually integrable attractive singularities, a regularized determinant describes fusion uniformly from arbitrarily small separations to mesoscopic scales. The proof uses the separated asymptotics and one-charge constants of Keleş and Lambert.
 
 [Lean: exact finite spherical cap quotient (Eq. 5)](lean-finite-cap-quotient/) verifies the normalized chart moment quotient and its determinant forms for distinct microscopic locations and individual charges in [0,2). This does not establish Eq. (4), asymptotic fusion, or chaos.
 

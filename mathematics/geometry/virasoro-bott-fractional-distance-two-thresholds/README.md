@@ -6,7 +6,9 @@ Felix Dongting Fei
 
 [**Paper**](proof.pdf) · [LaTeX](proof.tex) · [Proof](proof.md) · [BibTeX](citation.bib)
 
-For the standard real-centered extension of the smooth orientation-preserving circle diffeomorphism group, the inhomogeneous right-invariant Sobolev distance vanishes for $0\le s\le1/2$, has exactly the center fibers at zero distance for $1/2<s<3/2$, and separates points for $s\ge3/2$. The intermediate distance is exactly the known base distance after projection.
+The threshold for point separation on the Virasoro–Bott group is $s=3/2$, distinct from the threshold $1/2$ on the base circle diffeomorphism group. This answers the central-extension question recorded by [Bauer, Bruveris and Michor (2014), Remark 7.11](https://arxiv.org/abs/1305.1150v3).
+
+For the standard extension by the real center, the inhomogeneous right-invariant Sobolev distance vanishes for $0\le s\le1/2$. For $1/2\lt s\lt3/2$ it equals the base distance after projection, so precisely the center fibers collapse. At $s=3/2$ and above it separates all points.
 
 The December 24, 2026 clarification credits [Nag, Eq. (52)](https://www.acadsci.fi/mathematica/Vol18/nag.pdf#page=16) for the related Fourier-matrix structure and [Shen–Tang, Theorems 1.2–1.3](https://arxiv.org/html/1801.10361v3) for the critical log-derivative flow framework. The new threshold concerns the Bott center; the proof applies to the standard cocycle and piecewise smooth paths, not Sobolev completions or geodesic completeness.
 

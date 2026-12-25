@@ -4,7 +4,9 @@
 
 Felix Dongting Fei · December 17, 2026
 
-For exact Pareto service times with index in (1,2), one fixed symmetric positional policy has no full empty-start heavy-traffic process limit in the strictly subcritical regime. The result concerns Zwart’s Problem 2, not non-tightness or the finite-variance Problem 1.
+In 2022, Zwart described a heavy-traffic limit problem he had pursued for twenty years. A single fixed symmetric positional discipline gives a counterexample to universal process convergence, even though the queue-length distribution at each fixed time is independent of the discipline for an initially empty queue.
+
+For every exact Pareto service-time index in $(1,2)$ and every strictly subcritical drift parameter, the construction alternates processor sharing and preemptive-resume last-come-first-served across queue-length bands. The rescaled queue-length process fails to converge in the local Skorokhod $J_1$ topology. This does not imply failure of tightness.
 
 [Original problem](https://arxiv.org/html/2202.02366v1#S2) · [**Paper**](proof.pdf) · [LaTeX](proof.tex) · [Proof guide](proof.md) · [BibTeX](citation.bib)
 

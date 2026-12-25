@@ -10,7 +10,7 @@
 
 ### [The Caflisch–Luke prediction for sedimentation fluctuations](caflisch-luke-variance-growth/README.md)
 
-[Caflisch and Luke (1985)](https://doi.org/10.1063/1.865095) predicted a divergence of the velocity variance in a random suspension. In the periodic Stokes model, [Duerinckx and Gloria](https://arxiv.org/abs/2004.03240) established upper bounds. For the velocity component along gravity at a typical particle, the lower bounds in a box of side $L$ are
+[Caflisch and Luke (1985)](https://doi.org/10.1063/1.865095) predicted a divergence of the velocity variance in a random suspension. In the periodic Stokes model, [Duerinckx and Gloria](https://arxiv.org/abs/2004.03240) established upper bounds in 2022. For the velocity component along gravity at a typical particle, the lower bounds in a box of side $L$ are
 
 $$
 \mathrm{Var}^{0}(V_{\parallel})\ge
@@ -42,7 +42,7 @@ For the [Hairer–Mattingly chain](hairer-mattingly-equilibrium-relaxation/READM
 
 ### [Stability at the neutral Fröhlich coupling](fermionic-frohlich-critical-neutral-stability/README.md)
 
-[Frank, Lieb, Seiringer and Thomas](https://arxiv.org/pdf/1004.4892#page=3) established stability for $U>2\alpha$ with a bound that degenerates as the coupling approaches equality. At $U=2\alpha$, the full fermionic Hamiltonian without an ultraviolet cutoff satisfies the form bound
+[Frank, Lieb, Seiringer and Thomas](https://arxiv.org/pdf/1004.4892#page=3) proved stability for $U>2\alpha$ in 2011 and left the endpoint open. At $U=2\alpha$, the full fermionic Hamiltonian without an ultraviolet cutoff satisfies the form bound
 
 $$
 H_N \geq \tfrac12 T-C_q(\alpha+\alpha^2)N.
@@ -84,7 +84,7 @@ $$
 \end{gathered}
 $$
 
-An integer-occupation estimate converts a unit change in particle number into a positive lower bound on the projected Coulomb energy. The proof permits arbitrary total spin. The [Laughlin contact-parent result](laughlin-gap-slow-positive-magnetic-fields/README.md) concerns a neutral gap for a different interaction in slowly varying positive magnetic fields.
+The lower bound on the combined cost of adding and removing an electron holds after minimization over all spin sectors. It makes no assumption about the spin texture of a charged excitation. The [Laughlin contact-parent result](laughlin-gap-slow-positive-magnetic-fields/README.md) concerns a neutral gap for a different interaction in slowly varying positive magnetic fields.
 
 [Paper](spinful-filling-one-coulomb-charge-gap/proof.pdf) · [Square-torus theorem in Lean](spinful-filling-one-coulomb-charge-gap/lean-entire-physical-square-LLL/README.md)
 
@@ -104,7 +104,7 @@ If the interaction spectral width $w$ is smaller than the minimum transverse fie
 - [Dimerization in the spinless SSH chain](ssh-spinless-quantum-bond-peierls/README.md)
 - [Extreme spatial winding in the Bose–Hubbard chain](bose-hubbard-extreme-spatial-winding/README.md)
 - [Critical Wannier localization and sparse obstructions](critical-wannier-localization/README.md)
-- [Periodic stacks near the Lennard–Jones HCP–FCC transition](periodic-lennard-jones-stacking/README.md)
+- [Stillinger’s intermediate stacking problem near the Lennard–Jones HCP–FCC transition](periodic-lennard-jones-stacking/README.md)
 
 </details>
 
@@ -116,7 +116,7 @@ Earlier [London estimates](https://arxiv.org/abs/1308.4808v2) imposed a relation
 
 ### Electronic density and screening
 
-[Pointwise Scott asymptotics](pointwise-strong-scott-coulomb-core/README.md) resolve the electronic core near nuclei. Macroscopic [screening in unconfined jellium](macroscopic-screening-unconfined-jellium/README.md) describes the response to weak external probes.
+[Pointwise Scott asymptotics](pointwise-strong-scott-coulomb-core/README.md) upgrade integrated density estimates to a uniform relative error bound throughout growing nuclear cores. Macroscopic [screening in unconfined jellium](macroscopic-screening-unconfined-jellium/README.md) describes the response to weak external probes.
 
 **[Overhauser instability in Hartree–Fock jellium](sharp-overhauser-hartree-fock-threshold/README.md).** The high-density threshold temperature has logarithmic exponent $\pi^{3/2}$. The result sharpens the [earlier temperature bound](https://arxiv.org/abs/1811.12461v2) for the unrestricted spinful Coulomb model.
 
@@ -142,9 +142,9 @@ Earlier [London estimates](https://arxiv.org/abs/1308.4808v2) imposed a relation
 
 ## Spectral geometry
 
-Among bounded simply connected planar domains of fixed area with $C^2$ boundary, the [disk uniquely minimizes](simply-connected-quantum-dot-faber-krahn/README.md) the first $\bar\partial$-Robin eigenvalue for every positive parameter. For $n\ge 3$ and $B\ge 2\pi n$, a unit-area annulus has a strictly smaller [magnetic Dirichlet eigenvalue](baur-magnetic-dirichlet-annulus-counterexample/README.md) of index $n$ than the disk.
+Among bounded simply connected planar domains of fixed area with $C^2$ boundary, the [disk uniquely minimizes](simply-connected-quantum-dot-faber-krahn/README.md) the first $\bar\partial$-Robin eigenvalue for every positive parameter. This proves the simply connected cases of Conjectures 1.1 and 1.3 of Duran, Mas and Sanz-Perela. For $n\ge 3$ and $B\ge 2\pi n$, a unit-area annulus has a strictly smaller [magnetic Dirichlet eigenvalue](baur-magnetic-dirichlet-annulus-counterexample/README.md) of index $n$ than the disk, disproving Baur’s conjecture on bounded open sets.
 
-- [Morse index of planar nonmagnetic vortices](planar-nonmagnetic-vortex-index/README.md)
+- [Morse index of planar nonmagnetic vortices](planar-nonmagnetic-vortex-index/README.md) · The bound $n(n-1)$ conjectured by [del Pino, Liu, Musso, Wei and Yang](https://arxiv.org/abs/2608.04976v1) holds for every positive winding number $n$ on the whole plane.
 - [A growing quadrupole mode of the Plummer sphere](om-plummer-quadrupole-linear-instability/README.md)
 
 ---

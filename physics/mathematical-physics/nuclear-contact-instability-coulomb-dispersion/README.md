@@ -6,7 +6,9 @@ Felix Dongting Fei
 
 [**Paper**](manuscript.pdf) · [LaTeX](manuscript.tex) · [BibTeX](citation.bib)
 
-In the united-atom limit of a clamped hydrogen molecule, the normalized leading connected dispersion coefficients against collinear hydrogen reference atoms converge to their helium counterparts uniformly in the order and target orientation. The nuclear contact fails to converge to the helium value. The large-distance limit is taken first at each fixed order. The result concerns normalized coefficients and supplies no uniform-in-order estimate for finite-separation interaction energies. The classical London and Axilrod–Teller–Muto terms at orders two and three fix the normalization.
+Even the full hierarchy of normalized leading dispersion coefficients cannot stably determine electronic contact at nuclei. As the protons in a clamped hydrogen molecule coalesce, the coefficients against collinear hydrogen reference atoms converge to helium’s uniformly in order and orientation. The nuclear contact tends to **half** the helium value.
+
+The large-distance limit is taken separately at each fixed order before the nuclei coalesce. The [many-body dispersion terms](https://doi.org/10.1103/PhysRevA.50.3929) encode products of dynamic polarizabilities, with the London and Axilrod–Teller–Muto terms fixing the normalization at orders two and three.
 
 ## Citation
 

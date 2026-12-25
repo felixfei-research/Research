@@ -6,7 +6,11 @@ Felix Dongting Fei · December 17, 2026 (revised December 24, 2026)
 
 [**Paper**](proof.pdf) · [alphaXiv v2](https://www.alphaxiv.org/abs/2612.hard-core-dipoles-shape-thermodynamicsv2.pdf) · [Proof](proof.md) · [LaTeX](proof.tex) · [BibTeX](citation.bib)
 
-For classical, Bose, and Fermi models of mobile three-dimensional hard-core permanent dipoles at positive temperature and subpacking canonical density, the canonical free energy in the stated sample geometries obeys a variational law for particle and dipole densities. It couples a local convex free-energy cost to the whole-space longitudinal projection. The result also treats lattice models and credits [Jiang et al., Theorem 1.1 and Lemma 5.1](https://arxiv.org/html/2612.10503v1) for the earlier fixed-spin lattice ellipsoid law and phase mixing. Strict polarization at every nonzero field is established only for classical and quantum rotor continuum fluids at positive density; finite quantum spins are treated at sufficiently large fields. Classical spatial-profile LDP and componentwise quantum concentration are distinct statements.
+We derive a shape-dependent thermodynamic limit for **mobile hard-core dipoles in an applied field**, addressing the continuum problem described by [Lebowitz in 2022](https://arxiv.org/pdf/2202.01760#page=7). A local convex free-energy cost couples to the whole-space longitudinal projection, allowing both density and polarization to vary across the sample.
+
+The variational law holds for the specified classical, Bose and Fermi models in three dimensions at positive temperature and canonical density below close packing. Strict polarization holds at every nonzero field for classical and quantum rotor fluids at positive density, and at sufficiently large fields for finite quantum spins.
+
+The paper also treats lattice models. [Jiang et al., Theorem 1.1 and Lemma 5.1](https://arxiv.org/html/2612.10503v1) established the ellipsoid law and phase mixing for fixed classical lattice spins. The classical spatial-profile large-deviation principle and componentwise quantum concentration have distinct scopes.
 
 ## Original Zenodo edition
 

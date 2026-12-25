@@ -6,7 +6,9 @@ Felix Dongting Fei · December 19, 2026 (revised December 24, 2026)
 
 [**Paper**](finite-flux-acoustic-interfaces.pdf) · [LaTeX](finite-flux-acoustic-interfaces.tex) · [BibTeX](citation.bib)
 
-The manuscript classifies finite-flux interfaces for each stated even, measurable two-channel acoustic kinetic model and normalization, including the rank-two Boltzmann case. The normalized transfer measure is not a trajectory probability. Matching the one-sided crossing intensity does not determine the full interface kernel. This is not a discrete noisy-chain limit, an experimental result, or a claim of nonzero net heat current.
+[Komorowski, Olla and Ryzhik (2020)](https://doi.org/10.1214/20-AOP1423) obtained a fractional diffusion limit for fixed interface laws. We classify finite-flux limits when the transmission and absorption profiles vary with the scaling parameter.
+
+For the specified even measurable two-channel acoustic models, including the rank-two Boltzmann case, a one-sided crossing intensity does not determine the full interface kernel. The normalized transfer measure describes flux rather than trajectory probability.
 
 ## Citation
 

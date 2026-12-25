@@ -6,7 +6,9 @@ Felix Dongting Fei · 17 December 2026
 
 [**Paper**](proof.pdf) · [LaTeX](proof.tex) · [Proof](proof.md) · [BibTeX](citation.bib)
 
-For a bounded convex domain with circumradius $R$, the generalized principal eigenvalue is $\pi^2/(4R^2)$. The formula resolves the three minimization conjectures of Parini, Rossi, and Salort. A positive continuous eigenfunction with zero boundary data exists at that value exactly when the enclosing-ball center is interior.
+On a bounded convex domain of circumradius $R$, the generalized principal eigenvalue of the negative largest Hessian eigenvalue operator is $\pi^2/(4R^2)$. A positive continuous eigenfunction with zero boundary data exists at that value exactly when the center of the enclosing ball lies in the domain.
+
+The formula settles [Parini, Rossi and Salort’s three minimization conjectures](https://arxiv.org/pdf/2003.12107#page=8). At fixed diameter, the minimizing domains are precisely those whose closures contain a regular simplex of that diameter. At fixed planar perimeter $P$, the infimum $4\pi^2/P^2$ is unattained.
 
 [Lean proof of Theorem 1](lean-circumradius-formula/): the positive lower-semicontinuous viscosity eigenvalue for the largest Hessian eigenvalue equals π²/(4R²), where R is the circumradius. This supplement does not address Theorem 2 or shape optimizers.
 

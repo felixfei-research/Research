@@ -6,7 +6,9 @@ Felix Dongting Fei · December 17, 2026
 
 [**Paper**](proof.pdf) · [LaTeX](proof.tex) · [Proof](proof.md) · [BibTeX](citation.bib)
 
-For conditional observations, an orthogonal generator, an ordinary Dyson formula and a closed equation for the observed history are distinct. The paper gives a causal observed-history equation and an exact criterion for when the ordinary Dyson formula holds for a given residual. It proves a positive result for compact smooth submersions with Sobolev data and gives two Hamiltonian examples where the ordinary formula fails for different reasons.
+For conditional observations of Hamiltonian flows, a closed causal equation governs the observed history even when the ordinary Dyson identity fails. A criterion for each residual determines when the identity holds, including for Sobolev data under compact smooth submersions.
+
+[Givon, Hald and Kupferman](https://doi.org/10.1007/BF02786691) identified an abstract obstruction to orthogonal dynamics. Two Hamiltonian examples distinguish failure of the orthogonal generator from failure of the Dyson identity despite the existence of an orthogonal unitary group.
 
 For finite-dimensional responses with the stated decay and regularity, persistent memory modes determine whether cutting off the entire memory kernel converges uniformly in time. A separate positive finite-state construction approximates stationary finite-cell responses without claiming to reproduce an exact imaginary-axis pole.
 

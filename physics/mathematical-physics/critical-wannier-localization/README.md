@@ -6,7 +6,9 @@ Felix Dongting Fei · December 17, 2026
 
 [**Paper**](proof.pdf) · [LaTeX](proof.tex) · [Proof](proof.md) · [BibTeX](citation.bib)
 
-For exponentially local projections with a uniformly positive lower occupation density, exponential Wannier localization and volume-critical localization with uniform tails detect different uniform Roe classes. The paper identifies when zero-uniform-density topology can be removed inside the original occupied space, gives a sparse-cut criterion in three dimensions, and constructs Chern stacks that distinguish quadratic from cubic tail localization.
+[Rossi and Panati](https://arxiv.org/abs/2407.14235) related sufficiently strong algebraic localization to triviality in the ordinary Roe algebra. At positive lower occupation density, the uniform Roe algebra detects sparse obstructions that distinguish exponential localization from localization at the volume-critical scale.
+
+For exponentially local projections, we characterize when topology supported at zero uniform density can be removed inside the occupied space. In three dimensions this yields a sparse-cut criterion. Explicit Chern stacks separate quadratic and cubic tail localization.
 
 [Stack replay](wannier-stack-certificate.js): run `node wannier-stack-certificate.js`. It checks exact polynomial, sign, and finite-residue calculations for the stack examples. The analytic and all-scale arguments are in the paper.
 

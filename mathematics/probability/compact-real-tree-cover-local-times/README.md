@@ -6,7 +6,9 @@ Felix Dongting Fei · December 17, 2026 (clarified December 24, 2026)
 
 [**Paper**](proof.pdf) · [Proof](proof.md) · [LaTeX](proof.tex) · [BibTeX](citation.bib)
 
-For Brownian motion on a compact real tree with a finite full-support speed measure and jointly continuous local times, the cover time equals the infimum of times at which the whole local-time field is strictly positive. The proof uses continuity, not a polynomial volume lower bound. It addresses the real-tree case of Andriopoulos–Croydon–Margarint–Ménard’s Problem 1.
+For Brownian motion on a compact real tree, the cover time equals the infimum of times at which every point has strictly positive local time. This extends the Brownian continuum random tree identity of Andriopoulos, Croydon, Margarint and Ménard and resolves the real-tree case of their [Problem 1](https://arxiv.org/pdf/2410.03922v2#page=8).
+
+Joint continuity of local times and a finite speed measure of full support suffice. No polynomial lower bound on ball volumes is required.
 
 The common-driver graft comparison conditions on a driver independent of the skeleton attachment data, not the selected excursion. The CRT and finite-skeleton/branching framework are due to [Andriopoulos–Croydon–Margarint–Ménard](https://arxiv.org/abs/2410.03922v2).
 

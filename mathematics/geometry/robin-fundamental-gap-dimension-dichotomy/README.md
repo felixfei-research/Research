@@ -6,7 +6,9 @@ Felix Dongting Fei · 17 December 2026
 
 [**Paper**](proof.pdf) · [Proof](proof.md) · [LaTeX](proof.tex) · [BibTeX](citation.bib)
 
-The diameter-normalized fundamental gap of the convex Robin Laplacian has a positive planar lower bound uniform in the nonnegative parameter, but has infimum zero in dimensions three and higher at each fixed positive finite parameter. Thin capsules also disprove the proposed same-parameter interval comparison in every dimension at least two. The optimal planar lower constant is not identified.
+Thin convex capsules disprove the same-parameter interval comparison of [Andrews, Clutterbuck and Hauer](https://arxiv.org/abs/1711.02779v2) and [Laugesen’s Conjecture F](https://arxiv.org/abs/1905.07658v1) in every dimension at least two.
+
+At fixed diameter, the planar Robin fundamental gap nevertheless admits a positive lower bound uniform in the nonnegative boundary parameter. In dimensions three and higher, its infimum is zero for each fixed positive finite parameter, even among smooth strictly convex domains.
 
 <!-- proof packages -->
 

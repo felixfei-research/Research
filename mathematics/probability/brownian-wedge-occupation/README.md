@@ -6,7 +6,9 @@ Felix Dongting Fei
 
 [**Paper**](brownian-wedge-occupation.pdf) · [LaTeX](brownian-wedge-occupation.tex) · [BibTeX](citation.bib)
 
-For planar Brownian motion started at the vertex of a fixed wedge with opening strictly between 0 and 2π, including reentrant wedges, this manuscript identifies the leading constants at both endpoints of the occupation distribution. It resolves the planar CDF equivalent of [Meyre–Werner, Eq. (13)](https://doi.org/10.1007/BF01200504) (not the density equivalent). It proves uniform-topology convergence of the whole conditioned path to the corresponding wedge meander, jointly with an independent limiting fraction of the occupation allowance. It does not claim an occupation density, the full unconditioned distribution, a narrow-angle limit, or a last-exit law.
+[Meyre and Werner (1995), Eq. (13)](https://doi.org/10.1007/BF01200504) proposed an exact asymptotic for the distribution of Brownian occupation time in a cone. For planar Brownian motion started at the vertex of a wedge, we determine the leading constants at both endpoints for every fixed opening strictly between zero and $2\pi$, including reentrant wedges.
+
+Conditioning on vanishing time outside the wedge gives convergence of the entire path in the uniform topology to the wedge meander, jointly with an independent limiting fraction of the occupation allowance. The separate density conjecture remains outside this result.
 
 ## Citation
 

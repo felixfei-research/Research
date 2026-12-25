@@ -4,7 +4,9 @@
 
 **Felix Dongting Fei** · 22 December 2026
 
-For large neutral Coulomb systems with separated clamped nuclei of comparable charges, the spin-summed ground-state density has a uniform power-law relative error from the hydrogenic density throughout the stated nuclear cores. The estimate allows the geometry to vary with total charge. It is not a global molecular positivity result.
+The [strong Scott theorem of Iantchenko, Lieb and Siedentop](https://arxiv.org/abs/cond-mat/9503165) established weak limits for the rescaled electronic density near nuclei. We prove that the spin-summed ground-state density approaches the hydrogenic density pointwise, with a power-law relative error uniform over growing cores in Scott units.
+
+For large neutral Coulomb systems with a fixed number of separated clamped nuclei of comparable charges, the estimate holds throughout balls of radius $Z^{-2/3-\varepsilon}$ for fixed $0\lt\varepsilon\lt1/3$. Both the nuclear positions and the charge fractions may vary with total charge $Z$ within the stated class.
 
 [**Paper**](pointwise-strong-scott-coulomb-core.pdf) · [alphaXiv v2](https://www.alphaxiv.org/abs/2612.scott-asymptotics-coulomb-coresv2.pdf) · [LaTeX](pointwise-strong-scott-coulomb-core.tex) · [Citation](citation.bib)
 

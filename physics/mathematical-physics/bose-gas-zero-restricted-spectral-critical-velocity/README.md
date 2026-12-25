@@ -4,7 +4,9 @@
 
 Felix Dongting Fei · 21 December 2026
 
-At fixed density and fixed interaction, a periodic Bose gas in dimension at least two has zero restricted spectral Landau critical velocity under the stated positive-type interaction assumptions. The thermodynamic limit is taken before the momentum cutoff increases. The proof constructs a localized winding multiplier on the true ground state and extracts genuine momentum sectors. It refutes the relevant positivity claims of Cornean, Dereziński and Ziń, independently of fixed-cutoff limit existence. The ground-energy-subtracted grand-canonical edge and hard spheres below the stated density bound are also covered. Sound speed and dynamical flow stability are separate questions.
+The positivity prediction of [Cornean, Dereziński and Ziń (2009)](https://doi.org/10.1063/1.3129489) fails for the restricted spectral Landau velocity. For periodic Bose gases in dimensions two and higher at fixed density and fixed interaction, this velocity vanishes under the stated positive-type assumptions. The thermodynamic limit precedes removal of the momentum cutoff.
+
+A localized winding multiplier on the ground state yields trial states in genuine momentum sectors. The argument does not require existence of the limit at each fixed cutoff. It also covers the ground-energy-subtracted grand-canonical edge and hard spheres below the stated density bound. The conclusion concerns a spectral criterion, distinct from sound speed and dynamical stability of flow.
 
 [**Paper**](./bose-gas-zero-restricted-spectral-critical-velocity.pdf) · [LaTeX](./bose-gas-zero-restricted-spectral-critical-velocity.tex) · [Citation (BibTeX)](./CITATION.bib)
 

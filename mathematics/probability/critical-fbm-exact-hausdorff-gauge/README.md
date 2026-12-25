@@ -4,7 +4,7 @@
 
 Felix Dongting Fei · 2026-12-20
 
-For classical isotropic multiparameter fractional Brownian motion in the critical dimension, the paper proves positivity of the range measure at the critical Hausdorff gauge, complementing Talagrand’s finiteness bound. It identifies this measure as a deterministic positive multiple of occupation measure.
+[Talagrand (1998)](https://doi.org/10.1007/s004400050200) proved finiteness at the critical Hausdorff gauge and conjectured positivity. For isotropic fractional Brownian motion, the matching lower bound holds on the range of every compact parameter box with nonempty interior. The range measure is almost surely a deterministic positive multiple of occupation measure.
 
 For $N$ parameters, values in $\mathbb R^d$ and $Hd=N$, the gauge at small radii is
 

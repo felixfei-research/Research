@@ -4,7 +4,9 @@
 
 Felix Dongting Fei · 21 December 2026
 
-A computer-assisted proof that the collisionless Osipkov–Merritt Plummer equilibrium at `r_a/b_c=1` has a purely growing linear quadrupole mode. At the rational test parameter `1/1000`, a signed Rayleigh quotient is at least `1.020199845184`; a compact-operator crossing gives an actual growth exponent larger than the test value. The theorem does not identify the exponent, an anisotropy threshold, or nonlinear or finite-particle behavior.
+The collisionless Osipkov–Merritt Plummer sphere has a purely growing quadrupole mode at unit anisotropy radius. [Petersen et al. (2024)](https://doi.org/10.1093/mnras/stae732) predicted this branch with a finite response matrix, but their particle simulations did not detect growth at this radius.
+
+At $r_a/b_c=1$, the signed Rayleigh quotient at test parameter $1/1000$ is at least $1.020199845184$. A compact-operator crossing gives a real growth exponent strictly greater than $1/1000$ in the units of the proof. The result establishes linear instability for this fixed equilibrium.
 
 [**Paper**](./om-plummer-quadrupole-linear-instability.pdf) · [LaTeX](./om-plummer-quadrupole-linear-instability.tex) · [Citation (BibTeX)](./CITATION.bib) · [Certificate and replay notes](./certificate/README.md)
 

@@ -6,7 +6,9 @@ Felix Dongting Fei, 21 December 2026
 
 [**Paper**](klein-gordon-stokes-series-pure-cubic.pdf) · [LaTeX](klein-gordon-stokes-series-pure-cubic.tex) · [BibTeX](citation.bib)
 
-The Stokes-series conjecture of Gomide, Guardia, Seara and Zeng is proved for their odd analytic nonlinearities. For the pure focusing cubic, a strict bound on the Stokes coefficient excludes sufficiently small single-bump breathers at every temporal frequency under their localization and smallness hypotheses.
+We prove the series formula for the Stokes constant conjectured by [Gomide, Guardia, Seara and Zeng](https://doi.org/10.1007/s00222-025-01327-y) for their class of odd analytic Klein–Gordon nonlinearities.
+
+For the pure focusing cubic, the imaginary part of the Stokes constant is at least $74\pi/135$. Their splitting criterion then excludes sufficiently small single-bump breathers at every temporal frequency under the stated localization hypotheses.
 
 <!-- proof packages -->
 

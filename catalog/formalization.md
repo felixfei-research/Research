@@ -4,15 +4,17 @@
 
 # Lean proofs
 
-## [Hausdorff measure and the occupation identity](../mathematics/probability/critical-fbm-exact-hausdorff-gauge/lean/README.md)
+<a name="hausdorff-measure-and-the-occupation-identity"></a>
 
-For critical fractional Brownian motion the [main declaration](../mathematics/probability/critical-fbm-exact-hausdorff-gauge/lean/CriticalRange/LiteralCriticalManuscriptFull.lean) takes a realization of the specified Gaussian law and proves the occupation identity simultaneously for all Borel sets. The [audit](../mathematics/probability/critical-fbm-exact-hausdorff-gauge/lean/AuditMainManuscript.lean) lists the declarations to check.
+## [Critical fractional Brownian ranges and Talagrand’s gauge](../mathematics/probability/critical-fbm-exact-hausdorff-gauge/lean/README.md)
+
+At the critical dimension $Hd=N$, the [main declaration](../mathematics/probability/critical-fbm-exact-hausdorff-gauge/lean/CriticalRange/LiteralCriticalManuscriptFull.lean) takes a realization of the specified Gaussian law and proves that Hausdorff measure at the critical gauge is a positive deterministic multiple of occupation measure, simultaneously for all Borel sets. The [audit](../mathematics/probability/critical-fbm-exact-hausdorff-gauge/lean/AuditMainManuscript.lean) lists the declarations to check.
 
 ## Spin systems and magnetic translations
 
-**[Two-dimensional XY model](../physics/statistical-mechanics/marginal-xy-algebraic-decay/lean-gibbs-decay/README.md).** The finite-volume estimate is stated for the normalized angular Gibbs measure. Its exponent and prefactor are uniform over free square-lattice subsets and square tori under the inverse-fourth envelope.
+**[Algebraic correlation bound for the planar XY model](../physics/statistical-mechanics/marginal-xy-algebraic-decay/lean-gibbs-decay/README.md).** The finite-volume estimate is stated for the normalized angular Gibbs measure. Its exponent and prefactor are uniform over free square-lattice subsets and square tori under the inverse-fourth envelope.
 
-**[Coulomb lowest Landau level](../physics/mathematical-physics/spinful-filling-one-coulomb-charge-gap/lean-entire-physical-square-LLL/README.md).** In the complete square-torus basis of Périce, the proof connects compression of the physical interaction to a uniform lower bound for charge activation at filling one.
+**[Uniform charge gap in the Coulomb lowest Landau level](../physics/mathematical-physics/spinful-filling-one-coulomb-charge-gap/lean-entire-physical-square-LLL/README.md).** The formal proof uses Périce’s complete square-torus basis to establish a positive lower bound for charge activation at filling one, uniform in large flux and valid over all spin sectors at zero Zeeman energy.
 
 ## Theorem statements and hypotheses
 
@@ -128,7 +130,7 @@ For projects with several packages, the title identifies the paper. Each package
 - [Robin fundamental gap: planar lower bound and higher-dimensional collapse](../mathematics/geometry/robin-fundamental-gap-dimension-dichotomy/README.md#lean) · 6 packages
 - [High-index Steklov asymptotics and shape rigidity](../mathematics/geometry/sharp-high-index-steklov-isodiametric-asymptotics/README.md#lean)
 - [Proof of the Wang–Hoskins–Rachh–Barnett semidisk conjecture](../mathematics/geometry/semidisk-sharp-peak-heat-flux/README.md#lean) · 3 packages
-- [Equality in the symplectic-polar Ekeland–Hofer–Zehnder capacity product](../mathematics/geometry/symplectic-polar-ehz-capacity-equality/README.md#lean) · 2 packages
+- [Berezovik’s rigidity question and equality in the symplectic capacity product](../mathematics/geometry/symplectic-polar-ehz-capacity-equality/README.md#lean) · 2 packages
 - [Horizontal comparison and fiber bounds for the capillary Santaló inequality](../mathematics/geometry/capillary-santalo-all-acute/README.md#lean)
 - [Two thresholds for fractional Sobolev distance on the Virasoro–Bott circle group](../mathematics/geometry/virasoro-bott-fractional-distance-two-thresholds/README.md#lean) · 6 packages
 - [Monodromy and the period obstruction for quantum layers](../mathematics/geometry/lu-rowlett-quantum-layer-conjecture/README.md#lean)
@@ -140,7 +142,7 @@ For projects with several packages, the title identifies the paper. Each package
 
 <a name="mathematics--numerical-analysis--explicit-runge-kutta-energy-stability"></a>
 
-- [Runge–Kutta energy stability: unbounded pointwise autonomous order and sharp uniform order-four barrier](../mathematics/numerical-analysis/explicit-runge-kutta-energy-stability/README.md#lean) · 6 packages
+- [Explicit Runge–Kutta energy stability beyond order four and the sharp uniform barrier](../mathematics/numerical-analysis/explicit-runge-kutta-energy-stability/README.md#lean) · 6 packages
 
 ### Approximation theory and pluripotential theory
 
@@ -162,10 +164,10 @@ For projects with several packages, the title identifies the paper. Each package
 <summary><a name="physics--statistical-mechanics--sk-pankov-sharp-zero-temp-endpoint-order-linear-pseudogap"></a><a name="physics--statistical-mechanics--mobile-dipole-thermodynamics"></a><a name="physics--statistical-mechanics--marginal-xy-algebraic-decay"></a><a name="physics--statistical-mechanics--rubinstein-duke-zero-field-renewal-gap"></a><a name="physics--statistical-mechanics--granular-hcs-relative-entropy"></a><a name="physics--statistical-mechanics--exact-gibbs-fit-divergence"></a><a name="physics--statistical-mechanics--bose-hubbard-chain-all-temperatures"></a><a name="physics--statistical-mechanics--long-range-gaussian-nishimori-coexistence"></a>Proofs by project (8)</summary>
 
 - [Parisi endpoint orders and the cavity law under analytic and probabilistic hypotheses](../physics/statistical-mechanics/sk-pankov-sharp-zero-temp-endpoint-order-linear-pseudogap/README.md#lean)
-- [Hard-core dipoles in an applied field: bulk and shape-dependent thermodynamics](../physics/statistical-mechanics/mobile-dipole-thermodynamics/README.md#lean) · 3 packages
+- [Shape-dependent thermodynamic limit for mobile hard-core dipoles in an applied field](../physics/statistical-mechanics/mobile-dipole-thermodynamics/README.md#lean) · 3 packages
 - [Algebraic correlation bound for the normalized planar XY Gibbs law](../physics/statistical-mechanics/marginal-xy-algebraic-decay/README.md#lean) · 2 packages
 - [Finite signed-generator intertwining for the Rubinstein–Duke model](../physics/statistical-mechanics/rubinstein-duke-zero-field-renewal-gap/README.md#lean)
-- [Failure of relative-entropy monotonicity in inelastic hard-sphere gases](../physics/statistical-mechanics/granular-hcs-relative-entropy/README.md#lean) · 6 packages
+- [Failure of relative-entropy monotonicity for inelastic hard spheres at every restitution coefficient in (0, 1)](../physics/statistical-mechanics/granular-hcs-relative-entropy/README.md#lean) · 6 packages
 - [Counterexample to van Enter–Fernández–Sokal Conjecture 5.1(i) on Gibbs fits](../physics/statistical-mechanics/exact-gibbs-fit-divergence/README.md#lean) · 7 packages
 - [Exponential clustering and analytic pressure in the repulsive 1D Bose–Hubbard chain](../physics/statistical-mechanics/bose-hubbard-chain-all-temperatures/README.md#lean) · 5 packages
 - [Low-temperature order and quenched coexistence on the long-range Gaussian Nishimori line](../physics/statistical-mechanics/long-range-gaussian-nishimori-coexistence/README.md#lean) · 3 packages
@@ -177,7 +179,7 @@ For projects with several packages, the title identifies the paper. Each package
 <details>
 <summary><a name="physics--mathematical-physics--caflisch-luke-variance-growth"></a><a name="physics--mathematical-physics--hairer-mattingly-equilibrium-relaxation"></a><a name="physics--mathematical-physics--mori-zwanzig-observed-history"></a><a name="physics--mathematical-physics--wilson-u1-exact-arrhenius-exponent"></a><a name="physics--mathematical-physics--smoluchowski-brownian-tail-rigidity"></a><a name="physics--mathematical-physics--finite-flux-anomalous-acoustic-interfaces"></a><a name="physics--mathematical-physics--steady-planar-wall-to-wall-optimal-heat-transport"></a>Transport (7)</summary>
 
-- [Caflisch–Luke variance growth in scalar conductor and periodic Stokes models](../physics/mathematical-physics/caflisch-luke-variance-growth/README.md#lean) · 3 packages
+- [Caflisch–Luke divergence in periodic Stokes suspensions and variance growth in the scalar conductor model](../physics/mathematical-physics/caflisch-luke-variance-growth/README.md#lean) · 3 packages
 - [Exact equilibrium relaxation threshold of the Hairer–Mattingly heat chain](../physics/mathematical-physics/hairer-mattingly-equilibrium-relaxation/README.md#lean) · 7 packages
 - [Mori–Zwanzig reduction: exact observed-history dynamics and memory cutoffs](../physics/mathematical-physics/mori-zwanzig-observed-history/README.md#lean) · 28 packages
 - [Exact Poincaré exponent for 2D Wilson U(1) gauge theory](../physics/mathematical-physics/wilson-u1-exact-arrhenius-exponent/README.md#lean) · 2 packages

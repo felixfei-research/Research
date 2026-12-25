@@ -4,9 +4,9 @@
 
 Felix Dongting Fei
 
-Among smooth connected bounded domains of a fixed volume, the ball uniquely maximizes the first positive natural free-plate eigenvalue for positive tension and every Poisson ratio in the open admissible interval. On the ball the entire first positive eigenspace is the degree-one angular sector.
+Among smooth bounded connected domains of fixed volume in dimension $d\ge 2$, the ball uniquely maximizes the first positive free-plate eigenvalue for every positive tension and every Poisson ratio $-1/(d-1)\lt\sigma\lt 1$.
 
-The result addresses [Chasman's conjecture and angular-mode question](https://doi.org/10.1080/00036811.2015.1068299). It does not include zero tension, endpoint Poisson parameters, or quantitative stability.
+[Chasman’s 2014 preprint](https://arxiv.org/abs/1412.4152) treated nonzero Poisson ratios under an angular-mode assumption and additional parameter restrictions. We prove that the entire first positive eigenspace on the ball consists of degree-one angular modes with a common radial profile. This resolves [Chasman's conjecture and angular-mode question](https://doi.org/10.1080/00036811.2015.1068299).
 
 [**Paper**](chasman-free-plate-isoperimetric.pdf) · [alphaXiv v2](https://www.alphaxiv.org/abs/2612.free-plate-isoperimetric-poisson-ratiov2.pdf) · [LaTeX](chasman-free-plate-isoperimetric.tex) · [BibTeX citation](citation.bib)
 

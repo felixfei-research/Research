@@ -6,9 +6,11 @@ Felix Dongting Fei · December 17, 2026
 
 [**Paper**](proof.pdf) · [LaTeX](proof.tex) · [Proof](proof.md) · [BibTeX](citation.bib)
 
-The one-dimensional long-range Gaussian Ising model on the Nishimori line has low-temperature order for every $1<\alpha<2$. For almost every disorder realization, there are also two spin-flip-related Gibbs states with opposite spatial magnetization signs, using exterior fields summed in distance order where they converge.
+The one-dimensional long-range Gaussian Ising model on the Nishimori line has low-temperature order throughout $1\lt\alpha\lt2$. This extends the range $1\lt\alpha\lt3/2$ proved by [Okuyama–Ohzeki](https://arxiv.org/html/2604.07130v2) to include $3/2\le\alpha\lt2$.
 
-The new low-temperature order range is 3/2 ≤ α < 2 beyond [Okuyama–Ohzeki](https://arxiv.org/html/2604.07130v2), plus the specified quenched coexistence. [Read, Appendix A](https://arxiv.org/pdf/2108.11849) is a prior long-range conditional-energy framework. No claim at α=2, absolute convergence of exterior fields, or pure-state classification.
+For almost every disorder realization, two spin-flip-related Gibbs states coexist with opposite signs of the spatial magnetization. The construction sums exterior fields in order of distance where they converge.
+
+[Read, Appendix A](https://arxiv.org/pdf/2108.11849) gives the earlier conditional-energy framework for long-range interactions. The endpoint $\alpha=2$ lies outside the theorem.
 
 <!-- proof packages -->
 

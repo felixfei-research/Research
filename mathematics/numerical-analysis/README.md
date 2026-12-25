@@ -4,7 +4,7 @@
 
 ## [Energy stability of explicit Runge–Kutta methods](explicit-runge-kutta-energy-stability/README.md)
 
-[Ranocha and Ketcheson, §6](https://arxiv.org/html/1909.13215#S6) raised the problem of fourth and higher orders for nonlinear semibounded systems. The quantifiers in the step-size restriction determine the attainable order.
+[Ranocha and Ketcheson, §6](https://arxiv.org/html/1909.13215#S6) asked in 2020 whether explicit methods of order four or higher can dissipate energy for nonlinear semibounded systems. The attainable order depends on whether the step threshold may vary with the initial state.
 
 **Pointwise stability.** Explicit methods of arbitrarily high order satisfy the energy inequality for each fixed autonomous semibounded locally Lipschitz field and initial state, with a step threshold depending on both.
 

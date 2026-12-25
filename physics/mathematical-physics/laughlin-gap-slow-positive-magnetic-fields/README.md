@@ -6,7 +6,9 @@ Felix Dongting Fei
 
 [**Paper**](manuscript.pdf) · [LaTeX](manuscript.tex) · [BibTeX](citation.bib)
 
-For a fixed smooth, strictly positive magnetic profile varied on a sufficiently slow scale, the Laughlin contact parent retains a uniform excitation gap on the finite covers, for all twists and sectors specified in the manuscript. The proof concerns the contact parent, not the Coulomb or material excitation gap. The comparison with Liu–Zhu distinguishes the regimes and makes no priority claim for a first varying-field gap.
+A fixed smooth positive magnetic profile varying on a sufficiently slow scale preserves the neutral excitation gap of the Laughlin contact parent, uniformly over the finite covers and all twists and sectors in the theorem.
+
+[Liu and Zhu](https://arxiv.org/abs/2611.17871v1) established a gap criterion for inhomogeneous bands. Here the projected normalization becomes ill-conditioned for every nonconstant profile in the slow-modulation limit. Transporting Gao’s finite matrix certificate gives a gap estimate in that regime.
 
 ## Citation
 

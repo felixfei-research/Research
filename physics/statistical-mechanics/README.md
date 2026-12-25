@@ -29,7 +29,7 @@ $$
 \le C_B(1+d(x,y))^{-\delta_B}.
 $$
 
-The estimate strengthens the logarithmic bound of Messager, Miracle-Solé and Ruiz. It excludes the [proposed asymptotic](https://arxiv.org/abs/2609.39267v2) $C(r)\sim c(\log r)^{-\eta}$ with $c,\eta>0$ in free or periodic thermodynamic limits. The optimal exponent remains undetermined.
+The estimate strengthens the logarithmic bound proved by [Messager, Miracle-Solé and Ruiz in 1984](https://www.numdam.org/article/AIHPA_1984__40_1_85_0.pdf). It excludes the [proposed asymptotic](https://arxiv.org/abs/2609.39267v2) $C(r)\sim c(\log r)^{-\eta}$ with $c,\eta>0$ in free or periodic thermodynamic limits. The optimal exponent remains undetermined.
 
 [Paper](marginal-xy-algebraic-decay/proof.pdf) · [Finite-volume Gibbs bound in Lean](marginal-xy-algebraic-decay/lean-gibbs-decay/README.md)
 
@@ -37,13 +37,13 @@ The estimate strengthens the logarithmic bound of Messager, Miracle-Solé and Ru
 
 **[Reptation and the Rubinstein–Duke renewal time](rubinstein-duke-zero-field-renewal-gap/README.md).** The cubic dependence on chain length was predicted by reptation theory and studied [numerically](https://arxiv.org/abs/cond-mat/0201583). For the full signed generator at zero field, the exact limit is $\tau(N)/N^3\to 2d/\pi^2$ in the time convention of the paper.
 
-**[Relative entropy in a freely cooling granular gas](granular-hcs-relative-entropy/README.md).** For the homogeneous inelastic hard-sphere Boltzmann equation, entropy relative to the cooling profile can increase at every restitution coefficient strictly between zero and one.
+**[Relative entropy in a freely cooling granular gas](granular-hcs-relative-entropy/README.md).** For every restitution coefficient $0\lt e\lt 1$, the three-dimensional homogeneous hard-sphere Boltzmann equation admits data with increasing relative entropy to the cooling profile. This refutes the [2015 monotonicity conjecture](https://arxiv.org/abs/1508.06838v1) for free cooling.
 
-**[Divergence of exact Gibbs fits](exact-gibbs-fit-divergence/README.md).** A counterexample to van Enter, Fernández and Sokal’s Conjecture 5.1(i) uses a chosen nested family of finite-range spaces. The conventional full-range cutoff is a separate case.
+**[Divergence of exact Gibbs fits](exact-gibbs-fit-divergence/README.md).** The fitting error can grow at any prescribed rate for a nested family of finite-range spaces with dense union. This refutes [Conjecture 5.1(i) of van Enter, Fernández and Sokal (1993)](https://arxiv.org/pdf/hep-lat/9210032v1#page=157) in its general form.
 
 ## Order and correlations
 
-The [repulsive nearest-neighbour Bose–Hubbard chain](bose-hubbard-chain-all-temperatures/README.md) exhibits exponential clustering at every positive temperature. For one-dimensional Gaussian Ising interactions with decay exponent $1<\alpha<2$, [quenched coexistence on the Nishimori line](long-range-gaussian-nishimori-coexistence/README.md) holds at low temperature.
+The [repulsive nearest-neighbour Bose–Hubbard chain](bose-hubbard-chain-all-temperatures/README.md) exhibits exponential clustering at every positive temperature, extending the high-temperature theory to the full repulsive chain. For one-dimensional Gaussian Ising interactions with decay exponent $1<\alpha<2$, [quenched coexistence on the Nishimori line](long-range-gaussian-nishimori-coexistence/README.md) holds at low temperature.
 
 ---
 

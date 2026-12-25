@@ -4,7 +4,9 @@
 
 Felix Dongting Fei · December 17, 2026 · revised December 24, 2026
 
-The unscaled infinite gasket converges at distinct positive observation times to uniform samples within the cells of a continuous-time chain. Its through-vertex rate to each other cell is 2/m_v, where m_v is the vertex's incident-cell count; no projected cell-label path convergence is asserted. A separate compact-cell analysis gives exact clock equivalents, improving the [earlier two-sided orders](https://www.kurims.kyoto-u.ac.jp/~kumagai/dw.pdf).
+Croydon, Hambly and Kumagai predicted a distinct limit for Brownian motion on infinite high-level Sierpiński gaskets **without rescaling time**. At distinct positive times the limiting observations are conditionally independent uniform samples within cells selected by a continuous-time Markov chain. The jump rate through a shared vertex $v$ to each other incident cell is $2/m_v$, where $m_v$ counts incident cells.
+
+This is a finite-dimensional limit. A separate compact-cell analysis gives exact clock equivalents, sharpening the [earlier two-sided orders](https://www.kurims.kyoto-u.ac.jp/~kumagai/dw.pdf).
 
 [Original questions](https://doi.org/10.1214/26-EJP1514) · [**Paper**](proof.pdf) · [LaTeX](proof.tex) · [Proof guide](proof.md) · [BibTeX](citation.bib)
 

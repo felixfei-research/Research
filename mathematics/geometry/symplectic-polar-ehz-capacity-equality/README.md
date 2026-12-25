@@ -2,7 +2,9 @@
 
 # Equality in the symplectic-polar Ekeland–Hofer–Zehnder capacity product
 
-Among origin-symmetric convex bodies, equality in the Berezovik–Karasev capacity-product bound holds exactly for positive dilations of linear symplectic images of the Euclidean unit ball, with no boundary regularity assumption.
+Equality in the Berezovik–Karasev capacity-product bound characterizes positive dilations of linear symplectic images of the Euclidean unit ball among origin-symmetric convex bodies. The classification requires no boundary regularity.
+
+For symplectically self-polar bodies, equality forces the dilation factor to be one. This answers [Berezovik’s 2025 uniqueness question, Remark 4.8](https://doi.org/10.1007/s40316-025-00251-0) for maximizers of Ekeland–Hofer–Zehnder capacity.
 
 [**Paper**](symplectic-polar-ehz-capacity-equality.pdf) · [alphaXiv v2](https://www.alphaxiv.org/abs/2612.symplectic-polar-capacity-equalityv2.pdf) · [LaTeX](symplectic-polar-ehz-capacity-equality.tex) · [Citation](citation.bib)
 

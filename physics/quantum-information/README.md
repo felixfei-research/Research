@@ -4,7 +4,7 @@
 
 ## [Equality of projective and POVM steering thresholds](isotropic-steering/README.md)
 
-For isotropic states in all sufficiently large finite dimensions, projective measurements and arbitrary positive operator-valued measures have the same steering threshold. The equality extends to standard Borel outcome spaces.
+[Kotowski and Oszmaniec](https://arxiv.org/pdf/2501.09339#page=8) obtained the logarithmic order of the steering threshold for isotropic states and asked whether the constant loss could be removed. In every sufficiently large finite dimension, arbitrary positive operator-valued measurements have exactly the projective threshold.
 
 In the white-noise parametrization, the critical visibility is
 
@@ -12,7 +12,7 @@ $$
 \eta_c=\frac{H_d-1}{d-1},\qquad H_d=\sum_{k=1}^d\frac1k.
 $$
 
-Equality holds separately in each sufficiently large dimension. The proof gives no effective dimension cutoff.
+The equality extends to standard Borel outcome spaces. The proof gives no effective dimension cutoff.
 
 The [steering theorem](isotropic-steering/isotropic-steering.pdf) uses a relative comparison for [volume-sampled Gaussian maxima](isotropic-steering/gaussian-maxima.pdf).
 
