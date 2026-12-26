@@ -15,7 +15,7 @@ For the pure focusing cubic, the imaginary part of the Stokes constant is at lea
 ## Lean
 
 <details>
-<summary>14 proof packages</summary>
+<summary>15 proof packages</summary>
 
 - [All-index Stokes sign for the pure cubic](lean/README.md)
 - [Absolutely convergent Stokes-series formula for Klein–Gordon Borel sums](lean-absolute-stokes-borel-formula/README.md)
@@ -30,6 +30,7 @@ For the pure focusing cubic, the imaginary part of the Stokes constant is at lea
 - [Global continuous real-ray continuation of the actual Klein–Gordon Borel germ](lean-global-real-ray-continuation/README.md)
 - [Holomorphic Wiener-space Borel germ and coefficient-source equation for Klein–Gordon](lean-holomorphic-wiener-germ/README.md)
 - [Physical inner-solution matching and Stokes series for Klein–Gordon](lean-physical-inner-stokes-matching/README.md)
+- [Actual pure-cubic Stokes coefficient and nonvanishing](lean-pure-cubic-actual-stokes-sign/README.md)
 - [First-pole slit remainder, sector growth and actual Laplace contour for Klein–Gordon](lean-slit-residue-sector-laplace/README.md)
 
 </details>
