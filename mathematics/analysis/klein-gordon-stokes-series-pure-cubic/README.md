@@ -15,7 +15,7 @@ For the pure focusing cubic, the imaginary part of the Stokes constant is at lea
 ## Lean
 
 <details>
-<summary>10 proof packages</summary>
+<summary>11 proof packages</summary>
 
 - [All-index Stokes sign for the pure cubic](lean/README.md)
 - [Holomorphic complex-domain continuation of the actual Klein–Gordon Borel germ](lean-complex-domain-continuation/README.md)
@@ -27,6 +27,7 @@ For the pure focusing cubic, the imaginary part of the Stokes constant is at lea
 - [Full nonlinear Borel integral germ and local nonreal-ray Wiener Volterra step for Klein–Gordon](lean-full-nonlinear-integral-germ/README.md)
 - [Global continuous real-ray continuation of the actual Klein–Gordon Borel germ](lean-global-real-ray-continuation/README.md)
 - [Holomorphic Wiener-space Borel germ and coefficient-source equation for Klein–Gordon](lean-holomorphic-wiener-germ/README.md)
+- [First-pole slit remainder, sector growth and actual Laplace contour for Klein–Gordon](lean-slit-residue-sector-laplace/README.md)
 
 </details>
 
