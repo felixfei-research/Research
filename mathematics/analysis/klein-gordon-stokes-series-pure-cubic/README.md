@@ -14,6 +14,7 @@ For the pure focusing cubic, the imaginary part of the Stokes constant is at lea
 
 ## Lean
 
-[All-index Stokes sign for the pure cubic](lean/README.md)
+- [All-index Stokes sign for the pure cubic](lean/README.md)
+- [Exact formal nonlinear Borel recurrence and first-resonance algebra for Klein–Gordon](lean-formal-borel-recurrence/README.md)
 
 <!-- /proof packages -->
