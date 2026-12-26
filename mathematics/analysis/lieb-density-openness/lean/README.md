@@ -1,14 +1,27 @@
-# Finite-spin sewing and exact density repair
+# Continuous density lifting and homotopy for finite-spin states
 
-This [paper](../lieb-density-openness.pdf) supplement verifies the
-repair construction in the original spin register. It proves the mass
-split, absence of interference, simultaneous spin-position exchange,
-and exact almost-everywhere density repair for a filler satisfying the
-stated support, density, and integrability hypotheses.
+This supplement covers Theorem 1 and Corollary 2 of the [paper](../lieb-density-openness.pdf) on the actual Dirichlet Sobolev state and density classes. The main declarations are [`actual_complex_manuscript_main`](LiebActualComplexManuscriptTheorem.lean) and `actual_manuscript_homotopy_lift`. For the fermionic branch, N ≥ 2, finite positive spatial dimension and finite spin multiplicity, a nonempty open domain, and a fixed nonzero complete complex Hilbert fibre, the square-root-density map has a jointly continuous lift, exact right-inverse and diagonal identities, and is open. The global section, contractible fibres, and the homotopy lifting property for arbitrary topological parameter spaces are included. The symmetric branch has the paper's additional condition d(N−1) > 2.
 
-It does not construct the Sobolev filler or prove joint continuity,
-openness, or the fibration statement. The main declaration is
-`LiebFiniteSpinSewing.exact_repair_density_ae`.
+The [literal density correspondence](LiebRecoveredPhysicalManuscriptBinding.lean) identifies the actual map almost everywhere with the square root of N times the spin-summed marginal over the original configuration domain. Dirichlet H¹₀ is the zero-extended smooth test closure; on the whole space, the ordinary distributional H¹ graph and strong completion are equivalent. The finite-spin Hilbert fibre is represented by the finite `PiLp 2` spin-string norm and permutation action, not a separately proved tensor-product isomorphism. The scope is the stated density lifting theorem and corollary, not constrained-search energy continuity or low-relative-dimension bosons.
+
+## Dependency-closed replay
+
+The full source closure comprises 380 proof modules and six audit roots. A fresh native clean replay of the 379 original modules and audit roots, followed by compilation of the additional physical density binding module, completed successfully on 26 December 2026. Its 1,272 distinct named declarations (1,450 printed audit occurrences) used only standard Lean axioms. The original 385 sources were already present; only the binding source is added here. An independent mathematical and native-evidence review checked the exact source, results, and manuscript correspondence; no second independent compiler run is claimed.
+
+The [manifest](MANIFEST-FULL-PROOF.json) pins each source, its dependency order, named axiom reports, Lean 4.24.0 and Mathlib commit `f897ebcf72cd16f89ab4577d0c826cd14afaafc7`. The proof uses no external mathematical theorem premise beyond the stated domain and Hilbert-space hypotheses. See [dependency notices](DEPENDENCY-NOTICES.md).
+
+From this directory, use the existing pinned Lake project. With its locked dependencies and their standard build cache already installed:
+
+```sh
+python3 replay_full_proof.py --check
+lake env python3 replay_full_proof.py
+```
+
+A fresh checkout may prepare the pinned dependency cache with `lake exe cache get` before replay. The script verifies the actual lockfile revisions, source hashes and Lean version, then compiles the dependency closure into a fresh temporary directory, excluding old project objects, and compares the printed axiom sets. It does not install dependencies, modify the cache, or commit generated objects.
+
+## Earlier supplements
+
+The historical scope notes below record the partial proofs as each increment was added. The initial finite-spin sewing module verifies the exact repair under support, density and integrability inputs. The dependency-closed proof above establishes the stronger manuscript conclusion; earlier scope caveats describe those individual increments, not the new full chain.
 
 ## Replay
 

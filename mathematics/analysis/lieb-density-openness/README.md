@@ -16,8 +16,8 @@ Companion paper on [continuity of the ground-state functionals](../../../physics
 
 ## Lean
 
-The proof repairs the density given a filler with the required properties. Construction of the Sobolev filler and joint continuity remain in the paper.
+Theorem 1 and Corollary 2: actual jointly continuous lifts, openness, global section, fibre contraction and homotopy lifting; Dirichlet Sobolev and literal density correspondence. The symmetric case has d(N−1)>2.
 
-[Finite-spin sewing and exact density repair](lean/README.md)
+[Continuous density lifting and homotopy for finite-spin states](lean/README.md)
 
 <!-- /proof packages -->

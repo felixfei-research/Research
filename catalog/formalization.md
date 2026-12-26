@@ -20,7 +20,7 @@ At the critical dimension $Hd=N$, the [main declaration](../mathematics/probabil
 
 **Statement correspondence.** The [Coulomb counterexample](../chemistry/hartree-fock-kinetic-energy/lean/README.md) separates the [definitions](../chemistry/hartree-fock-kinetic-energy/lean/StatementAudit.lean) from the [existence theorem](../chemistry/hartree-fock-kinetic-energy/lean/Research/HFFullCounterexample.lean). The [quantum Pascal proof](../mathematics/quantum-pascal-conjecture/lean/README.md) includes the correspondence with the original character order.
 
-**External inputs.** The [symplectic rigidity proof](../mathematics/geometry/symplectic-polar-ehz-capacity-equality/lean-planar-santalo-reduction/README.md) takes six facts about capacity as inputs. The [Fröhlich calculation](../physics/mathematical-physics/fermionic-frohlich-critical-neutral-stability/lean/README.md) checks cancellation in one identity. The energy estimates needed for stability are in the paper.
+**External inputs.** The [symplectic rigidity proof](../mathematics/geometry/symplectic-polar-ehz-capacity-equality/lean-planar-santalo-reduction/README.md) takes six facts about capacity as inputs. The [neutral Fröhlich stability proof](../physics/mathematical-physics/fermionic-frohlich-critical-neutral-stability/lean-physical-neutral-stability/README.md) establishes the physical momentum-form lower bound given the standard nonsharp ordinary mixed-spin kinetic Lieb–Thirring inequality. The thermodynamic limit and separate UV-resolvent construction are not covered. The [uniform London law](../physics/mathematical-physics/uniform-exact-london-law/lean-physical-london-law/README.md) covers both sides of the variational bound on the weak H¹ domain, not the separate operator-resolvent identification.
 
 ## Proofs by subject
 
@@ -106,7 +106,7 @@ For projects with several packages, the title identifies the paper. Each package
 <details>
 <summary><a name="mathematics--analysis--lieb-density-openness"></a><a name="mathematics--analysis--chasman-free-plate-isoperimetric"></a><a name="mathematics--analysis--minkowski-measurable-jordan-drum-no-second-weyl-coefficient"></a><a name="mathematics--analysis--truncated-laplacian-circumradius-dirichlet"></a><a name="mathematics--analysis--iwaniec-martin-all-form-sharp-norm"></a><a name="mathematics--analysis--klein-gordon-stokes-series-pure-cubic"></a><a name="mathematics--analysis--schrodinger-strichartz-gaussian-all-five-thresholds"></a><a name="mathematics--analysis--oseen-frank-radial-hedgehog"></a><a name="mathematics--analysis--conical-thin-sheets-position-only"></a><a name="mathematics--partial-differential-equations--planar-sloshing-nodal-count"></a><a name="mathematics--partial-differential-equations--periodic-benjamin-ono-zero-dispersion-real-l2"></a><a name="mathematics--partial-differential-equations--critical-regularity-bgk-waves"></a><a name="mathematics--partial-differential-equations--born-infeld-bounded-background"></a>Proofs by project (13)</summary>
 
-- [Finite-spin sewing and density repair under support and integrability hypotheses](../mathematics/analysis/lieb-density-openness/README.md#lean)
+- [Continuous density lifting and homotopy for finite-spin states](../mathematics/analysis/lieb-density-openness/README.md#lean)
 - [Radial density comparison for the free plate](../mathematics/analysis/chasman-free-plate-isoperimetric/README.md#lean)
 - [A Minkowski-measurable Jordan drum with no second Weyl coefficient](../mathematics/analysis/minkowski-measurable-jordan-drum-no-second-weyl-coefficient/README.md#lean) · 4 packages
 - [Exact principal eigenvalue of the largest-Hessian operator on convex domains](../mathematics/analysis/truncated-laplacian-circumradius-dirichlet/README.md#lean) · 11 packages
@@ -192,7 +192,7 @@ For projects with several packages, the title identifies the paper. Each package
 <details>
 <summary><a name="physics--mathematical-physics--fermionic-frohlich-critical-neutral-stability"></a><a name="physics--mathematical-physics--froehlich-polaron-minimal-mass-shell-edge"></a><a name="physics--mathematical-physics--renormalized-bose-polaron-momentum-bounds"></a>Polarons (3)</summary>
 
-- [Cancellation of the Coulomb pair term at neutral Fröhlich coupling](../physics/mathematical-physics/fermionic-frohlich-critical-neutral-stability/README.md#lean)
+- [Neutral Fröhlich stability on the physical momentum form domain (conditional on ordinary nonsharp kinetic Lieb–Thirring)](../physics/mathematical-physics/fermionic-frohlich-critical-neutral-stability/README.md#lean) · 2 packages
 - [Tangency and absence of a ground state at the Fröhlich mass-shell edge](../physics/mathematical-physics/froehlich-polaron-minimal-mass-shell-edge/README.md#lean) · 2 packages
 - [Acoustic and momentum estimates for the Bose polaron](../physics/mathematical-physics/renormalized-bose-polaron-momentum-bounds/README.md#lean)
 
@@ -223,7 +223,7 @@ For projects with several packages, the title identifies the paper. Each package
 <details>
 <summary><a name="physics--mathematical-physics--uniform-exact-london-law"></a><a name="physics--mathematical-physics--uniform-electronic-axilrod-teller"></a><a name="physics--mathematical-physics--pointwise-strong-scott-coulomb-core"></a><a name="physics--mathematical-physics--macroscopic-screening-unconfined-jellium"></a><a name="physics--mathematical-physics--sharp-overhauser-hartree-fock-threshold"></a><a name="physics--mathematical-physics--spinless-fermionic-density-lifting"></a><a name="physics--mathematical-physics--coulomb-zero-point-nodal-remainder-counterexample"></a><a name="physics--mathematical-physics--coulomb-radial-support-gap-correction"></a><a name="physics--mathematical-physics--non-monge-coulomb-quantitative-remainder"></a><a name="physics--mathematical-physics--nuclear-contact-instability-coulomb-dispersion"></a><a name="physics--mathematical-physics--two-electron-critical-charge-bound-branch"></a><a name="physics--mathematical-physics--coulomb-conditional-sign-lithium-fixed-node"></a><a name="physics--mathematical-physics--weak-coupling-spin-separated-fermion-signs"></a>Coulomb systems (13)</summary>
 
-- [Proof of the London dispersion law uniformly over finite hydrogen arrays](../physics/mathematical-physics/uniform-exact-london-law/README.md#lean) · 2 packages
+- [Uniform two-sided London law on the physical weak H¹ domain](../physics/mathematical-physics/uniform-exact-london-law/README.md#lean) · 3 packages
 - [The Axilrod–Teller–Muto triangle factor](../physics/mathematical-physics/uniform-electronic-axilrod-teller/README.md#lean)
 - [Local Coulomb regularity and radial Fourier estimates](../physics/mathematical-physics/pointwise-strong-scott-coulomb-core/README.md#lean)
 - [Macroscopic conductor energy and weak jellium response](../physics/mathematical-physics/macroscopic-screening-unconfined-jellium/README.md#lean)

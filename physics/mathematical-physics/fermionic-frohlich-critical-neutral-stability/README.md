@@ -24,8 +24,9 @@ The [one-polaron problem](../froehlich-polaron-minimal-mass-shell-edge/README.md
 
 ## Lean
 
-Section 4 only. The Riesz identity and decomposition are inputs. The commutator bounds, exclusion estimate and stability theorem remain in the paper.
+The first inequality in Theorem 1 on the actual closed physical weak H¹ plus Fock number domain, conditional on the standard nonsharp ordinary mixed-spin kinetic Lieb–Thirring bound. Thermodynamic limit and separate UV-resolvent construction remain outside the formalization.
 
-[Exact neutral-coupling cancellation for Fröhlich polarons](lean/README.md)
+- [Exact neutral-coupling cancellation for Fröhlich polarons](lean/README.md)
+- [Neutral Fröhlich stability on the physical momentum form domain](lean-physical-neutral-stability/README.md)
 
 <!-- /proof packages -->
