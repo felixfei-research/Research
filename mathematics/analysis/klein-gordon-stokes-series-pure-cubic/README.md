@@ -15,9 +15,10 @@ For the pure focusing cubic, the imaginary part of the Stokes constant is at lea
 ## Lean
 
 <details>
-<summary>6 proof packages</summary>
+<summary>7 proof packages</summary>
 
 - [All-index Stokes sign for the pure cubic](lean/README.md)
+- [Holomorphic complex-domain continuation of the actual Klein–Gordon Borel germ](lean-complex-domain-continuation/README.md)
 - [Exact nonlinear Borel ray-tail split and known-history Volterra forcing for Klein–Gordon](lean-exact-nonlinear-ray-tail/README.md)
 - [Exact formal nonlinear Borel recurrence and first-resonance algebra for Klein–Gordon](lean-formal-borel-recurrence/README.md)
 - [Full nonlinear Borel integral germ and local nonreal-ray Wiener Volterra step for Klein–Gordon](lean-full-nonlinear-integral-germ/README.md)
