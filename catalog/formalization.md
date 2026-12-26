@@ -133,7 +133,7 @@ For projects with several packages, the title identifies the paper. Each package
 - [Berezovik’s rigidity question and equality in the symplectic capacity product](../mathematics/geometry/symplectic-polar-ehz-capacity-equality/README.md#lean) · 2 packages
 - [Horizontal comparison and fiber bounds for the capillary Santaló inequality](../mathematics/geometry/capillary-santalo-all-acute/README.md#lean)
 - [Two thresholds for fractional Sobolev distance on the Virasoro–Bott circle group](../mathematics/geometry/virasoro-bott-fractional-distance-two-thresholds/README.md#lean) · 6 packages
-- [Monodromy and the period obstruction for quantum layers](../mathematics/geometry/lu-rowlett-quantum-layer-conjecture/README.md#lean)
+- [Actual harmonic-conformal annular obstruction for quantum layers](../mathematics/geometry/lu-rowlett-quantum-layer-conjecture/README.md#lean) · 2 packages
 - [Regular nonorientable covers of compact hyperbolic 2-orbifolds](../mathematics/geometry/regular-nonorientable-orbifold-covers/README.md#lean) · 7 packages
 
 </details>
@@ -166,7 +166,7 @@ For projects with several packages, the title identifies the paper. Each package
 - [Parisi endpoint orders and the cavity law under analytic and probabilistic hypotheses](../physics/statistical-mechanics/sk-pankov-sharp-zero-temp-endpoint-order-linear-pseudogap/README.md#lean)
 - [Shape-dependent thermodynamic limit for mobile hard-core dipoles in an applied field](../physics/statistical-mechanics/mobile-dipole-thermodynamics/README.md#lean) · 3 packages
 - [Algebraic correlation bound for the normalized planar XY Gibbs law](../physics/statistical-mechanics/marginal-xy-algebraic-decay/README.md#lean) · 2 packages
-- [Finite signed-generator intertwining for the Rubinstein–Duke model](../physics/statistical-mechanics/rubinstein-duke-zero-field-renewal-gap/README.md#lean)
+- [Exact finite signed spectrum and one-mark reduction for Rubinstein–Duke](../physics/statistical-mechanics/rubinstein-duke-zero-field-renewal-gap/README.md#lean) · 2 packages
 - [Failure of relative-entropy monotonicity for inelastic hard spheres at every restitution coefficient in (0, 1)](../physics/statistical-mechanics/granular-hcs-relative-entropy/README.md#lean) · 6 packages
 - [Counterexample to van Enter–Fernández–Sokal Conjecture 5.1(i) on Gibbs fits](../physics/statistical-mechanics/exact-gibbs-fit-divergence/README.md#lean) · 7 packages
 - [Exponential clustering and analytic pressure in the repulsive 1D Bose–Hubbard chain](../physics/statistical-mechanics/bose-hubbard-chain-all-temperatures/README.md#lean) · 5 packages

@@ -14,6 +14,7 @@ For complete asymptotically flat embedded surfaces with integrable absolute Gaus
 
 ## Lean
 
-[Monodromy and period obstruction](lean/README.md)
+- [Monodromy and period obstruction](lean/README.md)
+- [Actual harmonic-conformal annular obstruction for quantum layers](lean-harmonic-annulus/README.md)
 
 <!-- /proof packages -->
