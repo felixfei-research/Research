@@ -37,6 +37,6 @@ The [original public manuscript](https://github.com/felixfei-research/Research/b
 
 The formalization covers uniform spectral dilation for the normalized Lamperti products. Identification of the spectra and the Gaussian persistence comparison remain analytic inputs.
 
-[Complementary Lamperti spectral dilation](lean/README.md)
+[Normalized Lamperti spectral product tails and strict rate comparison](lean/README.md)
 
 <!-- /proof packages -->

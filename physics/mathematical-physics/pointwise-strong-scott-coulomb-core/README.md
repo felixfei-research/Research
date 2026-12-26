@@ -14,6 +14,6 @@ For large neutral Coulomb systems with a fixed number of separated clamped nucle
 
 ## Lean
 
-[Local Coulomb regularity and radial Fourier estimates](lean/README.md)
+[Local mass to relative pointwise Strong Scott estimates and positivity](lean/README.md)
 
 <!-- /proof packages -->

@@ -35,7 +35,7 @@ For projects with several packages, the title identifies the paper. Each package
 <details>
 <summary><a name="mathematics--probability--integrated-fbm-strict-persistence"></a><a name="mathematics--probability--integrated-random-walk-finite-variance"></a><a name="mathematics--probability--profeta-simon-discrete-stable-persistence-and-meander"></a><a name="mathematics--probability--xu-schwarz-vicious-accelerating-walkers"></a>Persistence (4)</summary>
 
-- [Complementary Lamperti spectral dilation for the Molchan–Khokhlov comparison](../mathematics/probability/integrated-fbm-strict-persistence/README.md#lean)
+- [Normalized Lamperti spectral product tails and strict rate comparison](../mathematics/probability/integrated-fbm-strict-persistence/README.md#lean)
 - [Exact n⁻¹⁄⁴ persistence of integrated random walks under finite variance](../mathematics/probability/integrated-random-walk-finite-variance/README.md#lean) · 3 packages
 - [Positive Hermite steering for integrated random walks](../mathematics/probability/profeta-simon-discrete-stable-persistence-and-meander/README.md#lean)
 - [Proof of the Xu–Schwarz persistence bound for vicious accelerating walkers](../mathematics/probability/xu-schwarz-vicious-accelerating-walkers/README.md#lean) · 5 packages
@@ -225,7 +225,7 @@ For projects with several packages, the title identifies the paper. Each package
 
 - [Uniform two-sided London law on the physical weak H¹ domain](../physics/mathematical-physics/uniform-exact-london-law/README.md#lean) · 3 packages
 - [The Axilrod–Teller–Muto triangle factor](../physics/mathematical-physics/uniform-electronic-axilrod-teller/README.md#lean)
-- [Local Coulomb regularity and radial Fourier estimates](../physics/mathematical-physics/pointwise-strong-scott-coulomb-core/README.md#lean)
+- [Local mass to relative pointwise Strong Scott estimates and positivity](../physics/mathematical-physics/pointwise-strong-scott-coulomb-core/README.md#lean)
 - [Macroscopic conductor energy and weak jellium response](../physics/mathematical-physics/macroscopic-screening-unconfined-jellium/README.md#lean)
 - [Overhauser instability: sharp high-density Hartree–Fock temperature exponent](../physics/mathematical-physics/sharp-overhauser-hartree-fock-threshold/README.md#lean) · 2 packages
 - [Continuity of the pure and mixed ground-state Levy–Lieb and Lieb functionals](../physics/mathematical-physics/spinless-fermionic-density-lifting/README.md#lean) · Companion to finite-spin lifting · 4 packages
