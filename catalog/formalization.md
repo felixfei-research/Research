@@ -166,7 +166,7 @@ For projects with several packages, the title identifies the paper. Each package
 - [Parisi endpoint orders and the cavity law under analytic and probabilistic hypotheses](../physics/statistical-mechanics/sk-pankov-sharp-zero-temp-endpoint-order-linear-pseudogap/README.md#lean)
 - [Shape-dependent thermodynamic limit for mobile hard-core dipoles in an applied field](../physics/statistical-mechanics/mobile-dipole-thermodynamics/README.md#lean) · 3 packages
 - [Algebraic correlation bound for the normalized planar XY Gibbs law](../physics/statistical-mechanics/marginal-xy-algebraic-decay/README.md#lean) · 2 packages
-- [Attained finite gap, occupancy bound, and exact current identities for Rubinstein–Duke](../physics/statistical-mechanics/rubinstein-duke-zero-field-renewal-gap/README.md#lean) · 3 packages
+- [Actual occupation mixing, rank stopping, and cubic path concentration for Rubinstein–Duke](../physics/statistical-mechanics/rubinstein-duke-zero-field-renewal-gap/README.md#lean) · 4 packages
 - [Failure of relative-entropy monotonicity for inelastic hard spheres at every restitution coefficient in (0, 1)](../physics/statistical-mechanics/granular-hcs-relative-entropy/README.md#lean) · 6 packages
 - [Counterexample to van Enter–Fernández–Sokal Conjecture 5.1(i) on Gibbs fits](../physics/statistical-mechanics/exact-gibbs-fit-divergence/README.md#lean) · 7 packages
 - [Exponential clustering and analytic pressure in the repulsive 1D Bose–Hubbard chain](../physics/statistical-mechanics/bose-hubbard-chain-all-temperatures/README.md#lean) · 5 packages
