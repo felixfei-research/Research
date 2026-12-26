@@ -111,7 +111,7 @@ For projects with several packages, the title identifies the paper. Each package
 - [A Minkowski-measurable Jordan drum with no second Weyl coefficient](../mathematics/analysis/minkowski-measurable-jordan-drum-no-second-weyl-coefficient/README.md#lean) · 4 packages
 - [Exact principal eigenvalue of the largest-Hessian operator on convex domains](../mathematics/analysis/truncated-laplacian-circumradius-dirichlet/README.md#lean) · 11 packages
 - [Exterior gauge and contact in the Hodge reflection argument](../mathematics/analysis/iwaniec-martin-all-form-sharp-norm/README.md#lean) · Extension announced by Agazzi et al.
-- [Exact nonlinear Borel ray-tail split and known-history Volterra forcing for Klein–Gordon](../mathematics/analysis/klein-gordon-stokes-series-pure-cubic/README.md#lean) · 5 packages
+- [Global continuous real-ray continuation of the actual Klein–Gordon Borel germ](../mathematics/analysis/klein-gordon-stokes-series-pure-cubic/README.md#lean) · 6 packages
 - [Gaussian Strichartz quartics in dimensions two to four](../mathematics/analysis/schrodinger-strichartz-gaussian-all-five-thresholds/README.md#lean)
 - [The negative flat integral in the Oseen–Frank comparison](../mathematics/analysis/oseen-frank-radial-hedgehog/README.md#lean)
 - [Rim flux and the Gauss-map obstruction for conical sheets](../mathematics/analysis/conical-thin-sheets-position-only/README.md#lean) · Concurrent with Conti and Dondl
