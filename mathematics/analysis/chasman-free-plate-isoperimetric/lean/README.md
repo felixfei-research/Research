@@ -1,25 +1,72 @@
-# Radial density comparison for the free plate
+# Free-plate variational comparison and strict ball rigidity
 
-This [paper](../chasman-free-plate-isoperimetric.pdf) supplement verifies
-the strict interior and exterior ordering of the combined radial
-energy-minus-mass density under the analytic hypotheses of Sections 4–6.
-It also checks the equal-volume integration step and the conditional
-Rayleigh-quotient consequence.
+This source-only Lean supplement to the [paper](../chasman-free-plate-isoperimetric.pdf)
+verifies the same-volume free-plate Rayleigh inequality and its strict ball
+rigidity, relative to an explicit classical separated-spectral input.
+It covers every positive tension and every admissible Poisson ratio on
+bounded, nonempty regular-open domains of dimension at least two, in the
+weak-H² variational graph used in the formalization.
 
-It does not establish the physical variational hypotheses, identify
-the degree-one eigenmode, or prove the full isoperimetric theorem.
-See `ChasmanFreePlate.equal_volume_density_comparison` and
+The formal proof constructs the weak derivative graph with genuine L²
+membership; proves coercivity, ball Poincaré and positivity of its first
+Rayleigh infimum; excludes degree zero and higher-degree separated
+first minimizing witnesses; identifies the regular degree-one Bessel
+profile; derives both natural boundary moment and shear from minimization;
+and proves strict radial density comparison, the centered trial
+construction, dilation, translation, and equality only for balls.
+
+The classical spectral input
+`ChasmanFreePlate.PlateClassicalFirstSectorNoBoundary` supplies an
+actual separated first minimizing witness, the radial Neumann bound
+in the radial sector, the polar angular-gradient identity in higher
+sectors, and the unnormalized regular Bessel ODE representation if
+degree one. The existence and regularity of the classical spectral
+witness, conventional Sobolev/operator identification, and the full
+O(d) isotypic decomposition and projections remain external. The
+formalization does not assume the new degree-one conclusion or either
+natural boundary equation. It does not establish the full conventional
+eigenproblem or complete eigenspace decomposition unconditionally.
+
+Key theorem declarations:
+
+- `ChasmanFreePlate.plate_actual_normal_moment_from_regular_degree_one_minimizer`
+- `ChasmanFreePlate.plate_classical_first_sector_no_boundary_classification`
+- `ChasmanFreePlate.actual_free_plate_equal_volume_relative_classical_sector_no_boundary`
+
+The original independent radial-density result remains in
+`ChasmanDensity.lean`, with its original conditional declarations
+`ChasmanFreePlate.equal_volume_density_comparison` and
 `ChasmanFreePlate.rayleigh_output_of_density`.
 
 ## Replay
 
-Use the committed Lean 4.24.0 toolchain and Lake lockfile:
+Use Python 3, Git, the committed Lean 4.24.0 toolchain and Lake lockfile,
+and the pinned Mathlib revision
+`f897ebcf72cd16f89ab4577d0c826cd14afaafc7`.
+From this directory:
 
 ```sh
 lake exe cache get
-lake env lean -j 1 -M 1200 ChasmanDensity.lean
+python3 replay.py
 ```
 
-The six included axiom audits use only `propext`,
-`Classical.choice`, and `Quot.sound`. `SHA256SUMS` pins the
-proof source and replay inputs.
+The complete check uses `source-order.txt` (59 modules), not just the
+historical single-module Lake default target. The runner verifies all
+source and replay-input hashes, checks package revisions and the
+source fingerprints of the full dependency closure, and replays each
+project module in a new isolated directory. It uses pinned stock cache
+objects where available and builds missing objects from the exact
+pinned sources in the isolated directory; thirteen commonly missing
+stock modules are always rebuilt. The dependency cache must come from
+a trusted pinned Mathlib checkout. To avoid all cached package objects,
+use `python3 replay.py --source-only-stock`; this can take considerably
+longer. The default per-process Lean memory limit is 6144 MB and the
+build is sequential. An existing pinned checkout can be supplied via
+`--packages PATH`; this is read-only for the runner. See the options
+via `python3 replay.py --help`.
+
+`SHA256SUMS` pins source and replay inputs. The checked declarations
+are listed in `audited-declarations.tsv`, and `verification.json`
+records the native replay scope and versions. All 163 explicit
+declaration audits in the successful native replay use only the
+standard axioms `propext`, `Classical.choice` and `Quot.sound`.
