@@ -14,8 +14,14 @@ For large neutral Coulomb systems with a fixed number of separated clamped nucle
 
 ## Lean
 
+<details>
+<summary>4 proof packages</summary>
+
 - [Local mass to relative pointwise Strong Scott estimates and positivity](lean/README.md)
+- [Tagged Caccioppoli, uncut Laplacian graph and direct raw-data Strong Scott comparison](lean-direct-raw-core/README.md)
 - [Coulomb repulsion pairing, translated Hardy and force-based Strong Scott comparison](lean-hardy-force/README.md)
 - [Actual Hilbert Fourier, tagged graph and relative pointwise Strong Scott comparison](lean-tagged-fourier/README.md)
+
+</details>
 
 <!-- /proof packages -->
