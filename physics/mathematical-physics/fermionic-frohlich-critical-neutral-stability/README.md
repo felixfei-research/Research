@@ -24,9 +24,9 @@ The [one-polaron problem](../froehlich-polaron-minimal-mass-shell-edge/README.md
 
 ## Lean
 
-The actual self-adjoint neutral Hamiltonian stability inequality and compact-core spectral infimum are proved, together with separated cluster mass, number, kinetic and ordered Coulomb repulsion, exact adjacent-sector intra field and inverse-square remote field decay. Full occupation field energy sum and thermodynamic limit remain outside the formalization.
+The actual self-adjoint neutral Hamiltonian stability inequality, genuine spectral subadditivity and finite thermodynamic limit equal to the positive-count spectral energy-per-particle infimum are proved for every fixed positive spin multiplicity and coupling at U=2α. The separate U>2α extension and UV-cutoff convergence remain outside the formalization.
 
 - [Exact neutral-coupling cancellation for Fröhlich polarons](lean/README.md)
-- [Neutral Fröhlich stability and separated physical Fock cluster interaction estimates](lean-physical-neutral-stability/README.md)
+- [Neutral Fröhlich stability and finite thermodynamic limit](lean-physical-neutral-stability/README.md)
 
 <!-- /proof packages -->
