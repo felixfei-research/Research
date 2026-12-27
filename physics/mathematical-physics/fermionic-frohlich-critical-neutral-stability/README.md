@@ -24,9 +24,9 @@ The [one-polaron problem](../froehlich-polaron-minimal-mass-shell-edge/README.md
 
 ## Lean
 
-The first inequality in Theorem 1 on the actual closed physical weak H¹ plus Fock number momentum form domain, now with the ordinary nonsharp mixed-spin kinetic Lieb–Thirring inequality fully proved. Thermodynamic limit, spectral Hamiltonian identification and separate UV-resolvent construction remain outside the formalization.
+The first inequality in Theorem 1 for the actual canonical self-adjoint infinite physical Fock Hamiltonian, with exact form graph, Rayleigh-form correspondence, real-resolvent spectral lower bound and the ordinary nonsharp mixed-spin kinetic Lieb–Thirring inequality proved. Thermodynamic limit and separate UV-cutoff strong-resolvent construction remain outside the formalization.
 
 - [Exact neutral-coupling cancellation for Fröhlich polarons](lean/README.md)
-- [Neutral Fröhlich stability on the physical momentum form domain](lean-physical-neutral-stability/README.md)
+- [Neutral Fröhlich stability for the actual self-adjoint infinite Fock Hamiltonian](lean-physical-neutral-stability/README.md)
 
 <!-- /proof packages -->
