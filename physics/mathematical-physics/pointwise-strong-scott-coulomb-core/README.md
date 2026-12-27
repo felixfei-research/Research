@@ -15,7 +15,7 @@ For large neutral Coulomb systems with a fixed number of separated clamped nucle
 ## Lean
 
 <details>
-<summary>8 proof packages</summary>
+<summary>9 proof packages</summary>
 
 - [Local mass to relative pointwise Strong Scott estimates and positivity](lean/README.md)
 - [Actual smooth compact graph core and Cartesian Coulomb Hamiltonian](lean-cartesian-coulomb/README.md)
@@ -24,6 +24,7 @@ For large neutral Coulomb systems with a fixed number of separated clamped nucle
 - [Actual free kinetic, finite Coulomb operator and positive spectator graph](lean-free-kinetic-coulomb/README.md)
 - [Coulomb repulsion pairing, translated Hardy and force-based Strong Scott comparison](lean-hardy-force/README.md)
 - [Ionic escape comparison and positive fermionic Coulomb offset](lean-ionic-escape/README.md)
+- [Physical scaled tagged equation and spectator free H² fibre graph](lean-scaled-tagged-equation/README.md)
 - [Actual Hilbert Fourier, tagged graph and relative pointwise Strong Scott comparison](lean-tagged-fourier/README.md)
 
 </details>
