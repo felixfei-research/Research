@@ -1,0 +1,349 @@
+{
+  "scope": "For positive α and positive integer spin multiplicity, the actual canonical self-adjoint physical Hamiltonian is constructed also for U≥2α on the same literal complete weak electron derivative and phonon number form domain. The actual ordered positive Coulomb repulsion is obtained from finite-core identities and continuous extension, and the unshifted energy has the literal physical coefficient U/2 for the ordered Coulomb sum. Positivity gives the same stability constant independent of U; the corresponding actual real spectrum is nonempty and its infimum equals the true normalized compact-core infimum. At U=2α the superneutral construction has exactly the previously verified neutral operator graph. The earlier neutral spectral subadditivity and finite thermodynamic limit remain verified at U=2α only. Neither a nonneutral thermodynamic limit nor UV-cutoff convergence is asserted.",
+  "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+  "mathlib_commit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "previous_source_modules": 753,
+  "previous_named_audits": 1343,
+  "new_source_modules": 8,
+  "new_named_audits": 22,
+  "combined_source_modules": 761,
+  "combined_named_audits": 1365,
+  "native_replay": {
+    "date": "2026-12-27",
+    "host_architecture": "arm64-darwin",
+    "status": "PASS",
+    "previous_and_shared_exact_sources_and_objects_rehashed_before_and_after": 753,
+    "new_fresh_object_and_interface_byte_matches": 8,
+    "direct_stock_source_fingerprints": 46,
+    "new_entries": [
+      {
+        "module": "FrohlichActualClosedRepulsion",
+        "source": {
+          "bytes": 5804,
+          "sha256": "19302443a6959ff1b63811d7a96a37f7b3a87fa49694c5ab61eaa2f069ed754e"
+        },
+        "imports": [
+          "FrohlichActualThermalMain"
+        ],
+        "object": {
+          "bytes": 634656,
+          "sha256": "b4a9da5929d59142d46dd50598f2162bb3e18d74dc104c538b819d5fb3222d98"
+        },
+        "ilean": {
+          "bytes": 16101,
+          "sha256": "50bef056c2b591fc57e123e20bdc7ac7e523284c33be0133d459524b09e27595"
+        },
+        "log": {
+          "bytes": 2137,
+          "sha256": "63b2c442d07f794898139b393f37c58be1129f9b84b2d10e590350a30628430e"
+        },
+        "rc": 0,
+        "same_development_object": true,
+        "same_development_ilean": true,
+        "axioms": {
+          "NeutralFrohlichFock.actual_closed_repulsion_core": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "NeutralFrohlichFock.actual_closed_repulsion_nonneg": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "NeutralFrohlichFock.actual_closed_repulsion_unique": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      },
+      {
+        "module": "FrohlichActualRepulsionQuadratic",
+        "source": {
+          "bytes": 6664,
+          "sha256": "94e47149066fb81e90fc2f94e18b21687912a31e330d8264c23b735c25a92907"
+        },
+        "imports": [
+          "FrohlichActualClosedRepulsion"
+        ],
+        "object": {
+          "bytes": 1233008,
+          "sha256": "740e3594985d38ad7170952645cfcb427f4843b80446633343732b96413e7cc7"
+        },
+        "ilean": {
+          "bytes": 17369,
+          "sha256": "8a359aff4a8c4b373818ea6fb16bf0ce1f0a2f6c3bb7692fb7c3687c1998784a"
+        },
+        "log": {
+          "bytes": 2476,
+          "sha256": "976ff6a573fc4f5427253691818ffd4f19d04c93d6b2252eaf2d81b78deaa020"
+        },
+        "rc": 0,
+        "same_development_object": true,
+        "same_development_ilean": true,
+        "axioms": {
+          "NeutralFrohlichFock.actual_closed_repulsion_bound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "NeutralFrohlichFock.actual_closed_repulsion_Q_interpolate": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "NeutralFrohlichFock.actual_closed_repulsion_Q_phase": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      },
+      {
+        "module": "FrohlichActualSuperneutralForm",
+        "source": {
+          "bytes": 5984,
+          "sha256": "8af0b9d8a0e905ed3ee210d06010045ef85e582b093403b3c4343d8e70c235ed"
+        },
+        "imports": [
+          "FrohlichActualRepulsionQuadratic"
+        ],
+        "object": {
+          "bytes": 791856,
+          "sha256": "3786270e83c10d6248b5ea366d38ca9b9ee1b27b9bd80b7813f8a133aa531d8b"
+        },
+        "ilean": {
+          "bytes": 19329,
+          "sha256": "ed1f1952502e401014cc11e6ce324780d3f8680c61fe7222a2a0a979ae3f98db"
+        },
+        "log": {
+          "bytes": 781,
+          "sha256": "d5b6b5006eeaa88019f50ca3b6f3bc94683ef201af2e048efa0a67b6b49fe5ac"
+        },
+        "rc": 0,
+        "same_development_object": true,
+        "same_development_ilean": true,
+        "axioms": {
+          "NeutralFrohlichFock.actual_superneutral_original_Q_core": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "NeutralFrohlichFock.actual_superneutral_shifted_Q_bounds": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "NeutralFrohlichFock.actual_superneutral_original_stability": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      },
+      {
+        "module": "FrohlichActualSuperneutralHilbert",
+        "source": {
+          "bytes": 7144,
+          "sha256": "1bf9ce3f19fd4047abe720ab58e948d15f294fc77a52acc815dc4700ffbc70ae"
+        },
+        "imports": [
+          "FrohlichActualSuperneutralForm"
+        ],
+        "object": {
+          "bytes": 980296,
+          "sha256": "66c0329abb572f39211c6b196d6ce01817dfcb08238cec9d32186fb7e03bff3d"
+        },
+        "ilean": {
+          "bytes": 28498,
+          "sha256": "f12084b93ad75c5c7262a29c010874eaaf6f5e3dafe0a6f7f4b3823b574cf26d"
+        },
+        "log": {
+          "bytes": 351,
+          "sha256": "018d22fdb847ac010134716c82206fe7280b20e64271251ad6202592020d01e2"
+        },
+        "rc": 0,
+        "same_development_object": true,
+        "same_development_ilean": true,
+        "axioms": {
+          "NeutralFrohlichFock.actual_superneutral_energy_norm_sq": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "NeutralFrohlichFock.actual_superneutral_energy_encode_bound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "NeutralFrohlichFock.actualSuperneutralEnergyComplete": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      },
+      {
+        "module": "FrohlichActualSuperneutralHamiltonian",
+        "source": {
+          "bytes": 4046,
+          "sha256": "c454d1fa4a45b822e932a1300d43d2b0c1c88347110e461cce87f34105b915c4"
+        },
+        "imports": [
+          "FrohlichActualSuperneutralHilbert",
+          "FrohlichActualFreeFockDense",
+          "LondonActualSelfAdjointRealShift"
+        ],
+        "object": {
+          "bytes": 477616,
+          "sha256": "a62dd68edd5cd14fe4a6d920e80c0aec246b4e4f69085ef2ea478a785012356a"
+        },
+        "ilean": {
+          "bytes": 11629,
+          "sha256": "dad2cfd0a155426e2be9d1abc165b493c46555c6c1a905286610e6c0314b3a4e"
+        },
+        "log": {
+          "bytes": 251,
+          "sha256": "bfca90cf3c01c5e964f6cb7c9ecf55d7c942a66fbea091364080d96ffa0727f8"
+        },
+        "rc": 0,
+        "same_development_object": true,
+        "same_development_ilean": true,
+        "axioms": {
+          "NeutralFrohlichFock.actual_superneutral_Frohlich_selfadjoint": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "NeutralFrohlichFock.actual_superneutral_Frohlich_operator_graph": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      },
+      {
+        "module": "FrohlichActualSuperneutralSpectralLower",
+        "source": {
+          "bytes": 4685,
+          "sha256": "6f89be2749ca0011ff35d6796154529e546fc97b0f15873602635173aef271a8"
+        },
+        "imports": [
+          "FrohlichActualSuperneutralHamiltonian"
+        ],
+        "object": {
+          "bytes": 613016,
+          "sha256": "e85a103eeb2bb11efd6c150f0108cbccb37d4df336e4c55e35cbbb9b027e0bd1"
+        },
+        "ilean": {
+          "bytes": 13040,
+          "sha256": "e6c0f22d9bae0fedad656ec4508047a2a6a26a6cd59791da57550eca1dfd107a"
+        },
+        "log": {
+          "bytes": 650,
+          "sha256": "bb12b83fa61bcb37c55a09ebd7eca09083a2be0f87d7f8522e0aa666f163246f"
+        },
+        "rc": 0,
+        "same_development_object": true,
+        "same_development_ilean": true,
+        "axioms": {
+          "NeutralFrohlichFock.actual_superneutral_graph_rayleigh": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "NeutralFrohlichFock.actual_superneutral_operator_energy_lower": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "NeutralFrohlichFock.actual_superneutral_real_spectrum_lower": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "NeutralFrohlichFock.actual_superneutral_core_energy_identity": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      },
+      {
+        "module": "FrohlichActualSuperneutralRayleigh",
+        "source": {
+          "bytes": 8680,
+          "sha256": "fcf767481a752a5a9994af24c778f41b360d91d3e5aca262763b8d4daca9edc6"
+        },
+        "imports": [
+          "FrohlichActualSuperneutralSpectralLower"
+        ],
+        "object": {
+          "bytes": 751760,
+          "sha256": "e78825b79052de37511c9b2b76b66d980998cc1984924f22af12b7e889b0880b"
+        },
+        "ilean": {
+          "bytes": 20830,
+          "sha256": "59258d66d4d8e1ff5c28fd84824125a2dcb77795f3bbca48a71b84d1294ffaef"
+        },
+        "log": {
+          "bytes": 404,
+          "sha256": "7d8fdc2d4118db2b4c16c27ff889a235b2780280207f026355722822cc8604bb"
+        },
+        "rc": 0,
+        "same_development_object": true,
+        "same_development_ilean": true,
+        "axioms": {
+          "NeutralFrohlichFock.actual_superneutral_core_mass_nonempty": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "NeutralFrohlichFock.actual_superneutral_core_spectral_bottom": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      },
+      {
+        "module": "FrohlichActualSuperneutralConsistency",
+        "source": {
+          "bytes": 3213,
+          "sha256": "f1820c711fa0bf9f4b162f46aade8c206ac39f02379649d3aa6ad6a43478b379"
+        },
+        "imports": [
+          "FrohlichActualSuperneutralRayleigh"
+        ],
+        "object": {
+          "bytes": 510232,
+          "sha256": "cb48cf09217ed88d7234d9b77f3184fa598bf1758066c39f406ea61086d99a8a"
+        },
+        "ilean": {
+          "bytes": 8392,
+          "sha256": "f29db9572fb151c7330fd5784de60930ccd54aa4ad67ed511b84810f85f3c985"
+        },
+        "log": {
+          "bytes": 671,
+          "sha256": "404548f9c5f187cab9e3f282c7176c1e9d3b66ee937a1c3880c68b44561ae3e7"
+        },
+        "rc": 0,
+        "same_development_object": true,
+        "same_development_ilean": true,
+        "axioms": {
+          "NeutralFrohlichFock.actual_superneutral_neutral_graph_eq": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "NeutralFrohlichFock.actual_superneutral_spectral_inf_lower": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    ]
+  }
+}

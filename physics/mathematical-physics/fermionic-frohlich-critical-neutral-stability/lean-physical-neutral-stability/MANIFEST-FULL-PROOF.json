@@ -1,14 +1,14 @@
 {
-  "theorem": "Actual neutral physical Hamiltonian stability, spectral subadditivity and finite thermodynamic limit at U=2α",
+  "theorem": "Actual physical Hamiltonian stability at U≥2α and finite neutral thermodynamic limit",
   "paper_path": "../fermionic-frohlich-critical-neutral-stability.pdf",
   "paper_sha256": "4975a1a87748d99b580e502a54cdaa382a135669931d1d93b896d93860d2f6af",
   "paper_tex_sha256": "4b4ba66cd2340b9c27fd5b218c480fa084eab520dbf69577b6d7e0891012dfcf",
   "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
   "mathlib_commit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
-  "proof_modules": 753,
+  "proof_modules": 761,
   "audit_roots": 1,
-  "named_statement_count": 1343,
-  "named_axiom_occurrences": 1343,
+  "named_statement_count": 1365,
+  "named_axiom_occurrences": 1365,
   "direct_stock_imports": [
     "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
     "Mathlib.Algebra.BigOperators.Ring.Finset",
@@ -16028,6 +16028,214 @@
           "propext"
         ],
         "NeutralFrohlichFock.actual_neutral_physical_thermodynamic_theorem": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "FrohlichActualClosedRepulsion",
+      "source": "FrohlichActualClosedRepulsion.lean",
+      "bytes": 5804,
+      "sha256": "19302443a6959ff1b63811d7a96a37f7b3a87fa49694c5ab61eaa2f069ed754e",
+      "audit_only": false,
+      "project_imports": [
+        "FrohlichActualThermalMain"
+      ],
+      "axioms": {
+        "NeutralFrohlichFock.actual_closed_repulsion_core": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeutralFrohlichFock.actual_closed_repulsion_nonneg": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeutralFrohlichFock.actual_closed_repulsion_unique": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "FrohlichActualRepulsionQuadratic",
+      "source": "FrohlichActualRepulsionQuadratic.lean",
+      "bytes": 6664,
+      "sha256": "94e47149066fb81e90fc2f94e18b21687912a31e330d8264c23b735c25a92907",
+      "audit_only": false,
+      "project_imports": [
+        "FrohlichActualClosedRepulsion"
+      ],
+      "axioms": {
+        "NeutralFrohlichFock.actual_closed_repulsion_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeutralFrohlichFock.actual_closed_repulsion_Q_interpolate": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeutralFrohlichFock.actual_closed_repulsion_Q_phase": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "FrohlichActualSuperneutralForm",
+      "source": "FrohlichActualSuperneutralForm.lean",
+      "bytes": 5984,
+      "sha256": "8af0b9d8a0e905ed3ee210d06010045ef85e582b093403b3c4343d8e70c235ed",
+      "audit_only": false,
+      "project_imports": [
+        "FrohlichActualRepulsionQuadratic"
+      ],
+      "axioms": {
+        "NeutralFrohlichFock.actual_superneutral_original_Q_core": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeutralFrohlichFock.actual_superneutral_shifted_Q_bounds": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeutralFrohlichFock.actual_superneutral_original_stability": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "FrohlichActualSuperneutralHilbert",
+      "source": "FrohlichActualSuperneutralHilbert.lean",
+      "bytes": 7144,
+      "sha256": "1bf9ce3f19fd4047abe720ab58e948d15f294fc77a52acc815dc4700ffbc70ae",
+      "audit_only": false,
+      "project_imports": [
+        "FrohlichActualSuperneutralForm"
+      ],
+      "axioms": {
+        "NeutralFrohlichFock.actual_superneutral_energy_norm_sq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeutralFrohlichFock.actual_superneutral_energy_encode_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeutralFrohlichFock.actualSuperneutralEnergyComplete": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "FrohlichActualSuperneutralHamiltonian",
+      "source": "FrohlichActualSuperneutralHamiltonian.lean",
+      "bytes": 4046,
+      "sha256": "c454d1fa4a45b822e932a1300d43d2b0c1c88347110e461cce87f34105b915c4",
+      "audit_only": false,
+      "project_imports": [
+        "FrohlichActualSuperneutralHilbert",
+        "FrohlichActualFreeFockDense",
+        "LondonActualSelfAdjointRealShift"
+      ],
+      "axioms": {
+        "NeutralFrohlichFock.actual_superneutral_Frohlich_selfadjoint": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeutralFrohlichFock.actual_superneutral_Frohlich_operator_graph": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "FrohlichActualSuperneutralSpectralLower",
+      "source": "FrohlichActualSuperneutralSpectralLower.lean",
+      "bytes": 4685,
+      "sha256": "6f89be2749ca0011ff35d6796154529e546fc97b0f15873602635173aef271a8",
+      "audit_only": false,
+      "project_imports": [
+        "FrohlichActualSuperneutralHamiltonian"
+      ],
+      "axioms": {
+        "NeutralFrohlichFock.actual_superneutral_graph_rayleigh": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeutralFrohlichFock.actual_superneutral_operator_energy_lower": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeutralFrohlichFock.actual_superneutral_real_spectrum_lower": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeutralFrohlichFock.actual_superneutral_core_energy_identity": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "FrohlichActualSuperneutralRayleigh",
+      "source": "FrohlichActualSuperneutralRayleigh.lean",
+      "bytes": 8680,
+      "sha256": "fcf767481a752a5a9994af24c778f41b360d91d3e5aca262763b8d4daca9edc6",
+      "audit_only": false,
+      "project_imports": [
+        "FrohlichActualSuperneutralSpectralLower"
+      ],
+      "axioms": {
+        "NeutralFrohlichFock.actual_superneutral_core_mass_nonempty": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeutralFrohlichFock.actual_superneutral_core_spectral_bottom": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "FrohlichActualSuperneutralConsistency",
+      "source": "FrohlichActualSuperneutralConsistency.lean",
+      "bytes": 3213,
+      "sha256": "f1820c711fa0bf9f4b162f46aade8c206ac39f02379649d3aa6ad6a43478b379",
+      "audit_only": false,
+      "project_imports": [
+        "FrohlichActualSuperneutralRayleigh"
+      ],
+      "axioms": {
+        "NeutralFrohlichFock.actual_superneutral_neutral_graph_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeutralFrohlichFock.actual_superneutral_spectral_inf_lower": [
           "Classical.choice",
           "Quot.sound",
           "propext"

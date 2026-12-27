@@ -24,9 +24,9 @@ The [one-polaron problem](../froehlich-polaron-minimal-mass-shell-edge/README.md
 
 ## Lean
 
-The actual self-adjoint neutral Hamiltonian stability inequality, genuine spectral subadditivity and finite thermodynamic limit equal to the positive-count spectral energy-per-particle infimum are proved for every fixed positive spin multiplicity and coupling at U=2α. The separate U>2α extension and UV-cutoff convergence remain outside the formalization.
+The actual self-adjoint physical Hamiltonian stability inequality, with the same constant independent of U, is proved for U≥2α, and the true neutral spectral subadditivity and finite thermodynamic limit equal to the positive-count spectral energy-per-particle infimum are proved for every fixed positive spin multiplicity and coupling at U=2α. The nonneutral thermodynamic limit and UV-cutoff convergence are not claimed.
 
 - [Exact neutral-coupling cancellation for Fröhlich polarons](lean/README.md)
-- [Neutral Fröhlich stability and finite thermodynamic limit](lean-physical-neutral-stability/README.md)
+- [Fröhlich stability at and above neutrality and finite neutral thermodynamic limit](lean-physical-neutral-stability/README.md)
 
 <!-- /proof packages -->
