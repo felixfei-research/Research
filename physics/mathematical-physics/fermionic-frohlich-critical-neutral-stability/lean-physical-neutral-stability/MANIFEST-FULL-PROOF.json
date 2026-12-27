@@ -1,14 +1,14 @@
 {
-  "theorem": "First inequality of Theorem 1 at exact neutral coupling, conditional on the standard nonsharp mixed-spin kinetic Lieb–Thirring bound",
+  "theorem": "First inequality of Theorem 1 at exact neutral coupling on the full actual physical momentum form domain, with ordinary nonsharp mixed-state spin kinetic Lieb–Thirring proved",
   "paper_path": "../fermionic-frohlich-critical-neutral-stability.pdf",
   "paper_sha256": "4975a1a87748d99b580e502a54cdaa382a135669931d1d93b896d93860d2f6af",
   "paper_tex_sha256": "4b4ba66cd2340b9c27fd5b218c480fa084eab520dbf69577b6d7e0891012dfcf",
   "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
   "mathlib_commit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
-  "proof_modules": 655,
+  "proof_modules": 676,
   "audit_roots": 1,
-  "named_statement_count": 1142,
-  "named_axiom_occurrences": 1142,
+  "named_statement_count": 1182,
+  "named_axiom_occurrences": 1182,
   "direct_stock_imports": [
     "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
     "Mathlib.Algebra.BigOperators.Ring.Finset",
@@ -13827,6 +13827,461 @@
           "propext",
           "Classical.choice",
           "Quot.sound"
+        ]
+      }
+    },
+    {
+      "module": "FrohlichActualRankOneProjection",
+      "source": "FrohlichActualRankOneProjection.lean",
+      "bytes": 6004,
+      "sha256": "7d2c8e2212796f4cbcf95e07d1c30a3201f808cba03b1744d1bfc46551098f7d",
+      "audit_only": false,
+      "project_imports": [
+        "NativeFockR203"
+      ],
+      "axioms": {
+        "NeutralFrohlichFock.actual_orbital_projection_compact": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeutralFrohlichFock.actual_orbital_projection_continuous": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeutralFrohlichFock.actual_orbital_projection_idempotent": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "FrohlichActualRankOnePauliOrthogonality",
+      "source": "FrohlichActualRankOnePauliOrthogonality.lean",
+      "bytes": 9875,
+      "sha256": "76e9316ce6ac2e90983a8f0c827ae00f5c87c13414f9a49bcfd782364e2711bf",
+      "audit_only": false,
+      "project_imports": [
+        "FrohlichActualRankOneProjection"
+      ],
+      "axioms": {
+        "NeutralFrohlichFock.actual_orbital_projection_symmetric": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeutralFrohlichFock.actual_orbital_double_projection_zero": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "FrohlichActualPauliOccupation",
+      "source": "FrohlichActualPauliOccupation.lean",
+      "bytes": 5784,
+      "sha256": "99030c068186a9bf53019d57eb04c6612528767ad820c9152219b021c0519cbe",
+      "audit_only": false,
+      "project_imports": [
+        "FrohlichActualRankOnePauliOrthogonality"
+      ],
+      "axioms": {
+        "NeutralFrohlichFock.actual_pauli_one_orbital": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "FrohlichActualMixedSpinOccupation",
+      "source": "FrohlichActualMixedSpinOccupation.lean",
+      "bytes": 9399,
+      "sha256": "78b5b77e9e8d237922cf0b3caaaf25c67719d5a93716d0e919fea2d0737cf5f1",
+      "audit_only": false,
+      "project_imports": [
+        "FrohlichActualPauliOccupation"
+      ],
+      "axioms": {
+        "NeutralFrohlichFock.actual_pauli_orbital_marginal_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeutralFrohlichFock.actual_mixed_spin_orbital_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "FrohlichActualWeightedMean",
+      "source": "FrohlichActualWeightedMean.lean",
+      "bytes": 2294,
+      "sha256": "012849c8a3987194baf7e47c39df41c3a3cfc23eaa6629c04753e6322fab2ab9",
+      "audit_only": false,
+      "project_imports": [
+        "FrohlichActualMixedSpinOccupation"
+      ],
+      "axioms": {
+        "NeutralFrohlichFock.actual_weighted_mean_sq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "FrohlichActualDifferenceIdentity",
+      "source": "FrohlichActualDifferenceIdentity.lean",
+      "bytes": 7377,
+      "sha256": "184adc6e44bcacac2d1b02f1b5c95f4f492bfe453984fc474f5dd3aee7d8efcc",
+      "audit_only": false,
+      "project_imports": [
+        "FrohlichActualWeightedMean"
+      ],
+      "axioms": {
+        "NeutralFrohlichFock.actual_first_diff_mass_measurable": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeutralFrohlichFock.actual_second_diff_mass_measurable": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeutralFrohlichFock.actual_second_diff_mass_telescoping": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "FrohlichActualFirstDifferenceEnergy",
+      "source": "FrohlichActualFirstDifferenceEnergy.lean",
+      "bytes": 7294,
+      "sha256": "85560f2ff2951768fa3c99cfcecc09da949578433908d899a5585a6747654cfe",
+      "audit_only": false,
+      "project_imports": [
+        "FrohlichActualDifferenceIdentity"
+      ],
+      "axioms": {
+        "NeutralFrohlichFock.actual_first_diff_pointwise_sq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeutralFrohlichFock.actual_first_diff_energy_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "FrohlichActualFiniteScaleEnergy",
+      "source": "FrohlichActualFiniteScaleEnergy.lean",
+      "bytes": 5706,
+      "sha256": "6be8f4ad2cf3e4ff96b6e68c28cf047207ebbca567940c93c7e91dc7b3970d0b",
+      "audit_only": false,
+      "project_imports": [
+        "FrohlichActualFirstDifferenceEnergy"
+      ],
+      "axioms": {
+        "NeutralFrohlichFock.actual_second_difference_scale_finite": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "FrohlichActualMultiscaleEnergy",
+      "source": "FrohlichActualMultiscaleEnergy.lean",
+      "bytes": 3853,
+      "sha256": "45d90f2897d235638e3a7959eb98acee123758f1d7a00d468ca4e5a67fc11001",
+      "audit_only": false,
+      "project_imports": [
+        "FrohlichActualFiniteScaleEnergy"
+      ],
+      "axioms": {
+        "NeutralFrohlichFock.actual_second_difference_scale_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "FrohlichActualDirectionKinetic",
+      "source": "FrohlichActualDirectionKinetic.lean",
+      "bytes": 2071,
+      "sha256": "1ada212817ef40ca3daea2e39b2e9d39294c136da16c151d5300b32242453c89",
+      "audit_only": false,
+      "project_imports": [
+        "FrohlichActualMultiscaleEnergy"
+      ],
+      "axioms": {
+        "NeutralFrohlichFock.actual_direction_energy_particle_kinetic": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "FrohlichActualKernel",
+      "source": "FrohlichActualKernel.lean",
+      "bytes": 4044,
+      "sha256": "b182382196424b8b3800a0c63dbe9cf9ac61b13eeb9cbc5a6578778be3b1124e",
+      "audit_only": false,
+      "project_imports": [
+        "FrohlichActualDirectionKinetic",
+        "NeutralFrohlichActualShortProfileScaling"
+      ],
+      "axioms": {
+        "NeutralFrohlichFock.actual_tent_int_pos": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeutralFrohlichFock.actual_lt_kernel_norm": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeutralFrohlichFock.actual_lt_kernel_sq_pos": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeutralFrohlichFock.actual_lt_kernel_second_moment": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "FrohlichActualHighFrequency",
+      "source": "FrohlichActualHighFrequency.lean",
+      "bytes": 6509,
+      "sha256": "96df303a52b2924d36655c5248e5e3baa582de705843ea43b9238e7596f805e2",
+      "audit_only": false,
+      "project_imports": [
+        "FrohlichActualKernel"
+      ],
+      "axioms": {
+        "NeutralFrohlichFock.actual_high_joint_continuous": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeutralFrohlichFock.actual_high_compact": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeutralFrohlichFock.actual_high_pointwise_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "FrohlichActualHighScaleDensity",
+      "source": "FrohlichActualHighScaleDensity.lean",
+      "bytes": 7095,
+      "sha256": "902c93b2e8a09464e586570d7aef8a623f54bb0ba724deef7fd1befc00cdf062",
+      "audit_only": false,
+      "project_imports": [
+        "FrohlichActualHighFrequency"
+      ],
+      "axioms": {
+        "NeutralFrohlichFock.actual_high_weighted_pointwise": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeutralFrohlichFock.actual_high_weighted_mass": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "FrohlichActualScaledOccupation",
+      "source": "FrohlichActualScaledOccupation.lean",
+      "bytes": 4600,
+      "sha256": "ac4c51e245e3b91fd7a278cb2b4a86568f93fd6b3ddd6bf0d37dab2f4116cd07",
+      "audit_only": false,
+      "project_imports": [
+        "FrohlichActualHighFrequency"
+      ],
+      "axioms": {
+        "NeutralFrohlichFock.actual_lt_scaled_sq_integral": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeutralFrohlichFock.actual_average_eq_scaled_marginal": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeutralFrohlichFock.actual_scaled_pauli_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "FrohlichActualDensityTriangle",
+      "source": "FrohlichActualDensityTriangle.lean",
+      "bytes": 5528,
+      "sha256": "b1df3aee51344970ff2056a14fe48e05217d3b37bf56438156fee99fc9ce938e",
+      "audit_only": false,
+      "project_imports": [
+        "FrohlichActualScaledOccupation"
+      ],
+      "axioms": {
+        "NeutralFrohlichFock.actual_slice_mass_triangle": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeutralFrohlichFock.actual_density_triangle": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "FrohlichActualHighScaleEnergy",
+      "source": "FrohlichActualHighScaleEnergy.lean",
+      "bytes": 4929,
+      "sha256": "ad0453c10d774e13867b64d2deb751c5659eb92bb872b7a2a7af538463a6253f",
+      "audit_only": false,
+      "project_imports": [
+        "FrohlichActualHighScaleDensity"
+      ],
+      "axioms": {
+        "NeutralFrohlichFock.actual_fixed_direction_weighted_energy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeutralFrohlichFock.actual_high_scale_energy_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "FrohlichActualDensityRegularity",
+      "source": "FrohlichActualDensityRegularity.lean",
+      "bytes": 3718,
+      "sha256": "b05a517d26dff91afa9f23851d947d37ce13eff244328740a65101f0a23572cd",
+      "audit_only": false,
+      "project_imports": [
+        "FrohlichActualDensityTriangle"
+      ],
+      "axioms": {
+        "NeutralFrohlichFock.actual_ordinary_density_integrable_rpow": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "FrohlichActualScaleLower",
+      "source": "FrohlichActualScaleLower.lean",
+      "bytes": 3494,
+      "sha256": "9bf48a871ac67bfe375e0c28b9a5bb94ee2b7b2da62816398a73dd081b72b150",
+      "audit_only": false,
+      "project_imports": [
+        "FrohlichActualDensityTriangle"
+      ],
+      "axioms": {
+        "NeutralFrohlichFock.actual_scale_density_lower": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "FrohlichActualDensityTonelli",
+      "source": "FrohlichActualDensityTonelli.lean",
+      "bytes": 6145,
+      "sha256": "0e4e0e01ee5fa11fcb07a10593040da506d778b472bb706b377fae5eeb9e964a",
+      "audit_only": false,
+      "project_imports": [
+        "FrohlichActualScaleLower",
+        "FrohlichActualHighScaleEnergy"
+      ],
+      "axioms": {
+        "NeutralFrohlichFock.actual_weighted_high_density_total": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "FrohlichActualOrdinarySpinLT",
+      "source": "FrohlichActualOrdinarySpinLT.lean",
+      "bytes": 4739,
+      "sha256": "30d594e730c39751b2077ef2757bff21578a570a197d43f1fe456153ca9b7b62",
+      "audit_only": false,
+      "project_imports": [
+        "FrohlichActualDensityTonelli",
+        "FrohlichActualDensityRegularity"
+      ],
+      "axioms": {
+        "NeutralFrohlichFock.actual_ordinary_spin_LT_constant_pos": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeutralFrohlichFock.actual_ordinary_mixed_spin_LT": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "FrohlichActualUnconditionalNeutral",
+      "source": "FrohlichActualUnconditionalNeutral.lean",
+      "bytes": 1973,
+      "sha256": "ac3b7213a965e3cf4433b41dd3d6d8bb7f216972c48b27d47230216665b788c3",
+      "audit_only": false,
+      "project_imports": [
+        "FrohlichActualOrdinarySpinLT"
+      ],
+      "axioms": {
+        "NeutralFrohlichFock.actual_neutral_frohlich_full_momentum_unconditional": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeutralFrohlichFock.actual_neutral_frohlich_normalized_momentum_unconditional": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
         ]
       }
     }
