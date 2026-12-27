@@ -16,6 +16,6 @@ The semidisk uniquely maximizes [normalized peak boundary heat flux](../../geome
 
 ## Lean
 
-[Free-plate variational comparison and strict ball rigidity](lean/README.md)
+[Free-plate Rayleigh minimizer and variational rigidity](lean/README.md)
 
 <!-- /proof packages -->

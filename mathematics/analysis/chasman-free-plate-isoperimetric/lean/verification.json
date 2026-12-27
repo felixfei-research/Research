@@ -2,7 +2,10 @@
   "lean_version": "4.24.0",
   "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
   "mathlib_revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
-  "native_replay": {
+  "scope": "The actual first Rayleigh infimum on the Euclidean unit ball is attained by a normalized mean-zero weak-H² function with genuine first and second distributional derivatives, for d≥2, positive tension and every admissible Poisson ratio. The proof derives actual weak-H¹ compactness from convex-cell diameter estimates, including boundary cells, finite grid means, and the physical form parallelogram; the closed weak graph and energy continuity provide the minimizer. The existing comparison and strict rigidity remain relative to a pure separated first witness, whose existence, angular decomposition, and regular radial ODE representation are not established by this supplement.",
+  "main_declaration": "ChasmanFreePlate.actual_free_plate_equal_volume_relative_classical_sector_no_boundary",
+  "main_source_sha256": "180c3709fb9a7892df35808e6e4e801352f05c55555233c16fbd09d353d3a88e",
+  "prior_complete_native_replay": {
     "module_count": 59,
     "explicit_distinct_declaration_audits": 163,
     "standard_axioms": [
@@ -36,7 +39,575 @@
     "platform": "arm64-apple-darwin",
     "checked_on": "2026-12-26"
   },
-  "scope": "Same-volume weak-H² free-plate Rayleigh inequality and strict ball rigidity relative to the explicit classical separated-spectral witness; degree-one selection and both natural boundary equations are derived. Classical witness existence, regularity, conventional Sobolev/operator identification and full O(d) isotypic decomposition remain external. The radial Neumann bound, polar angular gradient identity and unnormalized regular degree-one Bessel representation are supplied in the witness.",
-  "main_declaration": "ChasmanFreePlate.actual_free_plate_equal_volume_relative_classical_sector_no_boundary",
-  "main_source_sha256": "180c3709fb9a7892df35808e6e4e801352f05c55555233c16fbd09d353d3a88e"
+  "native_replay": {
+    "status": "PASS",
+    "module_count": 76,
+    "explicit_distinct_declaration_audits": 193,
+    "prior_source_verified_modules": 59,
+    "prior_source_verified_audits": 163,
+    "fresh_new_modules": 17,
+    "fresh_new_declaration_audits": 30,
+    "prior_project_sources_objects_interfaces_rehashed_before_after": 59,
+    "new_object_interface_pairs_exact": 17,
+    "prior_pinned_dependency_modules": 2578,
+    "prior_kernel_artifacts_rehashed_before_after": 2578,
+    "available_dependency_interfaces_rehashed_before_after": 13,
+    "available_dependency_sources_rehashed_before_after": 252,
+    "dependency_sources_not_present_not_rehashed": 2326,
+    "dependency_interfaces_not_present_not_rehashed": 2565,
+    "standard_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "platform": "arm64-apple-darwin",
+    "checked_on": "2026-12-27"
+  },
+  "new_main_declaration": "ChasmanFreePlate.plate_actual_ball_rayleigh_minimizer",
+  "new_main_source_sha256": "b009eefd33dee9d1646852e10aaa105fed3f1dd421f031798f2af73dd6f7043b",
+  "new_native_module_evidence": [
+    {
+      "module": "ChasmanConvexCellContraction",
+      "source": {
+        "bytes": 3112,
+        "sha256": "4fa310f70839584270c89de0aa8416cb3bcce49e81afa77afde41040bb03397f"
+      },
+      "object": {
+        "bytes": 275696,
+        "sha256": "06dc2d473be979b256990529fce8ad5ee7f3da2ed368a8ba8e9c8029b3678c9d"
+      },
+      "ilean": {
+        "bytes": 12444,
+        "sha256": "c6ad75f3a8cd95ed67a8b5db780ee77f9be516b85ab6f60c80b6b9a8c4d250a8"
+      },
+      "rc": 0,
+      "same_development_object": true,
+      "same_development_ilean": true,
+      "axioms": {
+        "ChasmanFreePlate.actual_convex_contraction_integral": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "imports": [
+        "ChasmanWeakBallVariance"
+      ]
+    },
+    {
+      "module": "ChasmanConvexCellSegment",
+      "source": {
+        "bytes": 4655,
+        "sha256": "c84d89440ea29abb55b95acdcd48cf7143e7a5bdf7305fd129d7e6b782f19838"
+      },
+      "object": {
+        "bytes": 467232,
+        "sha256": "7e10758415bf0b4b06e9c3251d0e0cb055f163769f213f5f1afe744dffb6e8bf"
+      },
+      "ilean": {
+        "bytes": 14302,
+        "sha256": "06d1d3a000dffd8eaf98f7ad1037a91728ac5d6fb1da02a39ef62138a66d422d"
+      },
+      "rc": 0,
+      "same_development_object": true,
+      "same_development_ilean": true,
+      "axioms": {
+        "ChasmanFreePlate.smooth_cell_pair_segment_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "imports": [
+        "ChasmanConvexCellContraction"
+      ]
+    },
+    {
+      "module": "ChasmanConvexCellVariance",
+      "source": {
+        "bytes": 7268,
+        "sha256": "d78660d83fc7f9d2483dc321b5bfb48034726dc79c07275a9ef03dc1b3a77d30"
+      },
+      "object": {
+        "bytes": 409752,
+        "sha256": "bc31fc3e7253f930112e0764a8bfa81e33c2b315126f03a4d583a77a62559b4f"
+      },
+      "ilean": {
+        "bytes": 26504,
+        "sha256": "26fea711dc838b29672eb250d1f87160439666ac8f774339a698b13d969780c9"
+      },
+      "rc": 0,
+      "same_development_object": true,
+      "same_development_ilean": true,
+      "axioms": {
+        "ChasmanFreePlate.smooth_convex_cell_variance_poincare": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "imports": [
+        "ChasmanConvexCellSegment"
+      ]
+    },
+    {
+      "module": "ChasmanWeakConvexCellInner",
+      "source": {
+        "bytes": 5360,
+        "sha256": "d766bc5ff96c4d82d2d26f0778e5599a3bbd10b4ea22dddfc25254498c836ff4"
+      },
+      "object": {
+        "bytes": 539328,
+        "sha256": "f37160fc53d2c80e0d1d20c45c1625277795fbf3de6a9d464dbfb1d36db39709"
+      },
+      "ilean": {
+        "bytes": 12876,
+        "sha256": "91aea9e314b5d3c88f319b116c9baf1d676da0c0aaa8771b997c4e0ee7d091d9"
+      },
+      "rc": 0,
+      "same_development_object": true,
+      "same_development_ilean": true,
+      "axioms": {
+        "ChasmanFreePlate.plate_weak_convex_cell_inner_variance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "imports": [
+        "ChasmanConvexCellVariance",
+        "ChasmanActualBallPoincare"
+      ]
+    },
+    {
+      "module": "ChasmanWeakConvexCell",
+      "source": {
+        "bytes": 4351,
+        "sha256": "377ac31ebc1fff7e4173e0eff8398c3d5621d7d19cb5154d6e4765169d74b1a2"
+      },
+      "object": {
+        "bytes": 203896,
+        "sha256": "c4c1be09bf36f8b7633a8ffce71fe7f0846fc05e91d8b54066a71a02432de972"
+      },
+      "ilean": {
+        "bytes": 14272,
+        "sha256": "0faf079f4f6add96fcdbeff062245771482cc7db66e27b9537621a1fc42a80fa"
+      },
+      "rc": 0,
+      "same_development_object": true,
+      "same_development_ilean": true,
+      "axioms": {
+        "ChasmanFreePlate.plate_weak_convex_cell_variance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "imports": [
+        "ChasmanWeakConvexCellInner"
+      ]
+    },
+    {
+      "module": "ChasmanBallGrid",
+      "source": {
+        "bytes": 5168,
+        "sha256": "ba4642519817b727fb6ce619ae8705bd66abe90471f491ee6c70e84567b8615e"
+      },
+      "object": {
+        "bytes": 414184,
+        "sha256": "b678b7b3bfea641747e9b73cfbe09b156b2dc5e703bd0624306785bdc24faa4f"
+      },
+      "ilean": {
+        "bytes": 14543,
+        "sha256": "11a14d1a6bb3af19f6f06c93bc2527452ba5b6d8657c13754de0327b29ccb7e3"
+      },
+      "rc": 0,
+      "same_development_object": true,
+      "same_development_ilean": true,
+      "axioms": {
+        "ChasmanFreePlate.plate_gridCell_union": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ChasmanFreePlate.plate_gridCell_disjoint": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ChasmanFreePlate.plate_gridCell_convex": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ChasmanFreePlate.plate_gridCell_diameter": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "imports": [
+        "ChasmanWeakConvexCell"
+      ]
+    },
+    {
+      "module": "ChasmanCellMean",
+      "source": {
+        "bytes": 3825,
+        "sha256": "25a1568ef31ace5a624581c4768ecfe05d8db5977b55fba819b658bde49db2fd"
+      },
+      "object": {
+        "bytes": 324880,
+        "sha256": "10edd995e4f833ea4d120b141a28d0e98d5ed392efa63d64b8681d8601a03ad6"
+      },
+      "ilean": {
+        "bytes": 13320,
+        "sha256": "7416958402fafae921edecfbbd46718904490baa5c497bedb1a60d411b492c59"
+      },
+      "rc": 0,
+      "same_development_object": true,
+      "same_development_ilean": true,
+      "axioms": {
+        "ChasmanFreePlate.plate_cell_integral_mean_err": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ChasmanFreePlate.plate_cell_mean_mass_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ChasmanFreePlate.plate_cell_mean_error_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "imports": [
+        "ChasmanBallGrid"
+      ]
+    },
+    {
+      "module": "ChasmanBallGridPairBound",
+      "source": {
+        "bytes": 6312,
+        "sha256": "89a0094b7f9a0ecab029bf23dbe60df8b192387e8d067fc204815db353d3ff43"
+      },
+      "object": {
+        "bytes": 518072,
+        "sha256": "2154bf9cd0e08d1399432301ec460f0f70ab4d8c4e4028961e25127af6803a1c"
+      },
+      "ilean": {
+        "bytes": 16760,
+        "sha256": "c7efa5c46905311a75029cc2fd2a9933d45120f7fd04d930dfc2858429ebc37f"
+      },
+      "rc": 0,
+      "same_development_object": true,
+      "same_development_ilean": true,
+      "axioms": {
+        "ChasmanFreePlate.plate_grid_pair_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "imports": [
+        "ChasmanCellMean"
+      ]
+    },
+    {
+      "module": "ChasmanActualBallL2",
+      "source": {
+        "bytes": 1652,
+        "sha256": "0bfb27e7b099c4b3da5e5e57870cdc6ca655224b0cf4ba76d69180b44978526d"
+      },
+      "object": {
+        "bytes": 168192,
+        "sha256": "0bdfb41b760cccbda76f3a5bd8358aaad95893be0d754bd6c70754bc81ceb14a"
+      },
+      "ilean": {
+        "bytes": 5123,
+        "sha256": "a6705fb98cbe51d36bf86f65d41e050340661bf583c7c8598f48e797ce9bcf56"
+      },
+      "rc": 0,
+      "same_development_object": true,
+      "same_development_ilean": true,
+      "axioms": {
+        "ChasmanFreePlate.plate_memLp_norm_sq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ChasmanFreePlate.plate_memLp_dist_sq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "imports": [
+        "ChasmanBallGridPairBound"
+      ]
+    },
+    {
+      "module": "ChasmanBallMeanVector",
+      "source": {
+        "bytes": 3924,
+        "sha256": "da5c414376ee8925872148cfff695d69da1262169aa4e3d04d2fa88ec9bbf6fc"
+      },
+      "object": {
+        "bytes": 229888,
+        "sha256": "ff58177051601e8a9a49fa33c302c14830e3a9881bbfb14623a8077da6e8433e"
+      },
+      "ilean": {
+        "bytes": 14072,
+        "sha256": "72a5bc7f349e9637d6a809072c4137be15dd5b653ea51fde49871dbec00b1607"
+      },
+      "rc": 0,
+      "same_development_object": true,
+      "same_development_ilean": true,
+      "axioms": {
+        "ChasmanFreePlate.plate_grid_mean_vector_finite_cover": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "imports": [
+        "ChasmanActualBallL2"
+      ]
+    },
+    {
+      "module": "ChasmanActualBallCompact",
+      "source": {
+        "bytes": 4741,
+        "sha256": "d987855a11debaa76aa2983d03a916fa75066545f70b47e020a82114d48b4824"
+      },
+      "object": {
+        "bytes": 584624,
+        "sha256": "c615fb953c809c1d74ed235f453f03182e66122fb63ef80356e3696243801a26"
+      },
+      "ilean": {
+        "bytes": 13802,
+        "sha256": "93b7ca0dbf75d3efba69532943358855d66f9ce28fb362781f6dedbec4e40d22"
+      },
+      "rc": 0,
+      "same_development_object": true,
+      "same_development_ilean": true,
+      "axioms": {
+        "ChasmanFreePlate.plate_actual_ball_weakH1_totallyBounded": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ChasmanFreePlate.plate_actual_ball_weakH1_subsequence": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "imports": [
+        "ChasmanBallMeanVector"
+      ]
+    },
+    {
+      "module": "ChasmanActualBallMinSequence",
+      "source": {
+        "bytes": 3844,
+        "sha256": "fe910d3021c65d0d5e7fa217c50b4598cd381ad0b10411fe83e89ac92abdd43f"
+      },
+      "object": {
+        "bytes": 319448,
+        "sha256": "987a5cb34837bad34f3690587d774470a177b9a7e80201ae100e86149bd60d14"
+      },
+      "ilean": {
+        "bytes": 12146,
+        "sha256": "81d5edfe1ccedee9dbe849864c8df21a28172708e4fdc87f8353887eaf9584d7"
+      },
+      "rc": 0,
+      "same_development_object": true,
+      "same_development_ilean": true,
+      "axioms": {
+        "ChasmanFreePlate.plate_ball_normalized_trial_close": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ChasmanFreePlate.plate_ball_minimizing_sequence": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "imports": [
+        "ChasmanActualBallCompact",
+        "ChasmanActualClassicalSectorNoBoundary"
+      ]
+    },
+    {
+      "module": "ChasmanActualBallParallelogram",
+      "source": {
+        "bytes": 6873,
+        "sha256": "3ba579b4ddc34c57875fe44c02adefb61c4eaa103a90db9565cd1375b07e9ced"
+      },
+      "object": {
+        "bytes": 482472,
+        "sha256": "e4e802635ecf9ce5b206175d51cc48eeee4ecb25accac37e0fbca27a13dbe2a5"
+      },
+      "ilean": {
+        "bytes": 17591,
+        "sha256": "ae9b5dd182577cfb7009a0f837e633b9e320def76bc334972e9ce2dfd9ca82b6"
+      },
+      "rc": 0,
+      "same_development_object": true,
+      "same_development_ilean": true,
+      "axioms": {
+        "ChasmanFreePlate.plate_ball_integrated_coercive": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ChasmanFreePlate.plate_ball_trial_diff_energy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "imports": [
+        "ChasmanActualBallMinSequence"
+      ]
+    },
+    {
+      "module": "ChasmanActualBallJetCauchy",
+      "source": {
+        "bytes": 5842,
+        "sha256": "5087952cbd52f2aa08f9e62e97f446cb7d03ad40eed06a3ac12426df6523909d"
+      },
+      "object": {
+        "bytes": 463296,
+        "sha256": "cc9165584fff80a98a19fd33191236156da1bdb0d3bfd9a22e50d83713a11f45"
+      },
+      "ilean": {
+        "bytes": 14601,
+        "sha256": "28e45fbbb3261b321365266f40e5c55f747554dd98ef0d0872ec1a3d5455a543"
+      },
+      "rc": 0,
+      "same_development_object": true,
+      "same_development_ilean": true,
+      "axioms": {
+        "ChasmanFreePlate.plate_ball_min_sequence_energyCauchy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ChasmanFreePlate.plate_ball_min_sequence_jets_cauchy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "imports": [
+        "ChasmanActualBallParallelogram"
+      ]
+    },
+    {
+      "module": "ChasmanActualBallGraphClosed",
+      "source": {
+        "bytes": 3566,
+        "sha256": "ab6dfe48bf95be73544a6b68146043f04cf9f0b6d11dbf64d775f3701e819cf7"
+      },
+      "object": {
+        "bytes": 186200,
+        "sha256": "e1e4c721dc2f439421106f4f54963a734b407e2852a0929b677f57546fcde8f9"
+      },
+      "ilean": {
+        "bytes": 11603,
+        "sha256": "6746f2befc99fe03dc1c42d1fbd1d04fbdc4e4b80baab7c10418ba899570a18f"
+      },
+      "rc": 0,
+      "same_development_object": true,
+      "same_development_ilean": true,
+      "axioms": {
+        "ChasmanFreePlate.plate_L2_test_tendsto": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ChasmanFreePlate.plate_L2_mass_tendsto": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ChasmanFreePlate.plate_ball_weak_partial_closed": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "imports": [
+        "ChasmanActualBallJetCauchy"
+      ]
+    },
+    {
+      "module": "ChasmanActualBallEnergyLimit",
+      "source": {
+        "bytes": 5563,
+        "sha256": "4174eec06bbcc1b1cf9121aaf1ecfbe152c829778581c4176614699d06d411a2"
+      },
+      "object": {
+        "bytes": 268528,
+        "sha256": "090fb59706a8e69d455c094c265208ef75f3acda3b73dfb52e960ec0e65827a7"
+      },
+      "ilean": {
+        "bytes": 15408,
+        "sha256": "78c2d5c611dede51b7a33ce0e9ab45da3c5200cbbf48e6c7c220936a2ff80841"
+      },
+      "rc": 0,
+      "same_development_object": true,
+      "same_development_ilean": true,
+      "axioms": {
+        "ChasmanFreePlate.plate_L2_pair_tendsto": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ChasmanFreePlate.plate_ball_energy_tendsto": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "imports": [
+        "ChasmanActualBallGraphClosed"
+      ]
+    },
+    {
+      "module": "ChasmanActualBallMinimizer",
+      "source": {
+        "bytes": 4857,
+        "sha256": "b009eefd33dee9d1646852e10aaa105fed3f1dd421f031798f2af73dd6f7043b"
+      },
+      "object": {
+        "bytes": 292912,
+        "sha256": "1673d74cb0d138e302e0bd1171fd9f91f2366048ef3dee598ebecf561d650d55"
+      },
+      "ilean": {
+        "bytes": 11324,
+        "sha256": "fec7a5ca683b59fab5e5853ba31c2682ffbbe2d05abcab0e5f04480df297e521"
+      },
+      "rc": 0,
+      "same_development_object": true,
+      "same_development_ilean": true,
+      "axioms": {
+        "ChasmanFreePlate.plate_actual_ball_rayleigh_minimizer": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "imports": [
+        "ChasmanActualBallEnergyLimit"
+      ]
+    }
+  ]
 }

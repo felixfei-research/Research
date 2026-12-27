@@ -1,4 +1,4 @@
-# Free-plate variational comparison and strict ball rigidity
+# Free-plate Rayleigh minimizer and variational rigidity
 
 This source-only Lean supplement to the [paper](../chasman-free-plate-isoperimetric.pdf)
 verifies the same-volume free-plate Rayleigh inequality and its strict ball
@@ -15,13 +15,14 @@ profile; derives both natural boundary moment and shear from minimization;
 and proves strict radial density comparison, the centered trial
 construction, dilation, translation, and equality only for balls.
 
+The actual first Rayleigh infimum is attained by a normalized mean-zero weak-H² minimizer, with actual first and second distributional derivatives. This uses the verified convex-cell diameter estimate, finite grid means and weak-H¹ compactness, full physical form parallelogram, closed weak graph and energy continuity. See `ChasmanFreePlate.plate_actual_ball_rayleigh_minimizer` and `ChasmanFreePlate.plate_actual_ball_weakH1_subsequence`.
+
 The classical spectral input
 `ChasmanFreePlate.PlateClassicalFirstSectorNoBoundary` supplies an
 actual separated first minimizing witness, the radial Neumann bound
 in the radial sector, the polar angular-gradient identity in higher
 sectors, and the unnormalized regular Bessel ODE representation if
-degree one. The existence and regularity of the classical spectral
-witness, conventional Sobolev/operator identification, and the full
+degree one. The existence of a pure separated first minimizer (from the actual variational minimizer) and its regularity, conventional Sobolev/operator identification, and the full
 O(d) isotypic decomposition and projections remain external. The
 formalization does not assume the new degree-one conclusion or either
 natural boundary equation. It does not establish the full conventional
@@ -50,7 +51,7 @@ lake exe cache get
 python3 replay.py
 ```
 
-The complete check uses `source-order.txt` (59 modules), not just the
+The complete check uses `source-order.txt` (76 modules), not just the
 historical single-module Lake default target. The runner verifies all
 source and replay-input hashes, checks package revisions and the
 source fingerprints of the full dependency closure, and replays each
@@ -67,6 +68,8 @@ via `python3 replay.py --help`.
 
 `SHA256SUMS` pins source and replay inputs. The checked declarations
 are listed in `audited-declarations.tsv`, and `verification.json`
-records the native replay scope and versions. All 163 explicit
-declaration audits in the successful native replay use only the
+records the native replay scope and versions. All 193 explicit
+declaration audits across the native replays use only the
 standard axioms `propext`, `Classical.choice` and `Quot.sound`.
+
+The prior 59-module replay verified the complete pinned dependency source and artifact inventory. On 27 December 2026, all 17 minimizer modules were compiled afresh against that exact prior closure: all new object and interface files matched their development compilations byte-for-byte, and the prior 59 project source and compiled object/interface hashes were rechecked before and after. All 2578 prior kernel objects and the 13 surviving dependency interfaces matched the earlier source-verified inventory; 2326 dependency source files and 2565 non-kernel dependency interfaces were no longer present, and thus were not re-read. The 252 available dependency sources were also rechecked. This is a fresh incremental replay, not a simultaneous full-source replay of all 76 modules. The full replay script supports the complete pinned checkout.
