@@ -121,7 +121,7 @@ def main():
     revisions = stock["package_revisions"]
     rebuild = set(stock["rebuild_stock"])
     require(revisions.get("mathlib") == MATHLIB_REV, "Mathlib pin mismatch")
-    require(len(records) == 2578 and len(rebuild) == 13, "Unexpected dependency inventory")
+    require(len(records) == 2613 and len(rebuild) == 48, "Unexpected dependency inventory")
     require(rebuild <= records.keys(), "Unlisted rebuild module")
     lock = json.loads((ROOT / "lake-manifest.json").read_text())
     require({x["name"]: x["rev"] for x in lock["packages"]} == revisions,
@@ -175,7 +175,7 @@ def main():
     print(f"Stock closure: {cached} cached, {len(built)} source-built.", flush=True)
 
     project_order = (ROOT / "source-order.txt").read_text().splitlines()
-    require(len(project_order) == len(set(project_order)) == 101, "Unexpected source order")
+    require(len(project_order) == len(set(project_order)) == 146, "Unexpected source order")
     require({m + ".lean" for m in project_order} == {p.name for p in ROOT.glob("*.lean")},
             "Source order differs from module set")
     for name in project_order:
@@ -184,8 +184,8 @@ def main():
     for line in (ROOT / "audited-declarations.tsv").read_text().splitlines():
         module, decl, axioms = line.split("\t")
         expected.append((module, decl, frozenset(axioms.split(","))))
-    require(len(expected) == len({d for _, d, _ in expected}) == 249,
-            "Expected 249 distinct audited declarations")
+    require(len(expected) == len({d for _, d, _ in expected}) == 377,
+            "Expected 377 distinct audited declarations")
     env["LEAN_PATH"] = os.pathsep.join([str(obj), str(stock_obj)])
     actual = []
     for name in project_order:

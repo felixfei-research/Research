@@ -16,6 +16,6 @@ The semidisk uniquely maximizes [normalized peak boundary heat flux](../../geome
 
 ## Lean
 
-[Free-plate first minimizer and angular projections](lean/README.md)
+[Free-plate isoperimetric inequality and complete first weak eigenspace](lean/README.md)
 
 <!-- /proof packages -->
