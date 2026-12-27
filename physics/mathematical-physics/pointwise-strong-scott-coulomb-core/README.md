@@ -15,7 +15,7 @@ For large neutral Coulomb systems with a fixed number of separated clamped nucle
 ## Lean
 
 <details>
-<summary>12 proof packages</summary>
+<summary>13 proof packages</summary>
 
 - [Local mass to relative pointwise Strong Scott estimates and positivity](lean/README.md)
 - [Actual smooth compact graph core and Cartesian Coulomb Hamiltonian](lean-cartesian-coulomb/README.md)
@@ -26,6 +26,7 @@ For large neutral Coulomb systems with a fixed number of separated clamped nucle
 - [Physical shifted ionic fibre and Bochner tagged kinetic graph](lean-ionic-bochner-graph/README.md)
 - [Ionic escape comparison and positive fermionic Coulomb offset](lean-ionic-escape/README.md)
 - [Physical local tagged H² estimate and both nonnegative cross pairings](lean-local-physical-force/README.md)
+- [Physical spin density regularity and relative Strong Scott comparison with explicit model inputs](lean-physical-density-comparison/README.md)
 - [Projected physical Bochner tagged equation and exact Coulomb fibre terms](lean-projected-tagged-equation/README.md)
 - [Physical scaled tagged equation and spectator free H² fibre graph](lean-scaled-tagged-equation/README.md)
 - [Actual Hilbert Fourier, tagged graph and relative pointwise Strong Scott comparison](lean-tagged-fourier/README.md)
