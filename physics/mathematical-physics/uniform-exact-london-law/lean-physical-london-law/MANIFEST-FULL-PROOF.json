@@ -1,14 +1,14 @@
 {
-  "theorem": "Theorem 1: uniform two-sided variational London law",
+  "theorem": "Theorem 1: uniform two-sided variational London law with physical complex two-atom operator coefficient; manybody spectral realization remains to be identified",
   "paper_path": "../proof.pdf",
   "paper_sha256": "f590eb5bbe9c151608e6bc8227749bd3f5a86a5a012fb8e2ad5be60d9b5351c5",
   "paper_tex_sha256": "7923ea9ed4c9159f656f0044e30f94e2d8efdb326ca6a334f4686507bce05eae",
   "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
   "mathlib_commit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
-  "proof_modules": 432,
+  "proof_modules": 445,
   "audit_roots": 0,
-  "named_statement_count": 788,
-  "named_axiom_occurrences": 788,
+  "named_statement_count": 829,
+  "named_axiom_occurrences": 829,
   "direct_stock_imports": [
     "Mathlib.Algebra.BigOperators.Ring.Finset",
     "Mathlib.Algebra.Order.BigOperators.Group.Finset",
@@ -21,7 +21,9 @@
     "Mathlib.Analysis.InnerProductSpace.Calculus",
     "Mathlib.Analysis.InnerProductSpace.Completion",
     "Mathlib.Analysis.InnerProductSpace.Dual",
+    "Mathlib.Analysis.InnerProductSpace.LinearPMap",
     "Mathlib.Analysis.InnerProductSpace.PiL2",
+    "Mathlib.Analysis.InnerProductSpace.ProdL2",
     "Mathlib.Analysis.InnerProductSpace.Spectrum",
     "Mathlib.Analysis.SpecialFunctions.Complex.Circle",
     "Mathlib.Analysis.SpecialFunctions.ImproperIntegrals",
@@ -83,9 +85,17 @@
       "bytes": 7819,
       "sha256": "20d51805b96165dc9af41802d96b3b4cc30a921bbb633c6af15cfd92ac4f5239"
     },
+    "Mathlib.Analysis.InnerProductSpace.LinearPMap": {
+      "bytes": 12634,
+      "sha256": "0373d9c123eb7e87d50593a437563703fa09e5fb59a557172563486f7f4c8e57"
+    },
     "Mathlib.Analysis.InnerProductSpace.PiL2": {
       "bytes": 54235,
       "sha256": "4b1a10d7b4bba69922ce9b0bc1886c22e72d4c26eaf0fc8e0830deb7b6bc9e06"
+    },
+    "Mathlib.Analysis.InnerProductSpace.ProdL2": {
+      "bytes": 2751,
+      "sha256": "c5564b2880bc867e1b19c73da4351571c336da277f2dcbe00f69b62886205b3b"
     },
     "Mathlib.Analysis.InnerProductSpace.Spectrum": {
       "bytes": 15988,
@@ -9395,6 +9405,368 @@
           "propext",
           "Classical.choice",
           "Quot.sound"
+        ]
+      }
+    },
+    {
+      "module": "LondonFormOperatorBridge",
+      "source": "LondonFormOperatorBridge.lean",
+      "bytes": 6556,
+      "sha256": "cf8423b9f21d30c991188c1b5068e9136e5b6b0214f134b9b2e85bcd8b3b1915",
+      "audit_only": false,
+      "project_imports": [],
+      "axioms": {
+        "LondonOperator.rangeInverse_selfadjoint": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "LondonOperator.formResolvent_injective": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "LondonOperator.formOperator_selfadjoint": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "LondonOperator.formOperator_graph_iff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "LondonActualOddSectorOperator",
+      "source": "LondonActualOddSectorOperator.lean",
+      "bytes": 8040,
+      "sha256": "51930972719a33b8bb84b9a158384ab9d33473a352b0edf1d86a930f3be0a12b",
+      "audit_only": false,
+      "project_imports": [
+        "LondonActualOddFriedrichsInverse",
+        "LondonFormOperatorBridge"
+      ],
+      "axioms": {
+        "LondonLower.londonOddPhysicalEmbedding_injective": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "LondonLower.londonOddPhysicalEmbedding_dense": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "LondonLower.actual_london_odd_operator_selfadjoint": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "LondonLower.actual_london_odd_operator_friedrichs_graph": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "LondonLower.actual_london_odd_operator_gap_inverse": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "LondonLower.actual_london_C6_selfadjoint_operator_inverse": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "LondonRealComplexification",
+      "source": "LondonRealComplexification.lean",
+      "bytes": 8441,
+      "sha256": "2666bb9a7ba7ac24b3f482bf9a75e7a9dd3cfddb3a7e8418dddbf9035f7fdd67",
+      "audit_only": false,
+      "project_imports": [],
+      "axioms": {
+        "LondonOperator.RealComplexification.complex_norm_smul": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "LondonOperator.RealComplexification.lift_dense": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "LondonOperator.RealComplexification.lift_adjoint": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "LondonComplexLpBridge",
+      "source": "LondonComplexLpBridge.lean",
+      "bytes": 5431,
+      "sha256": "1b183905ad307cad307dd786ef380caf23723650f5bfc97d646faa892d1d7a93",
+      "audit_only": false,
+      "project_imports": [
+        "LondonRealComplexification"
+      ],
+      "axioms": {
+        "LondonOperator.lpComplexification_norm": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "LondonOperator.lpComplexification_surjective": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "LondonActualComplexOddL2",
+      "source": "LondonActualComplexOddL2.lean",
+      "bytes": 9222,
+      "sha256": "79a96649f3a20f07323041f190c47cd0a88f07088e389f2677990dfcd7c4bd15",
+      "audit_only": false,
+      "project_imports": [
+        "LondonActualOddSectorOperator",
+        "LondonComplexLpBridge"
+      ],
+      "axioms": {
+        "LondonLower.london_pair_flip_odd_ae": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "LondonLower.london_complex_odd_parts": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "LondonLower.londonComplexOddRead_odd": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "LondonLower.londonComplexOddRead_norm": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "LondonLower.londonComplexOddIsometry_surjective": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "LondonActualComplexC6Operator",
+      "source": "LondonActualComplexC6Operator.lean",
+      "bytes": 9546,
+      "sha256": "c54e4df21fa2e10b142a1c76d532fad6f364e4bd955b5738da35715ba9934c3b",
+      "audit_only": false,
+      "project_imports": [
+        "LondonActualComplexOddL2"
+      ],
+      "axioms": {
+        "LondonLower.londonComplexPhysicalEmbedding_dense": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "LondonLower.actual_london_complex_odd_operator_selfadjoint": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "LondonLower.actual_london_complex_odd_operator_friedrichs": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "LondonLower.londonComplexPhysicalC6Source_ae": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "LondonLower.actual_london_C6_complex_selfadjoint_resolvent": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "LondonSelfAdjointSpectralBottom",
+      "source": "LondonSelfAdjointSpectralBottom.lean",
+      "bytes": 10419,
+      "sha256": "2b653980efca2cb7ae33939c2f2f1ec5e2c5e95ca7356f4a70d47c5949581ecb",
+      "audit_only": false,
+      "project_imports": [
+        "LondonFormOperatorBridge"
+      ],
+      "axioms": {
+        "LondonOperator.spectralShift_bijective": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "LondonOperator.real_resolvent_below_form_lower": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "LondonOperator.real_spectral_bottom_of_sharp_lower": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "LondonFormSpectralBottom",
+      "source": "LondonFormSpectralBottom.lean",
+      "bytes": 5680,
+      "sha256": "0dd4734f94561873048bff353f5c9f6d56c47618ecf680a6c0a1ed66dd3dcae2",
+      "audit_only": false,
+      "project_imports": [
+        "LondonSelfAdjointSpectralBottom"
+      ],
+      "axioms": {
+        "LondonOperator.formOperator_spectral_bottom": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "LondonActualInfinitesimalCoulomb",
+      "source": "LondonActualInfinitesimalCoulomb.lean",
+      "bytes": 7829,
+      "sha256": "5815f8fe57390e9f3ddf5f3d0be431ac3f9d9f8c5fa8660820b6362a1cd34825",
+      "audit_only": false,
+      "project_imports": [
+        "LondonActualGlobalCoulombCoreBound"
+      ],
+      "axioms": {
+        "LondonLower.actual_london_atomic_Coulomb_infinitesimal": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "LondonLower.actual_london_moving_Coulomb_infinitesimal": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "LondonActualGlobalFormCoercivity",
+      "source": "LondonActualGlobalFormCoercivity.lean",
+      "bytes": 11925,
+      "sha256": "e9f578988bfb4aed188d5e601efa50e6fc19187cf3f36233b0ab128a4deca15c",
+      "audit_only": false,
+      "project_imports": [
+        "LondonActualInfinitesimalCoulomb",
+        "LondonActualGlobalWeakEnergyLimit"
+      ],
+      "axioms": {
+        "LondonLower.actual_london_complex_moving_Coulomb_infinitesimal": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "LondonLower.london_core_Coulomb_sums_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "LondonLower.actual_london_global_core_shifted_coercivity": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "LondonActualGlobalOperatorC6LondonLaw",
+      "source": "LondonActualGlobalOperatorC6LondonLaw.lean",
+      "bytes": 3412,
+      "sha256": "a3a69e20027966243becfde01b80c08ea9edbb8d9dc39cf737792e9464b4ff94",
+      "audit_only": false,
+      "project_imports": [
+        "LondonActualGlobalTotalSpinLondonLaw",
+        "LondonActualComplexC6Operator"
+      ],
+      "axioms": {
+        "LondonLower.actual_london_global_uniform_total_spin_complex_operator_C6_London_law": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "LondonLower.actual_london_global_uniform_unrestricted_complex_operator_C6_London_law": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "LondonActualGlobalCompactWeakCore",
+      "source": "LondonActualGlobalCompactWeakCore.lean",
+      "bytes": 4282,
+      "sha256": "151137f987f2d8968b1609c469758e258692514f0c5f88b81247b9cd9980a63c",
+      "audit_only": false,
+      "project_imports": [
+        "LondonActualGlobalTotalSpinLondonLaw",
+        "LondonActualGlobalFormCoercivity"
+      ],
+      "axioms": {
+        "LondonLower.londonCompactWeakData": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "LondonLower.londonCompactWeakData_energy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "LondonActualGlobalCompactRayleigh",
+      "source": "LondonActualGlobalCompactRayleigh.lean",
+      "bytes": 8203,
+      "sha256": "2e40c38c26ca97220cede97a7f31c2ad5ce8a0b50f1006fce3b5b83c43554e25",
+      "audit_only": false,
+      "project_imports": [
+        "LondonActualGlobalCompactWeakCore"
+      ],
+      "axioms": {
+        "LondonLower.londonCompactRayleighValues_subset_weak": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "LondonLower.londonCompactRayleighValues_lowerBounds": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "LondonLower.londonCompactRayleighValues_infimum": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
         ]
       }
     }
