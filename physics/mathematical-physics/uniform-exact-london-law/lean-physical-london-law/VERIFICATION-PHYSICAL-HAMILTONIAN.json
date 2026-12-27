@@ -1,0 +1,512 @@
+{
+  "scope": "The completed source verifies the original uniform two-sided London law on the canonical self-adjoint physical complex L² neutral many-body Hamiltonian, with the actual real-resolvent spectral infimum and the actual complex odd-odd two-atom self-adjoint operator inverse paired with the physical dipole source as C₆. The physical shifted Coulomb energy completion, distributional weak-gradient readouts, non-ghost property, continuous dense injection into the actual closed fermion and spin L² sector, canonical self-adjoint form graph, and exact removal of the scalar shift are established. The real-resolvent spectral infimum agrees with the physical weak H¹ Rayleigh value. The final declarations retain a common separation threshold before choosing the finite N ≥ 2, configuration, and permitted nonempty total-spin sector, and also cover the unrestricted sector. The spectrum here is defined by nonexistence of a bounded full graph inverse for real shifts; the general theorem excluding nonreal spectrum of complex self-adjoint operators is not separately formalized. No additional equivalence of the complete form-domain set with every possible weak representative, strong differential domain characterization, numerical evaluation of C₆, or finite-spin eigenvalue enumeration is claimed.",
+  "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+  "mathlib_commit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "previous_source_modules": 445,
+  "previous_named_audits": 829,
+  "new_source_modules": 13,
+  "new_named_audits": 27,
+  "combined_source_modules": 458,
+  "combined_named_audits": 856,
+  "native_replay": {
+    "date": "2026-12-27",
+    "host_architecture": "arm64-darwin",
+    "status": "PASS",
+    "previous_exact_sources_objects_logs_rechecked_before_and_after": true,
+    "new_fresh_object_and_interface_byte_matches": 13,
+    "direct_stock_source_fingerprints": 29,
+    "new_entries": [
+      {
+        "module": "LondonActualCompactSpinLinearCore",
+        "source": {
+          "bytes": 6211,
+          "sha256": "1724d3141d80af1be84aa08e0d9c6c9131e18879d1488331b5c680784b3e6b33"
+        },
+        "imports": [
+          "LondonActualGlobalCompactRayleigh",
+          "LondonComplexLpBridge"
+        ],
+        "fresh_object": {
+          "bytes": 448192,
+          "sha256": "1be5b98956b0d32b0e1411fb186c9622b1fb03a11dccc0aadf6032eca3f7174b"
+        },
+        "fresh_ilean": {
+          "bytes": 21280,
+          "sha256": "6d80c3d5942465497801d8e00a9c6584a1e936b6bb8e6e196c3c6c4c2a2a175d"
+        },
+        "fresh_log": {
+          "bytes": 295,
+          "sha256": "fe6404086dfa2ea5838d440e4f2d71a1ea4f8a2d7059ae22dab79010f9a29b07"
+        },
+        "return_code": 0,
+        "object_exact": true,
+        "ilean_exact": true,
+        "axioms": {
+          "LondonLower.londonCompactSpinCore": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "LondonLower.londonCompactSpinMass_norm": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "LondonLower.londonCompactSpinGrad_norm": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      },
+      {
+        "module": "LondonActualCompactSpinCoulombMaps",
+        "source": {
+          "bytes": 5994,
+          "sha256": "573b37cb15b000d0a4a0108dfe56b8a907c788d3c79436f988c172389cbd56f9"
+        },
+        "imports": [
+          "LondonActualCompactSpinLinearCore"
+        ],
+        "fresh_object": {
+          "bytes": 329272,
+          "sha256": "2d7174fd71cc04df9adc280d5dec77d665d3a905f30a60d92615a5873cb0632d"
+        },
+        "fresh_ilean": {
+          "bytes": 22099,
+          "sha256": "3ac500f2528f7541b4282f1f1e01256010d4a1d4d1a3d37e45440869400fdc51"
+        },
+        "fresh_log": {
+          "bytes": 203,
+          "sha256": "12310cd293362218b4abae3f4f9ff31df5574498e29fa681fe0a1d587d691ceb"
+        },
+        "return_code": 0,
+        "object_exact": true,
+        "ilean_exact": true,
+        "axioms": {
+          "LondonLower.londonCompactSpinNuclear_norm": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "LondonLower.londonCompactSpinPair_norm": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      },
+      {
+        "module": "LondonActualCompactSpinEnergyForm",
+        "source": {
+          "bytes": 6846,
+          "sha256": "2dce9f319155ff5a77b8acd130829d92f012c17c2aed7c5999d775b1efaccef5"
+        },
+        "imports": [
+          "LondonActualCompactSpinCoulombMaps"
+        ],
+        "fresh_object": {
+          "bytes": 661232,
+          "sha256": "190c53b06734c3a5b23257c5b75e5289bf6b0cfdb0292a45f0d7515dff4a6622"
+        },
+        "fresh_ilean": {
+          "bytes": 20978,
+          "sha256": "d0745a6b3974b074688e0246c84b02d29d0ee7687ec083472058ee707512b22b"
+        },
+        "fresh_log": {
+          "bytes": 196,
+          "sha256": "679b9bfcfb2a46c2563696021ed69f664471eee29b8fd4b5ed2a138cc41f87df"
+        },
+        "return_code": 0,
+        "object_exact": true,
+        "ilean_exact": true,
+        "axioms": {
+          "LondonLower.londonSpinCoreForm_diag": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "LondonLower.londonSpinCoreForm_bounds": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      },
+      {
+        "module": "LondonActualSpinEnergyCarrier",
+        "source": {
+          "bytes": 5051,
+          "sha256": "3337e215e531d54f24e6e45f59fe3cdd3781377dfb4483eb70df101ef9443a91"
+        },
+        "imports": [
+          "LondonActualCompactSpinEnergyForm"
+        ],
+        "fresh_object": {
+          "bytes": 429592,
+          "sha256": "4532e2d8f0053bab7f6091f9f5aa279e72b5e715e5a511abbc2155ea9087c557"
+        },
+        "fresh_ilean": {
+          "bytes": 21019,
+          "sha256": "e4e42bea09fb9c13be752017a0836337cb4ad6a7d3dcdcae6edc716c8c1fb28f"
+        },
+        "fresh_log": {
+          "bytes": 302,
+          "sha256": "751e9c2f88c1076906e7f4749ad72ab637f1aa81f4eeb58c2b35e9bd35d2c049"
+        },
+        "return_code": 0,
+        "object_exact": true,
+        "ilean_exact": true,
+        "axioms": {
+          "LondonLower.londonSpinCoreForm_definite": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "LondonLower.londonSpinEnergyInnerCore": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "LondonLower.londonSpinEnergyCarrier_norm": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      },
+      {
+        "module": "LondonActualSpinEnergyReadouts",
+        "source": {
+          "bytes": 9030,
+          "sha256": "67dfec32a3dbcdaf803c726c02a8b6e34a83cc22e143cc40fe07737998f08024"
+        },
+        "imports": [
+          "LondonActualSpinEnergyCarrier"
+        ],
+        "fresh_object": {
+          "bytes": 730200,
+          "sha256": "df14990c694b770737cace1cc3a0c75a298421a97cd6ef5a789469aa2bb3e271"
+        },
+        "fresh_ilean": {
+          "bytes": 23769,
+          "sha256": "154d9ab9579c3198f53a030658c1cef28ef9f1b92913850affd3993bffcb370d"
+        },
+        "fresh_log": {
+          "bytes": 217,
+          "sha256": "47e1603c9987888733931861f3b4f4e8141b22e2f54297d1511281fdafc6e204"
+        },
+        "return_code": 0,
+        "object_exact": true,
+        "ilean_exact": true,
+        "axioms": {
+          "LondonLower.londonSpinEnergyExtend_core": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "LondonLower.actual_london_completed_spin_energy_bounds": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      },
+      {
+        "module": "LondonActualSpinCompletedWeakDerivative",
+        "source": {
+          "bytes": 8611,
+          "sha256": "8e0201acd8dac577e092266a52cce4b8c9c8b89fcd787b1f69df917847f122c9"
+        },
+        "imports": [
+          "LondonActualSpinEnergyReadouts"
+        ],
+        "fresh_object": {
+          "bytes": 1039776,
+          "sha256": "780aac7fce785c93148e19ba4b40c38c9f5ad443ddbdee0f60ce912cc6b733fc"
+        },
+        "fresh_ilean": {
+          "bytes": 26952,
+          "sha256": "e444a6a80a2c424b3d1df1b3787bf9205c27f4aff9308cf92b10bf07d1190f79"
+        },
+        "fresh_log": {
+          "bytes": 454,
+          "sha256": "8ff3a2132ab23287ddf85f0810fbbf43255a2ee18b844cdc96257f684d43ace6"
+        },
+        "return_code": 0,
+        "object_exact": true,
+        "ilean_exact": true,
+        "axioms": {
+          "LondonLower.actual_london_spin_completed_weak_derivative": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "LondonLower.actual_london_spin_energy_mass_injective": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      },
+      {
+        "module": "LondonActualSpinL2Sector",
+        "source": {
+          "bytes": 4409,
+          "sha256": "1bcc3da5a99f7ef874f45a8b8e44e49b8dbb558c54d98e63265723463d5a2a69"
+        },
+        "imports": [
+          "LondonActualSpinEnergyReadouts"
+        ],
+        "fresh_object": {
+          "bytes": 443848,
+          "sha256": "b0aa0ac94069e65fc4eb6a66fd57ab428078bab39d4775b4ddbb9a01df19d2dc"
+        },
+        "fresh_ilean": {
+          "bytes": 17372,
+          "sha256": "7a4d7b2c12560cf1ece122ba6566f9c46865cf01130a47155fea5b428e8db435"
+        },
+        "fresh_log": {
+          "bytes": 193,
+          "sha256": "0b9107a4ed3ce5d18f1c004a619069697ae84d131158943354f32faad54f09a8"
+        },
+        "return_code": 0,
+        "object_exact": true,
+        "ilean_exact": true,
+        "axioms": {
+          "LondonLower.londonSpinL2_norm_sq": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "LondonLower.londonSpinL2Sector_closed": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      },
+      {
+        "module": "LondonActualSpinL2Constraints",
+        "source": {
+          "bytes": 5073,
+          "sha256": "bef82b5549502f13d406174cc7fcd99a3ffe9e533af96a76e8c20ff887295af7"
+        },
+        "imports": [
+          "LondonActualSpinL2Sector"
+        ],
+        "fresh_object": {
+          "bytes": 518224,
+          "sha256": "d0806f6397d70dd6db89f7164c29ad00bb31d9d97919dbc8a2ce9648b62dad5c"
+        },
+        "fresh_ilean": {
+          "bytes": 11635,
+          "sha256": "46f72db49ff8459ef664b54ec06d99a972d6e0c6ee5e686c10c4d1e753732f5e"
+        },
+        "fresh_log": {
+          "bytes": 99,
+          "sha256": "69145dfb6976684dd1f1061be71cfcc40269496af034350c8375f8b1f2493b74"
+        },
+        "return_code": 0,
+        "object_exact": true,
+        "ilean_exact": true,
+        "axioms": {
+          "LondonLower.londonSpinL2Sector_ae_iff": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      },
+      {
+        "module": "LondonActualSpinL2SmoothDensity",
+        "source": {
+          "bytes": 2354,
+          "sha256": "d1367323cadff900f89c66eaa097bb7f77b87a81e987a640d104275f0f5622ee"
+        },
+        "imports": [
+          "LondonActualCompactSpinLinearCore"
+        ],
+        "fresh_object": {
+          "bytes": 193064,
+          "sha256": "dae6fa4e0f8f474b1a581cefb575cfca387d5f4441776fcfc912b1c4e9179a71"
+        },
+        "fresh_ilean": {
+          "bytes": 7731,
+          "sha256": "b03ff59d17cae6fef01edf21e37a2976c83fc3c0cd02c18072e4c56721b5c8da"
+        },
+        "fresh_log": {
+          "bytes": 108,
+          "sha256": "51f8df2edab132035b49521cfbe0b70835c6de754854a6bdf382433594b13101"
+        },
+        "return_code": 0,
+        "object_exact": true,
+        "ilean_exact": true,
+        "axioms": {
+          "LondonLower.actual_london_spin_sector_L2_dense": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      },
+      {
+        "module": "LondonActualSpinPhysicalEmbedding",
+        "source": {
+          "bytes": 6828,
+          "sha256": "a8f76980baee134a40d2e7c8682c542bd7ff28b12468e28b350893bee5020fb2"
+        },
+        "imports": [
+          "LondonActualSpinCompletedWeakDerivative",
+          "LondonActualSpinL2Constraints",
+          "LondonActualSpinL2SmoothDensity"
+        ],
+        "fresh_object": {
+          "bytes": 695416,
+          "sha256": "b8d9d1eb8c0a120a8883c2549e223ee70b3113ee7b65f852d03ec30d27f12174"
+        },
+        "fresh_ilean": {
+          "bytes": 17756,
+          "sha256": "0f6fdb52374e55e19f7f4394ad6f4c23324886d74066f15168703d468ab3e252"
+        },
+        "fresh_log": {
+          "bytes": 218,
+          "sha256": "528a688bee9411cb709b8b27cc2278a8245a00fefb5feb7316e1fee9a78b328a"
+        },
+        "return_code": 0,
+        "object_exact": true,
+        "ilean_exact": true,
+        "axioms": {
+          "LondonLower.londonSpinPhysicalEmbedding_injective": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "LondonLower.londonSpinPhysicalEmbedding_dense": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      },
+      {
+        "module": "LondonActualSelfAdjointRealShift",
+        "source": {
+          "bytes": 4423,
+          "sha256": "7b0bfbe76be1b150863e92eae8c5e30b04f0435964e26a646bc0ca0430c92ec8"
+        },
+        "imports": [
+          "LondonFormSpectralBottom"
+        ],
+        "fresh_object": {
+          "bytes": 300360,
+          "sha256": "5834498ffd56203c578e68aa85922b00ddd5eedffb25d780341175efbc7d22e7"
+        },
+        "fresh_ilean": {
+          "bytes": 9737,
+          "sha256": "bc7897ec834bbab1c458da980f8b37731baca5bb905ba0a0ccc47a66555fb772"
+        },
+        "fresh_log": {
+          "bytes": 224,
+          "sha256": "10d828d6f244c7f9c694f91f4fee48ca83fb2dcc0c6d42a2dada648ccd4480bb"
+        },
+        "return_code": 0,
+        "object_exact": true,
+        "ilean_exact": true,
+        "axioms": {
+          "LondonOperator.londonShiftedOperator_selfadjoint": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "LondonOperator.londonShiftedOperator_spectral_bottom": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      },
+      {
+        "module": "LondonActualManyBodyHamiltonian",
+        "source": {
+          "bytes": 8755,
+          "sha256": "123aa61b147242401b86a61aaac86dfc4ff870aedcda118d8352c4d5599086b5"
+        },
+        "imports": [
+          "LondonActualSpinPhysicalEmbedding",
+          "LondonActualSelfAdjointRealShift"
+        ],
+        "fresh_object": {
+          "bytes": 891496,
+          "sha256": "615b72e5b43b6f5b82fddc193b6c0f56e5ab56cc5354bd9cc536cdd3bd070a59"
+        },
+        "fresh_ilean": {
+          "bytes": 22302,
+          "sha256": "820a1898222de206e22b04932a1c4b89ef7800fd25c12db8b9ee45508c3415c9"
+        },
+        "fresh_log": {
+          "bytes": 546,
+          "sha256": "ecf04a2bbaae77f7a85584f09944fcc3125ab280bb01bd1a56fde8282d84e18c"
+        },
+        "return_code": 0,
+        "object_exact": true,
+        "ilean_exact": true,
+        "axioms": {
+          "LondonLower.actual_london_manybody_hamiltonian_selfadjoint": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "LondonLower.actual_london_manybody_hamiltonian_graph": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "LondonLower.actual_london_manybody_spectral_bottom": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      },
+      {
+        "module": "LondonActualGlobalSpectralLondonLaw",
+        "source": {
+          "bytes": 5764,
+          "sha256": "812957f7ef9db54cf604688d694c7e7b91ff34c2c65be22115d0f3017139d96e"
+        },
+        "imports": [
+          "LondonActualManyBodyHamiltonian",
+          "LondonActualGlobalOperatorC6LondonLaw"
+        ],
+        "fresh_object": {
+          "bytes": 394496,
+          "sha256": "6997970152eb17f707b277b3c483b5d495eef1ee383ddadbf3979e5f2ea90767"
+        },
+        "fresh_ilean": {
+          "bytes": 19598,
+          "sha256": "2282c0206210877fb52d880304a9dd0e1e2112821b40dbf82a0d2ea2901e2286"
+        },
+        "fresh_log": {
+          "bytes": 272,
+          "sha256": "5c81f12d5f92e99f09175342e526f87376597970ebb3c0a9110b2e211d3e0cbb"
+        },
+        "return_code": 0,
+        "object_exact": true,
+        "ilean_exact": true,
+        "axioms": {
+          "LondonLower.actual_london_global_uniform_total_spin_spectral_London_law": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "LondonLower.actual_london_global_uniform_unrestricted_spectral_London_law": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      }
+    ]
+  }
+}

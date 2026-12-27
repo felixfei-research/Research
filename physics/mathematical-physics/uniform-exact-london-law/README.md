@@ -22,10 +22,10 @@ After subtraction of the exact dimer energies, the [Axilrod–Teller–Muto term
 
 ## Lean
 
-Actual two-sided variational London law for N ≥ 2 on the physical weak H¹ domain, unrestricted and each nonempty total-spin sector, with the coefficient identified as the physical complex two-atom self-adjoint operator inverse pairing. The full manybody Hamiltonian spectral-bottom identification and numerical C₆ remain external.
+Actual uniform two-sided London law for N ≥ 2, unrestricted and each nonempty permitted total-spin sector, with the physical self-adjoint many-body Hamiltonian real-resolvent spectral bottom and physical complex two-atom operator inverse pairing C₆. Numerical C₆ and a separate general nonreal-spectrum exclusion theorem are not formalized.
 
 - [Coercive-form exhaustion for the London pair resolvent](lean/README.md)
-- [Uniform two-sided London law with the physical complex two-atom operator coefficient](lean-physical-london-law/README.md)
+- [Uniform two-sided London law for the physical self-adjoint many-body Hamiltonian](lean-physical-london-law/README.md)
 - [Uniform London upper bound from local physical form data](lean-uniform-relative-upper/README.md)
 
 <!-- /proof packages -->
