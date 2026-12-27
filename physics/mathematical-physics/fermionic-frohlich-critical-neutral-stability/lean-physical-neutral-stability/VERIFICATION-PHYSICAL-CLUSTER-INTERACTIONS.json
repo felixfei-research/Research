@@ -1,0 +1,795 @@
+{
+  "scope": "The previously verified self-adjoint physical neutral Hamiltonian, stability inequality and compact-core spectral variational identity remain unchanged. The translated physical cluster product retains exact mass, phonon number and electronic kinetic factorization. The full finite compact cluster trial now has an exact intracluster ordered Coulomb repulsion decomposition and a cross repulsion upper bound of order inverse separation. For a fixed adjacent left or right phonon-sector pair with the other cluster as spectator, the original integrated physical field expectation has the exact annihilation coefficient, exact intra-cluster field times spectator mass and a remote error bounded by inverse squared separation with translation-independent integrals. The full finite occupation sum of field terms, energy subadditivity and the thermodynamic limit remain outside this verification. No sharp kinetic Lieb–Thirring constant or UV-cutoff convergence is claimed.",
+  "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+  "mathlib_commit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "previous_source_modules": 717,
+  "previous_named_audits": 1269,
+  "new_source_modules": 21,
+  "new_named_audits": 41,
+  "combined_source_modules": 738,
+  "combined_named_audits": 1310,
+  "native_replay": {
+    "date": "2026-12-27",
+    "host_architecture": "arm64-darwin",
+    "status": "PASS",
+    "previous_and_shared_exact_sources_and_objects_rehashed_before_and_after": 717,
+    "new_fresh_object_and_interface_byte_matches": 21,
+    "direct_stock_source_fingerprints": 46,
+    "new_entries": [
+      {
+        "module": "FrohlichActualClusterInsertPerm",
+        "source": {
+          "bytes": 2540,
+          "sha256": "526b6292c324f66f8613ab674bb8359b957d208a5b155d73f72985a16a1f2ba4"
+        },
+        "imports": [
+          "FrohlichActualClusterFiniteKinetic"
+        ],
+        "object": {
+          "bytes": 149024,
+          "sha256": "01462f79a3f3d211565bf22c063755a10a469882ec49424958ca512f14f2ae4d"
+        },
+        "ilean": {
+          "bytes": 9246,
+          "sha256": "c88998d5fb7f96dbe27db08a3ae6387a09fa75bdebef1b8a311d30964f4dd3b7"
+        },
+        "log": {
+          "bytes": 101,
+          "sha256": "c519a3f187104ea7eca115942dd5aa83d185ec12a9d61aa24bf8322fedf1ea0b"
+        },
+        "rc": 0,
+        "same_development_object": true,
+        "same_development_ilean": true,
+        "axioms": {
+          "NeutralFrohlichFock.cluster_insert_cons": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      },
+      {
+        "module": "FrohlichActualClusterRepulsionWeight",
+        "source": {
+          "bytes": 3111,
+          "sha256": "c8a5b01ea7c5fcde2a01e46be654dbc8250695c7c0dfc085926b398a8f648d9d"
+        },
+        "imports": [
+          "FrohlichActualClusterFiniteKinetic"
+        ],
+        "object": {
+          "bytes": 212208,
+          "sha256": "0bca425de1220b1eaebe8dc9721aaaad083b91cae986192b45a24c986acb6e3d"
+        },
+        "ilean": {
+          "bytes": 8374,
+          "sha256": "b709ec60f8a22866a3717745f4d8393141f3c6b747b5e4183ec24ddde4d218d5"
+        },
+        "log": {
+          "bytes": 224,
+          "sha256": "cd5f4a637cbf9204949b63d68ff98c5c14d349967fbb86a2cdbb651647a50fae"
+        },
+        "rc": 0,
+        "same_development_object": true,
+        "same_development_ilean": true,
+        "axioms": {
+          "NeutralFrohlichFock.repulsion_weight_cluster_split": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "NeutralFrohlichFock.repulsion_weight_cluster_bound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      },
+      {
+        "module": "FrohlichActualClusterInsertAlign",
+        "source": {
+          "bytes": 5699,
+          "sha256": "ec496ac9660dbedd01e0cc9f786fa2ca4113bb457bd31d7bed411b5fdbce429a"
+        },
+        "imports": [
+          "FrohlichActualClusterInsertPerm"
+        ],
+        "object": {
+          "bytes": 216664,
+          "sha256": "650f88725fc7f4be3bce536f0b53549ab6a59f2ca9862d2721939170bb327bd3"
+        },
+        "ilean": {
+          "bytes": 18878,
+          "sha256": "d849a14fa2012aa8c2d97a8e0e4e1bc8bd3d649ee1233365af56b96611536cec"
+        },
+        "log": {
+          "bytes": 2090,
+          "sha256": "87f59792b0ba97a116d09ee220bb9293569ae2b15c3e604e182348f5f2c7d193"
+        },
+        "rc": 0,
+        "same_development_object": true,
+        "same_development_ilean": true,
+        "axioms": {
+          "NeutralFrohlichFock.cluster_left_insert_aligned_left": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "NeutralFrohlichFock.cluster_right_insert_aligned_right": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      },
+      {
+        "module": "FrohlichActualClusterRepulsionIntegral",
+        "source": {
+          "bytes": 3903,
+          "sha256": "dfb57ad434b98d6d1d209c6c541e02a4b15771f971922730f19b984930acb721"
+        },
+        "imports": [
+          "FrohlichActualClusterRepulsionWeight"
+        ],
+        "object": {
+          "bytes": 214768,
+          "sha256": "c100348b7d2a04a335a339fb146bc17e01cc2d4fbf79fff4a1f31d39583eb2f2"
+        },
+        "ilean": {
+          "bytes": 14781,
+          "sha256": "5ebb8102aa302f7ea05d409a9082323de41dd29d434e6c66b38b72c2b3a37c3c"
+        },
+        "log": {
+          "bytes": 230,
+          "sha256": "a1d0fcca2935b221a8dc473cc5dc80c94a6560b7a1896055453efd66f89dcc80"
+        },
+        "rc": 0,
+        "same_development_object": true,
+        "same_development_ilean": true,
+        "axioms": {
+          "NeutralFrohlichFock.actual_sector_repulsion_integrable": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "NeutralFrohlichFock.actual_sector_repulsion_original": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      },
+      {
+        "module": "FrohlichActualClusterAlignSupport",
+        "source": {
+          "bytes": 4712,
+          "sha256": "8ea356aeb91b7aaccaafc7412ad421a0446fa67fc7ca070712c8c5f327ac4dc9"
+        },
+        "imports": [
+          "FrohlichActualClusterInsertAlign"
+        ],
+        "object": {
+          "bytes": 204744,
+          "sha256": "37387f3376134557917b31125f510b1872e9b9e79898cb2d1726fc41b204f607"
+        },
+        "ilean": {
+          "bytes": 11668,
+          "sha256": "289534303a4eab4cc45d4de7aa9b793d0cb9a3fe61a88125aeb59945801147f8"
+        },
+        "log": {
+          "bytes": 329,
+          "sha256": "1587502694ab0273945edb225db5a973c9885ddb6937466a2452173bdebcaf0e"
+        },
+        "rc": 0,
+        "same_development_object": true,
+        "same_development_ilean": true,
+        "axioms": {
+          "NeutralFrohlichFock.cluster_alignment_blocks": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "NeutralFrohlichFock.cluster_left_insert_alignment": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "NeutralFrohlichFock.cluster_right_insert_alignment": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      },
+      {
+        "module": "FrohlichActualClusterRepulsionFactor",
+        "source": {
+          "bytes": 9855,
+          "sha256": "f10116412052f2b2d72309f042024fd2545fa715f2a965658d469be12e70bdf3"
+        },
+        "imports": [
+          "FrohlichActualClusterRepulsionIntegral"
+        ],
+        "object": {
+          "bytes": 588288,
+          "sha256": "21d1faca46133dd0f1d7b75dab2f00e0969551d4c44fc8a815f48035d1cf0796"
+        },
+        "ilean": {
+          "bytes": 27622,
+          "sha256": "c8abee341cc70e769da02561833b323db3e291b47676089f9836df1d7d5618b0"
+        },
+        "log": {
+          "bytes": 631,
+          "sha256": "50d105883eee047cfb9fd03b0401625ba7857bfb2a42ad4e0a5474e7302ba15c"
+        },
+        "rc": 0,
+        "same_development_object": true,
+        "same_development_ilean": true,
+        "axioms": {
+          "NeutralFrohlichFock.cluster_raw_repulsion_decomposition": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "NeutralFrohlichFock.actual_cluster_sector_repulsion": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      },
+      {
+        "module": "FrohlichActualClusterFiniteRepulsion",
+        "source": {
+          "bytes": 7281,
+          "sha256": "90c2b8ebe4358d053fbb9726980408547492fbb2e11e2662a2c0f523bd8eadf8"
+        },
+        "imports": [
+          "FrohlichActualClusterRepulsionFactor"
+        ],
+        "object": {
+          "bytes": 436456,
+          "sha256": "7823866da6df67cb032f6523cfa9cd8902142e4eb902fa32a9094fe2eca48299"
+        },
+        "ilean": {
+          "bytes": 22400,
+          "sha256": "4d75f6fac36e875a1b419362710baa4be02dd5160bc861c72189835f5264d740"
+        },
+        "log": {
+          "bytes": 126,
+          "sha256": "613360050b1b9ab82d1fe4b90386f0c700877f38926d981f706e187551f61983"
+        },
+        "rc": 0,
+        "same_development_object": true,
+        "same_development_ilean": true,
+        "axioms": {
+          "NeutralFrohlichFock.actual_cluster_finite_fock_repulsion_upper": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      },
+      {
+        "module": "FrohlichActualClusterAdjacentOrbit",
+        "source": {
+          "bytes": 7275,
+          "sha256": "f5e0913cd9b13eb3160b6fa90c57fbc0d6e240609da78572f8eb0ccd0112eae2"
+        },
+        "imports": [
+          "FrohlichActualClusterAlignSupport",
+          "FrohlichActualClusterFiniteRepulsion"
+        ],
+        "object": {
+          "bytes": 270304,
+          "sha256": "d7f49516361b16cce93586c69ca76f418c60159eefaff818a4ffd7263de5f637"
+        },
+        "ilean": {
+          "bytes": 22196,
+          "sha256": "d1bc7cb5c1271034391253402e1a6c08fd7e60238a1e10ff845555bfdb8a36aa"
+        },
+        "log": {
+          "bytes": 229,
+          "sha256": "81790ad5aeac5c2bd304c4c70e361091554159b1e842a50263d591d01e57f49c"
+        },
+        "rc": 0,
+        "same_development_object": true,
+        "same_development_ilean": true,
+        "axioms": {
+          "NeutralFrohlichFock.actual_cluster_left_double_orbit": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "NeutralFrohlichFock.actual_cluster_right_double_orbit": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      },
+      {
+        "module": "FrohlichActualClusterFieldCoefficient",
+        "source": {
+          "bytes": 3465,
+          "sha256": "7e2b46a21327248feb5aa1eddfbdff4f01f23e755e8439a50b86095be1b299f8"
+        },
+        "imports": [
+          "FrohlichActualClusterAdjacentOrbit",
+          "FrohlichActualClusterCardinality"
+        ],
+        "object": {
+          "bytes": 290256,
+          "sha256": "a5d3660e5e22d724779b2fc26b5c9aff1236ec125e7a1830287d971d7930aa66"
+        },
+        "ilean": {
+          "bytes": 9274,
+          "sha256": "ff2c46326f398991188f4d3c90586dff2c04ee26f6716485d29732fc1356bf62"
+        },
+        "log": {
+          "bytes": 225,
+          "sha256": "59205790735a53a4cc36986ba7a501e9a9e682d5dccff9099b56834d811608ea"
+        },
+        "rc": 0,
+        "same_development_object": true,
+        "same_development_ilean": true,
+        "axioms": {
+          "NeutralFrohlichFock.cluster_left_field_coefficient": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "NeutralFrohlichFock.cluster_right_field_coefficient": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      },
+      {
+        "module": "FrohlichActualClusterAdjacentPair",
+        "source": {
+          "bytes": 8667,
+          "sha256": "4b65692c8b54630775d92bf43b2c9abab0fa74e4f9bedc57f6e621fa36452105"
+        },
+        "imports": [
+          "FrohlichActualClusterFieldCoefficient"
+        ],
+        "object": {
+          "bytes": 370224,
+          "sha256": "ebcc7dde6019c4b1f099063a27555b64c1ed7a6b51693baca5f3f195334ccf07"
+        },
+        "ilean": {
+          "bytes": 30492,
+          "sha256": "8f23ae0d59e9f84729bfe8a3b5bbc721b8f0332a6196dd1d7a9cb7f4747f9622"
+        },
+        "log": {
+          "bytes": 229,
+          "sha256": "577bbbf1982a5358152cf3b634a5482d99c9a793bae53f227950ba43c6d0455a"
+        },
+        "rc": 0,
+        "same_development_object": true,
+        "same_development_ilean": true,
+        "axioms": {
+          "NeutralFrohlichFock.actual_cluster_left_pair_density": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "NeutralFrohlichFock.actual_cluster_right_pair_density": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      },
+      {
+        "module": "FrohlichActualClusterNormalizedPair",
+        "source": {
+          "bytes": 3673,
+          "sha256": "e1b84f2511b6d746d59138af5ce79cfc480dc26a1604f966ec7a80579c4fe40e"
+        },
+        "imports": [
+          "FrohlichActualClusterAdjacentPair"
+        ],
+        "object": {
+          "bytes": 257888,
+          "sha256": "3ba4a70256e65935a18c180fe5f9211aa06a0c00fcaf0b80e787c76c946024c5"
+        },
+        "ilean": {
+          "bytes": 12688,
+          "sha256": "80875ac59bef4251a872c28d9e018148c740f8fb59951d8779108ab1b4e8301d"
+        },
+        "log": {
+          "bytes": 235,
+          "sha256": "fe6cfe224eda5345670c7548fe62fc1ea8ae40d6e1d8dfc617a061b24294f1fd"
+        },
+        "rc": 0,
+        "same_development_object": true,
+        "same_development_ilean": true,
+        "axioms": {
+          "NeutralFrohlichFock.actual_cluster_left_normalized_pair": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "NeutralFrohlichFock.actual_cluster_right_normalized_pair": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      },
+      {
+        "module": "FrohlichActualClusterPhononPairIntegral",
+        "source": {
+          "bytes": 6256,
+          "sha256": "c7ee3b02991ea0d3d933af7652591648eb7b3d5c72094900d0b5b0b2fa6df211"
+        },
+        "imports": [
+          "FrohlichActualClusterNormalizedPair"
+        ],
+        "object": {
+          "bytes": 238448,
+          "sha256": "f3ee386ff57f5f228825df0cd5b91892d2a13e6a5ebb621eb54b16e196778f76"
+        },
+        "ilean": {
+          "bytes": 20950,
+          "sha256": "09ce1f52eac53580edc91f157c33486db1f2feedacaf4377aae03243fdb7f2cd"
+        },
+        "log": {
+          "bytes": 231,
+          "sha256": "12ba7c598e449c62780b87bc7d50f4291e90735b764fd87b6b5ed67edc5f5d18"
+        },
+        "rc": 0,
+        "same_development_object": true,
+        "same_development_ilean": true,
+        "axioms": {
+          "NeutralFrohlichFock.cluster_left_phonon_pair_integral": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "NeutralFrohlichFock.cluster_right_phonon_pair_integral": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      },
+      {
+        "module": "FrohlichActualClusterFieldPhononAverage",
+        "source": {
+          "bytes": 7108,
+          "sha256": "317d35924b05b8d72ca8ec08d641651beeaa98a42e1ed7ce439037bae956c53e"
+        },
+        "imports": [
+          "FrohlichActualClusterPhononPairIntegral"
+        ],
+        "object": {
+          "bytes": 288784,
+          "sha256": "fe812bfb26beb1fe7ccb49928ccdebca935da729b4eadc16ed75912299079d06"
+        },
+        "ilean": {
+          "bytes": 23385,
+          "sha256": "3332933d12bd6cfd5a95c69b5a70a9dcd13d4022242106da295547eb0deaf86d"
+        },
+        "log": {
+          "bytes": 233,
+          "sha256": "2729078064af3eefd36348ad4d17dc62a6a9abe199e33b115a53382e05ed9a59"
+        },
+        "rc": 0,
+        "same_development_object": true,
+        "same_development_ilean": true,
+        "axioms": {
+          "NeutralFrohlichFock.actual_cluster_left_phonon_average": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "NeutralFrohlichFock.actual_cluster_right_phonon_average": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      },
+      {
+        "module": "FrohlichActualClusterFieldSupport",
+        "source": {
+          "bytes": 8810,
+          "sha256": "91ec7e6a7f96a22358217769c83499645596f8250cb907095b4e6a3849998767"
+        },
+        "imports": [
+          "FrohlichActualClusterFieldPhononAverage"
+        ],
+        "object": {
+          "bytes": 357520,
+          "sha256": "a2e3498aeba6cc0b0b337a5e5a94d1dc8ee8d97aff1354ae5f49d5dfde0ac809"
+        },
+        "ilean": {
+          "bytes": 27928,
+          "sha256": "c9f6c797e6371930a6610b611962b1c03d0fd8087bd6f891343fa760dce978d0"
+        },
+        "log": {
+          "bytes": 241,
+          "sha256": "d937f625681c42e127a65780a693c3741be45a14245441b45157dbfa5fa74df6"
+        },
+        "rc": 0,
+        "same_development_object": true,
+        "same_development_ilean": true,
+        "axioms": {
+          "NeutralFrohlichFock.actual_cluster_left_phonon_average_all": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "NeutralFrohlichFock.actual_cluster_right_phonon_average_all": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      },
+      {
+        "module": "FrohlichActualClusterFieldFactorRegularity",
+        "source": {
+          "bytes": 6987,
+          "sha256": "f23a432d5ca3deb3b8377e072c95f47677b156750239b50e728092369833fc32"
+        },
+        "imports": [
+          "FrohlichActualClusterFieldSupport"
+        ],
+        "object": {
+          "bytes": 394264,
+          "sha256": "bdf1823ef5c3d36af26588dc1b422fc82e2bcbc5f15e56859c3c7c2541dbab84"
+        },
+        "ilean": {
+          "bytes": 20854,
+          "sha256": "6acc510fc9c418bbeac605a3feea76187a839f4cd3e6e027f3a4db593af4df7a"
+        },
+        "log": {
+          "bytes": 1174,
+          "sha256": "1520674d95de5ffa5ce34dba8b9e99cbaf55094dd9b919e4c7910be928ed291a"
+        },
+        "rc": 0,
+        "same_development_object": true,
+        "same_development_ilean": true,
+        "axioms": {
+          "NeutralFrohlichFock.cluster_left_phonon_factor_regular": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "NeutralFrohlichFock.cluster_right_phonon_factor_regular": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      },
+      {
+        "module": "FrohlichActualClusterElectronFieldAverage",
+        "source": {
+          "bytes": 7096,
+          "sha256": "57e999dbefce6bc51961acf2793253d5ed39baeb252633c2c4a4a2f0f31ffeb4"
+        },
+        "imports": [
+          "FrohlichActualClusterFieldFactorRegularity"
+        ],
+        "object": {
+          "bytes": 418856,
+          "sha256": "7d8bd6bccd8661b6bbc94619bbe38321f257c1b02d0688b7ef5b436e001a3e7a"
+        },
+        "ilean": {
+          "bytes": 18090,
+          "sha256": "ef28ef1cabb54858e4d68887cb4eca2d43e0f6c571cecba9401c46f554895f14"
+        },
+        "log": {
+          "bytes": 979,
+          "sha256": "9c1fc14f637b8c44f8a6a63793383ec8d9112650ba2572ca26202be7fc7d8d59"
+        },
+        "rc": 0,
+        "same_development_object": true,
+        "same_development_ilean": true,
+        "axioms": {
+          "NeutralFrohlichFock.cluster_vertex_average_integral": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      },
+      {
+        "module": "FrohlichActualClusterFixedField",
+        "source": {
+          "bytes": 4233,
+          "sha256": "6d371d223dff318f96e2cb10e8af83eab98c446a3d74ae9f0dfa0cccdef4748c"
+        },
+        "imports": [
+          "FrohlichActualClusterElectronFieldAverage"
+        ],
+        "object": {
+          "bytes": 164168,
+          "sha256": "5ada958a00341e786fb1b2ec21dce8a8a59444cff205e231a2fce8fd8f969580"
+        },
+        "ilean": {
+          "bytes": 15087,
+          "sha256": "3d03e023457e790640227729f0a9e3ca3719f8e8771ccc0b97e2efa542402a28"
+        },
+        "log": {
+          "bytes": 233,
+          "sha256": "75d13ccf37fe45b3a183e361b550cee365a67ff3f803741905a8b860e565a4a5"
+        },
+        "rc": 0,
+        "same_development_object": true,
+        "same_development_ilean": true,
+        "axioms": {
+          "NeutralFrohlichFock.actual_cluster_left_adjacent_field": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "NeutralFrohlichFock.actual_cluster_right_adjacent_field": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      },
+      {
+        "module": "FrohlichActualClusterIntraField",
+        "source": {
+          "bytes": 7711,
+          "sha256": "78441d0ff226df2292ee6aba074ee8dbe22464c28fa3511eb01659b4210cad81"
+        },
+        "imports": [
+          "FrohlichActualClusterFixedField"
+        ],
+        "object": {
+          "bytes": 325680,
+          "sha256": "579c26d24e9acb9764c24ad5c0e4cff8e1efd19539a4569f66addbce5f2dd74a"
+        },
+        "ilean": {
+          "bytes": 24386,
+          "sha256": "51abcde0e856cd01f2ec8a35543e8b19fbbe52769db308a9d854b66b91e7ae9f"
+        },
+        "log": {
+          "bytes": 1204,
+          "sha256": "60fdc259dac7210b310fa18d0158adaa2ba7aad56835422b74aea15756032c64"
+        },
+        "rc": 0,
+        "same_development_object": true,
+        "same_development_ilean": true,
+        "axioms": {
+          "NeutralFrohlichFock.cluster_left_field_intra_exact": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "NeutralFrohlichFock.cluster_right_field_intra_exact": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      },
+      {
+        "module": "FrohlichActualClusterRemoteFieldBound",
+        "source": {
+          "bytes": 3175,
+          "sha256": "921086a874fb4fe5aabb4514cf1e5120beba9ba0067ffd1dc5db88a2001d8afe"
+        },
+        "imports": [
+          "FrohlichActualClusterIntraField"
+        ],
+        "object": {
+          "bytes": 170896,
+          "sha256": "2408760d7d06151123f83fa3446a79eac71e72c8c0901b141da99ba8a3a3042a"
+        },
+        "ilean": {
+          "bytes": 9278,
+          "sha256": "f9464f0df7d32ed2ed2a5c74900f8518f6a41ad48186696b59b654f6645ce2c9"
+        },
+        "log": {
+          "bytes": 273,
+          "sha256": "d716be9195a9bdf7bc9410cadad0a17275008c1f42eb6932a7247b54224d424a"
+        },
+        "rc": 0,
+        "same_development_object": true,
+        "same_development_ilean": true,
+        "axioms": {
+          "NeutralFrohlichFock.cluster_selected_vertex_bound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      },
+      {
+        "module": "FrohlichActualClusterRemoteField",
+        "source": {
+          "bytes": 6990,
+          "sha256": "cd30683cfdca339190fb51f518fb49b2590a3ef37843579b646dd2e668963d59"
+        },
+        "imports": [
+          "FrohlichActualClusterRemoteFieldBound"
+        ],
+        "object": {
+          "bytes": 306512,
+          "sha256": "07c68026b9752890127c97038eafdc0b06609468bb324918a40385e6ab6cc818"
+        },
+        "ilean": {
+          "bytes": 21274,
+          "sha256": "627c3f66bc01625cdb08009dc7d9d08b4528db8dc7c3ae65af076cf550d905f4"
+        },
+        "log": {
+          "bytes": 424,
+          "sha256": "c60636ae4a14319c43484965c63b49b68121e47f0700e149d25b1a9eca3c64cc"
+        },
+        "rc": 0,
+        "same_development_object": true,
+        "same_development_ilean": true,
+        "axioms": {
+          "NeutralFrohlichFock.cluster_left_remote_bound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "NeutralFrohlichFock.cluster_right_remote_bound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "NeutralFrohlichFock.cluster_left_factor_L1": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "NeutralFrohlichFock.cluster_right_factor_L1": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      },
+      {
+        "module": "FrohlichActualClusterAdjacentFieldDecay",
+        "source": {
+          "bytes": 4770,
+          "sha256": "1f9e53a584e3cf55a517168246ca1ebaeddeca4adb5f43efef36784f7a4f7760"
+        },
+        "imports": [
+          "FrohlichActualClusterRemoteField"
+        ],
+        "object": {
+          "bytes": 304112,
+          "sha256": "2ed5528a167bd6f999259c2e453e895943fe0c747385ceb34283044d37d1334e"
+        },
+        "ilean": {
+          "bytes": 17649,
+          "sha256": "8f6f72e1c31b47e7ebc5ead3f812ff293ce2600f5c7e36e0d53b7bf3cba1ad20"
+        },
+        "log": {
+          "bytes": 231,
+          "sha256": "ad2172b0b322e38353bb28ebeb041130b63fc75f615664416959f6f74c6ae3ff"
+        },
+        "rc": 0,
+        "same_development_object": true,
+        "same_development_ilean": true,
+        "axioms": {
+          "NeutralFrohlichFock.cluster_left_adjacent_field_decay": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "NeutralFrohlichFock.cluster_right_adjacent_field_decay": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    ]
+  }
+}

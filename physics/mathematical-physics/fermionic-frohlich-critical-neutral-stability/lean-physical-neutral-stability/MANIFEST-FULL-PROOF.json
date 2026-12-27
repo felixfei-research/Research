@@ -1,14 +1,14 @@
 {
-  "theorem": "Exact neutral physical Hamiltonian stability, nonempty compact-core spectral variational identity, and separated cluster mass, phonon number and electron kinetic factorization",
+  "theorem": "Exact neutral physical Hamiltonian stability, compact-core spectral variational identity, separated cluster mass, number, kinetic and Coulomb repulsion, and exact adjacent-sector field with inverse-square separation decay",
   "paper_path": "../fermionic-frohlich-critical-neutral-stability.pdf",
   "paper_sha256": "4975a1a87748d99b580e502a54cdaa382a135669931d1d93b896d93860d2f6af",
   "paper_tex_sha256": "4b4ba66cd2340b9c27fd5b218c480fa084eab520dbf69577b6d7e0891012dfcf",
   "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
   "mathlib_commit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
-  "proof_modules": 717,
+  "proof_modules": 738,
   "audit_roots": 1,
-  "named_statement_count": 1269,
-  "named_axiom_occurrences": 1269,
+  "named_statement_count": 1310,
+  "named_axiom_occurrences": 1310,
   "direct_stock_imports": [
     "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
     "Mathlib.Algebra.BigOperators.Ring.Finset",
@@ -15222,6 +15222,465 @@
       ],
       "axioms": {
         "NeutralFrohlichFock.actual_cluster_finite_fock_kinetic": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "FrohlichActualClusterInsertPerm",
+      "source": "FrohlichActualClusterInsertPerm.lean",
+      "bytes": 2540,
+      "sha256": "526b6292c324f66f8613ab674bb8359b957d208a5b155d73f72985a16a1f2ba4",
+      "audit_only": false,
+      "project_imports": [
+        "FrohlichActualClusterFiniteKinetic"
+      ],
+      "axioms": {
+        "NeutralFrohlichFock.cluster_insert_cons": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "FrohlichActualClusterRepulsionWeight",
+      "source": "FrohlichActualClusterRepulsionWeight.lean",
+      "bytes": 3111,
+      "sha256": "c8a5b01ea7c5fcde2a01e46be654dbc8250695c7c0dfc085926b398a8f648d9d",
+      "audit_only": false,
+      "project_imports": [
+        "FrohlichActualClusterFiniteKinetic"
+      ],
+      "axioms": {
+        "NeutralFrohlichFock.repulsion_weight_cluster_split": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeutralFrohlichFock.repulsion_weight_cluster_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "FrohlichActualClusterInsertAlign",
+      "source": "FrohlichActualClusterInsertAlign.lean",
+      "bytes": 5699,
+      "sha256": "ec496ac9660dbedd01e0cc9f786fa2ca4113bb457bd31d7bed411b5fdbce429a",
+      "audit_only": false,
+      "project_imports": [
+        "FrohlichActualClusterInsertPerm"
+      ],
+      "axioms": {
+        "NeutralFrohlichFock.cluster_left_insert_aligned_left": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeutralFrohlichFock.cluster_right_insert_aligned_right": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "FrohlichActualClusterRepulsionIntegral",
+      "source": "FrohlichActualClusterRepulsionIntegral.lean",
+      "bytes": 3903,
+      "sha256": "dfb57ad434b98d6d1d209c6c541e02a4b15771f971922730f19b984930acb721",
+      "audit_only": false,
+      "project_imports": [
+        "FrohlichActualClusterRepulsionWeight"
+      ],
+      "axioms": {
+        "NeutralFrohlichFock.actual_sector_repulsion_integrable": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeutralFrohlichFock.actual_sector_repulsion_original": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "FrohlichActualClusterAlignSupport",
+      "source": "FrohlichActualClusterAlignSupport.lean",
+      "bytes": 4712,
+      "sha256": "8ea356aeb91b7aaccaafc7412ad421a0446fa67fc7ca070712c8c5f327ac4dc9",
+      "audit_only": false,
+      "project_imports": [
+        "FrohlichActualClusterInsertAlign"
+      ],
+      "axioms": {
+        "NeutralFrohlichFock.cluster_alignment_blocks": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeutralFrohlichFock.cluster_left_insert_alignment": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeutralFrohlichFock.cluster_right_insert_alignment": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "FrohlichActualClusterRepulsionFactor",
+      "source": "FrohlichActualClusterRepulsionFactor.lean",
+      "bytes": 9855,
+      "sha256": "f10116412052f2b2d72309f042024fd2545fa715f2a965658d469be12e70bdf3",
+      "audit_only": false,
+      "project_imports": [
+        "FrohlichActualClusterRepulsionIntegral"
+      ],
+      "axioms": {
+        "NeutralFrohlichFock.cluster_raw_repulsion_decomposition": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeutralFrohlichFock.actual_cluster_sector_repulsion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "FrohlichActualClusterFiniteRepulsion",
+      "source": "FrohlichActualClusterFiniteRepulsion.lean",
+      "bytes": 7281,
+      "sha256": "90c2b8ebe4358d053fbb9726980408547492fbb2e11e2662a2c0f523bd8eadf8",
+      "audit_only": false,
+      "project_imports": [
+        "FrohlichActualClusterRepulsionFactor"
+      ],
+      "axioms": {
+        "NeutralFrohlichFock.actual_cluster_finite_fock_repulsion_upper": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "FrohlichActualClusterAdjacentOrbit",
+      "source": "FrohlichActualClusterAdjacentOrbit.lean",
+      "bytes": 7275,
+      "sha256": "f5e0913cd9b13eb3160b6fa90c57fbc0d6e240609da78572f8eb0ccd0112eae2",
+      "audit_only": false,
+      "project_imports": [
+        "FrohlichActualClusterAlignSupport",
+        "FrohlichActualClusterFiniteRepulsion"
+      ],
+      "axioms": {
+        "NeutralFrohlichFock.actual_cluster_left_double_orbit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeutralFrohlichFock.actual_cluster_right_double_orbit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "FrohlichActualClusterFieldCoefficient",
+      "source": "FrohlichActualClusterFieldCoefficient.lean",
+      "bytes": 3465,
+      "sha256": "7e2b46a21327248feb5aa1eddfbdff4f01f23e755e8439a50b86095be1b299f8",
+      "audit_only": false,
+      "project_imports": [
+        "FrohlichActualClusterAdjacentOrbit",
+        "FrohlichActualClusterCardinality"
+      ],
+      "axioms": {
+        "NeutralFrohlichFock.cluster_left_field_coefficient": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeutralFrohlichFock.cluster_right_field_coefficient": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "FrohlichActualClusterAdjacentPair",
+      "source": "FrohlichActualClusterAdjacentPair.lean",
+      "bytes": 8667,
+      "sha256": "4b65692c8b54630775d92bf43b2c9abab0fa74e4f9bedc57f6e621fa36452105",
+      "audit_only": false,
+      "project_imports": [
+        "FrohlichActualClusterFieldCoefficient"
+      ],
+      "axioms": {
+        "NeutralFrohlichFock.actual_cluster_left_pair_density": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeutralFrohlichFock.actual_cluster_right_pair_density": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "FrohlichActualClusterNormalizedPair",
+      "source": "FrohlichActualClusterNormalizedPair.lean",
+      "bytes": 3673,
+      "sha256": "e1b84f2511b6d746d59138af5ce79cfc480dc26a1604f966ec7a80579c4fe40e",
+      "audit_only": false,
+      "project_imports": [
+        "FrohlichActualClusterAdjacentPair"
+      ],
+      "axioms": {
+        "NeutralFrohlichFock.actual_cluster_left_normalized_pair": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeutralFrohlichFock.actual_cluster_right_normalized_pair": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "FrohlichActualClusterPhononPairIntegral",
+      "source": "FrohlichActualClusterPhononPairIntegral.lean",
+      "bytes": 6256,
+      "sha256": "c7ee3b02991ea0d3d933af7652591648eb7b3d5c72094900d0b5b0b2fa6df211",
+      "audit_only": false,
+      "project_imports": [
+        "FrohlichActualClusterNormalizedPair"
+      ],
+      "axioms": {
+        "NeutralFrohlichFock.cluster_left_phonon_pair_integral": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeutralFrohlichFock.cluster_right_phonon_pair_integral": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "FrohlichActualClusterFieldPhononAverage",
+      "source": "FrohlichActualClusterFieldPhononAverage.lean",
+      "bytes": 7108,
+      "sha256": "317d35924b05b8d72ca8ec08d641651beeaa98a42e1ed7ce439037bae956c53e",
+      "audit_only": false,
+      "project_imports": [
+        "FrohlichActualClusterPhononPairIntegral"
+      ],
+      "axioms": {
+        "NeutralFrohlichFock.actual_cluster_left_phonon_average": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeutralFrohlichFock.actual_cluster_right_phonon_average": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "FrohlichActualClusterFieldSupport",
+      "source": "FrohlichActualClusterFieldSupport.lean",
+      "bytes": 8810,
+      "sha256": "91ec7e6a7f96a22358217769c83499645596f8250cb907095b4e6a3849998767",
+      "audit_only": false,
+      "project_imports": [
+        "FrohlichActualClusterFieldPhononAverage"
+      ],
+      "axioms": {
+        "NeutralFrohlichFock.actual_cluster_left_phonon_average_all": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeutralFrohlichFock.actual_cluster_right_phonon_average_all": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "FrohlichActualClusterFieldFactorRegularity",
+      "source": "FrohlichActualClusterFieldFactorRegularity.lean",
+      "bytes": 6987,
+      "sha256": "f23a432d5ca3deb3b8377e072c95f47677b156750239b50e728092369833fc32",
+      "audit_only": false,
+      "project_imports": [
+        "FrohlichActualClusterFieldSupport"
+      ],
+      "axioms": {
+        "NeutralFrohlichFock.cluster_left_phonon_factor_regular": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeutralFrohlichFock.cluster_right_phonon_factor_regular": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "FrohlichActualClusterElectronFieldAverage",
+      "source": "FrohlichActualClusterElectronFieldAverage.lean",
+      "bytes": 7096,
+      "sha256": "57e999dbefce6bc51961acf2793253d5ed39baeb252633c2c4a4a2f0f31ffeb4",
+      "audit_only": false,
+      "project_imports": [
+        "FrohlichActualClusterFieldFactorRegularity"
+      ],
+      "axioms": {
+        "NeutralFrohlichFock.cluster_vertex_average_integral": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "FrohlichActualClusterFixedField",
+      "source": "FrohlichActualClusterFixedField.lean",
+      "bytes": 4233,
+      "sha256": "6d371d223dff318f96e2cb10e8af83eab98c446a3d74ae9f0dfa0cccdef4748c",
+      "audit_only": false,
+      "project_imports": [
+        "FrohlichActualClusterElectronFieldAverage"
+      ],
+      "axioms": {
+        "NeutralFrohlichFock.actual_cluster_left_adjacent_field": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeutralFrohlichFock.actual_cluster_right_adjacent_field": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "FrohlichActualClusterIntraField",
+      "source": "FrohlichActualClusterIntraField.lean",
+      "bytes": 7711,
+      "sha256": "78441d0ff226df2292ee6aba074ee8dbe22464c28fa3511eb01659b4210cad81",
+      "audit_only": false,
+      "project_imports": [
+        "FrohlichActualClusterFixedField"
+      ],
+      "axioms": {
+        "NeutralFrohlichFock.cluster_left_field_intra_exact": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeutralFrohlichFock.cluster_right_field_intra_exact": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "FrohlichActualClusterRemoteFieldBound",
+      "source": "FrohlichActualClusterRemoteFieldBound.lean",
+      "bytes": 3175,
+      "sha256": "921086a874fb4fe5aabb4514cf1e5120beba9ba0067ffd1dc5db88a2001d8afe",
+      "audit_only": false,
+      "project_imports": [
+        "FrohlichActualClusterIntraField"
+      ],
+      "axioms": {
+        "NeutralFrohlichFock.cluster_selected_vertex_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "FrohlichActualClusterRemoteField",
+      "source": "FrohlichActualClusterRemoteField.lean",
+      "bytes": 6990,
+      "sha256": "cd30683cfdca339190fb51f518fb49b2590a3ef37843579b646dd2e668963d59",
+      "audit_only": false,
+      "project_imports": [
+        "FrohlichActualClusterRemoteFieldBound"
+      ],
+      "axioms": {
+        "NeutralFrohlichFock.cluster_left_remote_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeutralFrohlichFock.cluster_right_remote_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeutralFrohlichFock.cluster_left_factor_L1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeutralFrohlichFock.cluster_right_factor_L1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "FrohlichActualClusterAdjacentFieldDecay",
+      "source": "FrohlichActualClusterAdjacentFieldDecay.lean",
+      "bytes": 4770,
+      "sha256": "1f9e53a584e3cf55a517168246ca1ebaeddeca4adb5f43efef36784f7a4f7760",
+      "audit_only": false,
+      "project_imports": [
+        "FrohlichActualClusterRemoteField"
+      ],
+      "axioms": {
+        "NeutralFrohlichFock.cluster_left_adjacent_field_decay": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeutralFrohlichFock.cluster_right_adjacent_field_decay": [
           "Classical.choice",
           "Quot.sound",
           "propext"
