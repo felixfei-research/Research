@@ -192,7 +192,7 @@ For projects with several packages, the title identifies the paper. Each package
 <details>
 <summary><a name="physics--mathematical-physics--fermionic-frohlich-critical-neutral-stability"></a><a name="physics--mathematical-physics--froehlich-polaron-minimal-mass-shell-edge"></a><a name="physics--mathematical-physics--renormalized-bose-polaron-momentum-bounds"></a>Polarons (3)</summary>
 
-- [Neutral Fröhlich stability for the actual self-adjoint infinite Fock Hamiltonian](../physics/mathematical-physics/fermionic-frohlich-critical-neutral-stability/README.md#lean) · 2 packages
+- [Neutral Fröhlich stability and separated physical Fock cluster factorization](../physics/mathematical-physics/fermionic-frohlich-critical-neutral-stability/README.md#lean) · 2 packages
 - [Tangency and absence of a ground state at the Fröhlich mass-shell edge](../physics/mathematical-physics/froehlich-polaron-minimal-mass-shell-edge/README.md#lean) · 2 packages
 - [Acoustic and momentum estimates for the Bose polaron](../physics/mathematical-physics/renormalized-bose-polaron-momentum-bounds/README.md#lean)
 

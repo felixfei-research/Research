@@ -24,9 +24,9 @@ The [one-polaron problem](../froehlich-polaron-minimal-mass-shell-edge/README.md
 
 ## Lean
 
-The first inequality in Theorem 1 for the actual canonical self-adjoint infinite physical Fock Hamiltonian, with exact form graph, Rayleigh-form correspondence, real-resolvent spectral lower bound and the ordinary nonsharp mixed-spin kinetic Lieb–Thirring inequality proved. Thermodynamic limit and separate UV-cutoff strong-resolvent construction remain outside the formalization.
+The actual self-adjoint neutral Hamiltonian stability inequality, compact-core spectral infimum, and separated physical Fock cluster mass, number and electronic kinetic factorization are proved. Full cluster field energy additivity and thermodynamic limit remain outside the formalization.
 
 - [Exact neutral-coupling cancellation for Fröhlich polarons](lean/README.md)
-- [Neutral Fröhlich stability for the actual self-adjoint infinite Fock Hamiltonian](lean-physical-neutral-stability/README.md)
+- [Neutral Fröhlich stability and separated physical Fock cluster factorization](lean-physical-neutral-stability/README.md)
 
 <!-- /proof packages -->
