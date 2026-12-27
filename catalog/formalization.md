@@ -225,7 +225,7 @@ For projects with several packages, the title identifies the paper. Each package
 
 - [Uniform two-sided London law on the physical weak H¹ domain](../physics/mathematical-physics/uniform-exact-london-law/README.md#lean) · 3 packages
 - [The Axilrod–Teller–Muto triangle factor](../physics/mathematical-physics/uniform-electronic-axilrod-teller/README.md#lean)
-- [Physical scaled tagged equation and spectator free H² fibre graph](../physics/mathematical-physics/pointwise-strong-scott-coulomb-core/README.md#lean) · 9 packages
+- [Physical shifted ionic fibre and Bochner tagged kinetic graph](../physics/mathematical-physics/pointwise-strong-scott-coulomb-core/README.md#lean) · 10 packages
 - [Macroscopic conductor energy and weak jellium response](../physics/mathematical-physics/macroscopic-screening-unconfined-jellium/README.md#lean)
 - [Overhauser instability: sharp high-density Hartree–Fock temperature exponent](../physics/mathematical-physics/sharp-overhauser-hartree-fock-threshold/README.md#lean) · 2 packages
 - [Continuity of the pure and mixed ground-state Levy–Lieb and Lieb functionals](../physics/mathematical-physics/spinless-fermionic-density-lifting/README.md#lean) · Companion to finite-spin lifting · 4 packages
