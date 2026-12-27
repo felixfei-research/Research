@@ -2,7 +2,7 @@
   "lean_version": "4.24.0",
   "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
   "mathlib_revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
-  "scope": "The actual first Rayleigh infimum on the Euclidean unit ball is attained by a normalized mean-zero weak-H² function with genuine first and second distributional derivatives, for d≥2, positive tension and every admissible Poisson ratio. The proof derives actual weak-H¹ compactness from convex-cell diameter estimates, including boundary cells, finite grid means, and the physical form parallelogram; the closed weak graph and energy continuity provide the minimizer. The existing comparison and strict rigidity remain relative to a pure separated first witness, whose existence, angular decomposition, and regular radial ODE representation are not established by this supplement.",
+  "scope": "The actual first Rayleigh minimizer exists for d≥2, positive tension and every admissible Poisson ratio. The actual radial mean-zero gradient gap is 2(d+2). The literal compact orthogonal group acts measure-preservingly, preserves the genuine weak-H² graph and physical energy, and bounded weighted Haar averages preserve the weak first eigenspace. The unweighted radial average of the actual first minimizer has zero L² mass. The trace-weighted Haar component lies in the weak first eigenspace, has measurable degree-one radial profiles, and is idempotent almost everywhere. The nonvanishing of this component, higher angular gap, single-coordinate regular Bessel realization and unconditional full theorem remain unproved here.",
   "main_declaration": "ChasmanFreePlate.actual_free_plate_equal_volume_relative_classical_sector_no_boundary",
   "main_source_sha256": "180c3709fb9a7892df35808e6e4e801352f05c55555233c16fbd09d353d3a88e",
   "prior_complete_native_replay": {
@@ -39,7 +39,9 @@
     "platform": "arm64-apple-darwin",
     "checked_on": "2026-12-26"
   },
-  "native_replay": {
+  "new_main_declaration": "ChasmanFreePlate.plate_actual_trace_first_idempotent",
+  "new_main_source_sha256": "ee9999e47982ddc30e2f5c862b5227b3c8e041cf27944960ee174201385ebf20",
+  "prior_incremental_native_replay": {
     "status": "PASS",
     "module_count": 76,
     "explicit_distinct_declaration_audits": 193,
@@ -63,9 +65,31 @@
     "platform": "arm64-apple-darwin",
     "checked_on": "2026-12-27"
   },
-  "new_main_declaration": "ChasmanFreePlate.plate_actual_ball_rayleigh_minimizer",
-  "new_main_source_sha256": "b009eefd33dee9d1646852e10aaa105fed3f1dd421f031798f2af73dd6f7043b",
-  "new_native_module_evidence": [
+  "native_replay": {
+    "status": "PASS",
+    "module_count": 101,
+    "explicit_distinct_declaration_audits": 249,
+    "prior_project_modules": 76,
+    "prior_project_audits": 193,
+    "fresh_new_modules": 25,
+    "fresh_new_declaration_audits": 56,
+    "prior_project_sources_objects_interfaces_rehashed_before_after": 76,
+    "new_object_interface_pairs_exact": 25,
+    "prior_pinned_dependency_modules": 2578,
+    "prior_kernel_artifacts_rehashed_before_after": 2578,
+    "available_dependency_interfaces_rehashed_before_after": 13,
+    "available_dependency_sources_rehashed_before_after": 252,
+    "dependency_sources_not_present_not_rehashed": 2326,
+    "dependency_interfaces_not_present_not_rehashed": 2565,
+    "standard_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "platform": "arm64-apple-darwin",
+    "checked_on": "2026-12-27"
+  },
+  "previous_native_module_evidence": [
     {
       "module": "ChasmanConvexCellContraction",
       "source": {
@@ -607,6 +631,863 @@
       },
       "imports": [
         "ChasmanActualBallEnergyLimit"
+      ]
+    }
+  ],
+  "new_native_module_evidence": [
+    {
+      "module": "ChasmanRadialPrimitive",
+      "source": {
+        "bytes": 5787,
+        "sha256": "1856a67479eda2429b0133efdb1d60ff1b8d348186a11f401bfb05cc5cdf41dd"
+      },
+      "object": {
+        "bytes": 380048,
+        "sha256": "1f5079367d6a42e3d6e3412d2707db5619b995de58f2dcaff284f094bc9c2499"
+      },
+      "ilean": {
+        "bytes": 13392,
+        "sha256": "8ea2898ec68d9b1a20c54ad020a528db22f3b6c3c9f84abf1644d18021f84948"
+      },
+      "rc": 0,
+      "same_development_object": true,
+      "same_development_ilean": true,
+      "axioms": {
+        "ChasmanFreePlate.plate_radial_primitive_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "imports": [
+        "ChasmanActualBallMinimizer"
+      ]
+    },
+    {
+      "module": "ChasmanRadialFluxProfile",
+      "source": {
+        "bytes": 7036,
+        "sha256": "edf42698ee085eb58c4863a802e4fc1ad16316719a8f7e2f50371b2dd448aa78"
+      },
+      "object": {
+        "bytes": 456280,
+        "sha256": "b33f231d8ccf7b0eab272b586c6b3c62ee1c24c88f6e73b7a3b04e428480250c"
+      },
+      "ilean": {
+        "bytes": 19528,
+        "sha256": "223e866820fa5dd68dcf897c279b40f3628840f2aa12839bc9a628cdbd09b4d8"
+      },
+      "rc": 0,
+      "same_development_object": true,
+      "same_development_ilean": true,
+      "axioms": {
+        "ChasmanFreePlate.plate_radial_flux_contDiff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ChasmanFreePlate.plate_radial_flux_mass_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "imports": [
+        "ChasmanRadialPrimitive"
+      ]
+    },
+    {
+      "module": "ChasmanRadialFluxVector",
+      "source": {
+        "bytes": 6984,
+        "sha256": "c246b4f4266d6ba00fe567a2308e3b15b9fd185e54de5cc6ba1d58d4f54f12a5"
+      },
+      "object": {
+        "bytes": 448624,
+        "sha256": "6437cb4132acf3fbd13c29937ab108315899269bfea5aa86c202709e3b79ed2e"
+      },
+      "ilean": {
+        "bytes": 23467,
+        "sha256": "c47276b8803b29e88274182470af9a40b85c257dd8ad3047841118046829e53a"
+      },
+      "rc": 0,
+      "same_development_object": true,
+      "same_development_ilean": true,
+      "axioms": {
+        "ChasmanFreePlate.plate_radial_fluxVec_compact": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ChasmanFreePlate.plate_radial_fluxVec_divergence": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ChasmanFreePlate.plate_radial_fluxVec_mass": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "imports": [
+        "ChasmanRadialFluxProfile"
+      ]
+    },
+    {
+      "module": "ChasmanRadialFluxDual",
+      "source": {
+        "bytes": 4601,
+        "sha256": "eae2b19f8c215c2061f8ff27c8352cddb74d3d000d1bde206601f236216d3964"
+      },
+      "object": {
+        "bytes": 192728,
+        "sha256": "b4da7eeeac528745f3b369cac033cddc4bb0c1a3dc5b62a062a1de58547ed35e"
+      },
+      "ilean": {
+        "bytes": 12380,
+        "sha256": "1634a139f7b550620cdc67a621f9aaac2bc376a9a917c21bc7c3e99edb52126e"
+      },
+      "rc": 0,
+      "same_development_object": true,
+      "same_development_ilean": true,
+      "axioms": {
+        "ChasmanFreePlate.plate_finite_pair_CS": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ChasmanFreePlate.plate_weak_ball_radial_probe_dual": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "imports": [
+        "ChasmanRadialFluxVector"
+      ]
+    },
+    {
+      "module": "ChasmanRadialProbeDensity",
+      "source": {
+        "bytes": 6629,
+        "sha256": "611d4200402c04b0e7811b5cb96af11dfde4e69318f5d26b9ea5c66b70869e9c"
+      },
+      "object": {
+        "bytes": 513800,
+        "sha256": "c1820c21e48c1747a788cc4837ec29cff7bc5d377aa13bcbac3eccd8c1cc368f"
+      },
+      "ilean": {
+        "bytes": 19100,
+        "sha256": "804d655276fdfe6c5650e0c20a0a22918dcd751466ba26ae4ad35b73d7735057"
+      },
+      "rc": 0,
+      "same_development_object": true,
+      "same_development_ilean": true,
+      "axioms": {
+        "ChasmanFreePlate.plate_radial_interior_probe_approx": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "imports": [
+        "ChasmanRadialFluxDual"
+      ]
+    },
+    {
+      "module": "ChasmanRadialMeanZeroDensity",
+      "source": {
+        "bytes": 5199,
+        "sha256": "67122b93698a1cf34aef14e098a91553c3f79a37b1b3043d4ec604c730ea6bc2"
+      },
+      "object": {
+        "bytes": 492608,
+        "sha256": "155d6d52bb3d6c495fcee98ee5172576049c2754e41500cb72dddf6d94e47754"
+      },
+      "ilean": {
+        "bytes": 12480,
+        "sha256": "cb7c4dd6d63a53988f1af8ade02e2955d882f2bcdb02b406835b6a4133e72a6c"
+      },
+      "rc": 0,
+      "same_development_object": true,
+      "same_development_ilean": true,
+      "axioms": {
+        "ChasmanFreePlate.plate_radial_interior_probe_nonzero_mean": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ChasmanFreePlate.plate_radial_meanzero_probe_approx": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "imports": [
+        "ChasmanRadialProbeDensity"
+      ]
+    },
+    {
+      "module": "ChasmanActualRadialExclusion",
+      "source": {
+        "bytes": 7216,
+        "sha256": "2057b40a8db66bd1d7eb71fd15f9356a08858cc46d7bdf8cb6b3af15eb02a05f"
+      },
+      "object": {
+        "bytes": 408464,
+        "sha256": "76e0d8154e0842c75aa90e788e4b0a461148c8740e34d0b367f8a02ea06c866e"
+      },
+      "ilean": {
+        "bytes": 20084,
+        "sha256": "2174eae0d200e8c75e5b5217b7974690d845f58fa82f4760a3bbc2fb8bc02091"
+      },
+      "rc": 0,
+      "same_development_object": true,
+      "same_development_ilean": true,
+      "axioms": {
+        "ChasmanFreePlate.plate_actual_ball_radial_gradient_gap": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ChasmanFreePlate.plate_actual_first_minimizer_not_radial": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "imports": [
+        "ChasmanRadialMeanZeroDensity"
+      ]
+    },
+    {
+      "module": "ChasmanOrthogonalGroup",
+      "source": {
+        "bytes": 3947,
+        "sha256": "44306cfebb1befdcc2cad8b1321f2a89a1a8d5bec8fbaac0283d266e4f6e2669"
+      },
+      "object": {
+        "bytes": 156912,
+        "sha256": "a6fbc2fe8fc7002558c18d2ffb00f10e1df9ab61e3308bfd6af3449511f0f65b"
+      },
+      "ilean": {
+        "bytes": 20353,
+        "sha256": "e5cec2a50a61eb7046aede4dbc272d68ae3431d03a4a1998ecc84efcce642906"
+      },
+      "rc": 0,
+      "same_development_object": true,
+      "same_development_ilean": true,
+      "axioms": {
+        "ChasmanFreePlate.plate_ortho_entry_abs_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ChasmanFreePlate.plateOGHaarProbability": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "imports": [
+        "ChasmanActualRadialExclusion"
+      ]
+    },
+    {
+      "module": "ChasmanActualOrthogonalAction",
+      "source": {
+        "bytes": 4467,
+        "sha256": "50303e51e55e14dec535f3d0bd03d927846f3987fa2947897ea483d4b412571c"
+      },
+      "object": {
+        "bytes": 286960,
+        "sha256": "d114b333aac9c04ed87992f96831eb5a0ecb5a3ada19ed06a78674164d2d12ed"
+      },
+      "ilean": {
+        "bytes": 20429,
+        "sha256": "8a7e1b89df67ed9c5e3bf742c77313aeb88dde030ef9b5aed8965fc1e915ad00"
+      },
+      "rc": 0,
+      "same_development_object": true,
+      "same_development_ilean": true,
+      "axioms": {
+        "ChasmanFreePlate.plate_ortho_dot_product": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ChasmanFreePlate.plate_ortho_map_volume": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ChasmanFreePlate.plate_ortho_map_ball": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "imports": [
+        "ChasmanOrthogonalGroup"
+      ]
+    },
+    {
+      "module": "ChasmanActualOrthogonalWeak",
+      "source": {
+        "bytes": 6254,
+        "sha256": "e062b47aa521c2e08db0759349cb8aebe0e74eac747f1b6288823da092657a56"
+      },
+      "object": {
+        "bytes": 316264,
+        "sha256": "4ad27c279949d430f9f3e69e287e16c9bb34b1d7d8a48ec8fa02bb892ddee55d"
+      },
+      "ilean": {
+        "bytes": 22145,
+        "sha256": "21ff0664fc21c9f8e79e97adb6b472a9dd85922680d14e684ad8904c12214046"
+      },
+      "rc": 0,
+      "same_development_object": true,
+      "same_development_ilean": true,
+      "axioms": {
+        "ChasmanFreePlate.plate_ortho_weak_partial": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "imports": [
+        "ChasmanActualOrthogonalAction"
+      ]
+    },
+    {
+      "module": "ChasmanActualOrthogonalH2",
+      "source": {
+        "bytes": 6417,
+        "sha256": "b58d440e043ab6b940814893b7d50f36c4caed8a424ac7596ab11f1729748229"
+      },
+      "object": {
+        "bytes": 278208,
+        "sha256": "81ee4719640b9b173942a5d5f7983a4d01d9ad3a3c36c8ff20dc249df4d3840e"
+      },
+      "ilean": {
+        "bytes": 25845,
+        "sha256": "dc6db82e0e4e8b5c1f97b6059db578c3b2c947f1c5c0bf5e5744c339c371a9ba"
+      },
+      "rc": 0,
+      "same_development_object": true,
+      "same_development_ilean": true,
+      "axioms": {
+        "ChasmanFreePlate.plate_ortho_weakH2": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ChasmanFreePlate.plate_ortho_energy_point": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ChasmanFreePlate.plate_ortho_trial_energy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "imports": [
+        "ChasmanActualOrthogonalWeak"
+      ]
+    },
+    {
+      "module": "ChasmanHaarAverageL2",
+      "source": {
+        "bytes": 3577,
+        "sha256": "1fe539e87b7208e40cd184fbafc226c76348b6d3968a5387997dc54010a8a2b2"
+      },
+      "object": {
+        "bytes": 157184,
+        "sha256": "5541f57bf6ac44850f266888a324d0915b4de9b00b304e4e1bb5498676b18445"
+      },
+      "ilean": {
+        "bytes": 11945,
+        "sha256": "e6cb81eca71f8ae2613b496dfb7ca9bb5f1a5878d1a400571a2f1fafc4da890d"
+      },
+      "rc": 0,
+      "same_development_object": true,
+      "same_development_ilean": true,
+      "axioms": {
+        "ChasmanFreePlate.plate_family_product_memLp": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ChasmanFreePlate.plate_probability_average_memLp": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ChasmanFreePlate.plate_probability_average_pair": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "imports": [
+        "ChasmanActualOrthogonalH2"
+      ]
+    },
+    {
+      "module": "ChasmanActualHaarFamilies",
+      "source": {
+        "bytes": 9446,
+        "sha256": "36caf5d09efa247629d08268878c7dc8639cd8a72e5359af6485a70c350e4136"
+      },
+      "object": {
+        "bytes": 382808,
+        "sha256": "689ece3cbd537710d3f6526cae3caf0d8d55eb5bb9559b7ab6dc4c7464c760ce"
+      },
+      "ilean": {
+        "bytes": 30495,
+        "sha256": "0b7766c75914ad3e7469d3a9feadfa050e3b990fff49a997356765e1105d508d"
+      },
+      "rc": 0,
+      "same_development_object": true,
+      "same_development_ilean": true,
+      "axioms": {
+        "ChasmanFreePlate.plate_ortho_joint_continuous": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ChasmanFreePlate.plate_weighted_ortho_families_memLp": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "imports": [
+        "ChasmanHaarAverageL2"
+      ]
+    },
+    {
+      "module": "ChasmanActualHaarWeakGraph",
+      "source": {
+        "bytes": 6166,
+        "sha256": "c926f6ef1a275fa6e11e7e7519ddc03b16216eeeb2a076fa353218c1f85030a0"
+      },
+      "object": {
+        "bytes": 232328,
+        "sha256": "45f69a2961e2284452bda9e6a5775ace0a6fc4533e43c7e5d836780184065cbe"
+      },
+      "ilean": {
+        "bytes": 23706,
+        "sha256": "7bdbe8a0f90d542abd19d1e2af0da10b2ec267421dea16c2085fc1bb04d64654"
+      },
+      "rc": 0,
+      "same_development_object": true,
+      "same_development_ilean": true,
+      "axioms": {
+        "ChasmanFreePlate.plate_haar_average_weakH2": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ChasmanFreePlate.plate_haar_average_mean_zero": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ChasmanFreePlate.plateTraceWeight_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "imports": [
+        "ChasmanActualHaarFamilies"
+      ]
+    },
+    {
+      "module": "ChasmanActualPlateBilinear",
+      "source": {
+        "bytes": 4809,
+        "sha256": "3156a10225f8c7b832a87b3173fb93a62ad2167b3cc077ed32f3c8abcbdfb260"
+      },
+      "object": {
+        "bytes": 381688,
+        "sha256": "f6508abdbe0168a60727f5bd9c058eaed072c8d5028229af8050ad027010c1a0"
+      },
+      "ilean": {
+        "bytes": 14888,
+        "sha256": "287ccba272345bc0ba1c2d9300fd7bc9e193f6479cb7a17a234427e76036c66b"
+      },
+      "rc": 0,
+      "same_development_object": true,
+      "same_development_ilean": true,
+      "axioms": {
+        "ChasmanFreePlate.plate_ball_mass_affine": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ChasmanFreePlate.plate_ball_bilinear_self": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ChasmanFreePlate.plate_ball_bilinear_affine_self": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "imports": [
+        "ChasmanActualHaarWeakGraph"
+      ]
+    },
+    {
+      "module": "ChasmanActualBallWeakEigen",
+      "source": {
+        "bytes": 4175,
+        "sha256": "f855ba74bd94dbf19df1325297da3b238f9121e32fb0747b9962235a7fa2c917"
+      },
+      "object": {
+        "bytes": 327464,
+        "sha256": "59285b9d7821439fb11f00aa37b214e214017dae3c49a282b70d47f1ff1b7239"
+      },
+      "ilean": {
+        "bytes": 14789,
+        "sha256": "2b186b076288afe66e5b43bf81dd5fda1ba7d8c2c6ab33b47e8309add5c37b8b"
+      },
+      "rc": 0,
+      "same_development_object": true,
+      "same_development_ilean": true,
+      "axioms": {
+        "ChasmanFreePlate.plate_normalized_first_weak_eigen": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ChasmanFreePlate.plate_weak_first_eigen_energy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "imports": [
+        "ChasmanActualPlateBilinear"
+      ]
+    },
+    {
+      "module": "ChasmanActualHaarEigen",
+      "source": {
+        "bytes": 7854,
+        "sha256": "33f6c40241e8e419bd7e4f4014003189b1ef29cb4ce2eaf4e71d7091e41d3ba4"
+      },
+      "object": {
+        "bytes": 307544,
+        "sha256": "1bf758829e220ec15a9493ffe939b43b748362b034a1c45dc05b8be944b91a2b"
+      },
+      "ilean": {
+        "bytes": 21082,
+        "sha256": "db19f6b7efa027d80448817e75f346e68ccd4cf4bcf5e7a76a34d5304c8e99eb"
+      },
+      "rc": 0,
+      "same_development_object": true,
+      "same_development_ilean": true,
+      "axioms": {
+        "ChasmanFreePlate.plate_haar_bilinear_interchange": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ChasmanFreePlate.plate_haar_average_first_eigen": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "imports": [
+        "ChasmanActualBallWeakEigen"
+      ]
+    },
+    {
+      "module": "ChasmanOrthogonalReflection",
+      "source": {
+        "bytes": 3617,
+        "sha256": "bac1e5a4c56f981f85f3ac9d0d0ad014640cb834765ea4a2eed47545ea3adfc8"
+      },
+      "object": {
+        "bytes": 313624,
+        "sha256": "11a23d4400cf5f86e2fc621f8cd74b5654a5771dc9d8389ece84ebe55357f294"
+      },
+      "ilean": {
+        "bytes": 12440,
+        "sha256": "40995152803b2e53aeadce845d0a4ce763c9688ff0fb0a6f35a1a07cc21dc4ce"
+      },
+      "rc": 0,
+      "same_development_object": true,
+      "same_development_ilean": true,
+      "axioms": {
+        "ChasmanFreePlate.plate_reflection_apply": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ChasmanFreePlate.plate_ortho_sphere_transitive": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "imports": [
+        "ChasmanActualHaarEigen"
+      ]
+    },
+    {
+      "module": "ChasmanActualHaarRadial",
+      "source": {
+        "bytes": 5521,
+        "sha256": "63e05e6e59229712269c0f45528d74336b8e392299cbfc45b7e715e62070e435"
+      },
+      "object": {
+        "bytes": 330840,
+        "sha256": "804bdc1fa2c5c5441560a5bef9b262b08af87aebe572db71e80c3f28a9b896ea"
+      },
+      "ilean": {
+        "bytes": 18134,
+        "sha256": "e33d647629c851cd7b52c163edd245306f331469e7e86b0f8d07343e9e9ae5c4"
+      },
+      "rc": 0,
+      "same_development_object": true,
+      "same_development_ilean": true,
+      "axioms": {
+        "ChasmanFreePlate.plate_haar_unweighted_invariant": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ChasmanFreePlate.plate_haar_unweighted_radial": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ChasmanFreePlate.plate_first_unweighted_haar_zero": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "imports": [
+        "ChasmanOrthogonalReflection"
+      ]
+    },
+    {
+      "module": "ChasmanActualHaarEntry",
+      "source": {
+        "bytes": 4872,
+        "sha256": "c7c05a1fe804e49ee64e4f2926cd46e29b0924f3ce4195ccf6e7732a65014880"
+      },
+      "object": {
+        "bytes": 220944,
+        "sha256": "23ec8a0bc59b1495399aa0cb514de08fb53cbb9ab5d0915eb58a866823899fd6"
+      },
+      "ilean": {
+        "bytes": 17802,
+        "sha256": "9b8b57aff4e1fcfe5fb4e8fe0cfd03bba43a71d0a9c59f139815be2a4c8c7f1d"
+      },
+      "rc": 0,
+      "same_development_object": true,
+      "same_development_ilean": true,
+      "axioms": {
+        "ChasmanFreePlate.plate_sphere_slice_integrable": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ChasmanFreePlate.plate_haar_entry_equivariant": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ChasmanFreePlate.plate_haar_trace_entry_sum": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "imports": [
+        "ChasmanActualHaarRadial"
+      ]
+    },
+    {
+      "module": "ChasmanActualHaarDegreeOne",
+      "source": {
+        "bytes": 5004,
+        "sha256": "e046151a9e9efcadd401b7c33cb68ec112d258dfa88f16b66cd27d6a41bb44ec"
+      },
+      "object": {
+        "bytes": 250192,
+        "sha256": "459480953e640dfca72193ea19739d9dafb9ca833765e20658c9301808527655"
+      },
+      "ilean": {
+        "bytes": 16566,
+        "sha256": "848bc5062e53ba7a92c6cfb84f895b3a5e2e683290f895a0718293c500429f5b"
+      },
+      "rc": 0,
+      "same_development_object": true,
+      "same_development_ilean": true,
+      "axioms": {
+        "ChasmanFreePlate.plate_haar_entry_axis": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ChasmanFreePlate.plate_degree_one_profiles_meas": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ChasmanFreePlate.plate_haar_trace_degree_one": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "imports": [
+        "ChasmanActualHaarEntry"
+      ]
+    },
+    {
+      "module": "ChasmanActualHaarFirstSector",
+      "source": {
+        "bytes": 7882,
+        "sha256": "2d055a7c9a9d1102f8c54a6e513f5815369fdd6b39a0028f9b13375f037b5faf"
+      },
+      "object": {
+        "bytes": 362464,
+        "sha256": "114d57d982094974292322a56e0905feea43c40c37258aa86ddca64898c2901c"
+      },
+      "ilean": {
+        "bytes": 22753,
+        "sha256": "b2ef23bf97e5733e95c6c8647769f973cfa58687d1be79bc98e506b1a2cf9639"
+      },
+      "rc": 0,
+      "same_development_object": true,
+      "same_development_ilean": true,
+      "axioms": {
+        "ChasmanFreePlate.plate_measurable_normalized_trial": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ChasmanFreePlate.plate_actual_trace_first_sector": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ChasmanFreePlate.plate_actual_ball_first_angular_components": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "imports": [
+        "ChasmanActualHaarDegreeOne"
+      ]
+    },
+    {
+      "module": "ChasmanActualHaarOrthogonality",
+      "source": {
+        "bytes": 5459,
+        "sha256": "44073e3136c4282952e27adc5added3f67f58dfbcf4e82f53b4e7a1a2087cdac"
+      },
+      "object": {
+        "bytes": 301384,
+        "sha256": "641b341c17643ea8854418e691b42661290ca71e2831a282c0a4baab0d19bafc"
+      },
+      "ilean": {
+        "bytes": 15110,
+        "sha256": "5eff9d979053dee7efd0ac0480bae749c5ae5e9fdc61f7b586679bc08d8b73f1"
+      },
+      "rc": 0,
+      "same_development_object": true,
+      "same_development_ilean": true,
+      "axioms": {
+        "ChasmanFreePlate.plate_haar_entry_orthogonality": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "imports": [
+        "ChasmanActualHaarFirstSector"
+      ]
+    },
+    {
+      "module": "ChasmanActualHaarProjection",
+      "source": {
+        "bytes": 4739,
+        "sha256": "8d2449c5297cccab4fbf1069aedbe3f4939b9c183bb2bf3e9878e75c65bf251c"
+      },
+      "object": {
+        "bytes": 246088,
+        "sha256": "71425cc3718fdad85827c177a6f7d87c6a920729f66c9a37df4f5d893739f51c"
+      },
+      "ilean": {
+        "bytes": 13194,
+        "sha256": "047e9f6a3e777b76accceb004f97c1fe8e2cb81c4a2c256d8f5665b0f459fb5a"
+      },
+      "rc": 0,
+      "same_development_object": true,
+      "same_development_ilean": true,
+      "axioms": {
+        "ChasmanFreePlate.plate_haar_trace_entry_identity": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ChasmanFreePlate.plate_haar_degree_one_identity": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "imports": [
+        "ChasmanActualHaarOrthogonality"
+      ]
+    },
+    {
+      "module": "ChasmanActualHaarIdempotent",
+      "source": {
+        "bytes": 2600,
+        "sha256": "ee9999e47982ddc30e2f5c862b5227b3c8e041cf27944960ee174201385ebf20"
+      },
+      "object": {
+        "bytes": 131936,
+        "sha256": "af4fe262fbc0278f0c06bf89e0f6d016ec1bc78d130ee22c69fecd40d10c4c63"
+      },
+      "ilean": {
+        "bytes": 9887,
+        "sha256": "94bcd426ee309fd4325051a0c6b7040c5ec14ed88d2e8d950573c22f41270fda"
+      },
+      "rc": 0,
+      "same_development_object": true,
+      "same_development_ilean": true,
+      "axioms": {
+        "ChasmanFreePlate.plate_haar_avg_ae_congr": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ChasmanFreePlate.plate_actual_trace_first_idempotent": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "imports": [
+        "ChasmanActualHaarProjection"
       ]
     }
   ]

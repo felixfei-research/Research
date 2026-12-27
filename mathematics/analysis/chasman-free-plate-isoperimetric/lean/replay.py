@@ -175,7 +175,7 @@ def main():
     print(f"Stock closure: {cached} cached, {len(built)} source-built.", flush=True)
 
     project_order = (ROOT / "source-order.txt").read_text().splitlines()
-    require(len(project_order) == len(set(project_order)) == 76, "Unexpected source order")
+    require(len(project_order) == len(set(project_order)) == 101, "Unexpected source order")
     require({m + ".lean" for m in project_order} == {p.name for p in ROOT.glob("*.lean")},
             "Source order differs from module set")
     for name in project_order:
@@ -184,8 +184,8 @@ def main():
     for line in (ROOT / "audited-declarations.tsv").read_text().splitlines():
         module, decl, axioms = line.split("\t")
         expected.append((module, decl, frozenset(axioms.split(","))))
-    require(len(expected) == len({d for _, d, _ in expected}) == 193,
-            "Expected 193 distinct audited declarations")
+    require(len(expected) == len({d for _, d, _ in expected}) == 249,
+            "Expected 249 distinct audited declarations")
     env["LEAN_PATH"] = os.pathsep.join([str(obj), str(stock_obj)])
     actual = []
     for name in project_order:
