@@ -16,6 +16,6 @@ For complete asymptotically flat embedded surfaces with integrable absolute Gaus
 
 - [Monodromy and period obstruction](lean/README.md)
 - [Actual harmonic-conformal annular obstruction for quantum layers](lean-harmonic-annulus/README.md)
-- [Signed logarithmic annular metric and analytic harmonic contradiction](lean-logarithmic-annulus/README.md)
+- [Signed logarithmic annular metric and original conformal-end contradiction](lean-logarithmic-annulus/README.md)
 
 <!-- /proof packages -->
