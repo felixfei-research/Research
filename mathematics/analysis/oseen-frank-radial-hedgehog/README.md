@@ -14,6 +14,6 @@ For the three-dimensional Oseen–Frank energy on the unit ball with radial Diri
 
 ## Lean
 
-[Actual weak-H¹ competitor, strict Frank energy lowering and radial rescaling](lean/README.md)
+[Actual weak-H¹ Frank energy competitor and radial rescaling](lean/README.md)
 
 <!-- /proof packages -->
