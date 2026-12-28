@@ -57,7 +57,7 @@ For projects with several packages, the title identifies the paper. Each package
 <details>
 <summary><a name="mathematics--probability--axis-biased-tagged-exclusion"></a><a name="mathematics--probability--one-dimensional-finite-range-tagged-exclusion"></a><a name="mathematics--probability--one-dimensional-long-jump-tagged-exclusion"></a><a name="mathematics--probability--fa1f-local-equilibrium-all-densities"></a><a name="mathematics--probability--asymmetric-metasep-hydrodynamics"></a>Interacting particles (5)</summary>
 
-- [Two-pin and row traces, weighted Fourier, cutoff and ballistic bounds, actual finite cylinder Palm generator energy](../mathematics/probability/axis-biased-tagged-exclusion/README.md#lean) · 2 packages
+- [Two-pin and row traces, weighted Fourier, cutoff and ballistic bounds, actual Palm cylinder energy and conditional graph cores/adjoint](../mathematics/probability/axis-biased-tagged-exclusion/README.md#lean) · 2 packages
 - [Finite-rank flux and current in tagged exclusion](../mathematics/probability/one-dimensional-finite-range-tagged-exclusion/README.md#lean)
 - [Tagged-particle invariance principles for 1D long-range asymmetric exclusion](../mathematics/probability/one-dimensional-long-jump-tagged-exclusion/README.md#lean) · 3 packages
 - [Proof of Martinelli–Shapira–Toninelli conjectures 1 and 2 for the 1D FA-1f model](../mathematics/probability/fa1f-local-equilibrium-all-densities/README.md#lean) · 4 packages
