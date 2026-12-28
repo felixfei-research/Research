@@ -1,5 +1,5 @@
 {
-  "audited_declarations": 622,
+  "audited_declarations": 671,
   "records": {
     "ASEPActualFourDimensionalCapacity": {
       "module": "ASEPActualFourDimensionalCapacity",
@@ -13333,6 +13333,1327 @@
       ],
       "returncode": 0,
       "elapsed_seconds": 3.871
+    },
+    "ASEPActualBulkPairGradient": {
+      "module": "ASEPActualBulkPairGradient",
+      "source": {
+        "bytes": 3012,
+        "sha256": "b33a6a4fcfe23dbdf6b7259a74c9f122c55af3598372bf6e96b05de4f855779b"
+      },
+      "imports": [
+        "ASEPActualRPSquaredCutoffGlobalStrong"
+      ],
+      "fresh_olean": {
+        "bytes": 127744,
+        "sha256": "ce6a7cbe203e25b80d1c3f369892154fec4b02f5b9ca9a1f962aae58ea84d018"
+      },
+      "fresh_ilean": {
+        "bytes": 9848,
+        "sha256": "7f15df9156d1053fff04ccf1028551e6db1d3495dbb1cea602c82eba30519c94"
+      },
+      "author_olean": {
+        "bytes": 127744,
+        "sha256": "ce6a7cbe203e25b80d1c3f369892154fec4b02f5b9ca9a1f962aae58ea84d018"
+      },
+      "author_ilean": {
+        "bytes": 9848,
+        "sha256": "7f15df9156d1053fff04ccf1028551e6db1d3495dbb1cea602c82eba30519c94"
+      },
+      "log": {
+        "bytes": 197,
+        "sha256": "20b70f9b6fd6ef932b04953a75264a6462b590ee6bc975886c4fdebd58a234f2"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.actualBulkParentGradientMass",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.actualBulkChildPairMass",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 7.385
+    },
+    "ASEPActualBulkFiberCauchy": {
+      "module": "ASEPActualBulkFiberCauchy",
+      "source": {
+        "bytes": 3235,
+        "sha256": "d86277c8ca8377a35f0628e068cb734bcee0e8dc75ebc2146d892877b82145e5"
+      },
+      "imports": [
+        "ASEPActualBulkPairGradient"
+      ],
+      "fresh_olean": {
+        "bytes": 209264,
+        "sha256": "85edda8fb5a734159da5fa71114bf9bbabc65de2738ed283681406278b9415f0"
+      },
+      "fresh_ilean": {
+        "bytes": 9039,
+        "sha256": "a990c169496d0dd63a89a3d5ca5c19925d1cf41247183c1805172e23176c9303"
+      },
+      "author_olean": {
+        "bytes": 209264,
+        "sha256": "85edda8fb5a734159da5fa71114bf9bbabc65de2738ed283681406278b9415f0"
+      },
+      "author_ilean": {
+        "bytes": 9039,
+        "sha256": "a990c169496d0dd63a89a3d5ca5c19925d1cf41247183c1805172e23176c9303"
+      },
+      "log": {
+        "bytes": 98,
+        "sha256": "33a73a6ef97a814488825a47ecccc540f3deaf58eddcc7b8b75585fda17529d8"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.actualBulkFiberPair_bound",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 3.665
+    },
+    "ASEPActualBulkPhysicalFiberLog": {
+      "module": "ASEPActualBulkPhysicalFiberLog",
+      "source": {
+        "bytes": 1315,
+        "sha256": "4689fe81ff44d2846c4f07aa9d52b100eb813afb3946f06a58b9f1f1e2b42898"
+      },
+      "imports": [
+        "ASEPActualBulkFiberCauchy"
+      ],
+      "fresh_olean": {
+        "bytes": 88592,
+        "sha256": "3dd6f92d34858a173fe3a7f6f978ff8af104563e1eb05aa9d15fe191e9d71e09"
+      },
+      "fresh_ilean": {
+        "bytes": 6168,
+        "sha256": "7ae4f358afabe1c6fc02c64a6bbcaf15144290d07c60eae28e8d9b191468f964"
+      },
+      "author_olean": {
+        "bytes": 88592,
+        "sha256": "3dd6f92d34858a173fe3a7f6f978ff8af104563e1eb05aa9d15fe191e9d71e09"
+      },
+      "author_ilean": {
+        "bytes": 6168,
+        "sha256": "7ae4f358afabe1c6fc02c64a6bbcaf15144290d07c60eae28e8d9b191468f964"
+      },
+      "log": {
+        "bytes": 99,
+        "sha256": "31d48516589c6c62f515f6535948f7e662d153b82caca4bd45450d8cfd50efc4"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.actualBulkPhysicalFiberLog",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 4.033
+    },
+    "ASEPActualBulkCutoffLogComparison": {
+      "module": "ASEPActualBulkCutoffLogComparison",
+      "source": {
+        "bytes": 2582,
+        "sha256": "401856977d8b6157935eed5a046548656a3a35e8165fba901a750c73e59b5862"
+      },
+      "imports": [
+        "ASEPActualBulkPhysicalFiberLog"
+      ],
+      "fresh_olean": {
+        "bytes": 365200,
+        "sha256": "bd2e51cd8b4fefb181e411d50f7bc179eee741b97717ac8eb123800785462e82"
+      },
+      "fresh_ilean": {
+        "bytes": 5404,
+        "sha256": "f531bee3cd2d73f73632811e7be297ef2c39f95ab88e4a0e5332032ec6daca2c"
+      },
+      "author_olean": {
+        "bytes": 365200,
+        "sha256": "bd2e51cd8b4fefb181e411d50f7bc179eee741b97717ac8eb123800785462e82"
+      },
+      "author_ilean": {
+        "bytes": 5404,
+        "sha256": "f531bee3cd2d73f73632811e7be297ef2c39f95ab88e4a0e5332032ec6daca2c"
+      },
+      "log": {
+        "bytes": 102,
+        "sha256": "303da7e541dff3245f3b6234d35fa43b898b23421237a98f4b58ea6750fd1fcf"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.actualBulkCutoffLogComparison",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 6.255
+    },
+    "ASEPActualBulkCutoffScalarBound": {
+      "module": "ASEPActualBulkCutoffScalarBound",
+      "source": {
+        "bytes": 2099,
+        "sha256": "3b4d6891fb788d751b369d18823132443d059f6d1cf0820890cbe5272deb6748"
+      },
+      "imports": [
+        "ASEPActualBulkCutoffLogComparison"
+      ],
+      "fresh_olean": {
+        "bytes": 190264,
+        "sha256": "9f13d7165ee6ce55af276411e78e9110e1e1fa2ebadf6a5add462613f5193d1e"
+      },
+      "fresh_ilean": {
+        "bytes": 4069,
+        "sha256": "5efc83ddb476513c36bdbe533e92c568a2125291184f81bf4ceca62df4c15fa8"
+      },
+      "author_olean": {
+        "bytes": 190264,
+        "sha256": "9f13d7165ee6ce55af276411e78e9110e1e1fa2ebadf6a5add462613f5193d1e"
+      },
+      "author_ilean": {
+        "bytes": 4069,
+        "sha256": "5efc83ddb476513c36bdbe533e92c568a2125291184f81bf4ceca62df4c15fa8"
+      },
+      "log": {
+        "bytes": 100,
+        "sha256": "b12739571ec9df1a06dbc5bf569990f6b2e9e72d1bd6440f71e418d6d8f99a50"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.actualBulkCutoffScalarBound",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 3.75
+    },
+    "ASEPActualBulkCutoffFiberBound": {
+      "module": "ASEPActualBulkCutoffFiberBound",
+      "source": {
+        "bytes": 2682,
+        "sha256": "30a06a840de46ebecb505834cf817dc2f7e2bb520a6f893373019214b561c76c"
+      },
+      "imports": [
+        "ASEPActualBulkCutoffScalarBound"
+      ],
+      "fresh_olean": {
+        "bytes": 275760,
+        "sha256": "25fe21f1ef785cc3ec6a8f033141c778d890d17b3b5e4789eadb002aad0f9de0"
+      },
+      "fresh_ilean": {
+        "bytes": 7743,
+        "sha256": "46be1e7bec613a9142134c58e9041aa07a848f9973465363f20d984957a27d6a"
+      },
+      "author_olean": {
+        "bytes": 275760,
+        "sha256": "25fe21f1ef785cc3ec6a8f033141c778d890d17b3b5e4789eadb002aad0f9de0"
+      },
+      "author_ilean": {
+        "bytes": 7743,
+        "sha256": "46be1e7bec613a9142134c58e9041aa07a848f9973465363f20d984957a27d6a"
+      },
+      "log": {
+        "bytes": 99,
+        "sha256": "2be3567f0545b077f8f38504bfd098c30b4b59f6a9a5b709befaf2b2cd74d0c5"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.actualBulkCutoffFiberBound",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 4.898
+    },
+    "ASEPActualBulkReferenceCutoffBound": {
+      "module": "ASEPActualBulkReferenceCutoffBound",
+      "source": {
+        "bytes": 3072,
+        "sha256": "a8fae007460b9a22e6c1afd60c4fe1a96ea7a4e37537914caeb6b1f783431030"
+      },
+      "imports": [
+        "ASEPActualBulkCutoffFiberBound"
+      ],
+      "fresh_olean": {
+        "bytes": 175120,
+        "sha256": "f95d3058803675f4e4a01bd59ddc6ca91a814f1d59123f63d7c8abc131f847ba"
+      },
+      "fresh_ilean": {
+        "bytes": 10649,
+        "sha256": "60cecaa78864e4b48034aa501e704d53e0e598c52617480007bcac0482aae55b"
+      },
+      "author_olean": {
+        "bytes": 175120,
+        "sha256": "f95d3058803675f4e4a01bd59ddc6ca91a814f1d59123f63d7c8abc131f847ba"
+      },
+      "author_ilean": {
+        "bytes": 10649,
+        "sha256": "60cecaa78864e4b48034aa501e704d53e0e598c52617480007bcac0482aae55b"
+      },
+      "log": {
+        "bytes": 103,
+        "sha256": "c68858b5dc29b18f84f162741eaabece901d9a01cd4e38801c6ec0d3e0a09369"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.actualBulkReferenceCutoffBound",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 4.341
+    },
+    "ASEPActualBulkIntegratedCutoff": {
+      "module": "ASEPActualBulkIntegratedCutoff",
+      "source": {
+        "bytes": 4022,
+        "sha256": "a1d04b3f2b5024048b64b2ad94f416f2868d90fa2b06bfae0141c7196c275ac5"
+      },
+      "imports": [
+        "ASEPActualBulkReferenceCutoffBound"
+      ],
+      "fresh_olean": {
+        "bytes": 552920,
+        "sha256": "c015ee8c32dbd32c116a01728887b80bd049b9ec9d072c67d2b03e2c62ccb566"
+      },
+      "fresh_ilean": {
+        "bytes": 11745,
+        "sha256": "f5cb95820d78d1fbee2f386dbbe10027360ceeb66071bae477f0ee25aa15c3e9"
+      },
+      "author_olean": {
+        "bytes": 552920,
+        "sha256": "c015ee8c32dbd32c116a01728887b80bd049b9ec9d072c67d2b03e2c62ccb566"
+      },
+      "author_ilean": {
+        "bytes": 11745,
+        "sha256": "f5cb95820d78d1fbee2f386dbbe10027360ceeb66071bae477f0ee25aa15c3e9"
+      },
+      "log": {
+        "bytes": 99,
+        "sha256": "e2754340ac045b5a821a08542c131966ad82ea6bbbc2347d885c5572fc3d1ddc"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.actualBulkIntegratedCutoff",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 7.013
+    },
+    "ASEPActualBulkOrbitPairing": {
+      "module": "ASEPActualBulkOrbitPairing",
+      "source": {
+        "bytes": 3883,
+        "sha256": "12a6da46f61f44b88fffceeaff93b87420932558cf280c1b1002e968fc04b269"
+      },
+      "imports": [
+        "ASEPActualBulkIntegratedCutoff"
+      ],
+      "fresh_olean": {
+        "bytes": 217440,
+        "sha256": "c365f188e75c1946c7563a45c9b7775ce2b0178fdc5a745d60dc50c460f2cec6"
+      },
+      "fresh_ilean": {
+        "bytes": 15353,
+        "sha256": "9a5a417c27af474127f23ca7afeb51e51db255661023f244b319dc7cbbf3c5d6"
+      },
+      "author_olean": {
+        "bytes": 217440,
+        "sha256": "c365f188e75c1946c7563a45c9b7775ce2b0178fdc5a745d60dc50c460f2cec6"
+      },
+      "author_ilean": {
+        "bytes": 15353,
+        "sha256": "9a5a417c27af474127f23ca7afeb51e51db255661023f244b319dc7cbbf3c5d6"
+      },
+      "log": {
+        "bytes": 95,
+        "sha256": "2bb1d05d7b35423059f860e4c6c1fc0dcfdf817bcb8417552d318e50f5787493"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.actualBulkOrbitPairing",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 4.199
+    },
+    "ASEPActualBulkFourierIntegrability": {
+      "module": "ASEPActualBulkFourierIntegrability",
+      "source": {
+        "bytes": 5162,
+        "sha256": "55f02bbe4fe635532c9cc2492e629feee7f78a6baebe8426128357690476e4cc"
+      },
+      "imports": [
+        "ASEPActualBulkOrbitPairing"
+      ],
+      "fresh_olean": {
+        "bytes": 312008,
+        "sha256": "13c9b90668b2018369003e854eaeb83d3e0b227e36925f3d5d1fbb0909a584d1"
+      },
+      "fresh_ilean": {
+        "bytes": 18730,
+        "sha256": "160e74e50daea854d4217218e3563f1e11f95ab039f9b764c3bc490f3d0ec134"
+      },
+      "author_olean": {
+        "bytes": 312008,
+        "sha256": "13c9b90668b2018369003e854eaeb83d3e0b227e36925f3d5d1fbb0909a584d1"
+      },
+      "author_ilean": {
+        "bytes": 18730,
+        "sha256": "160e74e50daea854d4217218e3563f1e11f95ab039f9b764c3bc490f3d0ec134"
+      },
+      "log": {
+        "bytes": 113,
+        "sha256": "692cfe93ee844254542310609830f05c3c6651ae23b1b62d3231442e6251ad4d"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.actualBulkFiberPairTermIntegralSumFinite",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 4.278
+    },
+    "ASEPActualBulkPhysicalDirectIntegral": {
+      "module": "ASEPActualBulkPhysicalDirectIntegral",
+      "source": {
+        "bytes": 1906,
+        "sha256": "122eff68faeddd8cd1169cfb13eeec1db5ea03267ac2c43dbc6d3f0e2e54eeed"
+      },
+      "imports": [
+        "ASEPActualBulkFourierIntegrability"
+      ],
+      "fresh_olean": {
+        "bytes": 107888,
+        "sha256": "81032dbf2ae56bd50827799278caaaa3a5c477124fee50aa276d3cfcacc1fa56"
+      },
+      "fresh_ilean": {
+        "bytes": 9053,
+        "sha256": "d1f37eca252b1473531cc9c9b15d0dd78c27070405155ce6b1dca5cd4a60fbee"
+      },
+      "author_olean": {
+        "bytes": 107888,
+        "sha256": "81032dbf2ae56bd50827799278caaaa3a5c477124fee50aa276d3cfcacc1fa56"
+      },
+      "author_ilean": {
+        "bytes": 9053,
+        "sha256": "d1f37eca252b1473531cc9c9b15d0dd78c27070405155ce6b1dca5cd4a60fbee"
+      },
+      "log": {
+        "bytes": 105,
+        "sha256": "898182042ba41371fd126694fb5247ea4b670deb0bc96472a31accc1205bd1a0"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.actualBulkPhysicalDirectIntegral",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 3.908
+    },
+    "ASEPActualBulkCutoffFiberScale": {
+      "module": "ASEPActualBulkCutoffFiberScale",
+      "source": {
+        "bytes": 2549,
+        "sha256": "6c972d1f66d9fabaeadd3c0b8501811642b03050b0d49e66ee261a82ce36e719"
+      },
+      "imports": [
+        "ASEPActualBulkPhysicalDirectIntegral"
+      ],
+      "fresh_olean": {
+        "bytes": 171528,
+        "sha256": "378479fcc5f96d54e18aef624673b62af5958111239dec242da15fb67ba74cbd"
+      },
+      "fresh_ilean": {
+        "bytes": 11420,
+        "sha256": "e8111258af704afa2edcafe1288f27a9eee3af2d6885cdefb3c79eb48c7371fb"
+      },
+      "author_olean": {
+        "bytes": 171528,
+        "sha256": "378479fcc5f96d54e18aef624673b62af5958111239dec242da15fb67ba74cbd"
+      },
+      "author_ilean": {
+        "bytes": 11420,
+        "sha256": "e8111258af704afa2edcafe1288f27a9eee3af2d6885cdefb3c79eb48c7371fb"
+      },
+      "log": {
+        "bytes": 214,
+        "sha256": "4b52c40257e9e1d6fc2ae506ce49a80a9a571af96f99e0c09e9e92747f010b57"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.actualReferenceBoundedFiberScalar",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.actualBulkFiberPair_realScale_right",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 4.196
+    },
+    "ASEPActualBulkIntegralDifference": {
+      "module": "ASEPActualBulkIntegralDifference",
+      "source": {
+        "bytes": 3699,
+        "sha256": "39b9eb091f264cbc2c68b098c1081c6059632302694ea193070a4ea189913fb2"
+      },
+      "imports": [
+        "ASEPActualBulkCutoffFiberScale"
+      ],
+      "fresh_olean": {
+        "bytes": 141504,
+        "sha256": "5a08b7ef186e976078f355c82826050913a10314e73d834a5ac3d580433a9dd8"
+      },
+      "fresh_ilean": {
+        "bytes": 10803,
+        "sha256": "7cb03a45bfdcd823ac3739143c83ef95761887f87db60b622d15c95968651a1d"
+      },
+      "author_olean": {
+        "bytes": 141504,
+        "sha256": "5a08b7ef186e976078f355c82826050913a10314e73d834a5ac3d580433a9dd8"
+      },
+      "author_ilean": {
+        "bytes": 10803,
+        "sha256": "7cb03a45bfdcd823ac3739143c83ef95761887f87db60b622d15c95968651a1d"
+      },
+      "log": {
+        "bytes": 106,
+        "sha256": "c2fdcc91a97c5a8959cd7025ba56e9dac49443e0384cbe097f78775552aeee71"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.actualIntegralCountableDifference",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 3.633
+    },
+    "ASEPActualBulkPhysicalCutoffIdentity": {
+      "module": "ASEPActualBulkPhysicalCutoffIdentity",
+      "source": {
+        "bytes": 3307,
+        "sha256": "a4b6eebda2d69cd39dd591aa333a7e3c260bd3a206dde6b91ccfe1c6adb0c1c8"
+      },
+      "imports": [
+        "ASEPActualBulkIntegralDifference"
+      ],
+      "fresh_olean": {
+        "bytes": 166576,
+        "sha256": "e614922c6ae150e1e0337cf3e5b02975775cb6637c13bbbf8dbcbc9b57f322a0"
+      },
+      "fresh_ilean": {
+        "bytes": 9367,
+        "sha256": "15d9051aed6a8dfaf444f722430e6ac59b2f8a3c124c6b8319bd9d91aa359860"
+      },
+      "author_olean": {
+        "bytes": 166576,
+        "sha256": "e614922c6ae150e1e0337cf3e5b02975775cb6637c13bbbf8dbcbc9b57f322a0"
+      },
+      "author_ilean": {
+        "bytes": 9367,
+        "sha256": "15d9051aed6a8dfaf444f722430e6ac59b2f8a3c124c6b8319bd9d91aa359860"
+      },
+      "log": {
+        "bytes": 105,
+        "sha256": "42f005130d17ec46919abdc8661db0498fb94bc29402f5c0e948ae252132fe18"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.actualBulkPhysicalCutoffIdentity",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 3.926
+    },
+    "ASEPActualBulkPhysicalCutoffBound": {
+      "module": "ASEPActualBulkPhysicalCutoffBound",
+      "source": {
+        "bytes": 2707,
+        "sha256": "cc46c872e3b5b4ec85897b05c2b9db67bfe612f1e4d817817b651f3420921fd2"
+      },
+      "imports": [
+        "ASEPActualBulkPhysicalCutoffIdentity"
+      ],
+      "fresh_olean": {
+        "bytes": 123032,
+        "sha256": "c46a2a6e4d761a0b926ac447f8517c3df430f7e1a057f3ba4e7e638430eea469"
+      },
+      "fresh_ilean": {
+        "bytes": 8711,
+        "sha256": "83970c09b517abcd7788083734b4bb2055d709b86453f0f614c1e2eefee9cbe7"
+      },
+      "author_olean": {
+        "bytes": 123032,
+        "sha256": "c46a2a6e4d761a0b926ac447f8517c3df430f7e1a057f3ba4e7e638430eea469"
+      },
+      "author_ilean": {
+        "bytes": 8711,
+        "sha256": "83970c09b517abcd7788083734b4bb2055d709b86453f0f614c1e2eefee9cbe7"
+      },
+      "log": {
+        "bytes": 102,
+        "sha256": "af72bfe3cfdb25971fef534d91e593ec48ba07bec419f745f1f12b7ac0de7ddc"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.actualBulkPhysicalCutoffBound",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 4.182
+    },
+    "ASEPActualBulkGlobalCutoffBound": {
+      "module": "ASEPActualBulkGlobalCutoffBound",
+      "source": {
+        "bytes": 2702,
+        "sha256": "e9eea33321071c1ef2be1a28282d2c0453f2286716b9fb7f4f2e404b6d583ded"
+      },
+      "imports": [
+        "ASEPActualBulkPhysicalCutoffBound"
+      ],
+      "fresh_olean": {
+        "bytes": 191944,
+        "sha256": "da4dd44fb8928bb5cc3018070dc1128f9b2bd0e340de12de09652f229683053d"
+      },
+      "fresh_ilean": {
+        "bytes": 6510,
+        "sha256": "177771cb420681e1d647bd0599e8c49305dc3613952cc334da146d45e6467df1"
+      },
+      "author_olean": {
+        "bytes": 191944,
+        "sha256": "da4dd44fb8928bb5cc3018070dc1128f9b2bd0e340de12de09652f229683053d"
+      },
+      "author_ilean": {
+        "bytes": 6510,
+        "sha256": "177771cb420681e1d647bd0599e8c49305dc3613952cc334da146d45e6467df1"
+      },
+      "log": {
+        "bytes": 100,
+        "sha256": "7ff6b2a412405123f25112317ff14986755e4a62d4c3fa0632ee631505b05b9e"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.actualBulkGlobalCutoffBound",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 4.707
+    },
+    "ASEPActualBulkSquaredGlobalCutoffBound": {
+      "module": "ASEPActualBulkSquaredGlobalCutoffBound",
+      "source": {
+        "bytes": 2450,
+        "sha256": "e95c5dd3464e8a000b2c55223f548018f58c72dcc3f17977dc3392dc1222c8f2"
+      },
+      "imports": [
+        "ASEPActualBulkGlobalCutoffBound"
+      ],
+      "fresh_olean": {
+        "bytes": 173784,
+        "sha256": "807951a75bd7eb70c707d52f7302d6611609f06048bc10f048bfa2faed05ef73"
+      },
+      "fresh_ilean": {
+        "bytes": 5483,
+        "sha256": "5e6093abaa30425d0d56d93a9adff612d7f6cc2d6739d8a4093c3c8b9754827e"
+      },
+      "author_olean": {
+        "bytes": 173784,
+        "sha256": "807951a75bd7eb70c707d52f7302d6611609f06048bc10f048bfa2faed05ef73"
+      },
+      "author_ilean": {
+        "bytes": 5483,
+        "sha256": "5e6093abaa30425d0d56d93a9adff612d7f6cc2d6739d8a4093c3c8b9754827e"
+      },
+      "log": {
+        "bytes": 398,
+        "sha256": "2c1cd9e75e5a9b75c870dbccb71c2fdd36f36944c79166b0a7dfb37734b46bfc"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.actualBulkSquaredGlobalCutoffBound",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 4.326
+    },
+    "ASEPActualBulkPhysicalPairGeometry": {
+      "module": "ASEPActualBulkPhysicalPairGeometry",
+      "source": {
+        "bytes": 2624,
+        "sha256": "eac576d6bf8d46ddc6b63bbd2f7b11f66544853fd616c277ab19c0b3ca9fd8ee"
+      },
+      "imports": [
+        "ASEPActualBulkSquaredGlobalCutoffBound"
+      ],
+      "fresh_olean": {
+        "bytes": 204728,
+        "sha256": "ef289e350e74054ef652bbd8a6fc0c91c4815b1940040aba59be1e250d7abd4e"
+      },
+      "fresh_ilean": {
+        "bytes": 16050,
+        "sha256": "1506f1a4f866cf0b9e3c6f8263492fb594a8502d058da3e45e1e8926fafd0649"
+      },
+      "author_olean": {
+        "bytes": 204728,
+        "sha256": "ef289e350e74054ef652bbd8a6fc0c91c4815b1940040aba59be1e250d7abd4e"
+      },
+      "author_ilean": {
+        "bytes": 16050,
+        "sha256": "1506f1a4f866cf0b9e3c6f8263492fb594a8502d058da3e45e1e8926fafd0649"
+      },
+      "log": {
+        "bytes": 200,
+        "sha256": "b8e75de8332e83c424a101999a96d81c17c00b071519632de0bfd6cb25875855"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.actualBulkAbsolutePairEquiv",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.actualBulkAbsolutePair_term",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 3.666
+    },
+    "ASEPActualBulkPhysicalAbsoluteMass": {
+      "module": "ASEPActualBulkPhysicalAbsoluteMass",
+      "source": {
+        "bytes": 3494,
+        "sha256": "98fedaae671ba504a1c0247b8a19978b9f5a65513c9174083e0a40723d12dd3d"
+      },
+      "imports": [
+        "ASEPActualBulkPhysicalPairGeometry"
+      ],
+      "fresh_olean": {
+        "bytes": 177720,
+        "sha256": "b372c65f691b6cafebd86aaa36e87035aeda734a785820a8ee74907be38e57f1"
+      },
+      "fresh_ilean": {
+        "bytes": 12130,
+        "sha256": "1e367c109807cdc3a332374178260b92869988098e7dd5c07fa4d9b097a1d134"
+      },
+      "author_olean": {
+        "bytes": 177720,
+        "sha256": "b372c65f691b6cafebd86aaa36e87035aeda734a785820a8ee74907be38e57f1"
+      },
+      "author_ilean": {
+        "bytes": 12130,
+        "sha256": "1e367c109807cdc3a332374178260b92869988098e7dd5c07fa4d9b097a1d134"
+      },
+      "log": {
+        "bytes": 201,
+        "sha256": "b341dd32d1325fbfbcef41221da1e246d34522b91b5f9a7c69929df3c37d477c"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.actualBulkAbsoluteChildMass",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.actualBulkAbsoluteParentMass",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 4.018
+    },
+    "ASEPActualBulkPhysicalAbsolutePairing": {
+      "module": "ASEPActualBulkPhysicalAbsolutePairing",
+      "source": {
+        "bytes": 3389,
+        "sha256": "ac965e12a35ed86c402b9804cc35b3143ff0218949f21f9313536488b2f92afa"
+      },
+      "imports": [
+        "ASEPActualBulkPhysicalAbsoluteMass"
+      ],
+      "fresh_olean": {
+        "bytes": 224240,
+        "sha256": "676570677d196d5d1c2a847c0fed23e73df6daaca28a6da4cf9427b10ce1eb28"
+      },
+      "fresh_ilean": {
+        "bytes": 12467,
+        "sha256": "f46154e9c98fa4e52bd34910605ceae0d12291ae3ec348588ea0127ad0dd982e"
+      },
+      "author_olean": {
+        "bytes": 224240,
+        "sha256": "676570677d196d5d1c2a847c0fed23e73df6daaca28a6da4cf9427b10ce1eb28"
+      },
+      "author_ilean": {
+        "bytes": 12467,
+        "sha256": "f46154e9c98fa4e52bd34910605ceae0d12291ae3ec348588ea0127ad0dd982e"
+      },
+      "log": {
+        "bytes": 212,
+        "sha256": "5aaaf406c4ec2f9d773aada03c083145f5197d99cbbd43fcf9739a67885109f1"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.actualBulkAnchoredTermAbsSummable",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.actualBulkPhysicalAbsolutePairing",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 4.334
+    },
+    "ASEPActualBulkZeroDegree": {
+      "module": "ASEPActualBulkZeroDegree",
+      "source": {
+        "bytes": 1083,
+        "sha256": "41463b2cd22d2e07673fc419565c539d215a638423072df156a5d55abd308d91"
+      },
+      "imports": [
+        "ASEPActualBulkPhysicalAbsolutePairing"
+      ],
+      "fresh_olean": {
+        "bytes": 79552,
+        "sha256": "ef141487422dea9ee3e3f83bed3735117934db0081876393c30ffcd7a464a6a1"
+      },
+      "fresh_ilean": {
+        "bytes": 4030,
+        "sha256": "1cbcb9f973cfb25b6726f8ca8c71b10b64b8f83bae8bb2d1871a1bc273249986"
+      },
+      "author_olean": {
+        "bytes": 79552,
+        "sha256": "ef141487422dea9ee3e3f83bed3735117934db0081876393c30ffcd7a464a6a1"
+      },
+      "author_ilean": {
+        "bytes": 4030,
+        "sha256": "1cbcb9f973cfb25b6726f8ca8c71b10b64b8f83bae8bb2d1871a1bc273249986"
+      },
+      "log": {
+        "bytes": 214,
+        "sha256": "1ecec22f80b2b04ad3510eaa7d1aba701155c3a79bd8f94115fac5d10e7f50c8"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.actualBulkPhysicalPairing_zero",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.actualBulkPhysicalAbsolutePairing_zero",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 3.52
+    },
+    "ASEPActualBulkCenteredTwoSite": {
+      "module": "ASEPActualBulkCenteredTwoSite",
+      "source": {
+        "bytes": 2109,
+        "sha256": "ee0d18657cf90f1fdf27310833cbe715da95f3813284df19dd1790c6d2e87cc1"
+      },
+      "imports": [
+        "ASEPActualBulkZeroDegree"
+      ],
+      "fresh_olean": {
+        "bytes": 477544,
+        "sha256": "61741d1b30ebcd1cca009cb0cb718fe8e3d806770afa136076cd8bb9e1ee72ec"
+      },
+      "fresh_ilean": {
+        "bytes": 4319,
+        "sha256": "6c1502307dcfd3b12f298e044d9be0fd01bd443ce98ce54d5ba7f155a1d8c3b0"
+      },
+      "author_olean": {
+        "bytes": 477544,
+        "sha256": "61741d1b30ebcd1cca009cb0cb718fe8e3d806770afa136076cd8bb9e1ee72ec"
+      },
+      "author_ilean": {
+        "bytes": 4319,
+        "sha256": "6c1502307dcfd3b12f298e044d9be0fd01bd443ce98ce54d5ba7f155a1d8c3b0"
+      },
+      "log": {
+        "bytes": 104,
+        "sha256": "415387079e687eef38e60391104bf1a4220b41f71ed616305d8973663c680eee"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.actualBulkCenteredBondExpansion",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 3.947
+    },
+    "ASEPActualBulkCenteredCoefficient": {
+      "module": "ASEPActualBulkCenteredCoefficient",
+      "source": {
+        "bytes": 3179,
+        "sha256": "04d1b8255c6a374e5119cc4fa2d19133e1aff0b957d187d61ba10675af6be3fa"
+      },
+      "imports": [
+        "ASEPActualBulkCenteredTwoSite"
+      ],
+      "fresh_olean": {
+        "bytes": 1686672,
+        "sha256": "6e1da47ba76f305b5dbd117a1ffdb08ff203ae79f384df8ed4fe231eeebc94e2"
+      },
+      "fresh_ilean": {
+        "bytes": 6400,
+        "sha256": "728cf0987a16751091f99627c53b2aea112871e12a6df42f46b19e078efeae66"
+      },
+      "author_olean": {
+        "bytes": 1686672,
+        "sha256": "6e1da47ba76f305b5dbd117a1ffdb08ff203ae79f384df8ed4fe231eeebc94e2"
+      },
+      "author_ilean": {
+        "bytes": 6400,
+        "sha256": "728cf0987a16751091f99627c53b2aea112871e12a6df42f46b19e078efeae66"
+      },
+      "log": {
+        "bytes": 357,
+        "sha256": "61fe14c4753b67b875d5ceecd4eb9d685396528035b598e3126c6e5edf4c219f"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.actualBulkBasis_orthonormal",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.actualBulkSkewBond_raising",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 11.453
+    },
+    "ASEPActualBulkWeightedDirection": {
+      "module": "ASEPActualBulkWeightedDirection",
+      "source": {
+        "bytes": 2236,
+        "sha256": "7f6e79b45f102661d8648e9ac67b637d2e5e0e13b01453286a5b22b0ccf7ee6d"
+      },
+      "imports": [
+        "ASEPActualBulkZeroDegree"
+      ],
+      "fresh_olean": {
+        "bytes": 108512,
+        "sha256": "e8722f9ed7b61b5fc88f44cba9e53b9b6de8706f3722c6b0568b6bc3759ac7ae"
+      },
+      "fresh_ilean": {
+        "bytes": 8376,
+        "sha256": "d6c47e7d7fe85768cf21bde5873d24b14c404c939d8c2873c41eacf6523eeb92"
+      },
+      "author_olean": {
+        "bytes": 108512,
+        "sha256": "e8722f9ed7b61b5fc88f44cba9e53b9b6de8706f3722c6b0568b6bc3759ac7ae"
+      },
+      "author_ilean": {
+        "bytes": 8376,
+        "sha256": "d6c47e7d7fe85768cf21bde5873d24b14c404c939d8c2873c41eacf6523eeb92"
+      },
+      "log": {
+        "bytes": 107,
+        "sha256": "309224fc99dd2cbfc10b1af3a5ec5d2cb7c4a16aa5a9970b29d9e63f6d339d8b"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.actualBulkWeightedGlobalDifference",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 3.461
+    },
+    "ASEPActualBulkWeightedCutoff": {
+      "module": "ASEPActualBulkWeightedCutoff",
+      "source": {
+        "bytes": 3283,
+        "sha256": "83583181d91dd0559ebaefeac1563b69f14ce0349f60b6bce3d6a58b8600aa1a"
+      },
+      "imports": [
+        "ASEPActualBulkCenteredCoefficient",
+        "ASEPActualBulkWeightedDirection"
+      ],
+      "fresh_olean": {
+        "bytes": 80160,
+        "sha256": "a4d02a848386c67cf4e2c361af421f1b58d62f1cfe05278bea76c187a709cd7b"
+      },
+      "fresh_ilean": {
+        "bytes": 8364,
+        "sha256": "7f3d6afdb22fbabddb369c4fb7ee46770e963df8c0c571c0de2a7eccd1888c51"
+      },
+      "author_olean": {
+        "bytes": 80160,
+        "sha256": "a4d02a848386c67cf4e2c361af421f1b58d62f1cfe05278bea76c187a709cd7b"
+      },
+      "author_ilean": {
+        "bytes": 8364,
+        "sha256": "7f3d6afdb22fbabddb369c4fb7ee46770e963df8c0c571c0de2a7eccd1888c51"
+      },
+      "log": {
+        "bytes": 211,
+        "sha256": "967aeef9517516b2a93741f57eeb786713eb03784e06e66606ade97d97db684e"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.actualBulkWeightedSquaredCutoffBound",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.actualBulkWeightedCutoffBound",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 5.661
+    },
+    "ASEPActualReferenceGraphFinite": {
+      "module": "ASEPActualReferenceGraphFinite",
+      "source": {
+        "bytes": 2879,
+        "sha256": "099c1b17824bf2bc374c49408a99c2fb28ca7446ad7d0bfc2c1b0cd1832642b6"
+      },
+      "imports": [
+        "ASEPActualBulkWeightedCutoff"
+      ],
+      "fresh_olean": {
+        "bytes": 138000,
+        "sha256": "465642c0cc6d4a4703a2b9987aefad664cf6dffb682fefb7e41f45cb789ddc11"
+      },
+      "fresh_ilean": {
+        "bytes": 10005,
+        "sha256": "482af044640dc556896c56749be07ce5d9025ccfe2cdebff726b3df6ed8c9d7a"
+      },
+      "author_olean": {
+        "bytes": 138000,
+        "sha256": "465642c0cc6d4a4703a2b9987aefad664cf6dffb682fefb7e41f45cb789ddc11"
+      },
+      "author_ilean": {
+        "bytes": 10005,
+        "sha256": "482af044640dc556896c56749be07ce5d9025ccfe2cdebff726b3df6ed8c9d7a"
+      },
+      "log": {
+        "bytes": 204,
+        "sha256": "557d9af1f2ddadedf6a01fdf1d22865c023f63d0010cb9564b705a00c2eeb2d3"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.actualReferenceActiveEdges_card",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.actualReferenceFiniteEnergy",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 3.285
+    },
+    "ASEPActualReferenceGraphMass": {
+      "module": "ASEPActualReferenceGraphMass",
+      "source": {
+        "bytes": 2834,
+        "sha256": "8dfaa4af8168d06376166e32c40ced4885396db88eae05226c4db09c94a9e2ef"
+      },
+      "imports": [
+        "ASEPActualReferenceGraphFinite"
+      ],
+      "fresh_olean": {
+        "bytes": 130336,
+        "sha256": "397f236bf3b3ca0b5feb3970106352efcc606ce11ffe0513b7fe16de4d2afe92"
+      },
+      "fresh_ilean": {
+        "bytes": 14168,
+        "sha256": "126cd9fa78189f7e0cf43b867148080d343dc8e1631a8f0dee84cf75085254fe"
+      },
+      "author_olean": {
+        "bytes": 130336,
+        "sha256": "397f236bf3b3ca0b5feb3970106352efcc606ce11ffe0513b7fe16de4d2afe92"
+      },
+      "author_ilean": {
+        "bytes": 14168,
+        "sha256": "126cd9fa78189f7e0cf43b867148080d343dc8e1631a8f0dee84cf75085254fe"
+      },
+      "log": {
+        "bytes": 500,
+        "sha256": "5c1a6acfc3a928afba06b3bb8c8b7f29354a217ddeb9372edbc6a76619633796"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.actualReferenceIndexMass",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.actualReferenceIndexEnergy",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 3.551
+    },
+    "ASEPActualReferenceGraphEnergyBound": {
+      "module": "ASEPActualReferenceGraphEnergyBound",
+      "source": {
+        "bytes": 3298,
+        "sha256": "0f544e817ff882fffe1a46525fe2740719f509fe3398dc6435a8d9edaed84059"
+      },
+      "imports": [
+        "ASEPActualReferenceGraphMass"
+      ],
+      "fresh_olean": {
+        "bytes": 212944,
+        "sha256": "18ab303b225ea96dc1c08ee7299c582a669720473c28c1a9d2c8547a19480b60"
+      },
+      "fresh_ilean": {
+        "bytes": 11204,
+        "sha256": "f35342f47815672c3279b78fbf850bec6b16bbecc00847fefbcaa57d97fcce89"
+      },
+      "author_olean": {
+        "bytes": 212944,
+        "sha256": "18ab303b225ea96dc1c08ee7299c582a669720473c28c1a9d2c8547a19480b60"
+      },
+      "author_ilean": {
+        "bytes": 11204,
+        "sha256": "f35342f47815672c3279b78fbf850bec6b16bbecc00847fefbcaa57d97fcce89"
+      },
+      "log": {
+        "bytes": 198,
+        "sha256": "b7e62cdf4a70a32c70bcd4fa715e0d49458866d188174ec98e0a1c6612ffcfb0"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.actualReferenceEnergy_le_mass",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.actualReferenceQ0_bound",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 4.004
+    },
+    "ASEPActualReferenceQ0Operator": {
+      "module": "ASEPActualReferenceQ0Operator",
+      "source": {
+        "bytes": 4216,
+        "sha256": "7ac675bbeab2c71b0e1a0d6e02de7a47e896ae04645d04a8fa31318c071e4848"
+      },
+      "imports": [
+        "ASEPActualReferenceGraphEnergyBound"
+      ],
+      "fresh_olean": {
+        "bytes": 240768,
+        "sha256": "ba80c066a8717cf37297f84ca0c3bf91fe108d0abeb5986003096f4d2bf1c7c9"
+      },
+      "fresh_ilean": {
+        "bytes": 12950,
+        "sha256": "87f89fd852fbfdf39ecbed3244a39dc456dda495b2e2fe04c7c5cbbaf1e01391"
+      },
+      "author_olean": {
+        "bytes": 240768,
+        "sha256": "ba80c066a8717cf37297f84ca0c3bf91fe108d0abeb5986003096f4d2bf1c7c9"
+      },
+      "author_ilean": {
+        "bytes": 12950,
+        "sha256": "87f89fd852fbfdf39ecbed3244a39dc456dda495b2e2fe04c7c5cbbaf1e01391"
+      },
+      "log": {
+        "bytes": 2050,
+        "sha256": "7def33d8f62321608f2f7c398bacc0f93b378bf2e58a6eef123e3785cc6c4d45"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.actualReferenceQ0_l2",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.actualReferenceQ0Operator",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 10.248
+    },
+    "ASEPActualReferenceQ0EdgeInner": {
+      "module": "ASEPActualReferenceQ0EdgeInner",
+      "source": {
+        "bytes": 3975,
+        "sha256": "fe98326f960b4410068bc6a6583be776c0dcc298d6165bc6802a2aa8d02b61dd"
+      },
+      "imports": [
+        "ASEPActualReferenceQ0Operator"
+      ],
+      "fresh_olean": {
+        "bytes": 249248,
+        "sha256": "4abd314b2a0923b522ce725077af29ed0c489de8d50dfb832339a01830120c17"
+      },
+      "fresh_ilean": {
+        "bytes": 12404,
+        "sha256": "7f78cefe4485024e220afd8f25cfd4191899b660a22537dfd90a9d5660d70981"
+      },
+      "author_olean": {
+        "bytes": 249248,
+        "sha256": "4abd314b2a0923b522ce725077af29ed0c489de8d50dfb832339a01830120c17"
+      },
+      "author_ilean": {
+        "bytes": 12404,
+        "sha256": "7f78cefe4485024e220afd8f25cfd4191899b660a22537dfd90a9d5660d70981"
+      },
+      "log": {
+        "bytes": 439,
+        "sha256": "412ce286b9fc05eb36125e6a3216c05b1a60df8cd9a615229280a1c7fa3df698"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.actualReferenceQ0Inner_eq_edge",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 3.9
+    },
+    "ASEPActualReferenceQ0SymmetricForm": {
+      "module": "ASEPActualReferenceQ0SymmetricForm",
+      "source": {
+        "bytes": 2853,
+        "sha256": "1dc23ce10ecb20c6dc8250624b607571cae4ec78c801a6c928f773a80f20933e"
+      },
+      "imports": [
+        "ASEPActualReferenceQ0EdgeInner"
+      ],
+      "fresh_olean": {
+        "bytes": 190264,
+        "sha256": "d11c6a6f93f14c8892128f7485a83d09fe5ac154b2a3489c88c4ff4e77f89f8a"
+      },
+      "fresh_ilean": {
+        "bytes": 9626,
+        "sha256": "7dfcf602953fab221fb45923bd158c59cc21bb7f7bc6d13106ab755291283b88"
+      },
+      "author_olean": {
+        "bytes": 190264,
+        "sha256": "d11c6a6f93f14c8892128f7485a83d09fe5ac154b2a3489c88c4ff4e77f89f8a"
+      },
+      "author_ilean": {
+        "bytes": 9626,
+        "sha256": "7dfcf602953fab221fb45923bd158c59cc21bb7f7bc6d13106ab755291283b88"
+      },
+      "log": {
+        "bytes": 214,
+        "sha256": "8b825729199808622f829d8b90a7e4ecb40bb3b962a98699b4c287113ceb40f2"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.actualReferenceQ0Inner_selfadjoint",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.actualReferenceQ0Inner_symmetrized",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 14.964
+    },
+    "ASEPActualReferenceQ0Positive": {
+      "module": "ASEPActualReferenceQ0Positive",
+      "source": {
+        "bytes": 2259,
+        "sha256": "a52cfcec077d5bbd0b68a3783c1ac6f1f3aeea8acf7e56ba73ace74468dca9e0"
+      },
+      "imports": [
+        "ASEPActualReferenceQ0SymmetricForm"
+      ],
+      "fresh_olean": {
+        "bytes": 137216,
+        "sha256": "9975dfe819433065754257c623710e1ea79d896f39279a0a39a70baaa2bc6ea7"
+      },
+      "fresh_ilean": {
+        "bytes": 6084,
+        "sha256": "ad6de064e7284b9e01ce9023fcfac08c46eff1cf52746d6ffa1362da7f4a69ca"
+      },
+      "author_olean": {
+        "bytes": 137216,
+        "sha256": "9975dfe819433065754257c623710e1ea79d896f39279a0a39a70baaa2bc6ea7"
+      },
+      "author_ilean": {
+        "bytes": 6084,
+        "sha256": "ad6de064e7284b9e01ce9023fcfac08c46eff1cf52746d6ffa1362da7f4a69ca"
+      },
+      "log": {
+        "bytes": 804,
+        "sha256": "4a41a5d85b637c6d40155989030956d04331716123601111418e650673d7bdb8"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.actualReferenceQ0Inner_energy",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.actualReferenceQ0Inner_nonneg",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 4.052
+    },
+    "ASEPActualReferenceQ0SelfAdjoint": {
+      "module": "ASEPActualReferenceQ0SelfAdjoint",
+      "source": {
+        "bytes": 1145,
+        "sha256": "1968ba9a460d91d318baff3aaf0a530c5d73b450acb59647baa09af1cc5e6f14"
+      },
+      "imports": [
+        "ASEPActualReferenceQ0Positive",
+        "Mathlib.Analysis.InnerProductSpace.Adjoint",
+        "Mathlib.Analysis.InnerProductSpace.Spectrum"
+      ],
+      "fresh_olean": {
+        "bytes": 72424,
+        "sha256": "86c132f0a70c6fcb8bdbbc5cc8aa10522a160c938f5ece4bca9ab03fed7a1fd8"
+      },
+      "fresh_ilean": {
+        "bytes": 4324,
+        "sha256": "844b8812c8e8de57f66ec2ef889878eb60fe1afd82b6ee27d789e791efe87242"
+      },
+      "author_olean": {
+        "bytes": 72424,
+        "sha256": "86c132f0a70c6fcb8bdbbc5cc8aa10522a160c938f5ece4bca9ab03fed7a1fd8"
+      },
+      "author_ilean": {
+        "bytes": 4324,
+        "sha256": "844b8812c8e8de57f66ec2ef889878eb60fe1afd82b6ee27d789e791efe87242"
+      },
+      "log": {
+        "bytes": 322,
+        "sha256": "80014c7330c4fb5dfc710243811108145546b3dc06f373cff21ae11aa43be401"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.actualReferenceQ0Operator_selfAdjoint",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.actualReferenceQ0Operator_positive",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.actualReferenceQ0Operator_energy",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 4.37
     }
   },
   "cohorts": [
@@ -13740,6 +15061,30 @@
       "new_modules": 6,
       "new_audits": 7,
       "manuscript_binding": "Section 8 ballistic estimate and commutator cutoffs, actual symmetric cutoff convergence and unpinned R_P skew component; Actual global absolute real skew form of unpinned mean-preserving conveyor remainder R_P against F_R and F_R squared, high plateau cancellation and low momentum dominated sum. Exact same revised manuscript; inherited eq:twopin descriptor not a mathematical change."
+    },
+    {
+      "modules_cumulative": 335,
+      "native_manifest_sha256": "d0118196b68f1344366677b332bc6fe46fdbf457040e6ad434f6ac04dfcf6380",
+      "checklist_sha256": "6267b8f35e093c24a6c0f092efa0be77fdc9760eb8c3cefafeb37261ba65d178",
+      "new_modules": 17,
+      "new_audits": 19,
+      "manuscript_binding": "Sections 5 and 8 homogeneous degree-changing bulk and actual reference exchange operator; Actual adjacent-degree homogeneous bulk cutoff physical form and direct integral, both cutoffs O(1/R). Exact same revised manuscript; inherited eq:twopin descriptor not a mathematical change."
+    },
+    {
+      "modules_cumulative": 343,
+      "native_manifest_sha256": "49b352dc4505ea3f84177d427d2792bd87fad1ce5924e0b37237ce45ed67a423",
+      "checklist_sha256": "524d6290e8cddb82c2249795aa2da61e14904d0edc466ff1ee0e947fbe226d2c",
+      "new_modules": 8,
+      "new_audits": 14,
+      "manuscript_binding": "Sections 5 and 8 homogeneous degree-changing bulk and actual reference exchange operator; Actual ordered absolute bond/cloud geometry, absolute complex summability, degree-zero handling, exact centered two-site Bernoulli skew coefficient and finite weighted directions. Exact same revised manuscript; inherited eq:twopin descriptor not a mathematical change."
+    },
+    {
+      "modules_cumulative": 351,
+      "native_manifest_sha256": "cc672cf2ac02771476f05511098417001ff7a8c2b310aa87afd80bf9826d948c",
+      "checklist_sha256": "4d40039f0fb09ecf52c43304145cde4ce0dd21ad064d21330b2c19472634659f",
+      "new_modules": 8,
+      "new_audits": 16,
+      "manuscript_binding": "Sections 5 and 8 homogeneous degree-changing bulk and actual reference exchange operator; Actual positive self-adjoint bounded degreewise reference exchange operator with exact directed energy identity, no spectral square roots/inverses yet. Exact same revised manuscript; inherited eq:twopin descriptor not a mathematical change."
     }
   ],
   "native_stock": {
@@ -13750,7 +15095,7 @@
   "mathlib_revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
   "lean": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
   "actual_native_fresh_source_replay": true,
-  "scope": "Actual two-pin, slice, row trace, degreewise R_P energy quotient, fixed-bond radial localization, physical fiber gap, weighted true-to-free Fourier; Section 7 actual half-shift and low/unrestricted two-pin trace; Section 6 common-pin creation; Section 8 actual four oriented tagged shifts under true vacancy energy, coefficient true-energy Cauchy representative closure, full physical vacancy multiplier commutator, unweighted tagged shift commutator for all four orientations, full true vacancy-tagged and directed reference energy cutoff convergence for F_R and F_R squared on degreewise homogeneous square-summable coefficient families with finite corresponding energies, physical compact cutoff finite-degree and positive radial gap support, actual unpinned mean-preserving remainder R_P global absolute real skew cutoff form tending zero for F_R and F_R squared. No total unweighted tagged shift lp assumption. No general process graph domain or all other skew blocks, full ballistic operator, global sector/Neumann/CLT.",
+  "scope": "Actual prior symmetric and unpinned R_P cutoff, two-pin and row traces, weighted Fourier, common-pin creation, half-shift, true vacancy-tagged energy and cutoff convergence, actual adjacent-degree bulk physical pairing and common covariant fiber direct integral, true absolute ordered-neighbor child-cloud summability and equivalence, exact local centered two-site Bernoulli skew matrix coefficients, finite weighted neighboring-direction F_R and F_R squared global O(1/R) commutator bound, actual bounded positive self-adjoint degreewise reference exchange operator on complex cloud l2 with exact directed energy identity. No full product process generator domain, spectator tensor-lift, spectral square roots/inverses, all other skew blocks, full ballistic/sector/Neumann/CLT. The formal active directed-mark operator is twice the paper undirected Q0, with E_dir=4 E_n; the paper operator has norm at most 8n.",
   "fourier_stock_extension": {
     "official_pinned_manifest_sha256": "0547bf3b43ebbf01d26e6cb21f2ab5bf291b529032543a914c8f749343770669",
     "native_original_stock": {
