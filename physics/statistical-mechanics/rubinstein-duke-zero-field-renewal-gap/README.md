@@ -27,7 +27,7 @@ Vacancy swaps and end removals have rate one. Each sign enters at an empty end a
 - [Finite zero-field signed-generator intertwining](lean/README.md)
 - [Attained finite gap, occupancy bound, and exact current identities for Rubinstein–Duke](lean-finite-gap-current/README.md)
 - [Exact finite signed spectrum and one-mark reduction for Rubinstein–Duke](lean-finite-signed-spectrum/README.md)
-- [Actual occupation mixing, killed survival, and conditional cubic gap for Rubinstein–Duke](lean-stationary-path-estimates/README.md)
+- [Full zero-field microscopic Rubinstein–Duke cubic gap: native Lean verification](lean-stationary-path-estimates/README.md)
 
 </details>
 
