@@ -56,7 +56,7 @@ def inputs():
         inventory[name] = sha
         require(digest(ROOT / safe_path(name)) == sha, f"Input checksum mismatch: {name}")
     modules = (ROOT / "source-order.txt").read_text().splitlines()
-    require(len(modules) == len(set(modules)) == 33, "Wrong project module inventory")
+    require(len(modules) == len(set(modules)) == 72, "Wrong project module inventory")
     require(set(p.stem for p in ROOT.glob("*.lean")) == set(modules),
             "Project source inventory mismatch")
     spec = json.loads((ROOT / "stock-source-inventory.json").read_text())
@@ -67,12 +67,24 @@ def inputs():
     require(len(stock["modules"]) == 3312 and not (stock["modules"].keys() & spec["new_modules"].keys()),
             "Base/additional dependency inventory mismatch")
     stock["modules"].update(spec["new_modules"])
-    require(stock["mathlib_revision"] == MATHLIB_REV and len(stock["modules"]) == 3316,
+    require(stock["mathlib_revision"] == MATHLIB_REV and len(stock["modules"]) == 3339,
             "Stock inventory mismatch")
     lock = json.loads((ROOT / "lake-manifest.json").read_text())
     require({p["name"]: p["rev"] for p in lock["packages"]} == stock["package_revisions"],
             "Package lock mismatch")
     seen = set(stock["modules"]) | set(stock["toolchain_modules"])
+    shared = json.loads((ROOT / "shared-project-sources.json").read_text())
+    require(len(shared) == 2 and [x["module"] for x in shared] == ["LuRowlettActualAnnulus", "LuRowlettHarmonicObstruction"],
+            "Unexpected shared predecessor inventory")
+    for entry in shared:
+        name = entry["module"]
+        p = ROOT.parents[3] / safe_path(entry["path_from_repository_root"])
+        require(p.name == name + ".lean" and digest(p) == entry["source"]["sha256"]
+                and p.stat().st_size == entry["source"]["bytes"] and blob_digest(p) == entry["git_blob"],
+                f"Shared project source mismatch: {name}")
+        imports = re.findall(r"^import\s+(\S+)", p.read_text(), re.M)
+        require(imports == entry["imports"] and set(imports) <= seen, f"Shared import mismatch: {name}")
+        seen.add(name)
     for name in modules:
         rel = module_path(name, ".lean")
         require(str(rel) in inventory, f"Unpinned input: {name}")
@@ -83,11 +95,11 @@ def inputs():
         "README.md", "native-source-replay.json",
         "lean-toolchain", "lakefile.toml", "lake-manifest.json", "source-order.txt",
         "stock-source-inventory.json", "audited-declarations.tsv",
-        "verification.json", "replay.py"
+        "verification.json", "shared-project-sources.json", "replay.py"
     }
     require(required <= inventory.keys(), "Unpinned replay metadata")
     audits = [tuple(row.split("\t")) for row in (ROOT / "audited-declarations.tsv").read_text().splitlines()]
-    require(len(audits) == 58 and all(len(row) == 2 for row in audits), "Audit inventory mismatch")
+    require(len(audits) == 127 and all(len(row) == 2 for row in audits), "Audit inventory mismatch")
     require(all(set(x.strip() for x in row[1].split(",") if x.strip()) <= AXIOMS for row in audits),
             "Unexpected axiom")
     native = json.loads((ROOT / "native-source-replay.json").read_text())
@@ -98,7 +110,10 @@ def inputs():
                 f"Native source fingerprint mismatch: {name}")
     require([tuple(a) for m in modules for a in native["records"][m]["audits"]] == audits,
             "Native per-module audit mismatch")
-    return modules, stock, audits
+    shared_audits = [tuple(a) for entry in shared for a in entry["audits"]]
+    require(len(shared_audits) == 7 and all(set(x.strip() for x in a[1].split(",") if x.strip()) <= AXIOMS for a in shared_audits),
+            "Shared audit mismatch")
+    return modules, stock, audits, shared, shared_audits
 
 
 def main():
@@ -112,8 +127,8 @@ def main():
     parser.add_argument("--work-parent", type=Path, help="parent directory for fresh isolated replay")
     args = parser.parse_args()
     require(args.memory > 0, "Memory limit must be positive")
-    modules, stock, expected_audits = inputs()
-    print("INPUT ADMISSION PASS: 33 project modules, 3316 pinned stock sources, 58 declarations.", flush=True)
+    modules, stock, expected_audits, shared, shared_audits = inputs()
+    print("INPUT ADMISSION PASS: 72 project modules, 2 shared predecessors, 3339 pinned stock sources, 127 new declarations.", flush=True)
     if args.preflight:
         print("Preflight only: package checkouts, cache objects, and compilation have not been checked.")
         return
@@ -160,10 +175,13 @@ def main():
     for name in modules:
         rel = module_path(name, ".lean")
         shutil.copyfile(ROOT / rel, src / rel)
+    for entry in shared:
+        rel = module_path(entry["module"], ".lean")
+        shutil.copyfile(ROOT.parents[3] / safe_path(entry["path_from_repository_root"]), src / rel)
     env = dict(os.environ, LEAN_PATH=os.pathsep.join([str(obj), str(cache)]))
     env.pop("LEAN_SRC_PATH", None)
     audits = []
-    for name in modules:
+    for name in [x["module"] for x in shared] + modules:
         rel = module_path(name, ".lean")
         o, i = obj / module_path(name, ".olean"), obj / module_path(name, ".ilean")
         log = logdir / (name + ".log")
@@ -176,8 +194,8 @@ def main():
         require(o.is_file() and i.is_file(), f"Missing Lean outputs: {name}")
         audits.extend((n, ", ".join(a.strip() for a in v.split(","))) for n,v in re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]", output))
         print(f"PASS {name}", flush=True)
-    require(audits == expected_audits, "Kernel audit output mismatch")
-    print(f"FULL LEAN REPLAY PASS: {len(modules)} modules, {len(audits)} audited declarations, work directory {work}")
+    require(audits == shared_audits + expected_audits, "Kernel audit output mismatch")
+    print(f"FULL LEAN REPLAY PASS: {len(modules)} new modules + {len(shared)} shared modules, {len(expected_audits)} new and {len(shared_audits)} shared audits, work directory {work}")
 
 
 if __name__ == "__main__":
