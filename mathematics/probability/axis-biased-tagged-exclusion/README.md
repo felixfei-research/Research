@@ -16,12 +16,14 @@ The [previous manuscript](https://github.com/felixfei-research/Research/blob/afc
 
 [Earlier source](https://github.com/felixfei-research/Research/blob/afc0a1f5a2458b578dc625cd32e9d67bf97e41c4/mathematics/probability/axis-biased-tagged-exclusion/proof.tex) · [Version 2](https://github.com/felixfei-research/Research/tree/735eca52d3fca7bf2aca922e17e0525fa29aa1f5/mathematics/probability/axis-biased-tagged-exclusion) · [One-dimensional finite-range exclusion](../one-dimensional-finite-range-tagged-exclusion/README.md)
 
-The [Lean supplement](lean/) addresses discrete conveyor geometry, not the full invariance principle.
+The [vertical conveyor Lean supplement](lean/) addresses the discrete conveyor geometry. The [two-pin and row trace supplement](lean-two-pin-row-trace/) verifies the unrestricted square-summable two-pin and affected-row trace estimates and the fixed-pin slice energy bound. Neither package claims the full invariance principle.
 
 <!-- proof packages -->
 
 ## Lean
 
 [The vertical conveyor in tagged exclusion](lean/README.md)
+
+[Two-pin and row trace capacity; fixed-pin slice energy](lean-two-pin-row-trace/README.md)
 
 <!-- /proof packages -->
