@@ -16,13 +16,13 @@ The [previous manuscript](https://github.com/felixfei-research/Research/blob/afc
 
 [Earlier source](https://github.com/felixfei-research/Research/blob/afc0a1f5a2458b578dc625cd32e9d67bf97e41c4/mathematics/probability/axis-biased-tagged-exclusion/proof.tex) · [Version 2](https://github.com/felixfei-research/Research/tree/735eca52d3fca7bf2aca922e17e0525fa29aa1f5/mathematics/probability/axis-biased-tagged-exclusion) · [One-dimensional finite-range exclusion](../one-dimensional-finite-range-tagged-exclusion/README.md)
 
-The [vertical conveyor Lean supplement](lean/) addresses the discrete conveyor geometry. The [two-pin and row trace supplement](lean-two-pin-row-trace/) verifies the unrestricted square-summable two-pin and affected-row trace estimates and the fixed-pin slice energy bound. Neither package claims the full invariance principle.
+The [vertical conveyor Lean supplement](lean/) addresses the discrete conveyor geometry. The [two-pin and row trace supplement](lean-two-pin-row-trace/) verifies the unrestricted square-summable two-pin and affected-row trace estimates, the fixed-pin slice energy bound, and the actual ordered conveyor P−P* unrestricted row-sector bound for finite homogeneous clouds. Neither package claims the full invariance principle or the remaining low-frequency and translation-crossing terms.
 
 <!-- proof packages -->
 
 ## Lean
 
 - [The vertical conveyor in tagged exclusion](lean/README.md)
-- [Lean supplement: two-pin and row trace capacity in two-dimensional tagged ASEP](lean-two-pin-row-trace/README.md)
+- [Lean supplement: two-pin and row trace capacity; ordered conveyor skew in two-dimensional tagged ASEP](lean-two-pin-row-trace/README.md)
 
 <!-- /proof packages -->
