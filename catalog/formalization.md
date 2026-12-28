@@ -212,7 +212,7 @@ For projects with several packages, the title identifies the paper. Each package
 - [All-spin charge activation in the square-torus lowest Landau level](../physics/mathematical-physics/spinful-filling-one-coulomb-charge-gap/README.md#lean) · 5 packages
 - [Coefficient and wedge-transport estimates for the Laughlin contact parent](../physics/mathematical-physics/laughlin-gap-slow-positive-magnetic-fields/README.md#lean)
 - [A bounded occupied momentum sector in the Bose gas](../physics/mathematical-physics/bose-gas-zero-restricted-spectral-critical-velocity/README.md#lean)
-- [Finite transverse-field Ising gap and collective-spin estimates](../physics/mathematical-physics/signed-tfim-spectral-width-quantum-gap/README.md#lean) · 2 packages
+- [Full signed transverse-field Ising sharp gap, asymptotic saturation and critical-width limit](../physics/mathematical-physics/signed-tfim-spectral-width-quantum-gap/README.md#lean) · 2 packages
 - [Finite-mesh sign folding and seam reflection in the SSH chain](../physics/mathematical-physics/ssh-spinless-quantum-bond-peierls/README.md#lean)
 - [Winding histories and finite Dyson coefficients in the Bose–Hubbard chain](../physics/mathematical-physics/bose-hubbard-extreme-spatial-winding/README.md#lean)
 - [Critical Wannier localization at full density and sparse topological obstructions](../physics/mathematical-physics/critical-wannier-localization/README.md#lean) · 6 packages
