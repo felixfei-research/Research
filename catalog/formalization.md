@@ -113,7 +113,7 @@ For projects with several packages, the title identifies the paper. Each package
 - [Exterior gauge and contact in the Hodge reflection argument](../mathematics/analysis/iwaniec-martin-all-form-sharp-norm/README.md#lean) · Extension announced by Agazzi et al.
 - [Actual pure-cubic Stokes coefficient and nonvanishing](../mathematics/analysis/klein-gordon-stokes-series-pure-cubic/README.md#lean) · 15 packages
 - [Gaussian Strichartz quartics in dimensions two to four](../mathematics/analysis/schrodinger-strichartz-gaussian-all-five-thresholds/README.md#lean)
-- [The negative flat integral in the Oseen–Frank comparison](../mathematics/analysis/oseen-frank-radial-hedgehog/README.md#lean)
+- [Actual weak-H¹ Oseen–Frank competitor and local nonminimality by radial rescaling](../mathematics/analysis/oseen-frank-radial-hedgehog/README.md#lean)
 - [Rim flux and the Gauss-map obstruction for conical sheets](../mathematics/analysis/conical-thin-sheets-position-only/README.md#lean) · Concurrent with Conti and Dondl
 - [Simple spectrum and exact free-surface nodal counts for planar sloshing](../mathematics/partial-differential-equations/planar-sloshing-nodal-count/README.md#lean) · 3 packages
 - [Weak shift words in the periodic Benjamin–Ono limit](../mathematics/partial-differential-equations/periodic-benjamin-ono-zero-dispersion-real-l2/README.md#lean)

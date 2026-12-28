@@ -1,0 +1,127 @@
+OseenRecovery.actualFiniteStrictH1Competitor :
+  ∃ u J,
+    OseenRecovery.H1Data u J ∧
+      (∀ᵐ (y : OseenRecovery.Vec3) ∂MeasureTheory.volume.restrict OseenRecovery.euclideanUnitBall,
+          OseenRecovery.vdot (u y) (u y) = 1) ∧
+        (∀ (y : OseenRecovery.Vec3), y ≠ 0 → ContinuousAt u y) ∧
+          (∀ (y : OseenRecovery.Vec3), OseenRecovery.radius y = 1 → u y = y) ∧
+            OseenRecovery.frankEnergy u J ![1, 0, 8] < 16 * Real.pi ∧
+              IsOpen
+                  {k |
+                    (∀ (i : Fin 3), 0 < k i) ∧
+                      0 < OseenRecovery.stabilityMargin k ∧
+                        OseenRecovery.frankEnergy u J k <
+                          OseenRecovery.frankEnergy OseenRecovery.radialCartesian OseenRecovery.radialGradient k} ∧
+                {k |
+                    (∀ (i : Fin 3), 0 < k i) ∧
+                      0 < OseenRecovery.stabilityMargin k ∧
+                        OseenRecovery.frankEnergy u J k <
+                          OseenRecovery.frankEnergy OseenRecovery.radialCartesian OseenRecovery.radialGradient
+                            k}.Nonempty
+OseenRecovery.actualSmallTwistInterval :
+  ∃ u J ε,
+    0 < ε ∧
+      OseenRecovery.H1Data u J ∧
+        (∀ᵐ (y : OseenRecovery.Vec3) ∂MeasureTheory.volume.restrict OseenRecovery.euclideanUnitBall,
+            OseenRecovery.vdot (u y) (u y) = 1) ∧
+          (∀ (y : OseenRecovery.Vec3), y ≠ 0 → ContinuousAt u y) ∧
+            (∀ (y : OseenRecovery.Vec3), OseenRecovery.radius y = 1 → u y = y) ∧
+              OseenRecovery.frankEnergy u J ![1, 0, 8] < 16 * Real.pi ∧
+                ∀ (k : ℝ),
+                  0 < k →
+                    k < ε →
+                      OseenRecovery.frankEnergy u J ![1, k, 8] < 16 * Real.pi ∧
+                        0 < OseenRecovery.stabilityMargin ![1, k, 8]
+OseenRecovery.actualH1 (T γ l0 l r r0 N : ℝ) (hT : 32 < T) (hγ : 0 < γ) (hp0 : 0 < l0) (h1 : l0 < l) (h2 : l < r)
+  (h3 : r < r0) (hp1 : r0 < Real.pi) (hN : 2 ≤ N) :
+  OseenRecovery.H1Data (OseenRecovery.cartField T γ l0 l r r0 N) (OseenRecovery.Jcart T γ l0 l r r0 N)
+OseenRecovery.globalWeakGradientFromPunctured (u : OseenRecovery.Vec3 → OseenRecovery.Vec3)
+  (hlip : ∀ y ∈ OseenRecovery.euclideanUnitBall, y ≠ 0 → OseenRecovery.LocalLipAt u y)
+  (hdiff :
+    ∀ᵐ (y : OseenRecovery.Vec3) ∂MeasureTheory.volume.restrict OseenRecovery.euclideanUnitBall, DifferentiableAt ℝ u y)
+  (hunit :
+    ∀ᵐ (y : OseenRecovery.Vec3) ∂MeasureTheory.volume.restrict OseenRecovery.euclideanUnitBall,
+      OseenRecovery.vdot (u y) (u y) = 1)
+  (humeas : ∀ (i : Fin 3), Measurable fun y => u y i)
+  (hJ :
+    MeasureTheory.IntegrableOn (fun y => OseenRecovery.frobSq (OseenRecovery.linearMatrix (fderiv ℝ u y)))
+      OseenRecovery.euclideanUnitBall MeasureTheory.volume) :
+  OseenRecovery.WeakGradientIdentity u fun y => OseenRecovery.linearMatrix (fderiv ℝ u y)
+OseenRecovery.actualRadialH1 : OseenRecovery.H1Data OseenRecovery.radialCartesian OseenRecovery.radialGradient
+OseenRecovery.actualStrictStableNonminimalConditional (LinearStable : (Fin 3 → ℝ) → Prop)
+  (criterion : ∀ (k : Fin 3 → ℝ), (∀ (i : Fin 3), 0 < k i) → 0 < OseenRecovery.stabilityMargin k → LinearStable k) :
+  ∃ u J U,
+    OseenRecovery.H1Data u J ∧
+      (∀ (y : OseenRecovery.Vec3), OseenRecovery.radius y = 1 → u y = y) ∧
+        IsOpen U ∧
+          U.Nonempty ∧
+            ∀ k ∈ U,
+              LinearStable k ∧
+                OseenRecovery.frankEnergy u J k <
+                  OseenRecovery.frankEnergy OseenRecovery.radialCartesian OseenRecovery.radialGradient k
+OseenRecovery.closedSphericalNegativeCompetitor :
+  ∃ T γ l0 l r r0 n,
+    32 < T ∧
+      0 < γ ∧
+        0 < l0 ∧
+          l0 < l ∧
+            l < r ∧
+              r < r0 ∧
+                r0 < Real.pi ∧
+                  2 ≤ n ∧
+                    OseenRecovery.physicalAngularEnergy (OseenRecovery.schedule T γ) (OseenRecovery.taper l0 l r r0)
+                        (OseenRecovery.taperSlope l0 l r r0) (↑n) (Real.pi / 2) l0 r0 <
+                      0
+'OseenRecovery.actualFiniteStrictH1Competitor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OseenRecovery.actualSmallTwistInterval' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+OseenRecovery.actualStrictLoweringArbitrarilyClose :
+  ∃ U,
+    IsOpen U ∧
+      U.Nonempty ∧
+        (∀ k ∈ U, (∀ (i : Fin 3), 0 < k i) ∧ 0 < OseenRecovery.stabilityMargin k) ∧
+          ∀ k ∈ U,
+            ∀ η > 0,
+              ∃ u J,
+                OseenRecovery.H1Data u J ∧
+                  (∀ᵐ (y : OseenRecovery.Vec3) ∂MeasureTheory.volume.restrict OseenRecovery.euclideanUnitBall,
+                      OseenRecovery.vdot (u y) (u y) = 1) ∧
+                    (∀ (y : OseenRecovery.Vec3), y ≠ 0 → ContinuousAt u y) ∧
+                      (∀ (y : OseenRecovery.Vec3), OseenRecovery.radius y = 1 → u y = y) ∧
+                        OseenRecovery.h1SquaredDistance u OseenRecovery.radialCartesian J OseenRecovery.radialGradient <
+                            η ∧
+                          OseenRecovery.frankEnergy u J k <
+                            OseenRecovery.frankEnergy OseenRecovery.radialCartesian OseenRecovery.radialGradient k
+OseenRecovery.compressedDistanceTendsto (T γ l0 l r r0 N : ℝ) (hT : 32 < T) (hγ : 0 < γ) (hp0 : 0 < l0) (h1 : l0 < l)
+  (h2 : l < r) (h3 : r < r0) (hp1 : r0 < Real.pi) (hN : 2 ≤ N) :
+  Filter.Tendsto
+    (fun s =>
+      OseenRecovery.h1SquaredDistance (OseenRecovery.compressedField T γ l0 l r r0 N s) OseenRecovery.radialCartesian
+        (OseenRecovery.compressedGradient T γ l0 l r r0 N s) OseenRecovery.radialGradient)
+    Filter.atTop (nhds 0)
+OseenRecovery.compressedDistanceExact (T γ l0 l r r0 N s : ℝ) (hs : 1 ≤ s) (hT : 32 < T) (hγ : 0 < γ) (hp0 : 0 < l0)
+  (h1 : l0 < l) (h2 : l < r) (h3 : r < r0) (hp1 : r0 < Real.pi) (hN : 2 ≤ N) :
+  OseenRecovery.h1SquaredDistance (OseenRecovery.compressedField T γ l0 l r r0 N s) OseenRecovery.radialCartesian
+      (OseenRecovery.compressedGradient T γ l0 l r r0 N s) OseenRecovery.radialGradient =
+    ((s ^ 3)⁻¹ *
+        ∫ (y : OseenRecovery.Vec3) in OseenRecovery.euclideanUnitBall,
+          OseenRecovery.fieldDistanceDensity (OseenRecovery.cartField T γ l0 l r r0 N) OseenRecovery.radialCartesian
+            y) +
+      s⁻¹ *
+        ∫ (y : OseenRecovery.Vec3) in OseenRecovery.euclideanUnitBall,
+          OseenRecovery.gradientDistanceDensity (OseenRecovery.Jcart T γ l0 l r r0 N) OseenRecovery.radialGradient y
+OseenRecovery.compressedFrankEnergyDifference (T γ l0 l r r0 N s : ℝ) (k : Fin 3 → ℝ) (hs : 1 ≤ s) (hT : 32 < T)
+  (hγ : 0 < γ) (hp0 : 0 < l0) (h1 : l0 < l) (h2 : l < r) (h3 : r < r0) (hp1 : r0 < Real.pi) (hN : 2 ≤ N) :
+  OseenRecovery.frankEnergy (OseenRecovery.compressedField T γ l0 l r r0 N s)
+        (OseenRecovery.compressedGradient T γ l0 l r r0 N s) k -
+      OseenRecovery.frankEnergy OseenRecovery.radialCartesian OseenRecovery.radialGradient k =
+    s⁻¹ *
+      (OseenRecovery.frankEnergy (OseenRecovery.cartField T γ l0 l r r0 N) (OseenRecovery.Jcart T γ l0 l r r0 N) k -
+        OseenRecovery.frankEnergy OseenRecovery.radialCartesian OseenRecovery.radialGradient k)
+OseenRecovery.compressedH1 (T γ l0 l r r0 N s : ℝ) (hs : 0 < s) (hT : 32 < T) (hγ : 0 < γ) (hp0 : 0 < l0) (h1 : l0 < l)
+  (h2 : l < r) (h3 : r < r0) (hp1 : r0 < Real.pi) (hN : 2 ≤ N) :
+  OseenRecovery.H1Data (OseenRecovery.compressedField T γ l0 l r r0 N s)
+    (OseenRecovery.compressedGradient T γ l0 l r r0 N s)
+OseenRecovery.compressedTrace (T γ l0 l r r0 N s : ℝ) (hs : 1 ≤ s) (y : OseenRecovery.Vec3) :
+  OseenRecovery.radius y = 1 → OseenRecovery.compressedField T γ l0 l r r0 N s y = y
+'OseenRecovery.actualStrictLoweringArbitrarilyClose' depends on axioms: [propext, Classical.choice, Quot.sound]
