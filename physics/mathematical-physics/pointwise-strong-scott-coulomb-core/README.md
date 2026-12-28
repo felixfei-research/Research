@@ -15,7 +15,7 @@ For large neutral Coulomb systems with a fixed number of separated clamped nucle
 ## Lean
 
 <details>
-<summary>17 proof packages</summary>
+<summary>18 proof packages</summary>
 
 - [Local mass to relative pointwise Strong Scott estimates and positivity](lean/README.md)
 - [Actual smooth compact graph core and Cartesian Coulomb Hamiltonian](lean-cartesian-coulomb/README.md)
@@ -27,6 +27,7 @@ For large neutral Coulomb systems with a fixed number of separated clamped nucle
 - [Physical shifted ionic fibre and Bochner tagged kinetic graph](lean-ionic-bochner-graph/README.md)
 - [Ionic escape comparison and positive fermionic Coulomb offset](lean-ionic-escape/README.md)
 - [Physical Strong Scott comparison from Ivrii estimates and Thomas–Fermi variational inputs](lean-ivrii-raw-tf-comparison/README.md)
+- [Physical Strong Scott comparison with conditional Thomas–Fermi existence via the direct method](lean-ivrii-tf-conditional-existence/README.md)
 - [Physical Strong Scott comparison from Ivrii estimates and Thomas–Fermi minimization](lean-ivrii-tf-minimizer-comparison/README.md)
 - [Physical Strong Scott comparison with derived Thomas–Fermi variational Euler equation](lean-ivrii-tf-variational-comparison/README.md)
 - [Physical local tagged H² estimate and both nonnegative cross pairings](lean-local-physical-force/README.md)

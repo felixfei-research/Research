@@ -225,7 +225,7 @@ For projects with several packages, the title identifies the paper. Each package
 
 - [Uniform two-sided London law for the physical self-adjoint many-body Hamiltonian](../physics/mathematical-physics/uniform-exact-london-law/README.md#lean) · 3 packages
 - [The Axilrod–Teller–Muto triangle factor](../physics/mathematical-physics/uniform-electronic-axilrod-teller/README.md#lean)
-- [Physical Strong Scott comparison with derived Thomas–Fermi variational Euler equation](../physics/mathematical-physics/pointwise-strong-scott-coulomb-core/README.md#lean) · 17 packages
+- [Physical Strong Scott comparison with conditional Thomas–Fermi existence via the direct method](../physics/mathematical-physics/pointwise-strong-scott-coulomb-core/README.md#lean) · 18 packages
 - [Macroscopic conductor energy and weak jellium response](../physics/mathematical-physics/macroscopic-screening-unconfined-jellium/README.md#lean)
 - [Overhauser instability: sharp high-density Hartree–Fock temperature exponent](../physics/mathematical-physics/sharp-overhauser-hartree-fock-threshold/README.md#lean) · 2 packages
 - [Continuity of the pure and mixed ground-state Levy–Lieb and Lieb functionals](../physics/mathematical-physics/spinless-fermionic-density-lifting/README.md#lean) · Companion to finite-spin lifting · 4 packages
