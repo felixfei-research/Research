@@ -2,7 +2,7 @@
   "lean_version": "4.24.0",
   "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
   "mathlib_revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
-  "scope": "This supplement formalizes the physical Thomas–Fermi direct method conditional on GenericLpWeakSubsequence: a bounded sequence of measurable real L5/3 functions on R³ has a strictly increasing subsequence converging to a measurable L5/3 function against all L5/2 tests. This generic functional-analysis compactness statement remains an explicit external input. The supplement derives mass saturation of an actual relaxed mass minimizer at or below total nuclear charge via the diffuse Coulomb probe; physical energy lower semicontinuity through actual kinetic Young support, pointwise screening and local strong test convergence, local Hartree convergence and exhaustion, and nuclear attraction continuity; feasibility of weak limits including L1 mass bound; a finite infimum and a uniformly kinetic-bounded minimizing sequence; relaxed and fixed-mass minimizers from generic compactness. The composed theorem actual_ground_scott_from_generic_weak_subsequence returns a fixed-mass minimizing density at the physical kinetic coefficient and the relative growing-core bound with strict positivity when its error is below one, conditional on cited Ivrii inner and outer comparisons, their applicability, an actual hydrogen spectral eigenfamily with pointwise density sum, classical two-sided profile and tail, actual ground eigenvector and Rayleigh minimum, and stated geometric and scaling hypotheses. No Thomas–Fermi-specific existence, Euler, mass-saturation or lower-semicontinuity hypothesis remains. Generic weak compactness and physical literature inputs are not formalized here. This is not unconditional Strong Scott or full molecular density positivity.",
+  "scope": "The physical Thomas–Fermi direct method now has a native weak sequential compactness theorem for bounded real L5/3 sequences on R³ against all L5/2 tests. No generic weak compactness or Thomas–Fermi-specific existence premise remains. The native proof establishes actual real L5/2 functional representation by a measurable L5/3 density via a variational minimizer, scalar and integrated Clarkson midpoint inequality, complete Lp, dominated first variation, and the conjugate-power identity. Countable dense L5/2 tests follow from finite-volume measurable-set regularity, finite unions of a countable basis, rational finite sums and actual Lp induction; bounded signed Hölder pairings admit a strict subsequence via compact countable products of bounded scalar values and all-test convergence by density. The verified direct method constructs actual relaxed and fixed-mass TF minimizing densities and composes them with the physical relative growing-core comparison and positivity when the explicit error is less than one. Remaining explicit physical inputs: cited Ivrii inner and outer estimates and applicability, actual hydrogen spectral eigenfamily, pointwise density sum, two-sided classical profile and tail, actual ground eigenvector and Rayleigh-minimum property, and stated geometric/scaling hypotheses. This is not unconditional Strong Scott or full molecular density positivity.",
   "main_declarations": [
     "ScottKinetic.tf_relaxed_min_euler_test",
     "ScottKinetic.tf_relaxed_actual_euler_complementarity",
@@ -41,16 +41,39 @@
     "ScottKinetic.tf_capped_minimizing_sequence",
     "ScottKinetic.tf_relaxed_minimizer_from_generic_weak_subsequence",
     "ScottKinetic.tf_fixed_minimizer_from_generic_weak_subsequence",
-    "ScottKinetic.actual_ground_scott_from_generic_weak_subsequence"
+    "ScottKinetic.actual_ground_scott_from_generic_weak_subsequence",
+    "ScottKinetic.sc_scalar_clarkson_midpoint",
+    "ScottKinetic.sc_dualLp_norm_power",
+    "ScottKinetic.sc_dualLp_clarkson_midpoint",
+    "ScottKinetic.sc_dual_potential_midpoint",
+    "ScottKinetic.sc_dual_potential_has_minimizer",
+    "ScottKinetic.sc_scalar_dual_potential_derivative",
+    "ScottKinetic.sc_scalar_dual_derivative_bound",
+    "ScottKinetic.sc_dualLp_sum_norm_power_integrable",
+    "ScottKinetic.sc_dualLp_norm_power_first_variation",
+    "ScottKinetic.sc_dual_potential_minimizer_represents",
+    "ScottKinetic.sc_dual_gradient_power",
+    "ScottKinetic.sc_dual_functional_actual_density",
+    "ScottKinetic.sc_basis_union_measure_approx",
+    "ScottKinetic.sc_indicator_basis_tendsto",
+    "ScottKinetic.sc_basis_indicator_continuous",
+    "ScottKinetic.sc_dualLp_countable_dense_tests",
+    "ScottKinetic.sc_pairing_bound",
+    "ScottKinetic.sc_pairing_functional_norm",
+    "ScottKinetic.sc_dual_functional_subseq",
+    "ScottKinetic.sc_generic_Lp_weak_subsequence_actual",
+    "ScottKinetic.tf_relaxed_minimizer_actual",
+    "ScottKinetic.tf_fixed_minimizer_actual",
+    "ScottKinetic.actual_ground_scott_with_actual_tf_existence"
   ],
-  "main_source_sha256": "d85e1a16a7e88c63ddffc3df6922ea3d4cfb4949c5b20d9e6b1d2eb5de9e4037",
+  "main_source_sha256": "0e67cc716fb5a6476326710e3adf2da5d117387383466f8be7503406890302b1",
   "native_replay": {
     "status": "PASS",
-    "module_count": 273,
+    "module_count": 286,
     "shared_previous_public_modules": 259,
-    "new_source_files": 14,
-    "explicit_distinct_declaration_audits": 650,
-    "new_explicit_declaration_audits": 38,
+    "new_source_files": 27,
+    "explicit_distinct_declaration_audits": 673,
+    "new_explicit_declaration_audits": 61,
     "pinned_package_dependency_modules": 2633,
     "source_built_package_modules": 16,
     "standard_axioms": [
@@ -58,11 +81,11 @@
       "Quot.sound",
       "propext"
     ],
-    "project_sources_verified_against_independent_inventory": 273,
+    "project_sources_verified_against_independent_inventory": 286,
     "checked_package_artifacts": 5266,
     "package_artifacts_rechecked_byte_identical": 5266,
-    "fresh_project_object_interface_pairs": 14,
-    "project_artifacts_rechecked_byte_identical": 546,
+    "fresh_project_object_interface_pairs": 27,
+    "project_artifacts_rechecked_byte_identical": 572,
     "stock_source_built_modules_names": [
       "Mathlib.Analysis.Calculus.LineDeriv.Basic",
       "Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts",
@@ -81,14 +104,16 @@
       "Mathlib.Analysis.SpecialFunctions.SmoothTransition",
       "Mathlib.Analysis.Calculus.BumpFunction.InnerProduct"
     ],
-    "portable_relative_replay": "Three isolated source extensions (6,4,4) against the previous verified cumulative project base, 28 new project artifacts exact. All earlier project source/object hashes and pinned stock 5266 artifacts rechecked. Independent source/scope and integrity audit is distinct from compilation.",
+    "portable_relative_replay": "Fresh isolated native source extensions (6,4,4,6,7) against verified cumulative project base; all 54 new project artifacts exact. Prior native project source/object hashes and all 5266 pinned stock artifact hashes rechecked. Independent source/scope review distinct from compilation. Full portable dependency checkout revision/source validation not rerun for added 13 because checkout unavailable.",
     "platform": "arm64-apple-darwin",
     "checked_on": "2026-12-28",
     "fresh_module_segments": [
       6,
       4,
-      4
+      4,
+      6,
+      7
     ],
-    "portable_preflight": "PASS on pinned Lean 4.24.0 arm64-apple-darwin: 273 modules, 259 exact shared sources, 650 named audit entries, source order admitted without compilation."
+    "portable_preflight": "PASS exact pinned input/project source inventory and import order, 286 modules, 259 shared, 673 named audits; no compilation or full package checkout revision/source validation in preflight."
   }
 }

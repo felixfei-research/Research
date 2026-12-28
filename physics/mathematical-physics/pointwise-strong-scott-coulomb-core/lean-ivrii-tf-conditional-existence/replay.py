@@ -104,7 +104,7 @@ def compile_module(lean, name, source_dir, object_dir, log_dir, env, memory):
 
 def admit_project(records, toolchain):
     project_order = (ROOT / "source-order.txt").read_text().splitlines()
-    require(len(project_order) == len(set(project_order)) == 273, "Unexpected source order")
+    require(len(project_order) == len(set(project_order)) == 286, "Unexpected source order")
     shared = {}
     shared_dirs = {"lean": 0, "lean-tagged-fourier": 0, "lean-hardy-force": 0, "lean-direct-raw-core": 0, "lean-free-kinetic-coulomb": 0, "lean-cartesian-coulomb": 0, "lean-fermionic-coulomb": 0, "lean-ionic-escape": 0, "lean-scaled-tagged-equation": 0, "lean-ionic-bochner-graph": 0, "lean-projected-tagged-equation": 0, "lean-local-physical-force": 0, "lean-physical-density-comparison": 0, "lean-hydrogen-model-comparison": 0, "lean-ivrii-raw-tf-comparison": 0, "lean-ivrii-tf-minimizer-comparison": 0, "lean-ivrii-tf-variational-comparison": 0}
     for line in (ROOT / "shared-sources.tsv").read_text().splitlines():
@@ -121,15 +121,15 @@ def admit_project(records, toolchain):
     require(shared_dirs == {"lean": 4, "lean-tagged-fourier": 15, "lean-hardy-force": 13, "lean-direct-raw-core": 21, "lean-free-kinetic-coulomb": 17, "lean-cartesian-coulomb": 19, "lean-fermionic-coulomb": 8, "lean-ionic-escape": 19, "lean-scaled-tagged-equation": 10, "lean-ionic-bochner-graph": 13, "lean-projected-tagged-equation": 16, "lean-local-physical-force": 33, "lean-physical-density-comparison": 18, "lean-hydrogen-model-comparison": 15, "lean-ivrii-raw-tf-comparison": 22, "lean-ivrii-tf-minimizer-comparison": 8, "lean-ivrii-tf-variational-comparison": 8},
             "Expected the exact 259 previously published modules")
     local = {p.name for p in ROOT.glob("*.lean")}
-    require(len(local) == 14 and not (local & shared.keys()), "Unexpected local sources")
+    require(len(local) == 27 and not (local & shared.keys()), "Unexpected local sources")
     require({m + ".lean" for m in project_order} == local | shared.keys(),
             "Source order differs from module set")
     expected = []
     for line in (ROOT / "audited-declarations.tsv").read_text().splitlines():
         module, decl, axioms = line.split("\t")
         expected.append((module, decl, frozenset(a for a in axioms.split(",") if a)))
-    require(len(expected) == len({d for _, d, _ in expected}) == 650,
-            "Expected 650 distinct audited declarations")
+    require(len(expected) == len({d for _, d, _ in expected}) == 673,
+            "Expected 673 distinct audited declarations")
     known = set(records) | set(toolchain)
     for name in project_order:
         rel = module_rel(name, ".lean")
@@ -153,7 +153,7 @@ def main():
     parser.add_argument("--work-parent", type=Path,
                         help="parent directory for the fresh replay workspace (defaults to system temp)")
     parser.add_argument("--preflight", action="store_true",
-                        help="check pinned input files, 273 project sources, import order and audit inventory without compilation")
+                        help="check pinned input files, 286 project sources, import order and audit inventory without compilation")
     args = parser.parse_args()
     require(args.memory > 0, "Memory limit must be positive")
     check_input_hashes()
