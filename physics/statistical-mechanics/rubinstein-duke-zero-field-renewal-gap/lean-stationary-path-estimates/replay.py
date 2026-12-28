@@ -148,7 +148,7 @@ def main():
         require(digest(source) == sha, f"Pinned dependency source mismatch: {name}")
     print(f"Verified source fingerprints: {len(order)} package modules.", flush=True)
 
-    work = Path(tempfile.mkdtemp(prefix="rd45-portable-replay-", dir=args.work_parent))
+    work = Path(tempfile.mkdtemp(prefix="rd60-portable-replay-", dir=args.work_parent))
     stock_src, stock_obj, stock_logs = (work / x for x in ("stock-source", "stock", "stock-logs"))
     src, obj, logs = (work / x for x in ("source", "objects", "logs"))
     for p in (stock_src, stock_obj, stock_logs, src, obj, logs):
@@ -180,7 +180,7 @@ def main():
     print(f"Stock closure: {cached} cached, {len(built)} source-built.", flush=True)
 
     project_order = (ROOT / "source-order.txt").read_text().splitlines()
-    require(len(project_order) == len(set(project_order)) == 45, "Unexpected source order")
+    require(len(project_order) == len(set(project_order)) == 60, "Unexpected source order")
     shared = {}
     shared_dirs = {"lean": 0, "lean-finite-signed-spectrum": 0, "lean-finite-gap-current": 0}
     for line in (ROOT / "shared-sources.tsv").read_text().splitlines():
@@ -197,7 +197,7 @@ def main():
     require(shared_dirs == {"lean": 1, "lean-finite-signed-spectrum": 7, "lean-finite-gap-current": 8},
             "Unexpected shared source count")
     local = {p.name for p in ROOT.glob("*.lean")}
-    require(len(local) == 29 and not (local & shared.keys()), "Unexpected local sources")
+    require(len(local) == 44 and not (local & shared.keys()), "Unexpected local sources")
     require({m + ".lean" for m in project_order} == local | shared.keys(),
             "Source order differs from module set")
     for name in project_order:
@@ -207,8 +207,8 @@ def main():
     for line in (ROOT / "audited-declarations.tsv").read_text().splitlines():
         module, decl, axioms = line.split("\t")
         expected.append((module, decl, frozenset(a for a in axioms.split(",") if a)))
-    require(len(expected) == len({d for _, d, _ in expected}) == 162,
-            "Expected 162 distinct audited declarations")
+    require(len(expected) == len({d for _, d, _ in expected}) == 210,
+            "Expected 210 distinct audited declarations")
     env["LEAN_PATH"] = os.pathsep.join([str(obj), str(stock_obj)])
     actual = []
     for name in project_order:
