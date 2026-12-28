@@ -56,7 +56,7 @@ def inputs():
         inventory[name] = sha
         require(digest(ROOT / safe_path(name)) == sha, f"Input checksum mismatch: {name}")
     modules = (ROOT / "source-order.txt").read_text().splitlines()
-    require(len(modules) == len(set(modules)) == 69, "Wrong project module inventory")
+    require(len(modules) == len(set(modules)) == 90, "Wrong project module inventory")
     require(set(p.stem for p in ROOT.glob("*.lean")) == set(modules),
             "Project source inventory mismatch")
     ref = json.loads((ROOT / "stock-reference.json").read_text())
@@ -73,7 +73,7 @@ def inputs():
     require(stock["mathlib_revision"] == MATHLIB_REV and len(stock["modules"]) == 3339,
             "Stock inventory mismatch")
     extra = json.loads((ROOT / "fourier-stock-inventory.json").read_text())
-    require(extra["mathlib_revision"] == MATHLIB_REV and len(extra["modules"]) == len(extra["source_order"]) == 4 and set(extra["modules"]) == set(extra["source_order"]), "Fourier stock inventory mismatch")
+    require(extra["mathlib_revision"] == MATHLIB_REV and len(extra["modules"]) == len(extra["source_order"]) == 5 and set(extra["modules"]) == set(extra["source_order"]), "Fourier stock inventory mismatch")
     require(not (stock["modules"].keys() & extra["modules"].keys()), "Duplicate pinned Fourier stock module")
     seen_stock = set(stock["modules"]) | set(stock["toolchain_modules"])
     for name in extra["source_order"]:
@@ -81,7 +81,7 @@ def inputs():
         require(entry["package"] == "mathlib" and all(dep in seen_stock for dep in entry["imports"]), f"Unordered Fourier stock dependency: {name}")
         seen_stock.add(name)
     stock["modules"].update(extra["modules"])
-    require(len(stock["modules"]) == 3343, "Expanded stock count mismatch")
+    require(len(stock["modules"]) == 3344, "Expanded stock count mismatch")
     lock = json.loads((ROOT / "lake-manifest.json").read_text())
     require({p["name"]: p["rev"] for p in lock["packages"]} == stock["package_revisions"],
             "Package lock mismatch")
@@ -101,7 +101,7 @@ def inputs():
     }
     require(required <= inventory.keys(), "Unpinned replay metadata")
     audits = [tuple(row.split("\t")) for row in (ROOT / "audited-declarations.tsv").read_text().splitlines()]
-    require(len(audits) == 170 and all(len(row) == 2 for row in audits), "Audit inventory mismatch")
+    require(len(audits) == 214 and all(len(row) == 2 for row in audits), "Audit inventory mismatch")
     require(all(set(x.strip() for x in row[1].split(",") if x.strip()) <= AXIOMS for row in audits),
             "Unexpected axiom")
     native = json.loads((ROOT / "native-source-replay.json").read_text())
@@ -130,7 +130,7 @@ def main():
     args = parser.parse_args()
     require(args.memory > 0, "Memory limit must be positive")
     modules, stock, expected_audits, shared, shared_audits = inputs()
-    print("INPUT ADMISSION PASS: 69 project modules, 0 shared predecessors, 3343 pinned stock sources, 170 new declarations.", flush=True)
+    print("INPUT ADMISSION PASS: 90 project modules, 0 shared predecessors, 3344 pinned stock sources, 214 new declarations.", flush=True)
     if args.preflight:
         print("Preflight only: package checkouts, cache objects, and compilation have not been checked.")
         return
