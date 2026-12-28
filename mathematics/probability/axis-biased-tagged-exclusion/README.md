@@ -23,6 +23,6 @@ The [vertical conveyor Lean supplement](lean/) addresses the discrete conveyor g
 ## Lean
 
 - [The vertical conveyor in tagged exclusion](lean/README.md)
-- [Lean supplement: two-pin and row trace capacity; conveyor and translation skew](lean-two-pin-row-trace/README.md)
+- [Lean supplement: two-pin and row trace capacity; conveyor and translation skew in two-dimensional tagged ASEP](lean-two-pin-row-trace/README.md)
 
 <!-- /proof packages -->
