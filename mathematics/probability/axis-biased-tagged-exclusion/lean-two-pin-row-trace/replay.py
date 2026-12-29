@@ -56,7 +56,7 @@ def inputs():
         inventory[name] = sha
         require(digest(ROOT / safe_path(name)) == sha, f"Input checksum mismatch: {name}")
     modules = (ROOT / "source-order.txt").read_text().splitlines()
-    require(len(modules) == len(set(modules)) == 632, "Wrong project module inventory")
+    require(len(modules) == len(set(modules)) == 657, "Wrong project module inventory")
     require(set(p.stem for p in ROOT.glob("*.lean")) == set(modules),
             "Project source inventory mismatch")
     ref = json.loads((ROOT / "stock-reference.json").read_text())
@@ -101,7 +101,7 @@ def inputs():
     }
     require(required <= inventory.keys(), "Unpinned replay metadata")
     audits = [tuple(row.split("\t")) for row in (ROOT / "audited-declarations.tsv").read_text().splitlines()]
-    require(len(audits) == 1235 and all(len(row) == 2 for row in audits), "Audit inventory mismatch")
+    require(len(audits) == 1288 and all(len(row) == 2 for row in audits), "Audit inventory mismatch")
     require(all(set(x.strip() for x in row[1].split(",") if x.strip()) <= AXIOMS for row in audits),
             "Unexpected axiom")
     native = json.loads((ROOT / "native-source-replay.json").read_text())
@@ -130,7 +130,7 @@ def main():
     args = parser.parse_args()
     require(args.memory > 0, "Memory limit must be positive")
     modules, stock, expected_audits, shared, shared_audits = inputs()
-    print("INPUT ADMISSION PASS: 632 project modules, 0 shared predecessors, 3344 pinned stock sources, 1235 new declarations.", flush=True)
+    print("INPUT ADMISSION PASS: 657 project modules, 0 shared predecessors, 3344 pinned stock sources, 1288 new declarations.", flush=True)
     if args.preflight:
         print("Preflight only: package checkouts, cache objects, and compilation have not been checked.")
         return
