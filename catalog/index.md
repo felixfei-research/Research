@@ -218,7 +218,7 @@ Each title opens the project with its papers, references and supporting material
 <details>
 <summary>Spectral geometry (4)</summary>
 
-- [Proof of the quantum-dot Faber–Krahn inequality on simply connected domains](../physics/mathematical-physics/simply-connected-quantum-dot-faber-krahn/README.md)
+- [The planar quantum dot Faber–Krahn inequality without topological restrictions](../physics/mathematical-physics/simply-connected-quantum-dot-faber-krahn/README.md)
 - [Annular counterexamples to Baur’s magnetic Dirichlet eigenvalue conjecture](../physics/mathematical-physics/baur-magnetic-dirichlet-annulus-counterexample/README.md)
 - [Planar nonmagnetic Ginzburg–Landau vortices: Morse index at most n(n−1)](../physics/mathematical-physics/planar-nonmagnetic-vortex-index/README.md)
 - [Certified quadrupole instability of the Osipkov–Merritt Plummer sphere at unit anisotropy radius](../physics/mathematical-physics/om-plummer-quadrupole-linear-instability/README.md)

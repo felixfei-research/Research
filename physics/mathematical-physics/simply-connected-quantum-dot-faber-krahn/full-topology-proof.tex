@@ -1,0 +1,390 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The planar quantum dot Faber--Krahn inequality without topological restrictions},pdfauthor={Felix Dongting Fei}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Div}{div}
+\newcommand{\db}{\partial_{\overline z}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\ds}{\,ds}
+\newcommand{\dx}{\,dx}
+\newcommand{\dt}{\,dt}
+\title[Planar quantum dot Faber--Krahn inequality]{The planar quantum dot Faber--Krahn inequality without topological restrictions}
+\author{Felix Dongting Fei}
+\subjclass[2020]{35P15, 49R05, 47A75, 35Q40}
+\keywords{Dirac operator, quantum dot, Faber--Krahn inequality, \(\overline\partial\)-Robin Laplacian, weighted perimeter}
+\begin{document}
+\begin{abstract}
+We prove that the first eigenvalue of the \(\overline\partial\)-Robin Laplacian on a bounded planar \(C^2\) domain is minimized by the disk of the same area, for every positive boundary parameter, with equality only for disks. In particular, by the spectral equivalence of Duran, Mas and Sanz-Perela, the same comparison holds for the first nonnegative eigenvalue of planar quantum dot Dirac operators with nonnegative mass and all nonzigzag boundary angles in their conjecture. The proof is based on a weighted-perimeter problem for subdomains with a fixed complex-valued trial function. The first variation involves the integer winding of its phase on each boundary component. A perimeter inequality for these signed integers compensates the contributions from holes, without an assumption of simple connectivity or a nonvanishing eigenspinor.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+The Faber--Krahn problem for the planar Dirac operator with infinite-mass boundary condition asks whether the smallest positive eigenvalue is minimized by the disk among domains of fixed area. It was formulated by Ourmi\`eres-Bonafos at the 2019 AIM workshop on shape optimization with surface interactions. The variational analysis of Antunes, Benguria, Lotoreichik and Ourmi\`eres-Bonafos \cite{ABLO} provided support for the conjecture. Duran, Mas and Sanz-Perela \cite{DMS} extended the problem to a family of quantum dot boundary conditions and established its equivalence to a scalar shape optimization problem for the \(\overline\partial\)-Robin Laplacian. In particular, they proved the scalar comparison in the large-parameter regime, and also in the small-parameter regime for simply connected domains. Duran \cite{DuranBounds} obtained additional geometric sufficient conditions. More recently Ammari and Qiu \cite{AQ} established the infinite-mass comparison on smooth simply connected domains for nonnegative mass, using a stream function and a sphere-valued eigenspinor map. Their argument also proves structural properties of those eigenspinors. In \cite{FeiSimply} the scalar comparison was extended to all positive parameters on simply connected \(C^2\) domains by continuing nonvanishing in the Robin parameter. The present work removes the remaining topological restriction. The signed winding and perimeter estimate of \cite[Sections 7.2--7.3]{AQ} motivate the perimeter calculation below. Rather than continuing a nonvanishing eigenfunction or using a degree-one sphere map, we minimize a weighted perimeter over subdomains with a fixed trial function. The resulting first variation is controlled by signed integers on the individual boundary curves, and a separate area-penalized minimization gives strictness.
+
+Write \(\db=\tfrac12(\partial_x+i\partial_y)\). For a bounded connected \(C^2\) domain \(\Omega\subset\R^2\), let \(\mu_\Omega(a)\), \(a>0\), denote the first eigenvalue of the scalar operator
+\[
+\mathcal R_a u=-\Delta u,\qquad
+ 2\overline\nu\,\db u+au=0\quad\text{on }\partial\Omega,
+\]
+where \(\nu\) is the outward unit normal, identified with a complex number. The precise self-adjoint operator and its variational characterization were established in \cite[Theorems 1.1 and 1.2]{Duran}. The first eigenfunction belongs to \(H^1(\Omega;\C)\), so the bottom of the spectrum is also the infimum over nonzero \(H^1\) trial functions of
+\begin{equation}\label{eq:quotient}
+ \frac{4\int_\Omega|\db u|^2\dx+a\int_{\partial\Omega}|u|^2\ds}
+ {\int_\Omega |u|^2\dx}.
+\end{equation}
+
+\begin{theorem}\label{thm:main}
+Let \(\Omega\subset\R^2\) be a bounded connected \(C^2\) domain and let \(D\) be a disk of area \(|\Omega|\). For every \(a>0\),
+\[
+ \mu_\Omega(a)\geq\mu_D(a),
+\]
+with equality if and only if \(\Omega\) is a disk up to translation.
+\end{theorem}
+
+Thus \cite[Conjecture 1.3]{DMS} holds in its full planar domain class. The following is a direct consequence of \cite[Theorem 2.1(i), Corollary 2.2]{DMS}.
+
+\begin{corollary}\label{cor:dirac}
+For the quantum dot Dirac operator with mass \(m\geq0\) and boundary condition
+\[
+ \varphi=(\cos\theta\,\sigma\cdot\tau+\sin\theta\,\sigma_3)\varphi
+ \quad\text{on }\partial\Omega,\qquad
+ -\pi/2<\theta<\pi/2,
+\]
+where \(\sigma\) and \(\sigma_3\) are the Pauli matrices and \(\tau=i\nu\), the first nonnegative eigenvalue satisfies
+\[
+ \lambda_\Omega(\theta,m)\geq\lambda_D(\theta,m).
+\]
+Equality occurs precisely for disks, up to translation.
+\end{corollary}
+
+The proof of Theorem~\ref{thm:main} fixes a trial function and varies only the subset on which its energy is evaluated. This avoids a shape regularity problem for the spectral optimum, and it also avoids assuming that the first eigenfunction is nonzero everywhere. A signed boundary winding estimate is the main geometric ingredient.
+
+Free-boundary and free-discontinuity methods for the ordinary real Robin Laplacian were developed by Bucur and Giacomini \cite{BG2010,BG2015,BG2016}. These provide an important variational precedent. The obstruction in the present complex-valued problem is that the energy involves \(\overline\partial\), not the full gradient, and the phase can wind around holes. The auxiliary problem below regularizes subsets for a single fixed trial function, and the signed-integer comparison accounts for that phase contribution without a scalar rearrangement or a joint free-discontinuity minimization of eigenfunctions.
+
+\section{A perimeter inequality with signed winding}
+
+Fix \(\lambda=k^2>0\), and let \(j_{0,1}\) be the first positive zero of \(J_0\), the Bessel function of order zero. Set
+\[
+ A_{\max}=\pi j_{0,1}^2/k^2,\qquad
+ R(A)=\sqrt{A/\pi},\qquad P_*(A)=2\pi R(A)
+\]
+for \(0<A<A_{\max}\), and define
+\begin{equation}\label{eq:b}
+ b(A)=k\,\frac{J_1(kR(A))}{J_0(kR(A))}.
+\end{equation}
+The disk of area \(A\), at boundary parameter \(b(A)\), has first eigenvalue \(\lambda\) by \cite[Proposition A.2 and Corollary A.3]{Duran}. In this section and the next, derivatives of \(b\) are taken at fixed \(\lambda\).
+
+Let \(h(x)=J_1(x)/J_0(x)\) for \(0<x<j_{0,1}\). Its Riccati identity is
+\[
+ h'=1+h^2-h/x.
+\]
+We will use
+\begin{equation}\label{eq:bessel}
+ \frac{h(x)}{1+h(x)^2}<\frac{x}{2},\qquad 0<x<j_{0,1}.
+\end{equation}
+Indeed, the difference between the left side and \(x/2\) is \(-x^3/16+O(x^5)\) near zero. At any first positive contact of the two sides, differentiation of the left side gives
+\[
+ \frac{1-h^2}{1+h^2}\left(1-\frac{h}{x(1+h^2)}\right)
+ =\frac{1-h^2}{2(1+h^2)}<\frac12,
+\]
+which excludes a first contact. Write
+\begin{equation}\label{eq:params}
+ L=\lambda+b(A)^2,\qquad c=\frac{2\pi b(A)}{L},
+ \qquad D=P_*(A).
+\end{equation}
+Then \eqref{eq:bessel} and differentiation of \eqref{eq:b} give
+\begin{equation}\label{eq:derivative}
+ D>2c>0,\qquad
+ b'(A)=\frac{\lambda+b(A)^2-b(A)/R(A)}{2\pi R(A)}
+      =\frac{L(D-c)}{D^2}>0 .
+\end{equation}
+We use the continuous extension \(b(0)=0\).
+
+Consider a bounded open set \(E\) of area \(A\) whose boundary is a compact \(C^{1,1}\) embedded one-dimensional manifold, and a smooth complex function \(u\) which is nonzero on a neighborhood of \(\overline E\). Let \(\Gamma_j\) be the boundary curves, oriented by the unit tangent \(\tau=i\nu\). Write
+\[
+\begin{gathered}
+ P_j=\HH^1(\Gamma_j),\qquad w=|u|^2,\qquad B_j=\int_{\Gamma_j}w\ds,\\
+ I_j=\int_{\Gamma_j}w^{-1}\ds,\qquad B=\sum_j B_j .
+\end{gathered}
+\]
+The signed curvature is defined by \(\partial_\tau\tau=-\kappa\nu\). Define
+\begin{equation}\label{eq:degree}
+ d_j=\frac{1}{2\pi}\int_{\Gamma_j}
+          \big(\kappa+2\partial_\tau\arg u\big)\ds,
+ \qquad N_j=L(P_j-cd_j).
+\end{equation}
+The phase derivative in this formula means \(\operatorname{Im}(\partial_\tau u/u)\), so no global determination of the argument is needed. The turning of the tangent is \(+1\) on the outer boundary and \(-1\) on a hole; the winding of \(u\) is an integer. Consequently every \(d_j\) is an odd integer. On each connected component with \(h_0\) holes the sum of its \(d_j\)'s is \(1-h_0\). Indeed, the sum of the oriented phase windings vanishes by Stokes' theorem applied to the closed form \(\operatorname{Im}(du/u)\).
+
+\begin{lemma}\label{lem:perimeter}
+With the above notation, suppose that \(N_j>0\) for every \(j\). Then
+\begin{equation}\label{eq:perimeter}
+ \mathcal Q(E,u):=\sum_j\frac{P_j^2}{P_j-cd_j}
+ \geq\frac{D^2}{D-c}=\frac{L}{b'(A)} .
+\end{equation}
+The inequality is strict unless \(E\) is a single disk.
+\end{lemma}
+
+\begin{proof}
+For a positive denominator, put \(f(P,d)=P^2/(P-cd)\). Two elementary bounds are
+\[
+ f(P,d)\geq 4cd \quad(d>0),\qquad
+ f(P,-\ell)\geq P-c\ell\quad(\ell>0).
+\]
+Consider one connected component of \(E\), and let \(P_0\) and \(d_0\) be the length and signed integer of its outer boundary. If \(d_0\geq1\), its outer term is at least \(f(P_0,1)\) when \(P_0\geq2c\); when \(P_0<2c\), it is at least \(4c=f(2c,1)\).
+
+Suppose instead that \(d_0=-\ell\leq-1\). Let \(s\) be the sum of the positive inner \(d_j\)'s, and let \(q\) be their number. Since negative inner integers are at most \(-1\), the identity for the sum of degrees gives
+\[
+ 1-h_0+\ell\leq s-(h_0-q),\qquad s\geq(\ell+1)/2.
+\]
+In particular there is a positive inner term, so if \(P_0<2c\) the same lower bound \(4c\) applies. If \(P_0\geq2c\), the outer and positive inner terms alone give at least
+\[
+ P_0-c\ell+4cs\geq P_0+3c>f(P_0,1),
+\]
+where \(f(P,1)=P+c+c^2/(P-c)\leq P+2c\) for \(P\geq2c\).
+
+Number the connected components by \(i=1,\ldots,n\), and write \(X_i=\max(P_{0,i},2c)\). Their contributions satisfy
+\[
+ \mathcal Q(E,u)\geq\sum_i\frac{X_i^2}{X_i-c}
+ \geq \frac{(\sum_i X_i)^2}{\sum_i X_i-nc}
+ \geq f(\sum_i X_i,1)\geq f(D,1).
+\]
+Here the second inequality is Cauchy--Schwarz. By planar isoperimetry of the filled outer regions,
+\[
+ \sum_i X_i\geq\sum_i P_{0,i}\geq2\sqrt{\pi A}=D>2c.
+\]
+Since \(f(P,1)\) is strictly increasing for \(P>2c\), the last inequality follows.
+If \(n>1\), the penultimate inequality is strict. If \(n=1\) and \(E\) is not a disk, the outer perimeter is strictly larger than \(D\), because any hole of positive area strictly enlarges the filled area, and otherwise strict planar isoperimetry applies. This proves the strict statement.
+\end{proof}
+
+\begin{lemma}\label{lem:stability}
+Suppose \(E_l\) and \(u_l\) satisfy the hypotheses of Lemma~\ref{lem:perimeter}, with all \(E_l\) contained in a fixed bounded set, \(A_l=|E_l|\to A\in(0,A_{\max})\), and \(N_{l,j}>0\). Suppose also that
+\[
+ \mathcal Q(E_l,u_l)-\frac{D_l^2}{D_l-c_l}\longrightarrow0 ,
+\]
+where \(D_l,c_l\) are defined by \eqref{eq:params} for \(A_l\).
+Every limit in measure of \(E_l\) is then a disk up to a null set.
+\end{lemma}
+
+\begin{proof}
+For \(S=\sum_i X_i\), the difference between \(S^2/(S-nc)\) and \(S^2/(S-c)\) is at least \((n-1)c\). Since \(c_l\to c>0\), there is exactly one connected component for all sufficiently large \(l\). Its outer perimeter \(P_{0,l}\geq D_l>2c_l\). The chain in the preceding proof and strict monotonicity of \(f(P,1)\) for \(P>2c_l\) imply \(P_{0,l}\to D\). If \(K_l\) is the filled region bounded by that outer curve, then
+\(A_l\leq |K_l|\leq P_{0,l}^2/(4\pi)\to A\).
+Consequently \(|K_l\setminus E_l|\to0\). The \(K_l\) are bounded (they lie in the convex hull of the containing bounded set), and BV compactness and lower semicontinuity of perimeter imply that any limit in measure of the \(K_l\) has area \(A\) and perimeter at most \(D\). Equality in planar isoperimetry gives the result.
+\end{proof}
+
+\section{A fixed-function minimization problem}
+
+For \(u\) smooth on a neighborhood of a bounded set, put \(w=|u|^2\), \(g=4|\db u|^2-\lambda w\), and define
+\begin{equation}\label{eq:shape}
+ \mathcal F_u(E)=\int_E g\dx+b(|E|)P_w(E),
+ \qquad P_w(E)=\int_{\partial^*E} w\,d\HH^1 .
+\end{equation}
+Here \(\partial^*E\) is the reduced boundary of a set of finite perimeter. The value on the empty set is zero. The parameter \(b\) depends on the area of the varied set, but not on \(u\).
+
+\subsection{Inward first variation}
+
+Under the geometric and nonvanishing assumptions preceding Lemma~\ref{lem:perimeter}, without any restriction on the signs of \(N_j\), vary only one boundary component \(\Gamma_j\) inward with speed \(w^{-1}\), holding the other boundaries fixed. Denote the resulting subdomain by \(E_t\), \(t\geq0\) small. The compact disjoint \(C^{1,1}\) curves have a tubular neighborhood in which this variation is defined. In normal coordinates, using the area derivative \(-I_j\), the first variations of the volume integral and weighted perimeter give
+\begin{equation}\label{eq:var}
+ \left.\frac{d}{dt}\mathcal F_u(E_t)\right|_{0+}
+ =-\int_{\Gamma_j}\frac{g+b\kappa w+b\partial_\nu w}{w}\ds
+       -b'(A) B I_j.
+\end{equation}
+The formulas hold on \(C^{1,1}\) curves by their arclength parametrizations: the varied curve is \(x-t\nu(x)/w(x)\) and its tangential derivative and Jacobian are differentiable in \(t\) almost everywhere, with bounded coefficients.
+
+Set \(Y=2\db u/u\). Since
+\(2\overline\nu\,\db=\partial_\nu+i\partial_\tau\), we have
+\(\partial_\nu w/w=2\operatorname{Re}(\overline\nu Y)+2\partial_\tau\arg u\).
+It follows that
+\begin{equation}\label{eq:square}
+ \frac{g+b\kappa w+b\partial_\nu w}{w}
+ =|Y+b\nu|^2-(\lambda+b^2)+b(\kappa+2\partial_\tau\arg u).
+\end{equation}
+Combining \eqref{eq:var} and \eqref{eq:square} yields
+\begin{equation}\label{eq:negative}
+ \left.\frac{d}{dt}\mathcal F_u(E_t)\right|_{0+}
+ \leq N_j-b'(A) B I_j .
+\end{equation}
+In particular, if \(N_j\leq0\), the derivative is strictly negative.
+If all \(N_j>0\) and \(N_j\geq b'(A) B I_j\) for every \(j\), then
+\[
+ B_j I_j\geq P_j^2\quad\Longrightarrow\quad
+ B_j\geq b'(A) B\,\frac{P_j^2}{N_j}.
+\]
+Summing contradicts the strict inequality of Lemma~\ref{lem:perimeter} whenever \(E\) is not a disk. Thus for every such non-disk there is a feasible inward variation along one boundary component for which the derivative in \eqref{eq:negative} is negative.
+
+\subsection{Existence and regularity}
+
+Let \(C\) be a bounded smooth container, possibly with several components or holes, with \(|C|<A_{\max}\), and let \(u\) be smooth and nowhere zero on a neighborhood of \(\overline C\). We use the following auxiliary minimization, also with a volume perturbation that will enter the equality proof:
+\begin{equation}\label{eq:min}
+ \inf\{\mathcal F_u(E)-\epsilon |E|:\ E\subset C\text{ a.e.},
+                  \ E\text{ of finite perimeter}\},\qquad \epsilon\geq0.
+\end{equation}
+
+\begin{lemma}\label{lem:regularity}
+If the infimum in \eqref{eq:min} is negative, it is attained at a set of positive area which admits an open representative with compact \(C^{1,1}\) boundary.
+\end{lemma}
+
+\begin{proof}
+Consider a sequence with values tending to the negative infimum. The integrand \(g-\epsilon\) is bounded on \(C\), while the perimeter term is nonnegative, so the areas are bounded below by a positive number. Thus \(b(|E|)\) is bounded below uniformly on the sequence, and \(w\) is bounded above and below by positive constants on \(\overline C\). The perimeters are uniformly bounded. BV compactness \cite{Maggi}, continuity of volume and of the bulk term under convergence in measure, and lower semicontinuity of the weighted perimeter give a minimizer \(E\) of positive area.
+
+We give the regularity details also at points of possible contact with \(\partial C\). Extend \(w\) smoothly and positively to the ambient space. Minimality and the local Lipschitz continuity of \(b\) imply that
+\begin{equation}\label{eq:weightedmin}
+ P_w(E)\leq P_w(J)+K|E\triangle J|
+ \quad\text{for }J\subset C,\quad |E\triangle J|\text{ sufficiently small}.
+\end{equation}
+Indeed, if \(P_w(J)\geq P_w(E)\) this is immediate; otherwise, the difference of the two area coefficients is bounded by a constant times \(|E\triangle J|\), and \(P_w(J)\leq P_w(E)\) provides the fixed perimeter bound needed in rearranging the minimizing inequality.
+
+To remove the obstacle in \eqref{eq:weightedmin}, let \(F\) be any local competitor and take \(J=F\cap C\). We claim
+\begin{equation}\label{eq:clipping}
+ P_w(F\cap C)\leq P_w(F)+K_C|F\setminus C|.
+\end{equation}
+The perimeter trace formula across smooth \(\partial C\) gives
+\[
+ P_w(F\cap C)-P_w(F)
+ \leq \int_{\partial C} w\,\operatorname{Tr}_{\mathrm{out}}1_F\ds
+       -P_w(F;\R^2\setminus\overline C).
+\]
+Let \(n\) be a smooth bounded-gradient extension of the outward normal of \(C\), with \(|n|\leq1\), obtained using a tubular neighborhood and a cutoff. If \(C\) is smooth, this is a smooth vector field; a \(C^1\) extension suffices. Apply the divergence theorem to \(F\setminus\overline C\) with vector field \(wn\). The outward normal of this set along the container boundary is \(-\nu_C\). The first term on the right is therefore bounded by
+\(P_w(F;\R^2\setminus\overline C)+\|\Div(wn)\|_\infty |F\setminus C|\),
+which proves \eqref{eq:clipping}. Since \(E\subset C\), substitution in \eqref{eq:weightedmin} gives the unrestricted local comparison
+\begin{equation}\label{eq:unrestricted}
+ P_w(E)\leq P_w(F)+K'|E\triangle F|.
+\end{equation}
+
+We recall how this gives ordinary planar almost-minimality. By comparison with \(E\setminus B_s(x)\) for a generic \(r<s<2r\), for sufficiently small \(r\) the weighted perimeter of \(E\) in \(B_r(x)\) is bounded by a constant times \(r\): the introduced circle has length at most \(4\pi r\) and the volume error is \(O(r^2)\). The positive lower bound for \(w\) on a neighborhood of \(\overline C\) gives the same bound for the ordinary local perimeter. Let \(E\triangle F\Subset B_r(x)\). If \(P(F;B_r)\geq P(E;B_r)\), ordinary almost-minimality is immediate. Otherwise both local perimeters are \(O(r)\). Localizing \eqref{eq:unrestricted} and replacing \(w\) by \(w(x)\), with error bounded by \(O(r)\) times either local perimeter, gives
+\[
+ P(E;B_r(x))\leq P(F;B_r(x))+O(r^2).
+\]
+This is the planar perimeter almost-minimality condition with exponent two. By Tamanini's regularity theorem \cite{Tamanini} (in the local \(\alpha\)-quasiminimality formulation, see \cite[Theorem 2.2]{DLPV}, \(\alpha=d=2\)), the appropriate open representative has \(C^{1,\gamma}\) boundary for \(0<\gamma<1/2\), and the singular set is empty in the plane. Importantly, the comparison holds in the ambient plane, including at contact with the container.
+
+For completeness, \eqref{eq:unrestricted} improves this regularity to \(C^{1,1}\). Apply it to both positive and negative times of an arbitrary smooth compactly supported deformation with velocity \(X\). The resulting bound for the weighted perimeter first variation is
+\[
+ |\delta P_w(X)|\leq K'\int_{\partial E}|X\cdot\nu|\ds .
+\]
+Along a local arclength parametrization \(\gamma(s)\) of the \(C^{1,\gamma}\) boundary, let \(T\) be its unit tangent. The first variation is
+\[
+ \delta P_w(X)=\int\big(\nabla w\cdot X+
+                      wT\cdot (X\circ\gamma)'\big)\,ds
+\]
+for variations supported in the chart. Integration by parts in distributions implies \((wT)'\) is an \(L^\infty\) density: the variation is bounded by a constant times the \(L^1\)-norm of the restriction of \(X\) to the arc, and compactly supported test functions on the arc are obtained by extension in the graph chart and smooth approximation. As \(w\) is smooth and positive, \(T\) is Lipschitz. Hence the boundary is \(C^{1,1}\).
+
+The compact boundary is locally a single embedded arc, and therefore has finitely many connected components, each a Jordan curve. This follows by taking a finite cover by the graph charts, each meeting only one boundary component. The open representative is contained in \(\overline C\); inward collar variations of its boundary remain admissible. This proves the assertion.
+\end{proof}
+
+For \(\epsilon=0\), a negative minimum of \eqref{eq:min} is impossible. If its regular minimizer is not a disk, the variation \eqref{eq:negative} gives a strict decrease. If it is a disk, its value is nonnegative by the disk variational inequality. We conclude
+\begin{equation}\label{eq:positive}
+ \mathcal F_u(C)\geq0
+\end{equation}
+whenever \(C\) is smooth and \(u\) is smooth and nonzero in a neighborhood of its closure. The same holds on bounded \(C^{1,1}\) domains with such a trial function, by smooth approximation preserving volume and weighted perimeter, using the tubular neighborhood. The area stays in \((0,A_{\max})\) in this approximation.
+
+We also retain a consequence of \eqref{eq:min} for \(\epsilon>0\). At any regular minimizer of negative value, the inward variation on \(\Gamma_j\) satisfies
+\begin{equation}\label{eq:penalty}
+ 0\leq\left.\frac{d}{dt}\big(\mathcal F_u(E_t)-\epsilon |E_t|\big)\right|_{0+}
+ \leq N_j-(b'(A)B-\epsilon) I_j .
+\end{equation}
+
+\section{The sharp variational comparison}
+
+Let \(\Omega\) be a bounded \(C^2\) domain of area \(A\in(0,A_{\max})\) and let \(u\in H^1(\Omega;\C)\). We show that
+\begin{equation}\label{eq:comparison}
+ 4\int_\Omega|\db u|^2\dx+b(A)\int_{\partial\Omega}|u|^2\ds
+       -\lambda\int_\Omega |u|^2\dx\geq0 .
+\end{equation}
+The nonvanishing restriction used in Section 3 is removed by cutting away a suitable small-amplitude region.
+
+Extend \(u\) as an \(H^1\) function and take smooth approximations \(u_l\to u\) in \(H^1(\Omega)\). By choosing smooth inner approximations \(\Omega_l\subset\Omega\) with boundaries converging in \(C^1\) to \(\partial\Omega\), and taking the approximation sufficiently close for each fixed \(u_l\), we have
+\[
+ |\Omega_l|\to A,\qquad
+ \mathcal F_{u_l}(\Omega_l)\longrightarrow\mathcal F_u(\Omega).
+\]
+Here the last functional is evaluated by its ordinary area and trace integrals. The \(C^1\) approximation is obtained by smoothing small inward normal-distance levels; the trace convergence also follows from that of \(u_l\) in \(H^1(\Omega)\).
+
+For \(\delta_l\downarrow0\), the coarea formula allows us to choose \(t_l\in(\delta_l/2,\delta_l)\) a regular value of \(|u_l|\) both in \(\Omega_l\) and on \(\partial\Omega_l\), with
+\[
+ t_l^2\,\HH^1(\{|u_l|=t_l\}\cap\Omega_l)
+ \leq 2\delta_l\int_{\Omega_l}|\nabla |u_l||\dx=o(1).
+\]
+Sard's theorem applies away from the zero level and the \(H^1\) norms of \(u_l\) are bounded. Let \(V_l=\Omega_l\cap\{|u_l|>t_l\}\). The removed bulk has integrand bounded below by \(-\lambda\delta_l^2\), and the additional boundary term is bounded by the displayed coarea quantity. As \(b\) increases with area,
+\[
+ \mathcal F_{u_l}(V_l)\leq\mathcal F_{u_l}(\Omega_l)+o(1).
+\]
+The boundary has smooth pieces with transverse corners; \(|u_l|\geq t_l\) on \(\overline V_l\). Smooth bounded inner approximations \(C_l\subset V_l\) can be taken sufficiently close in volume, weighted perimeter, and bulk integral, by rounding the corners and then approximating the smooth pieces. In particular,
+\begin{equation}\label{eq:cut}
+ \mathcal F_{u_l}(C_l)\leq\mathcal F_u(\Omega)+o(1).
+\end{equation}
+The function \(u_l\) is nonzero on a neighborhood of \(\overline C_l\), and \(C_l\subset\Omega\). If the left side of \eqref{eq:comparison} were negative, \eqref{eq:cut} would supply a nonempty \(C_l\) of negative value, contrary to \eqref{eq:positive}. This proves \eqref{eq:comparison}.
+
+For the equal-area disk \(D_\Omega\) and arbitrary \(a>0\), take \(\lambda=\mu_{D_\Omega}(a)\). The disk formula gives \(A<A_{\max}\) and \(b(A)=a\). Applying \eqref{eq:comparison} to the first \(H^1\) eigenfunction of \(\mathcal R_a\) in \(\Omega\) proves
+\[
+ \mu_\Omega(a)\geq\mu_{D_\Omega}(a).
+\]
+No spectral minimizer over varying domains has been assumed to exist.
+
+\section{Equality}
+
+Suppose \(\mu_\Omega(a)=\mu_{D_\Omega}(a)=\lambda\). Take a nontrivial first eigenfunction \(u\in H^1(\Omega;\C)\), so \(\mathcal F_u(\Omega)=0\). It solves the Helmholtz equation in the connected domain \(\Omega\) and is real analytic in its interior. Its zero set therefore has area zero. Moreover,
+\[
+ B_\Omega=\int_{\partial\Omega}|u|^2\ds>0.
+\]
+Indeed, if the trace were zero, \(u\in H^1_0(\Omega)\), and \(4\int|\db u|^2=\int|\nabla u|^2\). The classical Dirichlet Faber--Krahn inequality would then give \(\lambda\geq\Lambda_{D_\Omega}>\mu_{D_\Omega}(a)\), a contradiction.
+
+Repeat the approximations of Section 4 for this \(u\), taking the inner smooth approximations to \(V_l\) with volume error tending to zero as well as perimeter error. The area removed by the cutoff tends to zero, since \(u_l\to u\) in measure, \(\delta_l\downarrow0\), and the zero set of \(u\) has area zero. Consequently \(|C_l|\to A\), and by \eqref{eq:cut} and the already established nonnegativity,
+\(f_l:=\mathcal F_{u_l}(C_l)\geq0\) and \(f_l\to0\).
+Let \(\epsilon_l\downarrow0\) be positive with \(f_l/\epsilon_l\to0\). For large \(l\), \(C_l\) has negative value for the volume-perturbed functional
+\(\mathcal F_{u_l}(E)-\epsilon_l|E|\).
+Minimize it over finite-perimeter \(E\subset C_l\), obtaining a regular nonempty minimizer \(E_l\) by Lemma~\ref{lem:regularity}. The already proved comparison on smooth domains, and smooth approximation of \(E_l\) with the fixed nonvanishing smooth function \(u_l\), give \(\mathcal F_{u_l}(E_l)\geq0\). By minimality,
+\[
+ 0\leq\mathcal F_{u_l}(E_l)\leq
+ f_l+\epsilon_l(|E_l|-|C_l|)\leq f_l,\qquad
+ |E_l|\geq |C_l|-f_l/\epsilon_l .
+\]
+Hence \(|E_l|\to A\) and \(1_{E_l}\to1_\Omega\) in measure.
+The bulk densities \(g_l=4|\db u_l|^2-\lambda|u_l|^2\) converge in \(L^1(\Omega)\) to \(g\). Thus, writing \(B_l=P_{|u_l|^2}(E_l)\), from \(\mathcal F_{u_l}(E_l)\to0\) we obtain
+\[
+ B_l\longrightarrow-\frac{1}{a}\int_\Omega g\dx=B_\Omega>0 .
+\]
+For sufficiently large \(l\), \(b'(|E_l|)B_l-\epsilon_l>0\).
+Apply \eqref{eq:penalty} to each of its boundary components, so that
+\[
+ N_{l,j}\geq (b'(|E_l|)B_l-\epsilon_l)I_{l,j}>0.
+\]
+Cauchy--Schwarz on each curve and summation now yield
+\[
+ B_l\geq(b'(|E_l|)B_l-\epsilon_l)
+             \sum_j\frac{P_{l,j}^2}{N_{l,j}} .
+\]
+After multiplication by \(L_l=\lambda+b(|E_l|)^2\), this becomes
+\[
+ \mathcal Q(E_l,u_l)\leq
+ \frac{L_lB_l}{b'(|E_l|)B_l-\epsilon_l}
+ =\frac{D_l^2}{D_l-c_l}+o(1).
+\]
+Lemma~\ref{lem:perimeter} gives the reverse inequality, and Lemma~\ref{lem:stability} applies because \(E_l\subset\Omega\). Therefore their limit in measure, \(\Omega\), is a disk up to a null set. The \(C^2\) domain agrees with this disk as an open set: both have genuine interior and exterior sides at each boundary point. Equality in measure cannot hide removed slits or isolated boundary defects in this class.
+
+This proves Theorem~\ref{thm:main}. Corollary~\ref{cor:dirac} follows from the cited spectral equivalence in \cite{DMS}.
+
+\section*{AI-use disclosure}
+AI systems were used for mathematical exploration, proof development, manuscript drafting, and independent internal proof checks. The selection and direction of the research were set by the author. These internal checks are not external peer review.
+
+\begin{thebibliography}{99}
+\bibitem{ABLO} P. R. S. Antunes, R. D. Benguria, V. Lotoreichik and T. Ourmi\`eres-Bonafos, A variational formulation for Dirac operators in bounded domains. Applications to spectral geometric inequalities, \emph{Comm. Math. Phys.} \textbf{386} (2021), 781--818.
+\bibitem{AQ} H. Ammari and J. Qiu, On the Dirac Faber-Krahn conjecture, arXiv:2610.08665v2 (2026).
+\bibitem{BG2010} D. Bucur and A. Giacomini, A variational approach to the isoperimetric inequality for the Robin eigenvalue problem, \emph{Arch. Ration. Mech. Anal.} \textbf{198} (2010), 927--961.
+\bibitem{BG2015} D. Bucur and A. Giacomini, Faber--Krahn inequalities for the Robin-Laplacian: a free discontinuity approach, \emph{Arch. Ration. Mech. Anal.} \textbf{218} (2015), 757--824, \href{https://doi.org/10.1007/s00205-015-0872-z}{doi:10.1007/s00205-015-0872-z}.
+\bibitem{BG2016} D. Bucur and A. Giacomini, Shape optimization problems with Robin conditions on the free boundary, \emph{Ann. Inst. H. Poincar\'e Anal. Non Lin\'eaire} \textbf{33} (2016), 1539--1568, \href{https://doi.org/10.1016/j.anihpc.2015.07.001}{doi:10.1016/j.anihpc.2015.07.001}.
+\bibitem{DLPV} G. De Philippis, J. Lamboley, M. Pierre and B. Velichkov, Regularity of minimizers of shape optimization problems involving perimeter, \emph{J. Math. Pures Appl.} \textbf{109} (2018), 147--181.
+\bibitem{Duran} J. Duran, The \(\overline\partial\)-Robin Laplacian, \emph{J. Math. Anal. Appl.} \textbf{558} (2026), 130411; arXiv:2507.16895v2.
+\bibitem{DuranBounds} J. Duran, Eigenvalue bounds for quantum dot Dirac operators, \emph{Complex Anal. Oper. Theory} \textbf{20} (2026), 210; arXiv:2605.30228v2.
+\bibitem{DMS} J. Duran, A. Mas and T. Sanz-Perela, A connection between quantum dot Dirac operators and \(\overline\partial\)-Robin Laplacians in the context of shape optimization problems, \emph{J. Funct. Anal.} \textbf{290} (2026), 111398; arXiv:2507.18698v2.
+\bibitem{FeiSimply} F. D. Fei, The quantum-dot Faber--Krahn inequality on simply connected domains, research manuscript, 17 December 2026. First publicly traceable GitHub commit \texttt{d9404640} (17 December 2026, 15:33 UTC), \href{https://github.com/felixfei-research/Research/blob/d9404640abf51dfe25d400eb816473e7ca9d348f/physics/mathematical-physics/simply-connected-quantum-dot-faber-krahn/proof.pdf}{first public manuscript}.
+\bibitem{Maggi} F. Maggi, \emph{Sets of Finite Perimeter and Geometric Variational Problems}, Cambridge Studies in Advanced Mathematics 135, Cambridge University Press, 2012.
+\bibitem{Tamanini} I. Tamanini, \emph{Regularity results for almost minimal oriented hypersurfaces in \(\R^N\)}, Quaderni del Dipartimento di Matematica dell'Universit\`a di Lecce 1 (1984), 1--92.
+\end{thebibliography}
+\end{document}

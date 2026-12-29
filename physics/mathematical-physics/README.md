@@ -142,7 +142,7 @@ Earlier [London estimates](https://arxiv.org/abs/1308.4808v2) imposed a relation
 
 ## Spectral geometry
 
-Among bounded simply connected planar domains of fixed area with $C^2$ boundary, the [disk uniquely minimizes](simply-connected-quantum-dot-faber-krahn/README.md) the first $\bar\partial$-Robin eigenvalue for every positive parameter. This proves the simply connected cases of Conjectures 1.1 and 1.3 of Duran, Mas and Sanz-Perela. For $n\ge 3$ and $B\ge 2\pi n$, a unit-area annulus has a strictly smaller [magnetic Dirichlet eigenvalue](baur-magnetic-dirichlet-annulus-counterexample/README.md) of index $n$ than the disk, disproving Baur’s conjecture on bounded open sets.
+Among bounded connected planar domains of fixed area with $C^2$ boundary, the [disk uniquely minimizes](simply-connected-quantum-dot-faber-krahn/README.md) the first $\bar\partial$-Robin eigenvalue for every positive parameter, without a simple-connectivity restriction. This proves Conjectures 1.1 and 1.3 of Duran, Mas and Sanz-Perela in their full stated planar class, extending the 17 December simply connected manuscript. For $n\ge 3$ and $B\ge 2\pi n$, a unit-area annulus has a strictly smaller [magnetic Dirichlet eigenvalue](baur-magnetic-dirichlet-annulus-counterexample/README.md) of index $n$ than the disk, disproving Baur’s conjecture on bounded open sets.
 
 - [Morse index of planar nonmagnetic vortices](planar-nonmagnetic-vortex-index/README.md) · The bound $n(n-1)$ conjectured by [del Pino, Liu, Musso, Wei and Yang](https://arxiv.org/abs/2608.04976v1) holds for every positive winding number $n$ on the whole plane.
 - [A growing quadrupole mode of the Plummer sphere](om-plummer-quadrupole-linear-instability/README.md)

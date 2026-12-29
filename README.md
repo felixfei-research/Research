@@ -57,6 +57,8 @@ For isotropic fractional Brownian motion with $N$ parameters in $\mathbb R^d$ at
 
 **[Chasman’s free-plate conjecture](mathematics/analysis/chasman-free-plate-isoperimetric/README.md)** · Among smooth bounded connected domains of fixed volume, the ball uniquely maximizes the first positive eigenvalue at every positive tension and every Poisson ratio in the open admissible interval.
 
+**[The full planar quantum-dot Faber–Krahn conjecture](physics/mathematical-physics/simply-connected-quantum-dot-faber-krahn/README.md)** · The equal-area disk uniquely minimizes the first quantum-dot Dirac eigenvalue for nonnegative masses and interior boundary angles on bounded connected planar $C^2$ domains, including domains with holes. This extends the 17 December simply connected result.
+
 <a name="algebraic-decay-in-the-two-dimensional-xy-model"></a>
 
 **[Algebraic decay at the inverse-fourth XY threshold](physics/statistical-mechanics/marginal-xy-algebraic-decay/README.md)** · At every positive temperature, a volume-uniform power-law upper bound strengthens the [1984 logarithmic estimate](https://www.numdam.org/article/AIHPA_1984__40_1_85_0.pdf) for the planar ferromagnet.
