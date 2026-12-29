@@ -1,10 +1,10 @@
 [Research](../../../README.md) / [Probability and stochastic analysis](../README.md) · [All papers](../../../catalog/index.md)
 
-# Disproof of the one-sided Molchan–Khokhlov conjecture
+# A disproof of the Molchan–Khokhlov persistence conjecture for integrated fractional Brownian motion
 
 Felix Dongting Fei · 19 December 2026 · Revised 24 December 2026
 
-[**Paper**](integrated-fbm-strict-persistence.pdf) · [alphaXiv v4](https://www.alphaxiv.org/abs/2612.fractional-brownian-persistence-comparisonsv4.pdf) · [LaTeX](integrated-fbm-strict-persistence.tex) · [BibTeX](citation.bib)
+[**Paper**](integrated-fbm-strict-persistence.pdf) · [alphaXiv v5](https://www.alphaxiv.org/abs/2612.fractional-brownian-persistence-comparisonsv5.pdf) · [LaTeX](integrated-fbm-strict-persistence.tex) · [BibTeX](citation.bib)
 
 The one-sided persistence exponent of integrated fractional Brownian motion is strictly asymmetric at complementary Hurst indices. For $I_H(t)=\int_0^t B_H(u)\,du$, Theorem 1 gives
 

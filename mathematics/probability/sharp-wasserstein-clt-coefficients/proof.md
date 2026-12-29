@@ -1,6 +1,6 @@
 See the [revised paper](proof.pdf) for the current proof.
 
-# Sharp Wasserstein central limit coefficients at every lattice rank
+# Exact p-Wasserstein asymptotics in the multivariate central limit theorem at every lattice rank
 
 **Felix Dongting Fei**  
 December 17, 2026; clarification December 24, 2026

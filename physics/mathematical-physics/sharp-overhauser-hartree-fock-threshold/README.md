@@ -1,10 +1,10 @@
 [Research](../../../README.md) / [Mathematical physics](../README.md) · [All papers](../../../catalog/index.md)
 
-# Overhauser instability: sharp high-density Hartree–Fock temperature exponent
+# The Overhauser critical temperature in high-density Coulomb Hartree–Fock jellium: sharp logarithmic asymptotics
 
 Felix Dongting Fei · 17 December 2026
 
-[**Paper**](proof.pdf) · [alphaXiv v4](https://www.alphaxiv.org/abs/2612.overhauser-threshold-coulomb-hartree-fock-jelliumv4.pdf) · [LaTeX](proof.tex) · [Earlier proof](proof.md) · [BibTeX](citation.bib)
+[**Paper**](proof.pdf) · [alphaXiv v5](https://www.alphaxiv.org/abs/2612.overhauser-threshold-coulomb-hartree-fock-jelliumv5.pdf) · [LaTeX](proof.tex) · [Earlier proof](proof.md) · [BibTeX](citation.bib)
 
 Matching instability and stability estimates determine the high-density logarithmic temperature exponent $\pi^{3/2}$ for unrestricted spinful Coulomb Hartree–Fock jellium in three dimensions.
 

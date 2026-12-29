@@ -14,7 +14,7 @@ Each title opens the project with its papers, references and supporting material
 <details>
 <summary>Persistence (4)</summary>
 
-- [Disproof of the one-sided Molchan–Khokhlov conjecture](../mathematics/probability/integrated-fbm-strict-persistence/README.md)
+- [A disproof of the Molchan–Khokhlov persistence conjecture for integrated fractional Brownian motion](../mathematics/probability/integrated-fbm-strict-persistence/README.md)
 - [Exact n⁻¹⁄⁴ persistence of integrated random walks under finite variance](../mathematics/probability/integrated-random-walk-finite-variance/README.md)
 - [Profeta–Simon persistence exponent and meander for integrated random walks](../mathematics/probability/profeta-simon-discrete-stable-persistence-and-meander/README.md)
 - [Proof of the Xu–Schwarz persistence bound for vicious accelerating walkers](../mathematics/probability/xu-schwarz-vicious-accelerating-walkers/README.md)
@@ -24,7 +24,7 @@ Each title opens the project with its papers, references and supporting material
 <details>
 <summary>Random paths (6)</summary>
 
-- [Talagrand’s positivity conjecture for critical fractional Brownian ranges and the occupation identity](../mathematics/probability/critical-fbm-exact-hausdorff-gauge/README.md)
+- [Talagrand’s conjecture and the exact Hausdorff measure of fractional Brownian ranges in the critical dimension](../mathematics/probability/critical-fbm-exact-hausdorff-gauge/README.md)
 - [Expected signatures determine stopped Brownian signature laws](../mathematics/probability/lyons-ni-stopped-brownian-signature-determinacy/README.md)
 - [Atar–Budhiraja problems 1a and 1b: Brownian membranes without strong solutions](../mathematics/probability/brownian-membranes/README.md)
 - [Brownian span set: boundary dimension 1/2 and ranked-gap exponent −2](../mathematics/probability/brownian-span-gaps/README.md)
@@ -37,7 +37,7 @@ Each title opens the project with its papers, references and supporting material
 <summary>Interacting particles (5)</summary>
 
 - [Brownian path limit and covariance convergence for the ordinary tagged particle in two-dimensional ASEP](../mathematics/probability/axis-biased-tagged-exclusion/README.md)
-- [Brownian limit for the tagged particle with overtaking in one-dimensional finite-range asymmetric exclusion](../mathematics/probability/one-dimensional-finite-range-tagged-exclusion/README.md)
+- [Diffusive invariance principle for the ordinary tagged particle in one-dimensional finite-range asymmetric exclusion](../mathematics/probability/one-dimensional-finite-range-tagged-exclusion/README.md)
 - [Tagged-particle invariance principles for 1D long-range asymmetric exclusion](../mathematics/probability/one-dimensional-long-jump-tagged-exclusion/README.md)
 - [Proof of Martinelli–Shapira–Toninelli conjectures 1 and 2 for the 1D FA-1f model](../mathematics/probability/fa1f-local-equilibrium-all-densities/README.md)
 - [Finite-density hydrodynamics of asymmetric maximal-entropy exclusion](../mathematics/probability/asymmetric-metasep-hydrodynamics/README.md)
@@ -73,7 +73,7 @@ Each title opens the project with its papers, references and supporting material
 <details>
 <summary>Limit laws (3)</summary>
 
-- [Sharp Wasserstein CLT coefficients for all lattice ranks](../mathematics/probability/sharp-wasserstein-clt-coefficients/README.md)
+- [Exact p-Wasserstein asymptotics in the multivariate central limit theorem at every lattice rank](../mathematics/probability/sharp-wasserstein-clt-coefficients/README.md)
 - [Zwart’s Problem 1: heavy-traffic limit for finite-variance symmetric queues](../mathematics/probability/zwart-symmetric-queues-heavy-traffic-problem-1/README.md)
 - [Zwart’s Problem 2: failure of a heavy-traffic process limit for symmetric queues](../mathematics/probability/zwart-problem-2-fixed-annular-counterexample/README.md)
 
@@ -85,11 +85,11 @@ Each title opens the project with its papers, references and supporting material
 <details>
 <summary>Papers (13)</summary>
 
-- [A continuous fermionic lift resolves Lieb’s 1983 openness problem for N ≥ 2](../mathematics/analysis/lieb-density-openness/README.md)
-- [Chasman’s free-plate conjecture for every positive tension and admissible Poisson ratio](../mathematics/analysis/chasman-free-plate-isoperimetric/README.md)
+- [Continuous lifting and Lieb’s openness problem for the many-fermion density map](../mathematics/analysis/lieb-density-openness/README.md)
+- [Chasman’s free-plate isoperimetric inequality under positive tension for all admissible Poisson ratios](../mathematics/analysis/chasman-free-plate-isoperimetric/README.md)
 - [A Minkowski-measurable Jordan drum with no second Weyl coefficient](../mathematics/analysis/minkowski-measurable-jordan-drum-no-second-weyl-coefficient/README.md)
 - [Exact principal eigenvalue of the largest-Hessian operator on convex domains](../mathematics/analysis/truncated-laplacian-circumradius-dirichlet/README.md)
-- [Higher-form Iwaniec–Martin sharp Hodge reflection norm following Agazzi et al.](../mathematics/analysis/iwaniec-martin-all-form-sharp-norm/README.md) · Extension announced by Agazzi et al.
+- [The Iwaniec–Martin formula for the sharp Lᵖ norm of the Euclidean Hodge reflection](../mathematics/analysis/iwaniec-martin-all-form-sharp-norm/README.md) · Extension announced by Agazzi et al.
 - [Proof of the Klein–Gordon Stokes-series conjecture](../mathematics/analysis/klein-gordon-stokes-series-pure-cubic/README.md)
 - [Gaussian Schrödinger Strichartz thresholds: strict quartic local stability in dimensions 1–4](../mathematics/analysis/schrodinger-strichartz-gaussian-all-five-thresholds/README.md)
 - [Linear stability without global minimality of the Oseen–Frank radial hedgehog](../mathematics/analysis/oseen-frank-radial-hedgehog/README.md)
@@ -107,9 +107,9 @@ Each title opens the project with its papers, references and supporting material
 <summary>Papers (8)</summary>
 
 - [Robin fundamental gap: planar lower bound and higher-dimensional collapse](../mathematics/geometry/robin-fundamental-gap-dimension-dichotomy/README.md)
-- [Sharp planar Steklov asymptotics and collapse of near-maximizers to a segment](../mathematics/geometry/sharp-high-index-steklov-isodiametric-asymptotics/README.md)
+- [Sharp asymptotics for maximal Steklov eigenvalues of planar convex domains at fixed diameter](../mathematics/geometry/sharp-high-index-steklov-isodiametric-asymptotics/README.md)
 - [Proof of the Wang–Hoskins–Rachh–Barnett semidisk conjecture](../mathematics/geometry/semidisk-sharp-peak-heat-flux/README.md)
-- [Berezovik’s rigidity question and equality in the symplectic capacity product](../mathematics/geometry/symplectic-polar-ehz-capacity-equality/README.md)
+- [Equality in the Ekeland–Hofer–Zehnder capacity product inequality for symplectic polar pairs](../mathematics/geometry/symplectic-polar-ehz-capacity-equality/README.md)
 - [Sharp capillary Blaschke–Santaló inequality for all acute contact angles](../mathematics/geometry/capillary-santalo-all-acute/README.md)
 - [Two thresholds for fractional Sobolev distance on the Virasoro–Bott circle group](../mathematics/geometry/virasoro-bott-fractional-distance-two-thresholds/README.md)
 - [Proof of the Lu–Rowlett signed mean-curvature conjecture](../mathematics/geometry/lu-rowlett-quantum-layer-conjecture/README.md)
@@ -168,7 +168,7 @@ Each title opens the project with its papers, references and supporting material
 <details>
 <summary>Polarons (3)</summary>
 
-- [Proof of critical-coupling stability for fermionic Fröhlich polarons (U = 2α)](../physics/mathematical-physics/fermionic-frohlich-critical-neutral-stability/README.md)
+- [Stability of the fermionic Fröhlich Hamiltonian at neutral coupling U = 2α](../physics/mathematical-physics/fermionic-frohlich-critical-neutral-stability/README.md)
 - [Tangency and absence of a ground state at the Fröhlich mass-shell edge](../physics/mathematical-physics/froehlich-polaron-minimal-mass-shell-edge/README.md)
 - [Ground-state momentum bounds for the renormalized Bose polaron](../physics/mathematical-physics/renormalized-bose-polaron-momentum-bounds/README.md)
 
@@ -203,7 +203,7 @@ Each title opens the project with its papers, references and supporting material
 - [Uniform Axilrod–Teller–Muto law for finite hydrogen arrays](../physics/mathematical-physics/uniform-electronic-axilrod-teller/README.md)
 - [Pointwise strong Scott asymptotics for growing Coulomb cores](../physics/mathematical-physics/pointwise-strong-scott-coulomb-core/README.md)
 - [Macroscopic electrostatic screening in unconfined quantum jellium](../physics/mathematical-physics/macroscopic-screening-unconfined-jellium/README.md)
-- [Overhauser instability: sharp high-density Hartree–Fock temperature exponent](../physics/mathematical-physics/sharp-overhauser-hartree-fock-threshold/README.md)
+- [The Overhauser critical temperature in high-density Coulomb Hartree–Fock jellium: sharp logarithmic asymptotics](../physics/mathematical-physics/sharp-overhauser-hartree-fock-threshold/README.md)
 - [Continuity of the pure and mixed ground-state Levy–Lieb and Lieb functionals](../physics/mathematical-physics/spinless-fermionic-density-lifting/README.md) · Companion to finite-spin lifting
 - [The next coefficient for a smooth nodal three-dimensional Coulomb density](../physics/mathematical-physics/coulomb-zero-point-nodal-remainder-counterexample/README.md)
 - [Additive ε^(2/3) energy correction for radial two-electron Coulomb support gaps](../physics/mathematical-physics/coulomb-radial-support-gap-correction/README.md)

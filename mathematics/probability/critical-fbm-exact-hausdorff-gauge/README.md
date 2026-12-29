@@ -1,6 +1,6 @@
 [Research](../../../README.md) / [Probability and stochastic analysis](../README.md) · [All papers](../../../catalog/index.md)
 
-# Exact Hausdorff measure of critical fractional Brownian ranges
+# Talagrand’s conjecture and the exact Hausdorff measure of fractional Brownian ranges in the critical dimension
 
 Felix Dongting Fei · 2026-12-20
 
@@ -14,7 +14,7 @@ $$
 
 The occupation identity holds simultaneously for all Borel sets. The proof does not evaluate the multiplier. The ordinary planar Brownian case is classical.
 
-[**Paper**](critical-fbm-hausdorff-gauge.pdf) · [alphaXiv v4](https://www.alphaxiv.org/abs/2612.critical-fractional-brownian-hausdorff-gaugev4.pdf) · [LaTeX](critical-fbm-hausdorff-gauge.tex) · [BibTeX](citation.bib)
+[**Paper**](critical-fbm-hausdorff-gauge.pdf) · [alphaXiv v5](https://www.alphaxiv.org/abs/2612.critical-fractional-brownian-hausdorff-gaugev5.pdf) · [LaTeX](critical-fbm-hausdorff-gauge.tex) · [BibTeX](citation.bib)
 
 **Citation:** Felix Dongting Fei, “The exact Hausdorff gauge of critical fractional Brownian ranges,” 2026.
 

@@ -1,6 +1,6 @@
 See the [revised paper](proof.pdf) for the current proof.
 
-# The Sharp Logarithmic Overhauser Threshold in High-Density Coulomb Hartree–Fock Jellium
+# The Overhauser critical temperature in high-density Coulomb Hartree–Fock jellium: sharp logarithmic asymptotics
 
 Felix Dongting Fei · 17 December 2026
 

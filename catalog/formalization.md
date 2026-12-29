@@ -94,7 +94,7 @@ For projects with several packages, the title identifies the paper. Each package
 <details>
 <summary><a name="mathematics--probability--sharp-wasserstein-clt-coefficients"></a><a name="mathematics--probability--zwart-symmetric-queues-heavy-traffic-problem-1"></a><a name="mathematics--probability--zwart-problem-2-fixed-annular-counterexample"></a>Limit laws (3)</summary>
 
-- [Sharp Wasserstein CLT coefficients for all lattice ranks](../mathematics/probability/sharp-wasserstein-clt-coefficients/README.md#lean) · 6 packages
+- [Exact p-Wasserstein asymptotics in the multivariate central limit theorem at every lattice rank](../mathematics/probability/sharp-wasserstein-clt-coefficients/README.md#lean) · 6 packages
 - [Zwart’s Problem 1: heavy-traffic limit for finite-variance symmetric queues](../mathematics/probability/zwart-symmetric-queues-heavy-traffic-problem-1/README.md#lean) · 4 packages
 - [Zwart’s Problem 2: failure of a heavy-traffic process limit for symmetric queues](../mathematics/probability/zwart-problem-2-fixed-annular-counterexample/README.md#lean) · 3 packages
 
@@ -130,7 +130,7 @@ For projects with several packages, the title identifies the paper. Each package
 - [Robin fundamental gap: planar lower bound and higher-dimensional collapse](../mathematics/geometry/robin-fundamental-gap-dimension-dichotomy/README.md#lean) · 6 packages
 - [High-index Steklov asymptotics and shape rigidity](../mathematics/geometry/sharp-high-index-steklov-isodiametric-asymptotics/README.md#lean)
 - [Proof of the Wang–Hoskins–Rachh–Barnett semidisk conjecture](../mathematics/geometry/semidisk-sharp-peak-heat-flux/README.md#lean) · 3 packages
-- [Berezovik’s rigidity question and equality in the symplectic capacity product](../mathematics/geometry/symplectic-polar-ehz-capacity-equality/README.md#lean) · 2 packages
+- [Equality in the Ekeland–Hofer–Zehnder capacity product inequality for symplectic polar pairs](../mathematics/geometry/symplectic-polar-ehz-capacity-equality/README.md#lean) · 2 packages
 - [Horizontal comparison and fiber bounds for the capillary Santaló inequality](../mathematics/geometry/capillary-santalo-all-acute/README.md#lean)
 - [Two thresholds for fractional Sobolev distance on the Virasoro–Bott circle group](../mathematics/geometry/virasoro-bott-fractional-distance-two-thresholds/README.md#lean) · 6 packages
 - [Original conformal-end reduction, critical scale escape and analytic harmonic contradiction](../mathematics/geometry/lu-rowlett-quantum-layer-conjecture/README.md#lean) · 3 packages
@@ -227,7 +227,7 @@ For projects with several packages, the title identifies the paper. Each package
 - [The Axilrod–Teller–Muto triangle factor](../physics/mathematical-physics/uniform-electronic-axilrod-teller/README.md#lean)
 - [Physical Strong Scott comparison with Thomas–Fermi existence via the direct method](../physics/mathematical-physics/pointwise-strong-scott-coulomb-core/README.md#lean) · 18 packages
 - [Macroscopic conductor energy and weak jellium response](../physics/mathematical-physics/macroscopic-screening-unconfined-jellium/README.md#lean)
-- [Overhauser instability: sharp high-density Hartree–Fock temperature exponent](../physics/mathematical-physics/sharp-overhauser-hartree-fock-threshold/README.md#lean) · 2 packages
+- [The Overhauser critical temperature in high-density Coulomb Hartree–Fock jellium: sharp logarithmic asymptotics](../physics/mathematical-physics/sharp-overhauser-hartree-fock-threshold/README.md#lean) · 2 packages
 - [Continuity of the pure and mixed ground-state Levy–Lieb and Lieb functionals](../physics/mathematical-physics/spinless-fermionic-density-lifting/README.md#lean) · Companion to finite-spin lifting · 4 packages
 - [Fractional cuts and marginal repair for the nodal Coulomb model](../physics/mathematical-physics/coulomb-zero-point-nodal-remainder-counterexample/README.md#lean)
 - [Radial slack estimates for Coulomb support gaps](../physics/mathematical-physics/coulomb-radial-support-gap-correction/README.md#lean)

@@ -1,10 +1,10 @@
 [Research](../../../README.md) / [Geometry](../README.md) · [All papers](../../../catalog/index.md)
 
-# Sharp high-index Steklov isodiametric asymptotics for planar convex domains
+# Sharp asymptotics for maximal Steklov eigenvalues of planar convex domains at fixed diameter
 
 Felix Dongting Fei
 
-[**Paper**](manuscript.pdf) · [alphaXiv v4](https://www.alphaxiv.org/abs/2612.sharp-steklov-isodiametric-asymptoticsv4.pdf) · [LaTeX](manuscript.tex) · [BibTeX](citation.bib)
+[**Paper**](manuscript.pdf) · [alphaXiv v5](https://www.alphaxiv.org/abs/2612.sharp-steklov-isodiametric-asymptoticsv5.pdf) · [LaTeX](manuscript.tex) · [BibTeX](citation.bib)
 
 Every asymptotically optimal sequence of planar convex domains of unit diameter collapses to a diameter segment, as predicted by [Al Sayed, Bogosel, Henrot and Nacry (2021), Remark 4.1](https://doi.org/10.1137/20M1335042).
 

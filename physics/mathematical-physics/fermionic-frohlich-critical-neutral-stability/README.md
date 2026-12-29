@@ -1,6 +1,6 @@
 [Research](../../../README.md) / [Mathematical physics](../README.md) · [All papers](../../../catalog/index.md)
 
-# Proof of critical-coupling stability for fermionic Fröhlich polarons (U = 2α)
+# Stability of the fermionic Fröhlich Hamiltonian at neutral coupling U = 2α
 
 Felix Dongting Fei
 
@@ -16,7 +16,7 @@ $$
 
 A position-dependent decomposition of the phonon field cancels the Coulomb pair term exactly before the short-range fields are estimated.
 
-[**Paper**](fermionic-frohlich-critical-neutral-stability.pdf) · [alphaXiv v4](https://www.alphaxiv.org/abs/2612.fermionic-frohlich-neutral-stabilityv4.pdf) · [LaTeX](fermionic-frohlich-critical-neutral-stability.tex) · [BibTeX citation](citation.bib)
+[**Paper**](fermionic-frohlich-critical-neutral-stability.pdf) · [alphaXiv v5](https://www.alphaxiv.org/abs/2612.fermionic-frohlich-neutral-stabilityv5.pdf) · [LaTeX](fermionic-frohlich-critical-neutral-stability.tex) · [BibTeX citation](citation.bib)
 
 The [one-polaron problem](../froehlich-polaron-minimal-mass-shell-edge/README.md) concerns the loss of a ground state at the edge of the mass shell.
 
