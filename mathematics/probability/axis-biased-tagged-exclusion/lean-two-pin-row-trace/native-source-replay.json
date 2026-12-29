@@ -1,5 +1,5 @@
 {
-  "audited_declarations": 1455,
+  "audited_declarations": 1482,
   "records": {
     "ASEPActualFourDimensionalCapacity": {
       "module": "ASEPActualFourDimensionalCapacity",
@@ -30727,6 +30727,761 @@
       ],
       "returncode": 0,
       "elapsed_seconds": 5.73
+    },
+    "ASEPActualPalmHomogeneousBulkRaiseExact": {
+      "module": "ASEPActualPalmHomogeneousBulkRaiseExact",
+      "source": {
+        "bytes": 3843,
+        "sha256": "f06e7bdfb71046fadf671f6e78eacb1ec2a37ce588c05aa5e132ed9366ec23ed"
+      },
+      "imports": [
+        "ASEPActualPalmPureSkewConnector"
+      ],
+      "fresh_olean": {
+        "bytes": 173976,
+        "sha256": "4d9fea4000e266a1f5077e49911d227b8abf5ea7b9b0690dd3bba89a1a1e5fd8"
+      },
+      "fresh_ilean": {
+        "bytes": 13275,
+        "sha256": "e9a160aabd976c36ffd7c775c011d95505cc2362923fff77b8af82786e86df5d"
+      },
+      "author_olean": {
+        "bytes": 173976,
+        "sha256": "4d9fea4000e266a1f5077e49911d227b8abf5ea7b9b0690dd3bba89a1a1e5fd8"
+      },
+      "author_ilean": {
+        "bytes": 13275,
+        "sha256": "e9a160aabd976c36ffd7c775c011d95505cc2362923fff77b8af82786e86df5d"
+      },
+      "log": {
+        "bytes": 104,
+        "sha256": "6369df9aae009990a1807a0d07d7e8b2447925889e6bafb2bd6a95b40a0a6135"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.actualHomogeneousBulkRaiseExact",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 4.002
+    },
+    "ASEPActualPalmHomogeneousBulkRaisePairing": {
+      "module": "ASEPActualPalmHomogeneousBulkRaisePairing",
+      "source": {
+        "bytes": 6983,
+        "sha256": "2ab3af6cf8f4917403115eca7accb5a31ce6d6c6f1c9dc9e58182ab8559b13f6"
+      },
+      "imports": [
+        "ASEPActualPalmHomogeneousBulkRaiseExact"
+      ],
+      "fresh_olean": {
+        "bytes": 313728,
+        "sha256": "115b5d888dbf6e7a7374865f2e5ae5b5a62db24dc8658abe78680bd4aa309117"
+      },
+      "fresh_ilean": {
+        "bytes": 22467,
+        "sha256": "64785c448004564a18bb9782c209d5ca13bfd04d75ec7ef59b0030ad4b84dd43"
+      },
+      "author_olean": {
+        "bytes": 313728,
+        "sha256": "115b5d888dbf6e7a7374865f2e5ae5b5a62db24dc8658abe78680bd4aa309117"
+      },
+      "author_ilean": {
+        "bytes": 22467,
+        "sha256": "64785c448004564a18bb9782c209d5ca13bfd04d75ec7ef59b0030ad4b84dd43"
+      },
+      "log": {
+        "bytes": 219,
+        "sha256": "89cfda033c6073f620e76e4fd300cda5abaa116a6a8ea7fbcc533a9008e46e2f"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.actualHomogeneousBulkRaisePhysicalPair",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.actualBulkPhysicalPairingChildFirst",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 4.713
+    },
+    "ASEPActualPalmHomogeneousBulkRaiseCutoff": {
+      "module": "ASEPActualPalmHomogeneousBulkRaiseCutoff",
+      "source": {
+        "bytes": 5072,
+        "sha256": "1e85286212502e112eba1deb2d7a69f371eb7e38da9c0f1003f3219d95deaf11"
+      },
+      "imports": [
+        "ASEPActualPalmHomogeneousBulkRaisePairing"
+      ],
+      "fresh_olean": {
+        "bytes": 153344,
+        "sha256": "ee8624a8f042afbd7b787146412f5640aa1cb56264feffeed3d403e1df809fcd"
+      },
+      "fresh_ilean": {
+        "bytes": 12753,
+        "sha256": "946b6073c8219aa4e7473ba2eb3e6c738520dbcd1824d467eca7e4383fa8c7d7"
+      },
+      "author_olean": {
+        "bytes": 153344,
+        "sha256": "ee8624a8f042afbd7b787146412f5640aa1cb56264feffeed3d403e1df809fcd"
+      },
+      "author_ilean": {
+        "bytes": 12753,
+        "sha256": "946b6073c8219aa4e7473ba2eb3e6c738520dbcd1824d467eca7e4383fa8c7d7"
+      },
+      "log": {
+        "bytes": 112,
+        "sha256": "c6b3023684e7cad4fd5d0d87592904aa299ae48df4f905477c5e427a3028bd35"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.actualBulkPureRaisingSquaredCutoffBound",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 4.963
+    },
+    "ASEPActualPalmHomogeneousBulkPurePairAdjoint": {
+      "module": "ASEPActualPalmHomogeneousBulkPurePairAdjoint",
+      "source": {
+        "bytes": 3134,
+        "sha256": "73b31886c5a76fb432efdaa4cf0100e926fa0c186eaf5f06832804045d7118c7"
+      },
+      "imports": [
+        "ASEPActualPalmHomogeneousBulkRaiseCutoff",
+        "ASEPActualPalmGlobalVacancyAdjoint"
+      ],
+      "fresh_olean": {
+        "bytes": 144224,
+        "sha256": "569860c4bc0baee2dd5fafc082deff19eab16742ffccac7f8bda9f68a853afcd"
+      },
+      "fresh_ilean": {
+        "bytes": 9755,
+        "sha256": "e1f9d65917874eb78c7a9d06cd843ee1ec57760b9cd7e3523f79e698f7729fe4"
+      },
+      "author_olean": {
+        "bytes": 144224,
+        "sha256": "569860c4bc0baee2dd5fafc082deff19eab16742ffccac7f8bda9f68a853afcd"
+      },
+      "author_ilean": {
+        "bytes": 9755,
+        "sha256": "e1f9d65917874eb78c7a9d06cd843ee1ec57760b9cd7e3523f79e698f7729fe4"
+      },
+      "log": {
+        "bytes": 216,
+        "sha256": "7bfb88b7c84dc07f59750d133bd48f9e8733c54766632f40fdf4fdc1efda923c"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.actualHomogeneousPureBulkPairAdjoint",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.actualHomogeneousPureBulkLowerPair",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 4.482
+    },
+    "ASEPActualPalmVerticalTranslationPrefix": {
+      "module": "ASEPActualPalmVerticalTranslationPrefix",
+      "source": {
+        "bytes": 4462,
+        "sha256": "3466ccf1bc2664fb27aef002bfd1f2d55b2e4fb086e32ca9435aef70a94a16ba"
+      },
+      "imports": [
+        "ASEPActualPalmHomogeneousBulkPurePairAdjoint"
+      ],
+      "fresh_olean": {
+        "bytes": 374976,
+        "sha256": "3f81472258614544d13737588fee5a02686db9de37cccf739f353bcbca12663d"
+      },
+      "fresh_ilean": {
+        "bytes": 11278,
+        "sha256": "a611cbb1934bd663590f08083c7f69ad756776b5a855b9ef3a42c480d8f0fbf1"
+      },
+      "author_olean": {
+        "bytes": 374976,
+        "sha256": "3f81472258614544d13737588fee5a02686db9de37cccf739f353bcbca12663d"
+      },
+      "author_ilean": {
+        "bytes": 11278,
+        "sha256": "a611cbb1934bd663590f08083c7f69ad756776b5a855b9ef3a42c480d8f0fbf1"
+      },
+      "log": {
+        "bytes": 198,
+        "sha256": "dbd8e0293bc1aa53463b788b369771a992df0b76559c421f0a2f10846bc42d85"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.actualVCloudPrefixTelescope",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.actualVCloudPrefixSquared",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 4.165
+    },
+    "ASEPActualPalmVerticalTranslationFormResidual": {
+      "module": "ASEPActualPalmVerticalTranslationFormResidual",
+      "source": {
+        "bytes": 4953,
+        "sha256": "734195af61fb00bd480232002bfc54f487be1f2adf7f74cc3ab6e29b754c9e62"
+      },
+      "imports": [
+        "ASEPActualPalmVerticalTranslationPrefix"
+      ],
+      "fresh_olean": {
+        "bytes": 189624,
+        "sha256": "21d18c74da41b811aa42a889b59aaaf74bf22453b2ee46ca969685e0a0bd6cbc"
+      },
+      "fresh_ilean": {
+        "bytes": 15936,
+        "sha256": "8ad99f992c7e7b75b916aba1855dc13a0909bf38dc84c92449ab49c05f8f6b93"
+      },
+      "author_olean": {
+        "bytes": 189624,
+        "sha256": "21d18c74da41b811aa42a889b59aaaf74bf22453b2ee46ca969685e0a0bd6cbc"
+      },
+      "author_ilean": {
+        "bytes": 15936,
+        "sha256": "8ad99f992c7e7b75b916aba1855dc13a0909bf38dc84c92449ab49c05f8f6b93"
+      },
+      "log": {
+        "bytes": 98,
+        "sha256": "4554cea4983f1158fe069f27056a3762632ee76b7e9e3592b69945a93c637719"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.actualVFormResidualFinite",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 4.242
+    },
+    "ASEPActualPalmVerticalTranslationDirectedForm": {
+      "module": "ASEPActualPalmVerticalTranslationDirectedForm",
+      "source": {
+        "bytes": 4810,
+        "sha256": "80c54731803d9d5af3cabbd9c1f737d4b9f21d2b1ebe6ac7912be801de51851f"
+      },
+      "imports": [
+        "ASEPActualPalmVerticalTranslationFormResidual"
+      ],
+      "fresh_olean": {
+        "bytes": 166112,
+        "sha256": "a86be3c6a06b717f56c34a01f684dc657e9288c5e69bd266b681f5d352894c2e"
+      },
+      "fresh_ilean": {
+        "bytes": 15308,
+        "sha256": "811f6dd651fdb732e5cb1cf31e9bad05ca91b53ff5a1ec30a18b953fc24639dc"
+      },
+      "author_olean": {
+        "bytes": 166112,
+        "sha256": "a86be3c6a06b717f56c34a01f684dc657e9288c5e69bd266b681f5d352894c2e"
+      },
+      "author_ilean": {
+        "bytes": 15308,
+        "sha256": "811f6dd651fdb732e5cb1cf31e9bad05ca91b53ff5a1ec30a18b953fc24639dc"
+      },
+      "log": {
+        "bytes": 190,
+        "sha256": "ec337811e455f43924233bb86b41cfff668152f567b86c5d0f52a4b40f5973a8"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.actualVJPathSum",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.actualVDirectedFormComparison",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 4.181
+    },
+    "ASEPActualPalmVerticalTranslationSkewDiscrepancy": {
+      "module": "ASEPActualPalmVerticalTranslationSkewDiscrepancy",
+      "source": {
+        "bytes": 2255,
+        "sha256": "b5676ba41662d1ca02da27a0ce5888cb62ce78d31dab150bf7a66937eec6733c"
+      },
+      "imports": [
+        "ASEPActualPalmVerticalTranslationDirectedForm"
+      ],
+      "fresh_olean": {
+        "bytes": 182184,
+        "sha256": "03e07616fe4bc86c931ccf7a79e2b23a12e93bf633652dfa0b62cfaea5bb3ea3"
+      },
+      "fresh_ilean": {
+        "bytes": 7329,
+        "sha256": "58ecc288b30060ee6360f448d5d8e1e9f620b98211a506751e342af3385094e5"
+      },
+      "author_olean": {
+        "bytes": 182184,
+        "sha256": "03e07616fe4bc86c931ccf7a79e2b23a12e93bf633652dfa0b62cfaea5bb3ea3"
+      },
+      "author_ilean": {
+        "bytes": 7329,
+        "sha256": "58ecc288b30060ee6360f448d5d8e1e9f620b98211a506751e342af3385094e5"
+      },
+      "log": {
+        "bytes": 103,
+        "sha256": "f61b38ecf1b6c759ad6e226d5d35bb3cb8ec6deb0c78c0b7c437e88888fc3bfa"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.actualVDirectedSkewDiscrepancy",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 4.264
+    },
+    "ASEPActualPalmHomogeneousBulkPreserveEdgePair": {
+      "module": "ASEPActualPalmHomogeneousBulkPreserveEdgePair",
+      "source": {
+        "bytes": 3270,
+        "sha256": "3138d14e9f9fa2466e8470a232392e73a00489f9f58ff333eb8c27618c132f40"
+      },
+      "imports": [
+        "ASEPActualPalmVerticalTranslationSkewDiscrepancy"
+      ],
+      "fresh_olean": {
+        "bytes": 200760,
+        "sha256": "0348572c74341bd4ca64a41c8c642a54e4fe5068d62f509eb45d7845a5a72751"
+      },
+      "fresh_ilean": {
+        "bytes": 7484,
+        "sha256": "d7a73e57ab630772ecefd49660e4a8a3622fc5f8493715abe78cf1f2d7434a31"
+      },
+      "author_olean": {
+        "bytes": 200760,
+        "sha256": "0348572c74341bd4ca64a41c8c642a54e4fe5068d62f509eb45d7845a5a72751"
+      },
+      "author_ilean": {
+        "bytes": 7484,
+        "sha256": "d7a73e57ab630772ecefd49660e4a8a3622fc5f8493715abe78cf1f2d7434a31"
+      },
+      "log": {
+        "bytes": 99,
+        "sha256": "43d18ccde283e3136d2a52cd678f6015ce75c70ababaa0df3de59a0ff3056e2c"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.actualPurePreserveEdgePair",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 4.026
+    },
+    "ASEPActualPalmVerticalPurePreserveExact": {
+      "module": "ASEPActualPalmVerticalPurePreserveExact",
+      "source": {
+        "bytes": 4080,
+        "sha256": "b561ec473f6d0885535aaaf2adb68e8b7ed9b8d5c371359c48751f655c3ec32c"
+      },
+      "imports": [
+        "ASEPActualPalmHomogeneousBulkPreserveEdgePair"
+      ],
+      "fresh_olean": {
+        "bytes": 215784,
+        "sha256": "4681f1e2476771df3bc1c8e670620e6f154c3f9f99ea2d4a9b55db7dd7a03663"
+      },
+      "fresh_ilean": {
+        "bytes": 12827,
+        "sha256": "20e06fbb41347b91c249eb80a80dd96d5a459dc02634f8a16fa152090feabff3"
+      },
+      "author_olean": {
+        "bytes": 215784,
+        "sha256": "4681f1e2476771df3bc1c8e670620e6f154c3f9f99ea2d4a9b55db7dd7a03663"
+      },
+      "author_ilean": {
+        "bytes": 12827,
+        "sha256": "20e06fbb41347b91c249eb80a80dd96d5a459dc02634f8a16fa152090feabff3"
+      },
+      "log": {
+        "bytes": 220,
+        "sha256": "bf6066131f3a0f822ec0dd878748527b6da89bf0c7d7ff4acf0566173c965cd2"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.actualVerticalPurePreserveExact",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.actualVerticalPurePreserveSectorDiscrepancy",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 4.706
+    },
+    "ASEPActualPalmHorizontalPurePreserveExact": {
+      "module": "ASEPActualPalmHorizontalPurePreserveExact",
+      "source": {
+        "bytes": 4564,
+        "sha256": "af4ea013b60e947eb876a5fa734f68e6db0ed0b03fd84235db790ee51de3036e"
+      },
+      "imports": [
+        "ASEPActualPalmVerticalPurePreserveExact"
+      ],
+      "fresh_olean": {
+        "bytes": 153872,
+        "sha256": "81061047907173a8ca98750041ebae1da394e49726c25fbdc5cd02b3da3f8bbb"
+      },
+      "fresh_ilean": {
+        "bytes": 13886,
+        "sha256": "78b7a7ba9b153f8b033e530d45c26ed20d17ffc25fd1941dd074efa3057a6c44"
+      },
+      "author_olean": {
+        "bytes": 153872,
+        "sha256": "81061047907173a8ca98750041ebae1da394e49726c25fbdc5cd02b3da3f8bbb"
+      },
+      "author_ilean": {
+        "bytes": 13886,
+        "sha256": "78b7a7ba9b153f8b033e530d45c26ed20d17ffc25fd1941dd074efa3057a6c44"
+      },
+      "log": {
+        "bytes": 118,
+        "sha256": "a9c262be40fc21987b23993e396dbc48d0e5ded8e0f68670ec48f4d32b741ad4"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.actualHorizontalPurePreserveSectorDiscrepancy",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 4.165
+    },
+    "ASEPActualPalmOrdinaryTranslationSkewPair": {
+      "module": "ASEPActualPalmOrdinaryTranslationSkewPair",
+      "source": {
+        "bytes": 1432,
+        "sha256": "aadebcee4911838f0454b0fc8670191ce14110046fb99b9bc4e6da19dde81822"
+      },
+      "imports": [
+        "ASEPActualPalmHorizontalPurePreserveExact"
+      ],
+      "fresh_olean": {
+        "bytes": 105016,
+        "sha256": "103a98728cb96a41d3da198cca8586aaa24093ce27d9bec0145e5a3299a26263"
+      },
+      "fresh_ilean": {
+        "bytes": 4708,
+        "sha256": "64b58e83a4da7d3aafcf77949c4552554cf671a09f67521c93efc576d4d7c910"
+      },
+      "author_olean": {
+        "bytes": 105016,
+        "sha256": "103a98728cb96a41d3da198cca8586aaa24093ce27d9bec0145e5a3299a26263"
+      },
+      "author_ilean": {
+        "bytes": 4708,
+        "sha256": "64b58e83a4da7d3aafcf77949c4552554cf671a09f67521c93efc576d4d7c910"
+      },
+      "log": {
+        "bytes": 97,
+        "sha256": "6febdf014e73fae46e3753517a199a3f1c52395b60464af58d12ccb3e26ebbf1"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.actualCollectiveSkewPair",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 4.085
+    },
+    "ASEPActualPalmPhysicalMeanTransport": {
+      "module": "ASEPActualPalmPhysicalMeanTransport",
+      "source": {
+        "bytes": 1534,
+        "sha256": "b37771c85e9c15966ad46c4f5d5c1296bdbbeb0a114241ca20cef5c317b9c132"
+      },
+      "imports": [
+        "ASEPActualPalmOrdinaryTranslationSkewPair"
+      ],
+      "fresh_olean": {
+        "bytes": 140336,
+        "sha256": "f67de3c5776dea8bf12210aea1e981165fa22452bd9bbe5aa5eab079e02a2695"
+      },
+      "fresh_ilean": {
+        "bytes": 4453,
+        "sha256": "454890c6985a9915fac916d532f79c6930b877eeab1029c3217020e72fa0be4e"
+      },
+      "author_olean": {
+        "bytes": 140336,
+        "sha256": "f67de3c5776dea8bf12210aea1e981165fa22452bd9bbe5aa5eab079e02a2695"
+      },
+      "author_ilean": {
+        "bytes": 4453,
+        "sha256": "454890c6985a9915fac916d532f79c6930b877eeab1029c3217020e72fa0be4e"
+      },
+      "log": {
+        "bytes": 106,
+        "sha256": "c6e74096f459c627eb61824f81236f4d050b348f111663282f7d24500c1523a7"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.actualCombinedMeanTransportSector",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 3.998
+    },
+    "ASEPActualPalmMeanConveyorRP": {
+      "module": "ASEPActualPalmMeanConveyorRP",
+      "source": {
+        "bytes": 3456,
+        "sha256": "dbaebfadbcb1ca12ddb92e29c35641507cbf83f96b74ae8cefc4b10cf3cd4f4b"
+      },
+      "imports": [
+        "ASEPActualPalmPhysicalMeanTransport"
+      ],
+      "fresh_olean": {
+        "bytes": 185880,
+        "sha256": "e8ce4bbfe6d0b30ed4a9e0e9177095f8610e2cf89f5e4a41b2e7223d80b5fdf1"
+      },
+      "fresh_ilean": {
+        "bytes": 9989,
+        "sha256": "b34c7d7b6274ce71a20f557c57f9cc1b9384bdfd7b69bee624250812a782929f"
+      },
+      "author_olean": {
+        "bytes": 185880,
+        "sha256": "e8ce4bbfe6d0b30ed4a9e0e9177095f8610e2cf89f5e4a41b2e7223d80b5fdf1"
+      },
+      "author_ilean": {
+        "bytes": 9989,
+        "sha256": "b34c7d7b6274ce71a20f557c57f9cc1b9384bdfd7b69bee624250812a782929f"
+      },
+      "log": {
+        "bytes": 105,
+        "sha256": "c3ed414fa39c2a0c1899edb660e611c893a6e2f1baf5f14ab9406e02065bfeac"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.actualPalmVerticalMeanConveyorRP",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 7.56
+    },
+    "ASEPActualPalmFreeTupleInnerExact": {
+      "module": "ASEPActualPalmFreeTupleInnerExact",
+      "source": {
+        "bytes": 3588,
+        "sha256": "5a5a1558669d75c21b64bbad858cd587fd5f73941e60ea0d2c3ee6532502d629"
+      },
+      "imports": [
+        "ASEPActualPalmMeanConveyorRP"
+      ],
+      "fresh_olean": {
+        "bytes": 215008,
+        "sha256": "858005e1655c13cf1b498684f41e223f940791a966aef8a59ecefd12f24ba800"
+      },
+      "fresh_ilean": {
+        "bytes": 8498,
+        "sha256": "b12dd319a9d61269ffe009cd8861440708afe9486800e581fb284f5581be6da2"
+      },
+      "author_olean": {
+        "bytes": 215008,
+        "sha256": "858005e1655c13cf1b498684f41e223f940791a966aef8a59ecefd12f24ba800"
+      },
+      "author_ilean": {
+        "bytes": 8498,
+        "sha256": "b12dd319a9d61269ffe009cd8861440708afe9486800e581fb284f5581be6da2"
+      },
+      "log": {
+        "bytes": 95,
+        "sha256": "31a4f36c262b3dfd2ef71f8cc2368137009b8735d81963d558265fc187062cf4"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.actualFreeCloudLpInner",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 6.628
+    },
+    "ASEPActualPalmAnchoredPairExact": {
+      "module": "ASEPActualPalmAnchoredPairExact",
+      "source": {
+        "bytes": 2714,
+        "sha256": "fa4a17aa954392ebb6e65bb759a492206dee106768199f912d6c0a349155a155"
+      },
+      "imports": [
+        "ASEPActualPalmFreeTupleInnerExact"
+      ],
+      "fresh_olean": {
+        "bytes": 144528,
+        "sha256": "c48c08f78c9c1168d065c434098959b76c340319bb76f2b2665c939a0326fafd"
+      },
+      "fresh_ilean": {
+        "bytes": 9282,
+        "sha256": "1fcf7ac901c006295ca053fd317be2f754cf5e44f08f30e87481b4dfdd07e446"
+      },
+      "author_olean": {
+        "bytes": 144528,
+        "sha256": "c48c08f78c9c1168d065c434098959b76c340319bb76f2b2665c939a0326fafd"
+      },
+      "author_ilean": {
+        "bytes": 9282,
+        "sha256": "1fcf7ac901c006295ca053fd317be2f754cf5e44f08f30e87481b4dfdd07e446"
+      },
+      "log": {
+        "bytes": 217,
+        "sha256": "d0c6793971a135e1c0beecc5dce4a339b66ae7f31c8c66a1a8a88cbd7874a593"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.actualPinCreationCoefficientAdjoint",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.actualAnchoredOrdinaryShiftPairExact",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 5.206
+    },
+    "ASEPActualPalmAnchoredOrdinaryLowPair": {
+      "module": "ASEPActualPalmAnchoredOrdinaryLowPair",
+      "source": {
+        "bytes": 2192,
+        "sha256": "b83821b33f9c1bdcfaf4eee2dcb06cdbfe5d124164e5aca91a49f6da87b675c0"
+      },
+      "imports": [
+        "ASEPActualPalmAnchoredPairExact"
+      ],
+      "fresh_olean": {
+        "bytes": 107824,
+        "sha256": "53930b41f1dc7b0f9bb59cd8edec4e28728a0a9d1db9f3460e861b5d0267adc7"
+      },
+      "fresh_ilean": {
+        "bytes": 6567,
+        "sha256": "cce7d7c5bd2647e874983342a68ece18848f9384a3952592bc741c9b093ef94b"
+      },
+      "author_olean": {
+        "bytes": 107824,
+        "sha256": "53930b41f1dc7b0f9bb59cd8edec4e28728a0a9d1db9f3460e861b5d0267adc7"
+      },
+      "author_ilean": {
+        "bytes": 6567,
+        "sha256": "cce7d7c5bd2647e874983342a68ece18848f9384a3952592bc741c9b093ef94b"
+      },
+      "log": {
+        "bytes": 102,
+        "sha256": "7ea237be864964b9421b23d43d294d41c2224102d60e850719a8be312d29d614"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.actualAnchoredOrdinaryLowPair",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 5.261
+    },
+    "ASEPActualPalmHorizontalAnchorPhysicalLow": {
+      "module": "ASEPActualPalmHorizontalAnchorPhysicalLow",
+      "source": {
+        "bytes": 6857,
+        "sha256": "5790836be48707f8f103b34c943519e32a380f686d4a66fbba198e75f7f49495"
+      },
+      "imports": [
+        "ASEPActualPalmAnchoredOrdinaryLowPair"
+      ],
+      "fresh_olean": {
+        "bytes": 351584,
+        "sha256": "798361b1564be4bb139ed8ac2443879a129070fd7bb5e3003bad237e7bc30211"
+      },
+      "fresh_ilean": {
+        "bytes": 19630,
+        "sha256": "ba80e9e7d0409504757bc8df3aa5e6a22df6d3f7e575df7a8e8c0849dd5d8e68"
+      },
+      "author_olean": {
+        "bytes": 351584,
+        "sha256": "798361b1564be4bb139ed8ac2443879a129070fd7bb5e3003bad237e7bc30211"
+      },
+      "author_ilean": {
+        "bytes": 19630,
+        "sha256": "ba80e9e7d0409504757bc8df3aa5e6a22df6d3f7e575df7a8e8c0849dd5d8e68"
+      },
+      "log": {
+        "bytes": 222,
+        "sha256": "dd2a89f614f6afad671e13330a7bbe40391fd3fe78d12cac119dc81d5bcac2fa"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.actualHorizontalAnchorPreservePairExact",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.actualHorizontalAnchorPreserveLowPair",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 5.941
+    },
+    "ASEPActualPalmVerticalAnchorConveyorSplit": {
+      "module": "ASEPActualPalmVerticalAnchorConveyorSplit",
+      "source": {
+        "bytes": 4400,
+        "sha256": "38555ebe8ca6973a0ce26ed16d52cccd18799ca8ac1fd5c45cb86b284bf57c18"
+      },
+      "imports": [
+        "ASEPActualPalmHorizontalAnchorPhysicalLow"
+      ],
+      "fresh_olean": {
+        "bytes": 206344,
+        "sha256": "979965b344c45aa1bee07d7adab36a6e390bab829a502d8dcc9cad972b46cae0"
+      },
+      "fresh_ilean": {
+        "bytes": 15292,
+        "sha256": "d49bffd586bac689e5f4003aa973019730d9bcf2204e5ec4bed633f589723633"
+      },
+      "author_olean": {
+        "bytes": 206344,
+        "sha256": "979965b344c45aa1bee07d7adab36a6e390bab829a502d8dcc9cad972b46cae0"
+      },
+      "author_ilean": {
+        "bytes": 15292,
+        "sha256": "d49bffd586bac689e5f4003aa973019730d9bcf2204e5ec4bed633f589723633"
+      },
+      "log": {
+        "bytes": 215,
+        "sha256": "b7435f8ca346601851ff11b12d793de15d7435f6cb61c9bee5256d7a8b968a56"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.actualVerticalAnchorConveyorGeometry",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.actualVerticalAnchorPreserveSplit",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 4.121
     }
   },
   "cohorts": [
@@ -31470,6 +32225,22 @@
       "new_modules": 2,
       "new_audits": 4,
       "manuscript_binding": "Section 3 actual skew decomposition and local-cycle sector; Actual packed cutoff strong reference energy and complete strip real skew contribution vanishing. Exact same revised manuscript; inherited eq:twopin descriptor not a mathematical change."
+    },
+    {
+      "modules_cumulative": 744,
+      "native_manifest_sha256": "974f2e5541fd32f9345452cdb6d45c6dc8bc5cb50c9050b6e09d46bfe2a48e89",
+      "checklist_sha256": "11d2ee36f24506ebb50a6da7ff2bdc68299eae1146687edffc835006da8503fd",
+      "new_modules": 13,
+      "new_audits": 18,
+      "manuscript_binding": "Sections 3–7 actual skew decomposition / weighted cutoff; Exact homogeneous pure flat bulk raising, adjoint lowering and both axis mean-transport discrepancy; true physical pairing and cutoff bridge. Exact same revised manuscript; inherited eq:twopin descriptor not a mathematical change."
+    },
+    {
+      "modules_cumulative": 750,
+      "native_manifest_sha256": "2a0f8da1e19c3cc9b4b1f68d439c1dcd82a83d313c117995dedefc1a26f6b4a9",
+      "checklist_sha256": "9c7e74851e593d3ae42220a38825d5377d7cda029d2b838a3081fef1a4c630a8",
+      "new_modules": 6,
+      "new_audits": 9,
+      "manuscript_binding": "Sections 3–7 actual skew decomposition / weighted cutoff; Corrected physical vertical mean minus conjugate RP; actual factorial-normalized free-tuple coefficient inner pairing and both-leg ordinary anchored low bound; actual horizontal preserving anchor and vertical ordinary/conveyor split. Exact same revised manuscript; inherited eq:twopin descriptor not a mathematical change."
     }
   ],
   "native_stock": {
@@ -31480,7 +32251,7 @@
   "mathlib_revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
   "lean": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
   "actual_native_fresh_source_replay": true,
-  "scope": "Actual Section 3 full finite-cylinder physical skew decomposition (forward minus reflected)/2, exact signed drift normalization, punctured bulk/tag divergence cancellation, horizontal missing connector, vertical lower/upper triangle, plaquette and endpoint geometry; actual all-degree homogeneous double-pin raising and crossed pinned-slice preserving anchors. Actual mixed-degree global L2 local cycle sector using finite local permutation average and cardinal-only local word bound, global vacancy selfadjointness and pure skew antiadjoint, nearest-path comparison, all-degree reference bond energy and spatial strip overlap. Exact global absolute strip cycle pairing, actual cylinder geometric identity and true physical closed graph sector bound for positive axis sums; degree-independent. Actual packed cutoff strong reference-energy convergence and real strip cycle cutoff contribution vanishes, including squared cutoff symbols. No complete weighted nonlocal skew remainder or asymmetric zero-mass resolvent limit, stochastic path bracket or CLT.",
+  "scope": "Actual homogeneous flat bulk antisymmetric raising coefficient cancellation and true pairing with weighted Fourier cutoff form, actual lowering adjoint; exact both-axis same-degree directed skew and ordinary collective translation discrepancy with degree-linear form bound. Ordinary mean and bulk combine to density rho transport, physical vertical mean equals ordinary plus signed conjugated RP. Actual normalized free tuple inner product on homogeneous global L2; exact pin creation adjoint and both orientations and either low leg of actual pinned ordinary preserving shift pair. Exact physical horizontal pinned preserving remainder low-leg gain, vertical counterpart splits into ordinary and oriented conveyor correction terms. Earlier verified actual strip sector and fixed-source H-minus-one residual preserved. No full vertical pinned conveyor estimate, full nonlocal weighted commutator, asymmetric zero-mass resolvent or trajectory/CLT.",
   "fourier_stock_extension": {
     "official_pinned_manifest_sha256": "0547bf3b43ebbf01d26e6cb21f2ab5bf291b529032543a914c8f749343770669",
     "native_original_stock": {
