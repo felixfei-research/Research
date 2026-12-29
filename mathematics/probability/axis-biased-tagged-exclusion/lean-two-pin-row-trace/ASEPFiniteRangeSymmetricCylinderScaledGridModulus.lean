@@ -1,0 +1,43 @@
+import ASEPFiniteRangeSymmetricCylinderIntervalFourthMaximal
+open Classical Finset BigOperators ENNReal MeasureTheory Set Filter Topology ProbabilityTheory
+namespace ASEPTwoPin
+noncomputable section
+set_option maxHeartbeats 2000000
+
+theorem asepFiniteRangeSymmetricCylinderScaledGridModulus (D:Finset Site) (hD:∀z∈D,z≠0) (hSym:∀z,-z∈D↔z∈D) (ρ:ℝ) (hρ:0<ρ) (hρ1:ρ<1)
+    (p:Site→ℝ) (hp:∀i,0≤p i) (hpos:0<∑i∈D,p i)
+    (V:Finset Site) (g:Finset Site→ℂ) (hg:∀B,¬B⊆V→g B=0)
+    (hReal:∀η,(actualCylinderEval ρ (Real.sqrt (ρ*(1-ρ))) V g η).im=0):
+    ∃C:ℝ,0≤C∧∀T:NNReal,0<T→∀m:ℕ,0<m→∀ε:ℝ,0<ε→
+      let dT:=T/(m:NNReal)
+      let I:=asepFiniteRangeSymmetricCylinderAdditive D ρ p V g
+      (asepFiniteRangeMarkedRealTimeMeasure D ρ hρ hρ1 p hp)
+        {a|∃j:Fin m,∃t:NNReal,t≤dT∧ε*Real.sqrt (T:ℝ)< |I ((j.val:NNReal)*dT+t) a-I ((j.val:NNReal)*dT) a|}
+        ≤ENNReal.ofReal (C*(1/(m:ℝ)+1/(T:ℝ))/ε^4):=by
+  obtain ⟨C,hC,H⟩:=asepFiniteRangeSymmetricCylinderIntervalFourthMaximal D hD hSym ρ hρ hρ1 p hp hpos V g hg hReal
+  refine ⟨C,hC,?_⟩
+  intro T hT m hm ε hε dT I
+  let μ:=asepFiniteRangeMarkedRealTimeMeasure D ρ hρ hρ1 p hp
+  let E:=fun j:Fin m=>{a|∃t:NNReal,t≤dT∧ε*Real.sqrt (T:ℝ)< |I ((j.val:NNReal)*dT+t) a-I ((j.val:NNReal)*dT) a|}
+  have ht:0<(T:ℝ):=by exact_mod_cast hT
+  have hm':0<(m:ℝ):=by exact_mod_cast hm
+  have he:0<ε*Real.sqrt (T:ℝ):=mul_pos hε (Real.sqrt_pos.2 ht)
+  have hd:0≤(dT:ℝ):=dT.2
+  let R:=C*((dT:ℝ)^2+(dT:ℝ))/(ε*Real.sqrt (T:ℝ))^4
+  have hR:0≤R:=by unfold R;positivity
+  change μ {a|∃j:Fin m,a∈E j}≤_
+  rw [show {a|∃j:Fin m,a∈E j}=⋃j:Fin m,E j by ext a;simp]
+  apply (measure_iUnion_fintype_le μ E).trans
+  calc
+    (∑j:Fin m,μ (E j))≤∑j:Fin m,ENNReal.ofReal R:=Finset.sum_le_sum (fun j _=>H _ dT _ he)
+    _=ENNReal.ofReal ((m:ℝ)*R):=by rw [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul,←ENNReal.ofReal_natCast,←ENNReal.ofReal_mul (Nat.cast_nonneg m)]
+    _=ENNReal.ofReal (C*(1/(m:ℝ)+1/(T:ℝ))/ε^4):=by
+      congr 1
+      unfold R dT
+      push_cast
+      rw [mul_pow,show (Real.sqrt (T:ℝ))^4=(T:ℝ)^2 by rw [show (4:ℕ)=2*2 by norm_num,pow_mul,Real.sq_sqrt ht.le]]
+      field_simp
+
+#print axioms asepFiniteRangeSymmetricCylinderScaledGridModulus
+end
+end ASEPTwoPin
