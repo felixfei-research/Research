@@ -1,0 +1,98 @@
+import ASEPFiniteRangeMarkedTaggedKVFunctionalMartingaleData
+import ASEPFiniteRangeMarkedWeightedDifferenceBracket
+import ASEPFiniteRangeMarkedCrossBracketScaling
+import ASEPFiniteRangeMarkedCorrectedLimitCrossCovariance
+import ASEPFiniteRangeMarkedTaggedKVFunctionalDisplacementComparison
+import ASEPActualPalmTaggedProxyAllHorizonTransfer
+open Classical Finset BigOperators ENNReal MeasureTheory Set Filter Topology ProbabilityTheory
+namespace ASEPTwoPin
+noncomputable section
+set_option maxHeartbeats 8000000
+
+theorem asepFiniteRangeActualMarkedTaggedKVVectorCrossBracket (ρ:ℝ) (hρ:0<ρ) (hρ1:ρ<1)
+    (D:Finset Site) (hD:∀z∈D,z≠0) (hU:asepFiniteRangeUnitSupport⊆D)
+    (hSym:∀z,-z∈D↔z∈D) (p:ASEPFiniteRangePositiveRate D)
+    (R0:ℝ) (hR0:∀k,|asepFiniteRangeRateMean D p.rate k|/2<R0) (K C:ℝ) (hK:1≤K) (hC:0≤C)
+    (hform:let c:=asepFiniteRangeMatchedRateData D hU p.rate R0 hR0
+      ∀f,asepFiniteRangeRateCoreEnergy ρ hρ hρ1 D hD p f≤K^2*asepFiniteRangeRateCoreEnergy ρ hρ hρ1 D hD c f∧
+      asepFiniteRangeRateCoreEnergy ρ hρ hρ1 D hD c f≤K^2*asepFiniteRangeRateCoreEnergy ρ hρ hρ1 D hD p f)
+    (hsector:let c:=asepFiniteRangeMatchedRateData D hU p.rate R0 hR0
+      let d:=asepFiniteRangeMatchedDifference D hU p.rate R0 hR0
+      let r:=asepFiniteRangeCushionRateData D hU d
+      let t:=asepFiniteRangeCushionedRateData D hU d (asepFiniteRangeMatchedDifferenceOutsideNonneg D hU p.rate p.nonneg R0 hR0)
+      ∀u v:asepFiniteRangeCommonCylinderCore,
+      ‖inner ℂ ((asepFiniteRangeRateCoreGenerator ρ hρ hρ1 D hD t-asepFiniteRangeRateCoreGenerator ρ hρ hρ1 D hD r) u) v.1‖≤
+        C*‖asepFiniteRangeRateCoreGradient ρ hρ hρ1 D hD c u‖*‖asepFiniteRangeRateCoreGradient ρ hρ hρ1 D hD c v‖)
+    (hv:∃i,asepFiniteRangeRateMean D p.rate i≠0):
+    let μ:=asepFiniteRangeMarkedRealTimeMeasure D ρ hρ hρ1 p.rate p.nonneg
+    ∃(X Y B C E:NNReal→(ASEPFiniteRangeMarkedRealTimePath D)→ℝ) (u v:(ASEPFiniteRangeArrowL2 D)),
+      let U:=asepFiniteRangeRawTagArrowField ρ D p.rate 0+u
+      let V:=asepFiniteRangeRawTagArrowField ρ D p.rate 1+v
+      asepFiniteRangeMarkedNaturalMartingaleProperty D μ X∧asepFiniteRangeMarkedNaturalMartingaleProperty D μ Y∧
+      (∀t,MemLp (X t) 2 μ∧MemLp (Y t) 2 μ)∧
+      asepFiniteRangeMarkedNaturalMartingaleProperty D μ (fun t a=>(X t a)^2-B t a)∧
+      asepFiniteRangeMarkedNaturalMartingaleProperty D μ (fun t a=>(Y t a)^2-C t a)∧
+      asepFiniteRangeMarkedNaturalMartingaleProperty D μ (fun t a=>X t a*Y t a-E t a)∧
+      (∀ᵐa∂μ,B 0 a=0∧C 0 a=0∧E 0 a=0∧Continuous (fun t=>B t a)∧Continuous (fun t=>C t a)∧Continuous (fun t=>E t a))∧
+      (∀S:NNReal,∀ε:ℝ,0<ε→
+        Tendsto (fun T:ℝ=>μ {a|∃s:NNReal,s≤S∧ε < |T⁻¹*B (T*(s:ℝ)).toNNReal a-‖U‖^2*(s:ℝ)| }) atTop (𝓝 0)∧
+        Tendsto (fun T:ℝ=>μ {a|∃s:NNReal,s≤S∧ε < |T⁻¹*C (T*(s:ℝ)).toNNReal a-‖V‖^2*(s:ℝ)| }) atTop (𝓝 0)∧
+        Tendsto (fun T:ℝ=>μ {a|∃s:NNReal,s≤S∧ε < |T⁻¹*E (T*(s:ℝ)).toNNReal a-(inner ℂ U V).re*(s:ℝ)| }) atTop (𝓝 0))∧
+      (∀ε η:ℝ,0<ε→0<η→∃T₀:NNReal,0<T₀∧∀T≥T₀,
+        ∃H:(ASEPFiniteRangeMarkedRealTimePath D)→ℝ≥0∞,Measurable H∧
+          (∀ᵐa∂μ,ENNReal.ofReal ((T:ℝ)⁻¹)*actualPalmLargeJumpSquareSum (fun t=>X t a) T (ε*Real.sqrt T)≤H a)∧
+          (∫⁻a,H a ∂μ)≤ENNReal.ofReal η)∧
+      (∀ε η:ℝ,0<ε→0<η→∃T₀:NNReal,0<T₀∧∀T≥T₀,
+        ∃H:(ASEPFiniteRangeMarkedRealTimePath D)→ℝ≥0∞,Measurable H∧
+          (∀ᵐa∂μ,ENNReal.ofReal ((T:ℝ)⁻¹)*actualPalmLargeJumpSquareSum (fun t=>Y t a) T (ε*Real.sqrt T)≤H a)∧
+          (∫⁻a,H a ∂μ)≤ENNReal.ofReal η)∧
+      (∀ε:ℝ,0<ε→Tendsto (fun T:NNReal=>μ {a|∃t:NNReal,t≤T∧ε*Real.sqrt (T:ℝ) <
+        |asepFiniteRangeMarkedCenteredAxisDisplacement D ρ p.rate 0 t a-X t a| }) atTop (𝓝 0)∧
+        Tendsto (fun T:NNReal=>μ {a|∃t:NNReal,t≤T∧ε*Real.sqrt (T:ℝ) <
+        |asepFiniteRangeMarkedCenteredAxisDisplacement D ρ p.rate 1 t a-Y t a| }) atTop (𝓝 0))∧
+      (∀a b:ℝ,0≤a^2*‖U‖^2+2*a*b*(inner ℂ U V).re+b^2*‖V‖^2):=by
+  intro μ
+  obtain ⟨V,g,hg,r,rB,u,hRg,hGradU,hML,hM,hBAd,hr,hrB,hXL,hX,hXB,hBp,hBS,hXLin,hXP⟩:=
+    asepFiniteRangeActualMarkedTaggedKVFunctionalMartingaleData ρ hρ hρ1 D hD hU hSym p R0 hR0 K C hK hC hform hsector hv 0
+  obtain ⟨W,h,hh,s,sB,v,hRh,hGradV,hNL,hN,hCAd,hs,hsB,hYL,hY,hYC,hCp,hCS,hYLin,hYP⟩:=
+    asepFiniteRangeActualMarkedTaggedKVFunctionalMartingaleData ρ hρ hρ1 D hD hU hSym p R0 hR0 K C hK hC hform hsector hv 1
+  let M:=asepFiniteRangeMarkedCompletedEnvMartingale D ρ p.rate V g r
+  let N:=asepFiniteRangeMarkedCompletedEnvMartingale D ρ p.rate W h s
+  let X:=fun t a=>asepFiniteRangeMarkedAxisRawMartingale D p.rate 0 t a+M t a
+  let Y:=fun t a=>asepFiniteRangeMarkedAxisRawMartingale D p.rate 1 t a+N t a
+  let B:=asepFiniteRangeMarkedCompletedCorrectedBracket D ρ p.rate 0 V g rB
+  let C:=asepFiniteRangeMarkedCompletedCorrectedBracket D ρ p.rate 1 W h sB
+  let A:=asepFiniteRangeRawTagArrowField ρ D p.rate 0+u
+  let Z:=asepFiniteRangeRawTagArrowField ρ D p.rate 1+v
+  obtain ⟨D0,hDAd,hD,hDp,hDS⟩:=asepFiniteRangeMarkedWeightedDifferenceBracket D hD ρ hρ hρ1 p.rate p.nonneg p.positive 0 1 V W g h hg hh hRg hRh
+    u v hGradU hGradV M N hML hNL hM.1 hN.1
+  let E:=fun t a=>(B t a+C t a-D0 t a)/2
+  have hXE:=asepFiniteRangeMarkedCrossBracketPolarization D μ X Y (fun t a=>X t a-Y t a) B C D0 hX hY hBAd hCAd hDAd hXB hYC hD
+    (fun t=>Eventually.of_forall fun _=>rfl)
+  refine ⟨X,Y,B,C,E,u,v,hX,hY,fun t=>⟨hXL t,hYL t⟩,hXB,hYC,hXE,?_,?_,hXLin,hYLin,fun ε hε=>⟨hXP ε hε,hYP ε hε⟩,?_⟩
+  · filter_upwards [hBp,hCp,hDp] with a hb hc hd
+    refine ⟨hb.1,hc.1,?_,hb.2.1,hc.2.1,?_⟩
+    · have hb0:B 0 a=0:=hb.1
+      have hc0:C 0 a=0:=hc.1
+      unfold E;rw [hb0,hc0,hd.1];norm_num
+    · unfold E;exact ((hb.2.1.add hc.2.1).sub hd.2.1).div_const _
+  · intro S ε hε
+    refine ⟨hBS S ε hε,hCS S ε hε,?_⟩
+    have H:=asepFiniteRangeMarkedCrossBracketScaling μ B C D0 (‖A‖^2) (‖Z‖^2) (‖A-Z‖^2) hBS hCS hDS S ε hε
+    have he:(‖A‖^2+‖Z‖^2-‖A-Z‖^2)/2=(inner ℂ A Z).re:=by
+      rw [norm_sub_sq (𝕜:=ℂ)]
+      change (‖A‖^2+‖Z‖^2-(‖A‖^2-2*(inner ℂ A Z).re+‖Z‖^2))/2=_
+      ring
+    rw [he] at H
+    exact H
+  · intro a b
+    have h:=sq_nonneg ‖(a:ℂ) • A+(b:ℂ) • Z‖
+    simp only [norm_add_sq (𝕜:=ℂ),norm_smul,Complex.norm_real,Real.norm_eq_abs,mul_pow,sq_abs,inner_smul_left,inner_smul_right] at h
+    change 0≤a^2*‖A‖^2+2*( (b:ℂ)*(star (a:ℂ)*inner ℂ A Z)).re+b^2*‖Z‖^2 at h
+    simp only [Complex.star_def,Complex.conj_ofReal,Complex.mul_re,Complex.ofReal_re,Complex.ofReal_im,zero_mul,mul_zero,sub_zero] at h
+    change 0≤a^2*‖A‖^2+2*a*b*(inner ℂ A Z).re+b^2*‖Z‖^2
+    linarith only [h]
+
+#print axioms asepFiniteRangeActualMarkedTaggedKVVectorCrossBracket
+end
+end ASEPTwoPin

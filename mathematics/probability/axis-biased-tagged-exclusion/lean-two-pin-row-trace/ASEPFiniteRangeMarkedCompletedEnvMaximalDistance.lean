@@ -29,8 +29,8 @@ theorem asepFiniteRangeMarkedCompletedEnvMaximalDistance (D:Finset Site) (hD:∀
   let C:=asepFiniteRangeMarkedEnvMartingale D ρ p (V n) (g n)
   let f:=fun t a=>C t a-M t a
   have hf:∀t,MemLp (f t) 2 μ:=fun t=>(asepFiniteRangeMarkedEnvMartingaleL2 D ρ hρ hρ1 p hp hpos (V n) (g n) t).sub (hL t).choose
-  have hAd:∀t,@StronglyMeasurable _ ℝ _ ((asepFiniteRangeMarkedNaturalPast D) t) (f t):=fun t=>(asepFiniteRangeMarkedEnvMartingaleAdapted D ρ p (V n) (g n) t).sub (hM.1 t)
-  have hMar:∀s t,s≤t→∀S,@MeasurableSet _ ((asepFiniteRangeMarkedNaturalPast D) s) S→∫a in S,f t a-f s a ∂μ=0:=by
+  have hAd:∀t,@StronglyMeasurable _ ℝ _ (asepFiniteRangeMarkedNaturalPast D t) (f t):=fun t=>(asepFiniteRangeMarkedEnvMartingaleAdapted D ρ p (V n) (g n) t).sub (hM.1 t)
+  have hMar:∀s t,s≤t→∀S,@MeasurableSet _ (asepFiniteRangeMarkedNaturalPast D s) S→∫a in S,f t a-f s a ∂μ=0:=by
     intro s t hst S hS
     have hI:∀v,Integrable (f v) μ:=fun v=>(hf v).integrable (by norm_num)
     rw [integral_sub (hI t).integrableOn (hI s).integrableOn]
