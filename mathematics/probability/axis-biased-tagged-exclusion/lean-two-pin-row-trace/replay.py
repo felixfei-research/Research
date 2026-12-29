@@ -56,7 +56,7 @@ def inputs():
         inventory[name] = sha
         require(digest(ROOT / safe_path(name)) == sha, f"Input checksum mismatch: {name}")
     modules = (ROOT / "source-order.txt").read_text().splitlines()
-    require(len(modules) == len(set(modules)) == 1076, "Wrong project module inventory")
+    require(len(modules) == len(set(modules)) == 1113, "Wrong project module inventory")
     require(set(p.stem for p in ROOT.glob("*.lean")) == set(modules),
             "Project source inventory mismatch")
     ref = json.loads((ROOT / "stock-reference.json").read_text())
@@ -101,7 +101,7 @@ def inputs():
     }
     require(required <= inventory.keys(), "Unpinned replay metadata")
     audits = [tuple(row.split("\t")) for row in (ROOT / "audited-declarations.tsv").read_text().splitlines()]
-    require(len(audits) == 2142 and all(len(row) == 2 for row in audits), "Audit inventory mismatch")
+    require(len(audits) == 2285 and all(len(row) == 2 for row in audits), "Audit inventory mismatch")
     require(all(set(x.strip() for x in row[1].split(",") if x.strip()) <= AXIOMS for row in audits),
             "Unexpected axiom")
     native = json.loads((ROOT / "native-source-replay.json").read_text())
@@ -130,7 +130,7 @@ def main():
     args = parser.parse_args()
     require(args.memory > 0, "Memory limit must be positive")
     modules, stock, expected_audits, shared, shared_audits = inputs()
-    print("INPUT ADMISSION PASS: 1076 project modules, 0 shared predecessors, 3344 pinned stock sources, 2142 new declarations.", flush=True)
+    print("INPUT ADMISSION PASS: 1113 project modules, 0 shared predecessors, 3344 pinned stock sources, 2285 new declarations.", flush=True)
     if args.preflight:
         print("Preflight only: package checkouts, cache objects, and compilation have not been checked.")
         return
@@ -194,7 +194,7 @@ def main():
         require(proc.returncode == 0 and "error:" not in output and "sorryAx" not in output,
                 f"Compile failed: {log}")
         require(o.is_file() and i.is_file(), f"Missing Lean outputs: {name}")
-        audits.extend((n, ", ".join(a.strip() for a in v.split(","))) for n,v in re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]", output))
+        audits.extend((n, ", ".join(a.strip() for a in v.split(","))) for n,v in re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]", output.replace(" does not depend on any axioms", " depends on axioms: []")))
         print(f"PASS {name}", flush=True)
     require(audits == shared_audits + expected_audits, "Kernel audit output mismatch")
     print(f"FULL LEAN REPLAY PASS: {len(modules)} new modules + {len(shared)} shared modules, {len(expected_audits)} new and {len(shared_audits)} shared audits, work directory {work}")
