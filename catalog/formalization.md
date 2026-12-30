@@ -110,7 +110,7 @@ For projects with several packages, the title identifies the paper. Each package
 - [Free-plate isoperimetric inequality and complete first weak eigenspace](../mathematics/analysis/chasman-free-plate-isoperimetric/README.md#lean)
 - [A Minkowski-measurable Jordan drum with no second Weyl coefficient](../mathematics/analysis/minkowski-measurable-jordan-drum-no-second-weyl-coefficient/README.md#lean) · 4 packages
 - [Exact principal eigenvalue of the largest-Hessian operator on convex domains](../mathematics/analysis/truncated-laplacian-circumradius-dirichlet/README.md#lean) · 11 packages
-- [Exterior gauge and contact in the Hodge reflection argument](../mathematics/analysis/iwaniec-martin-all-form-sharp-norm/README.md#lean) · Extension announced by Agazzi et al.
+- [Complete Euclidean Hodge reflection theorem: sharp real and complex Lp norm in all nontrivial form degrees; 69 new native modules](../mathematics/analysis/iwaniec-martin-all-form-sharp-norm/README.md#lean) · Extension announced by Agazzi et al.
 - [Actual pure-cubic Stokes coefficient and nonvanishing](../mathematics/analysis/klein-gordon-stokes-series-pure-cubic/README.md#lean) · 15 packages
 - [Gaussian Strichartz quartics in dimensions two to four](../mathematics/analysis/schrodinger-strichartz-gaussian-all-five-thresholds/README.md#lean)
 - [Actual weak-H¹ Oseen–Frank competitor and local nonminimality by radial rescaling](../mathematics/analysis/oseen-frank-radial-hedgehog/README.md#lean)

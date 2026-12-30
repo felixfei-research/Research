@@ -18,6 +18,6 @@ The planar theorem and its truncation and projection argument are due to [Agazzi
 
 ## Lean
 
-[Periodic exterior gauge and contact](lean/README.md)
+[Complete Euclidean Hodge reflection sharp-norm theorem](lean/README.md)
 
 <!-- /proof packages -->

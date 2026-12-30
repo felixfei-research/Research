@@ -1,0 +1,2171 @@
+{
+  "paper": {
+    "title": "The Iwaniec\u2013Martin formula for the sharp Lp norm of the Euclidean Hodge reflection",
+    "publicOriginalTex": {
+      "bytes": 20077,
+      "sha256": "051cf9da8fbed6fd0f4989421843b5408d8aad4ba2865762a6ecbfeaa50ba8b4"
+    },
+    "mainTheoremLines": [
+      51,
+      61
+    ]
+  },
+  "mainModule": "IwaniecActualHodgePaperMain",
+  "exactMainSource": {
+    "bytes": 3912,
+    "sha256": "bd56d711274178dd61852172915267f750647930e61096caf81b050d76daaf9f"
+  },
+  "verifiedProjectClosure": 179,
+  "verifiedOldClosureModules": 111,
+  "verifiedNewClosureModules": 68,
+  "totalSourcePackageOldPlusNew": 191,
+  "oldRecompiledNoNewCredit": 122,
+  "newNativeModules": 69,
+  "directOfficialStockRoots": [
+    "Mathlib.Analysis.Calculus.BumpFunction.SmoothApprox",
+    "Mathlib.Analysis.Calculus.Deriv.Shift",
+    "Mathlib.Analysis.Calculus.Deriv.Slope",
+    "Mathlib.Analysis.Calculus.LocalExtr.Basic",
+    "Mathlib.Analysis.Calculus.ParametricIntegral",
+    "Mathlib.Analysis.Convex.Deriv",
+    "Mathlib.Analysis.Convex.Integral",
+    "Mathlib.Analysis.Convex.Jensen",
+    "Mathlib.Analysis.Convex.SpecificFunctions.Basic",
+    "Mathlib.Analysis.Distribution.FourierSchwartz",
+    "Mathlib.Analysis.Distribution.SchwartzSpace",
+    "Mathlib.Analysis.Fourier.AddCircleMulti",
+    "Mathlib.Analysis.Fourier.FourierTransform",
+    "Mathlib.Analysis.Fourier.Inversion",
+    "Mathlib.Analysis.InnerProductSpace.Adjoint",
+    "Mathlib.Analysis.InnerProductSpace.Basic",
+    "Mathlib.Analysis.InnerProductSpace.Calculus",
+    "Mathlib.Analysis.InnerProductSpace.Dual",
+    "Mathlib.Analysis.InnerProductSpace.PiL2",
+    "Mathlib.Analysis.InnerProductSpace.Projection.Basic",
+    "Mathlib.Analysis.InnerProductSpace.Projection.Minimal",
+    "Mathlib.Analysis.Normed.Group.Tannery",
+    "Mathlib.Analysis.Normed.Module.WeakDual",
+    "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
+    "Mathlib.Analysis.SpecialFunctions.JapaneseBracket",
+    "Mathlib.Analysis.SpecialFunctions.PolarCoord",
+    "Mathlib.Analysis.SpecialFunctions.Pow.Deriv",
+    "Mathlib.Analysis.SpecialFunctions.SmoothTransition",
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds",
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv",
+    "Mathlib.MeasureTheory.Constructions.Pi",
+    "Mathlib.MeasureTheory.Function.ContinuousMapDense",
+    "Mathlib.MeasureTheory.Function.ConvergenceInMeasure",
+    "Mathlib.MeasureTheory.Function.L2Space",
+    "Mathlib.MeasureTheory.Function.LpSpace.Complete",
+    "Mathlib.MeasureTheory.Function.LpSpace.ContinuousCompMeasurePreserving",
+    "Mathlib.MeasureTheory.Function.SimpleFuncDenseLp",
+    "Mathlib.MeasureTheory.Function.StronglyMeasurable.Inner",
+    "Mathlib.MeasureTheory.Function.StronglyMeasurable.Lemmas",
+    "Mathlib.MeasureTheory.Group.MeasurableEquiv",
+    "Mathlib.MeasureTheory.Group.Prod",
+    "Mathlib.MeasureTheory.Integral.Bochner.Basic",
+    "Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap",
+    "Mathlib.MeasureTheory.Integral.DominatedConvergence",
+    "Mathlib.MeasureTheory.Integral.IntegrableOn",
+    "Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic",
+    "Mathlib.MeasureTheory.Integral.Pi",
+    "Mathlib.MeasureTheory.Integral.Prod",
+    "Mathlib.MeasureTheory.Measure.Haar.NormedSpace",
+    "Mathlib.MeasureTheory.Measure.Haar.Unique",
+    "Mathlib.MeasureTheory.Measure.OpenPos",
+    "Mathlib.MeasureTheory.Measure.QuasiMeasurePreserving",
+    "Mathlib.Tactic",
+    "Mathlib.Topology.Compactness.Compact"
+  ],
+  "statementCrosswalk": [
+    {
+      "paper": "Every n>=2; every real 1<p<infinity; direct-sum Hilbert exterior norm, all complex coefficients and actual real coefficients",
+      "lean": "actual_Iwaniec_Martin_original_paper_main, actual_Iwaniec_Martin_original_real_exponent_norms, actualRealLpIdentification, actualRealLpDegreeIdentification"
+    },
+    {
+      "paper": "Each fixed degree 1<=k<=n-1, and full algebra, sharp max(p-1,(p-1)^-1)",
+      "lean": "actual_Hodge_canonical_sharp, actual_Hodge_canonical_complex_degree_norm, actual_Hodge_real_coefficient_full_norm, actual_Hodge_real_coefficient_degree_norm"
+    },
+    {
+      "paper": "Degree 0 is -Id and degree n is +Id; separately norm one, real and complex",
+      "lean": "actual_Hodge_canonical_complex_degree_zero, actual_Hodge_canonical_complex_degree_top, actual_Hodge_canonical_real_coefficient_degree_zero, actual_Hodge_canonical_real_coefficient_degree_top, restriction norm theorems"
+    },
+    {
+      "paper": "Actual exact-minus-coexact Hodge Fourier symbol 2|xi|^-2 wedge contraction-I (xi nonzero)",
+      "lean": "actual_Hodge_original_exact_minus_coexact_multiplier, actual_Hodge_canonical_L2_original_fourier_action, actual_Hodge_canonical_L2"
+    },
+    {
+      "paper": "Same real/complex strong-Lp extension of actual multiplier, no hidden realization hypothesis",
+      "lean": "actual_Hodge_canonical_agreement, actual_Hodge_canonical_intersection, actual_Hodge_real_coefficient_embed_action, actual_Hodge_real_degree_embedding_action"
+    },
+    {
+      "paper": "Upper proof using constrained primitive contact and far fields, lower degree-uniform compact witnesses",
+      "lean": "actual_schwartz_hodge_upper, actual_annular_hodge_L2_action, actual_annular_hodge_integral_upper, actual_Hodge_Lp_real_compact_degree_lower_witness, actual_Hodge_Lp_below_real_degree_lower"
+    }
+  ],
+  "sourceClosure": [
+    {
+      "module": "IwaniecActualAnnularCore",
+      "source": {
+        "bytes": 4251,
+        "sha256": "52e843b4ad46cfd59a0ce4cdd8a6a2e1632f3e06aeb2ec8245879db0fc981ad3"
+      },
+      "sourceGitBlob": "5e01a8f8091d9536efb801415ece490ad3d312b3",
+      "imports": [
+        "IwaniecActualAnnularHodgeAction"
+      ]
+    },
+    {
+      "module": "IwaniecActualAnnularCutoff",
+      "source": {
+        "bytes": 3831,
+        "sha256": "8fcdc56114f89277335351c8b62ea8d4f54418f07f2dbca7d9306aced482a3f1"
+      },
+      "sourceGitBlob": "6dad9efc61575edfce03ec1ca2019dcc1711c86b",
+      "imports": [
+        "IwaniecActualCompactSmoothApprox"
+      ]
+    },
+    {
+      "module": "IwaniecActualAnnularHodgeAction",
+      "source": {
+        "bytes": 4241,
+        "sha256": "ad59e809fa2fb425c1551fa56057e632da8eadd6e10377c9820be0baf8812965"
+      },
+      "sourceGitBlob": "de3a952c2718d619a7113d7e1747eb307dda9e95",
+      "imports": [
+        "IwaniecActualHodgeL2Operator",
+        "IwaniecActualLpFourierWitness"
+      ]
+    },
+    {
+      "module": "IwaniecActualAnnularLpDensity",
+      "source": {
+        "bytes": 2864,
+        "sha256": "9ae140ee6af22a46401d82f4c7b96e312c300a854dae16a553807af14247e3cf"
+      },
+      "sourceGitBlob": "c8dd817dfadc5aa1f9a3fb2fb7e768057b9d4b9e",
+      "imports": [
+        "IwaniecActualAnnularCore"
+      ]
+    },
+    {
+      "module": "IwaniecActualAnnularPhysical",
+      "source": {
+        "bytes": 4718,
+        "sha256": "0f551a5af164f8cd81caecb54112355c78eab67de21c9fc32107ee39765452d8"
+      },
+      "sourceGitBlob": "09108fb5cec2c5939bac947cd7bdf087fd7712f1",
+      "imports": [
+        "IwaniecActualAnnularSchwartz",
+        "IwaniecActualL2FourierEquiv"
+      ]
+    },
+    {
+      "module": "IwaniecActualAnnularPoisson",
+      "source": {
+        "bytes": 3832,
+        "sha256": "18d239ce7890fee0ab7904a5313a18128f6dc20183e80d93fb532cbc4b82e86c"
+      },
+      "sourceGitBlob": "b06909d34e5dfbf19fb10d5a747d228470937927",
+      "imports": [
+        "IwaniecActualAnnularPhysical",
+        "IwaniecActualSchwartzFourierDerivative",
+        "Mathlib.Analysis.InnerProductSpace.Calculus"
+      ]
+    },
+    {
+      "module": "IwaniecActualAnnularSchwartz",
+      "source": {
+        "bytes": 3471,
+        "sha256": "3e18fe8fa1bd72e385e4e20d0392eb5ea2658336455b71e692a05d82dd6f8899"
+      },
+      "sourceGitBlob": "41226fe2d01e9759ac5c4fdd07bbcfce05a6c012",
+      "imports": [
+        "IwaniecActualAnnularCutoff",
+        "Mathlib.MeasureTheory.Integral.DominatedConvergence"
+      ]
+    },
+    {
+      "module": "IwaniecActualBoundedApproxClip",
+      "source": {
+        "bytes": 2237,
+        "sha256": "7794da66491303e3ea56ab21a2f3677df56a2f956ac0dcb55498886fdd851f33"
+      },
+      "sourceGitBlob": "75a036acfb96b29aecde040926adc05755bc967d",
+      "imports": [
+        "IwaniecActualSmoothLpApprox",
+        "Mathlib.MeasureTheory.Function.SimpleFuncDenseLp"
+      ]
+    },
+    {
+      "module": "IwaniecActualBoundedL1Interpolation",
+      "source": {
+        "bytes": 2496,
+        "sha256": "8021673130aeacaa8663968a016cfb211202b72acd861b863d11d4aeac488579"
+      },
+      "sourceGitBlob": "17da03b442c213cba52f5e96ef5ce0bea3b05b14",
+      "imports": [
+        "IwaniecActualBoundedApproxClip"
+      ]
+    },
+    {
+      "module": "IwaniecActualBoundedPeriodicSharpUpper",
+      "source": {
+        "bytes": 7963,
+        "sha256": "3bba4fb09edf086a0d2a091f768fdae6d92fadced4437357fddff1957ae69412"
+      },
+      "sourceGitBlob": "a9eb4d3c2c24da40448788d18c4aab5e85cd640c",
+      "imports": [
+        "IwaniecActualPeriodicSharpUpper",
+        "Mathlib.MeasureTheory.Integral.IntegrableOn"
+      ]
+    },
+    {
+      "module": "IwaniecActualBurkholderMajorization",
+      "source": {
+        "bytes": 9265,
+        "sha256": "196bf5204aa522dc0f7670980a408d4a4fe63ebc36325de2307d232d232bcf4c"
+      },
+      "sourceGitBlob": "08d6a8c5fa79411c600532fc999d734fad684fee",
+      "imports": [
+        "Mathlib.Analysis.Convex.Deriv",
+        "Mathlib.Analysis.Convex.Jensen",
+        "Mathlib.Analysis.Convex.SpecificFunctions.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Deriv",
+        "Mathlib.Tactic"
+      ]
+    },
+    {
+      "module": "IwaniecActualCenteredDivCurl",
+      "source": {
+        "bytes": 6544,
+        "sha256": "50ae025642f43684b6b6bc748aac3fd0e4daa24ce1f1eee9015e59a86ae6d362"
+      },
+      "sourceGitBlob": "59e75f2fc6c59fc8491fe02abe2577e14c82bdf2",
+      "imports": [
+        "IwaniecActualStrongAngleEndpoint"
+      ]
+    },
+    {
+      "module": "IwaniecActualCenteredLocality",
+      "source": {
+        "bytes": 7120,
+        "sha256": "f420ec87903c3e406278c70f6e28f4f187698b5236a0802c6c10f6e560294b08"
+      },
+      "sourceGitBlob": "1923f0659b9919b6c8930d7afac0413b20da74a5",
+      "imports": [
+        "IwaniecActualVectorDerivative"
+      ]
+    },
+    {
+      "module": "IwaniecActualCenteredPeriodicHodge",
+      "source": {
+        "bytes": 7141,
+        "sha256": "2de6d221dd8bd1753fc77218fa026dce6445cf05030254c0f66d57450d6ba9cf"
+      },
+      "sourceGitBlob": "c0726783f721f54134ba76ae72f4fcc2fd2e39a4",
+      "imports": [
+        "IwaniecActualCommutingSkewHodge"
+      ]
+    },
+    {
+      "module": "IwaniecActualCircleBump",
+      "source": {
+        "bytes": 8594,
+        "sha256": "4d452e7d8eac2e79f6b37ae98632301859617e72ab04c65cd0b059de8e7e0155"
+      },
+      "sourceGitBlob": "52037f881e4c9876cc433bb1ac37922a9129082f",
+      "imports": [
+        "IwaniecActualMollifiedC1"
+      ]
+    },
+    {
+      "module": "IwaniecActualCircleKernelMass",
+      "source": {
+        "bytes": 7837,
+        "sha256": "e717432093a381cb11821c355a031a41bb4789d86882522b0da4ba9a962f4deb"
+      },
+      "sourceGitBlob": "f97e12906bfb465adaff55dca0c034b42f32ba9e",
+      "imports": [
+        "IwaniecActualCircleBump"
+      ]
+    },
+    {
+      "module": "IwaniecActualClosedPhysicalConstraint",
+      "source": {
+        "bytes": 8233,
+        "sha256": "2a023eed5e9913926d36ce13777e1d9613e7d6f7a8b8ad56246c1ba4e5a52290"
+      },
+      "sourceGitBlob": "2ce097de01b6365296f57a1eb559396ef4ea4311",
+      "imports": [
+        "IwaniecActualWeakGaugeRadius",
+        "Mathlib.Analysis.InnerProductSpace.Dual",
+        "Mathlib.Analysis.Normed.Module.WeakDual",
+        "Mathlib.Topology.Compactness.Compact"
+      ]
+    },
+    {
+      "module": "IwaniecActualCoclosedGauge",
+      "source": {
+        "bytes": 8979,
+        "sha256": "f4d57a39db9673f68f8b799f1d9c31bc0cb516975c0b9afde3d13d756440a4ad"
+      },
+      "sourceGitBlob": "6c0690ef56e51c1ef24c6a3a23b9031ea388c0ea",
+      "imports": [
+        "IwaniecActualFourierCenteredLimits"
+      ]
+    },
+    {
+      "module": "IwaniecActualCommutingSkewHodge",
+      "source": {
+        "bytes": 2331,
+        "sha256": "3b8efcd6690d00b43ed06d9161703d5c377fbe5e672ad17e3f6de208bff4d23a"
+      },
+      "sourceGitBlob": "cf8a96e5fb764288154f34fdbd7dc26bc6f739d2",
+      "imports": [
+        "IwaniecActualPeriodicAngle"
+      ]
+    },
+    {
+      "module": "IwaniecActualCompactJointSmooth",
+      "source": {
+        "bytes": 3125,
+        "sha256": "36f115ebf5e352a3b0213c6d72a6327e003c99a043e703665a074b8d7086696f"
+      },
+      "sourceGitBlob": "e0c2b21ba5df1d7c289fb5430677f1da0e2e97b9",
+      "imports": [
+        "IwaniecActualJointContinuousApprox"
+      ]
+    },
+    {
+      "module": "IwaniecActualCompactSmoothApprox",
+      "source": {
+        "bytes": 2501,
+        "sha256": "87fcb875a16745094fd4777981ab91e605033bfd5371e1dea7741d210f642463"
+      },
+      "sourceGitBlob": "1de71ae41808072ab897b679411a1fb3f209d464",
+      "imports": [
+        "Mathlib.Analysis.Calculus.BumpFunction.SmoothApprox",
+        "Mathlib.Analysis.Distribution.SchwartzSpace",
+        "Mathlib.MeasureTheory.Function.ContinuousMapDense",
+        "Mathlib.Tactic"
+      ]
+    },
+    {
+      "module": "IwaniecActualCompactSupportAuto",
+      "source": {
+        "bytes": 4055,
+        "sha256": "1fe796ee1591f6026667345825f32055c04969adf60defdd92f1efda5e89c614"
+      },
+      "sourceGitBlob": "1951b52ef8420696f203590422ab77e862f2ae96",
+      "imports": [
+        "IwaniecActualEuclideanCompactNorm"
+      ]
+    },
+    {
+      "module": "IwaniecActualComplexDegreeSymbol",
+      "source": {
+        "bytes": 6699,
+        "sha256": "e0f55e720f6e8cc543fca6f23a697674cbb87c40626250d8bd85627cdabb0adf"
+      },
+      "sourceGitBlob": "b9fa3e124f810331822cfcbcd35bb16bc40b8f68",
+      "imports": [
+        "IwaniecActualLpSharpOperator"
+      ]
+    },
+    {
+      "module": "IwaniecActualComplexDerivative",
+      "source": {
+        "bytes": 5526,
+        "sha256": "409b81500bd389e01fbffb9d5af0aae223f18c4d528db15e2132bb0fd82f021a"
+      },
+      "sourceGitBlob": "677c5d0e42a3f75c565d42c13605d0fcfa4989b1",
+      "imports": [
+        "IwaniecActualSpectralDerivativeLimit"
+      ]
+    },
+    {
+      "module": "IwaniecActualComplexExteriorCAR",
+      "source": {
+        "bytes": 6538,
+        "sha256": "01fa6824ea648ead9882264082a460826790366cd32a52fb493b702f9bbfb12f"
+      },
+      "sourceGitBlob": "79ac8b80de7fff113e0c2bb48eb329cb0cddf854",
+      "imports": [
+        "IwaniecActualGenericCARCompactNorm"
+      ]
+    },
+    {
+      "module": "IwaniecActualComplexFourierCoefficient",
+      "source": {
+        "bytes": 3367,
+        "sha256": "9cf22e7a1da43dd0b46d1175a0974d9ea712a2720c6425d5794e2e268a6ec3a7"
+      },
+      "sourceGitBlob": "57b569c6afc3a2683efec95d6c27eaa7346b0fcd",
+      "imports": [
+        "IwaniecActualFourierHodgeAction",
+        "Mathlib.Analysis.Fourier.FourierTransform"
+      ]
+    },
+    {
+      "module": "IwaniecActualComplexFourierHodge",
+      "source": {
+        "bytes": 7247,
+        "sha256": "1bf46367bc8d090ce277e8934b6dfd096c88894c24b59e2a1b6e3dd365da3acc"
+      },
+      "sourceGitBlob": "418c9934b329f830863b278491104712e063c84b",
+      "imports": [
+        "IwaniecActualComplexFourierCoefficient"
+      ]
+    },
+    {
+      "module": "IwaniecActualComplexRealificationUpper",
+      "source": {
+        "bytes": 3053,
+        "sha256": "455f931dc87c07a39c3918a2bf371e9be0f95245b403bc79d06a6977af2384b1"
+      },
+      "sourceGitBlob": "e1ca6bf3d9489118071f08f0663e398739b9618d",
+      "imports": [
+        "IwaniecActualComplexExteriorCAR"
+      ]
+    },
+    {
+      "module": "IwaniecActualConcreteContact",
+      "source": {
+        "bytes": 4969,
+        "sha256": "17a33620a4bd29b1e1e1a3c37b43f5b63aedb0c5d4352627c3b9fa40956b5124"
+      },
+      "sourceGitBlob": "d938642cce775fad25de12c51939297829ea0d83",
+      "imports": [
+        "IwaniecActualGaugeTranslation"
+      ]
+    },
+    {
+      "module": "IwaniecActualConstrainedFields",
+      "source": {
+        "bytes": 3826,
+        "sha256": "b40cc5bd2c7da55c8511262a1ff6183ab7167e4a5979ff5279d2512aa82ad810"
+      },
+      "sourceGitBlob": "a7bf90d273ec04c3a4a53ec9867e86e0d0f34027",
+      "imports": [
+        "IwaniecActualPrimitiveExterior"
+      ]
+    },
+    {
+      "module": "IwaniecActualContactAngleEndpoint",
+      "source": {
+        "bytes": 5233,
+        "sha256": "f8e93b2f44a87c1dfe5fad99225d277695c534ceea7eff8d6592799a97047eea"
+      },
+      "sourceGitBlob": "52a87c67dc79f03b8730b5036fa45b6d390e2393",
+      "imports": [
+        "IwaniecActualCenteredLocality",
+        "IwaniecActualStrongAngleEndpoint",
+        "IwaniecActualPeriodicContactAE"
+      ]
+    },
+    {
+      "module": "IwaniecActualCoordinateFourierInversion",
+      "source": {
+        "bytes": 4676,
+        "sha256": "298fc2dd89c6379de28aa1ed2b75cb99d712c264e882b4f2be40736fccbbe9fc"
+      },
+      "sourceGitBlob": "f9a6d533f894677b036b02c1f5985b17145de258",
+      "imports": [
+        "IwaniecActualComplexFourierHodge",
+        "Mathlib.Analysis.Fourier.Inversion"
+      ]
+    },
+    {
+      "module": "IwaniecActualCutoffPowerLimit",
+      "source": {
+        "bytes": 5413,
+        "sha256": "bf416948ef3572ee77c7ecce8f2d622684e6c99f78ff409a3980b9bb69d1aae9"
+      },
+      "sourceGitBlob": "02cfd9dcb703ecf8afe5bc8966870b36697c80d2",
+      "imports": [
+        "IwaniecActualCutoffProduct",
+        "Mathlib.Analysis.SpecialFunctions.JapaneseBracket"
+      ]
+    },
+    {
+      "module": "IwaniecActualCutoffProduct",
+      "source": {
+        "bytes": 7106,
+        "sha256": "07c29ccd9013e65ff990b0cfb31d6fd2903d4fe446849d6000e15d70136f42f4"
+      },
+      "sourceGitBlob": "37ffcabf73bfb2e1fd63279a7c76cc323d9a28a2",
+      "imports": [
+        "IwaniecActualEuclideanCutoff"
+      ]
+    },
+    {
+      "module": "IwaniecActualDegreeProjection",
+      "source": {
+        "bytes": 2378,
+        "sha256": "1108d278f396612980b623391efe392949c40f0c422a0f139ff1de1054663376"
+      },
+      "sourceGitBlob": "0c1d56618eded0601f601a7eb78f2a722fc49467",
+      "imports": [
+        "IwaniecActualHodgeLpSharpBelowTwo"
+      ]
+    },
+    {
+      "module": "IwaniecActualDenseOperatorExtension",
+      "source": {
+        "bytes": 2185,
+        "sha256": "31e580b5e36009ce23185c4263d5905339248163158c7107c7f1d11b7e1bbfa7"
+      },
+      "sourceGitBlob": "8f1f5fabee247e73ef21f7e9a39a098539dac4d6",
+      "imports": [
+        "IwaniecActualLpFourierWitness"
+      ]
+    },
+    {
+      "module": "IwaniecActualEnvelopeIntegral",
+      "source": {
+        "bytes": 3886,
+        "sha256": "e206499fd64dad04e1d341d01aa4c4d62fed120e9e82a991a1deb8437de3ee6e"
+      },
+      "sourceGitBlob": "7714a814303144ec2707786684993506a5ff2fc0",
+      "imports": [
+        "IwaniecActualHilbertEnvelope",
+        "Mathlib.MeasureTheory.Integral.Bochner.Basic"
+      ]
+    },
+    {
+      "module": "IwaniecActualEuclideanCompactNorm",
+      "source": {
+        "bytes": 5005,
+        "sha256": "9e5e08b8f021ea8cdb841b9e684f93f6b9fc11ab6906f9a14ce394e3c7ce5630"
+      },
+      "sourceGitBlob": "321be1aa81cac5d639336bba91aa882552e9ee71",
+      "imports": [
+        "IwaniecActualScaleEuclideanPrimitive"
+      ]
+    },
+    {
+      "module": "IwaniecActualEuclideanCutoff",
+      "source": {
+        "bytes": 8532,
+        "sha256": "cfbdb4a2a1f8f89725b54a673c8f01c722bf493635893f94c4be8c329792caf0"
+      },
+      "sourceGitBlob": "ad03321dde0bce9b2581a012d959dacb626869ec",
+      "imports": [
+        "IwaniecActualCompactSupportAuto"
+      ]
+    },
+    {
+      "module": "IwaniecActualEuclideanDecayNorm",
+      "source": {
+        "bytes": 5334,
+        "sha256": "11d4b4cbed301235129665cba79da273025482f14d67c8dc8c09dfae320101c8"
+      },
+      "sourceGitBlob": "c96d79dddb5d01da132ce32efe31b5b7e3543544",
+      "imports": [
+        "IwaniecActualCutoffPowerLimit"
+      ]
+    },
+    {
+      "module": "IwaniecActualEuclideanFourierPairing",
+      "source": {
+        "bytes": 2192,
+        "sha256": "804d420b3c23b3704085339ff95bdb87dd7ba164851411b493e03b89142ee1d7"
+      },
+      "sourceGitBlob": "6f6bf81323b1103eaff0f4703f36a9771cd13e5c",
+      "imports": [
+        "Mathlib.Analysis.Fourier.Inversion",
+        "Mathlib.MeasureTheory.Function.L2Space",
+        "Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap",
+        "Mathlib.Tactic"
+      ]
+    },
+    {
+      "module": "IwaniecActualEuclideanPeriodization",
+      "source": {
+        "bytes": 4509,
+        "sha256": "77277101a37cef732b4462e899894554f105b4ae8d452e93a93d2e05a79a1209"
+      },
+      "sourceGitBlob": "af829e1ede8512bee050648153e2c696fb70df1c",
+      "imports": [
+        "IwaniecActualExteriorCAR"
+      ]
+    },
+    {
+      "module": "IwaniecActualEvenAverageDeficit",
+      "source": {
+        "bytes": 5173,
+        "sha256": "e063cb5c68fc8d3af1609a130cfb9736e9dcb1b735a2317ddd9841bc17b43539"
+      },
+      "sourceGitBlob": "66f07fa67fea166c8fcfc3d49a754e48e9caf84c",
+      "imports": [
+        "IwaniecActualPeriodicAverage"
+      ]
+    },
+    {
+      "module": "IwaniecActualExteriorCAR",
+      "source": {
+        "bytes": 4724,
+        "sha256": "1a94e995638d34734358e29e7390b2eec9eb28d04218a17b7c596016b084abdb"
+      },
+      "sourceGitBlob": "f69ba7d10530d5928c119de8ec43873f69dfaf58",
+      "imports": [
+        "IwaniecActualExteriorWedge"
+      ]
+    },
+    {
+      "module": "IwaniecActualExteriorWedge",
+      "source": {
+        "bytes": 4693,
+        "sha256": "f9d4eed0a7d9554240c9639a89665da8bef572873d314e97a2a73dc0ae696171"
+      },
+      "sourceGitBlob": "e13422384da29f3dcce13645a3f25d98bc7a6832",
+      "imports": [
+        "IwaniecActualPeriodicSharpNorm"
+      ]
+    },
+    {
+      "module": "IwaniecActualFourierCenteredLimits",
+      "source": {
+        "bytes": 7312,
+        "sha256": "6625015cd46616d25dceff6d6b4751db69fd702788c5fdf3093b8e1e1d24ee3d"
+      },
+      "sourceGitBlob": "b2d0abc980ab268b8ebb27d73e4d95faa23b4279",
+      "imports": [
+        "IwaniecActualFourierExteriorKernel",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv",
+        "Mathlib.Analysis.Calculus.Deriv.Slope"
+      ]
+    },
+    {
+      "module": "IwaniecActualFourierContactUniqueness",
+      "source": {
+        "bytes": 6929,
+        "sha256": "2fc8213081a8bd1889380e6a09f7703345dd76115b271150a0578cf105c1b949"
+      },
+      "sourceGitBlob": "066abc4256cc6a5bf7d28057a6181debb1ce05bd",
+      "imports": [
+        "IwaniecActualFourierTests"
+      ]
+    },
+    {
+      "module": "IwaniecActualFourierCoordinateDerivative",
+      "source": {
+        "bytes": 7147,
+        "sha256": "c8408c3d4545582edbc25497a3b1c7f3114ebde7177cb618f0fb7817a0b78de3"
+      },
+      "sourceGitBlob": "4680408f8050b4491d9fb73efaa48dfc2fb9db9b",
+      "imports": [
+        "IwaniecActualFourierLineDerivative"
+      ]
+    },
+    {
+      "module": "IwaniecActualFourierExteriorKernel",
+      "source": {
+        "bytes": 5524,
+        "sha256": "4ec6cff6955022d8d71115f5a4a15c3dc790f6edbf6e3accb624c0daa76f53e6"
+      },
+      "sourceGitBlob": "a05c287e2930ae209603f86ec821cec0bc89f0c4",
+      "imports": [
+        "IwaniecActualPeriodicHodgeLimit",
+        "IwaniecActualFourierContactUniqueness"
+      ]
+    },
+    {
+      "module": "IwaniecActualFourierHodgeAction",
+      "source": {
+        "bytes": 7078,
+        "sha256": "ec741d6c3e3a648578f96fdb6d47bb17fe0b75f47a8ba01c55fd56a76143a604"
+      },
+      "sourceGitBlob": "705dff4158d41e992b330dff01ca66c4a4631a14",
+      "imports": [
+        "IwaniecActualFourierCoordinateDerivative"
+      ]
+    },
+    {
+      "module": "IwaniecActualFourierL1L2Agreement",
+      "source": {
+        "bytes": 3326,
+        "sha256": "4f0b328261d5d5bcd8c88d4aaa472b07f42df925114d6ab9a0fc647d9adf9b8a"
+      },
+      "sourceGitBlob": "1725d856989247d5e5eae067ca2ce2029814651e",
+      "imports": [
+        "IwaniecActualJointSchwartzLimit",
+        "IwaniecActualHodgeSchwartzAgreement"
+      ]
+    },
+    {
+      "module": "IwaniecActualFourierLineDerivative",
+      "source": {
+        "bytes": 5000,
+        "sha256": "bc99a10b8373151cc5abb12b513ee5d6a4b7cc0656f83e555500de22d8a94bc5"
+      },
+      "sourceGitBlob": "bb003ced08db308723d568591637020a467aeb9b",
+      "imports": [
+        "IwaniecActualFrequencyProperties"
+      ]
+    },
+    {
+      "module": "IwaniecActualFourierLowerWitness",
+      "source": {
+        "bytes": 5468,
+        "sha256": "80a94064bd7369c0347403100ccf52e56239b8547fb91ccceb0e80f7b17deeeb"
+      },
+      "sourceGitBlob": "345c31762e9997a98e5c2eb60d324e6dca52ff97",
+      "imports": [
+        "IwaniecActualRealFourierIntegral"
+      ]
+    },
+    {
+      "module": "IwaniecActualFourierNormSquare",
+      "source": {
+        "bytes": 2766,
+        "sha256": "ad80afdc4f5fce16edfb498cce5fa47fb5d88b667900484330c68977972919d9"
+      },
+      "sourceGitBlob": "f2a98ddbcff0b3010bd6a0163b5c0cf10ca02922",
+      "imports": [
+        "IwaniecActualEuclideanFourierPairing",
+        "Mathlib.Analysis.InnerProductSpace.PiL2"
+      ]
+    },
+    {
+      "module": "IwaniecActualFourierTests",
+      "source": {
+        "bytes": 3810,
+        "sha256": "3711cf920f6ab344637270bb4080c917b081df54b2a108cf5f1d43a85ffb4a3d"
+      },
+      "sourceGitBlob": "b91a9d44a4ffee806be1c2f7ad3e04e76f628c5a",
+      "imports": [
+        "IwaniecActualPeriodicContactLimit",
+        "Mathlib.Analysis.Fourier.AddCircleMulti"
+      ]
+    },
+    {
+      "module": "IwaniecActualFrequencyProperties",
+      "source": {
+        "bytes": 5939,
+        "sha256": "0978983115508af35a0d717950203538b38ca0fead6ad0f8383ffe4ad1e30e8e"
+      },
+      "sourceGitBlob": "616d5f35737105103ffab434cd4af8917839f41f",
+      "imports": [
+        "IwaniecActualFrequencySymbol"
+      ]
+    },
+    {
+      "module": "IwaniecActualFrequencySymbol",
+      "source": {
+        "bytes": 6578,
+        "sha256": "f37501e7b99a52dee47a26d5ee808c0d93510527ec8ec46e750eb180005557f1"
+      },
+      "sourceGitBlob": "a6c7e83517053cb2c3444a8c8b6db10566d70d04",
+      "imports": [
+        "IwaniecActualTransverseWitness"
+      ]
+    },
+    {
+      "module": "IwaniecActualFundamentalCubeIntegral",
+      "source": {
+        "bytes": 3173,
+        "sha256": "aaecfb45191b871685eb78baa5e423054e4821df44844c63b517465ab357c0c4"
+      },
+      "sourceGitBlob": "60e0b70808be5c9c24ecb7902bea273a02d962d2",
+      "imports": [
+        "IwaniecActualPeriodizedC1"
+      ]
+    },
+    {
+      "module": "IwaniecActualGaugeAngleEndpoint",
+      "source": {
+        "bytes": 2563,
+        "sha256": "0f31049d5d3d9d835a2a38e4f1ff167feee77d5b237396b1e720473ef1c7b824"
+      },
+      "sourceGitBlob": "28182e384841e56fe83f1d14ef09242c3e1cf124",
+      "imports": [
+        "IwaniecActualCoclosedGauge"
+      ]
+    },
+    {
+      "module": "IwaniecActualGaugeTranslation",
+      "source": {
+        "bytes": 3599,
+        "sha256": "a280e4c66aecf9c68d4263f884401386f568fbec246cf471b4424a622a4deb7d"
+      },
+      "sourceGitBlob": "e1e5e48729f4c2760849896cba20d46a4ee4a75c",
+      "imports": [
+        "IwaniecActualKernelSequence"
+      ]
+    },
+    {
+      "module": "IwaniecActualGenericCARCompactNorm",
+      "source": {
+        "bytes": 5256,
+        "sha256": "73e5c0d5c80fed767fde59f61f089677ab66f871b6bfc630e5f4eb159f6a4dd8"
+      },
+      "sourceGitBlob": "ffb1f2c43cdcd80bf95d21103653faf20db23a74",
+      "imports": [
+        "IwaniecActualFourierLowerWitness"
+      ]
+    },
+    {
+      "module": "IwaniecActualGenericCutoffPowerLimit",
+      "source": {
+        "bytes": 4687,
+        "sha256": "07e014ff13fc4ec3e71630d47825a1c3d6ae454a2f384b28e3bdff5673d44b5e"
+      },
+      "sourceGitBlob": "3a56a824a4990b9fcb953d61a67d61e1e5d29484",
+      "imports": [
+        "IwaniecActualComplexRealificationUpper",
+        "Mathlib.Analysis.SpecialFunctions.JapaneseBracket"
+      ]
+    },
+    {
+      "module": "IwaniecActualGenericDecayNorm",
+      "source": {
+        "bytes": 3465,
+        "sha256": "e38129cc016a690b4ef76cca1103827e1d4b74a22d9968515788a7773ef5b97e"
+      },
+      "sourceGitBlob": "15d934863ba3672ad9f947ff715e516a97db9ce4",
+      "imports": [
+        "IwaniecActualGenericCutoffPowerLimit"
+      ]
+    },
+    {
+      "module": "IwaniecActualGenericHodgePotentialUpper",
+      "source": {
+        "bytes": 6692,
+        "sha256": "01621a9f9cfd48716ce4e816682ec0829db27fb28d29cd56952412c1015483c7"
+      },
+      "sourceGitBlob": "b868ef6c1283fc1df59f8774c6734fdc4194ed89",
+      "imports": [
+        "IwaniecActualGenericDecayNorm"
+      ]
+    },
+    {
+      "module": "IwaniecActualGeometricTorusShift",
+      "source": {
+        "bytes": 2794,
+        "sha256": "3c4f33670a12beb8e40a88fbde3f9adad08c09430045ecb45a96f6c2e1d7754f"
+      },
+      "sourceGitBlob": "9fc3a97b9cac58178c9b9a104429395daa671ff3",
+      "imports": [
+        "IwaniecActualLpMeasureShift",
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic",
+        "Mathlib.MeasureTheory.Constructions.Pi",
+        "Mathlib.MeasureTheory.Group.MeasurableEquiv"
+      ]
+    },
+    {
+      "module": "IwaniecActualHilbertEnvelope",
+      "source": {
+        "bytes": 4835,
+        "sha256": "0b0df313b4b61ab6d78726838d61e4b0a699dc1c9a30e3645a916f96ca1a5d16"
+      },
+      "sourceGitBlob": "f101af7779a733e9a7ed39b061a1a0b0fb049539",
+      "imports": [
+        "Mathlib.Analysis.InnerProductSpace.Basic",
+        "Mathlib.Tactic"
+      ]
+    },
+    {
+      "module": "IwaniecActualHodgeAllExponentOperator",
+      "source": {
+        "bytes": 4790,
+        "sha256": "8097ec4d52f47d85f1c143fe13430bf027659f2fadb380ada8dd4368d4f5b4b7"
+      },
+      "sourceGitBlob": "260fd2389d49437e1d5d16cd0fc3b601ca1d992b",
+      "imports": [
+        "IwaniecActualHodgeDegreeSubspaces"
+      ]
+    },
+    {
+      "module": "IwaniecActualHodgeCanonicalEndpoints",
+      "source": {
+        "bytes": 3583,
+        "sha256": "beeaaae38da00906865e526cf48a6ceabd48c321236ed8899f5c6695a26810c0"
+      },
+      "sourceGitBlob": "a0388f51e24fc9c41dc9fb1a4f4b495867b4ee36",
+      "imports": [
+        "IwaniecActualHodgeRealCoefficientOperators",
+        "IwaniecActualHodgeOriginalMultiplier"
+      ]
+    },
+    {
+      "module": "IwaniecActualHodgeCanonicalFamily",
+      "source": {
+        "bytes": 3192,
+        "sha256": "2146c37d08f412d0fbcd01aa148b6d40fec4e47b9ebce7f65e8b26cc9590aa8c"
+      },
+      "sourceGitBlob": "da0710934088d480ba5562614652431a0cb93e14",
+      "imports": [
+        "IwaniecActualHodgeAllExponentOperator"
+      ]
+    },
+    {
+      "module": "IwaniecActualHodgeCanonicalRestrictedNorms",
+      "source": {
+        "bytes": 5056,
+        "sha256": "e272ff9f8374b49d51182631eefbc51f878f584bd3d4338b9402b07a5c2efa69"
+      },
+      "sourceGitBlob": "95b5fa07ef8cc5ae4749dbdd0eaa32c05b0592c8",
+      "imports": [
+        "IwaniecActualHodgeCanonicalFamily",
+        "IwaniecActualHodgeRestrictionNorms"
+      ]
+    },
+    {
+      "module": "IwaniecActualHodgeConjugationSymbol",
+      "source": {
+        "bytes": 3902,
+        "sha256": "41a7319bc7827675dc850f57108186ae83f1f76bdc076f4e4a49a1dd1bd9f384"
+      },
+      "sourceGitBlob": "17d97a622917f46d25c7f26debcda5a10f2bf78a",
+      "imports": [
+        "IwaniecActualHodgeL2Degree"
+      ]
+    },
+    {
+      "module": "IwaniecActualHodgeDegreeSubspaces",
+      "source": {
+        "bytes": 4346,
+        "sha256": "b4048b49fbe95a108f5158ee793fe7299a8d68450ac8e84fb80cbc033aa5cc06"
+      },
+      "sourceGitBlob": "5157b09e54734d841e68f0494b569c59de17bb37",
+      "imports": [
+        "IwaniecActualHodgeLpRealExtension",
+        "Mathlib.MeasureTheory.Measure.OpenPos"
+      ]
+    },
+    {
+      "module": "IwaniecActualHodgeDualPairing",
+      "source": {
+        "bytes": 3826,
+        "sha256": "ac4755d0445596b4c17399ace2c865698f7376060a30bb31d0a19de68064f7e5"
+      },
+      "sourceGitBlob": "2d4af0d4b4dcfa497c337c61ce089ddbf0aa7145",
+      "imports": [
+        "IwaniecActualLpNormingVector"
+      ]
+    },
+    {
+      "module": "IwaniecActualHodgeFourierWitnessAgreement",
+      "source": {
+        "bytes": 1727,
+        "sha256": "f7ac61b64709e89a6be4815bbac2d373398d2d30f7015ecd608dd4ef041c5eff"
+      },
+      "sourceGitBlob": "3dcbd6fc25b74eed26ab9b6dfdf7949cd702e3e1",
+      "imports": [
+        "IwaniecActualHodgeIntersectionAgreement",
+        "IwaniecActualFourierL1L2Agreement",
+        "IwaniecActualCoordinateFourierInversion"
+      ]
+    },
+    {
+      "module": "IwaniecActualHodgeIntersectionAgreement",
+      "source": {
+        "bytes": 2139,
+        "sha256": "2d4fd83852942571b5d8f13331bf168dfd53e7a1c46c3eaacb7b329347caf19d"
+      },
+      "sourceGitBlob": "3676f4b03bd39662681f845729ee3c918e6021bf",
+      "imports": [
+        "IwaniecActualJointSchwartzLimit",
+        "IwaniecActualHodgeSchwartzAgreement"
+      ]
+    },
+    {
+      "module": "IwaniecActualHodgeL2BelowTwo",
+      "source": {
+        "bytes": 3421,
+        "sha256": "4bf7147c66dbc4b593e57094bc8217543cd5bf5e37ad2ab64a2ad3409cd674aa"
+      },
+      "sourceGitBlob": "3005901446d7e7af0189623fc85bca49a1b10ef8",
+      "imports": [
+        "IwaniecActualHodgeDualPairing",
+        "IwaniecActualLpDualCutoffLimit"
+      ]
+    },
+    {
+      "module": "IwaniecActualHodgeL2Degree",
+      "source": {
+        "bytes": 2341,
+        "sha256": "bedff0e5fd7f4fe03cdc7d36e7d8bffa72789ca074855cecd6f69e6bc817a2d2"
+      },
+      "sourceGitBlob": "fdfb2228eb8b01daf304aacafb91797a81e1ee8e",
+      "imports": [
+        "IwaniecActualL2FourierNaturality"
+      ]
+    },
+    {
+      "module": "IwaniecActualHodgeL2Operator",
+      "source": {
+        "bytes": 4509,
+        "sha256": "4d24b8de538c109238175c97481e6bc046a7b50b46681db477f161f789bb918d"
+      },
+      "sourceGitBlob": "10a1d28687418c2ce2bca66386bc8cd6d95aa727",
+      "imports": [
+        "IwaniecActualL2FrequencyIsometry",
+        "IwaniecActualSchwartzHodgeSymbol",
+        "IwaniecActualComplexDegreeSymbol"
+      ]
+    },
+    {
+      "module": "IwaniecActualHodgeL2Real",
+      "source": {
+        "bytes": 2531,
+        "sha256": "48bb96c0e6f0c9fa158431473e766d9f796953280eb371a8aa3f308ea4d002f7"
+      },
+      "sourceGitBlob": "8d1ca49e7b7152e7d8351551e4f27ffc843bf697",
+      "imports": [
+        "IwaniecActualL2FourierConjugation"
+      ]
+    },
+    {
+      "module": "IwaniecActualHodgeLpBelowTwo",
+      "source": {
+        "bytes": 4054,
+        "sha256": "107768a70dc88746a83a425f633e7b0b7a51b58c6fa9f25b1794f6f6311abe21"
+      },
+      "sourceGitBlob": "ba87fb59b38e20c48f70ce8a9b6346d526af225f",
+      "imports": [
+        "IwaniecActualHodgeSchwartzBelowTwo"
+      ]
+    },
+    {
+      "module": "IwaniecActualHodgeLpDegreeExtension",
+      "source": {
+        "bytes": 4936,
+        "sha256": "3876036bb54665eec21a0f6ff951bfb4601bfdc1eba6262c564d586af18fc534"
+      },
+      "sourceGitBlob": "e0cc43e538056208a87ef0e8b0ff368430518486",
+      "imports": [
+        "IwaniecActualHodgeL2Degree"
+      ]
+    },
+    {
+      "module": "IwaniecActualHodgeLpDualAgreement",
+      "source": {
+        "bytes": 2509,
+        "sha256": "0eb6cb49b316eb7a14082ab76ffbcc18cf1e7736be69bef77da0992c627deaf3"
+      },
+      "sourceGitBlob": "7f7c31457f82565eb1a8b239d99bce0989787be6",
+      "imports": [
+        "IwaniecActualHodgeLpBelowTwo"
+      ]
+    },
+    {
+      "module": "IwaniecActualHodgeLpRealExtension",
+      "source": {
+        "bytes": 3713,
+        "sha256": "8b7528ed039099baedf0411bca8a75a25111cdde6771fab44207a074d7dc28d0"
+      },
+      "sourceGitBlob": "8c9281b479450583212b5e59e58418eded6dd86f",
+      "imports": [
+        "IwaniecActualHodgeL2Real",
+        "IwaniecActualHodgeLpDegreeExtension"
+      ]
+    },
+    {
+      "module": "IwaniecActualHodgeLpSharpAboveTwo",
+      "source": {
+        "bytes": 3667,
+        "sha256": "08b19505ae2d268a62385a77654277208c6d06822e95fa44d5cf81b2da5dd685"
+      },
+      "sourceGitBlob": "7358dbbc74e8c825b3890226bc69e129299156e3",
+      "imports": [
+        "IwaniecActualHodgeFourierWitnessAgreement",
+        "IwaniecActualDenseOperatorExtension"
+      ]
+    },
+    {
+      "module": "IwaniecActualHodgeLpSharpBelowTwo",
+      "source": {
+        "bytes": 5082,
+        "sha256": "9c3cc53ca921842c8c45bc1c41d1aabea7673209a55e1949e78cc42e82cd65db"
+      },
+      "sourceGitBlob": "ecf319c38feca21e2ca3d5c5c4ce84e545c63c0f",
+      "imports": [
+        "IwaniecActualHodgeLpDualAgreement",
+        "IwaniecActualHodgeRealCompactWitness"
+      ]
+    },
+    {
+      "module": "IwaniecActualHodgeLpUpper",
+      "source": {
+        "bytes": 3152,
+        "sha256": "b26ce0bbc1d5ce406f16d36a70257c82a8dcf6adcf3757a40ead3a68b5b2954a"
+      },
+      "sourceGitBlob": "f3296d359a632b2fb75f86a59a5b25926e002ad8",
+      "imports": [
+        "IwaniecActualAnnularLpDensity"
+      ]
+    },
+    {
+      "module": "IwaniecActualHodgeOriginalMultiplier",
+      "source": {
+        "bytes": 2240,
+        "sha256": "5cc1ba906b13a4b4213ecc6d3fe3666f556a888802c081dd374fc69121c025d7"
+      },
+      "sourceGitBlob": "8e2b0e8fb2e8c4152848afe24fce464d11a885f6",
+      "imports": [
+        "IwaniecActualHodgeConjugationSymbol"
+      ]
+    },
+    {
+      "module": "IwaniecActualHodgePaperMain",
+      "source": {
+        "bytes": 3912,
+        "sha256": "bd56d711274178dd61852172915267f750647930e61096caf81b050d76daaf9f"
+      },
+      "sourceGitBlob": "ff6d1de5fcb9103bee563fdd2a180f94371c9faa",
+      "imports": [
+        "IwaniecActualHodgeCanonicalEndpoints"
+      ]
+    },
+    {
+      "module": "IwaniecActualHodgePotentialUpper",
+      "source": {
+        "bytes": 3986,
+        "sha256": "82e5ec3a2684450a6fdd0e2f6716182977341716386fbde71a7a7aa7881fb883"
+      },
+      "sourceGitBlob": "ff124e9be3a7b51cbf3222a9afa22169301e38ce",
+      "imports": [
+        "IwaniecActualLaplacianPotential"
+      ]
+    },
+    {
+      "module": "IwaniecActualHodgeRealCoefficientOperators",
+      "source": {
+        "bytes": 3224,
+        "sha256": "3b1194f3287938da257a062e9c1dbc65ba8fcf68989b0424360e35b59cdf6256"
+      },
+      "sourceGitBlob": "ffb0587f37a16f49cb0d15793d0d26d461cef13a",
+      "imports": [
+        "IwaniecActualHodgeCanonicalRestrictedNorms",
+        "IwaniecActualRealLpDegreeIdentification"
+      ]
+    },
+    {
+      "module": "IwaniecActualHodgeRealCompactWitness",
+      "source": {
+        "bytes": 3140,
+        "sha256": "cbd8e2914a6b6df4973a77eabf7f31ef3e8c564d82ec717e7db294dd2c4889be"
+      },
+      "sourceGitBlob": "25d1177f923557947e095f5cebeeb09b6c86fb95",
+      "imports": [
+        "IwaniecActualRealFourierWitness"
+      ]
+    },
+    {
+      "module": "IwaniecActualHodgeRestrictionDefs",
+      "source": {
+        "bytes": 2319,
+        "sha256": "cfc870e0a41131757cc70683c57d2b5b00551e578cf41a15a4ed49ee5f3e8a8b"
+      },
+      "sourceGitBlob": "a4d969b3d8f5f89365a125e18ef1967fac07784a",
+      "imports": [
+        "IwaniecActualHodgeDegreeSubspaces"
+      ]
+    },
+    {
+      "module": "IwaniecActualHodgeRestrictionNorms",
+      "source": {
+        "bytes": 3489,
+        "sha256": "7775e108a19d9b582cfd128b6cfa02e4f6e3230cf74e4e4356d33206d6ab74f8"
+      },
+      "sourceGitBlob": "89dfb1248cceb80623e137e6ba6b78ec7449516f",
+      "imports": [
+        "IwaniecActualHodgeRestrictionDefs"
+      ]
+    },
+    {
+      "module": "IwaniecActualHodgeSchwartzAgreement",
+      "source": {
+        "bytes": 3260,
+        "sha256": "b0c1a0d4c2678df2ee53e1b3db16d1ece446786ba3d993646aecbab2027ff4c1"
+      },
+      "sourceGitBlob": "167dd736cced7eda0d032609ed6e2d5c4f30d3ca",
+      "imports": [
+        "IwaniecActualHodgeLpUpper",
+        "Mathlib.MeasureTheory.Function.ConvergenceInMeasure"
+      ]
+    },
+    {
+      "module": "IwaniecActualHodgeSchwartzBelowTwo",
+      "source": {
+        "bytes": 2897,
+        "sha256": "f1cbdb00baec9d29ece54fb8a7a2b920d91fd0a29978adec720400eddc88edb9"
+      },
+      "sourceGitBlob": "adea605ffbadbd3b7e8e19a30065a14bb86cde8b",
+      "imports": [
+        "IwaniecActualHodgeL2BelowTwo"
+      ]
+    },
+    {
+      "module": "IwaniecActualJointContinuousApprox",
+      "source": {
+        "bytes": 3262,
+        "sha256": "e06d18c4e04817d381f720c34081409f1fbd378085e81f94c3e25998e5fe8f88"
+      },
+      "sourceGitBlob": "cce02211a3520e27f7f3d1086684d460da64d308",
+      "imports": [
+        "IwaniecActualBoundedL1Interpolation"
+      ]
+    },
+    {
+      "module": "IwaniecActualJointSchwartzApprox",
+      "source": {
+        "bytes": 4154,
+        "sha256": "367931d9612b4ac61be6a9f8a07386ca696bc227242b1a38abe86ead78591c69"
+      },
+      "sourceGitBlob": "50eaf844acb6b64cf71962816f8a31f570a62e12",
+      "imports": [
+        "IwaniecActualCompactJointSmooth"
+      ]
+    },
+    {
+      "module": "IwaniecActualJointSchwartzLimit",
+      "source": {
+        "bytes": 1832,
+        "sha256": "f41734395319cbd0de8b119b354e8d0bef7bdf6b9dfdfd2ea890bd95a2791c3f"
+      },
+      "sourceGitBlob": "7351f487bd86429093c05fc9a092cdc953c0e246",
+      "imports": [
+        "IwaniecActualJointSchwartzApprox"
+      ]
+    },
+    {
+      "module": "IwaniecActualKernelSequence",
+      "source": {
+        "bytes": 5320,
+        "sha256": "be6f087e8a8efdacc5b7fb12a6a524e91b149ce1105e7379afe521683ceba467"
+      },
+      "sourceGitBlob": "d6a7118df45ddabd6c695430800eb4aaddac5e9e",
+      "imports": [
+        "IwaniecActualProductKernel",
+        "IwaniecActualPrimitiveShiftBound",
+        "Mathlib.MeasureTheory.Measure.Haar.Unique"
+      ]
+    },
+    {
+      "module": "IwaniecActualL2FourierConjugation",
+      "source": {
+        "bytes": 4209,
+        "sha256": "a7d1a49b9dc5b7ca70f0cddf42fd8853131bd6fc88da62b7e9a747043999da24"
+      },
+      "sourceGitBlob": "622bb27998a2c54bda70fd76c5535c0e2f4a61e8",
+      "imports": [
+        "IwaniecActualHodgeConjugationSymbol"
+      ]
+    },
+    {
+      "module": "IwaniecActualL2FourierEquiv",
+      "source": {
+        "bytes": 3631,
+        "sha256": "8c2ecaea7b17ca353c450faa6be26462c0b00db569b9e73544e00f6ab7f7c3ef"
+      },
+      "sourceGitBlob": "9ec372999ccb50d8c1bb1c633b5c4fc6453b1bcc",
+      "imports": [
+        "IwaniecActualSchwartzFourierIsometry",
+        "IwaniecActualSmoothLpApprox"
+      ]
+    },
+    {
+      "module": "IwaniecActualL2FourierNaturality",
+      "source": {
+        "bytes": 3367,
+        "sha256": "f5dcf4a3de29f6daa810e895e03e16fa9d83d92af1403070d07d7a78d135f0cd"
+      },
+      "sourceGitBlob": "7c26af0a2f67cc4026d8c17b156819299eef086c",
+      "imports": [
+        "IwaniecActualDegreeProjection",
+        "IwaniecActualSchwartzLinearImage"
+      ]
+    },
+    {
+      "module": "IwaniecActualL2FrequencyIsometry",
+      "source": {
+        "bytes": 3186,
+        "sha256": "1da93a4d84177e58129044f758789ad82cefed73d0cbea9c221c50c632b6dc50"
+      },
+      "sourceGitBlob": "b76107c1057ac9b8965e5141790c76ec6a6d5e3c",
+      "imports": [
+        "Mathlib.MeasureTheory.Function.L2Space",
+        "Mathlib.MeasureTheory.Function.StronglyMeasurable.Lemmas",
+        "Mathlib.Tactic"
+      ]
+    },
+    {
+      "module": "IwaniecActualLaplacianPotential",
+      "source": {
+        "bytes": 5568,
+        "sha256": "92555ae25c2b121106e23f821639394fcd29ef1f20328b85ac52a86d845af2e9"
+      },
+      "sourceGitBlob": "3a84ac9317d4bca885fe26740a8fc56416149361",
+      "imports": [
+        "IwaniecActualEuclideanDecayNorm"
+      ]
+    },
+    {
+      "module": "IwaniecActualLiteralComplexSymbolUpper",
+      "source": {
+        "bytes": 6413,
+        "sha256": "1ec808b1b7b07d44c3ffc518cc0a88b9ca285be536c95dd97c7683d5d78d4daf"
+      },
+      "sourceGitBlob": "615221948d5c324ef5678867580af42eb8322005",
+      "imports": [
+        "IwaniecActualGenericHodgePotentialUpper"
+      ]
+    },
+    {
+      "module": "IwaniecActualLowerC1",
+      "source": {
+        "bytes": 6230,
+        "sha256": "25b7b00ee906a24c42a66fcca34b378c39acdb895de4eb6e6ff2eac0b820874e"
+      },
+      "sourceGitBlob": "3e90ccc40d4631b9b3ff8e8eedfe5c4aa0a991f3",
+      "imports": [
+        "IwaniecActualLowerLimit"
+      ]
+    },
+    {
+      "module": "IwaniecActualLowerCollars",
+      "source": {
+        "bytes": 6450,
+        "sha256": "a6e15533f707aed3712c0aae0d724c55cc3160e63fea3c91e2fe7b5fce447919"
+      },
+      "sourceGitBlob": "17a7986c5364bf9aa8ae1f73005dac8a3e253c7e",
+      "imports": [
+        "IwaniecActualLowerIntegrals"
+      ]
+    },
+    {
+      "module": "IwaniecActualLowerEnergy",
+      "source": {
+        "bytes": 4811,
+        "sha256": "16d853c0f49c028646930cbdbfb04e7aebd7b2a57fdc26221e686f604a452d61"
+      },
+      "sourceGitBlob": "37ecd1e5df36e4326d976e6aa0141ff033cfc2b5",
+      "imports": [
+        "IwaniecActualLowerSplit"
+      ]
+    },
+    {
+      "module": "IwaniecActualLowerIntegrals",
+      "source": {
+        "bytes": 5717,
+        "sha256": "c9bcdcd966f60a9acdb5b3e31eb8fa79d5004956825f36b3969a2a968a2d238f"
+      },
+      "sourceGitBlob": "290f740da8796627c623ee1732f3127c3737d2e2",
+      "imports": [
+        "IwaniecActualLowerRadial"
+      ]
+    },
+    {
+      "module": "IwaniecActualLowerLimit",
+      "source": {
+        "bytes": 4857,
+        "sha256": "dab569251346c9becb885e7da0d1c00ce86537dd52e4e2a1e35a6b4a0885ce2a"
+      },
+      "sourceGitBlob": "dca90bbd3c7d43bb342fbbbdfb426e4fd6532a57",
+      "imports": [
+        "IwaniecActualLowerEnergy"
+      ]
+    },
+    {
+      "module": "IwaniecActualLowerRadial",
+      "source": {
+        "bytes": 7387,
+        "sha256": "a0916cba03772159aa9458a100bd9accbcd05f7f4356324155205b89f42237b1"
+      },
+      "sourceGitBlob": "1bf7cebd280f3a8153da42f4d6e71327bd6523d3",
+      "imports": [
+        "IwaniecActualPlanarGradients"
+      ]
+    },
+    {
+      "module": "IwaniecActualLowerSplit",
+      "source": {
+        "bytes": 4116,
+        "sha256": "2b8a7b2e3071fc758bcab48f85a6062629509245ab888c856c49618193d24807"
+      },
+      "sourceGitBlob": "8cb8347dc4ffe022de0158f455bb31266b1270b3",
+      "imports": [
+        "IwaniecActualLowerCollars"
+      ]
+    },
+    {
+      "module": "IwaniecActualLpDualCutoffLimit",
+      "source": {
+        "bytes": 4150,
+        "sha256": "78b38e07e29826518ea8316adab23745f1891939e31632d4e012ed503323652c"
+      },
+      "sourceGitBlob": "9ae8ba1fedee170f760f345e7409cd40d3b15e38",
+      "imports": [
+        "IwaniecActualLpDualTestCutoff"
+      ]
+    },
+    {
+      "module": "IwaniecActualLpDualTestCutoff",
+      "source": {
+        "bytes": 4369,
+        "sha256": "17053648db5cda327d434be8aa8710cd10e54632a4c97cab8b08a1b1e7754c15"
+      },
+      "sourceGitBlob": "fcb734d5f2a20eec646a2d710825197725d1a2f4",
+      "imports": [
+        "IwaniecActualLpNormingVector"
+      ]
+    },
+    {
+      "module": "IwaniecActualLpFourierWitness",
+      "source": {
+        "bytes": 5602,
+        "sha256": "6f971a8520831878298f41fbba633361016bfdd3076d20a2012a5d5b3ca94b60"
+      },
+      "sourceGitBlob": "043d86c13ae25a5e2ce8c34aaf810accf1d9b5f7",
+      "imports": [
+        "IwaniecActualLiteralComplexSymbolUpper"
+      ]
+    },
+    {
+      "module": "IwaniecActualLpMeasureShift",
+      "source": {
+        "bytes": 3013,
+        "sha256": "e132f120d4b7fbc70735cb4af35ca765cb78c48a5fa374adaf8dad48173e2294"
+      },
+      "sourceGitBlob": "41bd8b1e4d1912969fda85e4fd709ed295daabb0",
+      "imports": [
+        "IwaniecActualProjectedCapVariation",
+        "Mathlib.MeasureTheory.Measure.QuasiMeasurePreserving"
+      ]
+    },
+    {
+      "module": "IwaniecActualLpNormingVector",
+      "source": {
+        "bytes": 2160,
+        "sha256": "f9b33d2a947c868f4a3a7f3d55a937d2cb929468a763170087cc113b6cd78e79"
+      },
+      "sourceGitBlob": "f8e6397410d658e38fe4f6142b7d9972ac2ee900",
+      "imports": [
+        "IwaniecActualHodgeLpSharpAboveTwo"
+      ]
+    },
+    {
+      "module": "IwaniecActualLpSharpOperator",
+      "source": {
+        "bytes": 6630,
+        "sha256": "e3e4feeb3abba92d2316c2d27341fb4c66a7ade6025fb5a20bdc50aeaed12f86"
+      },
+      "sourceGitBlob": "5e86b8ebedefa7961c7db4d3df7794a05e420de7",
+      "imports": [
+        "IwaniecActualDenseOperatorExtension"
+      ]
+    },
+    {
+      "module": "IwaniecActualMellinIdentity",
+      "source": {
+        "bytes": 4429,
+        "sha256": "2f530c318d4c4a19dd53adaee150e15bd7f4177e12cd7edb8e697cf166a8592a"
+      },
+      "sourceGitBlob": "568a6c1c7e6e2def31a99725aad8bd47cf57b355",
+      "imports": [
+        "IwaniecActualHilbertEnvelope",
+        "Mathlib.Analysis.SpecialFunctions.Integrals.Basic"
+      ]
+    },
+    {
+      "module": "IwaniecActualMollifiedC1",
+      "source": {
+        "bytes": 6603,
+        "sha256": "0331035705b097fed77df130e30caeee0510a20a4df3cad9a1a102c869365c33"
+      },
+      "sourceGitBlob": "2d6e1af32162a807041afd633b9ecc3d0f2fe75c",
+      "imports": [
+        "IwaniecActualMollifierCutoffJet",
+        "Mathlib.Analysis.Calculus.ParametricIntegral"
+      ]
+    },
+    {
+      "module": "IwaniecActualMollifierAverageRep",
+      "source": {
+        "bytes": 9446,
+        "sha256": "f83534b2831d1e63aeac0b482c3fd1d328e0b92513150817b81c5dce148f6411"
+      },
+      "sourceGitBlob": "4ab2b5d9877d60ee4865bc3bd2056275981136e0",
+      "imports": [
+        "IwaniecActualMollifiedC1",
+        "Mathlib.MeasureTheory.Group.Prod",
+        "Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap"
+      ]
+    },
+    {
+      "module": "IwaniecActualMollifierCutoffJet",
+      "source": {
+        "bytes": 6499,
+        "sha256": "803f2cf24789fae897c099c1c16a1c1de46e9e2ebbdaa256b2a20201856a2db5"
+      },
+      "sourceGitBlob": "98ba72dc66f267b13dfada9ef72c5bb5469cf0c8",
+      "imports": [
+        "IwaniecActualContactAngleEndpoint"
+      ]
+    },
+    {
+      "module": "IwaniecActualPeriodicAngle",
+      "source": {
+        "bytes": 4943,
+        "sha256": "d760b88922140fb2047b80eb06bfe6bee762987a4ff7e0835631335056ab2484"
+      },
+      "sourceGitBlob": "41b2d639c19b15ec77063185016be94241a781a1",
+      "imports": [
+        "IwaniecActualPeriodicContactAE"
+      ]
+    },
+    {
+      "module": "IwaniecActualPeriodicApproximateIdentity",
+      "source": {
+        "bytes": 2910,
+        "sha256": "8891d783084e975822f5888f78f42f6a9594d0e5b0d393f69ced2ebeb8c1c0bf"
+      },
+      "sourceGitBlob": "8d3f74c64b86515887f1c5678b0b8de3cf94a997",
+      "imports": [
+        "IwaniecActualPeriodicPerturbationEstimate"
+      ]
+    },
+    {
+      "module": "IwaniecActualPeriodicAverage",
+      "source": {
+        "bytes": 5294,
+        "sha256": "96bfc749f548f4cc6bdb4cdac4cb2f3ec33117a7933a15cd974ff00ad8173218"
+      },
+      "sourceGitBlob": "8726ac171c95d6ddbca4ac1854000501a69bf7f7",
+      "imports": [
+        "IwaniecActualPeriodicConstraintShift",
+        "Mathlib.MeasureTheory.Function.LpSpace.ContinuousCompMeasurePreserving",
+        "Mathlib.Analysis.Convex.Integral"
+      ]
+    },
+    {
+      "module": "IwaniecActualPeriodicConstraintShift",
+      "source": {
+        "bytes": 5464,
+        "sha256": "b76f152a4da5602d4c5085d7e70713470ffd9542fd3ca0428a672ff10478f29a"
+      },
+      "sourceGitBlob": "f1e8880f7c27460e5b1baa5f434fdfa312fa9882",
+      "imports": [
+        "IwaniecActualPeriodicTestFields"
+      ]
+    },
+    {
+      "module": "IwaniecActualPeriodicContactAE",
+      "source": {
+        "bytes": 4329,
+        "sha256": "3b42856a93ed2f3718324785d28e731afdb1db8ec47a2ffd4b88b35c3a627271"
+      },
+      "sourceGitBlob": "ffbc4efccdef4ee05eb81df3f071d50c087dd9e6",
+      "imports": [
+        "IwaniecActualFourierContactUniqueness"
+      ]
+    },
+    {
+      "module": "IwaniecActualPeriodicContactLimit",
+      "source": {
+        "bytes": 6778,
+        "sha256": "8653b11ebc29014ca75bc0b0f9ac5d833a7a7e4f0da9645adaa75b2cfa3e446d"
+      },
+      "sourceGitBlob": "865336314075e1b11956aa9ded2a662e0e43e874",
+      "imports": [
+        "IwaniecActualPeriodicApproximateIdentity",
+        "Mathlib.MeasureTheory.Integral.DominatedConvergence",
+        "Mathlib.MeasureTheory.Function.StronglyMeasurable.Inner"
+      ]
+    },
+    {
+      "module": "IwaniecActualPeriodicHodgeLimit",
+      "source": {
+        "bytes": 7742,
+        "sha256": "d574f6aa984658b188da5bf1989ef85df52ad859703dfdf3f22f5f2aa581207e"
+      },
+      "sourceGitBlob": "e665bdc2d283b0a7aff96d7adc17d07fd3302a90",
+      "imports": [
+        "IwaniecActualCenteredPeriodicHodge"
+      ]
+    },
+    {
+      "module": "IwaniecActualPeriodicIBP",
+      "source": {
+        "bytes": 6464,
+        "sha256": "7189b5e0d8c99a9e8a3402a15e9ab5dca515eee5737b19ad70811689be11660e"
+      },
+      "sourceGitBlob": "baa3ae721b92d3989b46ae01fc33fa64a6544733",
+      "imports": [
+        "IwaniecActualSlackPeriodicTest",
+        "Mathlib.Analysis.Calculus.Deriv.Shift"
+      ]
+    },
+    {
+      "module": "IwaniecActualPeriodicPerturbationEstimate",
+      "source": {
+        "bytes": 4934,
+        "sha256": "042d39865e8ebab55d424d5f17404b46d94cda221b5eaa74984fe770cec839cd"
+      },
+      "sourceGitBlob": "e706192549f96d3e34067d1456fa7dd6b041337f",
+      "imports": [
+        "IwaniecActualPeriodicSlackVariation",
+        "IwaniecActualEvenAverageDeficit"
+      ]
+    },
+    {
+      "module": "IwaniecActualPeriodicSharpNorm",
+      "source": {
+        "bytes": 5069,
+        "sha256": "57ebf5e75a2c415825f6ca1022733a192809af9797d7a898cb19043c2ce9b52a"
+      },
+      "sourceGitBlob": "1d2a3dfc97df04620791dee91432a7d77410b700",
+      "imports": [
+        "IwaniecActualConstrainedFields",
+        "IwaniecActualBoundedPeriodicSharpUpper"
+      ]
+    },
+    {
+      "module": "IwaniecActualPeriodicSharpUpper",
+      "source": {
+        "bytes": 4341,
+        "sha256": "caf5a0c71437bf148cb16feb92231a485e72729b52b84a47439129546eb8ec49"
+      },
+      "sourceGitBlob": "129b539568a3ae4923f4bdfc95e24235976f53a6",
+      "imports": [
+        "IwaniecActualTorusMellinBound"
+      ]
+    },
+    {
+      "module": "IwaniecActualPeriodicSlackVariation",
+      "source": {
+        "bytes": 5894,
+        "sha256": "289a9208fad3de425ec7fac286d4a9a4b1668c2b0a9198b38c9dbcfe822e2914"
+      },
+      "sourceGitBlob": "a122d6d5a5a03512b0ade9099671289b123f9dae",
+      "imports": [
+        "IwaniecActualPeriodicIBP",
+        "Mathlib.Analysis.InnerProductSpace.Adjoint"
+      ]
+    },
+    {
+      "module": "IwaniecActualPeriodicTestFields",
+      "source": {
+        "bytes": 5341,
+        "sha256": "ef502fbf3310ba49b504823e52f8522bcea8d86d78dabdab182f7df4ca637809"
+      },
+      "sourceGitBlob": "18598551e3a19103b0d4e765dc504647aba3882d",
+      "imports": [
+        "IwaniecActualGeometricTorusShift"
+      ]
+    },
+    {
+      "module": "IwaniecActualPeriodizedC1",
+      "source": {
+        "bytes": 5622,
+        "sha256": "183e8b165222e1aa4294985768bede8254bcb0fed0d379684e55cd42ffb905b4"
+      },
+      "sourceGitBlob": "cba38f9776627d9abbfd7a23da7ace874be3be26",
+      "imports": [
+        "IwaniecActualEuclideanPeriodization"
+      ]
+    },
+    {
+      "module": "IwaniecActualPlanarAnnulus",
+      "source": {
+        "bytes": 3730,
+        "sha256": "83974ab5e3557910337dad3d2dbfe0c88303ad973633e38342b0451aa4bed09d"
+      },
+      "sourceGitBlob": "8d27dbb4b59e87e5bddf5eaab85f566caa365824",
+      "imports": [
+        "IwaniecActualHodgePotentialUpper",
+        "Mathlib.Analysis.SpecialFunctions.PolarCoord",
+        "Mathlib.Analysis.SpecialFunctions.Integrals.Basic"
+      ]
+    },
+    {
+      "module": "IwaniecActualPlanarExteriorEnergy",
+      "source": {
+        "bytes": 6337,
+        "sha256": "c6ff2cc6c7791ff8b1fdc749c7b055bd47646e359e0a71238ce40b557a20b82b"
+      },
+      "sourceGitBlob": "f3c49367d19e1067052a7f27cb58e8e6dc443e3d",
+      "imports": [
+        "IwaniecActualPlanarExteriorPrimitive"
+      ]
+    },
+    {
+      "module": "IwaniecActualPlanarExteriorPrimitive",
+      "source": {
+        "bytes": 6678,
+        "sha256": "6fe3f7c858fc980ba219a8cde557f5d122e0ddf7e91599a0b63241566e7509b5"
+      },
+      "sourceGitBlob": "21a861c482ab5022d56e894d1f93a3a281da6d9d",
+      "imports": [
+        "IwaniecActualLowerC1"
+      ]
+    },
+    {
+      "module": "IwaniecActualPlanarExteriorWitness",
+      "source": {
+        "bytes": 2857,
+        "sha256": "cad81acd8f3df56c11e168cb9d4f714e087f474c11af87840ca1f1c5a365c1bf"
+      },
+      "sourceGitBlob": "a1ae9bf68326bcd6a3cc10559f9dc2170064c67c",
+      "imports": [
+        "IwaniecActualPlanarExteriorEnergy"
+      ]
+    },
+    {
+      "module": "IwaniecActualPlanarGradients",
+      "source": {
+        "bytes": 5296,
+        "sha256": "c1f2bb7f5b861569847872cbac77640cc13674d88d43b874b0e964608f2cdee1"
+      },
+      "sourceGitBlob": "5242e197afa0f8fd6cd8481e45f4354941e561e3",
+      "imports": [
+        "IwaniecActualPlanarAnnulus"
+      ]
+    },
+    {
+      "module": "IwaniecActualPrimitiveExterior",
+      "source": {
+        "bytes": 6507,
+        "sha256": "eb9d4441e9618ccca72b171cb76ad69a631654087d5832dbbe19cf4f944a3b62"
+      },
+      "sourceGitBlob": "f30083fd2c883111180bbc870a413bd4f8503ead",
+      "imports": [
+        "IwaniecActualConcreteContact",
+        "IwaniecActualCenteredDivCurl"
+      ]
+    },
+    {
+      "module": "IwaniecActualPrimitiveShiftBound",
+      "source": {
+        "bytes": 6557,
+        "sha256": "702a950501adf79c5867123c37a095892847f93af4ab78805c29694cd28e7c4c"
+      },
+      "sourceGitBlob": "ba1d03a99f32020353109dbff13ab3a77177e278",
+      "imports": [
+        "IwaniecActualMollifierAverageRep"
+      ]
+    },
+    {
+      "module": "IwaniecActualProductKernel",
+      "source": {
+        "bytes": 5882,
+        "sha256": "6240f3af590c8123d3a79487901072233a6a5fde7b1ccdfee9f41e7871333806"
+      },
+      "sourceGitBlob": "9b38cf7f28db4f9b5b0917665f8f73afc8d3f08c",
+      "imports": [
+        "IwaniecActualCircleKernelMass",
+        "Mathlib.MeasureTheory.Integral.Pi"
+      ]
+    },
+    {
+      "module": "IwaniecActualProjectedCapVariation",
+      "source": {
+        "bytes": 4464,
+        "sha256": "8d6e072042376f784e0dad528743967b0a95ec388da009fe41ae94e52146b1c3"
+      },
+      "sourceGitBlob": "efd8ae8d1f905a0f6003c182946d26c0f984d092",
+      "imports": [
+        "IwaniecActualClosedPhysicalConstraint"
+      ]
+    },
+    {
+      "module": "IwaniecActualRealFourierIntegral",
+      "source": {
+        "bytes": 7049,
+        "sha256": "a1d67ff770b029eb34a3ebfaccacb948eb48bf69ceb155de936bebcfb38b53a1"
+      },
+      "sourceGitBlob": "dce89b1ae65ddc1b89a85b9acb17e4053c77e5a6",
+      "imports": [
+        "IwaniecActualCoordinateFourierInversion"
+      ]
+    },
+    {
+      "module": "IwaniecActualRealFourierWitness",
+      "source": {
+        "bytes": 3972,
+        "sha256": "e29f796658b9b4773cc1258b5b99457758067fb616e762b16e1b09a4abdebbb8"
+      },
+      "sourceGitBlob": "90b7eef244139a9287d63dcd775ac2d7a913b437",
+      "imports": [
+        "IwaniecActualHodgeLpSharpAboveTwo"
+      ]
+    },
+    {
+      "module": "IwaniecActualRealLpDegreeIdentification",
+      "source": {
+        "bytes": 2915,
+        "sha256": "01fafbc31bc7db52bb2bc2f6e05299829c861615539365a3dadef11175177791"
+      },
+      "sourceGitBlob": "86db5b9df5f4bab74a3df96ef6b83fe3496ef19f",
+      "imports": [
+        "IwaniecActualRealLpIdentification"
+      ]
+    },
+    {
+      "module": "IwaniecActualRealLpIdentification",
+      "source": {
+        "bytes": 5605,
+        "sha256": "18bf96310ed5641199ffcf4866b4414fd2aa9faa1a6644c8f77ac7367d9b2ee4"
+      },
+      "sourceGitBlob": "1322041c6e385aa579bc2dc72a9c33664c9a1103",
+      "imports": [
+        "IwaniecActualHodgeDegreeSubspaces"
+      ]
+    },
+    {
+      "module": "IwaniecActualScaleEuclideanPrimitive",
+      "source": {
+        "bytes": 3940,
+        "sha256": "a07156b319b6644cb027d76edefc0aa42534acd2ff9fe28d23bc2b0253341265"
+      },
+      "sourceGitBlob": "72b8703dbea147b4e2fd8a3f619338eb84320938",
+      "imports": [
+        "IwaniecActualFundamentalCubeIntegral",
+        "Mathlib.MeasureTheory.Measure.Haar.NormedSpace"
+      ]
+    },
+    {
+      "module": "IwaniecActualSchwartzCoordinateDecay",
+      "source": {
+        "bytes": 1662,
+        "sha256": "3dd69ae51882724e54a4b371ad1380f27277d55282fe6b6398724c66440f4689"
+      },
+      "sourceGitBlob": "624a6b6bb8216ce926da9bae33532779f9849262",
+      "imports": [
+        "IwaniecActualSchwartzExterior"
+      ]
+    },
+    {
+      "module": "IwaniecActualSchwartzCoordinatePotential",
+      "source": {
+        "bytes": 3556,
+        "sha256": "de7a9a3753e7e1fd377508b8eb12a7ae74005fc8c3e7d3398d0b00973e46df02"
+      },
+      "sourceGitBlob": "0c7e95d00447b8f68df24b8b7dcb3450cb83136a",
+      "imports": [
+        "IwaniecActualSchwartzMixedPartial",
+        "IwaniecActualSchwartzLaplacian",
+        "IwaniecActualLaplacianPotential"
+      ]
+    },
+    {
+      "module": "IwaniecActualSchwartzExterior",
+      "source": {
+        "bytes": 2335,
+        "sha256": "85b9a083aad686347f7dd2a0680d51e8f65b3471f57aa24d61eecfc6c024866a"
+      },
+      "sourceGitBlob": "eb42689c29f7a38a2c296ca2f206017052732449",
+      "imports": [
+        "IwaniecActualSchwartzLinearImage",
+        "IwaniecActualGenericHodgePotentialUpper"
+      ]
+    },
+    {
+      "module": "IwaniecActualSchwartzFourierDerivative",
+      "source": {
+        "bytes": 1735,
+        "sha256": "9ee11562e7b6b9b9c037715d4fb7aba331fae375c8cedf856fe899f37d47c8cd"
+      },
+      "sourceGitBlob": "b9c5e8b95887dc010f50a392d1cb8edccaa46cb1",
+      "imports": [
+        "IwaniecActualSchwartzFourierIsometry"
+      ]
+    },
+    {
+      "module": "IwaniecActualSchwartzFourierIsometry",
+      "source": {
+        "bytes": 2032,
+        "sha256": "70988a4ed76a3b077c60f31b6e050e53d75623f9c032b90c2d33386ab4009e57"
+      },
+      "sourceGitBlob": "597a2fbb68ae417f18a89a61f46663ba1e6bdafd",
+      "imports": [
+        "IwaniecActualFourierNormSquare",
+        "Mathlib.Analysis.Distribution.FourierSchwartz"
+      ]
+    },
+    {
+      "module": "IwaniecActualSchwartzHodgePrimitives",
+      "source": {
+        "bytes": 3680,
+        "sha256": "1426f4be0736b567a8d5172f6b07b8a947ed5e446317ad6dd9f41591f102ec39"
+      },
+      "sourceGitBlob": "82076675171737097f9922bc29156fb436ff5f37",
+      "imports": [
+        "IwaniecActualSchwartzCoordinateDecay",
+        "IwaniecActualLpSharpOperator"
+      ]
+    },
+    {
+      "module": "IwaniecActualSchwartzHodgeSymbol",
+      "source": {
+        "bytes": 3854,
+        "sha256": "c26bc4e5b0f94a31a9e143dc8b7c408a63c042aab6869725648f9c18b6955b33"
+      },
+      "sourceGitBlob": "488d40c003a6c16bc8c5b282baa0e8dd310a2e2b",
+      "imports": [
+        "IwaniecActualSchwartzHodgeUpper"
+      ]
+    },
+    {
+      "module": "IwaniecActualSchwartzHodgeUpper",
+      "source": {
+        "bytes": 3892,
+        "sha256": "60b61733869aef40240a057eb7ec8aaaad1f14195caff7d681092d686f8401b1"
+      },
+      "sourceGitBlob": "ebeb172ddc86d754b4461c962ac34c7574bba125",
+      "imports": [
+        "IwaniecActualSchwartzHodgePrimitives"
+      ]
+    },
+    {
+      "module": "IwaniecActualSchwartzLaplacian",
+      "source": {
+        "bytes": 2828,
+        "sha256": "90101aa8cf6c1f6c19a05d919b5eeee59769550c4e6528169239a45dcf5c1372"
+      },
+      "sourceGitBlob": "e2dd761af4d99efe2dd62934019d3c24e133c100",
+      "imports": [
+        "IwaniecActualAnnularPoisson",
+        "Mathlib.Analysis.InnerProductSpace.PiL2"
+      ]
+    },
+    {
+      "module": "IwaniecActualSchwartzLinearImage",
+      "source": {
+        "bytes": 1580,
+        "sha256": "a3e0aacfdf9665ded5851cf6c2fa30d23b8f18e71dff8eb0777d4ba35d77eb7e"
+      },
+      "sourceGitBlob": "96f8b22e254843bf71d69ac56b17aa9d3591935c",
+      "imports": [
+        "IwaniecActualSchwartzCoordinatePotential"
+      ]
+    },
+    {
+      "module": "IwaniecActualSchwartzMixedPartial",
+      "source": {
+        "bytes": 988,
+        "sha256": "f2b5b2b63b10abed80a56aa8948ea260ec8e1ebb5010c16f63470806124c3858"
+      },
+      "sourceGitBlob": "d7b92d4136f4fa0e79da2677b471fc0d3858a42e",
+      "imports": [
+        "IwaniecActualSchwartzFourierDerivative"
+      ]
+    },
+    {
+      "module": "IwaniecActualSlackPeriodicTest",
+      "source": {
+        "bytes": 5091,
+        "sha256": "e02c0c753107c54b44f600df86d509307afafb745f45075788b9e1dfcf462c0a"
+      },
+      "sourceGitBlob": "d79e4aedd9dafb9cc8adcf80e4ee08a8cd266a50",
+      "imports": [
+        "IwaniecActualPeriodicAverage",
+        "Mathlib.Analysis.SpecialFunctions.SmoothTransition",
+        "Mathlib.Analysis.InnerProductSpace.Calculus",
+        "Mathlib.Analysis.Calculus.LocalExtr.Basic"
+      ]
+    },
+    {
+      "module": "IwaniecActualSmoothLpApprox",
+      "source": {
+        "bytes": 3388,
+        "sha256": "ff45d371d43505f7e1367028cbc297dfbb8503b6f941d1d2e25fae6c9881e7de"
+      },
+      "sourceGitBlob": "71ddcc34f6e324252b48f1297e8a65cd6effe21d",
+      "imports": [
+        "IwaniecActualCompactSmoothApprox"
+      ]
+    },
+    {
+      "module": "IwaniecActualSpectralDerivativeLimit",
+      "source": {
+        "bytes": 3863,
+        "sha256": "76c70219d1563650b2ec16d819fea52a78d1510cb933e8da4f011a5424bdad0b"
+      },
+      "sourceGitBlob": "6cc3ea7cb3ddb968d1dd5a2261c5eb3bb916e254",
+      "imports": [
+        "IwaniecActualGaugeAngleEndpoint",
+        "Mathlib.Analysis.Normed.Group.Tannery",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds"
+      ]
+    },
+    {
+      "module": "IwaniecActualStrongAngleEndpoint",
+      "source": {
+        "bytes": 8080,
+        "sha256": "c54f818fd221edf210ea082a7ea614f1a7533c3819bc84ea6b04d3edb9169773"
+      },
+      "sourceGitBlob": "1ce2cea9d138a49b069dece0ae7059cc50490920",
+      "imports": [
+        "IwaniecActualVectorDerivative"
+      ]
+    },
+    {
+      "module": "IwaniecActualTorusMellinBound",
+      "source": {
+        "bytes": 8605,
+        "sha256": "aef5c235f254eb0d6e2e57558f66226d7164f25435278c1e6bec1eee9eaa2872"
+      },
+      "sourceGitBlob": "f4d1a5bfae7784b369395d15a6d815bc183a396a",
+      "imports": [
+        "IwaniecActualEnvelopeIntegral",
+        "IwaniecActualMellinIdentity",
+        "IwaniecActualBurkholderMajorization",
+        "Mathlib.MeasureTheory.Integral.Prod"
+      ]
+    },
+    {
+      "module": "IwaniecActualTransverseCoordinates",
+      "source": {
+        "bytes": 4702,
+        "sha256": "b62b4c742103ab3597e1ef1b9d4a95f96cc82f3e170589cf54641060cfccefaa"
+      },
+      "sourceGitBlob": "e9945fd0fcae215f6135e354289eb7b0c889b044",
+      "imports": [
+        "IwaniecActualTransverseWedge"
+      ]
+    },
+    {
+      "module": "IwaniecActualTransverseDegree",
+      "source": {
+        "bytes": 5250,
+        "sha256": "7b229b927e38a5bd3db92f6d403f07386f05ef8216f23260c4a6dcdc93e7050e"
+      },
+      "sourceGitBlob": "12e6182c34f01e58105c3fa2e2a1edae53331fbd",
+      "imports": [
+        "IwaniecActualTransverseEnergyLimit"
+      ]
+    },
+    {
+      "module": "IwaniecActualTransverseEnergyLimit",
+      "source": {
+        "bytes": 5644,
+        "sha256": "e8e2b103d355838ad9d94674d32ceec218896900fa088e09ef4150466408c4e2"
+      },
+      "sourceGitBlob": "4d1458645b200df9a13d416ae42f79890b94fe63",
+      "imports": [
+        "IwaniecActualTransverseIntegration"
+      ]
+    },
+    {
+      "module": "IwaniecActualTransverseFields",
+      "source": {
+        "bytes": 6234,
+        "sha256": "930f6538fdd64445b52e2c04541935969090e3d76ff809ac82193b7e9b72b78e"
+      },
+      "sourceGitBlob": "c87a9d18b14fd6f51117ccc9f17af4cbdbfbcad7",
+      "imports": [
+        "IwaniecActualTransverseScalar"
+      ]
+    },
+    {
+      "module": "IwaniecActualTransverseIntegration",
+      "source": {
+        "bytes": 6893,
+        "sha256": "dc3a0f7faa39292e20e4193d7bcf7f05f20867dd5b8b22b98929a1c239f03e03"
+      },
+      "sourceGitBlob": "d6597281f4905909ed0ff89cd1cdf4f074dd555d",
+      "imports": [
+        "IwaniecActualTransverseNormalized"
+      ]
+    },
+    {
+      "module": "IwaniecActualTransverseNormalized",
+      "source": {
+        "bytes": 7380,
+        "sha256": "fa27dae7fc6eb078c38c7ba9620db99018ec27bc5df84196825945e2d030c49a"
+      },
+      "sourceGitBlob": "9b414e0f7c4e5165e07b02b22423fb6bb2601086",
+      "imports": [
+        "IwaniecActualTransversePowerLimit"
+      ]
+    },
+    {
+      "module": "IwaniecActualTransversePowerLimit",
+      "source": {
+        "bytes": 3761,
+        "sha256": "176cc742764f840139f455d3b23b29a76d0504414ae10c9fb6b92c1c31bd8ac2"
+      },
+      "sourceGitBlob": "5efca02b7dee33a87f4b69d7201fb454c78e053a",
+      "imports": [
+        "IwaniecActualTransverseFields"
+      ]
+    },
+    {
+      "module": "IwaniecActualTransversePrimitive",
+      "source": {
+        "bytes": 7078,
+        "sha256": "ca10e4584884efe74915e6f22b84f34967dfb26500d94f92e99b7c4ee6d0e205"
+      },
+      "sourceGitBlob": "dcdb2cc114062053c5a7f243edcc1fe96fb31e2c",
+      "imports": [
+        "IwaniecActualTransverseCoordinates"
+      ]
+    },
+    {
+      "module": "IwaniecActualTransverseScalar",
+      "source": {
+        "bytes": 4179,
+        "sha256": "eb87cfc3b251083f4b5669c22a6df4a8a1e0d243037b176774f1677174d98084"
+      },
+      "sourceGitBlob": "05a9d14f80efc2124e39932038f0b87bbf703519",
+      "imports": [
+        "IwaniecActualTransversePrimitive"
+      ]
+    },
+    {
+      "module": "IwaniecActualTransverseWedge",
+      "source": {
+        "bytes": 5945,
+        "sha256": "d5b5e849940243ccd6cb850d19eaf82441e63fcac728381918aa4cd97b11fae1"
+      },
+      "sourceGitBlob": "6201f046ec14008f1a610fcac8be290a401cc4c6",
+      "imports": [
+        "IwaniecActualPlanarExteriorWitness"
+      ]
+    },
+    {
+      "module": "IwaniecActualTransverseWitness",
+      "source": {
+        "bytes": 5820,
+        "sha256": "589400ffb6b34ffe39f7f9e2cf9b33efb032f80dbe03ca8972b6889ac8fb3db6"
+      },
+      "sourceGitBlob": "8b39ea7f6ac6649e628bfa55d7ec76ecb5f1807c",
+      "imports": [
+        "IwaniecActualTransverseDegree"
+      ]
+    },
+    {
+      "module": "IwaniecActualVectorDerivative",
+      "source": {
+        "bytes": 5846,
+        "sha256": "759167356e228265528cffee6ae609398d7e01a2e915ea4fb2e3263caf642ffb"
+      },
+      "sourceGitBlob": "8efaed2a86e12b98a5d9701483d9aaf680e10418",
+      "imports": [
+        "IwaniecActualComplexDerivative"
+      ]
+    },
+    {
+      "module": "IwaniecActualWeakGaugeRadius",
+      "source": {
+        "bytes": 5457,
+        "sha256": "02ffe7334f29d59c5f5d6740a51b5d48fee9f52a8fc25cea6d83c97710ec72c3"
+      },
+      "sourceGitBlob": "65cc832770e6784aecfab1d358b3f444809e8134",
+      "imports": [
+        "Mathlib.MeasureTheory.Function.L2Space",
+        "Mathlib.MeasureTheory.Function.LpSpace.Complete",
+        "Mathlib.MeasureTheory.Function.ConvergenceInMeasure",
+        "Mathlib.Analysis.InnerProductSpace.Projection.Basic",
+        "Mathlib.Analysis.InnerProductSpace.Projection.Minimal",
+        "Mathlib.Tactic"
+      ]
+    }
+  ]
+}

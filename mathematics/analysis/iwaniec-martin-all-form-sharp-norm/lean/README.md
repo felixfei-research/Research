@@ -1,3 +1,30 @@
+# Complete Euclidean Hodge reflection sharp-norm theorem
+
+The actual full theorem of the [original paper](../euclidean-hodge-reflection-sharp-norm.pdf) is independently kernel-verified, without additional analytic realization assumptions. For every dimension n ≥ 2, every real exponent 1 < p < ∞ and every nontrivial form degree, the actual real and complex coefficient Lp reflection operator has norm max(p−1, 1/(p−1)). Degrees zero and n are the negative and positive identity, respectively, each of norm one. The verified operators agree with the canonical L² Fourier multiplier on their natural intersections; degree restrictions and real/complex consistency are proved.
+
+- [Complete original paper theorem](IwaniecActualHodgePaperMain.lean)
+- [Statement and dependency crosswalk](PAPER-STATEMENT-CROSSWALK.json)
+- [Independent native verification summary](native-audit-full-paper-main.json)
+- [Full source build order](BUILD-ORDER-FULL-PAPER.txt)
+
+The final package contains 191 source modules, including 69 newly written modules and 122 existing source modules independently rebuilt. New modules have 260 axiom-audit events (256 distinct statements); the old modules have 865 events (438 distinct statements) and are not new work. The complete main theorem has 179 project modules in its dependency closure. The only printed axioms are Lean's standard propext, Classical.choice and Quot.sound. The final 20-module increment was independently compiled from the exact signed 49-module prefix and the independently rebuilt old source baseline. The original manuscript and Agazzi et al. attribution are unchanged.
+
+## Full source replay
+
+The checked-in Lake lock pins Mathlib. Compile the sources in dependency order with the pinned toolchain, for example:
+
+```sh
+shasum -a 256 -c SHA256SUMS
+lake exe cache get
+lake env sh -c 'set -e; export LEAN_PATH="$PWD:$LEAN_PATH"; while IFS= read -r f; do lean -j 1 -o "${f%.lean}.olean" "$f" || exit 1; done < BUILD-ORDER-FULL-PAPER.txt'
+```
+
+The native audit used the pinned Mathlib source and objects, with all newly required Mathlib stock modules independently rebuilt. The command above is the portable source replay using the pinned cache. No compiled binaries are published with this package.
+
+## Historical verification milestones (superseded as scope descriptions)
+
+The following exact historical descriptions are retained for audit traceability. Their partial-scope limitations refer to those earlier verification waves, not to the now complete paper theorem.
+
 # Periodic exterior gauge and contact
 
 These Lean files check three components of §2 of the [paper](../euclidean-hodge-reflection-sharp-norm.pdf): the all-frequency periodic coclosed projection in exterior Fourier coordinates, contact from an even mollifier, and weak locality on measurable slack sets.
