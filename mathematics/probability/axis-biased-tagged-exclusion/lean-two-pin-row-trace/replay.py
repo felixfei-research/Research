@@ -56,7 +56,7 @@ def inputs():
         inventory[name] = sha
         require(digest(ROOT / safe_path(name)) == sha, f"Input checksum mismatch: {name}")
     modules = (ROOT / "source-order.txt").read_text().splitlines()
-    require(len(modules) == len(set(modules)) == 2198, "Wrong project module inventory")
+    require(len(modules) == len(set(modules)) == 2326, "Wrong project module inventory")
     require(set(p.stem for p in ROOT.glob("*.lean")) == set(modules),
             "Project source inventory mismatch")
     ref = json.loads((ROOT / "stock-reference.json").read_text())
@@ -82,6 +82,15 @@ def inputs():
         seen_stock.add(name)
     stock["modules"].update(extra["modules"])
     require(len(stock["modules"]) == 3344, "Expanded stock count mismatch")
+    brownian = json.loads((ROOT / "brownian-stock-inventory.json").read_text())
+    require(brownian["mathlib_revision"] == MATHLIB_REV and len(brownian["modules"]) == len(brownian["source_order"]) == 30 and set(brownian["modules"]) == set(brownian["source_order"]), "Brownian stock inventory mismatch")
+    require(not (stock["modules"].keys() & brownian["modules"].keys()), "Duplicate pinned Brownian source")
+    for name in brownian["source_order"]:
+        entry = brownian["modules"][name]
+        require(entry["package"] == "mathlib" and all(dep in seen_stock for dep in entry["imports"]), f"Unordered Brownian stock dependency: {name}")
+        seen_stock.add(name)
+    stock["modules"].update(brownian["modules"])
+    require(len(stock["modules"]) == 3374, "Expanded Brownian stock count mismatch")
     lock = json.loads((ROOT / "lake-manifest.json").read_text())
     require({p["name"]: p["rev"] for p in lock["packages"]} == stock["package_revisions"],
             "Package lock mismatch")
@@ -97,11 +106,11 @@ def inputs():
         "README.md", "native-source-replay.json",
         "lean-toolchain", "lakefile.toml", "lake-manifest.json", "source-order.txt",
         "stock-reference.json", "audited-declarations.tsv",
-        "verification.json", "replay.py", "fourier-stock-inventory.json"
+        "verification.json", "replay.py", "fourier-stock-inventory.json", "brownian-stock-inventory.json", "native-paper-fclt-scope.md"
     }
     require(required <= inventory.keys(), "Unpinned replay metadata")
     audits = [tuple(row.split("\t")) for row in (ROOT / "audited-declarations.tsv").read_text().splitlines()]
-    require(len(audits) == 4848 and all(len(row) == 2 for row in audits), "Audit inventory mismatch")
+    require(len(audits) == 5133 and all(len(row) == 2 for row in audits), "Audit inventory mismatch")
     require(all(set(x.strip() for x in row[1].split(",") if x.strip()) <= AXIOMS for row in audits),
             "Unexpected axiom")
     native = json.loads((ROOT / "native-source-replay.json").read_text())
@@ -130,7 +139,7 @@ def main():
     args = parser.parse_args()
     require(args.memory > 0, "Memory limit must be positive")
     modules, stock, expected_audits, shared, shared_audits = inputs()
-    print("INPUT ADMISSION PASS: 2198 distinct project modules, 0 shared predecessors, 3344 pinned stock sources, 4848 new declarations.", flush=True)
+    print("INPUT ADMISSION PASS: 2326 distinct project modules, 0 shared predecessors, 3374 pinned stock sources, 5133 new declarations.", flush=True)
     if args.preflight:
         print("Preflight only: package checkouts, cache objects, and compilation have not been checked.")
         return

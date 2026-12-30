@@ -57,7 +57,7 @@ For projects with several packages, the title identifies the paper. Each package
 <details>
 <summary><a name="mathematics--probability--axis-biased-tagged-exclusion"></a><a name="mathematics--probability--one-dimensional-finite-range-tagged-exclusion"></a><a name="mathematics--probability--one-dimensional-long-jump-tagged-exclusion"></a><a name="mathematics--probability--fa1f-local-equilibrium-all-densities"></a><a name="mathematics--probability--asymmetric-metasep-hydrodynamics"></a>Interacting particles (5)</summary>
 
-- [Actual arbitrary generating finite-range strict vector FCLT model data with native physical form and sector comparisons discharged; 2198 distinct modules (2199 verification events); full classical weak FCLT bridge, generic weak theorem external](../mathematics/probability/axis-biased-tagged-exclusion/README.md#lean) · 2 packages
+- [Native actual full finite-range tagged Brownian weak FCLT on genuine cadlag J1 for every fixed compact horizon, strict same-witness covariance; 2326 distinct modules (2327 verification events), 5133 audited declarations; no external weak theorem](../mathematics/probability/axis-biased-tagged-exclusion/README.md#lean) · 2 packages
 - [Finite-rank flux and current in tagged exclusion](../mathematics/probability/one-dimensional-finite-range-tagged-exclusion/README.md#lean)
 - [Tagged-particle invariance principles for 1D long-range asymmetric exclusion](../mathematics/probability/one-dimensional-long-jump-tagged-exclusion/README.md#lean) · 3 packages
 - [Proof of Martinelli–Shapira–Toninelli conjectures 1 and 2 for the 1D FA-1f model](../mathematics/probability/fa1f-local-equilibrium-all-densities/README.md#lean) · 4 packages

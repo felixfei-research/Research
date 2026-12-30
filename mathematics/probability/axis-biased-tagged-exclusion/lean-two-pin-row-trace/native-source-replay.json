@@ -1,5 +1,5 @@
 {
-  "audited_declarations": 4848,
+  "audited_declarations": 5133,
   "records": {
     "ASEPActualFourDimensionalCapacity": {
       "module": "ASEPActualFourDimensionalCapacity",
@@ -94750,6 +94750,5558 @@
       ],
       "returncode": 0,
       "elapsed_seconds": 8.641
+    },
+    "ASEPGenericMartingaleCharacteristicTaylor": {
+      "module": "ASEPGenericMartingaleCharacteristicTaylor",
+      "source": {
+        "bytes": 2405,
+        "sha256": "7f0b5bbd2b7962c660917edd50b9709e5d353f8144dba2cf5275cebfe0a8575f"
+      },
+      "imports": [
+        "ASEPFiniteRangeGeneratingSupportUnconditionalModelFCLTCovarianceData"
+      ],
+      "fresh_olean": {
+        "bytes": 285856,
+        "sha256": "1a33fb616194441661be2e3267d11b136dd3b30ab88622d56942141419b89a6b"
+      },
+      "fresh_ilean": {
+        "bytes": 6903,
+        "sha256": "6d18e991b94bb5ee6a7df4142241c206a279c1b36a972be003d606f0757a012c"
+      },
+      "author_olean": {
+        "bytes": 285856,
+        "sha256": "1a33fb616194441661be2e3267d11b136dd3b30ab88622d56942141419b89a6b"
+      },
+      "author_ilean": {
+        "bytes": 6903,
+        "sha256": "6d18e991b94bb5ee6a7df4142241c206a279c1b36a972be003d606f0757a012c"
+      },
+      "log": {
+        "bytes": 1724,
+        "sha256": "5b613b73772c5ab7c5381d817f14b9acf6abe0e5dbeadd02f68e822bc9157026"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepCharacteristicPhaseAdd",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepCharacteristicTaylorSmall",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepCharacteristicTaylorGlobal",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 6.889
+    },
+    "ASEPGenericMartingaleComplexPastMultiplier": {
+      "module": "ASEPGenericMartingaleComplexPastMultiplier",
+      "source": {
+        "bytes": 1947,
+        "sha256": "de9a8226c4bf9f8d013d4596572827b2e9b254ef2625505198bf153313f69b44"
+      },
+      "imports": [
+        "ASEPGenericMartingaleCharacteristicTaylor"
+      ],
+      "fresh_olean": {
+        "bytes": 105272,
+        "sha256": "32b396468cbb5488a5860c7c20e64fc10926299c00a184406f2b72852aa161c2"
+      },
+      "fresh_ilean": {
+        "bytes": 7311,
+        "sha256": "e9687985477fcc8bce807a18d396f27dc67c4c097d46ab432532e5514aca0a83"
+      },
+      "author_olean": {
+        "bytes": 105272,
+        "sha256": "32b396468cbb5488a5860c7c20e64fc10926299c00a184406f2b72852aa161c2"
+      },
+      "author_ilean": {
+        "bytes": 7311,
+        "sha256": "e9687985477fcc8bce807a18d396f27dc67c4c097d46ab432532e5514aca0a83"
+      },
+      "log": {
+        "bytes": 116,
+        "sha256": "d625ced4127c0edfe3abc35b4624bd359848bec0d19da88391ce304309c15ad2"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepGenericComplexBoundedPastMultiplierZero",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 6.277
+    },
+    "ASEPGenericMartingaleCompensatedTaylor": {
+      "module": "ASEPGenericMartingaleCompensatedTaylor",
+      "source": {
+        "bytes": 2348,
+        "sha256": "39c7581a97e7bc19ad106e8410bc5240db1da271ec32351045335b0ca713a71a"
+      },
+      "imports": [
+        "ASEPGenericMartingaleComplexPastMultiplier"
+      ],
+      "fresh_olean": {
+        "bytes": 186024,
+        "sha256": "000e1f520ed495cbacb9eac9c9ca7aed11bf059a52cffac51e5c68f3d82dc728"
+      },
+      "fresh_ilean": {
+        "bytes": 5227,
+        "sha256": "97e407677acc489f72220a3f6bbfde8465702b4127bd8ad8e07d515c3adce09e"
+      },
+      "author_olean": {
+        "bytes": 186024,
+        "sha256": "000e1f520ed495cbacb9eac9c9ca7aed11bf059a52cffac51e5c68f3d82dc728"
+      },
+      "author_ilean": {
+        "bytes": 5227,
+        "sha256": "97e407677acc489f72220a3f6bbfde8465702b4127bd8ad8e07d515c3adce09e"
+      },
+      "log": {
+        "bytes": 210,
+        "sha256": "24689ecf8f5d20af2dc9b2b2eca989e3e95bf1f582f2080706580bf330af32e9"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepCharacteristicPhaseSubOne",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepCompensatedCharacteristicTaylor",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 6.515
+    },
+    "ASEPGenericMartingaleCompensatedStepIntegral": {
+      "module": "ASEPGenericMartingaleCompensatedStepIntegral",
+      "source": {
+        "bytes": 4197,
+        "sha256": "0b49f31439ccd790313ddad90ad8e053b8e7789631ed84134e0f50d0b37a3737"
+      },
+      "imports": [
+        "ASEPGenericMartingaleCompensatedTaylor"
+      ],
+      "fresh_olean": {
+        "bytes": 252872,
+        "sha256": "24413d1873615c92a7364276b96ffa6ea2790ecee97524d00e372a22e126c488"
+      },
+      "fresh_ilean": {
+        "bytes": 10911,
+        "sha256": "06c11f129fe9e503f92d7ffa73e52189d7e0530dc2d4bd3c3a71fae6fddb078c"
+      },
+      "author_olean": {
+        "bytes": 252872,
+        "sha256": "24413d1873615c92a7364276b96ffa6ea2790ecee97524d00e372a22e126c488"
+      },
+      "author_ilean": {
+        "bytes": 10911,
+        "sha256": "06c11f129fe9e503f92d7ffa73e52189d7e0530dc2d4bd3c3a71fae6fddb078c"
+      },
+      "log": {
+        "bytes": 230,
+        "sha256": "518928164d523097d81f0b5790a09a5a139afc533deb9d49cb886c0fb34f5ce8"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepGenericBoundedComplexMultiplierIntegrable",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepGenericCompensatedStepIntegralBound",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 6.984
+    },
+    "ASEPGenericMartingaleCompensatedRow": {
+      "module": "ASEPGenericMartingaleCompensatedRow",
+      "source": {
+        "bytes": 4001,
+        "sha256": "644bbf9e06799f6685d4a3a55178960e92e212926eef40d2ab4e8c556e076a03"
+      },
+      "imports": [
+        "ASEPGenericMartingaleCompensatedStepIntegral"
+      ],
+      "fresh_olean": {
+        "bytes": 174168,
+        "sha256": "de1983563cca323394eb77d25508de4236b02b37e7f8db6a65ce1ef0c7c2cd74"
+      },
+      "fresh_ilean": {
+        "bytes": 10597,
+        "sha256": "444f27fa94f154e4ab823fc342eacea1bd72756b3b83a76d654dbfca9f90d6a3"
+      },
+      "author_olean": {
+        "bytes": 174168,
+        "sha256": "de1983563cca323394eb77d25508de4236b02b37e7f8db6a65ce1ef0c7c2cd74"
+      },
+      "author_ilean": {
+        "bytes": 10597,
+        "sha256": "444f27fa94f154e4ab823fc342eacea1bd72756b3b83a76d654dbfca9f90d6a3"
+      },
+      "log": {
+        "bytes": 481,
+        "sha256": "3a0dd9df3a8033d4fa2e8c6f8f38e2a66372249f8811f970e475112e881eb3b2"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepCompensatedCharacteristicRowStep",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepCompensatedCharacteristicRowNorm",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepGenericCompensatedRowError",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 7.085
+    },
+    "ASEPGenericMartingaleCharacteristicUnweight": {
+      "module": "ASEPGenericMartingaleCharacteristicUnweight",
+      "source": {
+        "bytes": 3382,
+        "sha256": "4cc63c6644f00062f7095bab7e4d7f35323f265d8d5b1a4f3d96d691b6dd3542"
+      },
+      "imports": [
+        "ASEPGenericMartingaleCompensatedRow"
+      ],
+      "fresh_olean": {
+        "bytes": 193024,
+        "sha256": "8f97d079a3fee607494426130d55d37f831c4e1feeb9688a4ce01e64764a07b6"
+      },
+      "fresh_ilean": {
+        "bytes": 10009,
+        "sha256": "0334c2f1cf2b9e6f02d4f1479f9c4e1d6ec55caf6c54de219973b7d8300043c8"
+      },
+      "author_olean": {
+        "bytes": 193024,
+        "sha256": "8f97d079a3fee607494426130d55d37f831c4e1feeb9688a4ce01e64764a07b6"
+      },
+      "author_ilean": {
+        "bytes": 10009,
+        "sha256": "0334c2f1cf2b9e6f02d4f1479f9c4e1d6ec55caf6c54de219973b7d8300043c8"
+      },
+      "log": {
+        "bytes": 209,
+        "sha256": "b02aed91da460c9ea314e5eadbdf926cb6c97a7416627e4cdf167cff140cf1f5"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepRealExpUpperBoundLipschitz",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepGenericCharacteristicUnweight",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 7.027
+    },
+    "ASEPGenericMartingaleTriangularCharacteristic": {
+      "module": "ASEPGenericMartingaleTriangularCharacteristic",
+      "source": {
+        "bytes": 2772,
+        "sha256": "ef6903f217e0065a34019d1fa843e43e4bfc7552e9e868a917bbb75e61d5455d"
+      },
+      "imports": [
+        "ASEPGenericMartingaleCharacteristicUnweight"
+      ],
+      "fresh_olean": {
+        "bytes": 102920,
+        "sha256": "e7909ae2540c8a13d548ea1c609fe8f4b0c3c42a1b3f4626822e1a8bc9fe34b2"
+      },
+      "fresh_ilean": {
+        "bytes": 8387,
+        "sha256": "ff3027dacd754c9a81a42e2d0d33da6092c11dbe6235619d14c7f3acb7bfcd4b"
+      },
+      "author_olean": {
+        "bytes": 102920,
+        "sha256": "e7909ae2540c8a13d548ea1c609fe8f4b0c3c42a1b3f4626822e1a8bc9fe34b2"
+      },
+      "author_ilean": {
+        "bytes": 8387,
+        "sha256": "ff3027dacd754c9a81a42e2d0d33da6092c11dbe6235619d14c7f3acb7bfcd4b"
+      },
+      "log": {
+        "bytes": 114,
+        "sha256": "2536521f9b3aa574c7f7407e9c273d940ec49b6c8fceec4d8849698ca2f9cd85"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepGenericCompensatedCharacteristicLimit",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 6.588
+    },
+    "ASEPGenericMartingaleSquareIncrement": {
+      "module": "ASEPGenericMartingaleSquareIncrement",
+      "source": {
+        "bytes": 2009,
+        "sha256": "005ed8c6ea9a190914b73486e1e4bddc0dce2c3d481efc73b708c875b9567ab6"
+      },
+      "imports": [
+        "ASEPGenericMartingaleTriangularCharacteristic",
+        "ASEPActualPalmPastL2MultiplierOrthogonality"
+      ],
+      "fresh_olean": {
+        "bytes": 140960,
+        "sha256": "df369ba89115df5b8ac93384df0cc220150e15a5c9a084748abc0f07616b2c2b"
+      },
+      "fresh_ilean": {
+        "bytes": 5724,
+        "sha256": "af6d414196eaa54027d518d65a3f13efe60713f5a97d37595f72a6d1e7a9c05d"
+      },
+      "author_olean": {
+        "bytes": 140960,
+        "sha256": "df369ba89115df5b8ac93384df0cc220150e15a5c9a084748abc0f07616b2c2b"
+      },
+      "author_ilean": {
+        "bytes": 5724,
+        "sha256": "af6d414196eaa54027d518d65a3f13efe60713f5a97d37595f72a6d1e7a9c05d"
+      },
+      "log": {
+        "bytes": 109,
+        "sha256": "145220a61a27124b7e107714799c3430cb6898722214146b12f3b5c103dbcd8e"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepGenericMartingaleSquareIncrement",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 6.46
+    },
+    "ASEPGenericMartingaleCompensatedMomentBound": {
+      "module": "ASEPGenericMartingaleCompensatedMomentBound",
+      "source": {
+        "bytes": 2329,
+        "sha256": "9b7453cf0f29f7643c755762d830024529da51d6c1c3be2c3f4f85e0de9f9bc0"
+      },
+      "imports": [
+        "ASEPGenericMartingaleSquareIncrement"
+      ],
+      "fresh_olean": {
+        "bytes": 173656,
+        "sha256": "00c306bcc7060a9754b277f41d37c873c80ec4974b03250696d2e3f63bf525f8"
+      },
+      "fresh_ilean": {
+        "bytes": 5444,
+        "sha256": "a0674057ee6818c6e174ad8280f646b98c2c075786b511f191f1d8f966c3cae0"
+      },
+      "author_olean": {
+        "bytes": 173656,
+        "sha256": "00c306bcc7060a9754b277f41d37c873c80ec4974b03250696d2e3f63bf525f8"
+      },
+      "author_ilean": {
+        "bytes": 5444,
+        "sha256": "a0674057ee6818c6e174ad8280f646b98c2c075786b511f191f1d8f966c3cae0"
+      },
+      "log": {
+        "bytes": 440,
+        "sha256": "290117e5571b093ea6cf30a5aec5f8d0761e9af5a5547d21973c2edec984a9bd"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepGenericCompensatedMomentBound",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 7.009
+    },
+    "ASEPGenericMartingaleRowMomentLimit": {
+      "module": "ASEPGenericMartingaleRowMomentLimit",
+      "source": {
+        "bytes": 1937,
+        "sha256": "977611d718b3eb788c33dc4f8c14d2cd5b0316de801bf0653ef02c67dd718255"
+      },
+      "imports": [
+        "ASEPGenericMartingaleCompensatedMomentBound"
+      ],
+      "fresh_olean": {
+        "bytes": 139664,
+        "sha256": "6c28f50ab91a68be1574d71f7940252f712ef7b2758b1382f1e108dbdd2fdfe4"
+      },
+      "fresh_ilean": {
+        "bytes": 5551,
+        "sha256": "8b2e68b320ddc1e5a6bcf5ce3cd1147fb2d620454f5787c49dac2f52f54122ec"
+      },
+      "author_olean": {
+        "bytes": 139664,
+        "sha256": "6c28f50ab91a68be1574d71f7940252f712ef7b2758b1382f1e108dbdd2fdfe4"
+      },
+      "author_ilean": {
+        "bytes": 5551,
+        "sha256": "8b2e68b320ddc1e5a6bcf5ce3cd1147fb2d620454f5787c49dac2f52f54122ec"
+      },
+      "log": {
+        "bytes": 109,
+        "sha256": "eaa25f04fcabe070dbeacc6a35b1b27e338e64387772ef4c6388fb719be8461c"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepGenericCompensatedRowMomentLimit",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 6.638
+    },
+    "ASEPFiniteRangeMarkedIncrementExpDomination": {
+      "module": "ASEPFiniteRangeMarkedIncrementExpDomination",
+      "source": {
+        "bytes": 6621,
+        "sha256": "1b1612e218343e6eb79469df06f872a28fb5144b21b453698ff9cfc8c084df7f"
+      },
+      "imports": [
+        "ASEPFiniteRangeMarkedCountTail"
+      ],
+      "fresh_olean": {
+        "bytes": 334592,
+        "sha256": "cf0515bcdf5a9ef91b8f06129f9c8d8fc46c962f8d943c343a9e69f7728a5964"
+      },
+      "fresh_ilean": {
+        "bytes": 18400,
+        "sha256": "1be731a2a567e316b896ee1a3cfbc78ae279f169ab826b79122df9294f29e873"
+      },
+      "author_olean": {
+        "bytes": 334592,
+        "sha256": "cf0515bcdf5a9ef91b8f06129f9c8d8fc46c962f8d943c343a9e69f7728a5964"
+      },
+      "author_ilean": {
+        "bytes": 18400,
+        "sha256": "1be731a2a567e316b896ee1a3cfbc78ae279f169ab826b79122df9294f29e873"
+      },
+      "log": {
+        "bytes": 574,
+        "sha256": "322417ae29fdb2e259e3d47d6cdbf546a88c4015da52809834a5f8fe2034a178"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepFiniteRangeMarkedIncrementExpBulk",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepFiniteRangeMarkedIncrementExpTag",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepFiniteRangeMarkedIncrementExpGenerator",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepFiniteRangeMarkedIterateIncrementDomination",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepFiniteRangeMarkedPoissonIncrementDomination",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 7.368
+    },
+    "ASEPFiniteRangeMarkedIncrementFourthDomination": {
+      "module": "ASEPFiniteRangeMarkedIncrementFourthDomination",
+      "source": {
+        "bytes": 4296,
+        "sha256": "caae2c0dd73e820a121834c054edf74766e38ffbc7f5641ffa77d909daf9c9fb"
+      },
+      "imports": [
+        "ASEPFiniteRangeMarkedIncrementExpDomination",
+        "ASEPFiniteRangeMarkedCountSquareDomination"
+      ],
+      "fresh_olean": {
+        "bytes": 463640,
+        "sha256": "165ec275a5e3fe0af3f763ce88d7d9bf5a247159a8cbadd1fa399fb48db11326"
+      },
+      "fresh_ilean": {
+        "bytes": 13170,
+        "sha256": "541f58e3400301f2cb22b58813bb4e95d0fe1000be87f080dafbdb5a81e5a5f3"
+      },
+      "author_olean": {
+        "bytes": 463640,
+        "sha256": "165ec275a5e3fe0af3f763ce88d7d9bf5a247159a8cbadd1fa399fb48db11326"
+      },
+      "author_ilean": {
+        "bytes": 13170,
+        "sha256": "541f58e3400301f2cb22b58813bb4e95d0fe1000be87f080dafbdb5a81e5a5f3"
+      },
+      "log": {
+        "bytes": 592,
+        "sha256": "1ba69d2933bdcf61f95fb12e2b773d781adc42159393f7c8592ca6741e17d5a5"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepNatFourthExpBound",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepFiniteRangeMarkedIncrementFourthTruncBound",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepFiniteRangeMarkedIncrementFourthTruncSupApply",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepFiniteRangeMarkedIncrementFourthTruncDomination",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepFiniteRangeMarkedIncrementFourthInfiniteDomination",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 8.785
+    },
+    "ASEPFiniteRangeMarkedIncrementFourthMoment": {
+      "module": "ASEPFiniteRangeMarkedIncrementFourthMoment",
+      "source": {
+        "bytes": 5673,
+        "sha256": "33a612d8090d423bb18129183b7f877b96e27102d870b373256054de122a51b2"
+      },
+      "imports": [
+        "ASEPFiniteRangeMarkedIncrementFourthDomination"
+      ],
+      "fresh_olean": {
+        "bytes": 242344,
+        "sha256": "e26dfa0653cf7f3e02967fd401817f4efd4e553a7038daaaf2c16fbad721f0d2"
+      },
+      "fresh_ilean": {
+        "bytes": 16803,
+        "sha256": "2055dcc97c78b07bd18fdd1a747a13ca63c8742d09cb284ee739cd32709c8fe3"
+      },
+      "author_olean": {
+        "bytes": 242344,
+        "sha256": "e26dfa0653cf7f3e02967fd401817f4efd4e553a7038daaaf2c16fbad721f0d2"
+      },
+      "author_ilean": {
+        "bytes": 16803,
+        "sha256": "2055dcc97c78b07bd18fdd1a747a13ca63c8742d09cb284ee739cd32709c8fe3"
+      },
+      "log": {
+        "bytes": 491,
+        "sha256": "55c403864d0002abc8de49409d99a94656446f16df5e0468748e5b67b9c4d036"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepFiniteRangeMarkedIncrementFourthTransitionLIntegral",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepFiniteRangeMarkedTotalCountMeasurable",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepFiniteRangeMarkedTotalIncrementMeasurable",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepFiniteRangeMarkedIncrementFourthTruncPathLIntegral",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 8.148
+    },
+    "ASEPFiniteRangeMarkedTotalIncrementL4": {
+      "module": "ASEPFiniteRangeMarkedTotalIncrementL4",
+      "source": {
+        "bytes": 5357,
+        "sha256": "7a4c46492630ec2fe46ce98e91ee3c6bd01bd532d0f1c20ba198850a2644fd04"
+      },
+      "imports": [
+        "ASEPFiniteRangeMarkedIncrementFourthMoment"
+      ],
+      "fresh_olean": {
+        "bytes": 136208,
+        "sha256": "a0c32efcfeebdf2fc6a3d5205d8fe4a07755dbc144bd0be2a3f051bd54a4c1a6"
+      },
+      "fresh_ilean": {
+        "bytes": 10325,
+        "sha256": "7fa5f886484b0f7f13fc26f2b61be47fbc540838f8465af913ca317d1a3aa391"
+      },
+      "author_olean": {
+        "bytes": 136208,
+        "sha256": "a0c32efcfeebdf2fc6a3d5205d8fe4a07755dbc144bd0be2a3f051bd54a4c1a6"
+      },
+      "author_ilean": {
+        "bytes": 10325,
+        "sha256": "7fa5f886484b0f7f13fc26f2b61be47fbc540838f8465af913ca317d1a3aa391"
+      },
+      "log": {
+        "bytes": 251,
+        "sha256": "13cbd09d99e3fc77893e443aaf0b1324961fdcf9d3b507cc944d6a5abb00f6cc"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepFiniteRangeMarkedTotalIncrementFourthIntegrable",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepFiniteRangeMarkedTotalIncrementFourthMeanBound",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 8.189
+    },
+    "ASEPFiniteRangeMarkedCorrectedUnitIncrementBound": {
+      "module": "ASEPFiniteRangeMarkedCorrectedUnitIncrementBound",
+      "source": {
+        "bytes": 6044,
+        "sha256": "a5486c1e7e31bfbbeba4c32778b04ec2ddf77224db0655e4cfbc21e79b763259"
+      },
+      "imports": [
+        "ASEPFiniteRangeMarkedTotalIncrementL4",
+        "ASEPFiniteRangeMarkedWeightedCorrectedCylinderBracketIntegral"
+      ],
+      "fresh_olean": {
+        "bytes": 310136,
+        "sha256": "489fba962d899572d8a9d364ea0037cbd4a287411ca1b7b30823b8355136a8bc"
+      },
+      "fresh_ilean": {
+        "bytes": 13027,
+        "sha256": "2465a061e9a37653d7607fe1458f5be5e567cb71272c958b26d2090ee5be387a"
+      },
+      "author_olean": {
+        "bytes": 310136,
+        "sha256": "489fba962d899572d8a9d364ea0037cbd4a287411ca1b7b30823b8355136a8bc"
+      },
+      "author_ilean": {
+        "bytes": 13027,
+        "sha256": "2465a061e9a37653d7607fe1458f5be5e567cb71272c958b26d2090ee5be387a"
+      },
+      "log": {
+        "bytes": 252,
+        "sha256": "6dab1d85948829ef3c1d6527c05c7e02385f69c363e4eaf150f861003ae133f7"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepFiniteRangeMarkedSingleCountIncrementLeTotal",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepFiniteRangeMarkedWeightedCorrectedUnitIncrementBound",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 10.898
+    },
+    "ASEPGenericUnitMomentDominance": {
+      "module": "ASEPGenericUnitMomentDominance",
+      "source": {
+        "bytes": 2571,
+        "sha256": "574f250c0e2aa16fee2472de85521a5c30ff24b389a0cedf9d9738bc7348c6a3"
+      },
+      "imports": [
+        "ASEPFiniteRangeMarkedCorrectedUnitIncrementBound",
+        "ASEPGenericMartingaleRowMomentLimit"
+      ],
+      "fresh_olean": {
+        "bytes": 273568,
+        "sha256": "818cdddea1f2a3fb846369dcc77e8f6d6e7997d5a55a16c74f2cb1e6ebce8aac"
+      },
+      "fresh_ilean": {
+        "bytes": 6332,
+        "sha256": "011ca237b1d40cf04f63010de74d5a34652dcbfb0ed3b16a9cf6b7207eb20484"
+      },
+      "author_olean": {
+        "bytes": 273568,
+        "sha256": "818cdddea1f2a3fb846369dcc77e8f6d6e7997d5a55a16c74f2cb1e6ebce8aac"
+      },
+      "author_ilean": {
+        "bytes": 6332,
+        "sha256": "011ca237b1d40cf04f63010de74d5a34652dcbfb0ed3b16a9cf6b7207eb20484"
+      },
+      "log": {
+        "bytes": 455,
+        "sha256": "6ae046de9745086a7f225669c67746aa2c5b2a137b0b3fa82f441d85971094d8"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepGenericUniformMomentDominance",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 7.381
+    },
+    "ASEPFiniteRangeMarkedCorrectedUnitMoments": {
+      "module": "ASEPFiniteRangeMarkedCorrectedUnitMoments",
+      "source": {
+        "bytes": 4980,
+        "sha256": "08e36dfb7bc27d2fb0f4d6f0034b314e9284741d10b096453ec4bb3821a78447"
+      },
+      "imports": [
+        "ASEPGenericUnitMomentDominance",
+        "ASEPFiniteRangeMarkedWeightedCompletedCorrectedBracketPath"
+      ],
+      "fresh_olean": {
+        "bytes": 232072,
+        "sha256": "2616dea723786a5ac8c135bcd076ac1013f0072e9d85cb94f52d8610b6afe9db"
+      },
+      "fresh_ilean": {
+        "bytes": 13126,
+        "sha256": "0fae809d1eaf6f4a19ae672036012608416979e0ebde191600e3857e42b6dc8f"
+      },
+      "author_olean": {
+        "bytes": 232072,
+        "sha256": "2616dea723786a5ac8c135bcd076ac1013f0072e9d85cb94f52d8610b6afe9db"
+      },
+      "author_ilean": {
+        "bytes": 13126,
+        "sha256": "0fae809d1eaf6f4a19ae672036012608416979e0ebde191600e3857e42b6dc8f"
+      },
+      "log": {
+        "bytes": 435,
+        "sha256": "ff7e659675265380edb50009a6d020d6c2ce3163e4706f0036f39ca585fdf85a"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepFiniteRangeMarkedWeightedCorrectedCylinderMartingaleProperty",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepFiniteRangeMarkedCorrectedUnitMoments",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 9.875
+    },
+    "ASEPFiniteRangeMarkedCorrectedIncrementBracket": {
+      "module": "ASEPFiniteRangeMarkedCorrectedIncrementBracket",
+      "source": {
+        "bytes": 3949,
+        "sha256": "c1a408d0ea5eeb2c2954565e526977c9f29069a8e1418c43e13d02f2c8d7620f"
+      },
+      "imports": [
+        "ASEPFiniteRangeMarkedCorrectedUnitMoments",
+        "ASEPFiniteRangeMarkedWeightedCorrectedBracketPath"
+      ],
+      "fresh_olean": {
+        "bytes": 217752,
+        "sha256": "1f07a9683384ac0bb84a4d103efbba5530f6803d2bba8d5874b9c860d75e157d"
+      },
+      "fresh_ilean": {
+        "bytes": 12071,
+        "sha256": "cd539a420a2c19a8ca2b77816ea2287b30610b2e212f483493e1e3b005509b3e"
+      },
+      "author_olean": {
+        "bytes": 217752,
+        "sha256": "1f07a9683384ac0bb84a4d103efbba5530f6803d2bba8d5874b9c860d75e157d"
+      },
+      "author_ilean": {
+        "bytes": 12071,
+        "sha256": "cd539a420a2c19a8ca2b77816ea2287b30610b2e212f483493e1e3b005509b3e"
+      },
+      "log": {
+        "bytes": 259,
+        "sha256": "5f12ee27c52ff13f61e0a57207c2e1a9fffc9b7021d75e93d87b6f5d26356c26"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepFiniteRangeMarkedCorrectedIncrementBracketBound",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepFiniteRangeMarkedCorrectedIncrementBracketCancellation",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 8.39
+    },
+    "ASEPGenericCompensatedRowMeasurable": {
+      "module": "ASEPGenericCompensatedRowMeasurable",
+      "source": {
+        "bytes": 1692,
+        "sha256": "6dc31470abfbcbcc5b9e2a17ed1ca0f6407f07cfd76ba239b1db44168a816a24"
+      },
+      "imports": [
+        "ASEPGenericMartingaleRowMomentLimit"
+      ],
+      "fresh_olean": {
+        "bytes": 69032,
+        "sha256": "214a4d8fd595bcd551f2a8a8c54c05bf59bd1d5544be705b2bf4683ccf54d32d"
+      },
+      "fresh_ilean": {
+        "bytes": 4608,
+        "sha256": "9357cc88cc1acf5840dd07092be52bcc3077e49b08da9272a415ab7ab524ef4f"
+      },
+      "author_olean": {
+        "bytes": 69032,
+        "sha256": "214a4d8fd595bcd551f2a8a8c54c05bf59bd1d5544be705b2bf4683ccf54d32d"
+      },
+      "author_ilean": {
+        "bytes": 4608,
+        "sha256": "9357cc88cc1acf5840dd07092be52bcc3077e49b08da9272a415ab7ab524ef4f"
+      },
+      "log": {
+        "bytes": 214,
+        "sha256": "6579c0f09521e6a51c52b9029a00ed5801a5518175c22e7f52127a00a4e20489"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepCharacteristicPhaseContinuous",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepGenericCompensatedRowMeasurable",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 6.464
+    },
+    "ASEPFiniteRangeMarkedCorrectedCharacteristicRow": {
+      "module": "ASEPFiniteRangeMarkedCorrectedCharacteristicRow",
+      "source": {
+        "bytes": 9872,
+        "sha256": "b4a20c5a1d969ac43fc12e392066e7af7e42aba1f8f6798a736548fde8df339f"
+      },
+      "imports": [
+        "ASEPGenericCompensatedRowMeasurable",
+        "ASEPFiniteRangeMarkedCorrectedIncrementBracket"
+      ],
+      "fresh_olean": {
+        "bytes": 489816,
+        "sha256": "c9f8c914f2c731bbcc71b78ddd7ff15df55e6c6c26597eb16447e47fc9959e0a"
+      },
+      "fresh_ilean": {
+        "bytes": 21164,
+        "sha256": "b6f40db7918bd86f6778020fd889d8f1b1b507006d9f9cafe4efd929944a68bc"
+      },
+      "author_olean": {
+        "bytes": 489816,
+        "sha256": "c9f8c914f2c731bbcc71b78ddd7ff15df55e6c6c26597eb16447e47fc9959e0a"
+      },
+      "author_ilean": {
+        "bytes": 21164,
+        "sha256": "b6f40db7918bd86f6778020fd889d8f1b1b507006d9f9cafe4efd929944a68bc"
+      },
+      "log": {
+        "bytes": 551,
+        "sha256": "c4e1c5f600eb1ec1744301df7b64f6ac64b9a8a418f4af8201aec7148f6f7a26"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepFiniteRangeMarkedCorrectedCharacteristicRowLimit",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 12.039
+    },
+    "ASEPFiniteRangeMarkedCorrectedGaussianCharacteristic": {
+      "module": "ASEPFiniteRangeMarkedCorrectedGaussianCharacteristic",
+      "source": {
+        "bytes": 5480,
+        "sha256": "15326ae1671d0a0ed38b2ba5a5e4e8d4f68a268e014af68e8959785750b14293"
+      },
+      "imports": [
+        "ASEPFiniteRangeMarkedCorrectedCharacteristicRow"
+      ],
+      "fresh_olean": {
+        "bytes": 483328,
+        "sha256": "e81d513812e95cf5826871883b296ef468303ab8dab787ec8c2471ddc089c030"
+      },
+      "fresh_ilean": {
+        "bytes": 13242,
+        "sha256": "cf2e107ea7ae8ecddcb92a8ee7b11f50da7e99ba71ff588072fcd2cc2ef70969"
+      },
+      "author_olean": {
+        "bytes": 483328,
+        "sha256": "e81d513812e95cf5826871883b296ef468303ab8dab787ec8c2471ddc089c030"
+      },
+      "author_ilean": {
+        "bytes": 13242,
+        "sha256": "cf2e107ea7ae8ecddcb92a8ee7b11f50da7e99ba71ff588072fcd2cc2ef70969"
+      },
+      "log": {
+        "bytes": 127,
+        "sha256": "dfe693e86f2567b23656dade85a1faf03e85fdbacbf88c2b62555bd0b0289de2"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepFiniteRangeMarkedCorrectedGaussianCharacteristic",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 12.432
+    },
+    "ASEPGenericTailShiftLimit": {
+      "module": "ASEPGenericTailShiftLimit",
+      "source": {
+        "bytes": 1824,
+        "sha256": "397eb56c266e5097724b9eeaf5985c3495bfb09c45152f849300634102fd41b6"
+      },
+      "imports": [
+        "ASEPFiniteRangeMarkedCorrectedGaussianCharacteristic"
+      ],
+      "fresh_olean": {
+        "bytes": 156680,
+        "sha256": "3f3397b83bfbbc9e6ad2b5777c796b020d351976379d2a2abb88982654b23805"
+      },
+      "fresh_ilean": {
+        "bytes": 7455,
+        "sha256": "1b9c35ce7155f284fb173c31e8714c9b9d4a0232f44b2c26fd98cd93ce53ccac"
+      },
+      "author_olean": {
+        "bytes": 156680,
+        "sha256": "3f3397b83bfbbc9e6ad2b5777c796b020d351976379d2a2abb88982654b23805"
+      },
+      "author_ilean": {
+        "bytes": 7455,
+        "sha256": "1b9c35ce7155f284fb173c31e8714c9b9d4a0232f44b2c26fd98cd93ce53ccac"
+      },
+      "log": {
+        "bytes": 207,
+        "sha256": "41dfd4800c9c413064391ca00f2fd43195e5b32f0153bff96ba013cd8effb74f"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepNatShiftedLimit",
+          "propext, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepFiniteRangeMarkedCorrectedGaussianCharacteristicSquare",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 7.249
+    },
+    "ASEPGenericCharacteristicPhaseDistance": {
+      "module": "ASEPGenericCharacteristicPhaseDistance",
+      "source": {
+        "bytes": 1980,
+        "sha256": "bacf7955ed8e33cf43f527d6a8b354c64edfa1eed9d2432b57f2dd1f51766ca3"
+      },
+      "imports": [
+        "ASEPGenericTailShiftLimit"
+      ],
+      "fresh_olean": {
+        "bytes": 207896,
+        "sha256": "f83ef7fcae3e924abb710b1bc02090563fae32eacdaac1acb874ff0a49b91f97"
+      },
+      "fresh_ilean": {
+        "bytes": 6770,
+        "sha256": "20abaa6c3d660a78d0900c70c0f64d62add9296ba02e2a5443d660fff6461f72"
+      },
+      "author_olean": {
+        "bytes": 207896,
+        "sha256": "f83ef7fcae3e924abb710b1bc02090563fae32eacdaac1acb874ff0a49b91f97"
+      },
+      "author_ilean": {
+        "bytes": 6770,
+        "sha256": "20abaa6c3d660a78d0900c70c0f64d62add9296ba02e2a5443d660fff6461f72"
+      },
+      "log": {
+        "bytes": 559,
+        "sha256": "39b95964d24c5544fcce7ef48029285271275c05f171523ded5333069cecb3fe"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepCharacteristicPhaseLipschitz",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepGenericCharacteristicIntegralDistance",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 6.955
+    },
+    "ASEPGenericProbabilityAbsoluteSquareBound": {
+      "module": "ASEPGenericProbabilityAbsoluteSquareBound",
+      "source": {
+        "bytes": 1084,
+        "sha256": "1fd54b0fb829f5b4b1456543a9681d329f830490466420d51eec72241304fb89"
+      },
+      "imports": [
+        "ASEPGenericCharacteristicPhaseDistance"
+      ],
+      "fresh_olean": {
+        "bytes": 178392,
+        "sha256": "5d75743628f67a29fb0baafd044c6628efe2863921c0e58c106cd856a84b8c6d"
+      },
+      "fresh_ilean": {
+        "bytes": 4090,
+        "sha256": "a8409868387962064addd6e8dd9a9550f19ba8f788bb621dcf540b1d2ea48cc7"
+      },
+      "author_olean": {
+        "bytes": 178392,
+        "sha256": "5d75743628f67a29fb0baafd044c6628efe2863921c0e58c106cd856a84b8c6d"
+      },
+      "author_ilean": {
+        "bytes": 4090,
+        "sha256": "a8409868387962064addd6e8dd9a9550f19ba8f788bb621dcf540b1d2ea48cc7"
+      },
+      "log": {
+        "bytes": 114,
+        "sha256": "7bc20ac5f6d66f5e86b72b5409b2b577bdb8b095ea6469e2139e3774f5b94ae8"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepGenericProbabilityAbsoluteSquareBound",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 6.547
+    },
+    "ASEPGenericDoubleLimitTransfer": {
+      "module": "ASEPGenericDoubleLimitTransfer",
+      "source": {
+        "bytes": 1244,
+        "sha256": "ce676c1b7c755a14166ce6acd324da6648f42fa0d9c29b07bb4d2ab9b7e26bae"
+      },
+      "imports": [
+        "ASEPGenericProbabilityAbsoluteSquareBound"
+      ],
+      "fresh_olean": {
+        "bytes": 163064,
+        "sha256": "74d06887b5bbd1fcee7287955fa42386ba0b49f3da4b19d8629d7f808a57e31d"
+      },
+      "fresh_ilean": {
+        "bytes": 3920,
+        "sha256": "92e5b437c591a007153ce9524f81648b31436bd101b30575ad7a8fe5a6f53f9b"
+      },
+      "author_olean": {
+        "bytes": 163064,
+        "sha256": "74d06887b5bbd1fcee7287955fa42386ba0b49f3da4b19d8629d7f808a57e31d"
+      },
+      "author_ilean": {
+        "bytes": 3920,
+        "sha256": "92e5b437c591a007153ce9524f81648b31436bd101b30575ad7a8fe5a6f53f9b"
+      },
+      "log": {
+        "bytes": 263,
+        "sha256": "4ecde0b4ef0f5dab888e331abf4938f2d5ad48a003207eff012a741bda23249e"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepGenericUniformApproximationLimit",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 6.281
+    },
+    "ASEPFiniteRangeMarkedCompletedGaussianCharacteristic": {
+      "module": "ASEPFiniteRangeMarkedCompletedGaussianCharacteristic",
+      "source": {
+        "bytes": 6461,
+        "sha256": "5f488a51d9fcc5b482aba44f752c47580866c88c556c28c1aaecacf417bbec9d"
+      },
+      "imports": [
+        "ASEPGenericDoubleLimitTransfer"
+      ],
+      "fresh_olean": {
+        "bytes": 617312,
+        "sha256": "2b457c5d5128b54caf444a156a0ce60e7b9042745f663d745d0c078c1e629cca"
+      },
+      "fresh_ilean": {
+        "bytes": 16459,
+        "sha256": "d7244d0a7f28f0ee0781a3d0d848e22c6027cccd0445372ea80d7025de9e3a0d"
+      },
+      "author_olean": {
+        "bytes": 617312,
+        "sha256": "2b457c5d5128b54caf444a156a0ce60e7b9042745f663d745d0c078c1e629cca"
+      },
+      "author_ilean": {
+        "bytes": 16459,
+        "sha256": "d7244d0a7f28f0ee0781a3d0d848e22c6027cccd0445372ea80d7025de9e3a0d"
+      },
+      "log": {
+        "bytes": 127,
+        "sha256": "fa2b70da510e2daeb1e0f54acdcea53f7b16bf8bd78491c37c383126cea0bfbb"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepFiniteRangeMarkedCompletedGaussianCharacteristic",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 9.858
+    },
+    "ASEPFiniteRangeMarkedPiecewiseCharacteristicRow": {
+      "module": "ASEPFiniteRangeMarkedPiecewiseCharacteristicRow",
+      "source": {
+        "bytes": 11530,
+        "sha256": "24a1dbd64692019343aadaa58a493e143f93efd1b9f24977616bccdd5adc47df"
+      },
+      "imports": [
+        "ASEPFiniteRangeMarkedCorrectedCharacteristicRow"
+      ],
+      "fresh_olean": {
+        "bytes": 475864,
+        "sha256": "2f30185213cddf07171361250944e0d8c80134ff8f1b2e79162e1d60a27a9336"
+      },
+      "fresh_ilean": {
+        "bytes": 21926,
+        "sha256": "a1250c82800b16949710c3b340a600be7fa64e38485839e4363b7f79271dde82"
+      },
+      "author_olean": {
+        "bytes": 475864,
+        "sha256": "2f30185213cddf07171361250944e0d8c80134ff8f1b2e79162e1d60a27a9336"
+      },
+      "author_ilean": {
+        "bytes": 21926,
+        "sha256": "a1250c82800b16949710c3b340a600be7fa64e38485839e4363b7f79271dde82"
+      },
+      "log": {
+        "bytes": 551,
+        "sha256": "d02dea7694439b7d38229a15c55854e9858e50b30ff8b870e46ad005c4c6eaef"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepFiniteRangeMarkedPiecewiseCharacteristicRowLimit",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 11.836
+    },
+    "ASEPGenericScaledEndpointL1": {
+      "module": "ASEPGenericScaledEndpointL1",
+      "source": {
+        "bytes": 3085,
+        "sha256": "1821231e23f5e3862cf1733ba75d565a4977868cd88a30f164645f33d07b6a53"
+      },
+      "imports": [
+        "ASEPGenericProbabilityAbsoluteSquareBound"
+      ],
+      "fresh_olean": {
+        "bytes": 449904,
+        "sha256": "1e4905aebf7b49eac2dc5695c2d528f10bc2be103bec7738817930fe6436c1d2"
+      },
+      "fresh_ilean": {
+        "bytes": 8041,
+        "sha256": "f34beaeef04415a19feb2b5fa3f98b8d813b0fe355be81f561e3f10575180ce4"
+      },
+      "author_olean": {
+        "bytes": 449904,
+        "sha256": "1e4905aebf7b49eac2dc5695c2d528f10bc2be103bec7738817930fe6436c1d2"
+      },
+      "author_ilean": {
+        "bytes": 8041,
+        "sha256": "f34beaeef04415a19feb2b5fa3f98b8d813b0fe355be81f561e3f10575180ce4"
+      },
+      "log": {
+        "bytes": 100,
+        "sha256": "4872ce79e36db5740cb5411b02708e5a530b3dc062385cfd7490218346879e12"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepGenericScaledEndpointL1",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 7.831
+    },
+    "ASEPGenericBlockRowGrid": {
+      "module": "ASEPGenericBlockRowGrid",
+      "source": {
+        "bytes": 2089,
+        "sha256": "f4ead86197223373ce57e2b5bca739ca37a447e6fe371513c812098524ac2b78"
+      },
+      "imports": [
+        "ASEPFiniteRangeMarkedPiecewiseCharacteristicRow"
+      ],
+      "fresh_olean": {
+        "bytes": 135920,
+        "sha256": "5a30d3126448bb2632cd43987e2a61b1ea8ba12afccb9392a4bf6b0f95e6968a"
+      },
+      "fresh_ilean": {
+        "bytes": 6640,
+        "sha256": "91e1f2ad3038e14d94954e34285bee81c603ceb98acb14f538763fe717364474"
+      },
+      "author_olean": {
+        "bytes": 135920,
+        "sha256": "5a30d3126448bb2632cd43987e2a61b1ea8ba12afccb9392a4bf6b0f95e6968a"
+      },
+      "author_ilean": {
+        "bytes": 6640,
+        "sha256": "91e1f2ad3038e14d94954e34285bee81c603ceb98acb14f538763fe717364474"
+      },
+      "log": {
+        "bytes": 540,
+        "sha256": "7cbaa9eefa9b4be4166057ab8c213985cb21ea8e1fcd43b6a6445f138696f75b"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepSumRangeBlocks",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepBlockRowTimeMono",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepBlockRowTimeUnit",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepNatBlockDiv",
+          "propext, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepBlockRowTimeBoundary",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepBlockRowTelescoping",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 6.291
+    },
+    "ASEPGenericTwoAxisCharacteristicTransfer": {
+      "module": "ASEPGenericTwoAxisCharacteristicTransfer",
+      "source": {
+        "bytes": 4798,
+        "sha256": "8be40ff68160222b9c7ae402439ab01f5b9d690d6a350c93fd3b93174affd29e"
+      },
+      "imports": [
+        "ASEPGenericScaledEndpointL1",
+        "ASEPGenericCharacteristicPhaseDistance"
+      ],
+      "fresh_olean": {
+        "bytes": 251976,
+        "sha256": "5e4933e1705f7023a286cb49be85cf08a50cdb45263e064e5d9adfe88dc77d79"
+      },
+      "fresh_ilean": {
+        "bytes": 12193,
+        "sha256": "f7b10e45fdf22b45855714bb8b8f9f5e7d7c08fe48162bbc59b337d90d878018"
+      },
+      "author_olean": {
+        "bytes": 251976,
+        "sha256": "5e4933e1705f7023a286cb49be85cf08a50cdb45263e064e5d9adfe88dc77d79"
+      },
+      "author_ilean": {
+        "bytes": 12193,
+        "sha256": "f7b10e45fdf22b45855714bb8b8f9f5e7d7c08fe48162bbc59b337d90d878018"
+      },
+      "log": {
+        "bytes": 113,
+        "sha256": "1128b1d8590e631c17f9189ea52ac6878e88ba87ccb0bfaa932f68cf7fe16a04"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepGenericTwoAxisCharacteristicTransfer",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 6.735
+    },
+    "ASEPFiniteRangeMarkedCylinderBracketScaledTimes": {
+      "module": "ASEPFiniteRangeMarkedCylinderBracketScaledTimes",
+      "source": {
+        "bytes": 3144,
+        "sha256": "3b003c87588cdd529319340794c1ab58a94f3b444e82ec55497edb8cd0503f50"
+      },
+      "imports": [
+        "ASEPGenericBlockRowGrid"
+      ],
+      "fresh_olean": {
+        "bytes": 239000,
+        "sha256": "189bdc75d9f768275ab8ca2397756d509bf5e101843f46c6338be7ac7db66c1d"
+      },
+      "fresh_ilean": {
+        "bytes": 8797,
+        "sha256": "4e0d609eea76b4df931797a4b31f35e02d864623a27a173cae23bb1010f8e48f"
+      },
+      "author_olean": {
+        "bytes": 239000,
+        "sha256": "189bdc75d9f768275ab8ca2397756d509bf5e101843f46c6338be7ac7db66c1d"
+      },
+      "author_ilean": {
+        "bytes": 8797,
+        "sha256": "4e0d609eea76b4df931797a4b31f35e02d864623a27a173cae23bb1010f8e48f"
+      },
+      "log": {
+        "bytes": 120,
+        "sha256": "72d4e70367f38b7e32e2969e735689151f6b32012d5c8b629c3d813a7090d8e7"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepFiniteRangeMarkedCylinderBracketScaledTimes",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 7.317
+    },
+    "ASEPGenericFiniteL1Limit": {
+      "module": "ASEPGenericFiniteL1Limit",
+      "source": {
+        "bytes": 1463,
+        "sha256": "f7c897d989453f4903d81841d1a633348e38c7c68736336b93cbe57f73aa9d54"
+      },
+      "imports": [
+        "ASEPFiniteRangeMarkedCylinderBracketScaledTimes"
+      ],
+      "fresh_olean": {
+        "bytes": 84024,
+        "sha256": "658e1cc8f168103def2577d1075e422b68fb9f0f32d1f7b3b23775629fd2328d"
+      },
+      "fresh_ilean": {
+        "bytes": 4465,
+        "sha256": "e2f94477f308a0dc5c01a3e525601d7f43f76f0490a369493d71bb4852dfa247"
+      },
+      "author_olean": {
+        "bytes": 84024,
+        "sha256": "658e1cc8f168103def2577d1075e422b68fb9f0f32d1f7b3b23775629fd2328d"
+      },
+      "author_ilean": {
+        "bytes": 4465,
+        "sha256": "e2f94477f308a0dc5c01a3e525601d7f43f76f0490a369493d71bb4852dfa247"
+      },
+      "log": {
+        "bytes": 97,
+        "sha256": "79924d54ca06aeff9a4b3329a81a2881ec353d2309b30ae9df287dbd6b37e301"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepGenericFiniteL1Limit",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 6.323
+    },
+    "ASEPGenericBlockRowSelectedTelescoping": {
+      "module": "ASEPGenericBlockRowSelectedTelescoping",
+      "source": {
+        "bytes": 1282,
+        "sha256": "9f72bee521fb3d23461f993cfbef07f26e91927088f7664c7785a040dbaf7d4b"
+      },
+      "imports": [
+        "ASEPGenericFiniteL1Limit"
+      ],
+      "fresh_olean": {
+        "bytes": 75552,
+        "sha256": "9b0c872e24cef38ab7a9921c95f5c304cb08d0d3464c95b8a852254b7e744870"
+      },
+      "fresh_ilean": {
+        "bytes": 3303,
+        "sha256": "429892d8c25730c084bc26bdb4f3b95a84a8c142352d72cd8418b8b075b8ab44"
+      },
+      "author_olean": {
+        "bytes": 75552,
+        "sha256": "9b0c872e24cef38ab7a9921c95f5c304cb08d0d3464c95b8a852254b7e744870"
+      },
+      "author_ilean": {
+        "bytes": 3303,
+        "sha256": "429892d8c25730c084bc26bdb4f3b95a84a8c142352d72cd8418b8b075b8ab44"
+      },
+      "log": {
+        "bytes": 214,
+        "sha256": "3347b00c924b8fc4374c46f5df67a2b6d442217e2a558ee92ab1481556ac0866"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepBlockRowSelectedTelescoping",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepBlockRowSelectedScaledTelescoping",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 5.808
+    },
+    "ASEPGenericL1SubLimit": {
+      "module": "ASEPGenericL1SubLimit",
+      "source": {
+        "bytes": 931,
+        "sha256": "512f3f3ccf2518aa7d215d4e85619d62996aa5d7fea171deea1c91a25bf7a59f"
+      },
+      "imports": [
+        "ASEPGenericBlockRowSelectedTelescoping"
+      ],
+      "fresh_olean": {
+        "bytes": 75344,
+        "sha256": "c59f3280743be58a08eb1c639adddb5b603deeba3fa521d587e86a87b259d5dc"
+      },
+      "fresh_ilean": {
+        "bytes": 3439,
+        "sha256": "6c016bca5f923b363ecc2bdb4feb8200e1a2703ac79e2c8446f67d8052cd371b"
+      },
+      "author_olean": {
+        "bytes": 75344,
+        "sha256": "c59f3280743be58a08eb1c639adddb5b603deeba3fa521d587e86a87b259d5dc"
+      },
+      "author_ilean": {
+        "bytes": 3439,
+        "sha256": "6c016bca5f923b363ecc2bdb4feb8200e1a2703ac79e2c8446f67d8052cd371b"
+      },
+      "log": {
+        "bytes": 94,
+        "sha256": "55777b93c3eca7e8dcbed603ebd2158864feac8fa608097eeb2dd82ccdf242b4"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepGenericL1SubLimit",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 6.133
+    },
+    "ASEPFiniteRangeMarkedCylinderJointCharacteristic": {
+      "module": "ASEPFiniteRangeMarkedCylinderJointCharacteristic",
+      "source": {
+        "bytes": 8389,
+        "sha256": "57bbba0b3a085edbb0481719403c0e93254dc1c110ae4a9521fa45cc071f4be2"
+      },
+      "imports": [
+        "ASEPGenericL1SubLimit",
+        "ASEPGenericTailShiftLimit"
+      ],
+      "fresh_olean": {
+        "bytes": 581048,
+        "sha256": "89f3425c70722839abf685d1cfe1a00414357ec22db0c571bec3164600159a0e"
+      },
+      "fresh_ilean": {
+        "bytes": 17577,
+        "sha256": "97b6629df48a72ef50003b4fa298722d45c1cdb9547cbeae6f1990bedb2e8363"
+      },
+      "author_olean": {
+        "bytes": 581048,
+        "sha256": "89f3425c70722839abf685d1cfe1a00414357ec22db0c571bec3164600159a0e"
+      },
+      "author_ilean": {
+        "bytes": 17577,
+        "sha256": "97b6629df48a72ef50003b4fa298722d45c1cdb9547cbeae6f1990bedb2e8363"
+      },
+      "log": {
+        "bytes": 121,
+        "sha256": "f5a948d98a8c93d3670ff0fc3a94054f7446b9198805ac91f07a12bb32a092c8"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepFiniteRangeMarkedCylinderJointCharacteristic",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 9.036
+    },
+    "ASEPFiniteRangeMarkedCompletedScaledIncrementAbs": {
+      "module": "ASEPFiniteRangeMarkedCompletedScaledIncrementAbs",
+      "source": {
+        "bytes": 3908,
+        "sha256": "7dfaf95c4e05c326012b31c77b63dd85093a754b8e44817e3d4f60e63d22cace"
+      },
+      "imports": [
+        "ASEPFiniteRangeMarkedCylinderJointCharacteristic",
+        "ASEPGenericProbabilityAbsoluteSquareBound"
+      ],
+      "fresh_olean": {
+        "bytes": 469856,
+        "sha256": "136cc8b30270e8e4c3b870dffeffe1a4fa70b941b927374c7e754dc75f602637"
+      },
+      "fresh_ilean": {
+        "bytes": 11181,
+        "sha256": "def07a0e81511addfd1cabd28ef5a5b34bbc2c490a9604eda2bae3f5578dbefc"
+      },
+      "author_olean": {
+        "bytes": 469856,
+        "sha256": "136cc8b30270e8e4c3b870dffeffe1a4fa70b941b927374c7e754dc75f602637"
+      },
+      "author_ilean": {
+        "bytes": 11181,
+        "sha256": "def07a0e81511addfd1cabd28ef5a5b34bbc2c490a9604eda2bae3f5578dbefc"
+      },
+      "log": {
+        "bytes": 294,
+        "sha256": "edb257a00da15ae7ecfb96e2169b58b0ab0e677a75843236596e509b4ffad3af"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepFiniteRangeMarkedCompletedScaledIncrementAbs",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 9.527
+    },
+    "ASEPFiniteRangeMarkedCompletedJointCharacteristic": {
+      "module": "ASEPFiniteRangeMarkedCompletedJointCharacteristic",
+      "source": {
+        "bytes": 7368,
+        "sha256": "4fe278bc6333a76fc0bd5a6b37ce9d24109879a87f9336bd7499aedf388d7f01"
+      },
+      "imports": [
+        "ASEPFiniteRangeMarkedCompletedScaledIncrementAbs",
+        "ASEPGenericDoubleLimitTransfer"
+      ],
+      "fresh_olean": {
+        "bytes": 347128,
+        "sha256": "7368c4289a55f263ef95c4eab93053e74fb0c946d0aa6b8218c052ae6b05c188"
+      },
+      "fresh_ilean": {
+        "bytes": 18528,
+        "sha256": "ca37424323dc6dfb14fce96709295fc65e7591fd621a195116dd2032fb333d0e"
+      },
+      "author_olean": {
+        "bytes": 347128,
+        "sha256": "7368c4289a55f263ef95c4eab93053e74fb0c946d0aa6b8218c052ae6b05c188"
+      },
+      "author_ilean": {
+        "bytes": 18528,
+        "sha256": "ca37424323dc6dfb14fce96709295fc65e7591fd621a195116dd2032fb333d0e"
+      },
+      "log": {
+        "bytes": 124,
+        "sha256": "ee9356d1a30dfa6d7ebbfb7ca3db7d160735a1df8d87a36de077f64130dcdab6"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepFiniteRangeMarkedCompletedJointCharacteristic",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 9.085
+    },
+    "ASEPFiniteRangeMarkedCylinderScale": {
+      "module": "ASEPFiniteRangeMarkedCylinderScale",
+      "source": {
+        "bytes": 3888,
+        "sha256": "8c611131aca757bb2c339581b2d93ab9f963eed03805ec68a8ca1e131bdd57e1"
+      },
+      "imports": [
+        "ASEPFiniteRangeMarkedCompletedJointCharacteristic"
+      ],
+      "fresh_olean": {
+        "bytes": 139440,
+        "sha256": "c7c9db5291511c09b9d3342d8e077e058b89ef787d3847e59426a918f545298a"
+      },
+      "fresh_ilean": {
+        "bytes": 11109,
+        "sha256": "f9d0981424149d3055b9ab2133284b81fa1fbcc9e109ac7ce15eec5b387e2ed9"
+      },
+      "author_olean": {
+        "bytes": 139440,
+        "sha256": "c7c9db5291511c09b9d3342d8e077e058b89ef787d3847e59426a918f545298a"
+      },
+      "author_ilean": {
+        "bytes": 11109,
+        "sha256": "f9d0981424149d3055b9ab2133284b81fa1fbcc9e109ac7ce15eec5b387e2ed9"
+      },
+      "log": {
+        "bytes": 529,
+        "sha256": "eb3bf628af69f8564085322c2f33ffd08d821f17771e7612cc3c6d32bd1bb94e"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepScaledCylinderSupport",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepScaledCylinderLp",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepFiniteRangeCylinderScaleGeneratorEval",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepFiniteRangeCylinderScaleGeneratorLp",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepFiniteRangeMarkedCylinderScaleGraph",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 8.306
+    },
+    "ASEPFiniteRangeMarkedCylinderMartingaleScale": {
+      "module": "ASEPFiniteRangeMarkedCylinderMartingaleScale",
+      "source": {
+        "bytes": 4227,
+        "sha256": "136228b83148dcdf4570397b06671bc14a1de79d3dd9e05674de04519b8ed71f"
+      },
+      "imports": [
+        "ASEPFiniteRangeMarkedCylinderScale"
+      ],
+      "fresh_olean": {
+        "bytes": 250608,
+        "sha256": "4d15d16134c7b759aeaece8d96a3be40e0fbed84700acf3c5abb5da2d24759b4"
+      },
+      "fresh_ilean": {
+        "bytes": 12311,
+        "sha256": "23468fdd95db0c1af8ef5b45165eaeaf72af058f3516fec799e60e68a4ee855f"
+      },
+      "author_olean": {
+        "bytes": 250608,
+        "sha256": "4d15d16134c7b759aeaece8d96a3be40e0fbed84700acf3c5abb5da2d24759b4"
+      },
+      "author_ilean": {
+        "bytes": 12311,
+        "sha256": "23468fdd95db0c1af8ef5b45165eaeaf72af058f3516fec799e60e68a4ee855f"
+      },
+      "log": {
+        "bytes": 574,
+        "sha256": "4660f84537695aeb12bf7ed499260959015edf4b67d9f09ca1116145cc4c6c1a"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepFiniteRangeMarkedEnvCylinderScale",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepFiniteRangeMarkedEnvCylinderGeneratorScale",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepFiniteRangeMarkedSupIntegratedScale",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepFiniteRangeMarkedEnvMartingaleScaleAE",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepFiniteRangeMarkedCylinderMartingaleL2Scale",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 10.832
+    },
+    "ASEPFiniteRangeMarkedTwoAxisJointCharacteristic": {
+      "module": "ASEPFiniteRangeMarkedTwoAxisJointCharacteristic",
+      "source": {
+        "bytes": 8627,
+        "sha256": "211cac58eb34084610064d66f5a4000a0861a068e1622e056b8dc6bf5390f0d8"
+      },
+      "imports": [
+        "ASEPFiniteRangeMarkedCylinderMartingaleScale"
+      ],
+      "fresh_olean": {
+        "bytes": 407960,
+        "sha256": "635f30267296d4ef836752e5cfbdfcee9aa6736418096abfde44d19793f6a839"
+      },
+      "fresh_ilean": {
+        "bytes": 18220,
+        "sha256": "0319496a62c323d4ba1dd18b202f666aba6c5ca75e89d3ac47e16b199e083d35"
+      },
+      "author_olean": {
+        "bytes": 407960,
+        "sha256": "635f30267296d4ef836752e5cfbdfcee9aa6736418096abfde44d19793f6a839"
+      },
+      "author_ilean": {
+        "bytes": 18220,
+        "sha256": "0319496a62c323d4ba1dd18b202f666aba6c5ca75e89d3ac47e16b199e083d35"
+      },
+      "log": {
+        "bytes": 120,
+        "sha256": "478496a1bd1fe062f05b94ec6ba6740a561b5d123074b48b92aa3128171693bb"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepFiniteRangeMarkedTwoAxisJointCharacteristic",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 9.372
+    },
+    "ASEPFiniteRangeMarkedPhysicalJointCharacteristic": {
+      "module": "ASEPFiniteRangeMarkedPhysicalJointCharacteristic",
+      "source": {
+        "bytes": 6762,
+        "sha256": "0843f2186e6c78f397c18a31ffc3d2cc7e447227a54caa88a1a6535dad5546a1"
+      },
+      "imports": [
+        "ASEPFiniteRangeMarkedTaggedKVVectorStrictMomentBracket",
+        "ASEPFiniteRangeMarkedTwoAxisJointCharacteristic",
+        "ASEPGenericTwoAxisCharacteristicTransfer"
+      ],
+      "fresh_olean": {
+        "bytes": 1368128,
+        "sha256": "c6674f424234fc0d3eb43d6d0ee3717f224bbf982c1e462cd42f391b2f3a1a91"
+      },
+      "fresh_ilean": {
+        "bytes": 19309,
+        "sha256": "d9066178575c274f6908d97d31316abf4e57d3d0b7db4c06108f42b9b320d4ec"
+      },
+      "author_olean": {
+        "bytes": 1368128,
+        "sha256": "c6674f424234fc0d3eb43d6d0ee3717f224bbf982c1e462cd42f391b2f3a1a91"
+      },
+      "author_ilean": {
+        "bytes": 19309,
+        "sha256": "d9066178575c274f6908d97d31316abf4e57d3d0b7db4c06108f42b9b320d4ec"
+      },
+      "log": {
+        "bytes": 129,
+        "sha256": "b9559a9d883a2cdcd4a22dbcd105a15a2b3b76d33f9581661d5263e1f995d59f"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepFiniteRangeActualMarkedPhysicalJointCharacteristic",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 9.86
+    },
+    "ASEPFiniteRangeGeneratingSupportUnconditionalPhysicalJointCharacteristic": {
+      "module": "ASEPFiniteRangeGeneratingSupportUnconditionalPhysicalJointCharacteristic",
+      "source": {
+        "bytes": 3548,
+        "sha256": "e00b243f894e76b2a43cc870dba3b0f99d9691ccb0becb011cbf5719a0385dcb"
+      },
+      "imports": [
+        "ASEPFiniteRangeGeneratingSupportUnconditionalModelFCLTCovarianceData",
+        "ASEPFiniteRangeMarkedPhysicalJointCharacteristic"
+      ],
+      "fresh_olean": {
+        "bytes": 285184,
+        "sha256": "b880a86672f90c31ac82f1c767d6d7fedfc703d2ea1f11815c1503d49985f3ff"
+      },
+      "fresh_ilean": {
+        "bytes": 12248,
+        "sha256": "3501ba5568ff0ad67b763be2142dae15948364d210e7e3e09bede90b15004fb3"
+      },
+      "author_olean": {
+        "bytes": 285184,
+        "sha256": "b880a86672f90c31ac82f1c767d6d7fedfc703d2ea1f11815c1503d49985f3ff"
+      },
+      "author_ilean": {
+        "bytes": 12248,
+        "sha256": "3501ba5568ff0ad67b763be2142dae15948364d210e7e3e09bede90b15004fb3"
+      },
+      "log": {
+        "bytes": 147,
+        "sha256": "067801748781c5842ce43dd6fe44a4398c5dc8753866aa058f1a69d62bdbcf54"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepFiniteRangeGeneratingSupportUnconditionalPhysicalJointCharacteristic",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 9.158
+    },
+    "ASEPGenericEndpointCharacteristicTransfer": {
+      "module": "ASEPGenericEndpointCharacteristicTransfer",
+      "source": {
+        "bytes": 4186,
+        "sha256": "6c9744556e89aa522cbc09603d640add55171d11e53ce72680aa4efceed4d68b"
+      },
+      "imports": [
+        "ASEPGenericScaledEndpointL1",
+        "ASEPGenericCharacteristicPhaseDistance"
+      ],
+      "fresh_olean": {
+        "bytes": 213152,
+        "sha256": "64d4630de5390f5cad4e5be228a2645dfdf407900b33c501c97b3226ac1e13ce"
+      },
+      "fresh_ilean": {
+        "bytes": 9476,
+        "sha256": "6b892b4577fddaca1e2fc44048805d303c78879ec4ee251d9e92d6afdc9a258e"
+      },
+      "author_olean": {
+        "bytes": 213152,
+        "sha256": "64d4630de5390f5cad4e5be228a2645dfdf407900b33c501c97b3226ac1e13ce"
+      },
+      "author_ilean": {
+        "bytes": 9476,
+        "sha256": "6b892b4577fddaca1e2fc44048805d303c78879ec4ee251d9e92d6afdc9a258e"
+      },
+      "log": {
+        "bytes": 114,
+        "sha256": "c566a9e3d363e8c3a9d22e0338f5f62ca109408c365d309c9df6b521c6fed82d"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepGenericEndpointCharacteristicTransfer",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 6.58
+    },
+    "ASEPGenericRealFloorDiffusiveScale": {
+      "module": "ASEPGenericRealFloorDiffusiveScale",
+      "source": {
+        "bytes": 1300,
+        "sha256": "74381df3b69a2215bbc2a9120a292fa77a2e32788083acf3a1c3e512352b1902"
+      },
+      "imports": [
+        "ASEPGenericScaledEndpointL1"
+      ],
+      "fresh_olean": {
+        "bytes": 169632,
+        "sha256": "6c08f89df25893fe8eec729e77efbd25f2224211425c9ca914e029da5196f7d8"
+      },
+      "fresh_ilean": {
+        "bytes": 3787,
+        "sha256": "54fe300d20694ff74d23c89b23f53e05bf41b4be6dd0bf7261d02264a2843e1c"
+      },
+      "author_olean": {
+        "bytes": 169632,
+        "sha256": "6c08f89df25893fe8eec729e77efbd25f2224211425c9ca914e029da5196f7d8"
+      },
+      "author_ilean": {
+        "bytes": 3787,
+        "sha256": "54fe300d20694ff74d23c89b23f53e05bf41b4be6dd0bf7261d02264a2843e1c"
+      },
+      "log": {
+        "bytes": 107,
+        "sha256": "73ad8a97f915b64009f402ab10167ac541b821fa6e7f944e72eacfb01af160c4"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepGenericRealFloorDiffusiveScale",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 6.096
+    },
+    "ASEPGenericRealScaledEndpointL1": {
+      "module": "ASEPGenericRealScaledEndpointL1",
+      "source": {
+        "bytes": 3219,
+        "sha256": "0b23138173c98da986d458c3c8fcc4d95abe498750a6fc30a6a537f3ea566c16"
+      },
+      "imports": [
+        "ASEPGenericProbabilityAbsoluteSquareBound"
+      ],
+      "fresh_olean": {
+        "bytes": 426528,
+        "sha256": "1305bead04b13dd8c169ed46ffa004c626413c9b9ecb643975e1283a74a3baa1"
+      },
+      "fresh_ilean": {
+        "bytes": 8591,
+        "sha256": "a06c13487a7f6acfa9cad580e3c0217f373e6605b8d7293164f6cbf82c228fdd"
+      },
+      "author_olean": {
+        "bytes": 426528,
+        "sha256": "1305bead04b13dd8c169ed46ffa004c626413c9b9ecb643975e1283a74a3baa1"
+      },
+      "author_ilean": {
+        "bytes": 8591,
+        "sha256": "a06c13487a7f6acfa9cad580e3c0217f373e6605b8d7293164f6cbf82c228fdd"
+      },
+      "log": {
+        "bytes": 104,
+        "sha256": "b9f43272d5030b22d6c3db06e7dd0a1787b34ff6f1a49c3828705e8a645ede8c"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepGenericRealScaledEndpointL1",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 7.868
+    },
+    "ASEPGenericTorusCharacter": {
+      "module": "ASEPGenericTorusCharacter",
+      "source": {
+        "bytes": 1994,
+        "sha256": "69cd92a51406cf7b70cee6edcee71d0fcde73a88975c0c63f7908b708e7e8f6f"
+      },
+      "imports": [
+        "Mathlib.Topology.ContinuousMap.StoneWeierstrass",
+        "Mathlib.MeasureTheory.Measure.CharacteristicFunction"
+      ],
+      "fresh_olean": {
+        "bytes": 133816,
+        "sha256": "6010cc6ecb7b27cfba1f1e9b94796167c4680fbde4c8e0d1d41a51302ebbbdd1"
+      },
+      "fresh_ilean": {
+        "bytes": 7039,
+        "sha256": "0b3e55af0d16c7e1032b6796785baa81f82858d47b3ed1b4afb480ab8fde3c75"
+      },
+      "author_olean": {
+        "bytes": 133816,
+        "sha256": "6010cc6ecb7b27cfba1f1e9b94796167c4680fbde4c8e0d1d41a51302ebbbdd1"
+      },
+      "author_ilean": {
+        "bytes": 7039,
+        "sha256": "0b3e55af0d16c7e1032b6796785baa81f82858d47b3ed1b4afb480ab8fde3c75"
+      },
+      "log": {
+        "bytes": 380,
+        "sha256": "c08837f7a93fc26b20a72c19686c74c4398e39da01809c8d35ceaf2fe049370c"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepTorusCharacterZero",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepTorusCharacterAdd",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepTorusCharacterStar",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepTorusCharacterCoord",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 5.287
+    },
+    "ASEPGenericRealScaleEndpointMartingale": {
+      "module": "ASEPGenericRealScaleEndpointMartingale",
+      "source": {
+        "bytes": 3582,
+        "sha256": "f4174019476acc39190bdb006d0f58251e82172de8535944b2c55f39ef014a1b"
+      },
+      "imports": [
+        "ASEPGenericRealFloorDiffusiveScale"
+      ],
+      "fresh_olean": {
+        "bytes": 472856,
+        "sha256": "a207ff799ebdf6b57212976c7cb12a6691447627799e08d7e2d1d5d6b6ac21c5"
+      },
+      "fresh_ilean": {
+        "bytes": 9686,
+        "sha256": "45e6caaff7544c57ad8e6c1dbea096a0dcecce720058f7474e82491d280bbf35"
+      },
+      "author_olean": {
+        "bytes": 472856,
+        "sha256": "a207ff799ebdf6b57212976c7cb12a6691447627799e08d7e2d1d5d6b6ac21c5"
+      },
+      "author_ilean": {
+        "bytes": 9686,
+        "sha256": "45e6caaff7544c57ad8e6c1dbea096a0dcecce720058f7474e82491d280bbf35"
+      },
+      "log": {
+        "bytes": 613,
+        "sha256": "8c11aade01c70fe345ca13c75a650c18ab1ed3439e553257329bf8facd280775"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepGenericRealScaleEndpointMartingale",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 8.392
+    },
+    "ASEPGenericTorusCharacterAlgebra": {
+      "module": "ASEPGenericTorusCharacterAlgebra",
+      "source": {
+        "bytes": 3785,
+        "sha256": "e8039ae6e7502298afc3aeb8d0d56afb5cf7176408bec3154c5652d4b31d91ee"
+      },
+      "imports": [
+        "ASEPGenericTorusCharacter"
+      ],
+      "fresh_olean": {
+        "bytes": 251720,
+        "sha256": "7a6adbbd82f5d79ed1e2a7c81961e34cb2ea358af23fc291fdec90a6dea102f1"
+      },
+      "fresh_ilean": {
+        "bytes": 11407,
+        "sha256": "484f8e1485cba91b31d9b23e5eb09901174fa2ee5d8231b881b80cae7719327f"
+      },
+      "author_olean": {
+        "bytes": 251720,
+        "sha256": "7a6adbbd82f5d79ed1e2a7c81961e34cb2ea358af23fc291fdec90a6dea102f1"
+      },
+      "author_ilean": {
+        "bytes": 11407,
+        "sha256": "484f8e1485cba91b31d9b23e5eb09901174fa2ee5d8231b881b80cae7719327f"
+      },
+      "log": {
+        "bytes": 992,
+        "sha256": "949a1e6d882af8ca0f2099e7945be9736b3e8cd69059fc7775e66071981b07de"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepTorusCharacterMem",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepTorusCharacterSpanMul",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepTorusCharacterSpanStar",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepTorusCharacterAlgebraDense",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepTorusCharacterApprox",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 6.877
+    },
+    "ASEPGenericRealScalePhysicalEndpoint": {
+      "module": "ASEPGenericRealScalePhysicalEndpoint",
+      "source": {
+        "bytes": 2906,
+        "sha256": "44e7c1f9599a9650a25b2a807aec5d872fb9cbf8f6f38152dcad2682b8332dba"
+      },
+      "imports": [
+        "ASEPGenericRealScaleEndpointMartingale",
+        "ASEPGenericRealScaledEndpointL1"
+      ],
+      "fresh_olean": {
+        "bytes": 162464,
+        "sha256": "108310551f3e0573db4d0a4670e63be9fe631fce88ddaf107567ad8bf3c1ab7c"
+      },
+      "fresh_ilean": {
+        "bytes": 7401,
+        "sha256": "7a4cfa13077a42c68adcd92120f19b0c39869691fecaa6eab95fe6a49580759d"
+      },
+      "author_olean": {
+        "bytes": 162464,
+        "sha256": "108310551f3e0573db4d0a4670e63be9fe631fce88ddaf107567ad8bf3c1ab7c"
+      },
+      "author_ilean": {
+        "bytes": 7401,
+        "sha256": "7a4cfa13077a42c68adcd92120f19b0c39869691fecaa6eab95fe6a49580759d"
+      },
+      "log": {
+        "bytes": 109,
+        "sha256": "152d8b835712f91baee95914cdc18da51ac6a79524dd1609185487f7932cff9e"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepGenericRealScalePhysicalEndpoint",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 7.424
+    },
+    "ASEPGenericTorusWeak": {
+      "module": "ASEPGenericTorusWeak",
+      "source": {
+        "bytes": 2917,
+        "sha256": "a21e3f35486e1138dbc3583328fc75d8285905426da0a77982146e90932788d2"
+      },
+      "imports": [
+        "ASEPGenericTorusCharacterAlgebra"
+      ],
+      "fresh_olean": {
+        "bytes": 264440,
+        "sha256": "3855035edfe1b11ea557b0d0df0a616f87d50bb46f0e4433b6638e987d9a8dcd"
+      },
+      "fresh_ilean": {
+        "bytes": 9083,
+        "sha256": "1231d6a4eece7dc1ca3681a0c11cef6c227d32f821ceaf3dec1ae63f79f2e957"
+      },
+      "author_olean": {
+        "bytes": 264440,
+        "sha256": "3855035edfe1b11ea557b0d0df0a616f87d50bb46f0e4433b6638e987d9a8dcd"
+      },
+      "author_ilean": {
+        "bytes": 9083,
+        "sha256": "1231d6a4eece7dc1ca3681a0c11cef6c227d32f821ceaf3dec1ae63f79f2e957"
+      },
+      "log": {
+        "bytes": 202,
+        "sha256": "2945068a1980784121c5bb727170a8fa1a119b2a5e523c80cf5ff3490745c3fd"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepGenericTorusContinuousIntegrable",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepGenericTorusWeak",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 5.659
+    },
+    "ASEPFiniteRangeMarkedPhysicalJointCharacteristicReal": {
+      "module": "ASEPFiniteRangeMarkedPhysicalJointCharacteristicReal",
+      "source": {
+        "bytes": 10152,
+        "sha256": "c684e068e9cb1db2f0476ef1cd8f1e8eb781685424bdc215b8f750be2ce5d62b"
+      },
+      "imports": [
+        "ASEPFiniteRangeMarkedTaggedKVVectorStrictMomentBracket",
+        "ASEPFiniteRangeMarkedTwoAxisJointCharacteristic",
+        "ASEPGenericTwoAxisCharacteristicTransfer",
+        "ASEPGenericRealScalePhysicalEndpoint",
+        "ASEPGenericEndpointCharacteristicTransfer",
+        "ASEPFiniteRangeMarkedMartingaleGridEnergy"
+      ],
+      "fresh_olean": {
+        "bytes": 1537200,
+        "sha256": "9621de4baa773a3b197c783bcbce39300bccbeac1e6d311be33cb96637ad3ae1"
+      },
+      "fresh_ilean": {
+        "bytes": 23661,
+        "sha256": "cf21999c9912020ce5a18b5b39eb4fcdbcf43d3824690869ebe4e089b8c22c62"
+      },
+      "author_olean": {
+        "bytes": 1537200,
+        "sha256": "9621de4baa773a3b197c783bcbce39300bccbeac1e6d311be33cb96637ad3ae1"
+      },
+      "author_ilean": {
+        "bytes": 23661,
+        "sha256": "cf21999c9912020ce5a18b5b39eb4fcdbcf43d3824690869ebe4e089b8c22c62"
+      },
+      "log": {
+        "bytes": 133,
+        "sha256": "0bab9c722e1d058a05bd39b08220d74af489780b5c3167b6d5522363c37914d6"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepFiniteRangeActualMarkedPhysicalJointCharacteristicReal",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 13.716
+    },
+    "ASEPGenericTorusEncode": {
+      "module": "ASEPGenericTorusEncode",
+      "source": {
+        "bytes": 1578,
+        "sha256": "2601704ab412e51fc36528ee64dac6631147a89598e90ff65aa951559ae5804f"
+      },
+      "imports": [
+        "ASEPGenericTorusWeak",
+        "ASEPGenericEndpointCharacteristicTransfer"
+      ],
+      "fresh_olean": {
+        "bytes": 157240,
+        "sha256": "70d49888c2453b7fe8543b9fb983bd8b1d3524371b2ec8c8c57c8ef8dded3b39"
+      },
+      "fresh_ilean": {
+        "bytes": 7245,
+        "sha256": "370c630d06439a2e875f705dc7520f4453f6ec7503b9f894096bb19e86fc64e9"
+      },
+      "author_olean": {
+        "bytes": 157240,
+        "sha256": "70d49888c2453b7fe8543b9fb983bd8b1d3524371b2ec8c8c57c8ef8dded3b39"
+      },
+      "author_ilean": {
+        "bytes": 7245,
+        "sha256": "370c630d06439a2e875f705dc7520f4453f6ec7503b9f894096bb19e86fc64e9"
+      },
+      "log": {
+        "bytes": 345,
+        "sha256": "8ceaf2beb31ebb6d058e696714594a40b9e2cc83d0256929b0e23302d9c1b940"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepTorusDecodeEncode",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepTorusEncodeCharacter",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 6.427
+    },
+    "ASEPFiniteRangeGeneratingSupportUnconditionalPhysicalJointCharacteristicReal": {
+      "module": "ASEPFiniteRangeGeneratingSupportUnconditionalPhysicalJointCharacteristicReal",
+      "source": {
+        "bytes": 3542,
+        "sha256": "e69d247c48834dfb62de83b045df1acee5a12f075e044b5a1fc1af0f8320698f"
+      },
+      "imports": [
+        "ASEPFiniteRangeGeneratingSupportUnconditionalModelFCLTCovarianceData",
+        "ASEPFiniteRangeMarkedPhysicalJointCharacteristicReal"
+      ],
+      "fresh_olean": {
+        "bytes": 284368,
+        "sha256": "7bb372567d2b7c87cfebabe7a048c984e77972be7b88739e1665c36c7abdd0ef"
+      },
+      "fresh_ilean": {
+        "bytes": 11975,
+        "sha256": "d698900be05482808f70e8afd1534d7d6a709aaa79f6f8abbee2c3d7cd45ec64"
+      },
+      "author_olean": {
+        "bytes": 284368,
+        "sha256": "7bb372567d2b7c87cfebabe7a048c984e77972be7b88739e1665c36c7abdd0ef"
+      },
+      "author_ilean": {
+        "bytes": 11975,
+        "sha256": "d698900be05482808f70e8afd1534d7d6a709aaa79f6f8abbee2c3d7cd45ec64"
+      },
+      "log": {
+        "bytes": 151,
+        "sha256": "79eb584d9fd31b521314654f28b31aec9916b1ee17d04bebcad79717f59b108a"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepFiniteRangeGeneratingSupportUnconditionalPhysicalJointCharacteristicReal",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 8.995
+    },
+    "ASEPGenericFiniteWeakCharacteristic": {
+      "module": "ASEPGenericFiniteWeakCharacteristic",
+      "source": {
+        "bytes": 5706,
+        "sha256": "32c8b46f60cb0b6d7313990384af328c10b02e1d584828a2319c053f04db8ad4"
+      },
+      "imports": [
+        "ASEPGenericTorusEncode"
+      ],
+      "fresh_olean": {
+        "bytes": 400184,
+        "sha256": "3d6a89b003fa2f82a01dc47e9de4d8b3aaf080340e393785e710b33581b7c9c8"
+      },
+      "fresh_ilean": {
+        "bytes": 15559,
+        "sha256": "1a3638c4ac8bc6ba315f09ba73ab15e89127b58577263e2fa5533c1b9c6d3bb3"
+      },
+      "author_olean": {
+        "bytes": 400184,
+        "sha256": "3d6a89b003fa2f82a01dc47e9de4d8b3aaf080340e393785e710b33581b7c9c8"
+      },
+      "author_ilean": {
+        "bytes": 15559,
+        "sha256": "1a3638c4ac8bc6ba315f09ba73ab15e89127b58577263e2fa5533c1b9c6d3bb3"
+      },
+      "log": {
+        "bytes": 482,
+        "sha256": "b39b5e5391b52e128bb69c8d3073c013be2edea4bbc53e2935f250b363d0ce0f"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepGenericFiniteTorusTransfer",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepGenericFiniteWeakCharacteristic",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 8.407
+    },
+    "ASEPGenericFiniteLinearGaussian": {
+      "module": "ASEPGenericFiniteLinearGaussian",
+      "source": {
+        "bytes": 2949,
+        "sha256": "dd725331d3624db70c55528348ea23a5e20c430c8a8d4d303ee0dd491c844608"
+      },
+      "imports": [
+        "ASEPGenericFiniteWeakCharacteristic",
+        "Mathlib.Probability.Distributions.Gaussian.Real"
+      ],
+      "fresh_olean": {
+        "bytes": 197304,
+        "sha256": "d6687eba127c75fdccd371ef8466da5caf720ff2c0e379cf514d0a505ea660a1"
+      },
+      "fresh_ilean": {
+        "bytes": 9815,
+        "sha256": "08bb5cadc7580d228b72066bb1279ffb6225033826ddd96bedf9f31f404ef7d3"
+      },
+      "author_olean": {
+        "bytes": 197304,
+        "sha256": "d6687eba127c75fdccd371ef8466da5caf720ff2c0e379cf514d0a505ea660a1"
+      },
+      "author_ilean": {
+        "bytes": 9815,
+        "sha256": "08bb5cadc7580d228b72066bb1279ffb6225033826ddd96bedf9f31f404ef7d3"
+      },
+      "log": {
+        "bytes": 373,
+        "sha256": "fa168ed48bd5c174f85169df708468f4effd55f759089f6e6ad716977b71c740"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepFiniteLinearGaussianProbability",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepFiniteLinearGaussianCharacteristic",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 8.477
+    },
+    "ASEPGenericFiniteTail": {
+      "module": "ASEPGenericFiniteTail",
+      "source": {
+        "bytes": 2827,
+        "sha256": "5548d64660da01cf5c830941bc7ecb76ec08bf0728e020e5baf74397b8682723"
+      },
+      "imports": [
+        "ASEPGenericFiniteLinearGaussian"
+      ],
+      "fresh_olean": {
+        "bytes": 213608,
+        "sha256": "bb47dcab401d9ba4225d83c7581adbed58e81f35f52e6616f06894542c5c4bf1"
+      },
+      "fresh_ilean": {
+        "bytes": 9756,
+        "sha256": "18f2e030efef7b16b34d2da5e38888dc5b52ed0223e1693e59cb02dc652816ac"
+      },
+      "author_olean": {
+        "bytes": 213608,
+        "sha256": "bb47dcab401d9ba4225d83c7581adbed58e81f35f52e6616f06894542c5c4bf1"
+      },
+      "author_ilean": {
+        "bytes": 9756,
+        "sha256": "18f2e030efef7b16b34d2da5e38888dc5b52ed0223e1693e59cb02dc652816ac"
+      },
+      "log": {
+        "bytes": 303,
+        "sha256": "7a8a370a6a71d6ea83525d88e73fc3b073cb2cb263dd538f8908fc874c98be76"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepGenericFiniteTailMeasurable",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepGenericFiniteTailDecay",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepGenericFiniteTailMoment",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 7.137
+    },
+    "ASEPGenericTwoAxisGramFactor": {
+      "module": "ASEPGenericTwoAxisGramFactor",
+      "source": {
+        "bytes": 1803,
+        "sha256": "463b8617893e83c8b1d7ec0e132d767a5a33e298f38ec54df195c903f4a42c34"
+      },
+      "imports": [
+        "ASEPFiniteRangeGeneratingSupportUnconditionalPhysicalJointCharacteristicReal",
+        "ASEPGenericFiniteLinearGaussian"
+      ],
+      "fresh_olean": {
+        "bytes": 285880,
+        "sha256": "c6f978d7a8637cdcd453074a660c906454f5e19f6a4504c6c84a73ec11c01bb9"
+      },
+      "fresh_ilean": {
+        "bytes": 5947,
+        "sha256": "6f316cd47bd93d2f0ce53b0caa5f90c38e850ca66243336485b4fd203a9b864f"
+      },
+      "author_olean": {
+        "bytes": 285880,
+        "sha256": "c6f978d7a8637cdcd453074a660c906454f5e19f6a4504c6c84a73ec11c01bb9"
+      },
+      "author_ilean": {
+        "bytes": 5947,
+        "sha256": "6f316cd47bd93d2f0ce53b0caa5f90c38e850ca66243336485b4fd203a9b864f"
+      },
+      "log": {
+        "bytes": 1032,
+        "sha256": "e9337199fca7aa6f499c7dc3e2f06745d8486910afd081116433a000834f0d77"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepGenericTwoAxisGramFactor",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 6.91
+    },
+    "ASEPGenericFiniteWeakMoment": {
+      "module": "ASEPGenericFiniteWeakMoment",
+      "source": {
+        "bytes": 1826,
+        "sha256": "16ca72945d569977938ccb24b085018b95a259c1f587b8859ec746baa4ae1e13"
+      },
+      "imports": [
+        "ASEPGenericFiniteTail"
+      ],
+      "fresh_olean": {
+        "bytes": 204184,
+        "sha256": "d4378eab31478afcdf578efa49e8289dd03c39caab295cb9082a2724ceca4716"
+      },
+      "fresh_ilean": {
+        "bytes": 6109,
+        "sha256": "176f707f976c0020e3bfc699ae99755c76f045cdca9ba57568807fec1fe0f003"
+      },
+      "author_olean": {
+        "bytes": 204184,
+        "sha256": "d4378eab31478afcdf578efa49e8289dd03c39caab295cb9082a2724ceca4716"
+      },
+      "author_ilean": {
+        "bytes": 6109,
+        "sha256": "176f707f976c0020e3bfc699ae99755c76f045cdca9ba57568807fec1fe0f003"
+      },
+      "log": {
+        "bytes": 252,
+        "sha256": "77fe31822276d419888661ff9cfca1dfee8ff38393c547e7de16c10fae67c078"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepGenericFiniteWeakMoment",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 7.571
+    },
+    "ASEPGenericTwoAxisGaussianBlocks": {
+      "module": "ASEPGenericTwoAxisGaussianBlocks",
+      "source": {
+        "bytes": 2036,
+        "sha256": "4d67667e51fa71ffcb90851a9a62d902b8098906144df0965526af2adf23d0eb"
+      },
+      "imports": [
+        "ASEPGenericTwoAxisGramFactor"
+      ],
+      "fresh_olean": {
+        "bytes": 260496,
+        "sha256": "b1ca2abb5fb27109486f4a8ef454aed1113693a85541d0afe1c4bacd0c6a3673"
+      },
+      "fresh_ilean": {
+        "bytes": 7291,
+        "sha256": "261eb83037c3c7c421e35fe18c638311f173dc50140a6d9ed07bd6bede25f91c"
+      },
+      "author_olean": {
+        "bytes": 260496,
+        "sha256": "b1ca2abb5fb27109486f4a8ef454aed1113693a85541d0afe1c4bacd0c6a3673"
+      },
+      "author_ilean": {
+        "bytes": 7291,
+        "sha256": "261eb83037c3c7c421e35fe18c638311f173dc50140a6d9ed07bd6bede25f91c"
+      },
+      "log": {
+        "bytes": 219,
+        "sha256": "d002dfaef73718be54587e7c2f9436c8030a49fa56a531ef4ecb3a8c52fe1090"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepTwoAxisGaussianBlockMatrixForm",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepTwoAxisGaussianBlocksCharacteristic",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 8.4
+    },
+    "ASEPGenericFiniteRVWeak": {
+      "module": "ASEPGenericFiniteRVWeak",
+      "source": {
+        "bytes": 2170,
+        "sha256": "92187a1dfecab8cea872883695a03d4912957bddd3a1609ad7a1c0b75c6f80c7"
+      },
+      "imports": [
+        "ASEPGenericFiniteWeakMoment"
+      ],
+      "fresh_olean": {
+        "bytes": 115720,
+        "sha256": "c78a13579a7745559a11291ece19e366f01c4453d047ef80aea435850e00abbf"
+      },
+      "fresh_ilean": {
+        "bytes": 5882,
+        "sha256": "6d227b198a2dc6f0e652a773a19c56c4328ae3449e8ccfd1b7d0ebe175a1409a"
+      },
+      "author_olean": {
+        "bytes": 115720,
+        "sha256": "c78a13579a7745559a11291ece19e366f01c4453d047ef80aea435850e00abbf"
+      },
+      "author_ilean": {
+        "bytes": 5882,
+        "sha256": "6d227b198a2dc6f0e652a773a19c56c4328ae3449e8ccfd1b7d0ebe175a1409a"
+      },
+      "log": {
+        "bytes": 96,
+        "sha256": "8828c55c661dd2725bd520c665162c298a540e7a479dc5181dd082195fd9ee94"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepGenericFiniteRVWeak",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 7.107
+    },
+    "ASEPGenericScaledEndpointMomentBound": {
+      "module": "ASEPGenericScaledEndpointMomentBound",
+      "source": {
+        "bytes": 1850,
+        "sha256": "03d0283eed269b5948e917bf7342f288ee5d4ef20a0a82cfaf47d8b94723ef66"
+      },
+      "imports": [
+        "ASEPGenericFiniteRVWeak"
+      ],
+      "fresh_olean": {
+        "bytes": 223336,
+        "sha256": "4bcef84b8d9495094c6e56586f63a67e67a69254178b33d7102fbe57d70b27bf"
+      },
+      "fresh_ilean": {
+        "bytes": 5515,
+        "sha256": "6844ea3b317449a826c75f8f1288e23db473f46a2ed82269dc97b50d90263d21"
+      },
+      "author_olean": {
+        "bytes": 223336,
+        "sha256": "4bcef84b8d9495094c6e56586f63a67e67a69254178b33d7102fbe57d70b27bf"
+      },
+      "author_ilean": {
+        "bytes": 5515,
+        "sha256": "6844ea3b317449a826c75f8f1288e23db473f46a2ed82269dc97b50d90263d21"
+      },
+      "log": {
+        "bytes": 269,
+        "sha256": "7abf2ce6e3cfd24774f66261777715efa7068d32c279dc6ca580b880c056aa25"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepGenericScaledEndpointMomentBound",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 7.279
+    },
+    "ASEPGenericScaledBlockMomentBound": {
+      "module": "ASEPGenericScaledBlockMomentBound",
+      "source": {
+        "bytes": 3019,
+        "sha256": "500a8eadc86266da6bfa7ed2f0bc84c6c1474884628793a85de0167f9b8756be"
+      },
+      "imports": [
+        "ASEPGenericScaledEndpointMomentBound"
+      ],
+      "fresh_olean": {
+        "bytes": 256024,
+        "sha256": "bf2912794b438e3ed5bf182d99735a53326a5326b8370fa965a62222879a24eb"
+      },
+      "fresh_ilean": {
+        "bytes": 8549,
+        "sha256": "e1059ddb5bfffff9b150f397085e5a3a515b1231d22df4c1106780f4f1d0013b"
+      },
+      "author_olean": {
+        "bytes": 256024,
+        "sha256": "bf2912794b438e3ed5bf182d99735a53326a5326b8370fa965a62222879a24eb"
+      },
+      "author_ilean": {
+        "bytes": 8549,
+        "sha256": "e1059ddb5bfffff9b150f397085e5a3a515b1231d22df4c1106780f4f1d0013b"
+      },
+      "log": {
+        "bytes": 108,
+        "sha256": "44fc6c7907e0370cb8c0265b247b820016eba9bcb9676a35754464f70ff89506"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepScaledBlockIncrementMomentBound",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 7.548
+    },
+    "ASEPGenericTwoAxisBlockWeak": {
+      "module": "ASEPGenericTwoAxisBlockWeak",
+      "source": {
+        "bytes": 3215,
+        "sha256": "85547fd0abd8dc80a75cf7bda0b85597c6a0c78f989c3517efced4e2d7c66331"
+      },
+      "imports": [
+        "ASEPGenericScaledBlockMomentBound",
+        "ASEPGenericTwoAxisGaussianBlocks"
+      ],
+      "fresh_olean": {
+        "bytes": 214072,
+        "sha256": "1e9fb034df7440848dec3944695281f29a893e64149e5b4f5a4f11dee0d80e2d"
+      },
+      "fresh_ilean": {
+        "bytes": 9123,
+        "sha256": "fa435aa01bae9c3a904ff17464c9e1f01556234a6cfc48f34f7ef1d98b42ea2c"
+      },
+      "author_olean": {
+        "bytes": 214072,
+        "sha256": "1e9fb034df7440848dec3944695281f29a893e64149e5b4f5a4f11dee0d80e2d"
+      },
+      "author_ilean": {
+        "bytes": 9123,
+        "sha256": "fa435aa01bae9c3a904ff17464c9e1f01556234a6cfc48f34f7ef1d98b42ea2c"
+      },
+      "log": {
+        "bytes": 100,
+        "sha256": "440bec039814ef31948d985541eb22c874d6d6c1edc8c85860cd150954aede4e"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepGenericTwoAxisBlockWeak",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 8.32
+    },
+    "ASEPFiniteRangeGeneratingSupportUnconditionalPhysicalJointWeak": {
+      "module": "ASEPFiniteRangeGeneratingSupportUnconditionalPhysicalJointWeak",
+      "source": {
+        "bytes": 3244,
+        "sha256": "eaae03ac19c81945f3f5a74ca6bd9fd3c585ec38f9460c43d04781f8df22e2c8"
+      },
+      "imports": [
+        "ASEPFiniteRangeGeneratingSupportUnconditionalPhysicalJointCharacteristicReal",
+        "ASEPGenericTwoAxisBlockWeak"
+      ],
+      "fresh_olean": {
+        "bytes": 1153008,
+        "sha256": "cc693300fdb875a031c5ffe86155232777585d20b879ec3cd3dcde33a3110a65"
+      },
+      "fresh_ilean": {
+        "bytes": 10663,
+        "sha256": "0f2e4fa44e7473012171100c2637c14395f4980b558d4021b8a224d6e9cfe72f"
+      },
+      "author_olean": {
+        "bytes": 1153008,
+        "sha256": "cc693300fdb875a031c5ffe86155232777585d20b879ec3cd3dcde33a3110a65"
+      },
+      "author_ilean": {
+        "bytes": 10663,
+        "sha256": "0f2e4fa44e7473012171100c2637c14395f4980b558d4021b8a224d6e9cfe72f"
+      },
+      "log": {
+        "bytes": 137,
+        "sha256": "f17c83a464e16fd6454312f5ef819d5c7bfa3e62b55a98ee15c3d347d9c4abb4"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepFiniteRangeGeneratingSupportUnconditionalPhysicalJointWeak",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 14.951
+    },
+    "ASEPGenericL4Products": {
+      "module": "ASEPGenericL4Products",
+      "source": {
+        "bytes": 1924,
+        "sha256": "a7d2873d85cf1c07c487112047b42797479eefbccbe544466c3c73a2049b346f"
+      },
+      "imports": [
+        "ASEPActualPalmBoundedL4CountableMaximal"
+      ],
+      "fresh_olean": {
+        "bytes": 124016,
+        "sha256": "7e9f8f4b3031bd2f7216908502ba5559bbf68fa0f3d3bd3355f5cf5956bc577e"
+      },
+      "fresh_ilean": {
+        "bytes": 4714,
+        "sha256": "98b666a479767e299336b046f32d0c3c52f38f4817cb2c3f6722be1547b2bf46"
+      },
+      "author_olean": {
+        "bytes": 124016,
+        "sha256": "7e9f8f4b3031bd2f7216908502ba5559bbf68fa0f3d3bd3355f5cf5956bc577e"
+      },
+      "author_ilean": {
+        "bytes": 4714,
+        "sha256": "98b666a479767e299336b046f32d0c3c52f38f4817cb2c3f6722be1547b2bf46"
+      },
+      "log": {
+        "bytes": 2105,
+        "sha256": "246c575e05b3cc601e41b675cf812f088d95b8b41e4ccb28fc43173fa97bdc70"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepGenericL4Square",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepGenericL4Cube",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepGenericL4FourthProduct",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepGenericL4Fourth",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 7.262
+    },
+    "ASEPGenericL4MartingaleStep": {
+      "module": "ASEPGenericL4MartingaleStep",
+      "source": {
+        "bytes": 3469,
+        "sha256": "b4d33303c7cde3b770a453891a2f0d66e1a34c7a51f4900bc95e0d329aa2984c"
+      },
+      "imports": [
+        "ASEPGenericL4Products",
+        "ASEPGenericMartingaleSquareIncrement"
+      ],
+      "fresh_olean": {
+        "bytes": 330368,
+        "sha256": "01c317905a9b44123144101f7c97df2b25ed7e59b2f1b646a026efb6fa6775a4"
+      },
+      "fresh_ilean": {
+        "bytes": 7563,
+        "sha256": "3930b4fbd538cb5b821e69f084acb8cb5e5ca1e0fe8c5c111babf5fca5b2aee6"
+      },
+      "author_olean": {
+        "bytes": 330368,
+        "sha256": "01c317905a9b44123144101f7c97df2b25ed7e59b2f1b646a026efb6fa6775a4"
+      },
+      "author_ilean": {
+        "bytes": 7563,
+        "sha256": "3930b4fbd538cb5b821e69f084acb8cb5e5ca1e0fe8c5c111babf5fca5b2aee6"
+      },
+      "log": {
+        "bytes": 402,
+        "sha256": "b3fb8dfe0046ca7d1230e66d7d734faf3ed3c5926104b35a867f6e4bc5f29153"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepGenericL4MartingaleStep",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 7.51
+    },
+    "ASEPGenericL4PastMonotone": {
+      "module": "ASEPGenericL4PastMonotone",
+      "source": {
+        "bytes": 1577,
+        "sha256": "8838255b2f87cf5482923190bfd8ef612e0c3ae6c2b832586fa0153bdb59a62c"
+      },
+      "imports": [
+        "ASEPGenericL4Products"
+      ],
+      "fresh_olean": {
+        "bytes": 140416,
+        "sha256": "33302928f5954a64eb31bbf13551aca6bc50000695dbfb0859e75e58a9e42ca4"
+      },
+      "fresh_ilean": {
+        "bytes": 5104,
+        "sha256": "c031f80e57ad72da9bf160b517143141ec5192b8e06c01d21bb5d49586c424be"
+      },
+      "author_olean": {
+        "bytes": 140416,
+        "sha256": "33302928f5954a64eb31bbf13551aca6bc50000695dbfb0859e75e58a9e42ca4"
+      },
+      "author_ilean": {
+        "bytes": 5104,
+        "sha256": "c031f80e57ad72da9bf160b517143141ec5192b8e06c01d21bb5d49586c424be"
+      },
+      "log": {
+        "bytes": 251,
+        "sha256": "d1774cc47239aff689cd12c3c5a1030260aad30b6e544ac7f05b656db4eb8144"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepGenericFourthPastMonotone",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 6.26
+    },
+    "ASEPFiniteRangeMarkedWeightedCorrectedIntervalL4": {
+      "module": "ASEPFiniteRangeMarkedWeightedCorrectedIntervalL4",
+      "source": {
+        "bytes": 7213,
+        "sha256": "191d21bb3589cb7cd6b20cea0bd0e4d273fa0b80b1f778ef20f0d8d8f28cece6"
+      },
+      "imports": [
+        "ASEPGenericL4MartingaleStep",
+        "ASEPFiniteRangeMarkedCorrectedIncrementBracket",
+        "ASEPFiniteRangeMarkedMartingaleGridEnergy"
+      ],
+      "fresh_olean": {
+        "bytes": 565656,
+        "sha256": "b207004f98a53c1b5d627e914091d442bba9583c81c64d66c251b4f04c4dab68"
+      },
+      "fresh_ilean": {
+        "bytes": 16365,
+        "sha256": "ae9e8962784f7dfb4b824c77634da25b0a58e4cdccb9bc3909f74b5b5a6aecf0"
+      },
+      "author_olean": {
+        "bytes": 565656,
+        "sha256": "b207004f98a53c1b5d627e914091d442bba9583c81c64d66c251b4f04c4dab68"
+      },
+      "author_ilean": {
+        "bytes": 16365,
+        "sha256": "ae9e8962784f7dfb4b824c77634da25b0a58e4cdccb9bc3909f74b5b5a6aecf0"
+      },
+      "log": {
+        "bytes": 238,
+        "sha256": "d1f7300ccfbbd65b67802be0d3db0fc0600480bca932e754f7a76517502b9eeb"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepFiniteRangeMarkedWeightedCorrectedUnitL4",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepFiniteRangeMarkedWeightedCorrectedIntervalL4",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 11.13
+    },
+    "ASEPGenericL4CountableMaximal": {
+      "module": "ASEPGenericL4CountableMaximal",
+      "source": {
+        "bytes": 4935,
+        "sha256": "dca7cb77078e1845638f7eefa8975a73472579cfa3af886073c6df12ca0e4142"
+      },
+      "imports": [
+        "ASEPGenericL4PastMonotone"
+      ],
+      "fresh_olean": {
+        "bytes": 240080,
+        "sha256": "ca3d0a1f635ac2a10a60af2ac3efd5b25b6c27576fa254f1a7843e9ee745f881"
+      },
+      "fresh_ilean": {
+        "bytes": 13356,
+        "sha256": "9fb7b1e4eb294de1513e77299c27b9df45058b2074119bce80facbc2f6adfafd"
+      },
+      "author_olean": {
+        "bytes": 240080,
+        "sha256": "ca3d0a1f635ac2a10a60af2ac3efd5b25b6c27576fa254f1a7843e9ee745f881"
+      },
+      "author_ilean": {
+        "bytes": 13356,
+        "sha256": "9fb7b1e4eb294de1513e77299c27b9df45058b2074119bce80facbc2f6adfafd"
+      },
+      "log": {
+        "bytes": 209,
+        "sha256": "e08e08d8ee5e8ae061be8bdfe616769e352ef20bb4cd9d88672cb52b243f24c4"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepGenericL4FiniteTimeMaximal",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepGenericL4CountableTimeMaximal",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 7.252
+    },
+    "ASEPFiniteRangeMarkedAxisCorrectedIntervalFourthMaximal": {
+      "module": "ASEPFiniteRangeMarkedAxisCorrectedIntervalFourthMaximal",
+      "source": {
+        "bytes": 4168,
+        "sha256": "57a2dbd0167d08fa083fb570ccdb173f9a251047b3b708105400c8ab27e19791"
+      },
+      "imports": [
+        "ASEPFiniteRangeMarkedWeightedCorrectedIntervalL4",
+        "ASEPGenericL4CountableMaximal",
+        "ASEPFiniteRangeMarkedRawMartingaleRightContinuous"
+      ],
+      "fresh_olean": {
+        "bytes": 183056,
+        "sha256": "dcc4d3b235db38cba287bcea804520729a635f9459faee4eec549486b123b844"
+      },
+      "fresh_ilean": {
+        "bytes": 12063,
+        "sha256": "938826714b0de94c3b5e72f7f1cc33f03e67501b28ec0334bf22d132f1c6df2e"
+      },
+      "author_olean": {
+        "bytes": 183056,
+        "sha256": "dcc4d3b235db38cba287bcea804520729a635f9459faee4eec549486b123b844"
+      },
+      "author_ilean": {
+        "bytes": 12063,
+        "sha256": "938826714b0de94c3b5e72f7f1cc33f03e67501b28ec0334bf22d132f1c6df2e"
+      },
+      "log": {
+        "bytes": 130,
+        "sha256": "908e2ef736d2753d7019e3b316f39bf5d692209b8694bd4c5299488653d8d4a5"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepFiniteRangeMarkedAxisCorrectedIntervalFourthMaximal",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 7.182
+    },
+    "ASEPFiniteRangeMarkedAxisCorrectedScaledGridModulus": {
+      "module": "ASEPFiniteRangeMarkedAxisCorrectedScaledGridModulus",
+      "source": {
+        "bytes": 2506,
+        "sha256": "00628ed4824ffe8b0164a6337ee60ad973f54b9b489b86437ae9ca805691bb6a"
+      },
+      "imports": [
+        "ASEPFiniteRangeMarkedAxisCorrectedIntervalFourthMaximal",
+        "ASEPActualPalmScaledGridModulusTransfer"
+      ],
+      "fresh_olean": {
+        "bytes": 253752,
+        "sha256": "4219ba658e75a047481028644b67423329eb956e19f052b06fe00039895e8db7"
+      },
+      "fresh_ilean": {
+        "bytes": 8391,
+        "sha256": "6953bf30b3a6ae1f9551724f2f5d739977186e21ae36eefb953070014cf28b3e"
+      },
+      "author_olean": {
+        "bytes": 253752,
+        "sha256": "4219ba658e75a047481028644b67423329eb956e19f052b06fe00039895e8db7"
+      },
+      "author_ilean": {
+        "bytes": 8391,
+        "sha256": "6953bf30b3a6ae1f9551724f2f5d739977186e21ae36eefb953070014cf28b3e"
+      },
+      "log": {
+        "bytes": 341,
+        "sha256": "4801f719160e73f96134554da30eacd718e13f469ed6d03618ff0cf46369f34f"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepFiniteRangeMarkedAxisCorrectedScaledGridModulus",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 7.316
+    },
+    "ASEPGenericAllHorizonGridTightFromBound": {
+      "module": "ASEPGenericAllHorizonGridTightFromBound",
+      "source": {
+        "bytes": 2384,
+        "sha256": "f0500da63ac9b56c711f1fc1dc075ca15dcbd5c595092c39047ad8dcac50d8cb"
+      },
+      "imports": [
+        "ASEPFiniteRangeMarkedAxisCorrectedScaledGridModulus"
+      ],
+      "fresh_olean": {
+        "bytes": 261880,
+        "sha256": "859f75175f646de6f455fbc2fe4898e2034f6976f9a3e3f1592640ce811fd0b1"
+      },
+      "fresh_ilean": {
+        "bytes": 7585,
+        "sha256": "e3ce3932ef9d3ed9d360ab9f22f4ec6f4fc52e81c57d93c3c1b0d3397bbff140"
+      },
+      "author_olean": {
+        "bytes": 261880,
+        "sha256": "859f75175f646de6f455fbc2fe4898e2034f6976f9a3e3f1592640ce811fd0b1"
+      },
+      "author_ilean": {
+        "bytes": 7585,
+        "sha256": "e3ce3932ef9d3ed9d360ab9f22f4ec6f4fc52e81c57d93c3c1b0d3397bbff140"
+      },
+      "log": {
+        "bytes": 105,
+        "sha256": "b6ae207680b9a067b423a6dcaedab417439faa9b34744867f86b55750b1d2320"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepAllHorizonGridTightFromBound",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 6.69
+    },
+    "ASEPFiniteRangeMarkedPhysicalAllHorizonGridTight": {
+      "module": "ASEPFiniteRangeMarkedPhysicalAllHorizonGridTight",
+      "source": {
+        "bytes": 6065,
+        "sha256": "69acd461bf322698ee1f86f275a53becd5cd6738fe3d4db40336f41842d2f147"
+      },
+      "imports": [
+        "ASEPGenericAllHorizonGridTightFromBound",
+        "ASEPFiniteRangeGeneratingSupportUnconditionalPhysicalJointWeak"
+      ],
+      "fresh_olean": {
+        "bytes": 806240,
+        "sha256": "87511ac67bfc1ed266f0bd1fed6e151e40c41faa466113aeb2c7d3eb7e4938d8"
+      },
+      "fresh_ilean": {
+        "bytes": 15815,
+        "sha256": "03929b20afe5b04ea603649eee4c86ba8c6acd33728b69558461234dc15046f8"
+      },
+      "author_olean": {
+        "bytes": 806240,
+        "sha256": "87511ac67bfc1ed266f0bd1fed6e151e40c41faa466113aeb2c7d3eb7e4938d8"
+      },
+      "author_ilean": {
+        "bytes": 15815,
+        "sha256": "03929b20afe5b04ea603649eee4c86ba8c6acd33728b69558461234dc15046f8"
+      },
+      "log": {
+        "bytes": 333,
+        "sha256": "65604d9846ad4df8abfaa36889bebe0e9633e759e368122b46ef97f4cc99382f"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepFiniteRangeMarkedPhysicalAllHorizonGridTight",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 10.067
+    },
+    "ASEPFiniteRangeGeneratingSupportUnconditionalPhysicalGridTight": {
+      "module": "ASEPFiniteRangeGeneratingSupportUnconditionalPhysicalGridTight",
+      "source": {
+        "bytes": 2166,
+        "sha256": "f867fdeffab0c027ca499994407c320d8482bc9bad528fd36e43ffb70125808d"
+      },
+      "imports": [
+        "ASEPFiniteRangeMarkedPhysicalAllHorizonGridTight"
+      ],
+      "fresh_olean": {
+        "bytes": 236496,
+        "sha256": "04b09613cf85dc94f916e39076edab74bb7577d00ccbaa7de727a7a2ae6ceb3f"
+      },
+      "fresh_ilean": {
+        "bytes": 5793,
+        "sha256": "1f4addb849136b9803bb88dafe0e4855dd84b29d55deeaaa418bbaacf7db215f"
+      },
+      "author_olean": {
+        "bytes": 236496,
+        "sha256": "04b09613cf85dc94f916e39076edab74bb7577d00ccbaa7de727a7a2ae6ceb3f"
+      },
+      "author_ilean": {
+        "bytes": 5793,
+        "sha256": "1f4addb849136b9803bb88dafe0e4855dd84b29d55deeaaa418bbaacf7db215f"
+      },
+      "log": {
+        "bytes": 137,
+        "sha256": "4e8eadd5b5e9de92fe92927007385a9bb3325aca29de56fab7768aa5a0c469a9"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepFiniteRangeGeneratingSupportUnconditionalPhysicalGridTight",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 8.686
+    },
+    "ASEPGenericInfiniteGaussianProduct": {
+      "module": "ASEPGenericInfiniteGaussianProduct",
+      "source": {
+        "bytes": 2520,
+        "sha256": "003fdd45754002c85f49fae3e546020f318cd202e8f2711fd3606f311d3a04ab"
+      },
+      "imports": [
+        "Mathlib.Probability.Independence.InfinitePi",
+        "ASEPGenericTwoAxisGaussianBlocks"
+      ],
+      "fresh_olean": {
+        "bytes": 161736,
+        "sha256": "b39325e1d10b093d5d8f9d387a11ae8426b76ea84468d000dff4da820534b394"
+      },
+      "fresh_ilean": {
+        "bytes": 7540,
+        "sha256": "09189c70a56f0efe888e48443844454d50229355ebf331e19bc1042d0fe7db07"
+      },
+      "author_olean": {
+        "bytes": 161736,
+        "sha256": "b39325e1d10b093d5d8f9d387a11ae8426b76ea84468d000dff4da820534b394"
+      },
+      "author_ilean": {
+        "bytes": 7540,
+        "sha256": "09189c70a56f0efe888e48443844454d50229355ebf331e19bc1042d0fe7db07"
+      },
+      "log": {
+        "bytes": 325,
+        "sha256": "36549eda1bbb67981b6c5d3865ee84b50659d48246ec0550c0be25f9b91c047e"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepInfiniteGaussianProbability",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepInfiniteGaussianCoordinateMemLp",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepInfiniteGaussianFiniteCharacteristic",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 10.059
+    },
+    "ASEPGenericDyadicGaussianRecursion": {
+      "module": "ASEPGenericDyadicGaussianRecursion",
+      "source": {
+        "bytes": 2404,
+        "sha256": "87d310aa6de63d91e8ec1439df284ecc3e77547e532751d908d58ff27dcf3859"
+      },
+      "imports": [
+        "ASEPGenericInfiniteGaussianProduct"
+      ],
+      "fresh_olean": {
+        "bytes": 258368,
+        "sha256": "b8894eceed10c1c5395df3c9d2fae8dc4017e8f1b7c7e958499e7830273e746a"
+      },
+      "fresh_ilean": {
+        "bytes": 6849,
+        "sha256": "b23f71c505a0bff854e2d07fe83fb3bd4cbbf8f3b666dbdc32f2edab93548b8a"
+      },
+      "author_olean": {
+        "bytes": 258368,
+        "sha256": "b8894eceed10c1c5395df3c9d2fae8dc4017e8f1b7c7e958499e7830273e746a"
+      },
+      "author_ilean": {
+        "bytes": 6849,
+        "sha256": "b23f71c505a0bff854e2d07fe83fb3bd4cbbf8f3b666dbdc32f2edab93548b8a"
+      },
+      "log": {
+        "bytes": 1240,
+        "sha256": "f1a82bb129ec5a14cb1da6ed3ade6215c20c1cadcf09cc75bcc2cb7f63210da2"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepDyadicGaussianIncrementEven",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepDyadicGaussianIncrementOdd",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepSumRangeDouble",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepDyadicGaussianLinearSplit",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepDyadicGaussianOrthogonalSplit",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 6.8
+    },
+    "ASEPGenericDyadicGaussianCoefficients": {
+      "module": "ASEPGenericDyadicGaussianCoefficients",
+      "source": {
+        "bytes": 2929,
+        "sha256": "e6781d1a583631ade3e1eebf068d758cbbca229049f93e4718916ef627e1224f"
+      },
+      "imports": [
+        "ASEPGenericDyadicGaussianRecursion"
+      ],
+      "fresh_olean": {
+        "bytes": 160496,
+        "sha256": "959a1ab8e6aef53edfc0eb91e899f3fa295587f2b32bb2bb41796f60a4d65c22"
+      },
+      "fresh_ilean": {
+        "bytes": 6680,
+        "sha256": "d4001434ea1c4818ec0324812d593b1e3da56a099563da8647e284285b9280be"
+      },
+      "author_olean": {
+        "bytes": 160496,
+        "sha256": "959a1ab8e6aef53edfc0eb91e899f3fa295587f2b32bb2bb41796f60a4d65c22"
+      },
+      "author_ilean": {
+        "bytes": 6680,
+        "sha256": "d4001434ea1c4818ec0324812d593b1e3da56a099563da8647e284285b9280be"
+      },
+      "log": {
+        "bytes": 334,
+        "sha256": "21551a146ec45f399719f6b7767ea8326129b47a672149b972e72865de39743c"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepDyadicGaussianCoefficientLinear",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepDyadicGaussianCoefficientOrthogonal",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepDyadicGaussianIncrementJointCharacter",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 7.623
+    },
+    "ASEPGenericDyadicPolygon": {
+      "module": "ASEPGenericDyadicPolygon",
+      "source": {
+        "bytes": 3996,
+        "sha256": "368be68f9aee4622d965f8ebfce27255606894cd6d3f7f2799948c29857737c4"
+      },
+      "imports": [
+        "ASEPGenericDyadicGaussianCoefficients"
+      ],
+      "fresh_olean": {
+        "bytes": 443880,
+        "sha256": "3df3c9b437bfa37292cced22a2ac09dedc37291f4d67d7a59eca1965611005e4"
+      },
+      "fresh_ilean": {
+        "bytes": 10034,
+        "sha256": "a408af7515405d4df9d201903c289178309fbfb03667546b285ada058662251b"
+      },
+      "author_olean": {
+        "bytes": 443880,
+        "sha256": "3df3c9b437bfa37292cced22a2ac09dedc37291f4d67d7a59eca1965611005e4"
+      },
+      "author_ilean": {
+        "bytes": 10034,
+        "sha256": "a408af7515405d4df9d201903c289178309fbfb03667546b285ada058662251b"
+      },
+      "log": {
+        "bytes": 476,
+        "sha256": "c033d0cfa2961743debc0c1d5ead13d865bb29fdb7f1423f4af2ca6075490499"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepDyadicRampSplit",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepDyadicHatBound",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepDyadicHatSupport",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepDyadicPolygonContinuous",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepDyadicPolygonRefinement",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 7.644
+    },
+    "ASEPGenericDyadicPolygonUniform": {
+      "module": "ASEPGenericDyadicPolygonUniform",
+      "source": {
+        "bytes": 2690,
+        "sha256": "abc9c813808dc2b97019c9cb800e266ea95b10fc77c9358a68dad187244e0c61"
+      },
+      "imports": [
+        "ASEPGenericDyadicPolygon"
+      ],
+      "fresh_olean": {
+        "bytes": 178856,
+        "sha256": "0e291a28f15ef47b42743eb63d0446f671e693d2bb14ca6cc5a43d4c81797457"
+      },
+      "fresh_ilean": {
+        "bytes": 7684,
+        "sha256": "25171b46dc99d0c299033390ce6c3561db004434e8426f7f83aa0dc4acc11385"
+      },
+      "author_olean": {
+        "bytes": 178856,
+        "sha256": "0e291a28f15ef47b42743eb63d0446f671e693d2bb14ca6cc5a43d4c81797457"
+      },
+      "author_ilean": {
+        "bytes": 7684,
+        "sha256": "25171b46dc99d0c299033390ce6c3561db004434e8426f7f83aa0dc4acc11385"
+      },
+      "log": {
+        "bytes": 302,
+        "sha256": "a378799272388cb627cf84c1fe2c629ed54863596ac0d8296dbceef4c572659e"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepDyadicHatUnique",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepDyadicPolygonUniformDifference",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepDyadicPolygonMapDifference",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 6.8
+    },
+    "ASEPGenericGaussianDyadicTail": {
+      "module": "ASEPGenericGaussianDyadicTail",
+      "source": {
+        "bytes": 4349,
+        "sha256": "5e59bd27e2bafe60d5d4ed56c52d60425942a4126f3777fe3cd284244a10b0dc"
+      },
+      "imports": [
+        "ASEPGenericDyadicPolygonUniform"
+      ],
+      "fresh_olean": {
+        "bytes": 247408,
+        "sha256": "682277f84db3098407e79397550f89367dc33651f50e5db94093e5ef0dacd88b"
+      },
+      "fresh_ilean": {
+        "bytes": 13395,
+        "sha256": "3925dc728b30a02af6beb1c8adfa5489da4ead7a84196a9be55e7563b1075d2d"
+      },
+      "author_olean": {
+        "bytes": 247408,
+        "sha256": "682277f84db3098407e79397550f89367dc33651f50e5db94093e5ef0dacd88b"
+      },
+      "author_ilean": {
+        "bytes": 13395,
+        "sha256": "3925dc728b30a02af6beb1c8adfa5489da4ead7a84196a9be55e7563b1075d2d"
+      },
+      "log": {
+        "bytes": 317,
+        "sha256": "833b982922454f1f5e653cbb1c28d9452cd31345de0bbf3858088b9f899fac5e"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepDyadicThresholdBasePow",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepInfiniteGaussianCoordinateTail",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepDyadicGaussianEventuallyNoiseBound",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 9.378
+    },
+    "ASEPGenericDyadicPolygonMeasurable": {
+      "module": "ASEPGenericDyadicPolygonMeasurable",
+      "source": {
+        "bytes": 2627,
+        "sha256": "9d4c0ca4d4d7a669e80631e121ff0a6487adecbe14e282a6b27c8a64ce46c885"
+      },
+      "imports": [
+        "ASEPGenericGaussianDyadicTail"
+      ],
+      "fresh_olean": {
+        "bytes": 260432,
+        "sha256": "d9573154a5f581dbfc03727111ca6bbb6956a610aa6ff368b417346554bc79c1"
+      },
+      "fresh_ilean": {
+        "bytes": 7842,
+        "sha256": "8527ea2d6dc800df5cf0186d02ed021213b51c19f958c4e25059b858b92e9aaa"
+      },
+      "author_olean": {
+        "bytes": 260432,
+        "sha256": "d9573154a5f581dbfc03727111ca6bbb6956a610aa6ff368b417346554bc79c1"
+      },
+      "author_ilean": {
+        "bytes": 7842,
+        "sha256": "8527ea2d6dc800df5cf0186d02ed021213b51c19f958c4e25059b858b92e9aaa"
+      },
+      "log": {
+        "bytes": 312,
+        "sha256": "f7cbf5c3ab2acae640852add8e5d6703d1c2b1590a25498efebdd50ef0eda982"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepDyadicGaussianIncrementContinuous",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepDyadicPolygonMapContinuous",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepDyadicPolygonMapCauchy",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 13.78
+    },
+    "ASEPGenericBrownianContinuousPath": {
+      "module": "ASEPGenericBrownianContinuousPath",
+      "source": {
+        "bytes": 2885,
+        "sha256": "123643fb33518560c8e06ee4b3d3a55f6e7137019f28718b40e49ea577c7bf99"
+      },
+      "imports": [
+        "ASEPGenericDyadicPolygonMeasurable"
+      ],
+      "fresh_olean": {
+        "bytes": 108704,
+        "sha256": "82d419cc4ec38be4211d32e4e757ab8c773f5774b9f646c119cb3420a9a421c9"
+      },
+      "fresh_ilean": {
+        "bytes": 11926,
+        "sha256": "ba715f3be06760ba474111270bc93208834dda97a1fd9f1a8512e66a53fe4d1b"
+      },
+      "author_olean": {
+        "bytes": 108704,
+        "sha256": "82d419cc4ec38be4211d32e4e757ab8c773f5774b9f646c119cb3420a9a421c9"
+      },
+      "author_ilean": {
+        "bytes": 11926,
+        "sha256": "ba715f3be06760ba474111270bc93208834dda97a1fd9f1a8512e66a53fe4d1b"
+      },
+      "log": {
+        "bytes": 411,
+        "sha256": "6e42c2d2b44d25599a5526948b12124371772feee8f93be112f45caf41bd5704"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepBrownianGoodNoiseMeasurable",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepBrownianGoodNoiseAE",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepBrownianPathFromNoiseLimit",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepBrownianPathFromNoiseMeasurable",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 8.013
+    },
+    "ASEPGenericDyadicPolygonNodes": {
+      "module": "ASEPGenericDyadicPolygonNodes",
+      "source": {
+        "bytes": 4390,
+        "sha256": "37c8c3b3ee259a8ef59350d7658ea45a80a713e11146351568de2c71a2163800"
+      },
+      "imports": [
+        "ASEPGenericBrownianContinuousPath"
+      ],
+      "fresh_olean": {
+        "bytes": 333064,
+        "sha256": "3e04c34adb405df41776252716e54a507657d397ae4740670a3999f46466a7d6"
+      },
+      "fresh_ilean": {
+        "bytes": 12594,
+        "sha256": "297ef53734068fe26a7577d6bcc94098b4cbe8b781df06b03f13d5a7bf3889f6"
+      },
+      "author_olean": {
+        "bytes": 333064,
+        "sha256": "3e04c34adb405df41776252716e54a507657d397ae4740670a3999f46466a7d6"
+      },
+      "author_ilean": {
+        "bytes": 12594,
+        "sha256": "297ef53734068fe26a7577d6bcc94098b4cbe8b781df06b03f13d5a7bf3889f6"
+      },
+      "log": {
+        "bytes": 593,
+        "sha256": "1cd2599956fda53b56c28e3d374eebc6d3e22d0fbbcfb2b84e8805c213d81ad9"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepDyadicPolygonNodeValue",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepDyadicNodeRefine",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepDyadicPolygonRefinedNodeStable",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepDyadicPolygonNodeStable",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepBrownianNodeValue",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepBrownianDyadicIncrement",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 7.8
+    },
+    "ASEPGenericDyadicJointGaussian": {
+      "module": "ASEPGenericDyadicJointGaussian",
+      "source": {
+        "bytes": 2323,
+        "sha256": "6aaa5065e79f196868b20b3999e26c36812b00bd26d97db2eeb671c459942293"
+      },
+      "imports": [
+        "ASEPGenericDyadicPolygonNodes"
+      ],
+      "fresh_olean": {
+        "bytes": 89016,
+        "sha256": "a4e361f7aaa5989a6dbe42d98502e4b64d69728ebdbd0f2abbe4e32ad2afa813"
+      },
+      "fresh_ilean": {
+        "bytes": 6636,
+        "sha256": "574124e5d57ec5337e6f3c605883efbb612e5f9de8526d0eab29b212101a5e04"
+      },
+      "author_olean": {
+        "bytes": 89016,
+        "sha256": "a4e361f7aaa5989a6dbe42d98502e4b64d69728ebdbd0f2abbe4e32ad2afa813"
+      },
+      "author_ilean": {
+        "bytes": 6636,
+        "sha256": "574124e5d57ec5337e6f3c605883efbb612e5f9de8526d0eab29b212101a5e04"
+      },
+      "log": {
+        "bytes": 291,
+        "sha256": "647c56aefcf915d340bf8583f72e174c7fac2dafa256ae0d57c78af65250a022"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepDyadicJointGaussian",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepBrownianBothGoodNoiseAE",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepDyadicScaleSquared",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 8.814
+    },
+    "ASEPGenericBrownianVectorContinuousLaw": {
+      "module": "ASEPGenericBrownianVectorContinuousLaw",
+      "source": {
+        "bytes": 5633,
+        "sha256": "f39f9bcab4b64b386c5ab74488afc9f22c08adfc7301dec58399cd746c010b2c"
+      },
+      "imports": [
+        "ASEPGenericDyadicJointGaussian"
+      ],
+      "fresh_olean": {
+        "bytes": 268472,
+        "sha256": "7bba21512503b176b4c11653185d88de55ca5fe511954910f6194edbe5d9cdb8"
+      },
+      "fresh_ilean": {
+        "bytes": 19599,
+        "sha256": "7533ea2f9064f6b3f957b0eef9ebec485ef5e504471b17c0e3c70d4202d0b4d5"
+      },
+      "author_olean": {
+        "bytes": 268472,
+        "sha256": "7bba21512503b176b4c11653185d88de55ca5fe511954910f6194edbe5d9cdb8"
+      },
+      "author_ilean": {
+        "bytes": 19599,
+        "sha256": "7533ea2f9064f6b3f957b0eef9ebec485ef5e504471b17c0e3c70d4202d0b4d5"
+      },
+      "log": {
+        "bytes": 438,
+        "sha256": "474d6f891663ba8e414828b6f214bd3bb469d7d5a0ffff2fdf331b68f125be2e"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepBrownianNoiseAxisMeasurable",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepBrownianVectorFromNoiseMeasurable",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepBrownianVectorDyadicIncrementContinuous",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepBrownianVectorDyadicIncrementAE",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 9.015
+    },
+    "ASEPGenericBrownianVectorDyadicChar": {
+      "module": "ASEPGenericBrownianVectorDyadicChar",
+      "source": {
+        "bytes": 3132,
+        "sha256": "b5cf698b2c36b4e9fd40baed6fba882a8ab2b34d94f11626f2001d0ff568050a"
+      },
+      "imports": [
+        "ASEPGenericBrownianVectorContinuousLaw"
+      ],
+      "fresh_olean": {
+        "bytes": 258216,
+        "sha256": "3361c4dfb29e8128c3cecc82753923fb3253da13c62c84d1cb04d446f9f4849d"
+      },
+      "fresh_ilean": {
+        "bytes": 10323,
+        "sha256": "bfe56aabcf7dbfa3b47d0132438a6cc9c26bb49d8c143ae7f0f8b4f1696d6ae0"
+      },
+      "author_olean": {
+        "bytes": 258216,
+        "sha256": "3361c4dfb29e8128c3cecc82753923fb3253da13c62c84d1cb04d446f9f4849d"
+      },
+      "author_ilean": {
+        "bytes": 10323,
+        "sha256": "bfe56aabcf7dbfa3b47d0132438a6cc9c26bb49d8c143ae7f0f8b4f1696d6ae0"
+      },
+      "log": {
+        "bytes": 111,
+        "sha256": "9a3f9b3cf7a2ebb3e873113aa4d3f2ddc31b95a02956cb2bccf4483efcb8a931"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepBrownianVectorDyadicCharacteristic",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 7.682
+    },
+    "ASEPGenericBrownianVectorDyadicWeak": {
+      "module": "ASEPGenericBrownianVectorDyadicWeak",
+      "source": {
+        "bytes": 4443,
+        "sha256": "2f90489f78497e75c3630d75bdb5d9ac5689afffbd026a70dd5e87ffa1e5565a"
+      },
+      "imports": [
+        "ASEPGenericBrownianVectorDyadicChar",
+        "ASEPGenericFiniteWeakCharacteristic",
+        "ASEPGenericFiniteTail"
+      ],
+      "fresh_olean": {
+        "bytes": 186472,
+        "sha256": "cca8805310c69d3ed3ee2d712ea61e1e9d0044f2c1444e98f3b8af57f124ed17"
+      },
+      "fresh_ilean": {
+        "bytes": 13044,
+        "sha256": "bfd814baadff24baa7ec11d5f2e9aba0801f4a8f54e0625cc360ec1ad4b3137e"
+      },
+      "author_olean": {
+        "bytes": 186472,
+        "sha256": "cca8805310c69d3ed3ee2d712ea61e1e9d0044f2c1444e98f3b8af57f124ed17"
+      },
+      "author_ilean": {
+        "bytes": 13044,
+        "sha256": "bfd814baadff24baa7ec11d5f2e9aba0801f4a8f54e0625cc360ec1ad4b3137e"
+      },
+      "log": {
+        "bytes": 333,
+        "sha256": "7f19d3c213a4cda7f90830d80151ba973fa67861ae255a8c1107b1f540b3bce3"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepGenericFiniteCharacteristicTestEquality",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepBrownianVectorDyadicIncrementMeasurable",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepBrownianVectorDyadicWeak",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 8.532
+    },
+    "ASEPGenericDyadicReconstruction": {
+      "module": "ASEPGenericDyadicReconstruction",
+      "source": {
+        "bytes": 3654,
+        "sha256": "f89df02460f26b5e0efcab4d2bd38803c1a7972085c122580db8e20daec521b8"
+      },
+      "imports": [
+        "ASEPGenericBrownianVectorDyadicWeak"
+      ],
+      "fresh_olean": {
+        "bytes": 218880,
+        "sha256": "62d2373199eab4700c3f5dcc1f15f4ed7c457981b9b268d674682529a026e0e2"
+      },
+      "fresh_ilean": {
+        "bytes": 11596,
+        "sha256": "574a474d894db3207956b9740d003c1dc92efbb5f09e890e15165c011c71652d"
+      },
+      "author_olean": {
+        "bytes": 218880,
+        "sha256": "62d2373199eab4700c3f5dcc1f15f4ed7c457981b9b268d674682529a026e0e2"
+      },
+      "author_ilean": {
+        "bytes": 11596,
+        "sha256": "574a474d894db3207956b9740d003c1dc92efbb5f09e890e15165c011c71652d"
+      },
+      "log": {
+        "bytes": 208,
+        "sha256": "9cde962265082abeef1edcd71fc54b843d4bfaa92b6683c26c4bfc3522d99ea5"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepDyadicReconstructContinuous",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepDyadicReconstructBrownianAE",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 8.078
+    },
+    "ASEPGenericDyadicGridInterpolation": {
+      "module": "ASEPGenericDyadicGridInterpolation",
+      "source": {
+        "bytes": 2898,
+        "sha256": "0dc4e76d094232d44c9f7d80152b5c337419808c835860467fd763eca192eb09"
+      },
+      "imports": [
+        "ASEPGenericDyadicReconstruction"
+      ],
+      "fresh_olean": {
+        "bytes": 251952,
+        "sha256": "e87a43e7db8d30b6831a14e30024bbafb1935f92746fb1ffeebfcd6be8e980c5"
+      },
+      "fresh_ilean": {
+        "bytes": 9364,
+        "sha256": "2be6dccdb95ef7821d370cdc93fd7ada86b91281f72a21ebc4542a7806a2fe23"
+      },
+      "author_olean": {
+        "bytes": 251952,
+        "sha256": "e87a43e7db8d30b6831a14e30024bbafb1935f92746fb1ffeebfcd6be8e980c5"
+      },
+      "author_ilean": {
+        "bytes": 9364,
+        "sha256": "2be6dccdb95ef7821d370cdc93fd7ada86b91281f72a21ebc4542a7806a2fe23"
+      },
+      "log": {
+        "bytes": 292,
+        "sha256": "d90712ca3432c20d7f1ca0843d83405455d88ca24b950278d21d7d1cb005884e"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepDyadicGridCell",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepDyadicRampWithinCell",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepDyadicReconstructWithinCell",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 7.451
+    },
+    "ASEPGenericPhysicalDyadicInterpolation": {
+      "module": "ASEPGenericPhysicalDyadicInterpolation",
+      "source": {
+        "bytes": 5320,
+        "sha256": "61277298ba2c8043644def011fd13f21cbb19719443521a0ddf19a8315b563ee"
+      },
+      "imports": [
+        "ASEPGenericDyadicGridInterpolation",
+        "ASEPGenericScaledBlockMomentBound",
+        "ASEPGenericAllHorizonGridTightFromBound"
+      ],
+      "fresh_olean": {
+        "bytes": 388000,
+        "sha256": "39ecb27b397b0fc198fa96ee080161f8ef499a18aa38da71753d1fed27ef57f8"
+      },
+      "fresh_ilean": {
+        "bytes": 13165,
+        "sha256": "41daddb504f422a0e2aa2e2490a6c1a6b388d0cd8dabc0bb70f584bf8b153ee3"
+      },
+      "author_olean": {
+        "bytes": 388000,
+        "sha256": "39ecb27b397b0fc198fa96ee080161f8ef499a18aa38da71753d1fed27ef57f8"
+      },
+      "author_ilean": {
+        "bytes": 13165,
+        "sha256": "41daddb504f422a0e2aa2e2490a6c1a6b388d0cd8dabc0bb70f584bf8b153ee3"
+      },
+      "log": {
+        "bytes": 468,
+        "sha256": "c8c58664912c5fe596db1e2b0d65ebb6e5017cb111840739bbf954d7d62e74b0"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepDyadicGridTimeFormula",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepDyadicPrefixTelescoping",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepPhysicalDyadicInterpolationBound",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 8.259
+    },
+    "ASEPGenericBrownianVectorBorel": {
+      "module": "ASEPGenericBrownianVectorBorel",
+      "source": {
+        "bytes": 4171,
+        "sha256": "2d86b71d7ee9633cf1e5554219376f8922adfe28e51405ce5fcba7febe24e71a"
+      },
+      "imports": [
+        "ASEPGenericDyadicReconstruction"
+      ],
+      "fresh_olean": {
+        "bytes": 136848,
+        "sha256": "890c16b19fec552ed19859708857348828032e76b86b987ac5ccdea18a8d85dd"
+      },
+      "fresh_ilean": {
+        "bytes": 16282,
+        "sha256": "05d866957ff41f28ba3adab878db39f461d2dfc135edd7c7cc0927f746f12674"
+      },
+      "author_olean": {
+        "bytes": 136848,
+        "sha256": "890c16b19fec552ed19859708857348828032e76b86b987ac5ccdea18a8d85dd"
+      },
+      "author_ilean": {
+        "bytes": 16282,
+        "sha256": "05d866957ff41f28ba3adab878db39f461d2dfc135edd7c7cc0927f746f12674"
+      },
+      "log": {
+        "bytes": 419,
+        "sha256": "bc8a956b38d5be3d5b72f25ded836a9d8e34ab78e8c70b9de69d3c140d4da7f8"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepBrownianNoiseDyadicWeak",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepBrownianVectorPolygonContinuous",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepBrownianVectorFromNoiseBorel",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepBrownianVectorBorelDyadicWeak",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 10.156
+    },
+    "ASEPGenericBoundedTestOuterError": {
+      "module": "ASEPGenericBoundedTestOuterError",
+      "source": {
+        "bytes": 2087,
+        "sha256": "46b1b6305a60905a13170998ec21f679ce820e92c619d974b4537ec2e65e3af4"
+      },
+      "imports": [
+        "ASEPGenericBrownianVectorBorel"
+      ],
+      "fresh_olean": {
+        "bytes": 166328,
+        "sha256": "3160f3336a62ce81ecffc7e4080c84b666fbd2ea538a67cf0d23e466df1dd254"
+      },
+      "fresh_ilean": {
+        "bytes": 7578,
+        "sha256": "81b2216d0c4b3f2143239b2d2aca428aabe97b6bda6eea2c787a5d6e7c99f5fd"
+      },
+      "author_olean": {
+        "bytes": 166328,
+        "sha256": "3160f3336a62ce81ecffc7e4080c84b666fbd2ea538a67cf0d23e466df1dd254"
+      },
+      "author_ilean": {
+        "bytes": 7578,
+        "sha256": "81b2216d0c4b3f2143239b2d2aca428aabe97b6bda6eea2c787a5d6e7c99f5fd"
+      },
+      "log": {
+        "bytes": 691,
+        "sha256": "734cfe44a90ceb349566ffdac5dac51727d92554756c29ed8c71998a6b831aba"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepGenericBoundedTestOuterError",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 7.006
+    },
+    "ASEPGenericUniformLipschitzPathTest": {
+      "module": "ASEPGenericUniformLipschitzPathTest",
+      "source": {
+        "bytes": 3760,
+        "sha256": "d38f212293e91847e7d459c559b96cb85558ad8c043eb3b07b53918038df469f"
+      },
+      "imports": [
+        "ASEPGenericBoundedTestOuterError",
+        "ASEPGenericPhysicalDyadicInterpolation"
+      ],
+      "fresh_olean": {
+        "bytes": 159096,
+        "sha256": "f937ceef8e05f4df04568d551214a44383ab750b2593107195a420faf0855aee"
+      },
+      "fresh_ilean": {
+        "bytes": 12333,
+        "sha256": "c40019655958194fcfa0ada596723e5648f17f0193eda69199591cb18c2d3844"
+      },
+      "author_olean": {
+        "bytes": 159096,
+        "sha256": "f937ceef8e05f4df04568d551214a44383ab750b2593107195a420faf0855aee"
+      },
+      "author_ilean": {
+        "bytes": 12333,
+        "sha256": "c40019655958194fcfa0ada596723e5648f17f0193eda69199591cb18c2d3844"
+      },
+      "log": {
+        "bytes": 1455,
+        "sha256": "31169653761a322e25f3def9370cfde4387dc48d3df41ad8ac170755255f09bc"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepContinuousVectorEvalBound",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepUniformLipschitzPathTestContinuous",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepBrownianDyadicTestConvergence",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 8.354
+    },
+    "ASEPGenericPhysicalUniformFunctionalLimit": {
+      "module": "ASEPGenericPhysicalUniformFunctionalLimit",
+      "source": {
+        "bytes": 6255,
+        "sha256": "16ff31d415a8d9d5efa1674e286a6de776e11568cc19f83427275618ecff2df1"
+      },
+      "imports": [
+        "ASEPGenericUniformLipschitzPathTest"
+      ],
+      "fresh_olean": {
+        "bytes": 503336,
+        "sha256": "162786114c1785c55cc971c79fb83c1794dd694988142a2ef3664f82b56fddbd"
+      },
+      "fresh_ilean": {
+        "bytes": 18314,
+        "sha256": "3116d68196e11e84815f28ff618d02992492776eceeef7985982af3fd4c1d84c"
+      },
+      "author_olean": {
+        "bytes": 503336,
+        "sha256": "162786114c1785c55cc971c79fb83c1794dd694988142a2ef3664f82b56fddbd"
+      },
+      "author_ilean": {
+        "bytes": 18314,
+        "sha256": "3116d68196e11e84815f28ff618d02992492776eceeef7985982af3fd4c1d84c"
+      },
+      "log": {
+        "bytes": 114,
+        "sha256": "f5874bc4a75b01ba6fa9d83437cb30fb283c75e78c69fb3d1d06e1babf7ffe9a"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepGenericPhysicalUniformFunctionalLimit",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 9.813
+    },
+    "ASEPFiniteRangeGeneratingSupportUnconditionalPhysicalUniformFunctional": {
+      "module": "ASEPFiniteRangeGeneratingSupportUnconditionalPhysicalUniformFunctional",
+      "source": {
+        "bytes": 2797,
+        "sha256": "450defa70a107f8995d5d96a21537f0ef1fcd70a03505adaf8a06411487e5302"
+      },
+      "imports": [
+        "ASEPGenericPhysicalUniformFunctionalLimit",
+        "ASEPFiniteRangeGeneratingSupportUnconditionalPhysicalJointWeak",
+        "ASEPFiniteRangeGeneratingSupportUnconditionalPhysicalGridTight"
+      ],
+      "fresh_olean": {
+        "bytes": 307144,
+        "sha256": "d8b3bf240a34962c29ce662df2585dee34fb1d954f1895489994ecc34893e32e"
+      },
+      "fresh_ilean": {
+        "bytes": 12935,
+        "sha256": "38fe0bfd175d8a5c0d565dc710d01bcbd13a2c4833374d982e10e4baa9d1f06d"
+      },
+      "author_olean": {
+        "bytes": 307144,
+        "sha256": "d8b3bf240a34962c29ce662df2585dee34fb1d954f1895489994ecc34893e32e"
+      },
+      "author_ilean": {
+        "bytes": 12935,
+        "sha256": "38fe0bfd175d8a5c0d565dc710d01bcbd13a2c4833374d982e10e4baa9d1f06d"
+      },
+      "log": {
+        "bytes": 145,
+        "sha256": "f0052d2941c5b43a4af61dc9ab76da3a29531d81681ae1eff5394757ab87182b"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepFiniteRangeGeneratingSupportUnconditionalPhysicalUniformFunctional",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 9.832
+    },
+    "ASEPFiniteRangeGeneratingSupportPhysicalCoordinateFunctional": {
+      "module": "ASEPFiniteRangeGeneratingSupportPhysicalCoordinateFunctional",
+      "source": {
+        "bytes": 3065,
+        "sha256": "104265546ae6e9e2735c5cc7a053918305a38629c8abfae28fe70f66993bd15f"
+      },
+      "imports": [
+        "ASEPFiniteRangeGeneratingSupportUnconditionalPhysicalUniformFunctional"
+      ],
+      "fresh_olean": {
+        "bytes": 280408,
+        "sha256": "451e36f816db64bb61a7f98f34b5802a5a539f254107d89b174e358efc085133"
+      },
+      "fresh_ilean": {
+        "bytes": 14839,
+        "sha256": "7e26d1f4291fcd3605fdcfac5c214fce4333fd025c31b14c254be8baa46520fd"
+      },
+      "author_olean": {
+        "bytes": 280408,
+        "sha256": "451e36f816db64bb61a7f98f34b5802a5a539f254107d89b174e358efc085133"
+      },
+      "author_ilean": {
+        "bytes": 14839,
+        "sha256": "7e26d1f4291fcd3605fdcfac5c214fce4333fd025c31b14c254be8baa46520fd"
+      },
+      "log": {
+        "bytes": 377,
+        "sha256": "fb30c68d59f981c1551abc1c7a8eee92703bd9c9cecfafe87723de53293088c3"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepFiniteRangeMarkedCenteredDisplacementMeasurable",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepFiniteRangePhysicalScaledPathMeasurable",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepFiniteRangeGeneratingSupportPhysicalCoordinateFunctional",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 10.02
+    },
+    "ASEPGenericBrownianDyadicNodeApproximation": {
+      "module": "ASEPGenericBrownianDyadicNodeApproximation",
+      "source": {
+        "bytes": 2423,
+        "sha256": "188afa6cfd847f3e51285409ef57d2e7e1b41d0e6d7ad116c5511832edb52ca7"
+      },
+      "imports": [
+        "ASEPGenericUniformLipschitzPathTest"
+      ],
+      "fresh_olean": {
+        "bytes": 147392,
+        "sha256": "48a8b0fc4e7b78b64b3a2d71ba6c35d20ccfcf25e9d607b3aed9e4359fce4902"
+      },
+      "fresh_ilean": {
+        "bytes": 8190,
+        "sha256": "07a736d3efef2e495c4bc0939db3adfdfd19277645eb6a24ec8fc461f2b55bce"
+      },
+      "author_olean": {
+        "bytes": 147392,
+        "sha256": "48a8b0fc4e7b78b64b3a2d71ba6c35d20ccfcf25e9d607b3aed9e4359fce4902"
+      },
+      "author_ilean": {
+        "bytes": 8190,
+        "sha256": "07a736d3efef2e495c4bc0939db3adfdfd19277645eb6a24ec8fc461f2b55bce"
+      },
+      "log": {
+        "bytes": 386,
+        "sha256": "f7c75c505d8a3dce89e5a345e4cbdf9de767cdd49165b467c2bff80398b69ac6"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepDyadicFloorIndexLE",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepDyadicFloorNodeClose",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepDyadicFloorNodeLimit",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepDyadicFloorIndexMono",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 6.693
+    },
+    "ASEPGenericBrownianDyadicPrefix": {
+      "module": "ASEPGenericBrownianDyadicPrefix",
+      "source": {
+        "bytes": 2715,
+        "sha256": "312096415f7445b3b0ff3f8b50da711384a7fe4a13700e189fa3bbb5fce66cff"
+      },
+      "imports": [
+        "ASEPGenericBrownianDyadicNodeApproximation"
+      ],
+      "fresh_olean": {
+        "bytes": 165880,
+        "sha256": "f758aa9dc7b37f82bd8ae53d3d907ad2fa5639af34d70170da992c6d382127af"
+      },
+      "fresh_ilean": {
+        "bytes": 7033,
+        "sha256": "c3f9ebfe609b594a428344b91455c1097cb2a888a8cc5f5e0358a6fab4b0071d"
+      },
+      "author_olean": {
+        "bytes": 165880,
+        "sha256": "f758aa9dc7b37f82bd8ae53d3d907ad2fa5639af34d70170da992c6d382127af"
+      },
+      "author_ilean": {
+        "bytes": 7033,
+        "sha256": "c3f9ebfe609b594a428344b91455c1097cb2a888a8cc5f5e0358a6fab4b0071d"
+      },
+      "log": {
+        "bytes": 292,
+        "sha256": "c7b7dcfe1e277fea19fca6bd0c58d68e8abb523d246985fb70c1c84fcb61ed19"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepDyadicPrefixGeneral",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepBrownianDyadicPrefix",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepBrownianDyadicInterval",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 6.628
+    },
+    "ASEPGenericDisjointBlockQuadratic": {
+      "module": "ASEPGenericDisjointBlockQuadratic",
+      "source": {
+        "bytes": 2309,
+        "sha256": "1ea465abf3c083171ab2303b54e8b26199a4b9f3ea097fc9d65c9f8bf38cf6d4"
+      },
+      "imports": [
+        "ASEPGenericBrownianDyadicPrefix"
+      ],
+      "fresh_olean": {
+        "bytes": 151936,
+        "sha256": "1eabd60bbc88c82ddf7ca5b50b3a9881e9df5ee64259bedf94d2293c7bd93410"
+      },
+      "fresh_ilean": {
+        "bytes": 4910,
+        "sha256": "980846534453273ad6054a4c9718d9c15a89a693acb67136487099560e34b85f"
+      },
+      "author_olean": {
+        "bytes": 151936,
+        "sha256": "1eabd60bbc88c82ddf7ca5b50b3a9881e9df5ee64259bedf94d2293c7bd93410"
+      },
+      "author_ilean": {
+        "bytes": 4910,
+        "sha256": "980846534453273ad6054a4c9718d9c15a89a693acb67136487099560e34b85f"
+      },
+      "log": {
+        "bytes": 295,
+        "sha256": "4b1b267927ea1591a18164c23965e90f8408e8285ee3073221d3cc33cd8c88f9"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepFinIntervalConstantSum",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepFiniteDisjointSquare",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepDisjointBlockQuadratic",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 6.485
+    },
+    "ASEPGenericBrownianDisjointDyadicBlocks": {
+      "module": "ASEPGenericBrownianDisjointDyadicBlocks",
+      "source": {
+        "bytes": 4698,
+        "sha256": "0d9d7a3dec03513a195b6190e8ea135f7eda160cd3b427a6740cc0a4b0468318"
+      },
+      "imports": [
+        "ASEPGenericDisjointBlockQuadratic"
+      ],
+      "fresh_olean": {
+        "bytes": 342728,
+        "sha256": "d899a9a1ed91b1fd392f4510687b1dfac3c1a3f5611b35bf57c53f7bdc7edd06"
+      },
+      "fresh_ilean": {
+        "bytes": 11485,
+        "sha256": "63da2344428a714e18f6194222f67f1141fbb20261bc6cd528582e8dac60c6e4"
+      },
+      "author_olean": {
+        "bytes": 342728,
+        "sha256": "d899a9a1ed91b1fd392f4510687b1dfac3c1a3f5611b35bf57c53f7bdc7edd06"
+      },
+      "author_ilean": {
+        "bytes": 11485,
+        "sha256": "63da2344428a714e18f6194222f67f1141fbb20261bc6cd528582e8dac60c6e4"
+      },
+      "log": {
+        "bytes": 234,
+        "sha256": "6bf58f5d95791c894c97f6deb7f5c23169c4efa47c61f82f2f1331cdce2c36dc"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepBrownianVectorBorelDyadicCharacteristic",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepBrownianDisjointDyadicBlockCharacteristic",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 9.26
+    },
+    "ASEPGenericBrownianAllRealDisjointBlocks": {
+      "module": "ASEPGenericBrownianAllRealDisjointBlocks",
+      "source": {
+        "bytes": 5158,
+        "sha256": "ac6a20f77eaf5f057894ba5445c66547f27b3bce86d9e59f8e7b5f573eec3c44"
+      },
+      "imports": [
+        "ASEPGenericBrownianDisjointDyadicBlocks"
+      ],
+      "fresh_olean": {
+        "bytes": 301232,
+        "sha256": "1dbb90fd0677504e58fd145003bd3b521b2a060c32b1d4c7464286c926ba4f31"
+      },
+      "fresh_ilean": {
+        "bytes": 12867,
+        "sha256": "93778d833b9bd06b1069894950d3e17b3601e03b69e34ba419648c2c18690135"
+      },
+      "author_olean": {
+        "bytes": 301232,
+        "sha256": "1dbb90fd0677504e58fd145003bd3b521b2a060c32b1d4c7464286c926ba4f31"
+      },
+      "author_ilean": {
+        "bytes": 12867,
+        "sha256": "93778d833b9bd06b1069894950d3e17b3601e03b69e34ba419648c2c18690135"
+      },
+      "log": {
+        "bytes": 672,
+        "sha256": "b7ef244f0a70f712cfd2541043ff77b84ce3d98e0228857101c61a9156976b52"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepContinuousVectorEvalTimeContinuous",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepContinuousVectorEvalPathContinuous",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepBrownianAllRealDisjointBlockCharacteristic",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 8.004
+    },
+    "ASEPGenericBrownianAllRealWeak": {
+      "module": "ASEPGenericBrownianAllRealWeak",
+      "source": {
+        "bytes": 4187,
+        "sha256": "98c4f9d6f4412a54f09f69e42ea06938e3a80cab6f12a8012bc2aa7a3e4a9120"
+      },
+      "imports": [
+        "ASEPGenericBrownianAllRealDisjointBlocks"
+      ],
+      "fresh_olean": {
+        "bytes": 214568,
+        "sha256": "2335e45dc0c7cb4f3574b8e0b9d92c5817a1651af6b1cb0a1ecaf523e93b65bd"
+      },
+      "fresh_ilean": {
+        "bytes": 12337,
+        "sha256": "992b70335236a1df1ade6c1398bdab965e9341581c832bf7fc4f4a4a7e19e3c2"
+      },
+      "author_olean": {
+        "bytes": 214568,
+        "sha256": "2335e45dc0c7cb4f3574b8e0b9d92c5817a1651af6b1cb0a1ecaf523e93b65bd"
+      },
+      "author_ilean": {
+        "bytes": 12337,
+        "sha256": "992b70335236a1df1ade6c1398bdab965e9341581c832bf7fc4f4a4a7e19e3c2"
+      },
+      "log": {
+        "bytes": 327,
+        "sha256": "6b777fdcb0bd1c50b17da5bba9375696165c56a6f4b50e9d1e2f2f8227757625"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepBrownianDisjointBlockIncrementContinuous",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepBrownianAllRealDisjointBlockWeak",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepBrownianVectorStartsZero",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 9.11
+    },
+    "ASEPGenericJ1ExtendedDistance": {
+      "module": "ASEPGenericJ1ExtendedDistance",
+      "source": {
+        "bytes": 4903,
+        "sha256": "e5466ce04c9a684c32463989eb2f281e6cd968c6eb8bcbf326c9350146a2de59"
+      },
+      "imports": [
+        "ASEPGenericBrownianAllRealWeak"
+      ],
+      "fresh_olean": {
+        "bytes": 169840,
+        "sha256": "ae8ede200df7ad0ea8368bdc61a0abacb8b53bdea965e49d4b7526c30f836b15"
+      },
+      "fresh_ilean": {
+        "bytes": 11385,
+        "sha256": "01cd8cc8d136bea93a843cd79807aafa4e5957a7b9d864f5dd7141c8d3aacce8"
+      },
+      "author_olean": {
+        "bytes": 169840,
+        "sha256": "ae8ede200df7ad0ea8368bdc61a0abacb8b53bdea965e49d4b7526c30f836b15"
+      },
+      "author_ilean": {
+        "bytes": 11385,
+        "sha256": "01cd8cc8d136bea93a843cd79807aafa4e5957a7b9d864f5dd7141c8d3aacce8"
+      },
+      "log": {
+        "bytes": 710,
+        "sha256": "83d12fe2c98108336f6ee64b69785bc8c156e9bf9da6020bc150a1fe2513f55c"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepJ1CostControl",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepJ1RawDistanceSelf",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepJ1CostReverse",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepJ1RawDistanceComm",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepJ1CostCompose",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepJ1RawDistanceTriangle",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 7.138
+    },
+    "ASEPGenericJ1PseudoMetric": {
+      "module": "ASEPGenericJ1PseudoMetric",
+      "source": {
+        "bytes": 2564,
+        "sha256": "21ff02a54ef14331a26dd6fb9f4541522f72c9febfb3323c75ce781166052c81"
+      },
+      "imports": [
+        "ASEPGenericJ1ExtendedDistance"
+      ],
+      "fresh_olean": {
+        "bytes": 106352,
+        "sha256": "2f2ae96b76732421ea94978f8b07a088c73152ae842b122235602836fac902be"
+      },
+      "fresh_ilean": {
+        "bytes": 12450,
+        "sha256": "bebe3f610b268121c73ad1d95acfdad7076d5f51f516fa99b002c250f7d4965c"
+      },
+      "author_olean": {
+        "bytes": 106352,
+        "sha256": "2f2ae96b76732421ea94978f8b07a088c73152ae842b122235602836fac902be"
+      },
+      "author_ilean": {
+        "bytes": 12450,
+        "sha256": "bebe3f610b268121c73ad1d95acfdad7076d5f51f516fa99b002c250f7d4965c"
+      },
+      "log": {
+        "bytes": 689,
+        "sha256": "9296420fbb2d42868cbb6430537b12eb0f580314fe463f14d038372d41eacb7a"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepJ1BoundedDistanceTriangle",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepJ1DistControl",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepJ1DistUniformControl",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepJ1ContinuousPathLipschitz",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 6.56
+    },
+    "ASEPGenericJ1FiniteKnotWarp": {
+      "module": "ASEPGenericJ1FiniteKnotWarp",
+      "source": {
+        "bytes": 5446,
+        "sha256": "8041c19d4881dc7d0be005758f8fe4ecb524b8e69b99aefb07e4e61e7f0e08bd"
+      },
+      "imports": [
+        "ASEPGenericJ1PseudoMetric"
+      ],
+      "fresh_olean": {
+        "bytes": 352528,
+        "sha256": "7898c95f7b335783a5a7f7f250e40586eb17d3f9dd0a1c416525b34abe190c3a"
+      },
+      "fresh_ilean": {
+        "bytes": 13293,
+        "sha256": "ab9a7b580175c8242c4b98ba4b7a04b66b6746701778d605f9a68adee40b70b7"
+      },
+      "author_olean": {
+        "bytes": 352528,
+        "sha256": "7898c95f7b335783a5a7f7f250e40586eb17d3f9dd0a1c416525b34abe190c3a"
+      },
+      "author_ilean": {
+        "bytes": 13293,
+        "sha256": "ab9a7b580175c8242c4b98ba4b7a04b66b6746701778d605f9a68adee40b70b7"
+      },
+      "log": {
+        "bytes": 547,
+        "sha256": "f5da147bed1ef6baa4ce7d2a5a07595eb759a5189e80c75f5c8a8c9ccb1238c6"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepJ1HatBounds",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepJ1HatSupport",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepJ1HatLipschitz",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepJ1KnotWarpShift",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepJ1KnotWarpStrictMono",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepJ1KnotWarpIso",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 7.994
+    },
+    "ASEPGenericFiniteMonotoneThreshold": {
+      "module": "ASEPGenericFiniteMonotoneThreshold",
+      "source": {
+        "bytes": 2469,
+        "sha256": "42a835c10d35b4f5b1428052e93443f8e2bb4ce081e122fde22ade72d32b6693"
+      },
+      "imports": [
+        "ASEPGenericJ1FiniteKnotWarp"
+      ],
+      "fresh_olean": {
+        "bytes": 78264,
+        "sha256": "6476933678a7c6582bdab9ae48bd5f4c9c88cde49610c8aba31a75a6038a9b3c"
+      },
+      "fresh_ilean": {
+        "bytes": 6494,
+        "sha256": "ce5036d8c87197f79b7d86d3c84ce061648217079dbdf7414bf9cb566b7d759c"
+      },
+      "author_olean": {
+        "bytes": 78264,
+        "sha256": "6476933678a7c6582bdab9ae48bd5f4c9c88cde49610c8aba31a75a6038a9b3c"
+      },
+      "author_ilean": {
+        "bytes": 6494,
+        "sha256": "ce5036d8c87197f79b7d86d3c84ce061648217079dbdf7414bf9cb566b7d759c"
+      },
+      "log": {
+        "bytes": 307,
+        "sha256": "b33608b28773dd04b09bbbea7cbe26b4a080c519223e3f4eff071a4094dd8e83"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepThresholdTimeAttained",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepThresholdTimeCharacter",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepFiniteMonotoneThresholdDetermines",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 6.168
+    },
+    "ASEPGenericJ1DyadicKnotWarp": {
+      "module": "ASEPGenericJ1DyadicKnotWarp",
+      "source": {
+        "bytes": 4291,
+        "sha256": "5d798a82bf88f78291456c7a018b5b76f43825daeb3635704c0f8e67456b76ce"
+      },
+      "imports": [
+        "ASEPGenericFiniteMonotoneThreshold"
+      ],
+      "fresh_olean": {
+        "bytes": 301008,
+        "sha256": "829d75f81b9c6bbf9de86c6f3ab7e20f12ce624d7d3b72e2e086d1ffe08b1128"
+      },
+      "fresh_ilean": {
+        "bytes": 12538,
+        "sha256": "5f5965b598b919a6710f7fbd0d78d15a4d26b1213c606910c2a095ac85145a12"
+      },
+      "author_olean": {
+        "bytes": 301008,
+        "sha256": "829d75f81b9c6bbf9de86c6f3ab7e20f12ce624d7d3b72e2e086d1ffe08b1128"
+      },
+      "author_ilean": {
+        "bytes": 12538,
+        "sha256": "5f5965b598b919a6710f7fbd0d78d15a4d26b1213c606910c2a095ac85145a12"
+      },
+      "log": {
+        "bytes": 1242,
+        "sha256": "b7cef6ac8409f5ed92192d77549e1942440ba083260a622a42cc5995b34474ac"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepFiniteInteriorKnotRadius",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepDyadicCeilShift",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepDyadicCeilFloorCharacter",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepDyadicCeilEndpoints",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepFiniteInteriorDyadicWarp",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 7.677
+    },
+    "ASEPGenericJ1FiniteCountStepLimit": {
+      "module": "ASEPGenericJ1FiniteCountStepLimit",
+      "source": {
+        "bytes": 4589,
+        "sha256": "f5b159151a276f4473bb97d5087259f4af390606f66f515c27793a1e8c452920"
+      },
+      "imports": [
+        "ASEPGenericJ1DyadicKnotWarp"
+      ],
+      "fresh_olean": {
+        "bytes": 295544,
+        "sha256": "aa1a1b30a85f4cc66f6bf80e25c6060244193f10c4c400278ae2f24dffd37d10"
+      },
+      "fresh_ilean": {
+        "bytes": 13692,
+        "sha256": "b5eb6ebed381b5ecca50b62242be9cfb7130e86cb424d4cecb18c59057f3dc9f"
+      },
+      "author_olean": {
+        "bytes": 295544,
+        "sha256": "aa1a1b30a85f4cc66f6bf80e25c6060244193f10c4c400278ae2f24dffd37d10"
+      },
+      "author_ilean": {
+        "bytes": 13692,
+        "sha256": "b5eb6ebed381b5ecca50b62242be9cfb7130e86cb424d4cecb18c59057f3dc9f"
+      },
+      "log": {
+        "bytes": 200,
+        "sha256": "43c53129b00dc7dccc935eecc118f7e94867c8a2774b0381e0a4626c9a49d2c6"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepFiniteMonotoneDyadicWarp",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepJ1FiniteCountStepLimit",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 6.995
+    },
+    "ASEPFiniteRangeMarkedPhysicalJ1Measurable": {
+      "module": "ASEPFiniteRangeMarkedPhysicalJ1Measurable",
+      "source": {
+        "bytes": 4940,
+        "sha256": "86c416df1add5093df25cc5b2fa7dad8052975d9e05592e9540138cb5be42716"
+      },
+      "imports": [
+        "ASEPGenericJ1FiniteCountStepLimit",
+        "ASEPFiniteRangeGeneratingSupportPhysicalCoordinateFunctional"
+      ],
+      "fresh_olean": {
+        "bytes": 234648,
+        "sha256": "f38c1ce88a01e4f286c9292c5645dd05c73fbaaff0a44394121bb70032943fcf"
+      },
+      "fresh_ilean": {
+        "bytes": 15698,
+        "sha256": "dcb0b3c3397b9aa49348d56a747f4282dcb01f89d65b8db03c55366a50413f9f"
+      },
+      "author_olean": {
+        "bytes": 234648,
+        "sha256": "f38c1ce88a01e4f286c9292c5645dd05c73fbaaff0a44394121bb70032943fcf"
+      },
+      "author_ilean": {
+        "bytes": 15698,
+        "sha256": "dcb0b3c3397b9aa49348d56a747f4282dcb01f89d65b8db03c55366a50413f9f"
+      },
+      "log": {
+        "bytes": 530,
+        "sha256": "046daf71abd5bbe8c289f8764fd9fd2336dff59e3b12fd63302d8c7758fbbcb4"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepJ1FiniteGridMapLipschitz",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepJ1FloorStepMeasurable",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepFiniteRangeScaledCountRightConstant",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepFiniteRangePhysicalJ1StepLimit",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepFiniteRangePhysicalJ1PathMeasurable",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 7.195
+    },
+    "ASEPFiniteRangeGeneratingSupportPhysicalJ1BL": {
+      "module": "ASEPFiniteRangeGeneratingSupportPhysicalJ1BL",
+      "source": {
+        "bytes": 4379,
+        "sha256": "04d00dca516c75ecb9795f096f042219fde95b5511c8d5b41ebf44c2d597cab4"
+      },
+      "imports": [
+        "ASEPFiniteRangeMarkedPhysicalJ1Measurable",
+        "Mathlib.MeasureTheory.Measure.ProbabilityMeasure"
+      ],
+      "fresh_olean": {
+        "bytes": 314248,
+        "sha256": "f3051764fe80738c4c342b8939be27854614f7a418b7bf740db818eb05c8e009"
+      },
+      "fresh_ilean": {
+        "bytes": 16648,
+        "sha256": "45b0c3f9d092e42177330432149ae07e159d6c3d9eca697cc760d70fb6adfa50"
+      },
+      "author_olean": {
+        "bytes": 314248,
+        "sha256": "f3051764fe80738c4c342b8939be27854614f7a418b7bf740db818eb05c8e009"
+      },
+      "author_ilean": {
+        "bytes": 16648,
+        "sha256": "45b0c3f9d092e42177330432149ae07e159d6c3d9eca697cc760d70fb6adfa50"
+      },
+      "log": {
+        "bytes": 117,
+        "sha256": "969446079b86503c94b815eb36c4eeed5e5b7b1de126df454f22460c7de0795e"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepFiniteRangeGeneratingSupportPhysicalJ1BL",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 9.287
+    },
+    "ASEPGenericLipschitzInfEnvelope": {
+      "module": "ASEPGenericLipschitzInfEnvelope",
+      "source": {
+        "bytes": 2279,
+        "sha256": "22c1692ea2658130c70379111e9358348d23834fe0f166a2f98b1297d393adf8"
+      },
+      "imports": [
+        "ASEPFiniteRangeGeneratingSupportPhysicalJ1BL"
+      ],
+      "fresh_olean": {
+        "bytes": 189336,
+        "sha256": "ec77cd9c8bc2a83c9703238e0d409721869bf24b10ae5d932074f731d3624f6f"
+      },
+      "fresh_ilean": {
+        "bytes": 5901,
+        "sha256": "6917acb7cc2e70a6a01797d316924c2f0160a4d5453a702c58f1cc1af78e357f"
+      },
+      "author_olean": {
+        "bytes": 189336,
+        "sha256": "ec77cd9c8bc2a83c9703238e0d409721869bf24b10ae5d932074f731d3624f6f"
+      },
+      "author_ilean": {
+        "bytes": 5901,
+        "sha256": "6917acb7cc2e70a6a01797d316924c2f0160a4d5453a702c58f1cc1af78e357f"
+      },
+      "log": {
+        "bytes": 210,
+        "sha256": "d546bb81f39a837a863aa3bbce03b893b8c7bffb2505851eda405c81576bb4f9"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepLipschitzInfEnvelopeBounded",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepLipschitzInfEnvelopeLipschitz",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 6.362
+    },
+    "ASEPGenericLipschitzEnvelopeLimit": {
+      "module": "ASEPGenericLipschitzEnvelopeLimit",
+      "source": {
+        "bytes": 5585,
+        "sha256": "22b89481472c945b8200ddb1f3cdec1eb09b598425e78b9b403b3d2e7c3a2bb0"
+      },
+      "imports": [
+        "ASEPGenericLipschitzInfEnvelope"
+      ],
+      "fresh_olean": {
+        "bytes": 333560,
+        "sha256": "73895f74a87ca6efea23751970b611417a868ec2bd8c0b4cc350cc8db17f347f"
+      },
+      "fresh_ilean": {
+        "bytes": 13684,
+        "sha256": "c317e5e14435b83c7da46901ae8a65191dc06adc4a97e9098734fba938b15095"
+      },
+      "author_olean": {
+        "bytes": 333560,
+        "sha256": "73895f74a87ca6efea23751970b611417a868ec2bd8c0b4cc350cc8db17f347f"
+      },
+      "author_ilean": {
+        "bytes": 13684,
+        "sha256": "c317e5e14435b83c7da46901ae8a65191dc06adc4a97e9098734fba938b15095"
+      },
+      "log": {
+        "bytes": 317,
+        "sha256": "70a364829fdad4ebdbf1e93998664b509151901c6c51a308dbf9c88cbc28231b"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepLipschitzInfEnvelopeLimit",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepLipschitzInfEnvelopeIntegralLimit",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepGenericProbabilityWeakFromBL",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 7.582
+    },
+    "ASEPFiniteRangeGeneratingSupportUnconditionalPhysicalJ1Weak": {
+      "module": "ASEPFiniteRangeGeneratingSupportUnconditionalPhysicalJ1Weak",
+      "source": {
+        "bytes": 1434,
+        "sha256": "1ac9ae67e6b7c473c06daba71dea251764379c13b96b09c7f7fb4c69a201831f"
+      },
+      "imports": [
+        "ASEPGenericLipschitzEnvelopeLimit"
+      ],
+      "fresh_olean": {
+        "bytes": 227440,
+        "sha256": "704d5fd6029543374c3e4029391bd5f4718cfb40625313c19fd6a8c3eb21e1ce"
+      },
+      "fresh_ilean": {
+        "bytes": 7672,
+        "sha256": "37b8609e9a418fb76f9874c81c929a9112275630c66bb8c262b7519c356f5f1b"
+      },
+      "author_olean": {
+        "bytes": 227440,
+        "sha256": "704d5fd6029543374c3e4029391bd5f4718cfb40625313c19fd6a8c3eb21e1ce"
+      },
+      "author_ilean": {
+        "bytes": 7672,
+        "sha256": "37b8609e9a418fb76f9874c81c929a9112275630c66bb8c262b7519c356f5f1b"
+      },
+      "log": {
+        "bytes": 134,
+        "sha256": "64df58f8155c2bc09ab7892dcb734865382e406ab85a4a6a410f5d31bbb1eb77"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepFiniteRangeGeneratingSupportUnconditionalPhysicalJ1Weak",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 9.166
+    },
+    "ASEPGenericJ1CadlagMetric": {
+      "module": "ASEPGenericJ1CadlagMetric",
+      "source": {
+        "bytes": 4833,
+        "sha256": "25a9f07165637043e8f8fe5c0e5c1a67f7c2a59eaa34363aef150028fe74116f"
+      },
+      "imports": [
+        "ASEPFiniteRangeGeneratingSupportUnconditionalPhysicalJ1Weak"
+      ],
+      "fresh_olean": {
+        "bytes": 328488,
+        "sha256": "4bfe302b10bcd8382c20198149cafa5f836eb1483ece30b2da720f577d7f0217"
+      },
+      "fresh_ilean": {
+        "bytes": 12527,
+        "sha256": "f587bf0183c17d7890f75a5eed7c5a73942afe27d263fed63d2c05a46d951fa9"
+      },
+      "author_olean": {
+        "bytes": 328488,
+        "sha256": "4bfe302b10bcd8382c20198149cafa5f836eb1483ece30b2da720f577d7f0217"
+      },
+      "author_ilean": {
+        "bytes": 12527,
+        "sha256": "f587bf0183c17d7890f75a5eed7c5a73942afe27d263fed63d2c05a46d951fa9"
+      },
+      "log": {
+        "bytes": 305,
+        "sha256": "05d3034d1997544a17b9177ee09e6ebffbff6c0a3b7868d7851d20c3f1a5c8c8"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepJ1DistZeroTimeChange",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepJ1RightContinuousSeparation",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.instMetricSpaceASEPJ1CadlagPath",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 7.373
+    },
+    "ASEPGenericJ1CadlagFiniteCounts": {
+      "module": "ASEPGenericJ1CadlagFiniteCounts",
+      "source": {
+        "bytes": 3097,
+        "sha256": "77b927722571630cd7429b35997cd7c4d0c9f44cb446c16a240627c576f137e8"
+      },
+      "imports": [
+        "ASEPGenericJ1CadlagMetric"
+      ],
+      "fresh_olean": {
+        "bytes": 107504,
+        "sha256": "487726f3fcc912ae77dc5246ab79fe3e05f74c0af95f550ad739803b9f0dda7f"
+      },
+      "fresh_ilean": {
+        "bytes": 8159,
+        "sha256": "9d89a4039535ce9bd9fac66cfe63e538a2e66d49912662d2af4d1e77f4009e48"
+      },
+      "author_olean": {
+        "bytes": 107504,
+        "sha256": "487726f3fcc912ae77dc5246ab79fe3e05f74c0af95f550ad739803b9f0dda7f"
+      },
+      "author_ilean": {
+        "bytes": 8159,
+        "sha256": "9d89a4039535ce9bd9fac66cfe63e538a2e66d49912662d2af4d1e77f4009e48"
+      },
+      "log": {
+        "bytes": 195,
+        "sha256": "69bc2bdbefdf4897ea9cffcba0a4521d248d9f4fc366ef9a1c1767575fb748ec"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepJ1FiniteCountCadlag",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepJ1ContinuousPathCadlag",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 6.242
+    },
+    "ASEPFiniteRangeMarkedPhysicalJ1Cadlag": {
+      "module": "ASEPFiniteRangeMarkedPhysicalJ1Cadlag",
+      "source": {
+        "bytes": 3957,
+        "sha256": "34c63fd6a8e460db80565d81b31691805537b3ca2b3537d68075c0861bef5278"
+      },
+      "imports": [
+        "ASEPGenericJ1CadlagFiniteCounts"
+      ],
+      "fresh_olean": {
+        "bytes": 208000,
+        "sha256": "05e3d64f9fbc9953322ab27dbb07d79a012628ac1566e70c254fd8876b36cb9f"
+      },
+      "fresh_ilean": {
+        "bytes": 12177,
+        "sha256": "c48ad6d63a5a48b7184a970bd79865156602839b4aabc4a1624b672edaa871d0"
+      },
+      "author_olean": {
+        "bytes": 208000,
+        "sha256": "05e3d64f9fbc9953322ab27dbb07d79a012628ac1566e70c254fd8876b36cb9f"
+      },
+      "author_ilean": {
+        "bytes": 12177,
+        "sha256": "c48ad6d63a5a48b7184a970bd79865156602839b4aabc4a1624b672edaa871d0"
+      },
+      "log": {
+        "bytes": 435,
+        "sha256": "6e888b241663d59f6ce69f941497a61e10666e4e6686920f06eef011b4b94d8c"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepFiniteRangeScaledCountLeftConstant",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepFiniteRangePhysicalJ1Cadlag",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepFiniteRangePhysicalCadlagPathMeasurable",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepBrownianCadlagPathLipschitz",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 6.98
+    },
+    "ASEPGenericBoundedLipschitzSubtypeExtension": {
+      "module": "ASEPGenericBoundedLipschitzSubtypeExtension",
+      "source": {
+        "bytes": 2369,
+        "sha256": "6476447e73cd6a3ae92c595ca21e45d402569498cb8d6e49165d3c0b7902d40f"
+      },
+      "imports": [
+        "ASEPFiniteRangeMarkedPhysicalJ1Cadlag"
+      ],
+      "fresh_olean": {
+        "bytes": 223456,
+        "sha256": "be4aa2ea73ff4a1c0c9a6f65efc54de2a9a4cb653394de2c8e4b9d363e308f27"
+      },
+      "fresh_ilean": {
+        "bytes": 6491,
+        "sha256": "fb867590f572ae7237df2552853f987bd483a2ba139f2ed825f1c5a1d2affd98"
+      },
+      "author_olean": {
+        "bytes": 223456,
+        "sha256": "be4aa2ea73ff4a1c0c9a6f65efc54de2a9a4cb653394de2c8e4b9d363e308f27"
+      },
+      "author_ilean": {
+        "bytes": 6491,
+        "sha256": "fb867590f572ae7237df2552853f987bd483a2ba139f2ed825f1c5a1d2affd98"
+      },
+      "log": {
+        "bytes": 116,
+        "sha256": "5cf915ed5771842a58c2116f4e98403c76a2dfc7e426668e6c9ec3151abc15cd"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepGenericBoundedLipschitzSubtypeExtension",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 6.369
+    },
+    "ASEPFiniteRangeGeneratingSupportUnconditionalPhysicalCadlagFCLT": {
+      "module": "ASEPFiniteRangeGeneratingSupportUnconditionalPhysicalCadlagFCLT",
+      "source": {
+        "bytes": 4556,
+        "sha256": "de181693180100b842a53530f8c9fb2f639cabeae51f6725017243ac873829fd"
+      },
+      "imports": [
+        "ASEPGenericBoundedLipschitzSubtypeExtension"
+      ],
+      "fresh_olean": {
+        "bytes": 291664,
+        "sha256": "50e102aba82eda9628934bf4a599debe23caf2ef9c1478b5561fa81037c6ad06"
+      },
+      "fresh_ilean": {
+        "bytes": 15722,
+        "sha256": "6213c9efcf81b1015e57c4c75421aeec65ed3901ff0c1a2f3ec8505dee4b3cff"
+      },
+      "author_olean": {
+        "bytes": 291664,
+        "sha256": "50e102aba82eda9628934bf4a599debe23caf2ef9c1478b5561fa81037c6ad06"
+      },
+      "author_ilean": {
+        "bytes": 15722,
+        "sha256": "6213c9efcf81b1015e57c4c75421aeec65ed3901ff0c1a2f3ec8505dee4b3cff"
+      },
+      "log": {
+        "bytes": 138,
+        "sha256": "faee443b478ae204805d5998b24f8d694726e8f09581bd31ac5d757c314e034e"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepFiniteRangeGeneratingSupportUnconditionalPhysicalCadlagFCLT",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 9.186
+    },
+    "ASEPFiniteRangeMarkedPhysicalJointCharacteristicRealCovariance": {
+      "module": "ASEPFiniteRangeMarkedPhysicalJointCharacteristicRealCovariance",
+      "source": {
+        "bytes": 12632,
+        "sha256": "7837e6c7786e431221a520c7892d5bc35a16cf25d2f54bc6e091e610c636ced0"
+      },
+      "imports": [
+        "ASEPFiniteRangeMarkedTaggedKVVectorNondegenerateFCLTCovarianceData",
+        "ASEPFiniteRangeMarkedTaggedKVVectorStrictMomentBracket",
+        "ASEPFiniteRangeMarkedTwoAxisJointCharacteristic",
+        "ASEPGenericTwoAxisCharacteristicTransfer",
+        "ASEPGenericRealScalePhysicalEndpoint",
+        "ASEPGenericEndpointCharacteristicTransfer",
+        "ASEPFiniteRangeMarkedMartingaleGridEnergy"
+      ],
+      "fresh_olean": {
+        "bytes": 1730536,
+        "sha256": "347822468688d553e3832f67b672915fbd2419311a670b80a97423e1eed166c8"
+      },
+      "fresh_ilean": {
+        "bytes": 27640,
+        "sha256": "90729cf15999ceab7b20e17aece77edefaf7869a90a70b214369fab47cd49051"
+      },
+      "author_olean": {
+        "bytes": 1730536,
+        "sha256": "347822468688d553e3832f67b672915fbd2419311a670b80a97423e1eed166c8"
+      },
+      "author_ilean": {
+        "bytes": 27640,
+        "sha256": "90729cf15999ceab7b20e17aece77edefaf7869a90a70b214369fab47cd49051"
+      },
+      "log": {
+        "bytes": 1340,
+        "sha256": "5515bbf8bf9afa9f04df23d23468f9fa1659e52ec508c19ee2fbd45f485d1614"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepFiniteRangeActualMarkedPhysicalJointCharacteristicRealCovariance",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 15.332
+    },
+    "ASEPFiniteRangeGeneratingSupportUnconditionalPhysicalJointCharacteristicRealCovariance": {
+      "module": "ASEPFiniteRangeGeneratingSupportUnconditionalPhysicalJointCharacteristicRealCovariance",
+      "source": {
+        "bytes": 3877,
+        "sha256": "63c48edc89f1fd023ac7667ce50238e7cce97d63225d82acce21066ebb5cd1eb"
+      },
+      "imports": [
+        "ASEPFiniteRangeGeneratingSupportUnconditionalModelFCLTCovarianceData",
+        "ASEPFiniteRangeMarkedPhysicalJointCharacteristicRealCovariance"
+      ],
+      "fresh_olean": {
+        "bytes": 289584,
+        "sha256": "6256f1a0dc6108b36e0a5063b0b0cd1fb655728c6cce46a3d1c32171db7b5565"
+      },
+      "fresh_ilean": {
+        "bytes": 14518,
+        "sha256": "5d1fb5e2e837b7d5b68f37c746093244bda2d1a3c8e06f8d0929f58c8262fb3f"
+      },
+      "author_olean": {
+        "bytes": 289584,
+        "sha256": "6256f1a0dc6108b36e0a5063b0b0cd1fb655728c6cce46a3d1c32171db7b5565"
+      },
+      "author_ilean": {
+        "bytes": 14518,
+        "sha256": "5d1fb5e2e837b7d5b68f37c746093244bda2d1a3c8e06f8d0929f58c8262fb3f"
+      },
+      "log": {
+        "bytes": 161,
+        "sha256": "a2fd028e60dc3ad5f198dc570aae541c632bf997faddfa91bdd20b7e4c5da630"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepFiniteRangeGeneratingSupportUnconditionalPhysicalJointCharacteristicRealCovariance",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 9.185
+    },
+    "ASEPFiniteRangeGeneratingSupportUnconditionalPhysicalJointWeakCovariance": {
+      "module": "ASEPFiniteRangeGeneratingSupportUnconditionalPhysicalJointWeakCovariance",
+      "source": {
+        "bytes": 3287,
+        "sha256": "76d5f13439cd3e21bcd894a4ec3b0ef4ff27b38b26de43f21d6207d9fccd118c"
+      },
+      "imports": [
+        "ASEPFiniteRangeGeneratingSupportUnconditionalPhysicalJointCharacteristicRealCovariance",
+        "ASEPGenericTwoAxisBlockWeak"
+      ],
+      "fresh_olean": {
+        "bytes": 450144,
+        "sha256": "6841707cf8a4a42d2e290552e3b2e19f80d5d9d69354fc45cd604635e02a0148"
+      },
+      "fresh_ilean": {
+        "bytes": 12867,
+        "sha256": "1a13e0894193750e5c22ae6be6f40e97f0d34daa3bcffaaa419734919981507c"
+      },
+      "author_olean": {
+        "bytes": 450144,
+        "sha256": "6841707cf8a4a42d2e290552e3b2e19f80d5d9d69354fc45cd604635e02a0148"
+      },
+      "author_ilean": {
+        "bytes": 12867,
+        "sha256": "1a13e0894193750e5c22ae6be6f40e97f0d34daa3bcffaaa419734919981507c"
+      },
+      "log": {
+        "bytes": 147,
+        "sha256": "bf0c93653d9d2b87a2ef6c8ba0c743beed7770e88b380a69013a4faf84868e1b"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepFiniteRangeGeneratingSupportUnconditionalPhysicalJointWeakCovariance",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 13.047
+    },
+    "ASEPFiniteRangeGeneratingSupportUnconditionalPhysicalUniformFunctionalCovariance": {
+      "module": "ASEPFiniteRangeGeneratingSupportUnconditionalPhysicalUniformFunctionalCovariance",
+      "source": {
+        "bytes": 3150,
+        "sha256": "47ecc3aee05ec0a0a940e93a70eafe9a77e2ad345c341312997e73c868e57bc6"
+      },
+      "imports": [
+        "ASEPGenericPhysicalUniformFunctionalLimit",
+        "ASEPFiniteRangeGeneratingSupportUnconditionalPhysicalJointWeakCovariance",
+        "ASEPFiniteRangeGeneratingSupportUnconditionalPhysicalGridTight"
+      ],
+      "fresh_olean": {
+        "bytes": 401416,
+        "sha256": "198e84b6f6a93a7bb100a303d1f141ca62e7fd0dee90290d8209fa0913c0fca6"
+      },
+      "fresh_ilean": {
+        "bytes": 15668,
+        "sha256": "304fbc45338595eb2029205d842b79eba017994e58f57ac8802656fe49b2fadd"
+      },
+      "author_olean": {
+        "bytes": 401416,
+        "sha256": "198e84b6f6a93a7bb100a303d1f141ca62e7fd0dee90290d8209fa0913c0fca6"
+      },
+      "author_ilean": {
+        "bytes": 15668,
+        "sha256": "304fbc45338595eb2029205d842b79eba017994e58f57ac8802656fe49b2fadd"
+      },
+      "log": {
+        "bytes": 155,
+        "sha256": "60292d039d8f33317af06b2620f69cf4979c099a4cebedd8757f045b766d96ef"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepFiniteRangeGeneratingSupportUnconditionalPhysicalUniformFunctionalCovariance",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 9.362
+    },
+    "ASEPFiniteRangeGeneratingSupportPhysicalJ1BLCovariance": {
+      "module": "ASEPFiniteRangeGeneratingSupportPhysicalJ1BLCovariance",
+      "source": {
+        "bytes": 4259,
+        "sha256": "cae749911d972d45b09747666e9093bbe45f7403841b8686296bccc8926b844a"
+      },
+      "imports": [
+        "ASEPFiniteRangeGeneratingSupportPhysicalJ1BL",
+        "ASEPFiniteRangeGeneratingSupportUnconditionalPhysicalUniformFunctionalCovariance",
+        "ASEPFiniteRangeMarkedPhysicalJ1Measurable",
+        "Mathlib.MeasureTheory.Measure.ProbabilityMeasure"
+      ],
+      "fresh_olean": {
+        "bytes": 386496,
+        "sha256": "f7a0fef6a39262f8a8ee05647f7edcc7610e17ff64f0e4f4abeb068074945b36"
+      },
+      "fresh_ilean": {
+        "bytes": 16847,
+        "sha256": "03b4f50dcfa08a15a20dafa974aef039070aa72a8d69d14545bf02ce84ef5cf9"
+      },
+      "author_olean": {
+        "bytes": 386496,
+        "sha256": "f7a0fef6a39262f8a8ee05647f7edcc7610e17ff64f0e4f4abeb068074945b36"
+      },
+      "author_ilean": {
+        "bytes": 16847,
+        "sha256": "03b4f50dcfa08a15a20dafa974aef039070aa72a8d69d14545bf02ce84ef5cf9"
+      },
+      "log": {
+        "bytes": 129,
+        "sha256": "c6e6b4c5289bc73c53cf508a7879e8188782fba4f74244c8195466efa9c292ad"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepFiniteRangeGeneratingSupportPhysicalJ1BLCovariance",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 9.325
+    },
+    "ASEPFiniteRangeGeneratingSupportUnconditionalPhysicalCadlagFCLTCovariance": {
+      "module": "ASEPFiniteRangeGeneratingSupportUnconditionalPhysicalCadlagFCLTCovariance",
+      "source": {
+        "bytes": 4397,
+        "sha256": "b3d8ee101fd80ba3da68475c68c2f2565102e0f3cc022050c4308b3474fc543b"
+      },
+      "imports": [
+        "ASEPFiniteRangeGeneratingSupportUnconditionalPhysicalCadlagFCLT",
+        "ASEPFiniteRangeGeneratingSupportPhysicalJ1BLCovariance",
+        "ASEPGenericBoundedLipschitzSubtypeExtension"
+      ],
+      "fresh_olean": {
+        "bytes": 368384,
+        "sha256": "f48b09cc7d82947158873d83d2a33ddf687a258c5dc6afcfa99922f66e89bf10"
+      },
+      "fresh_ilean": {
+        "bytes": 16247,
+        "sha256": "16813fd425b49058da044899c893b75164702909a755688560cbc393bab6adfd"
+      },
+      "author_olean": {
+        "bytes": 368384,
+        "sha256": "f48b09cc7d82947158873d83d2a33ddf687a258c5dc6afcfa99922f66e89bf10"
+      },
+      "author_ilean": {
+        "bytes": 16247,
+        "sha256": "16813fd425b49058da044899c893b75164702909a755688560cbc393bab6adfd"
+      },
+      "log": {
+        "bytes": 148,
+        "sha256": "53c1fa9c9e66f533a6ca7bef035db536424452cc0ae6cd3de00c4d96e0e9ea9f"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepFiniteRangeGeneratingSupportUnconditionalPhysicalCadlagFCLTCovariance",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 9.28
+    },
+    "ASEPGenericJ1PathAmplitudeScaling": {
+      "module": "ASEPGenericJ1PathAmplitudeScaling",
+      "source": {
+        "bytes": 3472,
+        "sha256": "9125769bba3f251e7e47f9d70a429cd4da9412c6bd233d3946c3047ab59ba60e"
+      },
+      "imports": [
+        "ASEPFiniteRangeGeneratingSupportUnconditionalPhysicalCadlagFCLTCovariance"
+      ],
+      "fresh_olean": {
+        "bytes": 136144,
+        "sha256": "4d41f7874805f9bc1eac0dca607a0f92e1dd6748097f0895137221021c4e5c8b"
+      },
+      "fresh_ilean": {
+        "bytes": 11897,
+        "sha256": "537933f2df2abcd5464ab7bed5b24559f03ce0aee5be322d87eb6dc4ad3dab9a"
+      },
+      "author_olean": {
+        "bytes": 136144,
+        "sha256": "4d41f7874805f9bc1eac0dca607a0f92e1dd6748097f0895137221021c4e5c8b"
+      },
+      "author_ilean": {
+        "bytes": 11897,
+        "sha256": "537933f2df2abcd5464ab7bed5b24559f03ce0aee5be322d87eb6dc4ad3dab9a"
+      },
+      "log": {
+        "bytes": 481,
+        "sha256": "d533eb8932607a61710d8efa6b9f9a4efd53c720583ffbef082c44ba031191f7"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepJ1PathScaleCadlag",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepJ1PathScaleCost",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepJ1PathScaleRawDistance",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepJ1PathScaleLipschitz",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepJ1CadlagScaleLipschitz",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 7.085
+    },
+    "ASEPFiniteRangePhysicalCadlagAllHorizon": {
+      "module": "ASEPFiniteRangePhysicalCadlagAllHorizon",
+      "source": {
+        "bytes": 4114,
+        "sha256": "254cbf9687485420c76a0c530bebc07804622205159e1d5e3fd46472464621b1"
+      },
+      "imports": [
+        "ASEPGenericJ1PathAmplitudeScaling"
+      ],
+      "fresh_olean": {
+        "bytes": 384144,
+        "sha256": "83cd787f5149c3b87925c5c0a7c05c0130d11dee62dc0a1a0c6712ee36aec679"
+      },
+      "fresh_ilean": {
+        "bytes": 20025,
+        "sha256": "f073df287e87223826c494cf24a86f1f095e42e643424f9c5591283da32024d1"
+      },
+      "author_olean": {
+        "bytes": 384144,
+        "sha256": "83cd787f5149c3b87925c5c0a7c05c0130d11dee62dc0a1a0c6712ee36aec679"
+      },
+      "author_ilean": {
+        "bytes": 20025,
+        "sha256": "f073df287e87223826c494cf24a86f1f095e42e643424f9c5591283da32024d1"
+      },
+      "log": {
+        "bytes": 265,
+        "sha256": "fd6a527d2ab7ffc4589894601991b0af73469ee409eb55c9a7ec6577431cd481"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepFiniteRangePhysicalHorizonCadlagEval",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepFiniteRangeGeneratingSupportUnconditionalPhysicalAllHorizonFCLTCovariance",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 9.642
+    },
+    "ASEPFiniteRangePhysicalHorizonLaws": {
+      "module": "ASEPFiniteRangePhysicalHorizonLaws",
+      "source": {
+        "bytes": 3092,
+        "sha256": "adc569903ed6162f68ded251abce14c63606ba794baa18a15136b84db63cf2a4"
+      },
+      "imports": [
+        "ASEPFiniteRangePhysicalCadlagAllHorizon"
+      ],
+      "fresh_olean": {
+        "bytes": 170472,
+        "sha256": "3952c915debe28625258dc7468f7b0829c620cfe8ebe68c1b71c30645adf3e76"
+      },
+      "fresh_ilean": {
+        "bytes": 10922,
+        "sha256": "192808d3c07f6b536f670304dd1a7e7fa8979e853bd16825b7237fc0971cf435"
+      },
+      "author_olean": {
+        "bytes": 170472,
+        "sha256": "3952c915debe28625258dc7468f7b0829c620cfe8ebe68c1b71c30645adf3e76"
+      },
+      "author_ilean": {
+        "bytes": 10922,
+        "sha256": "192808d3c07f6b536f670304dd1a7e7fa8979e853bd16825b7237fc0971cf435"
+      },
+      "log": {
+        "bytes": 328,
+        "sha256": "14e1d6918b58af92babd6cbbfaaf4a20bc05c1d77f744295cfe155c9cb7babca"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepFiniteRangePhysicalHorizonCadlagLawMap",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepBrownianCadlagScaleFromNoise",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepBrownianHorizonCadlagLawScaling",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 8.454
+    },
+    "ASEPFiniteRangePhysicalPaperFCLT": {
+      "module": "ASEPFiniteRangePhysicalPaperFCLT",
+      "source": {
+        "bytes": 3584,
+        "sha256": "2ff9f28926faa8e96f1dd406446d6263228414fe525a745198b4a7f3871a41b2"
+      },
+      "imports": [
+        "ASEPFiniteRangePhysicalHorizonLaws"
+      ],
+      "fresh_olean": {
+        "bytes": 436960,
+        "sha256": "7c767ab728e88c539bb730c3c77e50e869784c74a83d433a59d4a0de76e0caac"
+      },
+      "fresh_ilean": {
+        "bytes": 11838,
+        "sha256": "1952450179a0e1bb2c48710f2f8afd028bd68f8c84fbdded717b6d6ef4b5e1c1"
+      },
+      "author_olean": {
+        "bytes": 436960,
+        "sha256": "7c767ab728e88c539bb730c3c77e50e869784c74a83d433a59d4a0de76e0caac"
+      },
+      "author_ilean": {
+        "bytes": 11838,
+        "sha256": "1952450179a0e1bb2c48710f2f8afd028bd68f8c84fbdded717b6d6ef4b5e1c1"
+      },
+      "log": {
+        "bytes": 318,
+        "sha256": "598d19cb04ad902bf1926186ad384fe009c753c33a6a5fdeee10df089420efc8"
+      },
+      "audits": [
+        [
+          "ASEPTwoPin.asepPositiveSupportSymmetrizedClosure",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepBrownianDiffusiveSqrtAtTop",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "ASEPTwoPin.asepFiniteRangePhysicalPaperFCLT",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 14.296
     }
   },
   "cohorts": [
@@ -96269,6 +101821,69 @@
       "new_module_verification_events": 43,
       "new_audit_events": 76,
       "manuscript_binding": "Stationary Palm process and trajectory interface; Actual global mean-neutral signed generator difference sector, all placements, two/triangle lattice mean cancellation; eliminates hsector and external reference scale R0. Unconditional model-specific vector FCLT covariance data on same actual marked witness. Exact same revised manuscript; inherited eq:twopin descriptor not a mathematical change."
+    },
+    {
+      "module_verification_events_cumulative": 2225,
+      "distinct_module_paths_cumulative": 2224,
+      "native_manifest_sha256": "6ee4e2961e564084efb8e8dd1848a6cc26850cd0fae4874ed34bf1df9e72ebc5",
+      "checklist_sha256": "5d4b29982a625e8a1f9ff35d1d4e36276c794e2649adee5e469079211d6af953",
+      "new_module_verification_events": 26,
+      "new_audit_events": 51,
+      "manuscript_binding": "Stationary Palm process and trajectory interface. Actual scalar Gaussian characteristic convergence. Same exact revised manuscript."
+    },
+    {
+      "module_verification_events_cumulative": 2241,
+      "distinct_module_paths_cumulative": 2240,
+      "native_manifest_sha256": "5f5e35bccb5b701f50732a391ce1023a6211df62fce0a4484cd1a64d9fbb273e",
+      "checklist_sha256": "107802de0edd42176a46bd0b7daaa1b1ca6bf631029374d0ae50f6b4225cb7b0",
+      "new_module_verification_events": 16,
+      "new_audit_events": 30,
+      "manuscript_binding": "Stationary Palm process and trajectory interface. Actual joint finite-block Gaussian characteristic convergence. Same exact revised manuscript."
+    },
+    {
+      "module_verification_events_cumulative": 2263,
+      "distinct_module_paths_cumulative": 2262,
+      "native_manifest_sha256": "77d60d97bc0505d4e408f30172e7048e953a84ef59ca25f077528a07dc9c774b",
+      "checklist_sha256": "af88a5872a28ffad2a9bce67e2c013269f6e77e320f6f983aa94484e629165a9",
+      "new_module_verification_events": 22,
+      "new_audit_events": 36,
+      "manuscript_binding": "Stationary Palm process and trajectory interface. Actual all-real weak finite-dimensional joint Gaussian laws. Same exact revised manuscript."
+    },
+    {
+      "module_verification_events_cumulative": 2273,
+      "distinct_module_paths_cumulative": 2272,
+      "native_manifest_sha256": "c6d5be5415820ae9f8dbb82e49fe8e191ac8393bed49503d54f5ae06f52cffc2",
+      "checklist_sha256": "9f5aa40a608d6f9ddd8b2284ded9908c405a6088eb76ef3b7f495b75827b0a15",
+      "new_module_verification_events": 10,
+      "new_audit_events": 15,
+      "manuscript_binding": "Stationary Palm process and trajectory interface. Actual physical grid tightness on all real horizons. Same exact revised manuscript."
+    },
+    {
+      "module_verification_events_cumulative": 2286,
+      "distinct_module_paths_cumulative": 2285,
+      "native_manifest_sha256": "728eaff898b3b48a613713f27379dc9ff59479a84d6e43d9dacc84c73a03a80e",
+      "checklist_sha256": "f11a305896ceeef28350ba1f112a60503526815a4e75f7ac5e201e32d265f7d6",
+      "new_module_verification_events": 13,
+      "new_audit_events": 46,
+      "manuscript_binding": "Stationary Palm process and trajectory interface. Countable independent Gaussian construction, measurable continuous Brownian paths and dyadic exact Gaussian finite tests. Same exact revised manuscript."
+    },
+    {
+      "module_verification_events_cumulative": 2295,
+      "distinct_module_paths_cumulative": 2294,
+      "native_manifest_sha256": "7f97ad021ba3f6e7d0c1148e989e32d8abc4132ac186382af40c351b0164100c",
+      "checklist_sha256": "1b335cae3edcac6038620616286d83367012c64f843335a8d394c9700240551f",
+      "new_module_verification_events": 9,
+      "new_audit_events": 21,
+      "manuscript_binding": "Stationary Palm process and trajectory interface. Actual full path bounded uniform-Lipschitz expectation convergence and coordinate-product measurability. Same exact revised manuscript."
+    },
+    {
+      "module_verification_events_cumulative": 2327,
+      "distinct_module_paths_cumulative": 2326,
+      "native_manifest_sha256": "07950c47a64dcc416368618009f86b6e5580eef0ad9965ce80c00fa08c2b203a",
+      "checklist_sha256": "d00ac5b45aaa64220f2ba2083b9b8822ac0bb74e2bbc6d2341b1e51c11aea700",
+      "new_module_verification_events": 32,
+      "new_audit_events": 86,
+      "manuscript_binding": "Stationary Palm process and trajectory interface. Genuine separated cadlag J1 Borel probability weak limit, Brownian exact all-real Gaussian increment laws, actual same-witness covariance and all fixed compact horizons; paper terminal. Same exact revised manuscript."
     }
   ],
   "native_stock": {
@@ -96279,7 +101894,7 @@
   "mathlib_revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
   "lean": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
   "actual_native_fresh_source_replay": true,
-  "scope": "Actual stationary arbitrary finite-range tagged model data without external model comparisons: interior density, nonnegative finite-support rates with positive support generating Z², nonzero mean, all-real marked physical law. Native global physical symmetric form equivalence and mean-neutral signed generator difference sector discharge hform and hsector; positive reference scale chosen internally. On the same actual marked witness, native strict covariance, jointly càdlàg zero-initial corrected vector paths, adapted continuous finite-variation square and cross brackets, uniform compact normalized bracket limits, vector Lindeberg/maximal jump bounds, all-real centered physical means/covariance and functional martingale comparison. Classical full weak Brownian FCLT independently checked; generic weak martingale path FCLT remains external, no claim of fully native weak convergence. Classical proof and manuscript unchanged.",
+  "scope": "Actual stationary finite-range tagged particle full Brownian FCLT and same-witness covariance on arbitrary generating symmetrized positive support, interior density and nonzero drift. Actual physical marked path, all model form/sector and zero-mass assumptions discharged, native countable Gaussian continuous Brownian law with all-real disjoint Gaussian increments, genuine separated cadlag J1 Borel probability weak convergence via actual measurable finite-count dyadic time change, native bounded Lipschitz to full weak. All real diffusive T and every fixed compact horizon H>0 parameterized on [0,1]; centered physical covariance A², AB, B²+C², strict Cholesky diagonal. No external weak/martingale theorem used by terminal; no separately constructed D([0,infinity)) metric or full unmarked graphical identification asserted. Same exact manuscript and classical documents unchanged.",
   "fourier_stock_extension": {
     "official_pinned_manifest_sha256": "0547bf3b43ebbf01d26e6cb21f2ab5bf291b529032543a914c8f749343770669",
     "native_original_stock": {
@@ -96421,9 +102036,9 @@
     "bytes": 1871,
     "sha256": "357db24a30338a2b72bb4c9a3e2fc8fe8910970cf9bf7480eb697a4ce242dee6"
   },
-  "native_module_verification_events": 2199,
-  "distinct_module_paths": 2198,
-  "native_axiom_audit_events": 4849,
+  "native_module_verification_events": 2327,
+  "distinct_module_paths": 2326,
+  "native_axiom_audit_events": 5134,
   "superseded_native_records": [
     {
       "module": "ASEPFiniteRangeMarkedCompletedEnvMaximalDistance",
@@ -96474,5 +102089,14 @@
         "sha256": "3b5be3bba2f2074ea4661405c3a86ef0f6c8778f69b4e00ebf7d124bbf3ba68c"
       }
     }
-  ]
+  ],
+  "native_brownian_union_stock": {
+    "artifacts": 6748,
+    "bytes": 2408252969,
+    "sha256": "8136b9700e7aa9b4eaf3c57bb2170ba85eb97d3a4c219a52636d31bda415c7c1"
+  },
+  "official_brownian_manifest": {
+    "bytes": 57943,
+    "sha256": "1259ef20ad0e65e4910dec41a104e18659834b4774a05cde52a98b6de8ae081f"
+  }
 }
