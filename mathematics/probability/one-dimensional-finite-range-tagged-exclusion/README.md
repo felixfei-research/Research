@@ -10,12 +10,12 @@ Nearest-neighbour jumps preserve particle order. Beyond that case, [Sethuraman (
 
 [**Paper**](one-dimensional-finite-range-tagged-exclusion.pdf) · [alphaXiv v5](https://www.alphaxiv.org/abs/2612.tagged-particle-asymmetric-exclusionv5.pdf) · [LaTeX](one-dimensional-finite-range-tagged-exclusion.tex) · [Citation](citation.bib)
 
-Lean: [the finite rank-flux and marked current identities](lean/) are kernel-verified. The stochastic limit and covariance theorem are not formalized in this package.
+Lean: [the complete original main theorem](lean/) is independently kernel-verified, including the actual ordinary tagged path, strictly positive Brownian variance bound, and arbitrary two-time covariance. The package contains 1080 new 1D modules and 2704 new audit events; the earlier rank-flux module remains unchanged. Previously verified 2D provider modules are dependencies, not new 1D results.
 
 <!-- proof packages -->
 
 ## Lean
 
-[Tagged exclusion: finite-rank flux and current in Lean 4](lean/README.md)
+[Native full theorem: ordinary tagged particle in one-dimensional finite-range asymmetric exclusion](lean/README.md)
 
 <!-- /proof packages -->

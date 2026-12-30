@@ -1,80 +1,34 @@
 {
-  "format": "Lean proof verification v1",
-  "result": "Lean 4 kernel check passed",
-  "scope": "Deterministic finite-rank flux and finite marked-history current identities for ordinary one-dimensional tagged exclusion.",
-  "checked": [
-    "Both actual finite label-overtaking permutations, oriented 1+Du increments, their zero sum, and a finitely supported rank-cut flux.",
-    "The exact weighted divergence b+(L−U)u in its deterministic finite-event form.",
-    "Finite legal marked histories and the exact signed cut current, rank, and centered height at the tag."
+  "format": "Lean native complete proof verification v2",
+  "result": "Independent complete original theorem PASS; verified immutable source and exact-prefix fresh17 native cold replay.",
+  "scope": "Actual ordinary tagged particle in arbitrary stationary 1D finite-range asymmetric exclusion with generating support and nonzero drift. Positive Brownian variance lower bound, exact original mean, arbitrary nonnegative real times covariance convergence; full J1 compact-horizon weak convergence, stronger compatible fixed-integer-horizon infinite metric, horizontal scalar J1 exact on horizontal paths.",
+  "originalPaperSHA256": "e2e9a0d61f0334de7c74ee398957a57ef830513a4ac1f65dee3a4df2356d60ec",
+  "projectSources": 1081,
+  "newDistinctModules": 1080,
+  "newAxiomAuditEvents": 2704,
+  "oldReplayModuleEvents": 1,
+  "oldReplayAuditEvents": 6,
+  "totalNativeModuleEvents": 1081,
+  "totalNativeAuditEvents": 2710,
+  "externalProviderModules": 2343,
+  "newIndependentFinalFreshModules": 17,
+  "newIndependentFinalFreshAudits": 42,
+  "exactIndependentPrefix": 1064,
+  "finalIndependentAuditSHA256": "25819e11bcb36610dc045b7d82d15a1da80edab289f24e6c953a6cf7143b6b58",
+  "finalIndependentReceiptSHA256": "a9fac64c96a686284ca0e9f780ffd6435296793877ee0248d5fa74413b458701",
+  "standardAxioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
   ],
-  "notFormalized": [
-    "The construction or localization to the infinite-lattice process.",
-    "Stationarity and Palm estimates, martingale or corrector convergence, and the Brownian functional limit and covariance convergence."
+  "mainTheorem": "ASEP1D.ordinaryTaggedPaperMainTheorem",
+  "statementBridge": [
+    "ASEP1D.paperSymmetricGeneration",
+    "ASEP1D.horizontalJ1RawDistance",
+    "ASEP1D.horizontalBrownianInfinite_disjointCharacteristic"
   ],
-  "source": {
-    "file": "TaggedFiniteRangeRankFlux.lean",
-    "module": "TaggedFiniteRangeRankFlux",
-    "bytes": 17947,
-    "sha256": "1878e372d675aab849ce8c9f2dbb40fbd0ea0b62c9dd3fd4cb93ea7358168674"
-  },
-  "toolchain": {
-    "lean": "4.24.0",
-    "leanGit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
-    "mathlibGit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
-    "directImports": [
-      "Mathlib.Algebra.BigOperators.Fin",
-      "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
-      "Mathlib.Data.Finset.Erase",
-      "Mathlib.Tactic"
-    ]
-  },
-  "auditedTheorems": [
-    {
-      "target": "TaggedFiniteRangeRankFlux.overtake_index_values",
-      "axioms": [
-        "propext",
-        "Quot.sound"
-      ]
-    },
-    {
-      "target": "TaggedFiniteRangeRankFlux.sum_labelIncrement_eq_zero",
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ]
-    },
-    {
-      "target": "TaggedFiniteRangeRankFlux.placedFlux_zero_outside",
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ]
-    },
-    {
-      "target": "TaggedFiniteRangeRankFlux.finite_weighted_rank_flux_identity",
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ]
-    },
-    {
-      "target": "TaggedFiniteRangeRankFlux.finite_rank_eq_neg_current",
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ]
-    },
-    {
-      "target": "TaggedFiniteRangeRankFlux.marked_finite_current_and_height",
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ]
-    }
-  ]
+  "historicalRankFluxVerification": "rank-flux-core-verification.json",
+  "sourceAdmission": "replay-admission.json",
+  "replay": "replay.py",
+  "qualification": "No distinct new paper, no general equality of fixed integer horizon metric with local J1 at deterministic endpoint jumps, no fresh full source replay in one run, no duplicated provider count."
 }
