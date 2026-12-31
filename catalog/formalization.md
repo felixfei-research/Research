@@ -228,7 +228,7 @@ For projects with several packages, the title identifies the paper. Each package
 - [Physical Strong Scott comparison with Thomas–Fermi existence via the direct method](../physics/mathematical-physics/pointwise-strong-scott-coulomb-core/README.md#lean) · 18 packages
 - [Macroscopic conductor energy and weak jellium response](../physics/mathematical-physics/macroscopic-screening-unconfined-jellium/README.md#lean)
 - [The Overhauser critical temperature in high-density Coulomb Hartree–Fock jellium: sharp logarithmic asymptotics](../physics/mathematical-physics/sharp-overhauser-hartree-fock-threshold/README.md#lean) · 2 packages
-- [Continuity of the pure and mixed ground-state Levy–Lieb and Lieb functionals](../physics/mathematical-physics/spinless-fermionic-density-lifting/README.md#lean) · Companion to finite-spin lifting · 4 packages
+- [Complete original Garrigue lifting and ground-functional continuity; 156 new verified Lean modules](../physics/mathematical-physics/spinless-fermionic-density-lifting/README.md#lean) · Companion to finite-spin lifting · 5 packages
 - [Fractional cuts and marginal repair for the nodal Coulomb model](../physics/mathematical-physics/coulomb-zero-point-nodal-remainder-counterexample/README.md#lean)
 - [Radial slack estimates for Coulomb support gaps](../physics/mathematical-physics/coulomb-radial-support-gap-correction/README.md#lean)
 - [Quantitative Coulomb zero-point remainder for explicit non-Monge data](../physics/mathematical-physics/non-monge-coulomb-quantitative-remainder/README.md#lean) · 3 packages

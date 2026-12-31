@@ -12,6 +12,8 @@ We establish the ground-state case of [Garrigue’s Conjecture 3.8 (2022)](https
 
 For spinless fermions with $N\ge 2$, exact density lifting in the strong $H^1$ topology at fixed ancillary fibers gives the required recovery sequences. For $N=1$ the argument uses the von Weizsäcker identity. The continuity theorem concerns the ground state only.
 
+**Complete original Lean formalization.** [Verified full-paper sources and replay](lean-full-paper/README.md), [main module](lean-full-paper/src/GarrigueOriginalPaperMain.lean). The original strong lifting and both pure/mixed ground-functional continuity theorems (all stated particle-number, dimension, potential and domain scopes) are verified. 156 new Lean sources /343 native audit events; 63 historical compatibility modules (58 unchanged, five import-only) and 379 existing sibling providers not new credit. Original manuscript and prior work unchanged.
+
 <a name="formalization"></a>
 <details>
 <summary>Scope of individual Lean arguments</summary>
@@ -37,9 +39,10 @@ The [finite-spin theorem](../../../mathematics/analysis/lieb-density-openness/RE
 ## Lean
 
 <details>
-<summary>4 proof packages</summary>
+<summary>5 proof packages</summary>
 
 - [Lean supplement: pure fixed-state lifting on the whole space](lean-fixed-state-whole-space-pure-lift/README.md)
+- [Complete original Garrigue density lifting and ground functionals manuscript](lean-full-paper/README.md)
 - [The localized pure fermionic reservoir in Lean](lean-localized-reservoir/README.md)
 - [Lean supplement: pure whole-space Coulomb continuity](lean-pure-whole-space-coulomb-continuity/README.md)
 - [Pure whole-space Levy–Lieb lower semicontinuity](lean-pure-whole-space-liminf/README.md)

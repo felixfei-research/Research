@@ -1,0 +1,140 @@
+GarrigueFull.original_garrigue_strong_lift_and_open.{u_1} {m d : ℕ} {K : Type u_1} [NormedAddCommGroup K]
+  [InnerProductSpace ℂ K] [CompleteSpace K] [Nontrivial K] {Ω : Set (Fin (d + 1) → ℝ)} (hΩ : IsOpen Ω)
+  (hne : Ω.Nonempty) :
+  (∀ (p : ActualSpinlessState m d K Ω) (r : ℕ → ActualDensityState m d Ω),
+      Filter.Tendsto (fun n => ↑(r n)) Filter.atTop (nhds ↑(spinlessDensityMap hΩ p)) →
+        ∃ P, (∀ (n : ℕ), spinlessDensityMap hΩ (P n) = r n) ∧ Filter.Tendsto (fun n => ↑(P n)) Filter.atTop (nhds ↑p)) ∧
+    Function.Surjective (spinlessDensityMap hΩ) ∧ IsOpenMap (spinlessDensityMap hΩ)
+GarrigueFull.original_garrigue_paper_theorem2_N_ge_two {m d : ℕ} {Ω : Set (Fin (d + 1) → ℝ)} (hΩ : IsOpen Ω)
+  (hne : Ω.Nonempty) (p : ℝ) (hp : OriginalPotentialExponent d p) (w wp wb : (Fin (d + 1) → ℝ) → ℝ) (hw : Measurable w)
+  (hNN : ∀ᵐ (x : Fin (d + 1) → ℝ), 0 ≤ w x) (hEven : ∀ᵐ (x : Fin (d + 1) → ℝ), w (-x) = w x)
+  (hwp : MeasureTheory.MemLp wp (ENNReal.ofReal p) MeasureTheory.volume)
+  (hwb : MeasureTheory.MemLp wb ⊤ MeasureTheory.volume) (hdec : w =ᵐ[MeasureTheory.volume] fun x => wp x + wb x) :
+  (∀ (z : ↥(complexFermionGraph (actualPhysicalProductDomain (m + 1) Ω))),
+      (∀ (i j : Fin (m + 2)),
+          i ≠ j →
+            MeasureTheory.Integrable
+              (fun x => w (x i - x j) * ‖↑↑((complexFermionValueMap (actualPhysicalProductDomain (m + 1) Ω)) z) x‖ ^ 2)
+              MeasureTheory.volume) ∧
+        originalPureForm w z =
+          (∑ i,
+              ∫ (x : Fin (m + 2) → Fin (d + 1) → ℝ),
+                ‖↑↑((complexFermionJetMap (actualPhysicalProductDomain (m + 1) Ω) i) z) x‖ ^ 2) +
+            ∑ j,
+              ∫ (x : Fin (m + 2) → Fin (d + 1) → ℝ),
+                w (x (↑j).1 - x (↑j).2) *
+                  ‖↑↑((complexFermionValueMap (actualPhysicalProductDomain (m + 1) Ω)) z) x‖ ^ 2) ∧
+    (Continuous fun r => sInf (originalPureSearch w r)) ∧
+      ∃ s b, Countable ↑s ∧ Nonempty ↑s ∧ Continuous fun r => sInf (originalMixedTraceSearch b w r)
+GarrigueFull.original_garrigue_paper_theorem2_N_one {d : ℕ} {Ω : Set (Fin (d + 1) → ℝ)} (hΩ : IsOpen Ω) :
+  (∀ (r : normalizedOneParticleRoot), IsLeast (oneParticlePureNormalizedSearch ↑r) (rootWeizsaecker ↑r)) ∧
+    (Continuous fun r => sInf (oneParticlePureNormalizedSearch ↑r)) ∧
+      ∃ s b,
+        Countable ↑s ∧
+          Nonempty ↑s ∧
+            (∀ (r : normalizedOneParticleRoot), IsLeast (oneParticlePhysicalTraceSearch b r) (rootWeizsaecker ↑r)) ∧
+              Continuous fun r => sInf (oneParticlePhysicalTraceSearch b r)
+GarrigueFull.spinless_density_energy_correspondence.{u_1} {m d : ℕ} {K : Type u_1} [NormedAddCommGroup K]
+  [InnerProductSpace ℝ K] [CompleteSpace K] {Ω : Set (Fin (d + 1) → ℝ)} (hΩ : IsOpen Ω)
+  (p : ActualSpinlessState m d K Ω) :
+  ∀ᵐ (x : Fin (d + 1) → ℝ),
+    (actualDensityRep (spinlessDensityMap hΩ p)).f x ^ 2 = actualSpinlessPhysicalDensity (fun z => ↑↑(↑p).1 z) x
+LiebFiniteSpinSewing.actual_complex_whole_space_H1_iff_distributional.{u_1} {N d : ℕ} {K : Type u_1}
+  [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K] (z : ActualH1Ambient N d K) :
+  z ∈ actualH1ZeroSet Set.univ ↔ ActualDistributionalConfigurationPair (fun x => ↑↑z.1 x) fun i x => ↑↑(z.2 i) x
+LiebFiniteSpinSewing.actual_complex_H1_dirichlet_distributional.{u_1} {N d : ℕ} {K : Type u_1} [NormedAddCommGroup K]
+  [InnerProductSpace ℂ K] [CompleteSpace K] (Ω : Set (Fin (N + 1) → Fin (d + 1) → ℝ)) (z : ActualH1Ambient N d K)
+  (hz : z ∈ actualH1ZeroSet Ω) : ActualDistributionalConfigurationPair (fun x => ↑↑z.1 x) fun i x => ↑↑(z.2 i) x
+LiebFiniteSpinSewing.actual_H1_zero_iff_smooth_dirichlet_graph.{u_1} {N d : ℕ} {H : Type u_1} [NormedAddCommGroup H]
+  [InnerProductSpace ℝ H] [CompleteSpace H] (Ω : Set (Fin (N + 1) → Fin (d + 1) → ℝ)) (z : ActualH1Ambient N d H) :
+  z ∈ actualH1ZeroSet Ω ↔ ActualConfigSmoothDirichletGraph Ω (fun x => ↑↑z.1 x) fun i x => ↑↑(z.2 i) x
+LiebFiniteSpinSewing.actual_H1_root_cone_rep_value {d : ℕ} {Ω : Set (Fin (d + 1) → ℝ)}
+  (w : ActualNonnegativeH1Root d Ω) : (actualPureFillerRootRep w).f =ᵐ[MeasureTheory.volume] actualH1RootConeValue w
+GarrigueFull.originalPureForm_real_integrals {m d : ℕ} {Ω : Set (Fin (m + 2) → Fin (d + 1) → ℝ)}
+  (w : (Fin (d + 1) → ℝ) → ℝ) (hw : Measurable w) (hpos : ∀ᵐ (x : Fin (d + 1) → ℝ), 0 ≤ w x)
+  (z : ↥(complexFermionGraph Ω)) :
+  originalPureForm w z =
+    (∑ i, ∫ (x : Fin (m + 2) → Fin (d + 1) → ℝ), ‖↑↑((complexFermionJetMap Ω i) z) x‖ ^ 2) +
+      ∑ j, ∫ (x : Fin (m + 2) → Fin (d + 1) → ℝ), w (x (↑j).1 - x (↑j).2) * ‖↑↑((complexFermionValueMap Ω) z) x‖ ^ 2
+GarrigueFull.originalPair_integrable {m d : ℕ} {Ω : Set (Fin (m + 2) → Fin (d + 1) → ℝ)} (w : (Fin (d + 1) → ℝ) → ℝ)
+  (hw : Measurable w) (hpos : ∀ᵐ (x : Fin (d + 1) → ℝ), 0 ≤ w x) {C : ENNReal} (hC : C ≠ ⊤)
+  (h : SmoothPotentialBound MeasureTheory.volume (fun x => ENNReal.ofReal (w x)) C) (z : ↥(complexFermionGraph Ω))
+  (i j : Fin (m + 2)) (hij : i ≠ j) :
+  MeasureTheory.Integrable (fun x => w (x i - x j) * ‖↑↑((complexFermionValueMap Ω) z) x‖ ^ 2) MeasureTheory.volume
+GarrigueFull.actualMixedEnergy_trace.{u_1} {N d : ℕ} {ι : Type u_1} {Ω : Set (Fin (N + 1) → Fin (d + 1) → ℝ)}
+  {w : (Fin (d + 1) → ℝ) → ENNReal} (hw : Measurable w) (hf : ∀ᵐ (x : Fin (d + 1) → ℝ), w x ≠ ⊤) {C : ENNReal}
+  (hC : C ≠ ⊤) (h : SmoothPotentialBound MeasureTheory.volume w C) (p : ↥(lp (fun x => ↥(complexFermionGraph Ω)) 2)) :
+  actualMixedEnergy hw hf hC h p = ∑' (j : ι), actualPureEnergy hw hf hC h (↑p j)
+GarrigueFull.physicalMixedEnergy_covariance.{u_1, u_2} {N d : ℕ} {ι : Type u_1} {κ : Type u_2} [Countable ι]
+  [Countable κ] {Ω : Set (Fin (N + 1) → Fin (d + 1) → ℝ)} {w : (Fin (d + 1) → ℝ) → ENNReal} (hw : Measurable w)
+  (hf : ∀ᵐ (x : Fin (d + 1) → ℝ), w x ≠ ⊤) {C : ENNReal} (hC : C ≠ ⊤)
+  (h : SmoothPotentialBound MeasureTheory.volume w C) (p : ↥(lp (fun x => ↥(complexFermionGraph Ω)) 2))
+  (q : ↥(lp (fun x => ↥(complexFermionGraph Ω)) 2))
+  (he : ensembleOperator ↑(physicalGraphColumns p) = ensembleOperator ↑(physicalGraphColumns q)) :
+  actualMixedEnergy hw hf hC h p = actualMixedEnergy hw hf hC h q
+GarrigueFull.originalMixedTrace_all_decompositions.{u_1, u_2} {m d : ℕ} {ι : Type u_1} {κ : Type u_2} [Countable ι]
+  [Countable κ] [DecidableEq κ] {Ω : Set (Fin (d + 1) → ℝ)}
+  (b : HilbertBasis κ ℂ ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume)) (w : (Fin (d + 1) → ℝ) → ℝ) (hw : Measurable w)
+  {C : ENNReal} (hC : C ≠ ⊤) (h : SmoothPotentialBound MeasureTheory.volume (fun x => ENNReal.ofReal (w x)) C)
+  (r : ActualDensityState m d Ω) (p : ↥(lp (fun x => ↥(complexFermionGraph (actualPhysicalProductDomain (m + 1) Ω))) 2))
+  (hm : ‖physicalGraphColumns p‖ ^ 2 = 1)
+  (hρ : physicalColumnDensity p =ᵐ[MeasureTheory.volume] fun x => euclideanDensityRoot r x ^ 2) :
+  ∑' (j : ι), originalPureForm w (↑p j) ∈ originalMixedTraceSearch b w r
+GarrigueFull.oneParticleTrace_all_decompositions.{u_1, u_2} {d : ℕ} {ι : Type u_1} {κ : Type u_2} [Countable ι]
+  [Countable κ] [DecidableEq κ] {Ω : Set (Fin (d + 1) → ℝ)}
+  (b : HilbertBasis κ ℂ ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume)) (r : normalizedOneParticleRoot)
+  (p : ↥(lp (fun x => ↥(complexFermionGraph (actualPhysicalProductDomain 0 Ω))) 2))
+  (hm : ‖physicalGraphColumns p‖ ^ 2 = 1)
+  (hρ : physicalColumnDensity p =ᵐ[MeasureTheory.volume] fun x => singletonRootEuclidean (↑r) x ^ 2) :
+  ∑' (j : ι), physicalKinetic (↑p j) ∈ oneParticlePhysicalTraceSearch b r
+GarrigueFull.physical_finite_kinetic_trace_equivalence.{u_1} {N d : ℕ} {κ : Type u_1}
+  {Ω : Set (Fin (N + 1) → Fin (d + 1) → ℝ)} (b : HilbertBasis κ ℂ ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume))
+  (Γ : ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume) →L[ℂ] ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume))
+  (hTr : positiveTrace b Γ = 1)
+  (A : ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume) →L[ℂ] ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume))
+  (hA : ContinuousLinearMap.adjoint A = A) (hAA : A.comp A = Γ) :
+  (∃ v, (∀ (j : κ), (euclideanFermionValueCLM Ω) (v j) = A (b j)) ∧ Summable fun j => physicalKinetic (v j)) ↔
+    ∃ p, Γ = ensembleOperator ↑(physicalGraphColumns p)
+GarrigueFull.physicalMixedOperator_supported.{u_1} {N d : ℕ} {κ : Type u_1} [Countable κ]
+  {Ω : Set (Fin (N + 1) → Fin (d + 1) → ℝ)} (hΩ : MeasurableSet Ω) (p : ↥(lp (fun x => ↥(complexFermionGraph Ω)) 2)) :
+  (∀ (x : ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume)),
+      (ensembleOperator ↑(physicalGraphColumns p)) x ∈ euclideanSupportedAntisymmetric hΩ) ∧
+    ∀ x ∈ (euclideanSupportedAntisymmetric hΩ)ᗮ, (ensembleOperator ↑(physicalGraphColumns p)) x = 0
+GarrigueFull.physical_L2_has_nonempty_basis (N d : ℕ) : ∃ s b, Countable ↑s ∧ Nonempty ↑s
+GarrigueFull.oneParticleColumn_density_equiv.{u_1} {d : ℕ} {κ : Type u_1} [Countable κ] [DecidableEq κ]
+  {Ω : Set (Fin (d + 1) → ℝ)} (r : ActualNonnegativeH1Root d Ω)
+  (p : ↥(lp (fun x => ↥(complexFermionGraph (actualPhysicalProductDomain 0 Ω))) 2)) :
+  (physicalColumnDensity p =ᵐ[MeasureTheory.volume] fun x => singletonRootEuclidean r x ^ 2) ↔
+    ∀ᵐ (x : Fin 1 → Fin (d + 1) → ℝ), ↑↑(↑r).1 x = ‖↑↑(purifiedGraph p).1 x‖
+GarrigueFull.oneParticlePureNormalized_exact {d : ℕ} {Ω : Set (Fin (d + 1) → ℝ)} (hΩ : IsOpen Ω)
+  (r : ActualNonnegativeH1Root d Ω) (hr : ∫ (x : Fin 1 → Fin (d + 1) → ℝ), ↑↑(↑r).1 x ^ 2 = 1) :
+  IsLeast (oneParticlePureNormalizedSearch r) (rootWeizsaecker r)
+GarrigueFull.oneParticlePhysicalTrace_exact.{u_1} {d : ℕ} {κ : Type u_1} [Countable κ] [DecidableEq κ] [Nonempty κ]
+  {Ω : Set (Fin (d + 1) → ℝ)} (hΩ : IsOpen Ω) (b : HilbertBasis κ ℂ ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume))
+  (r : normalizedOneParticleRoot) : IsLeast (oneParticlePhysicalTraceSearch b r) (rootWeizsaecker ↑r)
+'GarrigueFull.original_garrigue_strong_lift_and_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GarrigueFull.original_garrigue_paper_theorem2_N_ge_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GarrigueFull.original_garrigue_paper_theorem2_N_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GarrigueFull.spinless_density_energy_correspondence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiebFiniteSpinSewing.actual_complex_whole_space_H1_iff_distributional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LiebFiniteSpinSewing.actual_complex_H1_dirichlet_distributional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LiebFiniteSpinSewing.actual_H1_zero_iff_smooth_dirichlet_graph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LiebFiniteSpinSewing.actual_H1_root_cone_rep_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GarrigueFull.originalPureForm_real_integrals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GarrigueFull.originalPair_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GarrigueFull.actualMixedEnergy_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GarrigueFull.physicalMixedEnergy_covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GarrigueFull.originalMixedTrace_all_decompositions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GarrigueFull.oneParticleTrace_all_decompositions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GarrigueFull.physical_finite_kinetic_trace_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GarrigueFull.physicalMixedOperator_supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GarrigueFull.physical_L2_has_nonempty_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GarrigueFull.oneParticleColumn_density_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GarrigueFull.oneParticlePureNormalized_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GarrigueFull.oneParticlePhysicalTrace_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
