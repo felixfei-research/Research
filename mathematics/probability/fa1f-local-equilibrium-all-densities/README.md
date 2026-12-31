@@ -12,11 +12,14 @@ The one-dimensional nearest-neighbor FA-1f process converges locally to its reve
 
 ## Lean
 
+The [complete original theorem](lean-full-paper/README.md) establishes all original deterministic and arbitrary-law convergence conclusions on the actual FA-1f model and discharges all four named finite analytic inputs (37 new native proof modules /79 named audits).
+
 <details>
-<summary>4 proof packages</summary>
+<summary>5 proof packages</summary>
 
 - [Finite push–pop entropy identity for FA-1f](lean/README.md)
 - [FA-1f: actual uniform ballistic right front](lean-actual-front-ballistics/README.md)
+- [Complete original FA-1f local equilibrium at all densities](lean-full-paper/README.md)
 - [FA-1f: high-probability vacancy in a smaller line ball](lean-line-vacancy-estimate/README.md)
 - [Theorem 1: full-line local equilibrium](lean-local-equilibrium-theorem-one/README.md)
 

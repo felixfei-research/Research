@@ -1,0 +1,120 @@
+theorem FA1FLine.original_FA1f_local_equilibrium_all_densities : ∀ {q : ℝ},
+  0 < q →
+    q < 1 →
+      ∀ (K : Finset ℤ) (j : ℤ),
+        ∃ B c C T,
+          0 < B ∧
+            0 < c ∧
+              0 < C ∧
+                0 < T ∧
+                  ∀ t ≥ T,
+                    ∀ (f : FA1FLine.LayoutObs),
+                      FA1FLine.DependsOn f K →
+                        ∀ (x : FA1FLine.Layout),
+                          (∃ u, x u = true ∧ |↑u - ↑j| ≤ t / B) →
+                            |(FA1FLine.lineLimit q t f) x - FA1FLine.finiteBernCylinderMean q K f| ≤
+                              C * ‖f‖ * Real.exp (-c * t) :=
+fun {q} hq hQ K j =>
+  FA1FLine.actual_FA1f_local_equilibrium_all_densities hq hQ (FA1FLine.namedFlatBlockGap_proved hq hQ)
+    FA1FLine.namedFiniteEntropyVariance_proved FA1FLine.namedFiniteTensorization_proved
+    FA1FLine.namedFiniteSpectralGross_proved K j
+theorem FA1FLine.original_FA1f_initial_law_error : ∀ {q : ℝ},
+  0 < q →
+    q < 1 →
+      ∀ (K : Finset ℤ) (j : ℤ),
+        ∃ B c C T,
+          0 < B ∧
+            0 < c ∧
+              0 < C ∧
+                0 < T ∧
+                  ∀ t ≥ T,
+                    ∀ (f : FA1FLine.LayoutObs),
+                      FA1FLine.DependsOn f K →
+                        ∀ (μ : MeasureTheory.Measure FA1FLine.Layout) [MeasureTheory.IsProbabilityMeasure μ],
+                          |FA1FLine.actualLineLawCylinder μ q t f - FA1FLine.finiteBernCylinderMean q K f| ≤
+                            C * ‖f‖ * Real.exp (-c * t) + 2 * ‖f‖ * FA1FLine.initialVacancyTail μ j (t / B) :=
+fun {q} hq hQ K j =>
+  FA1FLine.actual_FA1f_initial_law_error hq hQ (FA1FLine.namedFlatBlockGap_proved hq hQ)
+    FA1FLine.namedFiniteEntropyVariance_proved FA1FLine.namedFiniteTensorization_proved
+    FA1FLine.namedFiniteSpectralGross_proved K j
+theorem FA1FLine.original_FA1f_initial_law_local_convergence : ∀ {q : ℝ},
+  0 < q →
+    q < 1 →
+      ∀ (K : Finset ℤ) (j : ℤ) (f : FA1FLine.LayoutObs),
+        FA1FLine.DependsOn f K →
+          ∀ (μ : MeasureTheory.Measure FA1FLine.Layout) [MeasureTheory.IsProbabilityMeasure μ],
+            (∀ᵐ (x : FA1FLine.Layout) ∂μ, ∃ u, x u = true) →
+              Filter.Tendsto (fun t => FA1FLine.actualLineLawCylinder μ q t f) Filter.atTop
+                (nhds (FA1FLine.finiteBernCylinderMean q K f)) :=
+fun {q} hq hQ K j f hF μ [MeasureTheory.IsProbabilityMeasure μ] H =>
+  FA1FLine.actual_FA1f_initial_law_local_convergence hq hQ (FA1FLine.namedFlatBlockGap_proved hq hQ)
+    FA1FLine.namedFiniteEntropyVariance_proved FA1FLine.namedFiniteTensorization_proved
+    FA1FLine.namedFiniteSpectralGross_proved K j f hF μ H
+theorem FA1FLine.original_FA1f_initial_law_exponential : ∀ {q : ℝ},
+  0 < q →
+    q < 1 →
+      ∀ (K : Finset ℤ) (j : ℤ) (μ : MeasureTheory.Measure FA1FLine.Layout) [MeasureTheory.IsProbabilityMeasure μ]
+        {a A : ℝ},
+        0 < a →
+          0 < A →
+            (∀ R ≥ 0, FA1FLine.initialVacancyTail μ j R ≤ A * Real.exp (-a * R)) →
+              ∃ c C T,
+                0 < c ∧
+                  0 < C ∧
+                    0 < T ∧
+                      ∀ t ≥ T,
+                        ∀ (f : FA1FLine.LayoutObs),
+                          FA1FLine.DependsOn f K →
+                            |FA1FLine.actualLineLawCylinder μ q t f - FA1FLine.finiteBernCylinderMean q K f| ≤
+                              C * ‖f‖ * Real.exp (-c * t) :=
+fun {q} hq hQ K j μ [MeasureTheory.IsProbabilityMeasure μ] {a A} ha hA H =>
+  FA1FLine.actual_FA1f_initial_law_exponential hq hQ (FA1FLine.namedFlatBlockGap_proved hq hQ)
+    FA1FLine.namedFiniteEntropyVariance_proved FA1FLine.namedFiniteTensorization_proved
+    FA1FLine.namedFiniteSpectralGross_proved K j μ ha hA H
+FA1FLine.actual_initial_tail_is_probability (μ : MeasureTheory.Measure FA1FLine.Layout)
+  [MeasureTheory.IsProbabilityMeasure μ] (j : ℤ) (R : ℝ) :
+  FA1FLine.initialVacancyTail μ j R = (μ {x | FA1FLine.ballHealthy j ⌊R⌋₊ x}).toReal
+FA1FLine.lineLimit_tendsto {q t : ℝ} (hq : 0 ≤ q) (hQ : q ≤ 1) (ht : 0 ≤ t) (f : FA1FLine.LayoutObs) :
+  Filter.Tendsto (fun N => (FA1FLine.lineBoxOperator N q t) f) Filter.atTop (nhds (FA1FLine.lineLimit q t f))
+FA1FLine.lineLimit_semigroup {q s t : ℝ} (hq : 0 ≤ q) (hQ : q ≤ 1) (hs : 0 ≤ s) (ht : 0 ≤ t) (f : FA1FLine.LayoutObs) :
+  FA1FLine.lineLimit q (s + t) f = FA1FLine.lineLimit q s (FA1FLine.lineLimit q t f)
+FA1FLine.actual_line_reflection {q t : ℝ} (hq : 0 ≤ q) (hQ : q ≤ 1) (ht : 0 ≤ t) (f : FA1FLine.LayoutObs)
+  (x : FA1FLine.Layout) :
+  (FA1FLine.lineLimit q t f) (FA1FLine.reflectLayout x) = (FA1FLine.lineLimit q t (FA1FLine.reflectPullback f)) x
+FA1FFront.actual_right_front_uniform_ballistic_lower_tail {q : ℝ} (hq : 0 < q) (hQ : q < 1) :
+  ∃ b c C,
+    0 < b ∧
+      0 < c ∧
+        0 < C ∧ ∀ t ≥ 0, ∀ (x : FA1FFront.State), FA1FFront.trueMarkedLowerTail ⋯ ⋯ t (b * t) x ≤ C * Real.exp (-c * t)
+FA1FFront.actual_all_stationary_uniform_drift_pos {q : ℝ} (hq : 0 < q) (hQ : q < 1)
+  (h0 : (FA1FFront.FrontAdmissible (FA1FFront.StationaryFront q)).Nonempty) :
+  ∃ v, 0 < v ∧ ∀ ν ∈ FA1FFront.FrontAdmissible (FA1FFront.StationaryFront q), v ≤ FA1FFront.invariantDrift q ν
+FA1FLine.actual_line_gap_linear_cone {q : ℝ} (hq : 0 < q) (hQ : q < 1) :
+  ∃ b c C L₀,
+    0 < b ∧
+      0 < c ∧
+        0 < C ∧
+          0 < L₀ ∧
+            ∀ L ≥ L₀,
+              ∀ t ≥ 0,
+                ∀ (j : ℤ) (x : FA1FLine.Layout),
+                  (∃ u, x u = true ∧ |↑u - ↑j| ≤ b * t) →
+                    FA1FLine.actualLineHealthyBall q t x j ⌊L⌋₊ ≤ C * Real.exp (-c * L)
+'FA1FLine.original_FA1f_local_equilibrium_all_densities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FA1FLine.original_FA1f_initial_law_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FA1FLine.original_FA1f_initial_law_local_convergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FA1FLine.original_FA1f_initial_law_exponential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FA1FLine.namedFlatBlockGap_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FA1FLine.namedFiniteEntropyVariance_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FA1FLine.namedFiniteTensorization_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FA1FLine.namedFiniteSpectralGross_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FA1FLine.pinned_right_uniform_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FA1FLine.pinned_left_uniform_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FA1FLine.flat_cross_energy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FA1FLine.actual_initial_tail_is_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FA1FLine.lineLimit_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FA1FLine.lineLimit_semigroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FA1FLine.actual_line_reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FA1FFront.actual_right_front_uniform_ballistic_lower_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FA1FFront.actual_all_stationary_uniform_drift_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FA1FLine.actual_line_gap_linear_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
