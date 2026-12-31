@@ -142,7 +142,7 @@ For projects with several packages, the title identifies the paper. Each package
 
 <a name="mathematics--numerical-analysis--explicit-runge-kutta-energy-stability"></a>
 
-- [Explicit Runge–Kutta energy stability beyond order four and the sharp uniform barrier](../mathematics/numerical-analysis/explicit-runge-kutta-energy-stability/README.md#lean) · 6 packages
+- [Complete original five-theorem Runge–Kutta energy stability; 32 new verified Lean modules](../mathematics/numerical-analysis/explicit-runge-kutta-energy-stability/README.md#lean) · 7 packages
 
 ### Approximation theory and pluripotential theory
 

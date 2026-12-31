@@ -12,9 +12,11 @@ A uniform step restriction based on the state Lipschitz constant imposes a sharp
 
 Run the arithmetic check with Python 3: `python3 verify-rk4.py`. It checks the ten-stage tableau’s rational identities, order conditions and stability constants, not the analytic proofs.
 
+**Complete original five-theorem Lean formalization.** [Verified full-paper source and replay package](lean-full-paper/README.md), with final root [RKOriginalFiveTheorems.lean](lean-full-paper/RKOriginalFiveTheorems.lean). All original theorem claims are covered on one actual tableau/step model, including local-IVP classical order, real/complex exact fourth-order attainment, arbitrary-order pointwise autonomous construction, exact prescribed-radius criterion and bounded smooth necessity witnesses, and one jointly C1 compact fixed-field obstruction in the exact original dimension. New proof sources 32; 3 historical namespace relocations and 28 original modules are not new credit. Original manuscript and prior work unchanged.
+
 <a name="formalization"></a>
 <details>
-<summary>Scope of individual Lean arguments</summary>
+<summary>Historical scopes of earlier individual Lean packages</summary>
 
 [Lean: rational order-condition certificate](lean/) · [Lean: real and complex one-step stability (Part III)](lean-energy-stability/). The stability proof covers the real and complex ten-stage scheme under `hL ≤ 1/2048`. A [separate Lean proof of local order](lean-energy-stability/README-order.md) establishes fourth-order local accuracy for real C⁵ nonautonomous problems and rules out fifth order for this tableau. It does not prove complex accuracy, global convergence, or maximality among methods.
 
@@ -39,12 +41,13 @@ The [Lean fixed-field supplement](lean-fixed-field/) verifies the Part II, §5 o
 ## Lean
 
 <details>
-<summary>6 proof packages</summary>
+<summary>7 proof packages</summary>
 
 - [Lean certificate for the ten-stage Runge–Kutta tableau](lean/README.md)
 - [Ten-stage Runge–Kutta one-step energy stability](lean-energy-stability/README.md)
 - [Fixed-field obstruction for order-five explicit Runge–Kutta methods](lean-fixed-field/README.md)
 - [Fixed-step autonomous and nonautonomous Runge–Kutta stability](lean-fixed-step-autonomous/README.md)
+- [Complete original Runge–Kutta five-theorem manuscript](lean-full-paper/README.md)
 - [Arbitrarily high order with pointwise autonomous energy stability](lean-pointwise-unbounded-order/README.md)
 - [Sufficient certificate for uniform explicit Runge–Kutta energy stability](lean-uniform-certificate/README.md)
 

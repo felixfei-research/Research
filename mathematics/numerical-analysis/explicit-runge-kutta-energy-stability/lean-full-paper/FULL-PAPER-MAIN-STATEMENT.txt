@@ -1,0 +1,186 @@
+def RKFullPaper.OriginalPointwiseAutonomous : Prop :=
+∀ (k : Nat),
+  LT.lt.{0} 0 k →
+    ∃ A,
+      And (RKFullPaper.RowSum A)
+        (And (RKFullPaper.PointwiseAutonomous A)
+          (And (RKFullPaper.ActualOrderAtLeast A (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 k) 1))
+            (RKFullPaper.SmoothClassicalExactOrder A (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 k) 1))))
+def RKFullPaper.OriginalUniformAutonomous : Prop :=
+And (RKFullPaper.RowSum RKFullPaper.tenTableau)
+  (And (RKFullPaper.SmoothClassicalExactOrder RKFullPaper.tenTableau 4)
+    (And (RKFullPaper.UniformAuto RKFullPaper.tenTableau (1 / 2048))
+      (And
+        (∀ (n : Nat) (A : RKUniform.Tableau n),
+          RKFullPaper.RowSum A →
+            ∀ (ρ : Real), LT.lt.{0} 0 ρ → RKFullPaper.SmoothClassicalOrder A 5 → Not (RKFullPaper.UniformAuto A ρ))
+        (And
+          (∀ (n : Nat) (A : RKUniform.Tableau n),
+            RKFullPaper.RowSum A →
+              RKFullPaper.SmoothClassicalOrder A 2 →
+                ∀ (h L : Real),
+                  LT.lt.{0} 0 h → LT.lt.{0} 0 L → Iff (RKFullPaper.FixedAuto A h L) (RKFullPaper.FixedNonauto A h L))
+          (And
+            (∀ (n : Nat) (A : RKUniform.Tableau n),
+              RKFullPaper.RowSum A →
+                RKFullPaper.SmoothClassicalOrder A 2 →
+                  ∀ (h L : Real),
+                    LT.lt.{0} 0 h →
+                      LT.lt.{0} 0 L →
+                        ∃ m,
+                          ∃ (_ : LE.le.{0} m n),
+                            ∃ B,
+                              And (RKUniform.ReducedKeys B)
+                                (And (RKFullPaper.RowSum B)
+                                  (And
+                                    (∀ (E : Type) [inst : NormedAddCommGroup.{0} E]
+                                      [inst_1 : InnerProductSpace.{0, 0} Real E] (t h : Real) (u : E)
+                                      (f : Real → E → E),
+                                      Eq.{1} (RKUniform.step.{0} B t h u f) (RKUniform.step.{0} A t h u f))
+                                    (And
+                                      (Iff (RKFullPaper.FixedAuto A h L)
+                                        (RKFullPaper.CertificateExists B (HMul.hMul.{0, 0, 0} h L)))
+                                      (Not (RKFullPaper.CertificateExists B (HMul.hMul.{0, 0, 0} h L)) →
+                                        let H := EuclideanSpace.{0, 0} Real (Option.{0} (Fin m));
+                                        ∃ f,
+                                          And (ContDiff.{0, 0, 0} Real (↑Top.top.{0}) f)
+                                            (And (HasCompactSupport.{0, 0} f)
+                                              (And
+                                                (∀ (z : RKClockHistory.ClockHilbert.{0} H),
+                                                  LE.le.{0} (inner.{0, 0} Real z (f z)) 0)
+                                                (And
+                                                  (∀ (z w : RKClockHistory.ClockHilbert.{0} H),
+                                                    LE.le.{0} (norm.{0} (HSub.hSub.{0, 0, 0} (f z) (f w)))
+                                                      (HMul.hMul.{0, 0, 0} L (norm.{0} (HSub.hSub.{0, 0, 0} z w))))
+                                                  (∃ u,
+                                                    LT.lt.{0} (norm.{0} u)
+                                                      (norm.{0} (RKUniform.step.{0} A 0 h u fun x z => f z)))))))))))
+            (∀ (n : Nat) (A : RKUniform.Tableau n),
+              RKFullPaper.RowSum A →
+                RKFullPaper.SmoothClassicalOrder A 5 →
+                  ∀ (ε : Real),
+                    LT.lt.{0} 0 ε →
+                      ∃ m,
+                        let E := RKClockHistory.ClockHilbert.{0} (EuclideanSpace.{0, 0} Real (Option.{0} (Fin m)));
+                        ∃ f u uLimit,
+                          And (ContDiff.{0, 0, 0} Real 1 f)
+                            (And (HasCompactSupport.{0, 0} f)
+                              (And (∀ (x : RKClockHistory.ClockHilbert.{0} E), LE.le.{0} (inner.{0, 0} Real x (f x)) 0)
+                                (And
+                                  (∀ (x : RKClockHistory.ClockHilbert.{0} E),
+                                    And (LE.le.{0} (norm.{0} (f x)) (HDiv.hDiv.{0, 0, 0} ε 2))
+                                      (LE.le.{0} (norm.{0} (fderiv.{0, 0, 0} Real f x)) (HDiv.hDiv.{0, 0, 0} ε 2)))
+                                  (And (∀ (k : Nat), Eq.{1} (HPow.hPow.{0, 0, 0} (norm.{0} (u k)) 2) 3)
+                                    (And (Filter.Tendsto.{0, 0} u Filter.atTop.{0} (nhds.{0} uLimit))
+                                      (∀ (k : Nat),
+                                        LT.lt.{0} (norm.{0} (u k))
+                                          (norm.{0}
+                                            (RKUniform.step.{0} A 0 (HPow.hPow.{0, 0, 0} (1 / 2) k) (u k) fun x x =>
+                                              f x))))))))))))))
+def RKFullPaper.OriginalFixedFieldObstruction : Prop :=
+And
+  (∀ (n : Nat) (A : RKUniform.Tableau n),
+    RKFullPaper.SmoothClassicalOrder A 5 →
+      ∀ (L : NNReal),
+        LT.lt.{0} 0 ↑L →
+          let H := EuclideanSpace.{0, 0} Real (Option.{0} (Fin n));
+          ∃ u f h,
+            And (Eq.{1} (norm.{0} u) 1)
+              (And (ContDiff.{0, 0, 0} Real 1 f)
+                (And (HasCompactSupport.{0, 0} f)
+                  (And (LipschitzWith.{0, 0} L f)
+                    (And (∀ (t : Real) (x : H), LE.le.{0} (inner.{0, 0} Real x (f (Prod.mk.{0, 0} t x))) 0)
+                      (And (Eq.{1} (f (Prod.mk.{0, 0} 0 u)) 0)
+                        (And (∀ (k : Nat), LT.lt.{0} 0 (h k))
+                          (And (StrictAnti.{0, 0} h)
+                            (And (Filter.Tendsto.{0, 0} h Filter.atTop.{0} (nhds.{0} 0))
+                              (∀ (k : Nat),
+                                LT.lt.{0} (HPow.hPow.{0, 0, 0} (norm.{0} u) 2)
+                                  (HPow.hPow.{0, 0, 0}
+                                    (norm.{0} (RKUniform.step.{0} A 0 (h k) u fun t x => f (Prod.mk.{0, 0} t x)))
+                                    2)))))))))))
+  (And
+    (∀ (n : Nat) (A : RKUniform.Tableau n) (ρ : Real),
+      LT.lt.{0} 0 ρ → RKFullPaper.SmoothClassicalOrder A 5 → Not (RKUniform.ActualUniform A ρ))
+    (And (RKUniform.ActualUniform RKFullPaper.tenTableau (1 / 2048))
+      (And (RKFullPaper.SmoothClassicalExactOrder RKFullPaper.tenTableau 4)
+        (∀ (E : Type) [inst : NormedAddCommGroup.{0} E] [inst_1 : InnerProductSpace.{0, 0} Real E] (t : Real) (u : E)
+          (f : Real → E → E),
+          ContDiffAt.{0, 0, 0} Real 1 (Function.uncurry.{0, 0, 1} f) (Prod.mk.{0, 0} t u) →
+            (∀ (s : Real) (v : E), LE.le.{0} (inner.{0, 0} Real v (f s v)) 0) →
+              ∃ δ,
+                And (LT.lt.{0} 0 δ)
+                  (∀ (h : Real),
+                    LT.lt.{0} 0 h →
+                      LE.le.{0} h δ →
+                        LE.le.{0} (norm.{0} (RKUniform.step.{0} RKFullPaper.tenTableau t h u f)) (norm.{0} u))))))
+def RKFullPaper.OriginalExactCriterion : Prop :=
+∀ (n : Nat) (A : RKUniform.Tableau n) (ρ : Real),
+  LT.lt.{0} 0 ρ →
+    ∃ m,
+      ∃ (_ : LE.le.{0} m n),
+        ∃ B,
+          And (RKUniform.ReducedKeys B)
+            (And
+              (∀ (E : Type) [inst : NormedAddCommGroup.{0} E] [inst_1 : InnerProductSpace.{0, 0} Real E] (t h : Real)
+                (u : E) (f : Real → E → E), Eq.{1} (RKUniform.step.{0} B t h u f) (RKUniform.step.{0} A t h u f))
+              (And (Iff (RKUniform.ActualUniform A ρ) (RKFullPaper.CertificateExists B ρ))
+                (Not (RKFullPaper.CertificateExists B ρ) →
+                  ∃ f u,
+                    And (Eq.{1} (norm.{0} u) 1)
+                      (And
+                        (∃ M,
+                          ∀ (x : Prod.{0, 0} Real (EuclideanSpace.{0, 0} Real (Option.{0} (Fin m)))),
+                            LE.le.{0} (norm.{0} (f x)) M)
+                        (And (ContDiff.{0, 0, 0} Real (↑Top.top.{0}) f)
+                          (And
+                            (∀ (s : Real) (x : EuclideanSpace.{0, 0} Real (Option.{0} (Fin m))),
+                              LE.le.{0} (inner.{0, 0} Real x (f (Prod.mk.{0, 0} s x))) 0)
+                            (And
+                              (∀ (s : Real) (x y : EuclideanSpace.{0, 0} Real (Option.{0} (Fin m))),
+                                LE.le.{0}
+                                  (norm.{0} (HSub.hSub.{0, 0, 0} (f (Prod.mk.{0, 0} s x)) (f (Prod.mk.{0, 0} s y))))
+                                  (HMul.hMul.{0, 0, 0} ρ (norm.{0} (HSub.hSub.{0, 0, 0} x y))))
+                              (LT.lt.{0} (norm.{0} u)
+                                (norm.{0} (RKUniform.step.{0} A 0 1 u fun s x => f (Prod.mk.{0, 0} s x)))))))))))
+def RKFullPaper.OriginalFourthOrderAttainment : Prop :=
+And (RKFullPaper.RowSum RKFullPaper.tenTableau)
+  (And (RKFullPaper.SmoothClassicalExactOrder RKFullPaper.tenTableau 4)
+    (And (RKFullPaper.ActualOrderAtLeast RKFullPaper.tenTableau 4)
+      (And (RKUniform.ActualUniform RKFullPaper.tenTableau (1 / 2048))
+        (And (RKFullPaper.ComplexSmoothOrder RKFullPaper.tenTableau 4)
+          (And (Not (RKFullPaper.ComplexSmoothOrder RKFullPaper.tenTableau 5))
+            (And
+              (∀ (H : Type) [inst : NormedAddCommGroup.{0} H] [inst_1 : InnerProductSpace.{0, 0} Complex H]
+                (t h L : Real) (u : H) (f : Real → H → H),
+                LE.le.{0} 0 h →
+                  LE.le.{0} 0 L →
+                    LE.le.{0} (HMul.hMul.{0, 0, 0} h L) (1 / 2048) →
+                      (∀ (t : Real) (x : H), LE.le.{0} (Complex.re (inner.{0, 0} Complex x (f t x))) 0) →
+                        (∀ (t : Real) (x y : H),
+                            LE.le.{0} (norm.{0} (HSub.hSub.{0, 0, 0} (f t x) (f t y)))
+                              (HMul.hMul.{0, 0, 0} L (norm.{0} (HSub.hSub.{0, 0, 0} x y)))) →
+                          LE.le.{0} (norm.{0} (RKUniform.step.{0} RKFullPaper.tenTableau t h u f)) (norm.{0} u))
+              (And
+                (∀ (E : Type) [inst : NormedAddCommGroup.{0} E] [inst_1 : InnerProductSpace.{0, 0} Real E] (t h : Real)
+                  (u : E) (f : Real → E → E),
+                  (∀ (s : Real) (x : E), LE.le.{0} (inner.{0, 0} Real x (f s x)) 0) →
+                    (∀ (s : Real) (x y : E), LE.le.{0} (norm.{0} (HSub.hSub.{0, 0, 0} (f s x) (f s y))) 0) →
+                      Eq.{1} (RKUniform.step.{0} RKFullPaper.tenTableau t h u f) u)
+                (∀ (H : Type) [inst : NormedAddCommGroup.{0} H] [inst_1 : InnerProductSpace.{0, 0} Complex H]
+                  (f : Real → H → H) (t : Real) (u : H),
+                  (∀ (t : Real) (x : H), LE.le.{0} (Complex.re (inner.{0, 0} Complex x (f t x))) 0) →
+                    ContDiffAt.{0, 0, 0} Real 1 (Function.uncurry.{0, 0, 1} f) (Prod.mk.{0, 0} t u) →
+                      ∃ δ,
+                        And (LT.lt.{0} 0 δ)
+                          (∀ (h : Real),
+                            LT.lt.{0} 0 h →
+                              LE.le.{0} h δ →
+                                LE.le.{0} (norm.{0} (RKUniform.step.{0} RKFullPaper.tenTableau t h u f))
+                                  (norm.{0} u))))))))))
+RKFullPaper.exact_original_manuscript_all_five :
+  And RKFullPaper.OriginalPointwiseAutonomous
+    (And RKFullPaper.OriginalUniformAutonomous
+      (And RKFullPaper.OriginalFixedFieldObstruction
+        (And RKFullPaper.OriginalExactCriterion RKFullPaper.OriginalFourthOrderAttainment)))
+'RKFullPaper.exact_original_manuscript_all_five' depends on axioms: [propext, Classical.choice, Quot.sound]
