@@ -243,7 +243,7 @@ For projects with several packages, the title identifies the paper. Each package
 <summary><a name="physics--mathematical-physics--simply-connected-quantum-dot-faber-krahn"></a><a name="physics--mathematical-physics--baur-magnetic-dirichlet-annulus-counterexample"></a><a name="physics--mathematical-physics--planar-nonmagnetic-vortex-index"></a><a name="physics--mathematical-physics--om-plummer-quadrupole-linear-instability"></a>Spectral geometry (4)</summary>
 
 - [Proof of the quantum-dot Faber–Krahn inequality on simply connected domains](../physics/mathematical-physics/simply-connected-quantum-dot-faber-krahn/README.md#lean) · 5 packages
-- [Annular trial quotients for the magnetic Dirichlet problem](../physics/mathematical-physics/baur-magnetic-dirichlet-annulus-counterexample/README.md#lean)
+- [Complete original Baur annulus counterexample; 69 new verified Lean modules](../physics/mathematical-physics/baur-magnetic-dirichlet-annulus-counterexample/README.md#lean) · 2 packages
 - [Profile and variational bounds for planar vortices](../physics/mathematical-physics/planar-nonmagnetic-vortex-index/README.md#lean)
 - [Turning chart and signed response in the Plummer model](../physics/mathematical-physics/om-plummer-quadrupole-linear-instability/README.md#lean)
 

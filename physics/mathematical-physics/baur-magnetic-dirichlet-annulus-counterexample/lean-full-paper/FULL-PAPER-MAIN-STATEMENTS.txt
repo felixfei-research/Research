@@ -1,0 +1,74 @@
+BaurAnnulus.baur_original_small_hole (n : ℕ) (hn : 3 ≤ n) (B : ℝ) (hB : 2 * Real.pi * ↑n ≤ B) :
+  ∃ ε0,
+    0 < ε0 ∧
+      ∀ (ε : ℝ),
+        0 < ε →
+          ε < ε0 →
+            MeasureTheory.volume.real (baurOriginalAnnulus ε) = 1 ∧
+              MeasureTheory.volume.real baurOriginalDisk = 1 ∧
+                baurPhysicalEigenvalue B ⋯ n < baurPhysicalEigenvalue B ⋯ n
+BaurAnnulus.baur_original_explicit_hole :
+  ∃ ε,
+    0 < ε ∧
+      6 * Real.pi * ε ^ 2 / 2 = 2 ^ (-128) ∧
+        MeasureTheory.volume.real (baurOriginalAnnulus ε) = 1 ∧
+          MeasureTheory.volume.real baurOriginalDisk = 1 ∧
+            baurPhysicalEigenvalue (6 * Real.pi) ⋯ 3 < baurPhysicalEigenvalue (6 * Real.pi) ⋯ 3
+BaurAnnulus.baur_original_disk_annulus_spectral {isOpen_ball : IsOpen baurOriginalDisk} (B ε : ℝ) (hε : 0 < ε) (k : ℕ) :
+  (have A := baurPhysicalFormData B isOpen_ball;
+    BaurOrderedPhysicalCertificate A k (baurPhysicalEigenvalue B isOpen_ball (k + 1))) ∧
+    have A := baurPhysicalFormData B ⋯;
+    BaurOrderedPhysicalCertificate A k (baurPhysicalEigenvalue B ⋯ (k + 1))
+BaurAnnulus.baur_physical_dirichlet_spectral (B : ℝ) {Ω : Set ℂ} (hΩ : IsOpen Ω) (hne : Ω.Nonempty) {R : ℝ} (hR : 0 < R)
+  (hBound : ∀ z ∈ Ω, ‖z‖ < R) (k : ℕ) :
+  have A := baurPhysicalFormData B hΩ;
+  IsCompact (closure (⇑(baurGenericResolvent A.J) '' Metric.closedBall 0 1)) ∧
+    BaurOrderedPhysicalCertificate A k (baurPhysicalEigenvalue B hΩ (k + 1))
+BaurAnnulus.baurPhysicalFormData (B : ℝ) {Ω : Set ℂ} (hΩ : IsOpen Ω) :
+  BaurActualFormData ↥(baurFormSpace B Ω) ↥(baurPhysicalState Ω)
+BaurAnnulus.baur_form_data_operator.{u_1, u_2} {E : Type u_1} {F : Type u_2} [NormedAddCommGroup E]
+  [NormedAddCommGroup F] [InnerProductSpace ℂ E] [InnerProductSpace ℂ F] [CompleteSpace E] [CompleteSpace F]
+  (A : BaurActualFormData E F) (x y : F) : baurFriedrichsGraph A x y ↔ baurGenericOperatorFormRelation A.J A.q x y
+BaurAnnulus.baur_form_data_selfadjoint.{u_1, u_2} {E : Type u_1} {F : Type u_2} [NormedAddCommGroup E]
+  [NormedAddCommGroup F] [InnerProductSpace ℂ E] [InnerProductSpace ℂ F] [CompleteSpace E] [CompleteSpace F]
+  (A : BaurActualFormData E F) (x y : F) :
+  baurFriedrichsGraph A x y ↔ ∀ (w v : F), baurFriedrichsGraph A w v → inner ℂ w y = inner ℂ v x
+BaurAnnulus.baur_form_data_dense.{u_1, u_2} {E : Type u_1} {F : Type u_2} [NormedAddCommGroup E] [NormedAddCommGroup F]
+  [InnerProductSpace ℂ E] [InnerProductSpace ℂ F] [CompleteSpace E] [CompleteSpace F] (A : BaurActualFormData E F) :
+  Dense {x | ∃ y, baurFriedrichsGraph A x y}
+BaurAnnulus.baur_form_data_selfadjoint.{u_1, u_2} {E : Type u_1} {F : Type u_2} [NormedAddCommGroup E]
+  [NormedAddCommGroup F] [InnerProductSpace ℂ E] [InnerProductSpace ℂ F] [CompleteSpace E] [CompleteSpace F]
+  (A : BaurActualFormData E F) (x y : F) :
+  baurFriedrichsGraph A x y ↔ ∀ (w v : F), baurFriedrichsGraph A w v → inner ℂ w y = inner ℂ v x
+BaurAnnulus.baurPhysicalEigenvalue (B : ℝ) {Ω : Set ℂ} (hΩ : IsOpen Ω) (n : ℕ) : ℝ
+BaurAnnulus.baur_physical_eigenvalue_attains (B : ℝ) {Ω : Set ℂ} (hΩ : IsOpen Ω) (hne : Ω.Nonempty) {R : ℝ} (hR : 0 < R)
+  (hBound : ∀ z ∈ Ω, ‖z‖ < R) (k : ℕ) :
+  ∃ x, x ≠ 0 ∧ baurFriedrichsGraph (baurPhysicalFormData B hΩ) x (↑(baurPhysicalEigenvalue B hΩ (k + 1)) • x)
+BaurAnnulus.baur_physical_disk_lower (B : ℝ) (hB : 0 < B) (k : ℕ) {β ν : ℝ} (hβ : 0 < β)
+  (E : ActualPositiveRadialEigen k β ν) (hν : ν ≤ 1) (hE : E.v = baurKummer k ν) :
+  B + 2 * B * ν ≤ baurPhysicalEigenvalue B ⋯ (k + 1)
+BaurAnnulus.baur_physical_annulus_upper (B : ℝ) {l u : ℝ} (hl : 0 < l) (hlu : l < u) (k : ℕ) (γ : ℝ)
+  (Z : Fin (k + 1) → BaurPlaneAmbient) (hZ : ∀ (i : Fin (k + 1)), Z i ∈ baurMagH10 B (actualAnnulus l u))
+  (hTrial :
+    ∀ (c : Fin (k + 1) → ℂ),
+      c ≠ 0 → 0 < baurMagMass (∑ i, c i • Z i) ∧ baurMagEnergy (∑ i, c i • Z i) < γ * baurMagMass (∑ i, c i • Z i)) :
+  baurPhysicalEigenvalue B ⋯ (k + 1) < γ
+BaurAnnulus.baur_physical_form_seqcompact (B : ℝ) {Ω : Set ℂ} (hΩ : IsOpen Ω) {R : ℝ} (hR : 0 < R)
+  (hBound : ∀ z ∈ Ω, ‖z‖ < R) : BaurSequentialCompactLinear (baurFormInclusion B ⋯)
+BaurAnnulus.baur_prefix_minmax.{u_1, u_2} {E : Type u_1} {F : Type u_2} [NormedAddCommGroup E] [NormedAddCommGroup F]
+  [InnerProductSpace ℂ E] [InnerProductSpace ℂ F] [CompleteSpace E] [CompleteSpace F] {J : E →L[ℂ] F} {k : ℕ}
+  (P : BaurEigenPrefix J (k + 1)) : baurMinmaxRate J (k + 1) = 1 / P.μ (Fin.last k) - 1
+'BaurAnnulus.baur_original_small_hole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BaurAnnulus.baur_original_explicit_hole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BaurAnnulus.baur_original_disk_annulus_spectral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BaurAnnulus.baur_physical_dirichlet_spectral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BaurAnnulus.baurPhysicalFormData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BaurAnnulus.baur_form_data_operator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BaurAnnulus.baur_form_data_selfadjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BaurAnnulus.baur_form_data_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BaurAnnulus.baurPhysicalEigenvalue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BaurAnnulus.baur_physical_eigenvalue_attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BaurAnnulus.baur_physical_disk_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BaurAnnulus.baur_physical_annulus_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BaurAnnulus.baur_physical_form_seqcompact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BaurAnnulus.baur_prefix_minmax' depends on axioms: [propext, Classical.choice, Quot.sound]

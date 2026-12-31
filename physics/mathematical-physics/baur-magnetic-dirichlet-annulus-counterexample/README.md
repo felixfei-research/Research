@@ -18,6 +18,9 @@ A different boundary condition gives a [sharp disk inequality for simply connect
 
 ## Lean
 
-[The explicit physical annular trial quotients](lean/README.md)
+The [complete original theorem](lean-full-paper/README.md) proves the actual physical magnetic Dirichlet Friedrichs operator, compact resolvent, counted eigenvalues, strict all-n and explicit Baur counterexamples (69 new verified native modules /225 audit events; 46 exact earlier dependency sources newly public without new credit).
+
+- [The explicit physical annular trial quotients](lean/README.md)
+- [Complete original Baur magnetic Dirichlet annulus counterexample](lean-full-paper/README.md)
 
 <!-- /proof packages -->
