@@ -1,0 +1,91 @@
+SharpSteklov.steklov_original_diameter_product_limit :
+  Filter.Tendsto
+    (fun n => sSup (Set.range fun K => Metric.diam K.carrier * SharpSteklov.steklovPhysicalEigenvalue K.carrier n) / ↑n)
+    Filter.atTop (nhds (Real.pi / SharpSteklov.stripAlpha))
+SharpSteklov.steklov_original_saturated_geometry (K : ℕ → SharpSteklov.DiameterAlignedBody)
+  (hRate :
+    Filter.Tendsto (fun n => SharpSteklov.steklovActualEigenvalue (K n) n / ↑n) Filter.atTop
+      (nhds (Real.pi / SharpSteklov.stripAlpha))) :
+  Filter.Tendsto (fun n => Metric.hausdorffDist (K n).carrier SharpSteklov.actualDiameterSegment) Filter.atTop
+      (nhds 0) ∧
+    (∀ (e : ℝ),
+        0 < e →
+          e < 1 / 2 →
+            ∀ (d : ℝ),
+              0 < d →
+                ∀ᶠ (n : ℕ) in Filter.atTop,
+                  ∀ x ∈ Set.Icc e (1 - e), |↑n * (K n).width x - 2 * SharpSteklov.stripAlpha / Real.pi| < d) ∧
+      Filter.Tendsto (fun n => ↑n * (K n).actualMaximumWidth) Filter.atTop
+          (nhds (2 * SharpSteklov.stripAlpha / Real.pi)) ∧
+        Filter.Tendsto (fun n => ↑n * (MeasureTheory.volume (K n).carrier).toReal) Filter.atTop
+          (nhds (2 * SharpSteklov.stripAlpha / Real.pi))
+SharpSteklov.steklov_actual_high_index_isodiametric_sharp :
+  Filter.Tendsto
+      (fun n => SharpSteklov.actualConvexDiameterOneSteklovSupremum SharpSteklov.steklovActualEigenvalue n / ↑n)
+      Filter.atTop (nhds (Real.pi / SharpSteklov.stripAlpha)) ∧
+    Filter.Tendsto
+      (fun n => SharpSteklov.steklovActualEigenvalue (SharpSteklov.extremalPhysicalNormalizedRectangle n) n / ↑n)
+      Filter.atTop (nhds (Real.pi / SharpSteklov.stripAlpha))
+SharpSteklov.steklov_actual_weak_eigen (K : SharpSteklov.DiameterAlignedBody) (n : ℕ)
+  (u : ↥(SharpSteklov.steklovH1 K)) :
+  have v := SharpSteklov.steklovActualEigenfunction K n;
+  inner ℝ ((SharpSteklov.steklovDxMap K) ↑v) ((SharpSteklov.steklovDxMap K) ↑u) +
+      inner ℝ ((SharpSteklov.steklovDyMap K) ↑v) ((SharpSteklov.steklovDyMap K) ↑u) =
+    SharpSteklov.steklovActualEigenvalue K n *
+      inner ℝ ((SharpSteklov.steklovTraceMap K) ↑v) ((SharpSteklov.steklovTraceMap K) ↑u)
+SharpSteklov.steklov_actual_body_scaling :
+  SharpSteklov.ClassicalPlanarSteklovSimilarityScaling (fun K n => SharpSteklov.steklovPhysicalEigenvalue K.carrier n)
+    SharpSteklov.steklovActualEigenvalue
+'SharpSteklov.steklov_original_diameter_product_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpSteklov.steklov_original_saturated_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpSteklov.steklov_actual_high_index_isodiametric_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpSteklov.steklov_actual_weak_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpSteklov.steklov_actual_zero_eigenvalue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpSteklov.steklov_actual_eigenvalue_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpSteklov.steklov_actual_eigenvalue_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpSteklov.steklovActualSpectralData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpSteklov.steklov_actual_body_scaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpSteklov.steklov_actual_negative_plane_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpSteklov.steklov_normalized_physical_eigenvalue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpSteklov.steklov_actual_normalized_rectangle_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpSteklov.steklov_actual_rectangles_attain_upper_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpSteklov.steklov_actual_classical_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpSteklov.stripAlpha_solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpSteklov.stripAlpha_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+SharpSteklov.steklov_original_alpha_exact :
+  0 < SharpSteklov.stripAlpha ∧
+    SharpSteklov.stripAlpha * Real.tanh SharpSteklov.stripAlpha = 1 ∧
+      ∀ (a : ℝ), 0 < a → a * Real.tanh a = 1 → a = SharpSteklov.stripAlpha
+SharpSteklov.steklov_original_any_diameter_placement (K : ℕ → SharpSteklov.ActualPlanarConvexBody)
+  (F : ℕ → SharpSteklov.Plane ≃ₜ SharpSteklov.Plane) (B : ℕ → SharpSteklov.DiameterAlignedBody)
+  (hDiam : ∀ (n : ℕ), Metric.diam (K n).carrier = 1) (hMap : ∀ (n : ℕ), (B n).carrier = ⇑(F n) '' (K n).carrier)
+  (hDist : ∀ (n : ℕ) (x y : SharpSteklov.Plane), dist ((F n) x) ((F n) y) = dist x y)
+  (hRate :
+    Filter.Tendsto (fun n => SharpSteklov.steklovPhysicalEigenvalue (K n).carrier n / ↑n) Filter.atTop
+      (nhds (Real.pi / SharpSteklov.stripAlpha))) :
+  Filter.Tendsto (fun n => Metric.hausdorffDist (B n).carrier SharpSteklov.actualDiameterSegment) Filter.atTop
+      (nhds 0) ∧
+    (∀ (e : ℝ),
+        0 < e →
+          e < 1 / 2 →
+            ∀ (d : ℝ),
+              0 < d →
+                ∀ᶠ (n : ℕ) in Filter.atTop,
+                  ∀ x ∈ Set.Icc e (1 - e), |↑n * (B n).width x - 2 * SharpSteklov.stripAlpha / Real.pi| < d) ∧
+      Filter.Tendsto (fun n => ↑n * (B n).actualMaximumWidth) Filter.atTop
+          (nhds (2 * SharpSteklov.stripAlpha / Real.pi)) ∧
+        Filter.Tendsto (fun n => ↑n * (MeasureTheory.volume (B n).carrier).toReal) Filter.atTop
+          (nhds (2 * SharpSteklov.stripAlpha / Real.pi))
+SharpSteklov.steklov_original_nondegenerate_limsup (K : ℕ → SharpSteklov.ActualPlanarConvexBody)
+  (L : SharpSteklov.ActualPlanarConvexBody) (k : ℕ → ℕ) (hk : Filter.Tendsto k Filter.atTop Filter.atTop)
+  (hD : Filter.Tendsto (fun n => Metric.hausdorffDist (K n).carrier L.carrier) Filter.atTop (nhds 0)) :
+  Filter.limsup (fun n => SharpSteklov.steklovPhysicalEigenvalue (K n).carrier (k n) / ↑(k n)) Filter.atTop ≤
+    Real.pi / SharpSteklov.steklovPerimeter L.carrier
+'SharpSteklov.steklov_original_alpha_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpSteklov.steklov_original_any_diameter_placement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpSteklov.steklov_original_nondegenerate_limsup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpSteklov.steklov_nondegenerate_aligned_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpSteklov.steklov_normalization_limit_subseq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpSteklov.steklov_perimeter_mesh_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpSteklov.SteklovWindowMesh.both_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpSteklov.steklov_trimmed_perimeter_approx' depends on axioms: [propext, Classical.choice, Quot.sound]

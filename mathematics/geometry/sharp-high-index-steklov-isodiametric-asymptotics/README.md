@@ -18,6 +18,9 @@ Felix Dongting Fei. “Sharp high-index Steklov isodiametric asymptotics for pla
 
 ## Lean
 
-[Sharp high-index Steklov asymptotics and shape rigidity](lean/README.md)
+The [complete original theorem](lean-full-paper/README.md) proves the physical sharp diameter spectral limit, all saturation shapes and the stronger nondegenerate perimeter lemma (125 new native proof modules /259 named audits).
+
+- [Sharp high-index Steklov asymptotics and shape rigidity](lean/README.md)
+- [Complete original sharp high-index Steklov isodiametric asymptotics](lean-full-paper/README.md)
 
 <!-- /proof packages -->
