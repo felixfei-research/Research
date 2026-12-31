@@ -255,7 +255,7 @@ For projects with several packages, the title identifies the paper. Each package
 <summary><a name="physics--quantum-information--isotropic-steering"></a><a name="physics--quantum-information--finite-polynomial-separability"></a><a name="physics--quantum-information--thermal-gaussian-schatten-norms"></a>Proofs by project (3)</summary>
 
 - [Equality of projective and POVM steering thresholds for high-dimensional isotropic states](../physics/quantum-information/isotropic-steering/README.md#lean) · 3 packages
-- [Multipartite polynomial separability obstruction and open missed-state neighborhoods](../physics/quantum-information/finite-polynomial-separability/README.md#lean) · Bipartite result shared with Eriksson · 9 packages
+- [Complete original four-part Chen–Đoković separability theorem; 30 new verified Lean modules](../physics/quantum-information/finite-polynomial-separability/README.md#lean) · Bipartite result shared with Eriksson · 10 packages
 - [Sharp Schatten norms and extremizers of heterogeneous bosonic Gaussian channel products](../physics/quantum-information/thermal-gaussian-schatten-norms/README.md#lean) · Overlap with Li · Further review pending · 3 packages
 
 </details>

@@ -12,9 +12,11 @@ In the negative dimensions, any given finite list of individually necessary test
 
 [Chen and Đoković, Conjectures 4 and 5](https://arxiv.org/pdf/1206.3775v4#page=3) · [**Paper**](proof.pdf) · [LaTeX](proof.tex) · [Markdown source](proof.md) · [BibTeX](citation.bib)
 
+**Complete original four-part Lean formalization.** [Verified full-paper source and replay package](lean-full-paper/README.md), with final root [CDOriginalPaperMain.lean](lean-full-paper/CDOriginalPaperMain.lean). The earlier nine packages remain intact as historical components. The full proof now covers the entire finite-dimensional classification, the actual all-cut quantitative arc, the full-affine bipartite and multipartite open-ball and positive-volume error statements near every pure product state, and finite multi-copy and Boolean pass/fail obstructions. The 30 new modules are distinct from the 102 historical source occurrences rebuilt separately. The attribution above and paper itself are unchanged.
+
 <a name="formalization"></a>
 <details>
-<summary>Scope of individual Lean arguments</summary>
+<summary>Historical scopes of earlier individual Lean packages</summary>
 
 [Lean: ordinary bipartite classification](lean/) on the PSD trace-one promise, for both factor orders and including one-dimensional factors. [Lean: three-qubit obstruction](lean-multipartite/) on the Hermitian trace-one slice, with positive-definite and all-cut strict-PPT versions. [Lean: multipartite density obstruction](lean-multipartite/DENSITY-EXTENSION.md) for PSD trace-one states with at least three nontrivial finite factors. These results concern full separability; they do not establish the higher-system strict-PPT or fixed-cut refinements, open sets of missed states, or the homogeneous cone formulation.
 
@@ -31,13 +33,14 @@ In the negative dimensions, any given finite list of individually necessary test
 ## Lean
 
 <details>
-<summary>9 proof packages</summary>
+<summary>10 proof packages</summary>
 
 - [Lean verification of the ordinary bipartite classification](lean/README.md)
 - [Bipartite classification of finite polynomial separability tests](lean-bipartite-classification/README.md)
 - [The negative bipartite dimension classification](lean-bipartite-negative-dimensions/README.md)
 - [Bipartite polynomial obstructions in dimensions 2×4 and 3×3](lean-bipartite-obstruction/README.md)
 - [Explicit polynomial tests in 2×2 and 2×3](lean-bipartite-ppt-tests/README.md)
+- [Complete original four-part Chen–Đoković finite polynomial separability theorem](lean-full-paper/README.md)
 - [Lean supplement: three-qubit separability obstruction](lean-multipartite/README.md)
 - [The three multipartite obstructions](lean-multipartite-three-presentations/README.md)
 - [Multipartite open-ball obstruction for finite polynomial separability tests](lean-open-ball-multipartite/README.md)

@@ -1,0 +1,411 @@
+ChenDokovic.exact_original_paper_all_parts.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_8, u_9, u_10, u_11, u_12, u_13, u_14,
+    u_15, u_16} :
+  And
+    (And
+      (∀ (P : Type u_1) [inst : Fintype.{u_1} P] (Y : P → Type u_2) [inst_1 : (i : P) → Fintype.{u_2} (Y i)]
+        [∀ (i : P), Nonempty.{u_2 + 1} (Y i)],
+        And (Iff (CDBipartite.HasMultiTraceOneTests.{u_1, u_2} Y) (CDBipartite.PartIDimensionCriterion.{u_1, u_2} Y))
+          (And (Iff (CDBipartite.HasMultiDensityTests.{u_1, u_2} Y) (CDBipartite.PartIDimensionCriterion.{u_1, u_2} Y))
+            (Iff (CDBipartite.HasMultiHomogeneousInvariantTests.{u_1, u_2} Y)
+              (CDBipartite.PartIDimensionCriterion.{u_1, u_2} Y))))
+      (And
+        (∀ (P : Type u_3) [inst : Fintype.{u_3} P] (Y : P → Type u_4) [inst_1 : (i : P) → Fintype.{u_4} (Y i)]
+          [∀ (i : P), Nonempty.{u_4 + 1} (Y i)],
+          LE.le.{0} 3 (Fintype.card.{u_3} (CDBipartite.Active.{u_3, u_4} Y)) →
+            Not (ChenDokovic.HasFiniteMultipartiteAllCutStrictPPTTests24.{u_3, u_4} Y))
+        (And
+          (∀ (a b : Real),
+            Iff
+              (Membership.mem.{0, 0} (ChenDokovic.multiSeparableCone24.{0, 0} fun x => Bool)
+                (ChenDokovic.qPlaneState24 a b))
+              (Or
+                (And (LE.le.{0} (HMul.hMul.{0, 0, 0} 2 (HPow.hPow.{0, 0, 0} a 2)) 1)
+                  (LE.le.{0} (HPow.hPow.{0, 0, 0} b 2) 1))
+                (LE.le.{0} (HPow.hPow.{0, 0, 0} b 2)
+                  (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 4 (HPow.hPow.{0, 0, 0} a 2))
+                    (HSub.hSub.{0, 0, 0} 1 (HPow.hPow.{0, 0, 0} a 2))))))
+          (Not
+            (∃ N p,
+              ∀ (a b : Real),
+                Iff
+                  (Membership.mem.{0, 0} (ChenDokovic.multiSeparableCone24.{0, 0} fun x => Bool)
+                    (ChenDokovic.qPlaneState24 a b))
+                  (∀ (j : Fin N),
+                    LE.le.{0} 0
+                      ((MvPolynomial.eval.{0, 0} (Matrix.vecCons.{0} a (Matrix.vecCons.{0} b Matrix.vecEmpty.{0})))
+                        (p j))))))))
+    (And
+      (∀ {I : Type u_5} [inst : Fintype.{u_5} I]
+        (p : I → MvPolynomial.{0, 0} (ChenDokovic.MultipartiteEntryIndex24.{0} ChenDokovic.QPlane24) Real),
+        (∀ (M : Matrix.{0, 0, 0} ChenDokovic.QPlane24 ChenDokovic.QPlane24 Complex),
+            Eq.{1} (Matrix.trace.{0, 0} M) 1 →
+              Matrix.PosDef.{0, 0} M →
+                (∀ (S : Finset.{0} (Fin 3)), Matrix.PosDef.{0, 0} (ChenDokovic.qPartialTranspose24 S M)) →
+                  (∀ (σ : Equiv.Perm.{1} (Fin 3)), ChenDokovic.qFixedCutCone σ M) →
+                    Membership.mem.{0, 0} (ChenDokovic.multiSeparableCone24.{0, 0} fun x => Bool) M →
+                      ∀ (j : I), LE.le.{0} 0 ((MvPolynomial.eval.{0, 0} (ChenDokovic.multiEntryCoord24.{0} M)) (p j))) →
+          ∃ E,
+            And
+              (LE.le.{0} (Finset.card.{0} E)
+                (HMul.hMul.{0, 0, 0} 4
+                  (∑ i, MvPolynomial.totalDegree.{0, 0} (ChenDokovic.restrictToActualPlane (p i)))))
+              (∀ (u : Real),
+                Membership.mem.{0, 0} (Set.Ioo.{0} ChenDokovic.qCrossCenter24 1) u →
+                  u ∉ E →
+                    ∃ d,
+                      And (GT.gt.{0} d 0)
+                        (∀ (t : Real),
+                          Membership.mem.{0, 0} (Set.Ioo.{0} 0 d) t →
+                            have M :=
+                              ChenDokovic.qPlaneState24 (ChenDokovic.cdArcA24 u)
+                                (HAdd.hAdd.{0, 0, 0} (ChenDokovic.cdArcB24 u) t);
+                            And (Eq.{1} (Matrix.trace.{0, 0} M) 1)
+                              (And (Matrix.PosDef.{0, 0} M)
+                                (And
+                                  (∀ (S : Finset.{0} (Fin 3)),
+                                    Matrix.PosDef.{0, 0} (ChenDokovic.qPartialTranspose24 S M))
+                                  (And (∀ (σ : Equiv.Perm.{1} (Fin 3)), ChenDokovic.qFixedCutCone σ M)
+                                    (And (M ∉ ChenDokovic.multiSeparableCone24.{0, 0} fun x => Bool)
+                                      (∀ (j : I),
+                                        LE.le.{0} 0
+                                          ((MvPolynomial.eval.{0, 0} (ChenDokovic.multiEntryCoord24.{0} M))
+                                            (p j))))))))))
+      (And
+        (∀ {P : Type u_6} [inst : Fintype.{u_6} P] [inst_1 : DecidableEq.{u_6 + 1} P] {X : P → Type u_7}
+          [inst_2 : (i : P) → Fintype.{u_7} (X i)] [(i : P) → DecidableEq.{u_7 + 1} (X i)]
+          [∀ (i : P), Nonempty.{u_7 + 1} (X i)] (π : ChenDokovic.ActualHermitianTraceOne.{u_6, u_7} X),
+          Membership.mem.{max u_6 u_7, max u_6 u_7} (ChenDokovic.normalizedProductRays24.{u_6, u_7} X) ↑π →
+            Not (CDBipartite.PartIDimensionCriterion.{u_6, u_7} X) →
+              ∀ {U : Set.{max u_7 u_6} (ChenDokovic.ActualHermitianTraceOne.{u_6, u_7} X)},
+                IsOpen.{max u_6 u_7} U →
+                  Membership.mem.{max u_6 u_7, max u_6 u_7} U π →
+                    ∀ {K : Type u_8} [Fintype.{u_8} K]
+                      (p :
+                        K →
+                          MvPolynomial.{max u_7 u_6, 0}
+                            (CDBipartite.MatrixCoord.{max u_7 u_6} (ChenDokovic.FullIdx24.{u_6, u_7} X)) Real),
+                      (∀ (M : ChenDokovic.ActualHermitianTraceOne.{u_6, u_7} X),
+                          Membership.mem.{max u_6 u_7, max u_6 u_7}
+                              (Inter.inter.{max u_6 u_7} U
+                                (interior.{max u_6 u_7} ChenDokovic.actualAffineSeparable.{u_6, u_7}))
+                              M →
+                            ∀ (j : K),
+                              LE.le.{0} 0
+                                ((MvPolynomial.eval.{0, max u_6 u_7} (CDBipartite.coords.{max u_6 u_7} ↑M)) (p j))) →
+                        ∃ z e,
+                          And (LT.lt.{0} 0 e)
+                            (And (Subset.{max u_6 u_7} (Metric.ball.{max u_6 u_7} z e) U)
+                              (∀ (M : ChenDokovic.ActualHermitianTraceOne.{u_6, u_7} X),
+                                Membership.mem.{max u_6 u_7, max u_6 u_7} (Metric.ball.{max u_6 u_7} z e) M →
+                                  And (Matrix.PosDef.{max u_6 u_7, 0} ↑M)
+                                    (And (M ∉ ChenDokovic.actualAffineSeparable.{u_6, u_7})
+                                      (And
+                                        (∀ (j : K),
+                                          (∃ N,
+                                              Ne.{1}
+                                                ((MvPolynomial.eval.{0, max u_6 u_7}
+                                                    (CDBipartite.coords.{max u_6 u_7} ↑N))
+                                                  (p j))
+                                                0) →
+                                            LT.lt.{0} 0
+                                              ((MvPolynomial.eval.{0, max u_6 u_7}
+                                                  (CDBipartite.coords.{max u_6 u_7} ↑M))
+                                                (p j)))
+                                        (And
+                                          (∀ (S : Finset.{u_6} P),
+                                            Matrix.PosDef.{max u_6 u_7, 0}
+                                              (ChenDokovic.multiPartialTranspose24.{u_6, u_7} S ↑M))
+                                          (LE.le.{0} 3 (Fintype.card.{u_6} (CDBipartite.Active.{u_6, u_7} X)) →
+                                            ∀ (S : Finset.{u_6} P),
+                                              Membership.mem.{max u_6 u_7, max u_6 u_7}
+                                                (interior.{max u_6 u_7} (ChenDokovic.actualAffineGrouped.{u_6, u_7} S))
+                                                M)))))))
+        (And
+          (∀ {P : Type u_9} [inst : Fintype.{u_9} P] [inst_1 : DecidableEq.{u_9 + 1} P] {X : P → Type u_10}
+            [inst_2 : (i : P) → Fintype.{u_10} (X i)] [inst_3 : (i : P) → DecidableEq.{u_10 + 1} (X i)]
+            [∀ (i : P), Nonempty.{u_10 + 1} (X i)] {Q₀ π : ChenDokovic.QMat24.{u_9, u_10} X},
+            Membership.mem.{max u_9 u_10, max u_9 u_10} (ChenDokovic.normalizedProductRays24.{u_9, u_10} X) Q₀ →
+              Membership.mem.{max u_9 u_10, max u_9 u_10} (ChenDokovic.normalizedProductRays24.{u_9, u_10} X) π →
+                Not (CDBipartite.PartIDimensionCriterion.{u_9, u_10} X) →
+                  ∀ {U : Set.{0} (ChenDokovic.ChartVec24.{u_9, u_10} X)},
+                    IsOpen.{0} U →
+                      (∀ (hH : Matrix.IsHermitian.{0, max u_9 u_10} Q₀)
+                          (ht : Eq.{1} (ChenDokovic.realTrace24.{u_9, u_10} Q₀) 1),
+                          Membership.mem.{0, 0} U ((ChenDokovic.densityChartCoordinates24.{u_9, u_10} Q₀ hH ht) π)) →
+                        ∀ {K : Type u_11} [Fintype.{u_11} K]
+                          (p : K → MvPolynomial.{0, 0} (ChenDokovic.DensityChartIdx24.{u_9, u_10} X) Real),
+                          LT.lt.{0} 0
+                            (MeasureTheory.volume.{0}
+                              (setOf.{0} fun x =>
+                                And (Membership.mem.{0, 0} U x)
+                                  (And (ChenDokovic.chartCDPromise.{u_9, u_10} Q₀ x)
+                                    (Not
+                                      (Iff (Membership.mem.{0, 0} (ChenDokovic.chartSeparableOpen24.{u_9, u_10} Q₀) x)
+                                        (∀ (j : K), LE.le.{0} 0 ((MvPolynomial.eval.{0, 0} x) (p j)))))))))
+          (And
+            (∀ {P : Type u_12} [inst : Fintype.{u_12} P] [inst_1 : DecidableEq.{u_12 + 1} P] {X : P → Type u_13}
+              [inst_2 : (i : P) → Fintype.{u_13} (X i)] [inst_3 : (i : P) → DecidableEq.{u_13 + 1} (X i)]
+              [∀ (i : P), Nonempty.{u_13 + 1} (X i)] {Q₀ π : ChenDokovic.QMat24.{u_12, u_13} X},
+              Membership.mem.{max u_12 u_13, max u_12 u_13} (ChenDokovic.normalizedProductRays24.{u_12, u_13} X) Q₀ →
+                Membership.mem.{max u_12 u_13, max u_12 u_13} (ChenDokovic.normalizedProductRays24.{u_12, u_13} X) π →
+                  Not (CDBipartite.PartIDimensionCriterion.{u_12, u_13} X) →
+                    ∀ {U : Set.{0} (ChenDokovic.ChartVec24.{u_12, u_13} X)},
+                      IsOpen.{0} U →
+                        (∀ (hH : Matrix.IsHermitian.{0, max u_12 u_13} Q₀)
+                            (ht : Eq.{1} (ChenDokovic.realTrace24.{u_12, u_13} Q₀) 1),
+                            Membership.mem.{0, 0} U ((ChenDokovic.densityChartCoordinates24.{u_12, u_13} Q₀ hH ht) π)) →
+                          ∀ {K : Type u_14} [Fintype.{u_14} K]
+                            (p : K → MvPolynomial.{0, 0} (ChenDokovic.DensityChartIdx24.{u_12, u_13} X) Real),
+                            (∀ (x : ChenDokovic.ChartVec24.{u_12, u_13} X),
+                                Membership.mem.{0, 0}
+                                    (Inter.inter.{0} U
+                                      (interior.{0} (ChenDokovic.chartSeparableOpen24.{u_12, u_13} Q₀)))
+                                    x →
+                                  ∀ (j : K), LE.le.{0} 0 ((MvPolynomial.eval.{0, 0} x) (p j))) →
+                              ∃ y,
+                                And
+                                  (Membership.mem.{0, 0}
+                                    (Inter.inter.{0} U
+                                      (interior.{0} (ChenDokovic.chartSeparableOpen24.{u_12, u_13} Q₀)))
+                                    y)
+                                  (∃ z e,
+                                    And (LT.lt.{0} 0 e)
+                                      (And (Subset.{0} (Metric.ball.{0} z e) U)
+                                        (∀ (x : ChenDokovic.ChartVec24.{u_12, u_13} X),
+                                          Membership.mem.{0, 0} (Metric.ball.{0} z e) x →
+                                            And (ChenDokovic.chartCDPromise.{u_12, u_13} Q₀ x)
+                                              (And (x ∉ ChenDokovic.chartSeparableOpen24.{u_12, u_13} Q₀)
+                                                (∀ (j : K),
+                                                  And
+                                                    (Iff (LT.lt.{0} ((MvPolynomial.eval.{0, 0} x) (p j)) 0)
+                                                      (LT.lt.{0} ((MvPolynomial.eval.{0, 0} y) (p j)) 0))
+                                                    (And
+                                                      (Iff (Eq.{1} ((MvPolynomial.eval.{0, 0} x) (p j)) 0)
+                                                        (Eq.{1} ((MvPolynomial.eval.{0, 0} y) (p j)) 0))
+                                                      (Iff (LT.lt.{0} 0 ((MvPolynomial.eval.{0, 0} x) (p j)))
+                                                        (LT.lt.{0} 0 ((MvPolynomial.eval.{0, 0} y) (p j)))))))))))
+            (And
+              (∀ (r s : Nat),
+                LT.lt.{0} 2 (HMul.hMul.{0, 0, 0} r s) →
+                  ∀ {I : Type u_15} [Fintype.{u_15} I] (k : I → Nat)
+                    (W :
+                      (j : I) →
+                        Matrix.{0, 0, 0} (Fin (k j) → CDBipartite.PairIdx r s) (Fin (k j) → CDBipartite.PairIdx r s)
+                          Complex),
+                    (∀ (A : Matrix.{0, 0, 0} (CDBipartite.PairIdx r s) (CDBipartite.PairIdx r s) Complex),
+                        Membership.mem.{0, 0} (CDBipartite.sep r s) A →
+                          ∀ (j : I),
+                            LE.le.{0} 0
+                              (Complex.re
+                                (Matrix.trace.{0, 0}
+                                  (HMul.hMul.{0, 0, 0} (W j) (CDBipartite.copyPower.{0} (k j) A))))) →
+                      Not
+                        (∀ (A : Matrix.{0, 0, 0} (CDBipartite.PairIdx r s) (CDBipartite.PairIdx r s) Complex),
+                          CDBipartite.density.{0} A →
+                            Iff (Membership.mem.{0, 0} (CDBipartite.sep r s) A)
+                              (∀ (j : I),
+                                LE.le.{0} 0
+                                  (Complex.re
+                                    (Matrix.trace.{0, 0}
+                                      (HMul.hMul.{0, 0, 0} (W j) (CDBipartite.copyPower.{0} (k j) A)))))))
+              (∀ (r s : Nat),
+                LT.lt.{0} 2 (HMul.hMul.{0, 0, 0} r s) →
+                  ∀ {I : Type u_16} [Fintype.{u_16} I] (k : I → Nat)
+                    (W :
+                      (j : I) →
+                        Matrix.{0, 0, 0} (Fin (k j) → CDBipartite.PairIdx r s) (Fin (k j) → CDBipartite.PairIdx r s)
+                          Complex),
+                    (∀ (A : Matrix.{0, 0, 0} (CDBipartite.PairIdx r s) (CDBipartite.PairIdx r s) Complex),
+                        Membership.mem.{0, 0} (CDBipartite.sep r s) A →
+                          ∀ (j : I),
+                            LE.le.{0} 0
+                              (Complex.re
+                                (Matrix.trace.{0, 0}
+                                  (HMul.hMul.{0, 0, 0} (W j) (CDBipartite.copyPower.{0} (k j) A))))) →
+                      ∀ (D : (I → Bool) → Bool),
+                        Not
+                          (∀ (A : Matrix.{0, 0, 0} (CDBipartite.PairIdx r s) (CDBipartite.PairIdx r s) Complex),
+                            CDBipartite.density.{0} A →
+                              Iff (Eq.{1} (D (CDBipartite.copyPass.{u_16} k W A)) true)
+                                (Membership.mem.{0, 0} (CDBipartite.sep r s) A))))))))
+ChenDokovic.exact_original_paper_main.{u_1, u_2, u_3, u_4} :
+  And
+    (∀ (P : Type u_1) [inst : Fintype.{u_1} P] (Y : P → Type u_2) [inst_1 : (i : P) → Fintype.{u_2} (Y i)]
+      [∀ (i : P), Nonempty.{u_2 + 1} (Y i)],
+      And (Iff (CDBipartite.HasMultiTraceOneTests.{u_1, u_2} Y) (CDBipartite.PartIDimensionCriterion.{u_1, u_2} Y))
+        (And (Iff (CDBipartite.HasMultiDensityTests.{u_1, u_2} Y) (CDBipartite.PartIDimensionCriterion.{u_1, u_2} Y))
+          (Iff (CDBipartite.HasMultiHomogeneousInvariantTests.{u_1, u_2} Y)
+            (CDBipartite.PartIDimensionCriterion.{u_1, u_2} Y))))
+    (And
+      (∀ (P : Type u_3) [inst : Fintype.{u_3} P] (Y : P → Type u_4) [inst_1 : (i : P) → Fintype.{u_4} (Y i)]
+        [∀ (i : P), Nonempty.{u_4 + 1} (Y i)],
+        LE.le.{0} 3 (Fintype.card.{u_3} (CDBipartite.Active.{u_3, u_4} Y)) →
+          Not (ChenDokovic.HasFiniteMultipartiteAllCutStrictPPTTests24.{u_3, u_4} Y))
+      (And
+        (∀ (a b : Real),
+          Iff
+            (Membership.mem.{0, 0} (ChenDokovic.multiSeparableCone24.{0, 0} fun x => Bool)
+              (ChenDokovic.qPlaneState24 a b))
+            (Or
+              (And (LE.le.{0} (HMul.hMul.{0, 0, 0} 2 (HPow.hPow.{0, 0, 0} a 2)) 1)
+                (LE.le.{0} (HPow.hPow.{0, 0, 0} b 2) 1))
+              (LE.le.{0} (HPow.hPow.{0, 0, 0} b 2)
+                (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 4 (HPow.hPow.{0, 0, 0} a 2))
+                  (HSub.hSub.{0, 0, 0} 1 (HPow.hPow.{0, 0, 0} a 2))))))
+        (Not
+          (∃ N p,
+            ∀ (a b : Real),
+              Iff
+                (Membership.mem.{0, 0} (ChenDokovic.multiSeparableCone24.{0, 0} fun x => Bool)
+                  (ChenDokovic.qPlaneState24 a b))
+                (∀ (j : Fin N),
+                  LE.le.{0} 0
+                    ((MvPolynomial.eval.{0, 0} (Matrix.vecCons.{0} a (Matrix.vecCons.{0} b Matrix.vecEmpty.{0})))
+                      (p j)))))))
+ChenDokovic.exact_paper_partII_quantified_arc.{u_1} {I : Type u_1} [Fintype.{u_1} I]
+  (p : I → MvPolynomial.{0, 0} (ChenDokovic.MultipartiteEntryIndex24.{0} ChenDokovic.QPlane24) Real)
+  (hT :
+    ∀ (M : Matrix.{0, 0, 0} ChenDokovic.QPlane24 ChenDokovic.QPlane24 Complex),
+      Eq.{1} (Matrix.trace.{0, 0} M) 1 →
+        Matrix.PosDef.{0, 0} M →
+          (∀ (S : Finset.{0} (Fin 3)), Matrix.PosDef.{0, 0} (ChenDokovic.qPartialTranspose24 S M)) →
+            (∀ (σ : Equiv.Perm.{1} (Fin 3)), ChenDokovic.qFixedCutCone σ M) →
+              Membership.mem.{0, 0} (ChenDokovic.multiSeparableCone24.{0, 0} fun x => Bool) M →
+                ∀ (j : I), LE.le.{0} 0 ((MvPolynomial.eval.{0, 0} (ChenDokovic.multiEntryCoord24.{0} M)) (p j))) :
+  ∃ E,
+    And
+      (LE.le.{0} (Finset.card.{0} E)
+        (HMul.hMul.{0, 0, 0} 4 (∑ i, MvPolynomial.totalDegree.{0, 0} (ChenDokovic.restrictToActualPlane (p i)))))
+      (∀ (u : Real),
+        Membership.mem.{0, 0} (Set.Ioo.{0} ChenDokovic.qCrossCenter24 1) u →
+          u ∉ E →
+            ∃ d,
+              And (GT.gt.{0} d 0)
+                (∀ (t : Real),
+                  Membership.mem.{0, 0} (Set.Ioo.{0} 0 d) t →
+                    have M :=
+                      ChenDokovic.qPlaneState24 (ChenDokovic.cdArcA24 u)
+                        (HAdd.hAdd.{0, 0, 0} (ChenDokovic.cdArcB24 u) t);
+                    And (Eq.{1} (Matrix.trace.{0, 0} M) 1)
+                      (And (Matrix.PosDef.{0, 0} M)
+                        (And (∀ (S : Finset.{0} (Fin 3)), Matrix.PosDef.{0, 0} (ChenDokovic.qPartialTranspose24 S M))
+                          (And (∀ (σ : Equiv.Perm.{1} (Fin 3)), ChenDokovic.qFixedCutCone σ M)
+                            (And (M ∉ ChenDokovic.multiSeparableCone24.{0, 0} fun x => Bool)
+                              (∀ (j : I),
+                                LE.le.{0} 0
+                                  ((MvPolynomial.eval.{0, 0} (ChenDokovic.multiEntryCoord24.{0} M)) (p j)))))))))
+ChenDokovic.exact_paper_partIII_affine_open.{u_1, u_2, u_3} {P : Type u_1} [Fintype.{u_1} P] [DecidableEq.{u_1 + 1} P]
+  {X : P → Type u_2} [(i : P) → Fintype.{u_2} (X i)] [(i : P) → DecidableEq.{u_2 + 1} (X i)]
+  [∀ (i : P), Nonempty.{u_2 + 1} (X i)] (π : ChenDokovic.ActualHermitianTraceOne.{u_1, u_2} X)
+  (hπ : Membership.mem.{max u_1 u_2, max u_1 u_2} (ChenDokovic.normalizedProductRays24.{u_1, u_2} X) ↑π)
+  (hBad : Not (CDBipartite.PartIDimensionCriterion.{u_1, u_2} X))
+  {U : Set.{max u_2 u_1} (ChenDokovic.ActualHermitianTraceOne.{u_1, u_2} X)} (hU : IsOpen.{max u_1 u_2} U)
+  (hUπ : Membership.mem.{max u_1 u_2, max u_1 u_2} U π) {K : Type u_3} [Fintype.{u_3} K]
+  (p :
+    K → MvPolynomial.{max u_2 u_1, 0} (CDBipartite.MatrixCoord.{max u_2 u_1} (ChenDokovic.FullIdx24.{u_1, u_2} X)) Real)
+  (hT :
+    ∀ (M : ChenDokovic.ActualHermitianTraceOne.{u_1, u_2} X),
+      Membership.mem.{max u_1 u_2, max u_1 u_2}
+          (Inter.inter.{max u_1 u_2} U (interior.{max u_1 u_2} ChenDokovic.actualAffineSeparable.{u_1, u_2})) M →
+        ∀ (j : K), LE.le.{0} 0 ((MvPolynomial.eval.{0, max u_1 u_2} (CDBipartite.coords.{max u_1 u_2} ↑M)) (p j))) :
+  ∃ z e,
+    And (LT.lt.{0} 0 e)
+      (And (Subset.{max u_1 u_2} (Metric.ball.{max u_1 u_2} z e) U)
+        (∀ (M : ChenDokovic.ActualHermitianTraceOne.{u_1, u_2} X),
+          Membership.mem.{max u_1 u_2, max u_1 u_2} (Metric.ball.{max u_1 u_2} z e) M →
+            And (Matrix.PosDef.{max u_1 u_2, 0} ↑M)
+              (And (M ∉ ChenDokovic.actualAffineSeparable.{u_1, u_2})
+                (And
+                  (∀ (j : K),
+                    (∃ N, Ne.{1} ((MvPolynomial.eval.{0, max u_1 u_2} (CDBipartite.coords.{max u_1 u_2} ↑N)) (p j)) 0) →
+                      LT.lt.{0} 0 ((MvPolynomial.eval.{0, max u_1 u_2} (CDBipartite.coords.{max u_1 u_2} ↑M)) (p j)))
+                  (And
+                    (∀ (S : Finset.{u_1} P),
+                      Matrix.PosDef.{max u_1 u_2, 0} (ChenDokovic.multiPartialTranspose24.{u_1, u_2} S ↑M))
+                    (LE.le.{0} 3 (Fintype.card.{u_1} (CDBipartite.Active.{u_1, u_2} X)) →
+                      ∀ (S : Finset.{u_1} P),
+                        Membership.mem.{max u_1 u_2, max u_1 u_2}
+                          (interior.{max u_1 u_2} (ChenDokovic.actualAffineGrouped.{u_1, u_2} S)) M))))))
+ChenDokovic.exact_paper_partIII_positive_error.{u_1, u_2, u_3} {P : Type u_1} [Fintype.{u_1} P]
+  [DecidableEq.{u_1 + 1} P] {X : P → Type u_2} [(i : P) → Fintype.{u_2} (X i)] [(i : P) → DecidableEq.{u_2 + 1} (X i)]
+  [∀ (i : P), Nonempty.{u_2 + 1} (X i)] {Q₀ π : ChenDokovic.QMat24.{u_1, u_2} X}
+  (h₀ : Membership.mem.{max u_1 u_2, max u_1 u_2} (ChenDokovic.normalizedProductRays24.{u_1, u_2} X) Q₀)
+  (hπ : Membership.mem.{max u_1 u_2, max u_1 u_2} (ChenDokovic.normalizedProductRays24.{u_1, u_2} X) π)
+  (hBad : Not (CDBipartite.PartIDimensionCriterion.{u_1, u_2} X)) {U : Set.{0} (ChenDokovic.ChartVec24.{u_1, u_2} X)}
+  (hU : IsOpen.{0} U)
+  (hUπ :
+    ∀ (hH : Matrix.IsHermitian.{0, max u_1 u_2} Q₀) (ht : Eq.{1} (ChenDokovic.realTrace24.{u_1, u_2} Q₀) 1),
+      Membership.mem.{0, 0} U ((ChenDokovic.densityChartCoordinates24.{u_1, u_2} Q₀ hH ht) π))
+  {K : Type u_3} [Fintype.{u_3} K] (p : K → MvPolynomial.{0, 0} (ChenDokovic.DensityChartIdx24.{u_1, u_2} X) Real) :
+  LT.lt.{0} 0
+    (MeasureTheory.volume.{0}
+      (setOf.{0} fun x =>
+        And (Membership.mem.{0, 0} U x)
+          (And (ChenDokovic.chartCDPromise.{u_1, u_2} Q₀ x)
+            (Not
+              (Iff (Membership.mem.{0, 0} (ChenDokovic.chartSeparableOpen24.{u_1, u_2} Q₀) x)
+                (∀ (j : K), LE.le.{0} 0 ((MvPolynomial.eval.{0, 0} x) (p j))))))))
+ChenDokovic.exact_paper_partIII_three_signs.{u_1, u_2, u_3} {P : Type u_1} [Fintype.{u_1} P] [DecidableEq.{u_1 + 1} P]
+  {X : P → Type u_2} [(i : P) → Fintype.{u_2} (X i)] [(i : P) → DecidableEq.{u_2 + 1} (X i)]
+  [∀ (i : P), Nonempty.{u_2 + 1} (X i)] {Q₀ π : ChenDokovic.QMat24.{u_1, u_2} X}
+  (h₀ : Membership.mem.{max u_1 u_2, max u_1 u_2} (ChenDokovic.normalizedProductRays24.{u_1, u_2} X) Q₀)
+  (hπ : Membership.mem.{max u_1 u_2, max u_1 u_2} (ChenDokovic.normalizedProductRays24.{u_1, u_2} X) π)
+  (hBad : Not (CDBipartite.PartIDimensionCriterion.{u_1, u_2} X)) {U : Set.{0} (ChenDokovic.ChartVec24.{u_1, u_2} X)}
+  (hU : IsOpen.{0} U)
+  (hUπ :
+    ∀ (hH : Matrix.IsHermitian.{0, max u_1 u_2} Q₀) (ht : Eq.{1} (ChenDokovic.realTrace24.{u_1, u_2} Q₀) 1),
+      Membership.mem.{0, 0} U ((ChenDokovic.densityChartCoordinates24.{u_1, u_2} Q₀ hH ht) π))
+  {K : Type u_3} [Fintype.{u_3} K] (p : K → MvPolynomial.{0, 0} (ChenDokovic.DensityChartIdx24.{u_1, u_2} X) Real)
+  (hT :
+    ∀ (x : ChenDokovic.ChartVec24.{u_1, u_2} X),
+      Membership.mem.{0, 0} (Inter.inter.{0} U (interior.{0} (ChenDokovic.chartSeparableOpen24.{u_1, u_2} Q₀))) x →
+        ∀ (j : K), LE.le.{0} 0 ((MvPolynomial.eval.{0, 0} x) (p j))) :
+  ∃ y,
+    And (Membership.mem.{0, 0} (Inter.inter.{0} U (interior.{0} (ChenDokovic.chartSeparableOpen24.{u_1, u_2} Q₀))) y)
+      (∃ z e,
+        And (LT.lt.{0} 0 e)
+          (And (Subset.{0} (Metric.ball.{0} z e) U)
+            (∀ (x : ChenDokovic.ChartVec24.{u_1, u_2} X),
+              Membership.mem.{0, 0} (Metric.ball.{0} z e) x →
+                And (ChenDokovic.chartCDPromise.{u_1, u_2} Q₀ x)
+                  (And (x ∉ ChenDokovic.chartSeparableOpen24.{u_1, u_2} Q₀)
+                    (∀ (j : K),
+                      And
+                        (Iff (LT.lt.{0} ((MvPolynomial.eval.{0, 0} x) (p j)) 0)
+                          (LT.lt.{0} ((MvPolynomial.eval.{0, 0} y) (p j)) 0))
+                        (And
+                          (Iff (Eq.{1} ((MvPolynomial.eval.{0, 0} x) (p j)) 0)
+                            (Eq.{1} ((MvPolynomial.eval.{0, 0} y) (p j)) 0))
+                          (Iff (LT.lt.{0} 0 ((MvPolynomial.eval.{0, 0} x) (p j)))
+                            (LT.lt.{0} 0 ((MvPolynomial.eval.{0, 0} y) (p j))))))))))
+ChenDokovic.exact_paper_partIV_finite_copy.{u_1} (r s : Nat) (h : LT.lt.{0} 2 (HMul.hMul.{0, 0, 0} r s)) {I : Type u_1}
+  [Fintype.{u_1} I] (k : I → Nat)
+  (W : (j : I) → Matrix.{0, 0, 0} (Fin (k j) → CDBipartite.PairIdx r s) (Fin (k j) → CDBipartite.PairIdx r s) Complex)
+  (hNec :
+    ∀ (A : Matrix.{0, 0, 0} (CDBipartite.PairIdx r s) (CDBipartite.PairIdx r s) Complex),
+      Membership.mem.{0, 0} (CDBipartite.sep r s) A →
+        ∀ (j : I),
+          LE.le.{0} 0
+            (Complex.re (Matrix.trace.{0, 0} (HMul.hMul.{0, 0, 0} (W j) (CDBipartite.copyPower.{0} (k j) A))))) :
+  Not
+    (∀ (A : Matrix.{0, 0, 0} (CDBipartite.PairIdx r s) (CDBipartite.PairIdx r s) Complex),
+      CDBipartite.density.{0} A →
+        Iff (Membership.mem.{0, 0} (CDBipartite.sep r s) A)
+          (∀ (j : I),
+            LE.le.{0} 0
+              (Complex.re (Matrix.trace.{0, 0} (HMul.hMul.{0, 0, 0} (W j) (CDBipartite.copyPower.{0} (k j) A))))))
+ChenDokovic.exact_paper_partIV_boolean.{u_1} (r s : Nat) (h : LT.lt.{0} 2 (HMul.hMul.{0, 0, 0} r s)) {I : Type u_1}
+  [Fintype.{u_1} I] (k : I → Nat)
+  (W : (j : I) → Matrix.{0, 0, 0} (Fin (k j) → CDBipartite.PairIdx r s) (Fin (k j) → CDBipartite.PairIdx r s) Complex)
+  (hNec :
+    ∀ (A : Matrix.{0, 0, 0} (CDBipartite.PairIdx r s) (CDBipartite.PairIdx r s) Complex),
+      Membership.mem.{0, 0} (CDBipartite.sep r s) A →
+        ∀ (j : I),
+          LE.le.{0} 0
+            (Complex.re (Matrix.trace.{0, 0} (HMul.hMul.{0, 0, 0} (W j) (CDBipartite.copyPower.{0} (k j) A)))))
+  (D : (I → Bool) → Bool) :
+  Not
+    (∀ (A : Matrix.{0, 0, 0} (CDBipartite.PairIdx r s) (CDBipartite.PairIdx r s) Complex),
+      CDBipartite.density.{0} A →
+        Iff (Eq.{1} (D (CDBipartite.copyPass.{u_1} k W A)) true) (Membership.mem.{0, 0} (CDBipartite.sep r s) A))
+'ChenDokovic.exact_original_paper_all_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
