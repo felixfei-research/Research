@@ -76,7 +76,7 @@ For projects with several packages, the title identifies the paper. Each package
 - [Local limit of random spanning trees at critical disorder](../mathematics/probability/makowiec-critical-disorder-spanning-tree-local-limit/README.md#lean) · 6 packages
 - [Sierpiński gaskets: unscaled cell limits and exact clock constants](../mathematics/probability/chk-unscaled-gasket-cell-limit-clock/README.md#lean) · 3 packages
 - [Finite directional corrections in Kennedy’s formula](../mathematics/probability/kennedy-rotated-lattice-harmonic-measure/README.md#lean)
-- [Finite-energy flows for pushing walks on the Bethe lattice](../mathematics/probability/klinger-pushy-bethe/README.md#lean)
+- [Complete original pushy random walk on the regular Bethe tree; 131 new verified Lean modules](../mathematics/probability/klinger-pushy-bethe/README.md#lean) · 2 packages
 - [Filled-radius comparison and stack counts for planar internal DLA](../mathematics/probability/idla-planar-positive-axis/README.md#lean)
 
 </details>

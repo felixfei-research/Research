@@ -16,6 +16,9 @@ For a walker on the z ≥ 3 regular Bethe lattice with independently occupied ve
 
 ## Lean
 
-[Routing a finite-energy flow into the walkable tree](lean/README.md)
+The [complete original theorem](lean-full-paper/README.md) proves the actual escape, finite-range law and tail, threshold, critical slope and dilute law for all degrees and push orders under both conventions (131 new native proof modules /336 named audits).
+
+- [Routing a finite-energy flow into the walkable tree](lean/README.md)
+- [Complete original pushy random walk on a regular Bethe tree](lean-full-paper/README.md)
 
 <!-- /proof packages -->

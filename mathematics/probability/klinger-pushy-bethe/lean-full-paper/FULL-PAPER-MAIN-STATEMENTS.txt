@@ -1,0 +1,64 @@
+PushyBethe.original_klinger_pushy_bethe_full.{u_1} {k : ℕ} {σ : Type u_1} [MeasurableSpace σ] (z : ℕ) (hz : 3 ≤ z)
+  (R : σ → LocalRoute (z - 1) k) (hR : ∀ (x : Address) (A : Finset Address), Measurable fun s => (R s).terminal x A)
+  (μ : MeasureTheory.Measure σ) [MeasureTheory.IsProbabilityMeasure μ] :
+  let b := z - 1;
+  have D := b ^ (k + 1);
+  have C := VacancyMachine.initialCount b k;
+  have ρc := 1 - 1 / ↑D;
+  ↑C = ↑z * (↑D - 1) / (↑b - 1) ∧
+    ∀ (c : WalkConvention),
+      (∀ ρ ∈ Set.Icc 0 1,
+          have u := leastVacancyRoot D (1 - ρ);
+          IsLeast {v | v ∈ Set.Icc 0 1 ∧ v = ρ + (1 - ρ) * v ^ D} u ∧
+            originalEscape ⋯ R μ c ρ = 1 - u ^ C ∧
+              (0 < originalEscape ⋯ R μ c ρ ↔ ρ < ρc) ∧
+                originalTrap ⋯ R μ c ρ = u ^ C ∧
+                  ∑' (m : ℕ), originalRangeMass ⋯ R μ c ρ m = u ^ C ∧
+                    ∀ (m : ℕ),
+                      originalRangeMass ⋯ R μ c ρ m =
+                        ↑C / ↑(C + D * m) * ↑((C + D * m).choose m) * (1 - ρ) ^ m * ρ ^ (C + (D - 1) * m)) ∧
+        (∀ ρ ∈ Set.Ioo 0 1,
+            (Asymptotics.IsEquivalent Filter.atTop (fun m => originalRangeMass ⋯ R μ c ρ m) fun m =>
+                originalAmplitude D C ρ / (↑m * √↑m) * originalRate D ρ ^ m) ∧
+              originalRate D ρ ≤ 1 ∧
+                (originalRate D ρ = 1 ↔ ρ = ρc) ∧
+                  (∀ (m : ℕ),
+                      originalTrap ⋯ R μ c ρ > 0 ∧
+                        originalConditionalMass ⋯ R μ c ρ m =
+                          originalRangeMass ⋯ R μ c ρ m / leastVacancyRoot D (1 - ρ) ^ C) ∧
+                    Asymptotics.IsEquivalent Filter.atTop (fun m => originalConditionalMass ⋯ R μ c ρ m) fun m =>
+                      originalAmplitude D C ρ / (↑m * √↑m) * originalRate D ρ ^ m / leastVacancyRoot D (1 - ρ) ^ C) ∧
+          (∃ K,
+              0 ≤ K ∧
+                ∀ ρ ∈ Set.Icc 0 1,
+                  ρ < ρc → |originalEscape ⋯ R μ c ρ - 2 * ↑z * ↑D / (↑b - 1) * (ρc - ρ)| ≤ K * (ρc - ρ) ^ 2) ∧
+            Filter.Tendsto (fun ρ => originalTrap ⋯ R μ c ρ / ρ ^ C) (nhdsWithin 0 (Set.Ioi 0)) (nhds 1) ∧
+              (∀ᵐ (q : σ × SiteField × WalkerField (z - 1)) ∂densityWalkerLaw b μ ρc, q ∈ mixedWalkFinite ⋯ R c) ∧
+                (∀ᵐ (q : σ × SiteField × WalkerField (z - 1)) ∂densityWalkerLaw b μ 0, q ∈ mixedWalkEscape ⋯ R c) ∧
+                  ∀ᵐ (q : σ × SiteField × WalkerField b) ∂densityWalkerLaw b μ 1,
+                    ∀ (n : ℕ), actualWalker ⋯ (R q.1) c n q.2 = []
+'PushyBethe.original_klinger_pushy_bethe_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PushyBethe.original_probability_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PushyBethe.original_actual_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PushyBethe.original_actual_critical_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PushyBethe.original_actual_dilute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PushyBethe.original_conditional_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PushyBethe.original_total_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PushyBethe.original_critical_trapping' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PushyBethe.original_endpoint_zero_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PushyBethe.original_endpoint_stays_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PushyBethe.physical_actualWalker_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PushyBethe.ActualWalkerState.feasible_iff_static' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PushyBethe.allVacant_site_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PushyBethe.allVacant_uniform_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PushyBethe.mixedWalk_probabilities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PushyBethe.actual_finite_range_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PushyBethe.actual_escape_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PushyBethe.conductanceGood_actual_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PushyBethe.noReturnForever_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PushyBethe.walkEventuallyAvoidsEach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PushyBethe.finiteTree_range_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PushyBethe.virtual_supercritical_flow_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PushyBethe.actual_finite_tree_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PushyBethe.physical_search_stop_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PushyBethe.original_C_geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
