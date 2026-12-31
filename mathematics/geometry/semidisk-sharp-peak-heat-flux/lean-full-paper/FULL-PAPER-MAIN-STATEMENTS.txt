@@ -1,0 +1,45 @@
+SemidiskPhysical.original_semidisk_peak_heat_flux {Ω : Set Point} (ho : IsOpen Ω) (hb : Bornology.IsBounded Ω)
+  (hN : Ω.Nonempty) (hconv : Convex ℝ Ω) (u : ↥(H10 Ω)) (hu : WeakGround u) :
+  have σ := euclideanBoundaryMeasure Ω;
+  have g := actualNormalFlux ho hb hN hconv u hu;
+  IsInwardSobolevTrace u g ∧
+    (∀ᵐ (p : Point) ∂σ, 0 ≤ g p) ∧
+      (MeasureTheory.eLpNorm g ⊤ σ).toReal / firstLambda Ω ≤ sharpSemidiskConstant ∧
+        ((MeasureTheory.eLpNorm g ⊤ σ).toReal / firstLambda Ω = sharpSemidiskConstant ↔ IsSemidisk Ω)
+SemidiskPhysical.original_semidisk_ground_exists_unique {Ω : Set Point} (ho : IsOpen Ω) (hb : Bornology.IsBounded Ω)
+  (hN : Ω.Nonempty) (hconv : Convex ℝ Ω) : ∃! u, WeakGround u
+SemidiskPhysical.actual_semidisk_midpoint {Ω : Set Point} (ho : IsOpen Ω) (hb : Bornology.IsBounded Ω) (hN : Ω.Nonempty)
+  (hconv : Convex ℝ Ω) (u : ↥(H10 Ω)) (hu : WeakGround u) {R : ℝ} (hR : 0 < R) (o n : Point)
+  (hn : n ∈ SemidiskModel.UnitNormals) (hΩ : Ω = SemidiskModel.spatialToLocal o n ⁻¹' SemidiskModel.domain R) :
+  have k := √(firstLambda Ω);
+  Filter.Tendsto (fun t => interiorRep u (o + t • n) / t) (nhdsWithin 0 (Set.Ioi 0))
+    (nhds (k / (2 * SemidiskModel.normFactor k firstJ1Root)))
+'SemidiskPhysical.original_semidisk_peak_heat_flux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SemidiskPhysical.original_semidisk_ground_exists_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SemidiskPhysical.actual_semidisk_midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SemidiskPhysical.firstJ1Root_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SemidiskPhysical.sharpSemidiskConstant_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SemidiskPhysical.actual_sobolev_normal_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SemidiskPhysical.actual_sobolev_trace_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SemidiskPhysical.actualNormalFlux_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SemidiskPhysical.actual_flux_density_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SemidiskPhysical.actual_physical_diameter_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SemidiskPhysical.actual_tangent_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SemidiskPhysical.actual_flat_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SemidiskPhysical.actual_physical_angular_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SemidiskPhysical.actual_physical_chart_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SemidiskPhysical.actual_sharp_semidisk_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SemidiskPhysical.actual_rigid_firstLambda_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SemidiskPhysical.actual_rigid_firstLambda_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SemidiskPhysical.actual_graph_abs_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SemidiskPhysical.weakGround_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SemidiskPhysical.actual_rigid_ground' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SemidiskPhysical.actual_rigid_ground_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SemidiskPhysical.flatSegment_measure_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SemidiskPhysical.model_flat_ratio_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SemidiskPhysical.actual_flat_flux_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SemidiskPhysical.actual_rigid_sharp_attainment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SemidiskPhysical.actual_flux_norm_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SemidiskPhysical.positive_cap_essentialSup_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SemidiskPhysical.interiorRep_positive_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SemidiskPhysical.interiorRep_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]

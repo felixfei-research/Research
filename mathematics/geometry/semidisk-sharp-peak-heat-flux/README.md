@@ -16,8 +16,16 @@ The related [free-plate isoperimetric theorem](../../analysis/chasman-free-plate
 
 ## Lean
 
+The [complete original theorem](lean-full-paper/README.md) proves the actual physical sharp boundary flux, every convex equality case, and the true midpoint peak (119 new native proof modules /317 named audits).
+
+<details>
+<summary>4 proof packages</summary>
+
 - [Classical radial comparison for the semidisk heat-flux bound](lean/README.md)
 - [The semidisk's first mode attains the midpoint peak heat flux](lean-first-mode/README.md)
+- [Complete original sharp semidisk peak heat flux](lean-full-paper/README.md)
 - [The sharp semidisk comparison and equality rigidity](lean-sharp-convex-comparison/README.md)
+
+</details>
 
 <!-- /proof packages -->

@@ -129,7 +129,7 @@ For projects with several packages, the title identifies the paper. Each package
 
 - [Robin fundamental gap: planar lower bound and higher-dimensional collapse](../mathematics/geometry/robin-fundamental-gap-dimension-dichotomy/README.md#lean) · 6 packages
 - [Complete original sharp high-index Steklov isodiametric asymptotics; 125 new verified Lean modules](../mathematics/geometry/sharp-high-index-steklov-isodiametric-asymptotics/README.md#lean) · 2 packages
-- [Proof of the Wang–Hoskins–Rachh–Barnett semidisk conjecture](../mathematics/geometry/semidisk-sharp-peak-heat-flux/README.md#lean) · 3 packages
+- [Complete original sharp semidisk peak heat flux; 119 new verified Lean modules](../mathematics/geometry/semidisk-sharp-peak-heat-flux/README.md#lean) · 4 packages
 - [Equality in the Ekeland–Hofer–Zehnder capacity product inequality for symplectic polar pairs](../mathematics/geometry/symplectic-polar-ehz-capacity-equality/README.md#lean) · 2 packages
 - [Horizontal comparison and fiber bounds for the capillary Santaló inequality](../mathematics/geometry/capillary-santalo-all-acute/README.md#lean)
 - [Complete original Virasoro–Bott fractional distance two thresholds; 39 new verified Lean modules](../mathematics/geometry/virasoro-bott-fractional-distance-two-thresholds/README.md#lean) · 7 packages
