@@ -1,0 +1,92 @@
+EndoConnected.original_jordan_drum_full {D : ℝ} (hd : 1 < D) (hD : D < 2) :
+  ∃ q,
+    (D - 1) / (2 - D) < ↑q ∧
+      have Ω := endoActualDomain D q;
+      have area := (MeasureTheory.volume Ω).toReal;
+      have C := tubeLimitConstant D;
+      IsOpen Ω ∧
+        IsConnected Ω ∧
+          IsCompact (closure Ω) ∧
+            JordanImage (frontier Ω) ∧
+              dimH (⇑(WithLp.prodContinuousLinearEquiv 2 ℝ ℝ ℝ).symm '' frontier Ω) = 1 ∧
+                0 < C ∧
+                  Filter.Tendsto (fun ε => ε ^ (D - 2) * (MeasureTheory.volume (innerTube Ω ε)).toReal)
+                      (nhdsWithin 0 (Set.Ioi 0)) (nhds C) ∧
+                    Filter.Tendsto (fun ε => ε ^ (D - 2) * (MeasureTheory.volume (fullBoundaryTube Ω ε)).toReal)
+                        (nhdsWithin 0 (Set.Ioi 0)) (nhds C) ∧
+                      (tubeExponent fun ε => (MeasureTheory.volume (innerTube Ω ε)).toReal) = D ∧
+                        (tubeExponent fun ε => (MeasureTheory.volume (fullBoundaryTube Ω ε)).toReal) = D ∧
+                          ∃ LA,
+                            ∃ LB < LA,
+                              ∃ EA EB,
+                                Filter.Tendsto EA Filter.atTop Filter.atTop ∧
+                                  Filter.Tendsto EB Filter.atTop Filter.atTop ∧
+                                    Filter.Tendsto (connectedRemainder D (endoActualSpectralCount D q) area ∘ EA)
+                                        Filter.atTop (nhds LA) ∧
+                                      Filter.Tendsto (connectedRemainder D (endoActualSpectralCount D q) area ∘ EB)
+                                        Filter.atTop (nhds LB)
+'EndoConnected.original_jordan_drum_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+EndoConnected.endo_original_printed_jordan_drum {D : ℝ} (hd : 1 < D) (hD : D < 2) (q : ℕ)
+  (hq : (D - 1) / (2 - D) < ↑q) :
+  have Ω := endoActualDomain D q;
+  have area := (MeasureTheory.volume Ω).toReal;
+  have C := tubeLimitConstant D;
+  IsOpen Ω ∧
+    IsConnected Ω ∧
+      IsCompact (closure Ω) ∧
+        JordanImage (frontier Ω) ∧
+          dimH (⇑(WithLp.prodContinuousLinearEquiv 2 ℝ ℝ ℝ).symm '' frontier Ω) = 1 ∧
+            0 < C ∧
+              Filter.Tendsto (fun ε => ε ^ (D - 2) * (MeasureTheory.volume (innerTube Ω ε)).toReal)
+                  (nhdsWithin 0 (Set.Ioi 0)) (nhds C) ∧
+                Filter.Tendsto (fun ε => ε ^ (D - 2) * (MeasureTheory.volume (fullBoundaryTube Ω ε)).toReal)
+                    (nhdsWithin 0 (Set.Ioi 0)) (nhds C) ∧
+                  (tubeExponent fun ε => (MeasureTheory.volume (innerTube Ω ε)).toReal) = D ∧
+                    (tubeExponent fun ε => (MeasureTheory.volume (fullBoundaryTube Ω ε)).toReal) = D ∧
+                      have LA := ∫ (t : ℝ) in Set.Ioi 0, EndoSpray.pair true (t ^ (-2 / D));
+                      have LB := ∫ (t : ℝ) in Set.Ioi 0, EndoSpray.pair false (t ^ (-2 / D));
+                      have energyA := fun n => spectralEnergy D (EndoSpray.paperMid (2 * q) (EndoSpray.evenIndex n));
+                      have energyB := fun n => spectralEnergy D (EndoSpray.paperMid (2 * q) (EndoSpray.oddIndex n));
+                      LB < LA ∧
+                        Filter.Tendsto energyA Filter.atTop Filter.atTop ∧
+                          Filter.Tendsto energyB Filter.atTop Filter.atTop ∧
+                            Filter.Tendsto (connectedRemainder D (endoActualSpectralCount D q) area ∘ energyA)
+                                Filter.atTop (nhds LA) ∧
+                              Filter.Tendsto (connectedRemainder D (endoActualSpectralCount D q) area ∘ energyB)
+                                Filter.atTop (nhds LB)
+'EndoConnected.endo_original_printed_jordan_drum' depends on axioms: [propext, Classical.choice, Quot.sound]
+EndoConnected.endo_actual_laplace_form (D : ℝ) (q : ℕ) (x y : ↥(EndoActualMass D q)) :
+  endoActualLaplaceGraph D q x y ↔
+    ∃ u,
+      (endoActualJ D q) u = x ∧
+        ∀ (v : ↥(EndoActualForm D q)),
+          inner ℝ ((endoActualGrad D q) v) ((endoActualGrad D q) u) = inner ℝ ((endoActualJ D q) v) y
+'EndoConnected.endo_actual_laplace_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+EndoConnected.endo_actual_laplace_selfadjoint (D : ℝ) (q : ℕ) (x y : ↥(EndoActualMass D q)) :
+  endoActualLaplaceGraph D q x y ↔
+    ∀ (w v : ↥(EndoActualMass D q)), endoActualLaplaceGraph D q w v → inner ℝ w y = inner ℝ v x
+'EndoConnected.endo_actual_laplace_selfadjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndoConnected.endo_actual_laplace_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndoConnected.endo_actual_laplace_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndoConnected.endo_actual_laplace_domain_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndoConnected.endo_actual_resolvent_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndoConnected.endo_actual_J_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndoConnected.endo_actual_J_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndoConnected.endo_actual_J_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+EndoConnected.endo_actual_eigen_basis {D : ℝ} (hd : 1 < D) (hD : D < 2) (q : ℕ) (hq : (D - 1) / (2 - D) < ↑q) {E : ℝ}
+  (hE : 0 ≤ E) :
+  ∃ u vals,
+    LinearIndependent ℝ u ∧
+      (∀ (i : Fin (endoActualCount hd hD q E)), vals i ≤ E ∧ EndoActualEigenvector D q (vals i) (u i)) ∧
+        Submodule.span ℝ (Set.range u) = endoActualLowEigenspace D q E
+'EndoConnected.endo_actual_eigen_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndoConnected.endo_actual_low_eigenspace_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndoConnected.endo_actual_eigen_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndoConnected.endo_actual_spectral_count_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndoConnected.endo_actual_count_brackets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndoConnected.endo_global_lower_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndoConnected.endo_actual_count_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndoConnected.endo_actual_spectral_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndoConnected.endo_rect_rellichTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndoJordan.printed_jordan_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndoConnected.actual_connected_area' depends on axioms: [propext, Classical.choice, Quot.sound]

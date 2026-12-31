@@ -14,11 +14,14 @@ For every $1\lt D\lt2$, we construct a bounded planar Jordan domain whose normal
 
 ## Lean
 
+The [complete original theorem](lean-full-paper/README.md) establishes actual physical Dirichlet eigenvalue counts including multiplicity, and all original Euclidean tube and spectral oscillation conclusions (107 new native proof modules /268 named audits).
+
 <details>
-<summary>4 proof packages</summary>
+<summary>5 proof packages</summary>
 
 - [Matched rectangular generators: a Lean certificate](lean/README.md)
 - [Connected Dirichlet spectral transfer for the Endo drum](lean-actual-connected-spectral-transfer/README.md)
+- [Complete original Minkowski-measurable Jordan drum with no second Weyl coefficient](lean-full-paper/README.md)
 - [The printed room-and-passage Jordan geometry](lean-jordan-geometry/README.md)
 - [Spectral oscillation of the printed matched-rectangle room spray](lean-printed-room-spray/README.md)
 
