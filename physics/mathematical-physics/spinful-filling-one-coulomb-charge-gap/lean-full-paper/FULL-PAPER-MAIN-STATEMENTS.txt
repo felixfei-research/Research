@@ -1,0 +1,130 @@
+LLLCharge.original_spinful_filling_one_complete_physical_theorem :
+  (∀ (m : ℕ),
+      have a := physicalTorusMesh m;
+      have L := physicalTorusSide m;
+      DenseRange ⇑(landauInclusion L) ∧
+        DenseRange ⇑(landauResolvent L) ∧
+          Function.Injective ⇑(landauResolvent L) ∧
+            (∀ (x y : ↥(LandauL2 L)),
+                landauOperatorGraph L x y ↔
+                  ∀ (w v : ↥(LandauL2 L)), landauOperatorGraph L w v → inner ℂ w y = inner ℂ v x) ∧
+              (∀ (x y : ↥(LandauL2 L)), landauOperatorGraph L x y ↔ landauOperatorFormRelation L x y) ∧
+                (∀ (x y : ↥(LandauL2 L)), landauOperatorGraph L x y → ‖x‖ ^ 2 ≤ (inner ℂ x y).re) ∧
+                  (∀ (x : ↥(LandauL2 L)),
+                      landauOperatorGraph L x x ↔ x ∈ Submodule.span ℂ (Set.range (landauThetaLp a L))) ∧
+                    Orthonormal ℂ (landauThetaLp a L) ∧
+                      (∃ x, ‖x‖ = 1 ∧ landauOperatorGraph L x x) ∧
+                        ∀ (v : Fin 2 → ↥(LandauL2 L)),
+                          landauSpinEigenOne L v ↔
+                            ∃ c,
+                              ∀ (s : Fin 2),
+                                v s = ∑ i, c (i, s) • landauSpinOrbitalLp m a L i ∧
+                                  (fun p => landauSpinWave m a L c (p, s)) =ᵐ[landauSquareMeasure L] ↑↑(v s)) ∧
+    (∀ (m : ℕ) (z : LandauAmbient (physicalTorusSide m)),
+        z ∈ (landauSmoothCore (physicalTorusSide m)).topologicalClosure ∧ landauGraphEnergy z = ‖z.1‖ ^ 2 ↔
+          z ∈ landauGroundSubmodule (physicalTorusSide m)) ∧
+      (∀ (m N : ℕ) (f : (Fin N → physicalSpinPoint) → ℂ),
+          f ∈ landauTensorWaveSpan m N (physicalTorusMesh m) (physicalTorusSide m) ∧ physicalAlternating f ↔
+            inPhysicalProjectedSector m N (physicalTorusMesh m) (physicalTorusSide m) f) ∧
+        ∃ κ c,
+          0 < κ ∧
+            0 < c ∧
+              ∀ᶠ (m : ℕ) in Filter.atTop,
+                have a := physicalTorusMesh m;
+                have L := physicalTorusSide m;
+                c ≤
+                    actualLandauGroundEnergy m (m + 2) a L + actualLandauGroundEnergy m m a L -
+                      2 * actualLandauGroundEnergy m (m + 1) a L ∧
+                  ∀ N ≤ (m + 1) * 2,
+                    1 ≤ |↑N - (↑m + 1)| →
+                      |↑N - (↑m + 1)| ≤ κ * (↑m + 1) → c * |↑N - (↑m + 1)| ≤ actualLandauShiftedGround m N a L
+'LLLCharge.original_spinful_filling_one_complete_physical_theorem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+LLLCharge.actual_landau_square_whole_level (m : ℕ) :
+  have a := physicalTorusMesh m;
+  have L := physicalTorusSide m;
+  DenseRange ⇑(landauInclusion L) ∧
+    DenseRange ⇑(landauResolvent L) ∧
+      Function.Injective ⇑(landauResolvent L) ∧
+        (∀ (x y : ↥(LandauL2 L)),
+            landauOperatorGraph L x y ↔
+              ∀ (w v : ↥(LandauL2 L)), landauOperatorGraph L w v → inner ℂ w y = inner ℂ v x) ∧
+          (∀ (x y : ↥(LandauL2 L)), landauOperatorGraph L x y ↔ landauOperatorFormRelation L x y) ∧
+            (∀ (x y : ↥(LandauL2 L)), landauOperatorGraph L x y → ‖x‖ ^ 2 ≤ (inner ℂ x y).re) ∧
+              (∀ (x : ↥(LandauL2 L)),
+                  landauOperatorGraph L x x ↔ x ∈ Submodule.span ℂ (Set.range (landauThetaLp a L))) ∧
+                Orthonormal ℂ (landauThetaLp a L) ∧
+                  (∃ x, ‖x‖ = 1 ∧ landauOperatorGraph L x x) ∧
+                    ∀ (v : Fin 2 → ↥(LandauL2 L)),
+                      landauSpinEigenOne L v ↔
+                        ∃ c,
+                          ∀ (s : Fin 2),
+                            v s = ∑ i, c (i, s) • landauSpinOrbitalLp m a L i ∧
+                              (fun p => landauSpinWave m a L c (p, s)) =ᵐ[landauSquareMeasure L] ↑↑(v s)
+'LLLCharge.actual_landau_square_whole_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+LLLCharge.landau_smooth_closure_ground_exact {M : ℕ} [NeZero M] {a L : ℝ} (hL : 1 ≤ L) (ha : 0 < a)
+  (hd : a * L = 2 * Real.pi) (hgrid : ↑M * a = L) (harea : ↑M * a ^ 2 = 2 * Real.pi) (z : LandauAmbient L) :
+  z ∈ (landauSmoothCore L).topologicalClosure ∧ landauGraphEnergy z = ‖z.1‖ ^ 2 ↔ z ∈ landauGroundSubmodule L
+'LLLCharge.landau_smooth_closure_ground_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+LLLCharge.landau_closed_graph_injective {L : ℝ} (hL : 0 < L) : Function.Injective fun z => (↑z).1
+'LLLCharge.landau_closed_graph_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+LLLCharge.landau_operator_selfadjoint_graph (L : ℝ) (x y : ↥(LandauL2 L)) :
+  landauOperatorGraph L x y ↔ ∀ (w v : ↥(LandauL2 L)), landauOperatorGraph L w v → inner ℂ w y = inner ℂ v x
+'LLLCharge.landau_operator_selfadjoint_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+LLLCharge.landau_operator_matches_form (L : ℝ) (x y : ↥(LandauL2 L)) :
+  landauOperatorGraph L x y ↔ landauOperatorFormRelation L x y
+'LLLCharge.landau_operator_matches_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+LLLCharge.landau_eigen_one_iff_theta_span {M : ℕ} [NeZero M] {a L : ℝ} (hL : 1 ≤ L) (ha : 0 < a)
+  (hd : a * L = 2 * Real.pi) (hgrid : ↑M * a = L) (harea : ↑M * a ^ 2 = 2 * Real.pi) (x : ↥(LandauL2 L)) :
+  landauOperatorGraph L x x ↔ x ∈ Submodule.span ℂ (Set.range (landauThetaLp a L))
+'LLLCharge.landau_eigen_one_iff_theta_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+LLLCharge.landau_spin_all_actual_waves (m : ℕ) {a L : ℝ} (hL : 1 ≤ L) (ha : 0 < a) (hd : a * L = 2 * Real.pi)
+  (hgrid : ↑(m + 1) * a = L) (harea : ↑(m + 1) * a ^ 2 = 2 * Real.pi) (v : Fin 2 → ↥(LandauL2 L)) :
+  landauSpinEigenOne L v ↔
+    ∃ c,
+      ∀ (s : Fin 2),
+        v s = ∑ i, c (i, s) • landauSpinOrbitalLp m a L i ∧
+          (fun p => landauSpinWave m a L c (p, s)) =ᵐ[landauSquareMeasure L] ↑↑(v s)
+'LLLCharge.landau_spin_all_actual_waves' depends on axioms: [propext, Classical.choice, Quot.sound]
+LLLCharge.landau_tensor_span_eq (m N : ℕ) (a L : ℝ) :
+  landauTensorWaveSpan m N a L = Submodule.span ℂ (Set.range (tensorWave (thetaSpinBasis m a L)))
+'LLLCharge.landau_tensor_span_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+LLLCharge.landau_full_fermionic_sector (m N : ℕ) (a L : ℝ) (f : (Fin N → physicalSpinPoint) → ℂ) :
+  f ∈ landauTensorWaveSpan m N a L ∧ physicalAlternating f ↔ inPhysicalProjectedSector m N a L f
+'LLLCharge.landau_full_fermionic_sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+LLLCharge.actual_landau_energy_values_eq (m N : ℕ) (a L : ℝ) :
+  actualLandauEnergyValues m N a L = physicalEnergyValues m N a L
+'LLLCharge.actual_landau_energy_values_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+LLLCharge.original_spinful_filling_one_coulomb_LLL_charge_gap :
+  ∃ κ c,
+    0 < κ ∧
+      0 < c ∧
+        ∀ᶠ (m : ℕ) in Filter.atTop,
+          have a := physicalTorusMesh m;
+          have L := physicalTorusSide m;
+          c ≤
+              actualLandauGroundEnergy m (m + 2) a L + actualLandauGroundEnergy m m a L -
+                2 * actualLandauGroundEnergy m (m + 1) a L ∧
+            ∀ N ≤ (m + 1) * 2,
+              1 ≤ |↑N - (↑m + 1)| →
+                |↑N - (↑m + 1)| ≤ κ * (↑m + 1) → c * |↑N - (↑m + 1)| ≤ actualLandauShiftedGround m N a L
+'LLLCharge.original_spinful_filling_one_coulomb_LLL_charge_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+LLLCharge.literal_square_torus_filling_one_all_spin_activation :
+  ∃ κ c,
+    0 < κ ∧
+      0 < c ∧
+        ∀ᶠ (m : ℕ) in Filter.atTop,
+          have a := physicalTorusMesh m;
+          have L := physicalTorusSide m;
+          c ≤
+              entirePhysicalGroundEnergy m (m + 2) a L + entirePhysicalGroundEnergy m m a L -
+                2 * entirePhysicalGroundEnergy m (m + 1) a L ∧
+            ∀ N ≤ (m + 1) * 2,
+              1 ≤ |↑N - (↑m + 1)| →
+                |↑N - (↑m + 1)| ≤ κ * (↑m + 1) → c * |↑N - (↑m + 1)| ≤ physicalShiftedGroundForm m N a L
+'LLLCharge.literal_square_torus_filling_one_all_spin_activation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

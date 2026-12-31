@@ -209,7 +209,7 @@ For projects with several packages, the title identifies the paper. Each package
 <details>
 <summary><a name="physics--mathematical-physics--spinful-filling-one-coulomb-charge-gap"></a><a name="physics--mathematical-physics--laughlin-gap-slow-positive-magnetic-fields"></a><a name="physics--mathematical-physics--bose-gas-zero-restricted-spectral-critical-velocity"></a><a name="physics--mathematical-physics--signed-tfim-spectral-width-quantum-gap"></a><a name="physics--mathematical-physics--ssh-spinless-quantum-bond-peierls"></a><a name="physics--mathematical-physics--bose-hubbard-extreme-spatial-winding"></a><a name="physics--mathematical-physics--critical-wannier-localization"></a><a name="physics--mathematical-physics--periodic-lennard-jones-stacking"></a>Quantum matter (8)</summary>
 
-- [All-spin charge activation in the square-torus lowest Landau level](../physics/mathematical-physics/spinful-filling-one-coulomb-charge-gap/README.md#lean) · 5 packages
+- [Complete physical square-torus LLL charge activation and linear doping; 36 new verified Lean modules](../physics/mathematical-physics/spinful-filling-one-coulomb-charge-gap/README.md#lean) · 6 packages
 - [Coefficient and wedge-transport estimates for the Laughlin contact parent](../physics/mathematical-physics/laughlin-gap-slow-positive-magnetic-fields/README.md#lean)
 - [A bounded occupied momentum sector in the Bose gas](../physics/mathematical-physics/bose-gas-zero-restricted-spectral-critical-velocity/README.md#lean)
 - [Full signed transverse-field Ising sharp gap, asymptotic saturation and critical-width limit](../physics/mathematical-physics/signed-tfim-spectral-width-quantum-gap/README.md#lean) · 2 packages

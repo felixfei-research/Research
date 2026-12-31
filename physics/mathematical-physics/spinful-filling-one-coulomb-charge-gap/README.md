@@ -26,14 +26,15 @@ A weighted sum of integer occupation deviations detects a change in particle num
 
 ## Lean
 
-The [square-torus theorem](lean-entire-physical-square-LLL/README.md) uses the complete Landau basis of Périce as classical spectral input. The formal proof includes the interaction compression and the charge activation bound.
+The [complete original physical theorem](lean-full-paper/README.md) proves the actual full magnetic eigenbasis, unrestricted spin/tensor sector, original charge activation and linear doping bounds, without an external spectral-basis assumption (36 new verified native Lean modules /92 audit events). The earlier [square-torus theorem](lean-entire-physical-square-LLL/README.md) used the complete Landau basis of Périce as classical spectral input.
 
 <details>
-<summary>5 proof packages</summary>
+<summary>6 proof packages</summary>
 
 - [Finite integer-occupation detector](lean/README.md)
 - [The full square-torus physical LLL sector](lean-entire-physical-square-LLL/README.md)
 - [Spinful filling-one LLL: finite projected Fourier model](lean-finite-fourier-charge-gap/README.md)
+- [Complete physical spinful filling-one Coulomb lowest-Landau-level charge-gap theorem](lean-full-paper/README.md)
 - [Torus heat detector: Weyl expansion and Coulomb comparison](lean-torus-heat-coulomb/README.md)
 - [Explicit torus theta compression and distinct-particle Fourier form](lean-torus-theta-compression/README.md)
 
