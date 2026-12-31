@@ -1,0 +1,214 @@
+@actual_rayleigh_eq_hessian_largest_eigenvalue : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] [inst_2 : FiniteDimensional ℝ E] [Nontrivial E] (φ : E → ℝ) (x : E),
+  largestHessianRayleighValue φ x = TruncatedCircumradius.largestHessian φ x
+@actual_symmetric_hessian_largest_eigenpair : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] [inst_2 : FiniteDimensional ℝ E] [Nontrivial E] (φ : E → ℝ) (x : E),
+  ContDiffAt ℝ 2 φ x →
+    (∃ e, ‖e‖ = 1 ∧ (TruncatedCircumradius.hessianOperator φ x) e = largestHessianRayleighValue φ x • e) ∧
+      ∀ (v : E) (ℓ : ℝ),
+        v ≠ 0 → (TruncatedCircumradius.hessianOperator φ x) v = ℓ • v → ℓ ≤ largestHessianRayleighValue φ x
+@actual_spectral_viscosity_supersolution_iff : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] [inst_2 : FiniteDimensional ℝ E] [Nontrivial E] (D : Set E) (μ : ℝ) (u : E → ℝ),
+  LargestHessianViscositySuper D μ u ↔ TruncatedCircumradius.SpectralSupersolution D μ u
+@actual_spectral_viscosity_solution_iff : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] [inst_2 : FiniteDimensional ℝ E] [Nontrivial E] (D : Set E) (μ : ℝ) (u : E → ℝ),
+  LargestHessianViscositySolution D μ u ↔
+    TruncatedCircumradius.SpectralSupersolution D μ u ∧
+      ∀ x ∈ D,
+        ∀ (φ : E → ℝ), ContDiffAt ℝ 2 φ x → LowerTestAtH φ u x → 0 ≤ TruncatedCircumradius.largestHessian φ x + μ * u x
+@original_spectral_principal_eq_actual : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] [Nontrivial E] (D : Set E),
+  TruncatedCircumradius.spectralPrincipal D = sSup (admissibleLargestHessianParameters D)
+@actual_circumcenter_unique : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [Nontrivial E] (K : Set E),
+  IsCompact K →
+    K.Nonempty →
+      ∀ (b c : E),
+        (∀ (d : E), enclosingRadiusAt K b ≤ enclosingRadiusAt K d) →
+          (∀ (d : E), enclosingRadiusAt K c ≤ enclosingRadiusAt K d) → b = c
+@original_circumradius_formula : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [Nontrivial E] (Ω : Set E),
+  IsOpen Ω →
+    Convex ℝ Ω →
+      Bornology.IsBounded Ω →
+        Ω.Nonempty →
+          sSup (admissibleLargestHessianParameters Ω) = Real.pi ^ 2 / (4 * minimumEnclosingRadius (closure Ω) ^ 2)
+@original_fixed_diameter_minimum : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] [Nontrivial E] (D : ℝ),
+  0 < D → IsLeast (originalFixedDiameterEigenvalues E D) (diameterOptimalEigenvalue (Module.finrank ℝ E) D)
+@original_diameter_minimizers_exact_regular_simplex : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [Nontrivial E] (Ω : Set E),
+  IsOpen Ω →
+    Convex ℝ Ω →
+      Bornology.IsBounded Ω →
+        Ω.Nonempty →
+          ∀ (D : ℝ),
+            0 < D →
+              Metric.diam Ω = D →
+                (sSup (admissibleLargestHessianParameters Ω) = diameterOptimalEigenvalue (Module.finrank ℝ E) D ↔
+                  ∃ v,
+                    AffineIndependent ℝ v ∧ (∀ (i : Fin (Module.finrank ℝ E + 1)), v i ∈ closure Ω) ∧ simplexSide v D)
+open_reuleaux_attains_sharp_planar_diameter : ∀ (D : ℝ),
+  0 < D →
+    have Ω := interior (reuleauxBody D);
+    IsOpen Ω ∧
+      Convex ℝ Ω ∧
+        Bornology.IsBounded Ω ∧
+          Ω.Nonempty ∧
+            Metric.diam Ω = D ∧
+              (∀ (θ : ℝ), planarWidth (closure Ω) θ = D) ∧
+                sSup (admissibleLargestHessianParameters Ω) = diameterOptimalEigenvalue 2 D
+constant_width_diameter_minimizer_is_congruent_to_reuleaux : ∀ (Ω : Set ℂ),
+  IsOpen Ω →
+    Convex ℝ Ω →
+      Bornology.IsBounded Ω →
+        Ω.Nonempty →
+          ∀ (D : ℝ),
+            0 < D →
+              Metric.diam Ω = D →
+                (∀ (θ : ℝ), planarWidth (closure Ω) θ = D) →
+                  sSup (admissibleLargestHessianParameters Ω) = diameterOptimalEigenvalue 2 D →
+                    ∃ f,
+                      Isometry f ∧
+                        Function.Surjective f ∧ closure Ω = f '' reuleauxBody D ∧ Ω = interior (f '' reuleauxBody D)
+largest_hessian_exact_perimeter_sInf : ∀ (P : ℝ), 0 < P → sInf (fixedPerimeterEigenvalues P) = 4 * Real.pi ^ 2 / P ^ 2
+largest_hessian_perimeter_infimum_nonattainment : ∀ (P : ℝ),
+  0 < P →
+    IsGLB (fixedPerimeterEigenvalues P) (4 * Real.pi ^ 2 / P ^ 2) ∧
+      4 * Real.pi ^ 2 / P ^ 2 ∉ fixedPerimeterEigenvalues P
+actual_rigid_rectangle_eigenvalue : ∀ (Ω : Set ℂ),
+  IsOpen Ω →
+    Convex ℝ Ω →
+      Bornology.IsBounded Ω →
+        Ω.Nonempty →
+          ∀ (x y : ℝ),
+            0 < x →
+              0 < y →
+                ∀ (a q : ℂ) (flip : Bool),
+                  ‖q‖ = 1 →
+                    closure Ω = planeRigidMap a q flip '' closedAxisRectangle x y →
+                      cauchyConvexPerimeter (closure Ω) = 4 * (x + y) ∧
+                        sSup (admissibleLargestHessianParameters Ω) = (Real.pi / (2 * √(x ^ 2 + y ^ 2))) ^ 2
+any_rigid_rectangles_fixed_perimeter_shrink : ∀ (P : ℝ),
+  0 < P →
+    ∀ (Ω : ℕ → Set ℂ),
+      (∀ (n : ℕ), IsOpen (Ω n)) →
+        (∀ (n : ℕ), Convex ℝ (Ω n)) →
+          (∀ (n : ℕ), Bornology.IsBounded (Ω n)) →
+            (∀ (n : ℕ), (Ω n).Nonempty) →
+              ∀ (x y : ℕ → ℝ),
+                (∀ (n : ℕ), 0 < x n) →
+                  (∀ (n : ℕ), 0 < y n) →
+                    ∀ (a q : ℕ → ℂ) (flip : ℕ → Bool),
+                      (∀ (n : ℕ), ‖q n‖ = 1) →
+                        (∀ (n : ℕ),
+                            closure (Ω n) = planeRigidMap (a n) (q n) (flip n) '' closedAxisRectangle (x n) (y n)) →
+                          (∀ (n : ℕ), cauchyConvexPerimeter (closure (Ω n)) = P) →
+                            Filter.Tendsto y Filter.atTop (nhds 0) →
+                              Filter.Tendsto (fun n => sSup (admissibleLargestHessianParameters (Ω n))) Filter.atTop
+                                (nhds (4 * Real.pi ^ 2 / P ^ 2))
+hausdorff_limit_of_translated_fixed_perimeter_minimizers_is_segment : ∀ (P : ℝ),
+  0 < P →
+    ∀ (Ω : ℕ → Set ℂ) (T : ℕ → ℂ),
+      (∀ (n : ℕ), IsOpen (Ω n)) →
+        (∀ (n : ℕ), Convex ℝ (Ω n)) →
+          (∀ (n : ℕ), Bornology.IsBounded (Ω n)) →
+            (∀ (n : ℕ), (Ω n).Nonempty) →
+              (∀ (n : ℕ), cauchyConvexPerimeter (closure (Ω n)) = P) →
+                Filter.Tendsto (fun n => sSup (admissibleLargestHessianParameters (Ω n))) Filter.atTop
+                    (nhds (4 * Real.pi ^ 2 / P ^ 2)) →
+                  ∀ (K : Set ℂ),
+                    IsCompact K →
+                      K.Nonempty →
+                        Filter.Tendsto (fun n => Metric.hausdorffDist ((fun z => T n + z) '' closure (Ω n)) K)
+                            Filter.atTop (nhds 0) →
+                          ∃ x y, K = segment ℝ x y ∧ dist x y = P / 2
+@original_critical_dirichlet_characterization : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [Nontrivial E] (Ω : Set E),
+  IsOpen Ω →
+    Convex ℝ Ω →
+      Bornology.IsBounded Ω →
+        Ω.Nonempty →
+          ∀ (c : E),
+            (∀ (y : E), enclosingRadiusAt (closure Ω) c ≤ enclosingRadiusAt (closure Ω) y) →
+              ((∃ u,
+                  ContinuousOn u (closure Ω) ∧
+                    (∀ x ∈ Ω, 0 < u x) ∧
+                      (∀ x ∈ frontier Ω, u x = 0) ∧
+                        LargestHessianViscositySolution Ω (sSup (admissibleLargestHessianParameters Ω)) u) ↔
+                c ∈ Ω)
+@actual_critical_dirichlet_mode_iff_interior_circumcenter : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [Nontrivial E] (Ω : Set E),
+  IsOpen Ω →
+    Convex ℝ Ω →
+      Ω.Nonempty →
+        IsCompact (closure Ω) →
+          ∀ (c : E),
+            (∀ (y : E), enclosingRadiusAt (closure Ω) c ≤ enclosingRadiusAt (closure Ω) y) →
+              ((∃ u, IsCriticalDirichletMode Ω c u) ↔ c ∈ Ω)
+@physical_critical_quadratic_domain_mode : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [Nontrivial E] (D : Set E),
+  IsOpen D →
+    Convex ℝ D →
+      IsCompact (closure D) →
+        D.Nonempty →
+          HasPhysicalQuadraticBoundary D →
+            ∀ (c : E),
+              (∀ (d : E), enclosingRadiusAt (closure D) c ≤ enclosingRadiusAt (closure D) d) →
+                ∃ u,
+                  ContinuousOn u (closure D) ∧
+                    (∀ x ∈ D, 0 < u x) ∧
+                      (∀ x ∈ closure D, x ∉ D → u x = 0) ∧
+                        LargestHessianViscositySolution D ((Real.pi / (2 * enclosingRadiusAt (closure D) c)) ^ 2) u
+@gaugeExhaustion_quadratic_boundary : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [Nontrivial E] {Ω : Set E},
+  IsOpen Ω → Convex ℝ Ω → 0 ∈ Ω → ∀ (n : ℕ), HasPhysicalQuadraticBoundary (gaugeExhaustion Ω n)
+@no_positive_critical_viscosity_supersolution_zero_trace_at_boundary_center : ∀ {E : Type u_1}
+  [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [Nontrivial E] (Ω : Set E),
+  IsOpen Ω →
+    Convex ℝ Ω →
+      Ω.Nonempty →
+        IsCompact (closure Ω) →
+          ∀ (b : E),
+            (∀ (d : E), enclosingRadiusAt (closure Ω) b ≤ enclosingRadiusAt (closure Ω) d) →
+              b ∈ closure Ω →
+                b ∉ Ω →
+                  ∀ (u : E → ℝ),
+                    LowerSemicontinuousOn u Ω →
+                      (∀ x ∈ Ω, 0 < u x) →
+                        ContinuousWithinAt u (closure Ω) b →
+                          u b = 0 →
+                            ¬LargestHessianViscositySuper Ω ((Real.pi / (2 * enclosingRadiusAt (closure Ω) b)) ^ 2) u
+'Circumradius.actual_rayleigh_eq_hessian_largest_eigenvalue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Circumradius.actual_symmetric_hessian_largest_eigenpair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Circumradius.actual_spectral_viscosity_supersolution_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Circumradius.actual_spectral_viscosity_solution_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Circumradius.original_spectral_principal_eq_actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Circumradius.actual_circumcenter_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Circumradius.original_circumradius_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Circumradius.original_fixed_diameter_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Circumradius.original_diameter_minimizers_exact_regular_simplex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Circumradius.open_reuleaux_attains_sharp_planar_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Circumradius.constant_width_diameter_minimizer_is_congruent_to_reuleaux' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Circumradius.largest_hessian_exact_perimeter_sInf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Circumradius.largest_hessian_perimeter_infimum_nonattainment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Circumradius.actual_rigid_rectangle_eigenvalue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Circumradius.any_rigid_rectangles_fixed_perimeter_shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Circumradius.hausdorff_limit_of_translated_fixed_perimeter_minimizers_is_segment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Circumradius.original_critical_dirichlet_characterization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Circumradius.actual_critical_dirichlet_mode_iff_interior_circumcenter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Circumradius.physical_critical_quadratic_domain_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Circumradius.gaugeExhaustion_quadratic_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Circumradius.no_positive_critical_viscosity_supersolution_zero_trace_at_boundary_center' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

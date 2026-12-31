@@ -18,8 +18,10 @@ The formula settles [Parini, Rossi and Salort’s three minimization conjectures
 
 ## Lean
 
+The [complete original theorem](lean-full-paper/README.md) supplies actual Perron existence of critical modes without the former BGI premise, with all original principal eigenvalue, shape optimization and critical Dirichlet conclusions (18 new native proof modules /44 named audits).
+
 <details>
-<summary>11 proof packages</summary>
+<summary>12 proof packages</summary>
 
 - [The balanced contact-ray obstruction](lean/README.md)
 - [Boundary-center obstruction at the critical value](lean-boundary-center/README.md)
@@ -31,6 +33,7 @@ The formula settles [Parini, Rossi and Salort’s three minimization conjectures
 - [Sharp fixed-perimeter infimum and nonattainment](lean-circumradius-perimeter/README.md)
 - [The planar Reuleaux diameter minimizer](lean-circumradius-reuleaux/README.md)
 - [Fixed-diameter minimum of the largest-Hessian principal eigenvalue](lean-fixed-diameter/README.md)
+- [Complete original largest-Hessian circumradius and Dirichlet theorem](lean-full-paper/README.md)
 - [Generalized principal eigenvalue for the largest-Hessian operator](lean-viscosity-circumradius/README.md)
 
 </details>
