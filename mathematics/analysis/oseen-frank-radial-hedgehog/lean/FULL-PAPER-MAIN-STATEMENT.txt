@@ -1,0 +1,100 @@
+def OseenStability.standardH10 : (OseenStability.V → OseenStability.V) → (OseenStability.V → OseenStability.M) → Prop :=
+fun v J =>
+  ∃ a,
+    (∀ (n : ℕ), OseenStability.smoothInfiniteBallCore (a n)) ∧
+      (∀ (i : Fin 3), OseenStability.L2Converges (fun n x => a n x i) fun x => v x i) ∧
+        ∀ (i j : Fin 3), OseenStability.L2Converges (fun n x => OseenStability.jet (a n) x i j) fun x => J x i j
+def OseenRecovery.H1Data : (OseenRecovery.Vec3 → OseenRecovery.Vec3) →
+  (OseenRecovery.Vec3 → Fin 3 → Fin 3 → ℝ) → Prop :=
+fun u J =>
+  MeasureTheory.IntegrableOn (fun y => OseenRecovery.vdot (u y) (u y)) OseenRecovery.euclideanUnitBall
+      MeasureTheory.volume ∧
+    MeasureTheory.IntegrableOn (fun y => OseenRecovery.frobSq (J y)) OseenRecovery.euclideanUnitBall
+        MeasureTheory.volume ∧
+      OseenRecovery.WeakGradientIdentity u J
+def OseenRecovery.WeakGradientIdentity : (OseenRecovery.Vec3 → OseenRecovery.Vec3) →
+  (OseenRecovery.Vec3 → Fin 3 → Fin 3 → ℝ) → Prop :=
+fun u J =>
+  ∀ (i j : Fin 3) (φ : OseenRecovery.Vec3 → ℝ),
+    ContDiff ℝ 1 φ →
+      HasCompactSupport φ →
+        tsupport φ ⊆ OseenRecovery.euclideanUnitBall →
+          ∫ (y : OseenRecovery.Vec3) in OseenRecovery.euclideanUnitBall, u y i * (fderiv ℝ φ y) (Pi.single j 1) =
+            -∫ (y : OseenRecovery.Vec3) in OseenRecovery.euclideanUnitBall, J y i j * φ y
+def OseenStability.StandardAdmissible : (OseenStability.V → OseenStability.V) →
+  (OseenStability.V → OseenStability.M) → Prop :=
+fun u J =>
+  OseenRecovery.H1Data u J ∧
+    (∀ᵐ (x : OseenStability.V) ∂MeasureTheory.volume.restrict OseenStability.Ball, OseenRecovery.vdot (u x) (u x) = 1) ∧
+      OseenStability.standardH10 (OseenStability.differenceField u OseenRecovery.radialCartesian)
+        (OseenStability.differenceJet J OseenRecovery.radialGradient)
+def OseenStability.StandardStrictLinearStable : OseenStability.V → Prop :=
+fun k =>
+  (∀ (v : OseenStability.V → OseenStability.V) (J : OseenStability.V → OseenStability.M),
+      OseenStability.standardH10 v J →
+        (∀ᵐ (x : OseenStability.V), OseenStability.dot (OseenStability.radial x) (v x) = 0) →
+          ¬v =ᵐ[MeasureTheory.volume] 0 → 0 < OseenStability.QBall k v J) ∧
+    ∀ (v : OseenStability.V → OseenStability.V),
+      OseenStability.smoothInfiniteBallCore v →
+        OseenStability.tangentCore v →
+          (∀ (t : ℝ),
+              OseenStability.StandardAdmissible (OseenStability.actualVariation v t)
+                (OseenStability.actualVariationJet v t)) ∧
+            HasDerivAt (OseenStability.physicalEnergyCurve k v) 0 0 ∧
+              HasDerivAt (deriv (OseenStability.physicalEnergyCurve k v))
+                (2 * OseenStability.QBall k v (OseenStability.jet v)) 0
+def OseenStability.QBall : OseenStability.V →
+  (OseenStability.V → OseenStability.V) → (OseenStability.V → OseenStability.M) → ℝ :=
+fun k v J =>
+  (((k 0 * ∫ (x : OseenStability.V) in OseenStability.Ball, OseenStability.DH J x ^ 2) +
+        k 1 * ∫ (x : OseenStability.V) in OseenStability.Ball, OseenStability.CH J x ^ 2) +
+      k 2 *
+        ∫ (x : OseenStability.V) in OseenStability.Ball,
+          OseenStability.dot (OseenStability.BHVec J x) (OseenStability.BHVec J x)) -
+    2 * k 0 *
+      ∫ (x : OseenStability.V) in OseenStability.Ball,
+        OseenStability.dot (OseenStability.PH v x) (OseenStability.PH v x)
+def OseenRecovery.frankEnergy : (OseenRecovery.Vec3 → OseenRecovery.Vec3) →
+  (OseenRecovery.Vec3 → Fin 3 → Fin 3 → ℝ) → (Fin 3 → ℝ) → ℝ :=
+fun u J k =>
+  ((k 0 * ∫ (y : OseenRecovery.Vec3) in OseenRecovery.euclideanUnitBall, OseenRecovery.divcart (J y) ^ 2) +
+      k 1 *
+        ∫ (y : OseenRecovery.Vec3) in OseenRecovery.euclideanUnitBall,
+          OseenRecovery.vdot (u y) (OseenRecovery.curl3 (J y)) ^ 2) +
+    k 2 *
+      ∫ (y : OseenRecovery.Vec3) in OseenRecovery.euclideanUnitBall,
+        OseenRecovery.vdot (OseenRecovery.cross3 (u y) (OseenRecovery.curl3 (J y)))
+          (OseenRecovery.cross3 (u y) (OseenRecovery.curl3 (J y)))
+def OseenRecovery.h1SquaredDistance : (OseenRecovery.Vec3 → OseenRecovery.Vec3) →
+  (OseenRecovery.Vec3 → OseenRecovery.Vec3) →
+    (OseenRecovery.Vec3 → Fin 3 → Fin 3 → ℝ) → (OseenRecovery.Vec3 → Fin 3 → Fin 3 → ℝ) → ℝ :=
+fun u w J K =>
+  (∫ (y : OseenRecovery.Vec3) in OseenRecovery.euclideanUnitBall, OseenRecovery.fieldDistanceDensity u w y) +
+    ∫ (y : OseenRecovery.Vec3) in OseenRecovery.euclideanUnitBall, OseenRecovery.gradientDistanceDensity J K y
+OseenStability.exact_original_paper_main_standard :
+  ∃ u J U,
+    OseenStability.StandardAdmissible u J ∧
+      (∀ (x : OseenStability.V), x ≠ 0 → ContinuousAt u x) ∧
+        (∀ (x : OseenStability.V), OseenStability.radius x = 1 → u x = x) ∧
+          OseenRecovery.frankEnergy u J ![1, 0, 8] < 16 * Real.pi ∧
+            (∃ δ > 0, ∀ (κ : ℝ), 0 < κ → κ < δ → OseenRecovery.frankEnergy u J ![1, κ, 8] < 16 * Real.pi) ∧
+              IsOpen U ∧
+                U.Nonempty ∧
+                  ∀ k ∈ U,
+                    (∀ (i : Fin 3), 0 < k i) ∧
+                      0 < OseenRecovery.stabilityMargin k ∧
+                        OseenStability.StandardStrictLinearStable k ∧
+                          OseenRecovery.frankEnergy u J k <
+                              OseenRecovery.frankEnergy OseenRecovery.radialCartesian OseenRecovery.radialGradient k ∧
+                            ∀ η > 0,
+                              ∃ w L,
+                                OseenStability.StandardAdmissible w L ∧
+                                  (∀ (x : OseenStability.V), x ≠ 0 → ContinuousAt w x) ∧
+                                    (∀ (x : OseenStability.V), OseenStability.radius x = 1 → w x = x) ∧
+                                      OseenRecovery.h1SquaredDistance w OseenRecovery.radialCartesian L
+                                            OseenRecovery.radialGradient <
+                                          η ∧
+                                        OseenRecovery.frankEnergy w L k <
+                                          OseenRecovery.frankEnergy OseenRecovery.radialCartesian
+                                            OseenRecovery.radialGradient k
+'OseenStability.exact_original_paper_main_standard' depends on axioms: [propext, Classical.choice, Quot.sound]
