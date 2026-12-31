@@ -1,0 +1,43 @@
+VirasoroFull.original_virasoro_bott_two_thresholds (s : ℝ) (hs : 0 ≤ s) (f g : Circle → Circle)
+  (hf : VirasoroCircleLift.EmbeddedCircleDiffeo f) (hg : VirasoroCircleLift.EmbeddedCircleDiffeo g) (A B : ℝ) :
+  (s ≤ 1 / 2 → VirasoroCircleLift.intrinsicBottDistance s (f, A) (g, B) = 0) ∧
+    (1 / 2 < s →
+        s < 3 / 2 →
+          VirasoroCircleLift.intrinsicBottDistance s (f, A) (g, B) = VirasoroCircleLift.intrinsicBaseDistance s f g ∧
+            (VirasoroCircleLift.intrinsicBottDistance s (f, A) (g, B) = 0 ↔ f = g)) ∧
+      (3 / 2 ≤ s → (f, A) ≠ (g, B) → 0 < VirasoroCircleLift.intrinsicBottDistance s (f, A) (g, B))
+VirasoroFull.original_virasoro_base_low (s : ℝ) (f g : Circle → Circle) (hf : VirasoroCircleLift.EmbeddedCircleDiffeo f)
+  (hg : VirasoroCircleLift.EmbeddedCircleDiffeo g) (hs : s ≤ 1 / 2) : VirasoroCircleLift.intrinsicBaseDistance s f g = 0
+VirasoroFull.original_virasoro_intermediate (s : ℝ) (f g : Circle → Circle) (A B : ℝ)
+  (hf : VirasoroCircleLift.EmbeddedCircleDiffeo f) (hg : VirasoroCircleLift.EmbeddedCircleDiffeo g) (hs₁ : 1 / 2 < s)
+  (hs₂ : s < 3 / 2) :
+  VirasoroCircleLift.intrinsicBottDistance s (f, A) (g, B) = VirasoroCircleLift.intrinsicBaseDistance s f g ∧
+    (VirasoroCircleLift.intrinsicBottDistance s (f, A) (g, B) = 0 ↔ f = g)
+VirasoroFull.original_virasoro_critical_high (s : ℝ) (f g : Circle → Circle) (A B : ℝ)
+  (hf : VirasoroCircleLift.EmbeddedCircleDiffeo f) (hg : VirasoroCircleLift.EmbeddedCircleDiffeo g) (hs : 3 / 2 ≤ s)
+  (hne : (f, A) ≠ (g, B)) : 0 < VirasoroCircleLift.intrinsicBottDistance s (f, A) (g, B)
+'VirasoroFull.original_virasoro_bott_two_thresholds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VirasoroFull.original_virasoro_base_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VirasoroFull.original_virasoro_bott_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VirasoroFull.original_virasoro_intermediate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VirasoroFull.original_virasoro_critical_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VirasoroFull.vb_peak_norm_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VirasoroFull.vb_pulse_T_tune' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VirasoroFull.vb_rotation_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VirasoroFull.vb_interpolate_operator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VirasoroFull.vb_parseval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VirasoroFull.vb_H1_parseval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VirasoroFull.vb_push_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VirasoroFull.vb_conj_rotation_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VirasoroFull.vb_aut_zero_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VirasoroFull.vb_blend_distance_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VirasoroFull.vb_iso_step_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VirasoroFull.vb_positive_reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VirasoroFull.vb_all_base_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VirasoroCircleLift.actual_embedded_circle_bott_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VirasoroCircleLift.intrinsic_base_infimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VirasoroCircleLift.intrinsic_bott_infimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VirasoroDistance.actual_smooth_intermediate_central_fibers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VirasoroCritical.actual_embedded_circle_critical_point_separation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

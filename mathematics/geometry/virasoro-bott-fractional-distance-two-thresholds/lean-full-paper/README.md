@@ -1,0 +1,9 @@
+# Complete original Virasoro–Bott two thresholds for fractional Sobolev distance
+
+Actual joint theorem: [original_virasoro_bott_two_thresholds](src/VBOriginalMain.lean). For every real exponent s≥0 and any positive smooth maps of the actual embedded circle with any real centers, the original independently defined intrinsic finite-piece smooth Bott distance vanishes identically for 0≤s≤1/2; equals the actual base distance for 1/2<s<3/2 (zero exactly on center fibers); and separates points for s≥3/2. The formerly external critical base collapse is proved using actual smooth finite Fejér pulses, traveling rotations, fixed diffeomorphism H½ pushforward via real interpolation, positive autonomous flows, and the actual finite-grid C¹ residual estimate. Original manuscript and prior mathematical attribution unchanged.
+
+39 new proof source modules / 106 named native axiom audits (not distinct theorem count). Historical 71/173 independently replayed, zero new credit. Actual root import closure 103=39 new +64 historical public target sources. Pinned stock 3206 including 2 additionally built official modules, 37 prior Jordan extra stock; 146 direct toolchain references; stock zero proof credit.
+
+## Replay
+
+Use Lean 4.24.0 and Mathlib commit f897ebcf72cd16f89ab4577d0c826cd14afaafc7 with matching prepared package dependencies. Copy the repository source paths byte-pinned in FULL-PAPER-DEPENDENCY-CLOSURE.json into their isolated module filenames and compile in BUILD-ORDER-FULL-PAPER.tsv order, with pinned stock and fresh project output on LEAN_PATH. No binary artifacts or historical-source duplicate paths, no private source dependencies. QueryOriginalManuscript.lean.txt is the actual kernel statement-plus-axiom query (23 printed roots, standard three Lean axioms only). Independent isolated native replay and full original-scope review passed.

@@ -22,12 +22,15 @@ The December 24, 2026 clarification credits [Nag, Eq. (52)](https://www.acadsci.
 
 ## Lean
 
+The [complete original theorem](lean-full-paper/README.md) proves all three regimes of the actual intrinsic distance, including genuine critical base collapse with no additional target assumption (39 new native proof modules /106 named audits).
+
 <details>
-<summary>6 proof packages</summary>
+<summary>7 proof packages</summary>
 
 - [Virasoro–Bott angular integral estimate](lean/README.md)
 - [Short horizontal loops in the Virasoro–Bott center](lean-central-collapse/README.md)
 - [Critical central separation on the Virasoro–Bott circle extension](lean-critical-center/README.md)
+- [Complete original Virasoro–Bott two thresholds for fractional Sobolev distance](lean-full-paper/README.md)
 - [Intrinsic embedded-circle Virasoro–Bott distance](lean-intrinsic-circle-distance/README.md)
 - [Critical point separation for intrinsic Virasoro–Bott distance](lean-intrinsic-critical-separation/README.md)
 - [Virasoro–Bott and base distance equality for piecewise-C¹ lift coordinates](lean-subcritical-distance-equality/README.md)

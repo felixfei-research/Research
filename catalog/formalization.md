@@ -132,7 +132,7 @@ For projects with several packages, the title identifies the paper. Each package
 - [Proof of the Wang–Hoskins–Rachh–Barnett semidisk conjecture](../mathematics/geometry/semidisk-sharp-peak-heat-flux/README.md#lean) · 3 packages
 - [Equality in the Ekeland–Hofer–Zehnder capacity product inequality for symplectic polar pairs](../mathematics/geometry/symplectic-polar-ehz-capacity-equality/README.md#lean) · 2 packages
 - [Horizontal comparison and fiber bounds for the capillary Santaló inequality](../mathematics/geometry/capillary-santalo-all-acute/README.md#lean)
-- [Two thresholds for fractional Sobolev distance on the Virasoro–Bott circle group](../mathematics/geometry/virasoro-bott-fractional-distance-two-thresholds/README.md#lean) · 6 packages
+- [Complete original Virasoro–Bott fractional distance two thresholds; 39 new verified Lean modules](../mathematics/geometry/virasoro-bott-fractional-distance-two-thresholds/README.md#lean) · 7 packages
 - [Original conformal-end reduction, critical scale escape and analytic harmonic contradiction](../mathematics/geometry/lu-rowlett-quantum-layer-conjecture/README.md#lean) · 3 packages
 - [Regular nonorientable covers of compact hyperbolic 2-orbifolds](../mathematics/geometry/regular-nonorientable-orbifold-covers/README.md#lean) · 7 packages
 
