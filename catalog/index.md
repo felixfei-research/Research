@@ -82,7 +82,7 @@ Each title opens the project with its papers, references and supporting material
 <details>
 <summary>Conditioned Brownian motion (1)</summary>
 
-- [Hyperbolic Geodesic Monotonicity and the Boundary-Maximum Conjecture for Conditioned Brownian Motion in Smooth Bounded Simply Connected Planar Domains](../mathematics/probability/conditioned-brownian-lifetime/README.md)
+- [Hyperbolic Geodesic Monotonicity and the Boundary-Maximum Conjecture for Conditioned Brownian Motion in Smooth Bounded Simply Connected Planar Domains](../mathematics/probability/conditioned-brownian-lifetime/README.md) · Strict interior monotonicity · Earlier boundary comparison by Zixuan He
 
 </details>
 
@@ -132,7 +132,7 @@ Each title opens the project with its papers, references and supporting material
 - [Proof of the Lu–Rowlett signed mean-curvature conjecture](../mathematics/geometry/lu-rowlett-quantum-layer-conjecture/README.md)
 - [Regular nonorientable covers of compact hyperbolic 2-orbifolds](../mathematics/geometry/regular-nonorientable-orbifold-covers/README.md)
 - [A Certified Bounded Spectral Gap for the Laplacian of the Robinson Triangle Tile Graph](../mathematics/geometry/robinson-triangle-spectral-gap/README.md)
-- [Nontangential Boundary Limits of Bounded Minimal Graphs over the Hyperbolic Plane: An Answer to Collin and Rosenberg](../mathematics/geometry/hyperbolic-minimal-graph-fatou/README.md)
+- [Nontangential Boundary Limits of Bounded Minimal Graphs over the Hyperbolic Plane: An Answer to Collin and Rosenberg](../mathematics/geometry/hyperbolic-minimal-graph-fatou/README.md) · Alternative proof · Earlier result by Zixuan He
 
 </details>
 
@@ -247,12 +247,11 @@ Each title opens the project with its papers, references and supporting material
 ### Quantum information
 
 <details>
-<summary>Papers (4)</summary>
+<summary>Papers (3)</summary>
 
 - [Equality of projective and POVM steering thresholds for high-dimensional isotropic states](../physics/quantum-information/isotropic-steering/README.md)
 - [Multipartite polynomial separability obstruction and open missed-state neighborhoods](../physics/quantum-information/finite-polynomial-separability/README.md) · Bipartite result shared with Eriksson
 - [Sharp Schatten norms and extremizers of heterogeneous bosonic Gaussian channel products](../physics/quantum-information/thermal-gaussian-schatten-norms/README.md) · Overlap with Li · Further review pending
-- [A Negative Answer to the Aubrun–Szarek Problem on Maximal Geometric Entanglement](../physics/quantum-information/geometric-entanglement-deficit/README.md)
 
 </details>
 

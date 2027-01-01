@@ -4,6 +4,8 @@
 
 Felix Dongting Fei · 2 January 2027
 
+**Prior work.** [Zixuan He, *A geodesic boundary comparison for conditioned Brownian lifetimes*](https://worldresearchstate.com/research/papers/WRS-P002242/v/1/) (3 December 2026) gives the geodesic endpoint comparison and the equality of the two suprema. The paper below also proves strict monotonicity as either interior endpoint moves along the geodesic.
+
 [**Paper**](conditioned-brownian-lifetime.pdf) · [LaTeX](conditioned-brownian-lifetime.tex) · [BibTeX](citation.bib)
 
 In a smooth bounded simply connected planar domain, the expected lifetime strictly increases as either interior endpoint moves away from the other along their hyperbolic geodesic.
