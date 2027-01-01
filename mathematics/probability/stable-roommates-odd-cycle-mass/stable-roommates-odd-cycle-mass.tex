@@ -1,0 +1,234 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,geometry}
+\geometry{margin=1.25in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\title[Odd-Cycle Mass and Mertens's Conjecture 2]{The $\sqrt{n}$-Scale Arcsine--Rayleigh Limit for Odd-Cycle Mass in Random Stable Roommates: Disproving Mertens's Conjecture 2}
+\author{Felix Dongting Fei}
+\date{January 2, 2027}
+\begin{document}
+\begin{abstract}
+In the random stable roommates problem, the odd cycles of a stable partition are invariant. We prove that the total number of vertices in the nontrivial odd cycles, divided by $\sqrt n$, converges in distribution and in every positive moment to the product of an independent arcsine variable and a Rayleigh variable. The result holds for both parities of the population size and under conditioning on the nonexistence of a stable matching. In particular the expected number of such vertices is asymptotic to $\sqrt{\pi n/8}$. This disproves the $\sqrt{n/\log n}$ order conjectured by Mertens in 2005, and its subsequent odd-population analogue. The proof uses a marked signed enumeration, preserving the cancellations in the probability integrals by a common profile for the long-cycle configurations.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+In a stable roommates instance, each of $n$ participants strictly ranks the other $n-1$ participants. A matching is stable if no pair of participants prefer each other to their assigned partners, where being unmatched is less preferred than every possible partner. We permit an unmatched participant when $n$ is odd; a stable matching can have at most one unmatched participant, since two unmatched participants would block. Consider the usual random model in which the preference lists are independent uniform permutations.
+
+A stable permutation (also called a stable partition) assigns a predecessor and a successor to each participant. We use the orientation in which each vertex weakly prefers its predecessor to its successor, and no two participants each strictly prefer the other to their successor. A fixed point represents an unmatched participant. Tan's theorem \cite{Tan}, as recalled in \cite[Theorem 2.10]{GM}, states that a stable permutation always exists, that its odd cycles are common to all stable permutations of that instance, and that replacing an even cycle by either of its alternating resolutions into 2-cycles preserves stability. The odd cycles give the obstruction to the existence of a stable matching.
+
+Let $Y_n$ denote the total number of vertices lying in odd cycles of length at least three of any stable permutation of the random instance. Based on extensive numerical experiments, Mertens \cite[Conjecture 2]{Mertens} predicted that the conditional mean of the total odd-cycle mass of an unsolvable instance of even size has order $\sqrt{n/\log n}$. Glitzner and Manlove \cite[Conjecture 3]{GMP} subsequently proposed the analogous scaling for odd population sizes. We show that the true scale is instead $\sqrt n$ and identify its full limiting law. A singleton fixed point, whether included or excluded in the odd-cycle mass, has no effect on the limits below.
+
+\begin{theorem}\label{thm:main}
+Let $B$ and $R$ be independent, with $B$ distributed as $\operatorname{Beta}(1/2,1/2)$ and $R$ having Rayleigh density $r e^{-r^2/2}$ on $r>0$. Through all integer population sizes $n$,
+\[
+ \frac{Y_n}{\sqrt n}\ \Longrightarrow\ BR,
+\]
+and this convergence holds in every fixed positive moment. For each positive integer $r$ the moment limit is
+\begin{equation}\label{eq:moment-formula}
+ \lim_{n\to\infty}\E\left[(Y_n/\sqrt n)^r\right]=\frac{(1/2)_r}{r!}\,2^{r/2}\Gamma(1+r/2),
+\end{equation}
+where $(a)_r=a(a+1)\cdots(a+r-1)$. In particular
+\[
+ \E Y_n\sim \sqrt{\frac{\pi n}{8}}.
+\]
+The same limits hold conditional on the instance not admitting a stable matching.
+\end{theorem}
+The conditional expectation therefore disproves the proposed $\sqrt{n/\log n}$ scaling in both conjectures. It concerns the number of vertices belonging to the odd cycles, not merely the number of such cycles. Previously, Pittel \cite{Pittel} obtained bounds for the number of odd cycles and for the total odd-cycle mass, including a high-probability bound of order $\sqrt n\log n$ for the latter.
+
+Our argument builds on the signed enumeration for stable permutations due to Mertens \cite{Mertens2015} and the symmetric probability-integral profile recently developed by Young and Studebaker \cite{YS}. The latter used this method to determine the complete-graph solvability probability. Here a marked version of the signed enumeration gives the moments of the actual invariant odd-cycle mass, as opposed to moments of the number of stable partitions. The required common-profile estimates are recorded below with the parity extension and absolute weighted error bounds used in the proof.
+
+\section{Signed enumeration with invariant odd cycles}
+Write $\ell(\pi)$ for the number of even cycles of length at least four in a permutation $\pi$, and $Y(\pi)$ for the number of vertices on its odd cycles of length at least three.
+
+\begin{lemma}\label{lem:pointwise}
+For every preference instance $I$ and positive integer $r$, if $Y(I)$ is its invariant odd-cycle mass, then
+\begin{equation}\label{eq:pointwise}
+ Y(I)^r=\sum_{\pi\,\text{stable in }I}(-1)^{\ell(\pi)}Y(\pi)^r.
+\end{equation}
+\end{lemma}
+\begin{proof}
+By Tan's theorem, all stable permutations of $I$ share the same family $\mathcal O$ of oriented odd cycles, including a possible fixed point. Let $E$ be the complement of their vertices. The cardinality of $E$ is even. For each $i\in E$, mark those vertices $j$ of $\mathcal O$ that strictly prefer $i$ to their successor on their prescribed odd cycle. Retain a pair $ik$ in $E$ if $i$ ranks $k$ ahead of all its marked vertices and $k$ ranks $i$ ahead of all its own marked vertices. Give this smaller instance the strict preference orders inherited on retained pairs.
+
+In a stable permutation of $I$, each $i\in E$ must have its successor ranked above every marked vertex, or the corresponding pair with an odd vertex would block. Its predecessor is weakly preferred to its successor, so both cyclic-neighbour edges are retained. Conversely, combining any allowed stable all-even permutation of the smaller instance with the prescribed odd cycles gives a stable permutation of $I$. Pairs between $E$ and $\mathcal O$ cannot block by the retention rule, and pairs within $\mathcal O$ cannot block because these cycles come from an actual stable permutation. A deleted pair within $E$ cannot block because one endpoint's actual successor outranks a marked vertex which in turn outranks the deleted partner. These facts also check the predecessor and cyclic-edge conditions. This is the all-even permutation version of the reduction to a smaller matching instance in \cite[Theorem 3.3]{GM}.
+
+Complete the smaller instance's preferences arbitrarily by placing every unacceptable partner strictly below every acceptable partner. A perfect matching using only acceptable edges, or an all-even permutation using only acceptable cyclic edges, is stable before completion exactly when it is stable after completion. The completed instance has a stable perfect matching using only acceptable edges, obtained by restricting a stable permutation of $I$ and resolving all its even cycles. If $E$ is empty the empty matching gives the following signed identity directly. Otherwise the completed instance has the median graph of its stable perfect matchings, with the isometric Hamming realization of \cite[Appendix A]{YS}. The subgraph of acceptable matchings is interval-convex: by \cite[Lemma A.2]{YS}, any matching in an interval between two acceptable matchings assigns each vertex a partner between its two acceptable endpoint partners in its preference order. It contains each shortest path between its vertices and the median of each triple, so it is isometric and median. Its coordinate cubes are exactly the ambient cubes all of whose vertices are acceptable matchings. The cube correspondence \cite[Proposition A.7]{YS} associates each cube to a stable all-even permutation with dimension equal to its number of long cycles, where the vertices are the alternating resolutions. Every cyclic edge occurs in some resolution. Thus the subgraph's cubes correspond exactly to allowed stable all-even permutations of the smaller instance. Its alternating cube sum is one by \cite[Lemma A.8]{YS}.
+
+It follows that the signed sum of all stable permutations of $I$, with sign $(-1)^{\ell(\pi)}$, is one. The odd vertex count $Y(\pi)$ is the same for each of these permutations, proving \eqref{eq:pointwise}.
+\end{proof}
+
+\section{Probability integrals and reduction to fixed-point-free permutations}
+Generate the random preference lists by independent uniform scores $U_{ij}$ on $[0,1]$ for each ordered pair of distinct participants, smaller scores preferred. If $\pi$ has no fixed point, put $x_i=U_{i,\pi(i)}$ and let $A$ be its set of vertices on long cycles, meaning cycles of length at least three. Put $m=|A|$. The unordered graph $D$ of cyclic edges consists of a matching on $A^c$ together with a simple 2-regular graph on $A$. Conditional on the scores $x_i$, the predecessor condition contributes an independent factor $x_i$ for each long-cycle vertex. Cyclic-neighbour pairs cannot block, and all other unordered pairs fail to block with probability $1-x_ix_j$, independently. The stability probability is consequently
+\begin{equation}\label{eq:integral}
+ p_\pi=\int_{[0,1]^n}\prod_{i\in A}x_i\prod_{\substack{i<j\\ij\notin D}}(1-x_ix_j)\,dx .
+\end{equation}
+This is the same integral as for an all-even permutation, with odd long cycles allowed. We will also use its variant for a permutation having one fixed point, in which there are $n-1$ integrated scores and an extra factor $\prod_i(1-x_i)$ for the pairs to the fixed point.
+
+Hereafter use $(-1)!!=0!!=1$. For $n,m$ such that $n-m$ is nonnegative and even put
+\[
+ J_{n,m}=\frac{1}{(n+m-1)!!},\qquad A_{n,m}=\frac{n!}{(n-m)!!(n+m-1)!!}.
+\]
+By \cite[Lemma 3.1]{YS}, for any graph $D$ of maximum degree two and $x\in[0,1]^n$,
+\begin{equation}\label{eq:dom}
+ \prod_{\substack{i<j\\ij\notin D}}(1-x_ix_j)\le e^{81/16}e^{-S^2/2},\qquad S=\sum_i x_i.
+\end{equation}
+The same lemma gives a normalized probability measure $\nu_{n,m}$ on $\R_+^n$ with density
+\[J_{n,m}^{-1}e^{-S^2/2}\prod_{i\in A}x_i.\]
+Under this measure, $S^2\sim\chi^2_{n+m}$ and the proportions $u_i=x_i/S$ are independent of $S$, with Dirichlet parameters $\alpha_i=2$ on $A$ and $\alpha_i=1$ elsewhere. These statements need only $n+m$ even. In particular the integral \eqref{eq:integral} is at most $e^{81/16}J_{n,m}$.
+
+Let $\varepsilon=n\pmod 2$ be 0 or 1, and $m=\varepsilon+2k$. The elementary identities
+\begin{equation}\label{eq:Anm}
+ A_{n,\varepsilon}=1,\qquad A_{n,m}=\prod_{j=0}^{k-1}\frac{n-\varepsilon-2j}{n+\varepsilon+2j+1}
+\end{equation}
+show that $A_{n,m}\le1$. Also the exponential generating function for long-cycle permutations has coefficients
+\[
+ v_m=[w^m]\exp\!\left(\sum_{j\ge3}w^j/j\right)\le1,
+\]
+by coefficientwise comparison with $(1-w)^{-1}$. For any fixed choice of $m$, summing $J_{n,m}$ over all such permutations contributes $v_m A_{n,m}$, since their number is $\binom nm m! v_m(n-m-1)!!$.
+
+\begin{lemma}\label{lem:fixed}
+There is a constant $c>0$ such that the probability that the random instance has a stable permutation with a fixed point is $O(n^2e^{-c\sqrt n})$.
+\end{lemma}
+\begin{proof}
+There can be at most one fixed point. For a permutation with one fixed point write $N=n-1$, and let $m$ be its number of long vertices outside the fixed point. By its score integral, \eqref{eq:dom} and the inequality $\prod_i(1-x_i)\le e^{-S}$, its probability of stability is at most $e^{81/16}J_{N,m}\E_{\nu_{N,m}}e^{-S}$. Uniformly in $m$, $N\le N+m\le2N$, and the lower chi-square tail gives $\Prb(S<\sqrt N/2)\le e^{-cN}$; hence $\E_{\nu_{N,m}}e^{-S}\le e^{-cN}+e^{-\sqrt N/2}$. Summing $J_{N,m}$ over the choices of the fixed point and all complementary permutations gives at most $n\sum_m v_m A_{N,m}\le n(N+1)$. The union bound proves the assertion.
+\end{proof}
+Since all stable permutations of an instance have the same singleton status, Lemmas \ref{lem:pointwise} and \ref{lem:fixed} give for each fixed positive integer $r$
+\begin{equation}\label{eq:moment-sum}
+ \E Y_n^r=\sum_{\pi\,\text{fixed-point-free}}(-1)^{\ell(\pi)}Y(\pi)^r p_\pi+O_r(n^{r+2}e^{-c\sqrt n}).
+\end{equation}
+In fact the sum agrees pointwise with $Y_n^r$ off the event of a singleton and is zero on that event. This controls the error on the instance level rather than by bounding potentially many signed terms on that event.
+
+\section{A common profile for long-cycle configurations}
+The next estimate is the version of \cite[Propositions 4.1--4.2]{YS} allowing arbitrary long-cycle lengths and both parities of $n$. For later summation it is important that the error is uniform over the entire long-cycle graph.
+
+\begin{lemma}\label{lem:common}
+For all sufficiently large $n$ and all $m\equiv n\pmod 2$ with $m\le \sqrt n\log n$ there are positive values $b_{n,m}$ depending only on $n,m$ such that for every admissible fixed-point-free permutation with $m$ long vertices,
+\begin{align}\label{eq:common}
+ p_\pi&=b_{n,m}+O\!\left(J_{n,m}\left[\frac{m^2\log^8 n}{n^2}+e^{-c\log^2 n}\right]\right),\\
+ \frac{b_{n,m}}{J_{n,m}}&=e^{1/2}+O\!\left(n^{-1/2}+\frac mn+\frac{\log^8 n}{n}\right).\label{eq:profile}
+\end{align}
+All constants can be chosen independently of the long-cycle graph and of the parity of $n$.
+\end{lemma}
+\begin{proof}
+We give the argument of \cite[Section 4]{YS} in the stated generality. Let $A$ be the long vertex set, $H$ its 2-regular graph, and $D_0$ the matching on $A^c$. Define
+\[
+ W(x)=\prod_{i\in A}x_i\prod_{\substack{i<j\\ij\notin D_0}}(1-x_ix_j),\qquad
+ G=\{S\le2\sqrt n,\ \max_i u_i\le \log^2n/n\}.
+\]
+For large $n$ every $x_i$ on $G$ is at most $a_n=2\log^2n/\sqrt n<1$. Young and Studebaker's Lemma 3.2 gives $\nu_{n,m}(G^c)\le e^{-c\log^2n}$ uniformly for $n+m$ even: the upper chi-square tail controls $S$, and the $\operatorname{Beta}(1,n+m-1)$ or $\operatorname{Beta}(2,n+m-2)$ marginals control each $u_i$. By \eqref{eq:dom}, the part of \eqref{eq:integral} off $G$ is at most $C J_{n,m}e^{-c\log^2n}$.
+
+On $G$, the product of reciprocal factors associated with $H$ has the expansion
+\[
+ \prod_{ij\in H}(1-x_ix_j)^{-1}=1+\sum_{ij\in H}x_ix_j+O(m^2a_n^4).
+\]
+Indeed $H$ has $m$ edges, every edge product is at most $a_n^2$, and $ma_n^2=o(1)$ in the stated range; expanding the logarithm and exponential establishes the error bound. Both $W$ and $G$ are invariant under every permutation of the long vertices. Thus the integral of $W x_ix_j$ on $G$ is the same for every distinct $i,j\in A$. For $m\ge3$, choose any such $v,w$ and set $b_{n,m}=\int_G W(x)(1+mx_vx_w)\,dx$. For $m=0$ use $b_{n,0}=\int_G W(x)\,dx$; for $m=1,2$ set $b_{n,m}=e^{1/2}J_{n,m}$, since there are no admissible long-cycle graphs in these cases. Since \eqref{eq:dom} applied to $D_0$ gives $\int W\,dx\le C J_{n,m}$, this proves \eqref{eq:common}.
+
+For \eqref{eq:profile} put $q=\sum_i x_i^2$, $h=\sum_{ij\in D_0}x_ix_j$ and $T=e^{S^2/2}\prod_{i<j,ij\notin D_0}(1-x_ix_j)$ on the cube. By \eqref{eq:dom}, $0\le T\le e^{81/16}$. The logarithmic expansion on $G$ gives
+\[
+ \log T=f+O(\log^8n/n),\qquad f=q/2+h-q^2/4.
+\]
+The linear term is exact. For the quadratic term, deleting diagonal and matching-edge contributions costs $O(na_n^4)$, and the cubic remainder is bounded by $Ca_n^2 q^2$. Here $q\le a_nS\le4\log^2 n$, proving the stated remainder.
+
+Under $\nu_{n,m}$ let $N=n+m$. Independence of $S$ and Dirichlet proportions gives for arbitrary nonnegative integers $j_i$, with $d=\sum j_i$,
+\[
+ \E\prod_i x_i^{j_i}=\frac{2^{d/2}\Gamma((N+d)/2)}{\Gamma(N/2)}\,\frac{\prod_i(\alpha_i)_{j_i}}{(N)_d}.
+\]
+In particular $\E q=(2n+4m)/(N+1)=2+O(m/n+n^{-1})$ and $\E h=(n-m)/(2(N+1))=1/2+O(m/n+n^{-1})$. For clarity, the second moments are obtained by summing distinct and diagonal terms of the formula with $d=4$. With $A_2=\sum_i(\alpha_i)_2$ one has
+\[
+ \E q^2=\frac{A_2^2+\sum_i[(\alpha_i)_4-(\alpha_i)_2^2]}{(N+1)(N+3)},
+\]
+and with $L=(n-m)/2$ matching edges one has $\E h^2=(L^2+3L)/((N+1)(N+3))$. These imply $\operatorname{Var}(q),\operatorname{Var}(h)=O(n^{-1})$. For distinct $v,w\in A$ the same formula gives $\E x_v x_w=4/(N+1)$.
+
+Using
+\[
+ f-1/2=(h-1/2)-(q-2)/2-(q-2)^2/4,
+\]
+we obtain $\E|f-1/2|=O(n^{-1/2}+m/n)$, by the moment bounds and $m\le n$. Since $h\le q/2$, $f\le q-q^2/4\le1$. Thus $|e^f-e^{1/2}|\le e|f-1/2|$, and $|T-e^f|=O(\log^8n/n)$ on $G$. The omission of $G^c$ contributes at most an exponentially small error in $\E e^f$, and the added common linear term $m\E[\mathbf1_G T x_vx_w]$ is $O(m/n)$. Together these establish \eqref{eq:profile}. None of the estimates uses the parity of any individual long cycle.
+\end{proof}
+
+We record the scalar summation estimates for \eqref{eq:Anm}. There exist absolute positive constants $C,c$ such that
+\begin{equation}\label{eq:gaussian-Anm}
+ A_{n,m}\le C e^{-c m^2/n},\qquad
+ \log A_{n,\varepsilon+2k}=-\frac{2k^2+(2\varepsilon-1)k}{n}+O_T((k+1)^3/n^2)\quad(k\le T\sqrt n).
+\end{equation}
+The expansion holds for fixed $T$, sufficiently large $n$ depending on $T$, and $m=\varepsilon+2k\le n$.
+The first bound follows from $\log(1-t)\le-t$ in each factor of \eqref{eq:Anm}; the sum of the numerator-denominator differences divided by the denominators is bounded below by $k^2/(4n)$ for $k\ge1$. For the expansion, expand each logarithm to first order, summing errors $O((j+1)^2/n^2)$. It follows that $A_{n,m}$ converges uniformly to $e^{-x^2/2}$ when $x=m/\sqrt n$ belongs to a fixed compact interval, in the sense that their difference tends uniformly to zero. Also for every fixed $s\ge0$,
+\begin{equation}\label{eq:sum-bounds}
+ \sum_{m\equiv n\ (2)} m^s A_{n,m}=O_s(n^{(s+1)/2}),\qquad
+ n^{-(s+1)/2}\sum_{m\equiv n\ (2)} m^s A_{n,m}\ \longrightarrow\ \frac12\int_0^\infty x^s e^{-x^2/2}\,dx.
+\end{equation}
+The sums have $0\le m\le n$ and step two, giving the factor $1/2$ by Riemann summation; Gaussian domination controls the tails. We use $m^0=1$ also at zero.
+
+\section{Marked enumeration and the moment asymptotics}
+For fixed $m$ the signed exponential generating function for permutations on the long vertices, with $z$ marking the number of odd-cycle vertices and $w$ marking all their vertices, is
+\[
+ \mathcal B(w,z)=\exp\!\left(\sum_{\substack{j\ge3\\j\text{ odd}}}\frac{(zw)^j}{j}-\sum_{\substack{j\ge4\\j\text{ even}}}\frac{w^j}{j}\right).
+\]
+Let $D_r(w)=(z\partial_z)^r\mathcal B(w,z)|_{z=1}$ and $d_{m,r}=[w^m]D_r(w)$ for $r\ge1$. Thus $m!d_{m,r}$ is the signed total weight $Y(\pi)^r$ for the permutations on the long vertices. The corresponding unsigned coefficient is at most $m^r v_m\le m^r$. Combining the label choice, the complementary matching, and the normalization $J_{n,m}$ gives the factor $A_{n,m}$ as above.
+
+\begin{lemma}\label{lem:marked}
+For $r\ge2$ fixed,
+\begin{equation}\label{eq:coeff}
+ d_{m,r}=\frac{2e^{-1/2}(1/2)_r}{(r-1)!}\,m^{r-1}+O_r((m+1)^{r-2}).
+\end{equation}
+For $r=1$, $d_{m,1}$ tends to $e^{-1/2}$ with error $O(2^{-m})$.
+\end{lemma}
+\begin{proof}
+Directly,
+\begin{align*}
+ \mathcal B(w,z)&=e^{w^2/2-zw}(1-w^2)^{1/2}\left(\frac{1+zw}{1-zw}\right)^{1/2},\\
+ \mathcal B(w,1)&=(1+w)e^{-w+w^2/2}.
+\end{align*}
+Every derivative $(z\partial_z)^s\log\mathcal B$ at $z=1$, $s\ge1$, is the rational function $\sum_{j\ge3,\ j\text{ odd}}j^{s-1}w^j$, with poles only at $1,-1$ of order at most $s$. Expanding the derivatives of the exponential therefore shows that $D_r(w)/\mathcal B(w,1)$ is rational with poles of order at most $r$ at these two points and no others. At $w=1$, the coefficient of $(1-w)^{-r}$ in $D_r(w)$ is found by directing all $r$ ordinary $z$-derivatives to the factor $(1-zw)^{-1/2}$; every other term has strictly lower pole order at $w=1$. This coefficient is $(1/2)_r\mathcal B(1,1)=2e^{-1/2}(1/2)_r$ (the factor $w^r$ equals one at the pole). At $w=-1$ the zero of $\mathcal B(w,1)$ reduces the pole order to at most $r-1$. Subtracting the principal parts at both poles leaves an entire function, whose Taylor coefficients are $O(2^{-m})$ by Cauchy's bound. The coefficient of the leading principal part at $1$ is $2e^{-1/2}(1/2)_r\binom{m+r-1}{r-1}$, and all the other principal parts have coefficients $O_r((m+1)^{r-2})$ for $r\ge2$. This gives \eqref{eq:coeff}. For $r=1$ there are no lower-order principal parts and the leading coefficient is $e^{-1/2}$. Indeed $D_1(w)=w^3e^{-w+w^2/2}/(1-w)$.
+\end{proof}
+
+Use \eqref{eq:moment-sum} and Lemma \ref{lem:common} to replace every probability integral with $m\le\sqrt n\log n$ by $b_{n,m}$. The unsigned bound $m^r$ controls the sum of absolute replacement errors by
+\[
+ \frac{C\log^8 n}{n^2}\sum_{m\equiv n\ (2)}m^{r+2}A_{n,m}
+ +C e^{-c\log^2n}\sum_{m\equiv n\ (2)}m^r A_{n,m}
+ =O_r(n^{(r-1)/2}\log^8 n)+o(1),
+\]
+using \eqref{eq:sum-bounds}. For $m>\sqrt n\log n$, the Gaussian bound \eqref{eq:gaussian-Anm} and the elementary probability bound $p_\pi\le CJ_{n,m}$ give a negligible contribution, smaller than any fixed inverse power of $n$. The approximating sum can also be extended to the full range: by Lemma~\ref{lem:marked} and \eqref{eq:gaussian-Anm},
+\[
+ \sum_{m>\sqrt n\log n}|d_{m,r}|A_{n,m}
+ =O_r(n^r e^{-c\log^2 n})=o(n^{r/2}),
+\]
+where the sum is restricted to admissible $m$. We can now sum the common terms with their signs retained. The marked coefficient bound in Lemma \ref{lem:marked} yields $\sum_m |d_{m,r}|A_{n,m}=O_r(n^{r/2})$. Since the profile error in \eqref{eq:profile} is uniformly $O(n^{-1/2}\log n+n^{-1}\log^8 n)$ for $m\le\sqrt n\log n$, replacing $b_{n,m}/J_{n,m}$ with $e^{1/2}$ in the signed grouped sum costs $o(n^{r/2})$. Altogether
+\begin{equation}\label{eq:moment-profile}
+ \E Y_n^r=e^{1/2}\sum_{m\equiv n\ (2)}d_{m,r}A_{n,m}+o(n^{r/2}).
+\end{equation}
+The error bound explicitly accounts for the moment marks before any cancellation.
+
+Combining \eqref{eq:moment-profile}, Lemma \ref{lem:marked}, and \eqref{eq:sum-bounds} with $s=r-1$ now gives
+\begin{align*}
+ \lim_{n\to\infty}\E (Y_n/\sqrt n)^r
+ &=\frac{(1/2)_r}{(r-1)!}\int_0^\infty x^{r-1}e^{-x^2/2}\,dx\\
+ &=\frac{(1/2)_r}{r!}\,2^{r/2}\Gamma(1+r/2).
+\end{align*}
+The lower-order coefficient errors in \eqref{eq:coeff} contribute $o(n^{r/2})$ by \eqref{eq:sum-bounds}, as does the geometric error for $r=1$. This proves \eqref{eq:moment-formula}.
+
+\begin{proof}[Completion of the proof of Theorem \ref{thm:main}]
+The formula just proved is the product of the $r$th moments of an independent $\operatorname{Beta}(1/2,1/2)$ variable and Rayleigh variable. Their product has a finite moment generating function on the entire real line, since $0<B<1$ and $R$ has Gaussian tails. In particular its law is determined by its moments. The bounded second moments of $Y_n/\sqrt n$ give tightness, and the bounds on higher moments give uniform integrability of each fixed moment. Consequently every subsequential limit has the moments of $BR$, proving the asserted convergence in distribution. For any real $s>0$ choose an integer $k>s$ and put $X_n=Y_n/\sqrt n$. Then
+$\E[X_n^s\mathbf1_{\{X_n>T\}}]\le T^{s-k}\sup_j\E[X_j^k]$
+for $T>0$. This proves uniform integrability and extends moment convergence to every such $s$. The case $r=1$ gives $\sqrt{\pi/8}$.
+
+Finally, the instance has a stable matching if and only if there are no nontrivial odd cycles, by Tan's theorem and the allowance of a singleton when $n$ is odd. Thus the event of solvability is $Y_n=0$. The limiting variable $BR$ is strictly positive almost surely, so $\Prb(Y_n=0)\to0$ by the closed-set bound for $\{0\}$ in the Portmanteau theorem. Conditioning on $Y_n>0$ does not alter the limiting law, and divides each positive moment by $\Prb(Y_n>0)\to1$. This proves the conditional conclusions in both parities and completes the proof.
+\end{proof}
+
+\section*{Acknowledgment}
+AI assistance was used in the mathematical research and preparation of this manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{GM} F. Glitzner and D. Manlove, \emph{Structural and algorithmic results for stable cycles and partitions in the roommates problem}, ACM Trans. Econ. Comput. (2026), doi:10.1145/3789257; arXiv:2406.00437v4.
+\bibitem{GMP} F. Glitzner and D. Manlove, \emph{Perspectives on unsolvability in the roommates problem: Instances are nearly solvable and stable solutions are nearly unique}, arXiv:2505.06717v3 (2025).
+\bibitem{Mertens} S. Mertens, \emph{Random stable matchings}, J. Stat. Mech. Theory Exp. (2005), P10008, doi:10.1088/1742-5468/2005/10/P10008.
+\bibitem{Mertens2015} S. Mertens, \emph{Small random instances of the stable roommates problem}, J. Stat. Mech. Theory Exp. (2015), P06034, doi:10.1088/1742-5468/2015/06/P06034.
+\bibitem{Pittel} B. Pittel, \emph{On random stable partitions}, Int. J. Game Theory \textbf{48} (2019), 433--480, doi:10.1007/s00182-018-0635-9.
+\bibitem{Tan} J. J. M. Tan, \emph{A necessary and sufficient condition for the existence of a complete stable matching}, J. Algorithms \textbf{12} (1991), 154--178.
+\bibitem{YS} C. Young and I. Studebaker, \emph{Sharp asymptotics for the solvability probability of random stable roommates}, arXiv:2610.07741v1, 6 October 2026.
+\end{thebibliography}
+\end{document}
+

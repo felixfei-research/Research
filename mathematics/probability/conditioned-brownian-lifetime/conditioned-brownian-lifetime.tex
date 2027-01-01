@@ -1,0 +1,444 @@
+\documentclass[11pt]{article}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\D}{\mathbb D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\Rea}{\operatorname{Re}}
+\title{Hyperbolic Geodesic Monotonicity and the Boundary-Maximum Conjecture for Conditioned Brownian Motion in Smooth Bounded Simply Connected Planar Domains}
+\author{Felix Dongting Fei}
+\date{January 2, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $\Omega$ be a bounded smooth simply connected domain in the plane.
+We prove that the supremum of the expected lifetime of Brownian motion conditioned to go from one interior point to another equals the maximum of the two-boundary-point limits. More precisely, the expected lifetime strictly increases when either endpoint moves away from the other along their common hyperbolic geodesic.
+This answers the smooth simply connected planar case of the boundary-maximum conjecture of Dall'Acqua, Grunau and Sweers, extending the maximum-principle question posed by Griffin, McConnell and Verchota. The proof reduces the two-interior-endpoint derivative to a signed form on the Bergman space. The Fourier coefficients of the Green function admit a triangular integral representation, which yields negative off-diagonal entries and strict weighted diagonal dominance of the entire infinite coefficient matrix. The reduction includes explicit estimates for all weights and endpoint separations.
+\end{abstract}
+
+\section{Statement}
+
+Let $G_\Omega$ be the Dirichlet Green function of $-\Delta$ in $\Omega$ and set
+\[
+ L_\Omega(x,y)=\frac{\int_\Omega G_\Omega(x,z)G_\Omega(z,y)\dd A(z)}
+ {G_\Omega(x,y)},\qquad x\ne y,\quad x,y\in\Omega.
+\]
+This is the conditional lifetime with the Brownian time normalization associated with $-\Delta$; for the generator $\tfrac12\Delta$ each Green kernel doubles, so the quotient and all lifetimes double.
+
+\begin{theorem}\label{thm:main}
+Let $\Omega\subset\mathbb R^2$ be a bounded smooth simply connected domain. For any distinct $x,y\in\Omega$, $L_\Omega(x,y)$ strictly increases as $x$ moves away from $y$ along their common hyperbolic geodesic. The same is true with $x$ and $y$ interchanged. For distinct $a,b\in\partial\Omega$, the joint interior limit
+\[
+ L_\Omega(a,b):=\lim_{\substack{x\to a,\ y\to b\\x,y\in\Omega}}L_\Omega(x,y)
+\]
+exists. The limits admit a continuous extension by zero along the boundary diagonal, and
+\[
+ \sup_{\substack{x,y\in\Omega\\x\ne y}}L_\Omega(x,y)
+ =\max_{\substack{a,b\in\partial\Omega\\a\ne b}}L_\Omega(a,b).
+\]
+In fact, if $a,b$ are the boundary endpoints of the hyperbolic geodesic through $x,y$, ordered so that $a,x,y,b$ occur in that order, then $L_\Omega(x,y)<L_\Omega(a,b)$.
+\end{theorem}
+
+\paragraph{Relation to earlier results.}
+For a fixed boundary pole, the relevant maximum principle is due to Griffin, McConnell and Verchota \cite{GMV}. Their Theorem~2.1, p.~232, proves a strictly negative real derivative at zero for the disk lifetime functional weighted by any nonzero holomorphic $F\in A^2(\D)$, with the Poisson pole fixed at~$1$. As noted there, this implies strict increase along a hyperbolic geodesic away from the fixed boundary pole. Corollary~2.2, p.~233, compares an interior starting point on the geodesic between distinct Martin-boundary points $a,b$ with the boundary-to-boundary lifetime at $(a,b)$, strictly, in any simply connected planar domain of finite area. Remark~2.3, p.~234, identifies this boundary lifetime by the limit from arbitrary approaches to $a$ in the Martin topology, with the terminal boundary point $b$ fixed. Corollary~2.4 gives the corresponding non-strict comparison in a simply connected planar Green domain without an area restriction. Thus the boundary-to-boundary supremum for the problem with one endpoint already on the boundary, and the boundary lifetime in terms of the product of Martin kernels, are established results. In the disk, their Propositions~4.1--4.2 additionally locate the maximum for boundary conditioning at antipodal points and compute its value.
+
+Griffin, McConnell and Verchota also treated two interior points: their Theorem~5.1, p.~245, bounds the weighted quotient with two interior Green poles by the area functional. In the $-\Delta$ normalization used here this yields $L_\Omega(x,y)<|\Omega|/(2\pi)$; it does not imply that the maximum for a given domain is on its boundary. In Remark~5.3, p.~247, they leave the analogous two-interior-point maximum principle open. The new result of Theorem~\ref{thm:main} is that for \emph{every} distinct pair of interior endpoints the lifetime has the strict outward derivative along their common hyperbolic geodesic. This gives the missing comparison of both-interior lifetimes with boundary lifetimes. The boundary formula itself is not new; we include the joint limit as both interior points approach distinct boundary ends to make the argument self-contained.
+Ba\~nuelos and Carroll \cite{BC} relate the maximal lifetime for conditioning on a boundary exit point to the two-boundary Poisson kernels and hyperbolic distance. Their formulation has a boundary conditioning point, rather than the interior Green-function pole being considered here.
+Dall'Acqua, Grunau and Sweers \cite{DGS} established the two-interior-point maximum at opposite boundary points for the unit disk, and formulated the general planar simply connected boundary-maximum conjecture in their Conjecture~3. Dall'Acqua \cite{DA} extended the ball result to arbitrary dimensions. These model-domain results do not cover arbitrary simply connected planar domains.
+Sweers \cite{Sweers} revisited the boundary-location question for the planar simply connected case in his study of Green-function quotients. The simply connected assumption is significant: Erven's thesis \cite{Erven} gives a multiply connected planar counterexample to the unrestricted boundary assertion. None of these results is used to infer the interior-to-interior derivative sign.
+
+\section{The disk form}
+
+Use the logarithmically normalized disk Green function
+\[
+ g(x,z)=\log\left|\frac{1-\bar xz}{z-x}\right|
+       =\frac12\log\left(1+
+       \frac{(1-|x|^2)(1-|z|^2)}{|z-x|^2}\right).
+\]
+Thus $G_\Omega(\phi(x),\phi(z))=g(x,z)/(2\pi)$ for a conformal bijection $\phi:\D\to\Omega$. If $F=\phi'$, conformal change of variables gives
+\begin{equation}\label{eq:lifedisk}
+ 2\pi L_\Omega(\phi(x),\phi(y))
+   =\frac{\int_\D g(x,z)g(y,z)|F(z)|^2\dd A(z)}{g(x,y)}.
+\end{equation}
+We first establish the following form inequality independently of univalence. The conformal reduction and the use of an arbitrary Bergman function parallel the boundary-pole argument in \cite[Theorem~2.1]{GMV}, where the expansion of $F(z)/(1-z)$ and a weighted arithmetic--geometric mean estimate give a nearest-neighbor coefficient inequality. An interior Green pole is logarithmic rather than Poisson, and the derivative now involves a different form with interactions between all coefficient indices. The triangular representation \eqref{eq:greenf}, sign calculation \eqref{eq:off}, and weighted row estimate in Lemma~\ref{lem:rows} address these interior-pole interactions.
+
+\begin{proposition}\label{prop:form}
+Let $0<r<1$, $v=-\log r$ and $c=2\sinh(v)/v$. For every nonzero holomorphic $F\in A^2(\D)$,
+\begin{equation}\label{eq:form}
+ \int_\D g(r,z)\left[c\log\frac1{|z|}-
+       (1-|z|^2)\Rea\frac1z\right]|F(z)|^2\dd A(z)>0.
+\end{equation}
+\end{proposition}
+
+The matrix of the form will be normalized by $1/(2\pi)$. Write $z=e^{-u+i\theta}$ with $u>0$, and let $k_m(u)$ denote the $m$-th complex Fourier coefficient of $g(r,e^{-u+i\theta})$. Direct expansion of the logarithms gives
+\begin{equation}\label{eq:greenf}
+ k_m(u)=k_{-m}(u)=\frac12\int_{|u-v|}^{u+v}e^{-mw}\dd w
+           \quad(m\geq 0).
+\end{equation}
+Indeed $k_0=\min(u,v)$, and for $m>0$ the coefficient is
+$[e^{-m|u-v|}-e^{-m(u+v)}]/(2m)$. These identities hold for almost every radius; the single radius through the logarithmic pole is irrelevant to the integrals below.
+
+For a polynomial $F(z)=\sum_{j=0}^M a_jz^j$, the left side of \eqref{eq:form}, divided by $2\pi$, is $\sum_{i,j=0}^M M_{ij}\bar a_i a_j$, where the real symmetric matrix is
+\begin{equation}\label{eq:matrix}
+ M_{ij}=\int_0^\infty e^{-(i+j+2)u}
+  \big[c u k_m(u)-\sinh u\{k_{m-1}(u)+k_{m+1}(u)\}\big]\dd u,
+ \qquad m=|i-j|.
+\end{equation}
+Here $k_{-1}=k_1$. This uses
+$(1-|z|^2)\Rea(1/z)=2\sinh u\cos\theta$ and $|z|\dd|z|=-e^{-2u}\dd u$.
+The integrals are absolutely convergent. At $z=0$ the factor in brackets in \eqref{eq:form} has at worst a logarithm and $1/|z|$ singularity, and at $z=r$ the Green singularity is logarithmic.
+
+\section{Sign and weighted row sums}
+
+For $s>0$ introduce
+\[
+ J_s=\int_0^v e^{-sb}\dd b=\frac{1-r^s}{s},
+ \qquad K_s=\int_0^v b e^{-sb}\dd b
+ =\frac{J_s-vr^s}{s},\qquad J_0=v .
+\]
+Also put
+\begin{align*}
+ h(a)&=\sinh(2a+v)-\sinh v-ca,\\
+ q(b)&=\sinh v+\sinh(2b-v)-cb,\\
+ H_s&=\int_0^\infty e^{-sa}h(a)\dd a\quad(s>2),\\
+ Q_s&=\int_0^v e^{-sb}q(b)\dd b\quad(s>0).
+\end{align*}
+The identity $cv=2\sinh v$ implies
+$q(v-b)=-q(b)$ and $q(0)=q(v)=0$. On $0\leq b\leq v/2$,
+\[
+ q(b)=(1-2b/v)\sinh v-\sinh((1-2b/v)v)\geq 0
+\]
+by the convexity of $\sinh$ on the positive axis. Therefore $Q_s\geq0$, by pairing $b$ with $v-b$ and using the decreasing weight. Also
+$h(0)=0$ and $h'(a)=2\cosh(2a+v)-c>0$, since $v\cosh v>\sinh v$. Consequently $H_s>0$. Integration by parts gives the useful identities
+\begin{equation}\label{eq:hq}
+ sH_s=\frac{r^{-1}}{s-2}+\frac{r}{s+2}-\frac c s\quad(s>2),
+ \qquad
+ sQ_s=rJ_{s-2}+r^{-1}J_{s+2}-cJ_s\quad(s\geq2).
+\end{equation}
+
+For $i\ne j$ put $A=2\max(i,j)+2$, $B=2\min(i,j)+2$ and $m=|i-j|\geq1$.
+Substitution of \eqref{eq:greenf} into \eqref{eq:matrix}, followed by
+\[
+ u=a+b,\qquad w=a+v-b,\qquad a\geq0,\quad0\leq b\leq v,
+\]
+has Jacobian $2$ and converts the integration region exactly to a rectangle:
+$|u-v|\leq w\leq u+v$. In this substitution,
+\[
+ 2\sinh u\cosh w-cu=h(a)+q(b)
+\]
+and $(i+j+2)u+mw=Aa+Bb+mv$. It follows that
+\begin{equation}\label{eq:off}
+ M_{ij}=-r^m\left(H_AJ_B+\frac{Q_B}{A}\right)<0 .
+\end{equation}
+All exchanges are justified by absolute convergence, since $A\geq4$ and $B\geq2$.
+
+For $i=j$, the identity $k_{-1}=k_1$ means that $e^{-w}$, rather than $\cosh w$, occurs in the same rectangle calculation. With $A=2i+2$,
+\[
+ 2\sinh(a+b)e^{-(a+v-b)}=r(e^{2b}-e^{-2a}).
+\]
+Hence the diagonal is
+\begin{equation}\label{eq:diag}
+ M_{ii}=c\left(\frac{J_A}{A^2}+\frac{K_A}{A}\right)
+             -r\left(\frac{J_{A-2}}{A}-\frac{J_A}{A+2}\right).
+\end{equation}
+
+\begin{lemma}\label{lem:rows}
+For every $i\geq0$ and every $0<r<1$,
+\[
+ R_i:=\sum_{j=0}^\infty (j+1)M_{ij}>0 .
+\]
+\end{lemma}
+\begin{proof}
+The sum over $j>i$ converges absolutely by the geometric factor in \eqref{eq:off} and the estimates \eqref{eq:hq}. In this proof $A=2i+2$ and we write $J=J_A$, $Q=Q_A$.
+Set $S_R=\sum_{k=0}^\infty r^k/(A+2k)$. Formula \eqref{eq:hq} and the shifts $k\mapsto k\pm1$ give
+\[
+ \sum_{k=1}^\infty r^k(A+2k)H_{A+2k}
+ =(2-c)S_R+\frac{c-1}{A}-\frac r{A+2}.
+\]
+Thus the contribution of $j>i$ to the doubled negative row sum
+$-2\sum_{j>i}(j+1)M_{ij}$ is
+\begin{equation}\label{eq:upper}
+ J\left((2-c)S_R+\frac{c-1}{A}-\frac r{A+2}\right)
+ +Q\frac r{1-r}
+ \leq J\left(\frac1A-\frac r{A+2}\right)+Q\frac r{1-r},
+\end{equation}
+where $c>2$ and $S_R\geq1/A$.
+
+For $i\geq1$ put $t=r^{i+1}$ and
+$S_L=\sum_{j=0}^{i-1}r^{i-j}J_{2j+2}\geq0$. Summing geometric series yields
+\[
+ T_L:=\sum_{j=0}^{i-1}r^{i-j}(2j+2)J_{2j+2}
+      =\frac{(1-t)(r-t)}{1-r}.
+\]
+Using the second identity in \eqref{eq:hq} and shifting $j\mapsto j\pm1$,
+\[
+ \sum_{j=0}^{i-1}r^{i-j}(2j+2)Q_{2j+2}
+     =(2-c)S_L+tv-rJ_{A-2}-\frac tr J_2+J .
+\]
+In combination with \eqref{eq:off}, this shows
+\begin{equation}\label{eq:lower}
+ -2\sum_{j<i}(j+1)M_{ij}
+ \leq H_A T_L+\frac{tv-rJ_{A-2}-(t/r)J_2+J}{A}.
+\end{equation}
+If $i=0$, the lower sum is absent. We show in the next section that subtracting the right sides of \eqref{eq:upper} and (when applicable) \eqref{eq:lower} from $A M_{ii}$ always leaves a strictly positive number. This proves the claim.
+\end{proof}
+
+\section{Two scalar inequalities}
+
+For $i=0$, the lower bound for $2R_0$ obtained in Lemma~\ref{lem:rows} is
+\[
+ D_0=2M_{00}-J_2(1/2-r/4)-Q_2\frac{r}{1-r}.
+\]
+Using \eqref{eq:hq}, \eqref{eq:diag} and $c=(r^{-1}-r)/v$, direct expansion gives, with $E=e^v$,
+\begin{equation}\label{eq:base0}
+ \begin{aligned}
+ 8rv(1-r)E^5D_0={}&4E^5-(3v+2)E^4+(-8v^2+v-8)E^3\\
+ &+(4v^2+3v+4)E^2+(4-v)E-2 .
+ \end{aligned}
+\end{equation}
+Here $J_0=v$ is used in both the diagonal and $Q_2$.
+
+Let $p_n$ be $n!$ times the coefficient of $v^n$ on the right of \eqref{eq:base0}. The first five values are $0,0,0,12,168$. For $n\geq5$, all the negative summands of $p_n$, divided by the leading term $4\cdot5^n$, sum in absolute value to
+\[
+ \frac{n-4}{4\cdot5^n}
+ +\frac{(8/9)n(n-1)-n/3+8}{4}\left(\frac35\right)^n
+ +\frac{3n/4+2}{4}\left(\frac45\right)^n .
+\]
+Each summand decreases for integers $n\geq5$. For the middle one this follows from
+$3(8n^2+5n+69)<5(8n^2-11n+72)$; the two remaining ratios are immediate.
+At $n=5$ the sum equals $2937/3125<1$. Thus all $p_n$ for $n\geq5$ are strictly positive. Because $v>0$, \eqref{eq:base0} gives $D_0>0$.
+
+Now let $i\geq1$, put $N=i+1$ so that $A=2N\geq4$, and keep $t=r^N$. The lower bound for $2R_i$ supplied by the previous section is
+\begin{equation}\label{eq:crude}
+ D_i=A M_{ii}
+      -J\left(\frac1A-\frac r{A+2}\right)-Q\frac r{1-r}
+      -H_A T_L
+      -\frac{tv-rJ_{A-2}-(t/r)J_2+J}{A}.
+\end{equation}
+For succinctness define the positive quantities
+\[
+ \alpha=1-r^2-2rv=2r(\sinh v-v),\qquad
+ \beta=v(1+r^2)-(1-r^2)=2r(v\cosh v-\sinh v).
+\]
+The following expansion records all denominators of \eqref{eq:crude}:
+\begin{equation}\label{eq:num}
+ 2A^2rv(A^2-4)(r-1)D_i=P_0+tP_1+t^2P_2,
+\end{equation}
+where
+\begin{align*}
+ P_0={}&-4A^2\alpha+16\big((1-r^2)-rv(1-r)\big),\\
+ P_1={}&-A^3v(1-r)\alpha-2A^2(1+r)\beta\\
+      &\quad-8Arv(1-r)(1+r+v)-8(1-r)(1+r)^2,\\
+ P_2={}&2(A^2-4)(1-r)\alpha .
+\end{align*}
+To check the expansion directly, substitute
+$J=(1-t^2)/A$, $J_{A-2}=(1-t^2/r^2)/(A-2)$,
+$J_{A+2}=(1-r^2t^2)/(A+2)$,
+$K_A=(J-vt^2)/A$ and $T_L=(1-t)(r-t)/(1-r)$ into
+\eqref{eq:diag} and \eqref{eq:crude}, and use \eqref{eq:hq}.
+The multiplying factor on the left of \eqref{eq:num} is negative, so we need the numerator on the right to be negative.
+
+First consider $v\geq2$. Since $v/\sinh v$ is decreasing and
+$\sinh 2>10/3$, we have
+$\alpha/(1-r^2)>2/5$. Moreover $t^2\leq r^4<1/2$ and $P_1<0$.
+Thus
+\[
+ P_0+tP_1+t^2P_2
+ \leq -(4-2r^4)A^2\alpha+16(1-r^2)
+ <-\left(\frac65 A^2-16\right)(1-r^2)<0 ,
+\]
+as $A\geq4$.
+
+For the remaining case $0<v\leq2$, fix $v$ and use $x=Av/2=Nv$ as a continuous variable, so $x\geq2v$ and $t=e^{-x}$. The negative of the numerator in \eqref{eq:num}, divided by $1-r$, is
+\begin{equation}\label{eq:G}
+ G(x)=U x^2+e^{-x}(B_0+B_1 x+B_2 x^2+B_3x^3)
+       -e^{-2x}(B_3x^2-8\alpha)-D,
+\end{equation}
+where all the following quantities depend only on $v$:
+\[
+ \begin{array}{ll}
+ U=\dfrac{16\alpha}{v^2(1-r)},& B_0=8(1+r)^2,\\[4pt]
+ B_1=16r(1+r+v),&B_2=\dfrac{8(1+r)\beta}{v^2(1-r)},\\[4pt]
+ B_3=\dfrac{8\alpha}{v^2},&D=16(1+r-rv).
+ \end{array}
+\]
+We prove $G'(x)>0$ for $x\geq2v$.
+Differentiating \eqref{eq:G} gives
+\begin{align*}
+ e^xG'(x)={}&2Uxe^x+(B_1-B_0)+(2B_2-B_1)x
+       +(3B_3-B_2)x^2-B_3x^3\\
+      &+2e^{-x}\big(B_3(x^2-x)-8\alpha\big).
+\end{align*}
+Use $e^x\geq1+x+x^2/2$, $B_1-B_0=-8\alpha$ and
+$2e^{-x}(B_3(x^2-x)-8\alpha)\geq-2B_3(x+v^2)$. Then
+\begin{align}
+ e^xG'(x)\geq{}&-24\alpha+(2U+2B_2-B_1-2B_3)x
+      +(2U+3B_3-B_2)x^2+(U-B_3)x^3 .\label{eq:Gprime}
+\end{align}
+Since $\alpha+\beta=v(1-r)^2$, the linear coefficient is
+\[
+ 2U+2B_2-B_1-2B_3
+ =16\left(\frac{\alpha}{v}-r(v+r-1)\right)
+ \geq-\frac{8\alpha}{v}.
+\]
+Here $v+r-1\leq v^2/2$ follows from $e^{-v}\leq1-v+v^2/2$ and
+$\alpha\geq rv^3/3$, hence $rv(v+r-1)\leq3\alpha/2$.
+The cubic coefficient satisfies
+\[
+ U-B_3=\frac{8\alpha}{v^2}\frac{1+r}{1-r}
+       \geq\frac{16\alpha}{v^3},
+\]
+by $\tanh(v/2)\leq v/2$.
+
+For the quadratic coefficient we have
+\[
+ 2U+3B_3-B_2
+ =\frac{8}{v^2(1-r)}\big((7-3r)\alpha-(1+r)\beta\big)\geq0.
+\]
+Indeed the positive hyperbolic power series imply
+\[
+ \frac{\beta}{\alpha}
+ =\frac{v\cosh v-\sinh v}{\sinh v-v}\leq2+\frac{v^2}{10}.
+\]
+For the coefficient of $v^{2k+1}$ after subtracting $2(\sinh v-v)$ from the numerator, the desired comparison is
+$(2k-2)/(2k(2k+1))\leq1/10$, valid for all integers $k\geq2$. Meanwhile
+$(7-3r)/(1+r)=2+5\tanh(v/2)\geq2+v^2/10$ on $0<v\leq2$:
+concavity of $\tanh$ on $[0,1]$ implies $\tanh(v/2)\geq v/4$ there.
+Substitution in \eqref{eq:Gprime} proves
+\[
+ e^xG'(x)\geq\alpha\left(16(x/v)^3-8(x/v)-24\right)>0
+ \qquad(x\geq2v).
+\]
+
+It remains only to establish positivity at the base $x=2v$, or $N=2$. In fact the base holds for all $v>0$. Write $E=e^v$. At $A=4$, $t=r^2$, expansion gives
+\begin{equation}\label{eq:base1}
+ \begin{aligned}
+ -\frac{E^7}{8}(P_0+tP_1+t^2P_2)={}&6E^7-14vE^6+(10v-9)E^5\\
+ &-(12v^2+3)E^4+(12v^2-4v)E^3\\
+ &+(14v+6)E^2+(3-6v)E-3 .
+ \end{aligned}
+\end{equation}
+The factorial Taylor coefficients of this exponential polynomial vanish in degrees $0$ through $4$; those in degrees $5,6,7$ are respectively $960$, $21504$, and $303408$.
+For every $n\geq8$, the negative terms of the factorial coefficient, divided by $6\cdot7^n$, have total absolute value
+\[
+ \frac{2n-1}{2\cdot7^n}
+ +\frac{n^2-n+4}{8}\left(\frac47\right)^n
+ +\frac{7n}{18}\left(\frac67\right)^n .
+\]
+For example, the term at exponent $5$ is $(2n-9)5^n\geq0$, and the term at exponent $3$ is $\frac43 n(n-2)3^n\geq0$. Each displayed ratio decreases for $n\geq8$; their sum at $n=8$ is exactly $11433999/11529602<1$. The exponential polynomial in \eqref{eq:base1} is therefore strictly positive for $v>0$.
+It follows that $G(2v)>0$. Together with strict monotonicity this proves $G(x)>0$ for $x\geq2v$, completing the proof that $D_i>0$ for all $i\geq1$.
+
+\section{Conclusion of the form inequality}
+
+We now pass from the weighted rows to the full analytic form. Let $w_i=i+1>0$.
+For distinct $i,j$, put $b_{ij}=-M_{ij}>0$. For complex numbers $a_i,a_j$,
+\[
+ -2b_{ij}\Rea(\bar a_i a_j)
+ \geq-b_{ij}\left(\frac{w_j}{w_i}|a_i|^2+\frac{w_i}{w_j}|a_j|^2\right).
+\]
+Thus for every polynomial of degree at most $M$,
+\begin{equation}\label{eq:dominance}
+ \sum_{i,j=0}^M M_{ij}\bar a_i a_j
+ \geq\sum_{i=0}^M \frac{|a_i|^2}{w_i}
+                    \sum_{j=0}^M w_jM_{ij}
+ \geq\sum_{i=0}^M \frac{|a_i|^2}{w_i}R_i .
+\end{equation}
+The last inequality holds because all entries omitted from a finite row sum are negative. Lemma~\ref{lem:rows} gives strict positivity unless every coefficient vanishes.
+
+For an arbitrary $F\in A^2(\D)$, its Taylor polynomials converge in Bergman norm, and locally uniformly. Choose any $R$ with $r<R<1$. The signed weight in \eqref{eq:form} is integrable on $|z|\leq R$, while it is bounded on $R<|z|<1$ by the explicit disk Green function formula. On the first region local uniform convergence gives convergence of the forms, and on the second it follows from $L^2$ convergence and $\||F_M|^2-|F|^2\|_1\leq\|F_M-F\|_2(\|F_M\|_2+\|F\|_2)$. Finally, a fixed nonzero coefficient on the right side of \eqref{eq:dominance} gives a positive lower bound independent of $M$ once that coefficient is included. Taking the limit proves Proposition~\ref{prop:form}.
+
+\section{Interior monotonicity and boundary limits}
+
+We complete the proof of Theorem~\ref{thm:main}. At an arbitrary interior pair, choose disk coordinates carrying the first point to $0$ and the second to some $r\in(0,1)$. The associated conformal bijection has $F=\phi'\in A^2(\D)$, since the domain has finite area. In these coordinates moving the first point toward $r$ is positive real motion of $x$ at $0$ along the disk diameter. At $x=0$ the directional derivatives are
+\[
+ \partial_x g(x,z)\big|_{x=0}
+ =\Rea(1/z-z)=(1-|z|^2)\Rea(1/z),
+ \qquad
+ \partial_x g(x,r)\big|_{x=0}=r^{-1}-r.
+\]
+Differentiation in \eqref{eq:lifedisk} is justified as follows: near $z=0$ the only moving singularity is $\log|z-x|$, whose first derivatives are locally integrable; translations are continuous in local $L^1$, and the remaining density $g(r,z)|F(z)|^2$ is bounded on a compact ball excluding $r$. Its convolution with this logarithmic kernel is continuously differentiable. Off that ball the derivative is uniformly controlled for $x$ near $0$, and $g(r,z)|F(z)|^2$ is integrable: $F$ is locally bounded near $r$, and away from a neighborhood of $r$ the kernel is bounded and $F\in A^2(\D)$. Hence, because $g(0,r)=v$ and $g(0,z)=\log(1/|z|)$, the derivative of the right side of \eqref{eq:lifedisk} is
+\[
+ -\frac1v\int_{\D}g(r,z)
+   \left[c\log\frac1{|z|}-(1-|z|^2)\Rea\frac1z\right]
+   |F(z)|^2\dd A(z)<0 .
+\]
+Proposition~\ref{prop:form} proves this sign at every pair. Reparametrizing the same geodesic by any increasing smooth coordinate does not change the sign, and interchanging endpoints uses Green symmetry. The claimed strict interior monotonicity follows.
+
+We include the boundary passage to ensure that no extension of the interior statement is assumed. Let $a,b\in\partial\D$ be distinct. For $x\to a$, $y\to b$ inside the disk, write
+\[
+ \delta_x=1-|x|,\quad
+ \widehat g_x(z)=\frac{g(x,z)}{1-|x|^2},\quad
+ P_a(z)=\frac{1-|z|^2}{|z-a|^2}.
+\]
+At every fixed $z\in\D$,
+$\widehat g_x(z)\to P_a(z)/2$, and likewise for $y,b$. The explicit logarithmic formula gives
+\[
+ \frac{g(x,y)}{(1-|x|^2)(1-|y|^2)}
+          \longrightarrow \frac{1}{2|a-b|^2}.
+\]
+Since the domain is bounded, smooth and simply connected, its boundary is a Jordan curve. The conformal map extends homeomorphically to the closed disk by the Carath\'eodory theorem and has bounded derivative on $\D$ by the classical boundary regularity theorem for Riemann maps (Kellogg--Warschawski; see \cite{Pommerenke}). We show uniform integrability of
+$\widehat g_x(z)\widehat g_y(z)|F(z)|^2$. Take disjoint small neighborhoods of $a,b$ in the closed disk. In the neighborhood of $a$, the point $y$ stays separated from $z$, so
+$\widehat g_y(z)\leq C(1-|z|^2)$.
+If $|z-x|\geq\delta_x$, the inequality $\log(1+s)\leq s$ gives
+\[
+ \widehat g_x(z)\widehat g_y(z)
+ \leq C\frac{(1-|z|^2)^2}{|z-x|^2}\leq C',
+\]
+since $1-|z|\leq\delta_x+|z-x|\leq2|z-x|$.
+On $|z-x|<\delta_x$, we have $1-|z|^2\leq4\delta_x$, $1-|x|^2\geq\delta_x$, hence
+\[
+ \widehat g_x(z)\widehat g_y(z)
+   \leq C\log\left(1+\frac{C'\delta_x^2}{|z-x|^2}\right).
+\]
+The integral of this last bound over the disk of radius $\delta_x$ centered at $x$ is $O(\delta_x^2)$ by a radial change of variables; the logarithm is integrable at zero. Apply the same estimate at $b$. The two moving disks are eventually disjoint and contribute $O(\delta_x^2+\delta_y^2)$ in total, including the bounded weight $|F|^2$. Extend the remaining integrand by zero on those disks. It is uniformly bounded by the preceding estimates near $a,b$ and by separation elsewhere. Every fixed interior point eventually lies outside both disks, so dominated convergence applies. Because $F$ is bounded, we obtain the simultaneous limit along arbitrary interior sequences tending to the two distinct boundary points:
+\begin{equation}\label{eq:boundary}
+ 2\pi L_\Omega(\phi(a),\phi(b))
+   =\frac{|a-b|^2}{2}\int_\D P_a(z)P_b(z)|F(z)|^2\dd A(z).
+\end{equation}
+
+For completeness, this expression is continuous on the full boundary-pair space on assigning it the value zero if $a=b$. For fixed $z\in\D$ the integrand multiplier
+$|a-b|^2P_a(z)P_b(z)/2$ is $|T_z(a)-T_z(b)|^2/2$, where
+$T_z(w)=(w-z)/(1-\bar z w)$ maps the unit circle to itself. It lies between $0$ and $2$, and is continuous in $a,b$ including the diagonal. Dominated convergence using $|F|^2\in L^1(\D)$ proves the assertion, and the maximum is positive and attained away from the diagonal.
+
+Finally, for any interior pair, take the two distinct boundary endpoints of their common hyperbolic geodesic. Choose $x_k\to a$ and $y_k\to b$ on this geodesic, in the order $a,x_k,x_1,x,y,y_1,y_k,b$ for $k>1$. Applying one-endpoint monotonicity successively gives
+\[
+ L_\Omega(x,y)<L_\Omega(x_1,y_1)\le L_\Omega(x_k,y_k).
+\] The fixed intermediate pair preserves strictness on passing to the joint limit in \eqref{eq:boundary}. This bounds the interior supremum by the largest boundary value. Conversely every distinct boundary-pair value is a limit of interior-pair values. The two extrema in the theorem are therefore equal.
+\qed
+
+\paragraph{AI assistance.}
+AI systems assisted in the mathematical research, development of the proof, symbolic checks, and manuscript preparation. A separate AI research assistant independently reviewed the argument and rendering of an earlier version. These checks do not constitute human peer review or formal proof verification.
+
+\begin{thebibliography}{9}
+\bibitem{GMV} P. S. Griffin, T. R. McConnell, and G. C. Verchota,
+Conditioned Brownian motion in simply connected planar domains,
+\emph{Ann. Inst. H. Poincar\'e Probab. Statist.} \textbf{29} (1993), no.~2, 229--249.
+\url{https://www.numdam.org/item/AIHPB_1993__29_2_229_0/}.
+\bibitem{BC} R. Ba\~nuelos and T. Carroll, Extremal problems for conditioned Brownian motion and the hyperbolic metric,
+\emph{Ann. Inst. Fourier (Grenoble)} \textbf{50} (2000), no.~5, 1507--1532.
+\href{https://doi.org/10.5802/aif.1798}{doi:10.5802/aif.1798}.
+\bibitem{DGS} A. Dall'Acqua, H.-Ch. Grunau and G. Sweers,
+On a conditioned Brownian motion and a maximum principle on the disk,
+\emph{J. Anal. Math.} \textbf{93} (2004), 309--329.
+\href{https://doi.org/10.1007/BF02789311}{doi:10.1007/BF02789311}.
+See Conjecture~3 in the \href{https://www.mi.uni-koeln.de/~gsweers/pdf/CBM.pdf}{authors' manuscript}.
+\bibitem{DA} A. Dall'Acqua, On the lifetime of a conditioned Brownian motion in the ball,
+\emph{J. Math. Anal. Appl.} \textbf{335} (2007), no.~1, 389--405.
+\href{https://doi.org/10.1016/j.jmaa.2007.01.081}{doi:10.1016/j.jmaa.2007.01.081}.
+\bibitem{Sweers} G. Sweers, Positivity for the Navier bilaplace, an anti-eigenvalue and an expected lifetime,
+\emph{Discrete Contin. Dyn. Syst. Ser. S} \textbf{7} (2014), no.~4, 839--855.
+\href{https://doi.org/10.3934/dcdss.2014.7.839}{doi:10.3934/dcdss.2014.7.839}.
+See also the author's 2015 DMV abstract, \emph{On a conjecture for the 3G-function}.
+\bibitem{Erven} M. Erven, \emph{On the Lifetime of a Conditioned Brownian Motion},
+doctoral dissertation, Universit\"at zu K\"oln, 2012.
+\url{https://kups.ub.uni-koeln.de/4565/}.
+\bibitem{Pommerenke} C. Pommerenke, \emph{Boundary Behaviour of Conformal Maps},
+Grundlehren der mathematischen Wissenschaften, vol.~299, Springer, 1992.
+\end{thebibliography}
+\end{document}
+

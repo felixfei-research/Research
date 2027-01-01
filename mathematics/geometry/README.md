@@ -24,6 +24,14 @@ The [capillary Santaló inequality](capillary-santalo-all-acute/README.md) holds
 - [Lu–Rowlett’s signed mean-curvature conjecture and discrete spectrum in quantum layers](lu-rowlett-quantum-layer-conjecture/README.md)
 - [Large systoles and isometries of nonorientable orbifold covers](regular-nonorientable-orbifold-covers/README.md)
 
+## Tiling spectra
+
+**[Robinson triangles](robinson-triangle-spectral-gap/README.md).** The combinatorial Laplacian of the Robinson triangle tile graph has no spectrum in (1071/400, 1079/400).
+
+## Minimal surfaces
+
+**[Boundary limits of minimal graphs](hyperbolic-minimal-graph-fatou/README.md).** Every bounded entire minimal graph over the hyperbolic plane has finite nontangential limits almost everywhere for arclength on the ideal circle.
+
 ---
 
 [All papers](../../catalog/index.md) · [Lean](../../catalog/formalization.md)

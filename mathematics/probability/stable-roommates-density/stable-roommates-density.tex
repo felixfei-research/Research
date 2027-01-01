@@ -1,0 +1,164 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\title[Density Independence for Random Stable Roommates]{Density Independence of Random Stable Roommates on Erd\H{o}s--R\'enyi Graphs Beyond Fixed Density}
+\author{Felix Dongting Fei}
+\date{January 2, 2027}
+\begin{document}
+\begin{abstract}
+We study the stable roommates problem on an Erd\H{o}s--R\'enyi acceptability graph $G(n,p_n)$, with independent uniform strict preference orders of the neighbours and with unmatched participants permitted. If $\sqrt{np_n}/\log n\to\infty$, we prove that, for even $n$, the solvability probability differs from that of the complete graph by less than every fixed inverse power of $n$. Applying the complete-graph asymptotic of Young and Studebaker gives the leading constant $e2^{1/4}\Gamma(3/4)/\sqrt{\pi}$ multiplying $n^{-1/4}$. This establishes the density-independence part of Mertens's 2005 Conjecture 5 and extends it to a range of vanishing edge probabilities. Stable matchings with unmatched participants have superpolynomially small probability in the same regime. The proof extends the signed stable-permutation identity by a convexity argument for the graph of stable matchings and then uses an exact scaling of its probability integrals.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+In the stable roommates problem, a finite set of participants each strictly ranks the other participants whom they find acceptable. A matching is a set of disjoint mutually acceptable pairs; those not paired are unmatched. A pair of distinct mutually acceptable participants not matched to one another blocks the matching if each is either unmatched or prefers the other to its partner. A matching is stable if it has no blocking pair. The random model considered here is that of Mertens \cite{Mertens}: the graph of mutual acceptability is $G(n,p)$, and conditional on the graph each participant independently chooses a uniform strict ordering of its neighbours. Write $Q_n(p)$ for the probability of existence of a stable matching, and $P_n(p)$ for existence of a stable perfect matching.
+
+Mertens's Conjecture 5 asserts that the fixed-density model and complete-graph model have the same asymptotic solvability probability, of order $n^{-1/4}$. Young and Studebaker \cite[Theorem 1.1]{YS} recently proved, as $n$ tends to infinity through the even integers,
+\begin{equation}\label{eq:complete}
+ P_n(1)\sim C_*n^{-1/4},\qquad C_*=\frac{e\,2^{1/4}\Gamma(3/4)}{\sqrt\pi}.
+\end{equation}
+Their leading constant corrects the numerical value originally proposed by Mertens. We establish the remaining density-independence assertion with this corrected value, including edge probabilities tending to zero.
+
+\begin{theorem}\label{thm:main}
+Suppose $0<p_n\le1$ and $\sqrt{np_n}/\log n\to\infty$. For even $n$ and every fixed $M>0$,
+\begin{equation}\label{eq:difference}
+ |Q_n(p_n)-Q_n(1)|=O_M(n^{-M}).
+\end{equation}
+In particular $Q_n(p_n)\sim C_*n^{-1/4}$, with $C_*$ as in \eqref{eq:complete}. For odd $n$, $Q_n(p_n)=O_M(n^{-M})$ for every $M>0$.
+\end{theorem}
+The comparison \eqref{eq:difference} concerns the two finite-$n$ probabilities. The error in replacing $Q_n(1)$ by its leading term in \eqref{eq:complete} need not be superpolynomially small. The threshold in each $O_M$ estimate may depend on the chosen sequence. The asymptotic assertions are for each deterministic sequence $p_n$ satisfying the hypothesis. In particular they hold for every fixed positive density. The complete-graph stable-roommates asymptotic concerns even population sizes; the odd-size conclusion describes the distinct situation when an unmatched participant is unavoidable.
+
+\section{A signed identity for incomplete preference lists}
+The companion paper \emph{The exact limiting solvability probability for sparse random stable roommates} uses the same cube argument with an additional reduction for unmatched vertices. Mertens \cite[Proposition 3.2 and Section 6]{Mertens2015} established the alternating stable-permutation enumeration for complete preference lists and indicated its extension to general graphs. We give the precise instancewise form needed here using the median-graph argument of Young and Studebaker \cite[Appendix A]{YS}.
+A permutation whose cycles all have even length is called stable if every participant weakly prefers its predecessor to its successor and there is no blocking pair in the successor preference thresholds; equivalently, we use the stable-permutation definition of \cite[Definition 2.1]{YS}. Explicitly, no acceptable pair $\{i,j\}$ may have both $i$ preferring $j$ to $\pi(i)$ and $j$ preferring $i$ to $\pi(j)$. A 2-cycle has identical predecessor and successor. Write $\ell(\pi)$ for the number of cycles of length at least four. On an incomplete preference instance a permutation is allowed only when every cyclic edge is acceptable; the blocking condition concerns acceptable pairs. We first prove the extension of the signed identity that we need.
+
+\begin{lemma}\label{lem:sign}
+For each finite strict symmetric acceptability instance on an even participant set,
+\begin{equation}\label{eq:sign}
+ \mathbf 1_{\{\text{stable perfect matching exists}\}}
+ =\sum_{\pi\text{ all cycles even}}(-1)^{\ell(\pi)}
+ \mathbf 1_{\{\pi\text{ allowed and stable}\}}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Complete all preference lists by ranking every unacceptable participant below all acceptable participants, in arbitrary strict order. A perfect matching consisting of acceptable edges is stable in the original instance if and only if it is stable in the completed instance: an unacceptable pair cannot block, as both participants have acceptable partners. Likewise an allowed permutation is stable in the original instance if and only if it is stable in the completed instance.
+
+We use the median-graph representation of stable perfect matchings in the completed instance, and the cube correspondence and Euler identity in Appendix A of \cite{YS}. If the completed instance has no stable perfect matching, it has no stable all-even permutation, since choosing alternating edges of each even cycle gives stable perfect matchings. The identity is then immediate. Otherwise, let $G$ be the median graph of all stable perfect matchings of the completed instance, with its isometric Hamming realization, and let $H$ be the induced subgraph of the matchings made entirely of acceptable edges. For any $M,N\in H$, every matching in their interval in $G$ assigns each participant a partner between its partners in $M$ and $N$ in its preference order, by \cite[Lemma A.2]{YS}. Such partners are acceptable. Thus $H$ contains the intervals between each pair of its vertices. If nonempty, it is connected and isometric in $G$ and contains the median of each triple of its vertices, so is itself a median graph with the inherited Hamming realization.
+
+By \cite[Proposition A.7]{YS}, the coordinate cubes of $G$ correspond bijectively to the stable all-even permutations, with dimension $\ell(\pi)$ and vertices given by the alternating resolutions of their cycles. All vertices of such a cube belong to $H$ precisely when all cyclic edges of its permutation are acceptable: each cyclic edge appears in at least one resolution. Conversely, the coordinate cubes of $H$ are exactly those of $G$ with all vertices in $H$, since the realization is isometric in both graphs. If $H$ is empty there are no such cubes. If $H$ is nonempty the alternating sum of its cube counts is one, as in \cite[Lemma A.8]{YS}. For completeness, root the nonempty median graph at a vertex $o$ and flip coordinates so that $o$ is zero. Assign each coordinate cube to its unique vertex $v$ of greatest Hamming weight. Let $D_v$ consist of the coordinates whose deletion from the support of $v$ gives a neighbor. All simultaneous deletions of subsets of $D_v$ occur: the median of two such vertices and $o$ has support equal to the intersection of their supports, since the embedding is isometric. Induction therefore gives every union of deletions. Thus the cubes assigned to $v$ contribute $\sum_{J\subseteq D_v}(-1)^{|J|}$. This vanishes except at $o$, since a shortest path to $o$ supplies a deletion at every other vertex. This proves \eqref{eq:sign}.
+\end{proof}
+
+\section{Density cancellation in the probability integrals}
+Couple the random preferences by independent $U_{ij}$ uniform on $[0,1]$ for every ordered pair of distinct participants, and independently retain each unordered pair with probability $p$. Each participant ranks its retained neighbours in order of increasing $U_{ij}$. This gives exactly the model in the introduction.
+
+Fix an all-even permutation $\pi$. Let $A$ be the set of vertices of its cycles of length at least four, $m=|A|$, and $D$ the graph of its distinct unordered cyclic edges. The graph $D$ has maximum degree two and $(n+m)/2$ edges, since its restriction outside $A$ is a matching. Conditional on all edges of $D$ being retained, condition on successor scores $x_i=U_{i,\pi(i)}$. At long-cycle vertices the predecessor score must be at most the successor score, giving a factor $x_i$. Cyclic-neighbour pairs cannot block. For each noncyclic unordered pair, the probability that it does not block is $1-px_ix_j$, and the scores and edge-retention variables used for distinct such pairs are independent. Consequently, denoting the probability that $\pi$ is allowed and stable by $I_\pi(p)$, we have
+\begin{equation}\label{eq:prob-integral}
+ I_\pi(p)=p^{(n+m)/2}\int_{[0,1]^n}\prod_{i\in A} x_i
+ \prod_{\substack{i<j\\ij\notin D}}(1-px_ix_j)\,dx .
+\end{equation}
+With $y_i=\sqrt p\,x_i$, the Jacobian contributes $p^{-n/2}$ and the $m$ predecessor constraints contribute $p^{-m/2}$. These cancel the edge probability exactly, giving
+\begin{equation}\label{eq:scaled}
+ I_\pi(p)=\int_{[0,\sqrt p]^n}\prod_{i\in A} y_i
+ \prod_{\substack{i<j\\ij\notin D}}(1-y_iy_j)\,dy .
+\end{equation}
+This is precisely the complete-graph integral of \cite[Eq. (2.1)]{YS}, restricted to a smaller cube. In particular $I_\pi(1)-I_\pi(p)\ge0$.
+
+\begin{lemma}\label{lem:cutoff}
+There is an absolute $c>0$ such that for even $n\ge4$ and all $0<p\le1$,
+\[
+ |P_n(p)-P_n(1)|\le C n^{1/4}\left[e^{-cn}+n(1+\sqrt{np})e^{-\sqrt{np}/4}\right]
+\]
+with an absolute constant $C$.
+\end{lemma}
+\begin{proof}
+The domination in \cite[Lemma 3.1]{YS} yields, on $[0,1]^n$, for each graph $D$ of maximum degree two,
+\begin{equation}\label{eq:domination}
+ \prod_{\substack{i<j\\ij\notin D}}(1-y_iy_j)\le e^{81/16}e^{-S^2/2},\qquad S=\sum_i y_i .
+\end{equation}
+To see this directly, discard the trivial case of a zero factor and write $q=\sum_i y_i^2$. Both $\sum_{ij\in D}y_i y_j$ and $\sum_{ij\in D}y_i^2y_j^2$ are at most $q$ by the degree bound. Using $\log(1-u)\le-u-u^2/2$ and $\sum_i y_i^4\le q$, the logarithm of the product is at most
+\[
+ -S^2/2+9q/4-q^2/4\le -S^2/2+81/16.
+\]
+Put $N=n+m$ (even since all cycles are even) and $J_{n,m}=1/(n+m-1)!!$. On $\R_+^n$, the density
+\[
+ J_{n,m}^{-1} e^{-S^2/2}\prod_{i\in A}y_i
+\]
+is normalized. Indeed, passing to $S$ and the proportions $u_i=y_i/S$ gives a Dirichlet distribution with parameters 2 for $i\in A$ and 1 otherwise, independent of $S^2\sim\chi^2_N$; the radial integral gives the stated value of $J_{n,m}$ (see also \cite[Lemma 3.1]{YS}). Since $n\le N\le2n$, the exponential moment of $\chi_N^2$ at $1/4$ gives $\Prb(S>2\sqrt n)\le e^{-cn}$. When $S\le2\sqrt n$ and some $y_i>\sqrt p$, the corresponding $u_i$ exceeds $t=\sqrt p/(2\sqrt n)$. The marginal law of $u_i$ is $\operatorname{Beta}(1,N-1)$ or $\operatorname{Beta}(2,N-2)$. Their upper tails at $t$ are respectively $(1-t)^{N-1}$ and $(1-t)^{N-2}(1+(N-2)t)$. Both are bounded, for $n\ge4$, by $(1+\sqrt{np})e^{-\sqrt{np}/4}$. By a union bound and \eqref{eq:domination},
+\begin{equation}\label{eq:tail}
+ 0\le I_\pi(1)-I_\pi(p)\le e^{81/16}J_{n,m}\left[e^{-cn}+n(1+\sqrt{np})e^{-\sqrt{np}/4}\right].
+\end{equation}
+
+For use in summing \eqref{eq:tail}, the unsigned mass of these normalizations satisfies
+\begin{equation}\label{eq:mass}
+ \sum_{\pi\text{ all cycles even}}J_{n,m(\pi)}=O(n^{1/4}).
+\end{equation}
+Here is a direct calculation. For $m=2k$, the permutations on the $2k$ vertices with even cycles all of length at least four have number $(2k)!v_k$, where
+\[
+ v_k=[z^k]\exp\!\left(\sum_{j\ge2}\frac{z^j}{2j}\right).
+\]
+There are $(n-2k-1)!!$ choices of the complementary perfect matching. Thus the contribution to \eqref{eq:mass} from $m=2k$ is $v_k A_{n,k}$, where
+\[
+ A_{n,k}=\prod_{j=0}^{k-1}\frac{n-2j}{n+2j+1}.
+\]
+We use $(-1)!!=1$ and the empty product convention. The nonnegative coefficients of the generating function for $v_k$ are bounded by those of $(1-z)^{-1/2}$, so $v_k\le C(k+1)^{-1/2}$. Also,
+\[
+ \log A_{n,k}\le-\sum_{j=0}^{k-1}\frac{4j+1}{n+2j+1}\le-\frac{k^2}{4n},\qquad 0\le k\le n/2.
+\]
+The last step uses $n+2j+1\le2n$ and $\sum_{j<k}(4j+1)=2k^2-k\ge k^2$. Summing $(k+1)^{-1/2}e^{-k^2/(4n)}$ gives $O(n^{1/4})$, for example by comparison with its integral. This proves \eqref{eq:mass}. Taking expectations in \eqref{eq:sign}, subtracting the expressions for $p$ and 1, and applying \eqref{eq:tail} and \eqref{eq:mass} proves the lemma.
+\end{proof}
+
+\section{Matchings with unmatched participants}
+The preceding argument concerns perfect matchings. We now show that allowing unmatched participants, as in Mertens's graph model, does not alter the asymptotic in the stated density range.
+
+\begin{lemma}\label{lem:single}
+Under the hypothesis of Theorem \ref{thm:main}, the probability that any stable matching has at least one unmatched participant is $O_M(n^{-M})$ for every $M>0$, without a parity restriction on $n$.
+\end{lemma}
+\begin{proof}
+Let $Z_k$ count stable matchings with exactly $k$ unmatched participants, and $N=n-k$; only nonnegative even $N$ are relevant. Fix such a partial matching with matched-edge graph $D$. The $N/2$ matching edges must be retained and the $k$ unmatched participants must form an independent set. Conditional on the partner scores $x_i$ at the matched vertices, each pair between a matched and an unmatched vertex fails to block with probability $1-px_i$. Each nonpartner pair of matched vertices fails to block with probability $1-px_ix_j$. Hence the probability that the fixed matching is stable, for $N>0$, is
+\[
+ p^{N/2}(1-p)^{\binom{k}{2}}\int_{[0,1]^N}\prod_i(1-px_i)^k\prod_{\substack{i<j\\ij\notin D}}(1-px_ix_j)\,dx.
+\]
+Substitute $y_i=\sqrt p\,x_i$. Since $(1-\sqrt p\,y_i)^k\le e^{-k\sqrt p\,y_i}$ and $D$ has maximum degree one, \eqref{eq:domination} applies. Enlarge the integration region to $\R_+^N$; the Gaussian simplex normalization $1/(N-1)!!$ cancels the number of matchings on the $N$ selected vertices. The resulting bound is
+\begin{equation}\label{eq:unmatched}
+ \E Z_k\le e^{81/16}\binom nk(1-p)^{\binom k2}\E e^{-k\sqrt p\,S_N},\qquad S_N^2\sim\chi^2_N.
+\end{equation}
+The inequality also holds for $N=0$ using $S_0=0$ because the empty matching is stable exactly when there are no graph edges. At $p=1$ powers with exponent zero are interpreted as one.
+
+Fix $\delta=1/100$. For $1\le k\le\delta n$ we have $N\ge(1-\delta)n$, and the exponential moment at $-1$ of $\chi^2_N$ gives
+\[
+ \Prb(S_N\le \sqrt N/2)\le \exp(-c_0N),\qquad c_0=\tfrac12\log3-\tfrac14>0.29.
+\]
+On the complement, $e^{-k\sqrt p\,S_N}\le e^{-k\sqrt{p(1-\delta)n}/2}$. Writing $h(t)=-t\log t-(1-t)\log(1-t)$, the sum of the small-$S_N$ contributions in \eqref{eq:unmatched} over $1\le k\le\delta n$ is at most
+\[
+ e^{81/16}(n+1)e^{nh(\delta)-c_0(1-\delta)n},
+\]
+which decays exponentially since $h(0.01)<0.057$. The complementary contributions are bounded by
+\[
+ e^{81/16}\left[(1+e^{-\sqrt{p(1-\delta)n}/2})^n-1\right],
+\]
+which are $O_M(n^{-M})$ under the hypothesis. For $k>\delta n$ and all sufficiently large $n$ we have $\binom k2\ge\delta^2n^2/4$; summing \eqref{eq:unmatched} over these $k$ gives at most
+\[
+ e^{81/16}2^n e^{-p\delta^2n^2/4},
+\]
+also superpolynomially small. The union bound $\Prb(\sum_{k\ge1}Z_k\ge1)\le\sum_{k\ge1}\E Z_k$ completes the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:main}]
+For even $n$, Lemma \ref{lem:single} bounds $Q_n(p_n)-P_n(p_n)$ by every inverse power of $n$. Also $Q_n(1)=P_n(1)$ because any stable matching of an even complete graph cannot leave two or more participants unmatched. Lemma \ref{lem:cutoff} establishes \eqref{eq:difference}, since $\sqrt{np_n}/\log n\to\infty$. The asymptotic follows from the complete-graph theorem \eqref{eq:complete}. If $n$ is odd, every matching leaves at least one participant unmatched, so Lemma \ref{lem:single} gives the asserted estimate directly.
+\end{proof}
+
+\section*{Acknowledgment}
+AI assistance was used in the mathematical research and preparation of this manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{Mertens} S. Mertens, \emph{Random stable matchings}, J. Stat. Mech. Theory Exp. (2005), P10008, doi:10.1088/1742-5468/2005/10/P10008.
+\bibitem{Mertens2015} S. Mertens, \emph{Small random instances of the stable roommates problem}, J. Stat. Mech. Theory Exp. (2015), P06034, doi:10.1088/1742-5468/2015/06/P06034.
+\bibitem{YS} C. Young and I. Studebaker, \emph{Sharp asymptotics for the solvability probability of random stable roommates}, arXiv:2610.07741v1, 6 October 2026.
+\end{thebibliography}
+\end{document}
+

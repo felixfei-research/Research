@@ -1,0 +1,207 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,geometry}
+\geometry{margin=1.25in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\title[The Solvability Limit for Sparse Random Stable Roommates]{The Exact Solvability Limit for Sparse Random Stable Roommates and the Failure of Mertens's Exponential Law}
+\author{Felix Dongting Fei}
+\date{January 2, 2027}
+\begin{document}
+\begin{abstract}
+Consider the stable roommates problem on a mutual acceptability graph $G(n,c/n)$, with independent uniform strict preference orders of each participant's neighbours and with unmatched participants permitted. For every $c>0$, we prove that its solvability probability converges, as $n\to\infty$ through all integers, to $e^\rho\sqrt{(1-\rho)/(1+\rho)}$, where $\rho=1-\beta/(e^\beta-1)$ and $\beta>0$ solves $\beta^2=c(1-e^{-\beta})$. At large $c$ this limit is asymptotic to $(e/\sqrt2)c^{1/4}e^{-\sqrt c/2}$. This proves the existence assertion of Mertens's 2005 Conjecture 4 but disproves its proposed exponential law. The proof combines a signed identity including fixed points, an exact change of measure and Poisson enumeration, and a conditional local central limit theorem.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+In the stable roommates problem, each participant has a strict preference order on its mutually acceptable partners. A matching consists of disjoint acceptable pairs, and a participant not in a pair is unmatched. A pair of distinct acceptable participants blocks the matching if each is unmatched or prefers the other to its assigned partner. A stable matching is one with no blocking pair. Mertens \cite{Mertens} considers the random model in which mutual acceptability is the Erd\H{o}s--R\'enyi graph $G(n,p)$ and, conditional on the graph, the preference order of each participant's neighbours is uniform and independent of the others. We write $Q_n(p)$ for the probability that at least one stable matching exists, allowing unmatched participants.
+
+Here we treat the constant-mean-degree regime $p=c/n$. Based on simulations, Mertens in Conjecture 4 proposed the existence of a limit $P_\infty(c)$ for the solvability probability in this regime, of the form $\omega_1 e^{-\omega_2 c}$ for positive constants $\omega_1,\omega_2$. We establish the limit and identify its exact dependence on $c$, exhibiting a different large-$c$ asymptotic.
+
+\begin{theorem}\label{thm:main}
+For each $c>0$, define $\beta>0$ by $\beta^2=c(1-e^{-\beta})$ and put
+\[
+ \rho=1-\frac{\beta}{e^\beta-1}.
+\]
+There is a unique such $\beta$, and $0<\rho<1$. Then, as $n\to\infty$ through all integers,
+\begin{equation}\label{eq:limit}
+ Q_n(c/n)\longrightarrow P_\infty(c)=e^\rho\sqrt{\frac{1-\rho}{1+\rho}}.
+\end{equation}
+At $c=0$ the limit is one. As $c\to\infty$,
+\begin{equation}\label{eq:largec}
+ P_\infty(c)\sim \frac e{\sqrt2}\,c^{1/4}e^{-\sqrt c/2}.
+\end{equation}
+\end{theorem}
+The convergence here is for each fixed $c$. The complete-graph asymptotic, on even population sizes, was recently established by Young and Studebaker \cite{YS}, and is not the subject of this theorem.
+
+\section{A signed identity for partial matchings}
+Mertens \cite[Proposition 3.2 and Section 6]{Mertens2015} established the alternating stable-permutation enumeration for complete preference lists and indicated its extension to general graphs. We give the precise instancewise form needed here using the median-graph argument of Young and Studebaker \cite[Appendix A]{YS}.
+Following the stable-permutation terminology of \cite{YS}, we call a permutation stable if each vertex on a nontrivial cycle has mutually acceptable cyclic neighbours, each participant weakly prefers its predecessor to its successor, and no acceptable unordered pair consists of participants each strictly preferring the other to its successor. A fixed point denotes an unmatched participant, whose successor is understood to be its unmatched state, less preferred than any acceptable neighbour. In a 2-cycle the predecessor and successor coincide. Restrict attention to permutations with only cycles of length one or even length, and denote by $\ell(\pi)$ the number of their cycles of length at least four.
+
+\begin{lemma}\label{lem:sign}
+For every finite strict symmetric-acceptability instance,
+\begin{equation}\label{eq:sign}
+ \mathbf1_{\{\text{stable matching exists}\}}
+ =\sum_{\pi\text{ cycles of length }1\text{ or even}}(-1)^{\ell(\pi)}\mathbf1_{\{\pi\text{ stable}\}}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The companion paper \emph{Universality of the solvability probability for random stable roommates with incomplete lists} uses the perfect-matching version of this argument. Here we must also account for unmatched participants. First note that any two stable matchings have identical unmatched sets. Otherwise their symmetric difference has an alternating path. Interchanging the matchings if necessary, start at an endpoint unmatched in the first matching and matched in the second; its incident edge in the second matching would block the first unless its other endpoint had a more preferred partner in the first matching. The edge to that partner would analogously block the second matching unless the next vertex had a more preferred partner in the second. Iterating along the path reaches a terminal endpoint where the required partner does not exist, contradicting stability.
+
+Fix a set $U$ of intended unmatched participants. If $U$ contains an acceptable pair, no stable matching or stable permutation with this unmatched set exists. Otherwise, on the complement of $U$, retain an acceptable pair $ij$ precisely when $i$ ranks $j$ ahead of every acceptable neighbour of $i$ in $U$, and $j$ ranks $i$ ahead of every acceptable neighbour of $j$ in $U$. Give this smaller instance the inherited preference orders. A stable matching with unmatched set $U$ must yield a stable perfect matching of the smaller instance. Conversely, appending the singles $U$ to a stable perfect matching of the smaller instance is stable: no edge to $U$ can block, and a deleted edge between matched vertices has an endpoint whose assigned partner outranks some neighbour in $U$ that outranks the deleted edge. The same reasoning works for stable permutations with fixed-point set $U$, since every nonfixed successor must outrank all acceptable neighbours in $U$, and its predecessor is weakly preferred to its successor. Thus restricting to the complement of $U$ is a bijection between the stable permutations in \eqref{eq:sign} with fixed-point set $U$ and stable all-even permutations of the smaller instance. It preserves the number of long cycles.
+
+For the smaller instance, if its size is odd, there are no all-even permutations or perfect matchings; if it is empty, the empty matching and permutation give an alternating sum of one. In other cases complete its preference lists arbitrarily with all unacceptable partners following all acceptable ones. Perfect matchings using only acceptable edges are stable before completion if and only if they are stable afterwards; the same holds for all-even permutations using acceptable cyclic edges. Use the median graph of stable perfect matchings of the completed instance and its isometric Hamming realization in \cite[Appendix A]{YS}. If the completed instance has any stable perfect matching, consider the induced subgraph on the matchings using only acceptable edges. It is interval-convex: by \cite[Lemma A.2]{YS} each participant's partner in an intermediate matching lies between its partners at the two endpoints and therefore remains acceptable. A nonempty convex induced subgraph is isometric and median, so the inherited Hamming embedding is still isometric. Hence its coordinate cubes are just the cubes of the ambient graph all of whose vertices are acceptable matchings. By the cube correspondence in \cite[Proposition A.7]{YS}, each ambient cube corresponds to a stable all-even permutation, and its vertices correspond to all alternating resolutions. Each cyclic edge belongs to at least one resolution. It follows that the cubes of our subgraph correspond exactly to stable all-even permutations using only acceptable cyclic edges, with the number of long cycles equal to the dimension. The alternating cube sum is one if nonempty by \cite[Lemma A.8]{YS}, and zero if empty. For completeness, root the nonempty median graph at a vertex $o$ and flip coordinates so that $o$ is zero. Assign each coordinate cube to its unique vertex $v$ of greatest Hamming weight. Let $D_v$ consist of the coordinates whose deletion from the support of $v$ gives a neighbor. All simultaneous deletions of subsets of $D_v$ occur: the median of two such vertices and $o$ has support equal to the intersection of their supports, since the embedding is isometric. Induction therefore gives every union of deletions. Thus the cubes assigned to $v$ contribute $\sum_{J\subseteq D_v}(-1)^{|J|}$. This vanishes except at $o$, since a shortest path to $o$ supplies a deletion at every other vertex. If the completed instance has no stable perfect matching then no stable all-even permutation exists either, by the alternating resolutions, and the sum is again zero.
+
+The sum restricted to a fixed $U$ is consequently one if there is a stable matching with unmatched set $U$, and zero otherwise. Summing over $U$ gives \eqref{eq:sign} by the uniqueness of the unmatched set just proved.
+\end{proof}
+
+\section{An exact integral and change of measure}
+For each ordered distinct pair $i,j$, sample a uniform score $U_{ij}$ on $[0,1]$, all independently, and independently retain each unordered pair with probability $p$. Preferences are the increasing-score orders on the retained neighbours. Fix a permutation $\pi$ with all cycles of length one or even length. For each fixed point put $x_i=1$, and for each nonfixed vertex condition on its successor score $x_i=U_{i,\pi(i)}$. Write $A$ for the set of vertices on long cycles (length at least four) and $D$ for the graph of distinct unordered cyclic edges on the nonfixed vertices. All edges of $D$ must be retained. The predecessor score at each long-cycle vertex must be below $x_i$, giving an independent factor $x_i$. Each other unordered pair fails to block with probability $1-px_ix_j$, including pairs involving fixed points. The associated edge and directed score variables are independent between the relevant pairs. Thus the probability of stability of $\pi$ equals
+\begin{equation}\label{eq:integral}
+ p^{|D|}\int \prod_{i\in A}x_i\prod_{\substack{i<j\\ij\notin D}}(1-px_ix_j)\,dx,
+\end{equation}
+where integration is over the unit cube in the nonfixed coordinates, with fixed-point scores held at one. By Lemma \ref{lem:sign}, the signed sum of \eqref{eq:integral} is $Q_n(p)$.
+
+For the rest of the proof fix $c>0$, $p=c/n$ and $n\ge2c$. Write
+\[
+ S=\sum_i x_i,\qquad q=\sum_i x_i^2,\qquad d_D=\sum_{ij\in D}x_ix_j.
+\]
+The graph $D$ has maximum degree two and at most $n$ edges. Define
+\[
+ R_n=e^{cS^2/(2n)}\prod_{\substack{i<j\\ij\notin D}}(1-cx_ix_j/n).
+\]
+Expanding the logarithm to second order, uniformly in every set of scores and every such permutation, yields
+\begin{equation}\label{eq:R}
+ \log R_n=\frac{cq}{2n}+\frac{cd_D}{n}-\frac{c^2q^2}{4n^2}+O_c(n^{-1}).
+\end{equation}
+For the linear term, adding $cS^2/(2n)$ leaves the diagonal and excluded-edge contributions displayed. For the quadratic sum, the diagonal and excluded edges contribute $O(n)$ terms each bounded by one, and all higher remainders are $O_c(n^{-3})$ per pair. This proves \eqref{eq:R}; it also gives a uniform bound $0\le R_n\le C_c$ since $q,d_D\le n$.
+
+The function $\beta\mapsto \beta^2/(1-e^{-\beta})$ increases strictly from zero to infinity on $(0,\infty)$: the derivative has sign $2(1-e^{-\beta})-\beta e^{-\beta}>0$. Thus the positive solution in Theorem \ref{thm:main} exists uniquely. Put
+\[
+ a=e^{-\beta},\quad b=1-a,\quad I_j=\int_0^1 x^j e^{-\beta x}\,dx,\quad j=0,1,2.
+\]
+We have $0<\rho<1$, and the defining relations and integration by parts give
+\begin{align}\label{eq:identities}
+ I_0&=b/\beta,& I_1&=\rho/c,&\beta I_2&=2I_1-a,\\
+ cI_0^2&=b,&\beta a&=b(1-\rho).\nonumber
+\end{align}
+Complete the square in the leading factor:
+\begin{equation}\label{eq:tilt}
+ e^{-cS^2/(2n)}=e^{-\beta S+n\beta^2/(2c)}e^{-c(S-n\beta/c)^2/(2n)}.
+\end{equation}
+Use the first factor on the right to change the score law. A vertex of a 2-cycle now has an independent score with density $e^{-\beta x}/I_0$ on $[0,1]$, and a long-cycle vertex has independent score with density $xe^{-\beta x}/I_1$. Fixed points retain score one. Under these independent laws put
+\begin{equation}\label{eq:F}
+ F_n=R_n e^{-c(S-n\beta/c)^2/(2n)},\qquad 0\le F_n\le C_c.
+\end{equation}
+After the change of measure, \eqref{eq:integral} equals the expectation of $F_n$ multiplied by $e^{n\beta^2/(2c)}$, by $a$ for every fixed point, by $(c/n)I_0^2$ for each 2-cycle, and by $((c/n)I_1)^j$ for every long cycle of length $j$.
+
+\section{Poisson enumeration}
+Let $\boldsymbol l=(l_4,l_6,\ldots)$ be nonnegative integer counts of the long cycles, of finite support, and write $m=\sum_{j\ge4,\ j\text{ even}}jl_j$. If the permutation has $K$ fixed points and $L$ cycles of length two, then $K+2L+m=n$ and its labelled multiplicity is
+\[
+ \frac{n!}{K!2^L L!\prod_{j\ge4,\ j\text{ even}}j^{l_j}l_j!}.
+\]
+For given counts the expectation of $F_n$ is invariant under relabelling, since the associated graph $D$ has the same component types and the score laws are identical within vertex types.
+
+Below $C_c$ denotes a finite positive constant depending on $c$ that may change between estimates. Now take independent Poisson variables $K$ of mean $na$ and $L$ of mean $nb/2$, and set $V=K+2L$. Define
+\[
+ \lambda_j=\frac{\rho^j}{j},\qquad W_{\boldsymbol l}=\prod_{j\ge4,\ j\text{ even}}\frac{\lambda_j^{l_j}}{l_j!}.
+\]
+For each $\boldsymbol l$, conditional on $K,L$, take the tilted score laws of the preceding section for those counts and for the $m$ long-cycle vertices. The expectation involving $F_n$ below uses $F_n$ only on the event $V=n-m$. Summing \eqref{eq:integral} over all allowed cycle types gives exactly
+\begin{equation}\label{eq:poisson}
+ Q_n(c/n)=C_n\sum_{\boldsymbol l}(-1)^{\sum_j l_j}W_{\boldsymbol l}\E[\mathbf1_{\{V=n-m\}} F_n],\qquad C_n=n!n^{-n}e^n.
+\end{equation}
+Indeed, after factoring $n^{-1}$ per vertex the fixed-point weight $a$ becomes $na$, the combination of 2-cycle weight $(c/n)I_0^2=b/n$ with its multiplicity factor $1/2$ becomes $nb/2$, and the long-cycle weight with its factor $1/j$ becomes $\rho^j/j$. Normalizing the first two families as Poisson counts gives $e^{na+nb/2}$; the additional $e^{n\beta^2/(2c)}$ brings their product to $e^n$ because $\beta^2/c=b$ and $a+b=1$. This proves \eqref{eq:poisson}, including both parities of $n$.
+
+By Stirling's formula $C_n\sim\sqrt{2\pi n}$. Since $a>0$ for fixed $c$, the maximum atom bound for a Poisson variable gives, uniformly in $m$,
+\begin{equation}\label{eq:atom}
+ \Prb(V=n-m)\le\sup_k\Prb(K=k)\le C_c n^{-1/2}.
+\end{equation}
+Combining \eqref{eq:F} and \eqref{eq:atom}, the absolute value of each summand in \eqref{eq:poisson} including $C_n$ is bounded by $C_cW_{\boldsymbol l}$. The latter weights are summable over all count vectors, since
+\begin{equation}\label{eq:summable}
+ \sum_{\boldsymbol l}W_{\boldsymbol l}=\exp\!\left(\sum_{j\ge4,\ j\text{ even}}\rho^j/j\right)<\infty.
+\end{equation}
+More explicitly, fix $1<t<1/\rho$. The total absolute contribution of types with $m>M$ is bounded uniformly in $n$ by
+\[
+ C_c t^{-M}\exp\!\left(\sum_{j\ge4,\ j\text{ even}}(t\rho)^j/j\right),
+\]
+by inserting $t^{m-M}$ in the majorant. Thus we can first pass to the limit for finitely many types, then let $M$ increase. This argument keeps $c$ fixed throughout. The large-$c$ estimate below concerns the limiting function and gives no uniform assertion for growing $c=c_n$.
+
+\section{Conditional local limit and kernel correction}
+Let $X$ have the tilted 2-cycle score law $e^{-\beta x}/I_0$, with mean $\mu=I_1/I_0=\rho/\beta$ and second moment $\mu_2=I_2/I_0$. Let $X_{i,r}$ for $i\ge1$, $r=1,2$ be copies independent of each other and of $K,L$. Denote by
+\[
+ S_0=K+\sum_{i=1}^L(X_{i,1}+X_{i,2})
+\]
+the sum of fixed-point and 2-cycle scores. The mean of $V$ is $n$ and the mean of $S_0$ is $n(a+b\mu)=n\beta/c$. By the compound Poisson covariance formula and \eqref{eq:identities}, the covariance per unit $n$ of $(V,S_0)$ is the matrix with entries
+\begin{equation}\label{eq:cov}
+ A_0=1+b,\qquad B_0=a+2b\mu,\qquad C_0=a+b(\mu_2+\mu^2)=\frac{2\rho+\rho^2}{c}.
+\end{equation}
+In particular $\sigma^2=C_0-B_0^2/A_0\ge0$.
+
+Fix a long-cycle type, so $m$ is fixed. Write $\psi(t)=\E e^{itX}$. For each real $t$, Fourier inversion on the integer variable $V$ gives
+\begin{align}\label{eq:Fourier}
+ &\E[\mathbf1_{\{V=n-m\}}e^{it(S_0-n\beta/c)/\sqrt n}]\\
+ &\quad=\frac1{2\pi}\int_{-\pi}^{\pi}\exp\bigg\{na(e^{i(\theta+t/\sqrt n)}-1)
+ +\frac{nb}{2}\big(e^{2i\theta}\psi(t/\sqrt n)^2-1\big)\nonumber\\
+ &\hspace{42mm}-i\theta(n-m)-it\beta\sqrt n/c\bigg\}\,d\theta.\nonumber
+\end{align}
+Set $\theta=u/\sqrt n$. The score law is bounded and the first-order terms in the exponent cancel by the mean identities, so for each fixed $u,t$ the integrand tends to
+\[
+ \exp\big(-\tfrac12(A_0u^2+2B_0ut+C_0t^2)\big).
+\]
+For domination, the modulus of the 2-cycle exponential is at most one, and that of the fixed-point exponential is $\exp(na(\cos(\theta+t/\sqrt n)-1))$. For $|\theta|\le\pi$ and sufficiently large $n$ the angle has absolute value at most $3\pi/2$, on which $1-\cos y\ge\kappa y^2$ for some $\kappa>0$. Thus after the substitution the integrand in modulus is bounded by $e^{-a\kappa(u+t)^2}$. Extending by zero outside the integration interval, dominated convergence and the Gaussian integral in $u$ prove
+\begin{equation}\label{eq:LLT}
+ \sqrt{2\pi n}\,\E[\mathbf1_{\{V=n-m\}}e^{it(S_0-n\beta/c)/\sqrt n}]
+ \longrightarrow A_0^{-1/2}e^{-\sigma^2t^2/2}.
+\end{equation}
+At $t=0$ we obtain $\Prb(V=n-m)\sim(2\pi n A_0)^{-1/2}$. Dividing \eqref{eq:LLT} by its $t=0$ counterpart also proves the Gaussian limit with variance $\sigma^2$ for $(S_0-n\beta/c)/\sqrt n$ conditional on $V=n-m$. The long-cycle scores change the sum by at most $m$, so the same limit holds with $S$ in place of $S_0$.
+
+For the correction $R_n$, consider
+\[
+ q_0=K+\sum_{i=1}^L(X_{i,1}^2+X_{i,2}^2),\qquad d_0=\sum_{i=1}^L X_{i,1}X_{i,2}.
+\]
+Their variances are $O_c(n)$ and their means divided by $n$ are $a+b\mu_2$ and $b\mu^2/2$, respectively, by independence and the compound Poisson moments. Chebyshev's inequality gives deviation probabilities $O_c(n^{-1})$ for $q_0/n$ and $d_0/n$ at each fixed positive tolerance. Dividing by the probability of the conditioning event, of order $n^{-1/2}$ by \eqref{eq:LLT}, shows convergence to these means in conditional probability. On the conditioning event, $0\le q-q_0\le m$ and $0\le d_D-d_0\le m$, because each of the $m$ added vertices and $m$ cyclic edges contributes at most one. It follows, conditionally on $V=n-m$, that
+\[
+ \frac qn\longrightarrow a+b\mu_2=\frac{2\rho}{c},\qquad \frac{d_D}{n}\longrightarrow\frac{b\mu^2}{2}=\frac{\rho^2}{2c}.
+\]
+Inserting these limits in \eqref{eq:R} and using its uniform bound, we obtain convergence of $R_n$ in conditional $L^1$ to $e^{\rho-\rho^2/2}$. Consequently, the conditional Gaussian limit for $S$ and the bounded continuous function $z\mapsto e^{-cz^2/2}$ give
+\begin{equation}\label{eq:F-limit}
+ \E[F_n\mid V=n-m]\longrightarrow e^{\rho-\rho^2/2}(1+c\sigma^2)^{-1/2}.
+\end{equation}
+No independence between $R_n$ and $S$ is needed, since the error in replacing $R_n$ by its constant limit is bounded by the conditional $L^1$ error.
+
+Together, the local probability at $t=0$ in \eqref{eq:LLT}, Stirling's formula, and \eqref{eq:F-limit} give, for every fixed $\boldsymbol l$,
+\begin{equation}\label{eq:summand-limit}
+ C_n\E[\mathbf1_{\{V=n-m\}} F_n]\longrightarrow
+ \frac{e^{\rho-\rho^2/2}}{\sqrt{A_0(1+cC_0)-cB_0^2}}.
+\end{equation}
+By \eqref{eq:cov} and $\beta a=b(1-\rho)$, we have
+\[
+ cB_0^2=c(a+2b\rho/\beta)^2=b(1+\rho)^2,
+\]
+while $1+cC_0=(1+\rho)^2$ and $A_0=1+b$. The denominator in \eqref{eq:summand-limit} is thus $1+\rho$.
+
+\section{Limit and large-mean-degree asymptotics}
+Apply dominated convergence to the signed sum \eqref{eq:poisson} using \eqref{eq:summable} and \eqref{eq:summand-limit}. The limit is
+\begin{align*}
+ P_\infty(c)&=\frac{e^{\rho-\rho^2/2}}{1+\rho}\exp\!\left(-\sum_{j\ge4,\ j\text{ even}}\frac{\rho^j}{j}\right)\\
+ &=\frac{e^{\rho-\rho^2/2}}{1+\rho}\sqrt{1-\rho^2}\,e^{\rho^2/2}
+ =e^\rho\sqrt{\frac{1-\rho}{1+\rho}}.
+\end{align*}
+This proves \eqref{eq:limit}. At $c=0$ the empty graph has a stable empty matching, hence the probability is one for every $n$. For large $c$, $\beta\to\infty$ and $\beta/\sqrt c\to1$. In fact
+\[
+ \sqrt c-\beta=\frac{ce^{-\beta}}{\sqrt c+\beta}\longrightarrow0.
+\]
+Thus $1-\rho=\beta/(e^\beta-1)\sim\sqrt c\,e^{-\sqrt c}$, and $\rho\to1$. Substitution in \eqref{eq:limit} gives \eqref{eq:largec}. In particular $-\log P_\infty(c)/c\to0$, which rules out the strictly exponential decay proposed in Mertens's Conjecture 4. This completes the proof of Theorem \ref{thm:main}.
+
+\section*{Acknowledgment}
+AI assistance was used in the mathematical research and preparation of this manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{Mertens} S. Mertens, \emph{Random stable matchings}, J. Stat. Mech. Theory Exp. (2005), P10008, doi:10.1088/1742-5468/2005/10/P10008.
+\bibitem{Mertens2015} S. Mertens, \emph{Small random instances of the stable roommates problem}, J. Stat. Mech. Theory Exp. (2015), P06034, doi:10.1088/1742-5468/2015/06/P06034.
+\bibitem{YS} C. Young and I. Studebaker, \emph{Sharp asymptotics for the solvability probability of random stable roommates}, arXiv:2610.07741v1, 6 October 2026.
+\end{thebibliography}
+\end{document}
+

@@ -41,6 +41,10 @@ For the [largest-Hessian operator](truncated-laplacian-circumradius-dirichlet/RE
 
 </details>
 
+## Delay equations
+
+**[Complex balance and fixed delays](delayed-complex-balance/README.md).** For strictly positive continuous histories, every solution converges to the unique positive equilibrium in its delayed compatibility class. Each reaction may have a different finite delay on production.
+
 ---
 
 [All papers](../../catalog/index.md) · [Lean](../../catalog/formalization.md)

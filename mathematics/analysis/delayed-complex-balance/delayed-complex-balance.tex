@@ -1,0 +1,286 @@
+\documentclass[11pt]{article}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[letterpaper,margin=1.05in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\usepackage[T1]{fontenc}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{.35em}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{3em}
+\title{Persistence and Global Convergence in Complex-Balanced Mass-Action Systems with Arbitrary Fixed Reaction Delays}
+\author{Felix Dongting Fei}
+\date{January 2, 2027}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that every delayed mass-action system with a positive complex-balanced equilibrium has a unique positive equilibrium in the compatibility class of any strictly positive continuous initial history, and that the corresponding solution exists globally and converges to this equilibrium. Reactions may have different finite nonnegative delays, and boundary equilibria need not be absent. The decisive step is a finite-window comparison theorem for bounded positive delayed mass-action trajectories, which applies even to networks that are not weakly reversible. A finite closure of monomial ideals bounds each coordinate from above and below by the same polynomial of a common earlier state. A source-complex transport variable then evolves by the original weakly reversible reaction graph with time-dependent rates bounded above and away from zero. An invariant-polytope construction for ordinary mass-action systems yields persistence. Combining persistence with the delayed entropy functional gives global convergence.
+
+\end{abstract}
+
+\section{The delayed system and the results}
+
+Let \(d\ge1\), let \(\mathcal C\subseteq\mathbb Z_{\ge0}^d\) be a finite set of complexes, and let \(E\) be a finite set of labeled reactions \(e:y_e\to y'_e\) between complexes, with constants \(k_e>0\) and delays \(\tau_e\in[0,\infty)\). Parallel reactions are harmless. Write \(S=\operatorname{span}\{y'_e-y_e:e\in E\}\), \(T=\max_e\tau_e\) (zero if \(E\) is empty), and \(x^y=\prod_{j=1}^d x_j^{y_j}\), with zero powers equal to one. The initial history \(\varphi:[-T,0]\to(0,\infty)^d\) is continuous. We consider the consuming-initiating, producing-after-delay model
+\begin{equation*}
+\dot x(t)=\sum_{e\in E}k_e\bigl[x(t-\tau_e)^{y_e}y'_e-x(t)^{y_e}y_e\bigr],\qquad
+t\ge0,\quad x|_{[-T,0]}=\varphi. \tag{1}
+\end{equation*}
+This is the model in Lipt\'ak et al. [1], Eq. (2). No delays are imposed on the consumption term; a different convention that delays consumption is not covered.
+
+For a history \(\phi\) define the continuous map
+\begin{equation*}
+Z(\phi)=\phi(0)+\sum_e k_e y_e\int_{-\tau_e}^{0}\phi(s)^{y_e}\,ds. \tag{2}
+\end{equation*}
+The delayed positive compatibility class of \(\varphi\) consists of the strictly positive continuous histories \(\phi\) with \(Z(\phi)-Z(\varphi)\in S\). Identify a vector with the corresponding constant history. We prove below that \(Z(x_t)-Z(\varphi)\in S\) along (1), where \(x_t(s)=x(t+s)\).
+
+The network is weakly reversible if the target of each reaction has a directed path back to its source. A vector \(q>0\) is complex balanced if, at each complex \(\eta\),
+\begin{equation*}
+\sum_{e:y_e=\eta} k_eq^{y_e}
+=\sum_{e:y'_e=\eta}k_eq^{y_e}. \tag{3}
+\end{equation*}
+Such a network is weakly reversible: the strictly positive fluxes \(k_eq^{y_e}\) are balanced at every vertex. If an edge lacked a return path, the set reachable from its target would have no outgoing edge but would have a strictly positive incoming edge, violating the summed balance.
+
+\textbf{Theorem 1.} Suppose (3) holds at some \(q>0\). For every strictly positive continuous initial history \(\varphi\), (1) has a unique global positive solution. Its delayed compatibility class contains exactly one positive equilibrium \(q_\varphi\), and
+\begin{equation*}
+\lim_{t\to\infty}\sup_{-T\le s\le0}\|x(t+s)-q_\varphi\|=0.
+\end{equation*}
+Each concentration has positive infimum on the forward trajectory. There is no hypothesis excluding boundary equilibria, no requirement of equal delays, no restriction on reaction order, and no assumption that the compatibility class is bounded.
+
+\textbf{Theorem 2 (bounded delayed weakly reversible persistence).} For a weakly reversible network, every bounded global positive solution of (1) has \(\inf_{t\ge0}x_i(t)>0\) for each \(i\). Boundedness is an assumption of this theorem; we do not assert unconditional boundedness of delayed weakly reversible systems.
+
+The key estimate applies independently of either balance condition.
+
+\section{Multiplicative finite-window comparison}
+
+\textbf{Theorem 3.} Let \(x\) be a bounded global positive solution of (1). For every fixed \(L\ge0\) there are \(C_L\ge1\) and \(t_*\ge0\), depending on the network, delays and an upper bound for the trajectory (including its initial history), such that
+\begin{equation*}
+C_L^{-1}x_i(t)\le x_i(t+s)\le C_L x_i(t)
+\quad(1\le i\le d,\ t\ge t_*,\ 0\le s\le L). \tag{4}
+\end{equation*}
+The constants do not depend on any lower bound for the trajectory.
+
+Choose \(M\ge1\) bounding all coordinates of \(x\) on \([-T,\infty)\), and put \(u=x/M\), with \(0<u_i\le1\). The rescaled coefficients in (1) are \(\widehat k_e=k_eM^{|y_e|-1}>0\), where \(|y|=\sum_j y_j\). If \((y_e)_i>0\), then \(u^{y_e}\le u_i\). Fix \(K\ge1\) at least as large as every consumption coefficient sum \(\sum_e\widehat k_e(y_e)_i\). We have
+\begin{equation*}
+u_i'(t)\ge-Ku_i(t),\qquad
+u_i'(t)+Ku_i(t)\ge\sum_e\widehat k_e(y'_e)_i\,u(t-\tau_e)^{y_e}. \tag{5}
+\end{equation*}
+In particular, \(u_i(s)\le e^{K(t-s)}u_i(t)\) for \(0\le s\le t\). This proves one direction of (4).
+
+\subsection{Finite monomial closure}
+
+In the polynomial ring \(\mathbb Q[X_1,\ldots,X_d]\), recursively define monomial ideals
+\begin{equation*}
+I_i^0=(X_i),\qquad
+I_i^{m+1}=I_i^m+\sum_{e:(y'_e)_i>0}\prod_{j=1}^d(I_j^m)^{(y_e)_j}. \tag{6}
+\end{equation*}
+A zeroth power is the unit ideal and an empty sum is zero. Each chain increases and hence stabilizes by the ascending chain condition (equivalently Dickson's lemma for monomial ideals). Because there are only finitely many species, there is a common finite \(N\) with all \(I_i^{N+1}=I_i^N\); the recursion then stays fixed. Write \(I_i=I_i^N\). Let \(G_i\) be the finite set of exponents of the minimal monomial generators of \(I_i\), and put
+\begin{equation*}
+P_i(a)=\sum_{v\in G_i} a^v,\qquad a\in[0,\infty)^d. \tag{7}
+\end{equation*}
+The generators are nonempty since \(X_i\in I_i\). Thus \(P_i(a)\ge a_i\) on \([0,1]^d\), because a minimal generator divides \(X_i\).
+
+There are constants \(A,B\ge1\), depending only on the full source vectors \(y_e\) and the supports of the target vectors \(y'_e\), such that for all \(a\in[0,1]^d\),
+\begin{equation*}
+\prod_jP_j(a)^{(y_e)_j}\le A P_i(a)
+\quad\text{if }(y'_e)_i>0, \qquad
+P_i(P_1(a),\ldots,P_d(a))\le B P_i(a). \tag{8}
+\end{equation*}
+For the first inequality expand the product. Every resulting monomial belongs to \(I_i\) by the fixed point identity (6), hence is divisible by a minimal generator \(X^v\) and is at most \(a^v\le P_i(a)\) at the specified \(a\). Taking total multiplicity bounds the expansion.
+
+For the substitution inequality, define finite raw exponent sets \(A_i^0=\{e_i\}\) and let \(A_i^{m+1}\) consist of \(A_i^m\) and all sums
+\begin{equation*}
+\sum_j\sum_{\ell=1}^{(y_e)_j}v_{j,\ell},
+\quad (y'_e)_i>0,\qquad v_{j,\ell}\in A_j^m. \tag{9}
+\end{equation*}
+Here \(e_i\) is the \(i\)-th coordinate vector. Empty sums in (9) give the exponent zero. The monomials in \(A_i^m\) generate exactly \(I_i^m\), by the product and sum rules for monomial ideals. Minimality therefore gives \(G_i\subseteq A_i^N\): a minimal generator cannot be a proper multiple of one of these generators. Each exponent in \(A_i^m\) has a rooted derivation tree of depth at most \(m\); start with a node labeled \(i\), and either leave it as a leaf or expand it via a reaction with \((y'_e)_i>0\), giving \((y_e)_j\) children labeled \(j\) for every \(j\). Only unexpanded leaves contribute to the exponent. A reaction of order zero gives no children and the monomial one.
+
+Now take \(v\in G_i\) and a corresponding finite tree. Every monomial in \(\prod_jP_j(a)^{v_j}\) results from replacing each unexpanded leaf labeled \(j\) by a tree for some generator in \(G_j\). Grafting all these finite trees produces a valid finite derivation tree rooted at \(i\), of depth at most \(2N\). By (9) its monomial lies in \(I_i^{2N}=I_i\). Zero-arity reaction nodes remain unchanged. Thus every monomial in the finite expansion of \(P_i(P(a))\) has a minimal divisor in \(I_i\). Bounding it by that divisor on \([0,1]^d\) proves the second inequality in (8). This is a formal substitution property, not just closure under ordinary multiplication.
+
+\subsection{Uniform upper bounds on fixed windows}
+
+Take \(t_0\ge T\) and put \(a=u(t_0)\in(0,1]^d\). By (5) the entire history on \([t_0-T,t_0]\) satisfies \(u_i(s)\le e^{KT}a_i\le e^{KT}P_i(a)\). Set \(D=\max(1,\max_e|y_e|)\), using the empty maximum zero. The first inequality of (8) gives a constant \(C\ge1\) such that
+\begin{equation*}
+\sum_e\widehat k_e(y'_e)_i\prod_jP_j(a)^{(y_e)_j}\le C P_i(a)
+\end{equation*}
+for every \(i\) and every \(a\in[0,1]^d\). Let \(w_0=2e^{KT}\). Use \(w=w_0\) on the history interval and solve \(w'=2Cw^D,\ w(t_0)=w_0\), to the right of \(t_0\). For some uniform \(\delta>0\) the increasing solution satisfies \(w(t)\le W<\infty\) on \([t_0,t_0+\delta]\), with \(W,\delta\) independent of \(a,t_0\).
+
+The functions \(w(t)P_i(a)\) strictly dominate \(u_i(t)\) on this interval. They strictly dominate the prescribed history, and at a putative first contact of coordinate \(i\), positivity and monotonicity of the production monomials, the nonpositive consumption term, and \(1\le w_0\le w(t-\tau_e)\le w(t)\) give, since \(w(t-\tau_e)^{|y_e|}\le w(t)^D\) even for zero-order reactions,
+\begin{equation*}
+u_i'(t)\le Cw(t)^D P_i(a)<w'(t)P_i(a),
+\end{equation*}
+contradicting contact from below. The argument permits zero delays since all coordinates are bounded at a first contact. Consequently
+\begin{equation*}
+u_i(t_0+s)\le W P_i(a)\qquad (0\le s\le\delta). \tag{10}
+\end{equation*}
+
+For any fixed horizon \(H<\infty\), restart (10) on successive intervals of length \(\delta\), using the new baseline \(b=u(t_j)\), \(t_j=t_0+j\delta\). The required history inequality still follows from (5) as \(t_j\ge T\). If \(b_i\le C_jP_i(a)\) for every \(i\), with \(C_j\ge1\), monotonicity and finiteness of the degrees give
+\begin{equation*}
+P_i(b)\le P_i(C_jP(a))
+\le C_j^{d_0}P_i(P(a))\le B C_j^{d_0}P_i(a),
+\end{equation*}
+where \(d_0=\max(1,\max_{i,v\in G_i}|v|)\). This is valid even if \(C_jP(a)\) has coordinates exceeding one: the substitution inequality of (8) is only applied to the original \(a\in[0,1]^d\). Now (10) yields the next bound with \(C_{j+1}=\max(1,WB C_j^{d_0})\). Start with \(C_0=1\) because \(a_i\le P_i(a)\). Finitely many restarts cover the fixed horizon. Thus there exists \(C(H)<\infty\), independent of \(a,t_0\), satisfying
+\begin{equation*}
+u_i(t_0+s)\le C(H)P_i(a)\qquad(0\le s\le H). \tag{11}
+\end{equation*}
+
+\subsection{Uniform lower bounds on the same windows}
+
+Set \(L_0=T+1\) and \(H_0=NL_0\). We show inductively that there are \(c_m>0\), independent of \(a,t_0\), such that for every \(v\in A_i^m\)
+\begin{equation*}
+u_i(t)\ge c_m a^v
+\qquad(t_0+mL_0\le t\le t_0+H_0,\quad m=0,\ldots,N). \tag{12}
+\end{equation*}
+At \(m=0\) this follows from (5) with \(c_0=e^{-KH_0}\). If an exponent in step \(m+1\) belongs to \(A_i^m\), retain the previous bound on the smaller interval. Otherwise select one reaction and one representation as in (9). For every
+\begin{equation*}
+s\in J_m=[t_0+mL_0+T,\ t_0+mL_0+T+1]
+\end{equation*}
+the delayed source time lies in the previous lower-bound window \([t_0+mL_0,t_0+H_0]\). Multiplying one lower bound per factor gives
+\begin{equation*}
+u(s-\tau_e)^{y_e}\ge c_m^{|y_e|}a^v.
+\end{equation*}
+For an order-zero reaction both sides equal one before the appropriate reaction coefficient is included. By the integrating factor in (5), for \(t_0+(m+1)L_0\le t\le t_0+H_0\),
+\begin{equation*}
+\begin{aligned}
+u_i(t)&\ge \widehat k_e(y'_e)_i
+\int_{J_m} e^{-K(t-s)}u(s-\tau_e)^{y_e}\,ds\\
+&\ge e^{-KH_0}\widehat k_e(y'_e)_i c_m^{|y_e|}a^v.
+\end{aligned}
+\end{equation*}
+The prior value and all other production terms are nonnegative. Finiteness gives one \(c_{m+1}>0\) as the minimum of \(c_m\) and the finitely many relevant positive constants; if there are no new exponents simply keep \(c_m\). This proves (12). Since \(G_i\subseteq A_i^N\), the maximum of the lower bounds at \(t_0+H_0\) is at least the arithmetic mean,
+\begin{equation*}
+u_i(t_0+H_0)\ge c_*P_i(a),\qquad
+c_*=c_N/\max_i|G_i|>0. \tag{13}
+\end{equation*}
+If \(N=0\), this is just the bound for initial leaves, with no integrations required.
+
+For the desired fixed \(L\), let \(t\ge T+H_0\) and take \(t_0=t-H_0\). From (11) with \(H=H_0+L\) and (13) we obtain
+\begin{equation*}
+u_i(t+s)\le C(H_0+L)P_i(a)\le (C(H_0+L)/c_*)u_i(t)
+\quad(0\le s\le L).
+\end{equation*}
+Together with the reverse bound in (5), this is (4). Undo scaling. For a backward shift by \(\tau_e\le T\), apply (4) at \(t-\tau_e\ge T+H_0\), so all backward comparisons hold when \(t\ge2T+H_0\). This proves Theorem 3.
+
+\section{Source-complex transport and rate-box confinement}
+
+Define \(z(t)=Z(x_t)\) by (2). Differentiating the integrals gives the exact cancellation
+\begin{equation*}
+\dot z(t)=\sum_e k_e x(t-\tau_e)^{y_e}(y'_e-y_e). \tag{14}
+\end{equation*}
+Thus \(z(t)-z(0)\in S\), proving invariance of the delayed class.
+
+Suppose \(x\) is bounded and positive as in Theorem 2. Each \(z_i\ge x_i\). With the earlier fixed upper bound \(M\ge1\), if \((y_e)_i>0\), then
+\begin{equation*}
+x(s)^{y_e}\le M^{|y_e|-1}x_i(s)
+\le M^{|y_e|-1}e^{KT}x_i(t)\quad(t-\tau_e\le s\le t,\ t\ge T),
+\end{equation*}
+using (5). Consequently there exists a finite \(C_z\ge1\) such that
+\begin{equation*}
+x_i(t)\le z_i(t)\le C_z x_i(t)\qquad(t\ge T). \tag{15}
+\end{equation*}
+Equations (14)--(15) and Theorem 3 give
+\begin{equation*}
+\dot z(t)=\sum_e\widetilde k_e(t)z(t)^{y_e}(y'_e-y_e),\qquad
+\widetilde k_e(t)=k_e\frac{x(t-\tau_e)^{y_e}}{z(t)^{y_e}}. \tag{16}
+\end{equation*}
+All \(\widetilde k_e(t)\) are continuous, and on the half-line \(t\ge t_1=2T+H_0\) they lie in a fixed positive rate box \([k_-,k_+]\), by the coordinatewise two-sided ratio bounds, (15), and finiteness. Order-zero reactions have constant effective rates. Empty networks have constant trajectories and need no rate-box argument.
+
+To apply the finite affine-label construction of OpenAI [2], we explicitly extend its confinement proof to the rate box. Its stated Theorem 1.1 and Proposition 3.3 concern \textbf{constant} positive rates, not variable rates.
+
+\textbf{Lemma 4 (uniform rate-box confinement).} Let \(z:[t_1,\infty)\to(0,\infty)^d\) solve (16) on a finite weakly reversible graph with continuous rates \(0<k_-\le\widetilde k_e(t)\le k_+<\infty\). The trajectory stays in a compact subset of the positive orthant.
+
+\emph{Proof.} An edgeless graph gives a constant trajectory. Otherwise let \(\mathcal D\) be the finite set of coordinate vectors and all nonzero differences of complexes. Apply OpenAI's [2] Lemma 2.1 and Corollary 2.2 on \([-1,1]^d\) with tolerance
+\begin{equation*}
+E(r)=\min\bigl(\{1/2\}\cup\{|r\cdot v|/(2\|v\|_1):v\in\mathcal D,\ r\cdot v\ne0\}\bigr).
+\end{equation*}
+The cited lemma allows any strictly positive tolerance on the cube, without continuity. Ours is positive at each point because the minimum omits vanishing pairings and the set is finite. The lemma and its corollary yield finitely many slopes \(r_\lambda\in[-1,1]^d\), independent of \(h\in(0,h_0)\), and offsets \(c_\lambda(h)\). At \(z=(h^{p_1},\ldots,h^{p_d})\in[h,h^{-1}]^d\), every active slope in \(F_h(z)=\min_\lambda(r_\lambda\cdot z+c_\lambda(h))\) satisfies \(\|p-r_\lambda\|_\infty<E(r_\lambda)\). Let \(H>0\) be half the minimum of one and every nonzero \(|r_\lambda\cdot v|\) over this finite family. Any nonzero slope comparison then agrees in sign with the corresponding exponent comparison, whose magnitude is at least \(H\), as in [2] Eqs. (3.3)--(3.5). In particular
+\begin{equation*}
+r_\lambda\cdot y<r_\lambda\cdot y'
+\quad\Longrightarrow\quad z^{y'}\le h^Hz^y. \tag{17}
+\end{equation*}
+Choose one \(h\in(0,\min(1,h_0))\) after these slopes and \(H\) have been fixed, with the exponents of \(z(t_1)\) in base \(h\) having absolute values \(<H\), and \(h^H|E|k_+<k_-\). Any active slope at \(z(t_1)\) is zero by the coordinate comparison. Thus there exists a constant branch \(B_0=F_h(z(t_1))\), and \(F_h\le B_0\) everywhere. This branch cannot be active on the boundary of \([h,h^{-1}]^d\), where the exponent vector has norm \(\|p\|_\infty=1\) and the activity tolerance for slope zero is \(1/2\). No boundary point attains \(B_0\).
+
+At a time with \(z(t)\) in the box, order the complexes by levels of any active slope. Across a cut between consecutive distinct levels, if a reaction crosses downward, weak reversibility supplies a return path containing an upward crossing. By (17), the source monomial of every downward crossing is at most \(h^H\) times that of the chosen upward crossing. The rate-box bound \(h^H|E|k_+<k_-\) shows that the sum of downward fluxes is smaller than this upward flux. If no downward crossing exists, the net upward flux is nonnegative. Explicitly, let \(s_1<\cdots<s_m\) be the levels and let \(J_j\) be upward minus downward flux across the cut just above \(s_j\). Each edge from level \(s_a\) to level \(s_b\) contributes its flux times \(s_b-s_a\) to the weighted sum, by telescoping in either direction. Hence
+\[
+ r_\lambda\cdot\dot z(t)=\sum_{j=1}^{m-1}(s_{j+1}-s_j)J_j\ge0.
+\]
+This includes the empty sum when all levels coincide. This is the pointwise argument of [2] Lemma 3.1. The same choice of \(h\) works at every time and no derivative of a rate coefficient is used.
+
+By [2] Lemma 3.2, the right derivative of a finite affine minimum along a continuously differentiable curve equals the minimum derivative among its active branches. On a compact time interval the minimum of these finitely many \(C^1\) branches is Lipschitz. Its almost-everywhere derivative is thus nonnegative, and absolute continuity implies that \(F_h(z(t))\) is nondecreasing on any time segment within the box, and remains \(B_0\) there since it starts at \(B_0\) and is bounded by \(B_0\). If the trajectory left the interior, continuity gives a first boundary time; its endpoint would attain \(B_0\), already excluded. It stays in \([h,h^{-1}]^d\), proving the lemma.
+
+Lemma 4 gives \(z_i(t)\ge h>0\) eventually. By (15), \(x_i(t)\ge h/C_z\) there. Earlier coordinates have a positive infimum on the compact time interval by continuity and strict positivity. This proves Theorem 2.
+
+\section{Global attraction for complex balance}
+
+Let \(q>0\) satisfy (3), and define \(H(a\mid b)=a\log(a/b)-a+b\) for \(a\ge0,b>0\), extending at zero. It is nonnegative, zero only at \(a=b\), and tends to infinity as \(a\to\infty\). The function
+\begin{equation*}
+V(\phi)=\sum_iH(\phi_i(0)\mid q_i)
++\sum_e k_e\int_{-\tau_e}^0 H(\phi(s)^{y_e}\mid q^{y_e})\,ds \tag{18}
+\end{equation*}
+on continuous nonnegative histories is the Lyapunov--Krasovskii functional of [1], Eq. (13). It is continuous even at boundary histories. Its second sum is nonnegative, and the first controls the current vector by coercivity.
+
+Local existence and uniqueness up to a maximal time follow from the standard local theory of retarded functional differential equations, since the finitely many evaluations and polynomial functions in (1) define a locally Lipschitz function on the history Banach space. Alternatively one can use the method of steps, treating zero-delay terms locally as polynomial ODE terms. On any finite interval up to a first putative zero coordinate, continuity bounds all coordinates; quasi-positivity implies \(x_i'\ge-Kx_i\) on that interval for a finite \(K\). Gr\"onwall excludes the zero. Thus a solution from a strictly positive history remains positive throughout its maximal interval.
+
+At positive states put
+\begin{equation*}
+a_e=(x(t-\tau_e)/q)^{y_e},\quad b_e=(x(t)/q)^{y'_e},\quad
+c_e=(x(t)/q)^{y_e},\quad \gamma_e=k_eq^{y_e},
+\end{equation*}
+with coordinatewise ratios. Differentiation of (18) gives the state contribution \(\sum_e\gamma_e(a_e\log b_e-c_e\log c_e)\) and the buffer contribution \(\sum_e\gamma_e[c_e\log c_e-c_e-a_e\log a_e+a_e]\). Complex balance grouped at each complex gives \(\sum_e\gamma_e(b_e-c_e)=0\). Hence
+\begin{equation*}
+\frac{d}{dt}V(x_t)=-\sum_e\gamma_e H(a_e\mid b_e)\le0. \tag{19}
+\end{equation*}
+This is the dissipation calculation behind [1], pp. 6--7, and holds as long as the solution is positive.
+
+The entropy sublevel \(V(x_t)\le V(\varphi)\) bounds all current coordinates; the initial history is bounded as well. Therefore the polynomial right side is uniformly bounded throughout the maximal interval, and a finite uniform lower differential coefficient \(K\) is available on that interval. If the maximal time were finite, the bounded derivative would give a continuous trajectory limit there, with all coordinates strictly positive by Gr\"onwall on that finite interval. The terminal history is continuous and local existence extends the solution, a contradiction. This proves global existence, strict positivity and boundedness.
+
+Complex balance implies weak reversibility, so Theorem 2 gives uniform persistence. The forward path belongs to a compact subset of \((0,\infty)^d\) and is uniformly Lipschitz, by the bounded polynomial right side. Let \(t_n\to\infty\) be any sequence. By Arzelà--Ascoli and a diagonal subsequence on nested bounded intervals, the paths \(x(t_n+\cdot)\) converge locally uniformly on all of \(\mathbb R\) to a complete bounded, uniformly positive continuous path \(X\). On each bounded time interval we may pass to the integrated form of (1), using uniform convergence on that interval and its finite delayed extensions. Thus \(X\) solves (1) for all real times and is continuously differentiable.
+
+The decreasing entropy has a finite limit \(V_\infty\ge0\). By continuity of (18) and local uniform convergence, \(V(X_s)=V_\infty\) for each \(s\in\mathbb R\). Equation (19) applied along \(X\) is therefore an equality everywhere; all its positive-weight summands must vanish. For every reaction and all \(s\),
+\begin{equation*}
+(X(s-\tau_e)/q)^{y_e}=(X(s)/q)^{y'_e}. \tag{20}
+\end{equation*}
+Substituting this into (1) and grouping at each complex as in (3) gives
+\begin{equation*}
+\dot X(s)=\sum_e\gamma_e\left[
+(X(s)/q)^{y'_e}y'_e-(X(s)/q)^{y_e}y_e
+\right]=0.
+\end{equation*}
+Thus the complete path, including its history, is a constant positive equilibrium. Equation (14) ensures \(Z(x_{t_n})-Z(\varphi)\in S\), and continuity and closedness of the subspace \(S\) imply \(Z(X_0)-Z(\varphi)\in S\). This establishes existence in the specified delayed class. Using complete time-translates avoids assuming that forward zero dissipation alone makes an arbitrary initial history constant.
+
+For uniqueness (cf. [1], Theorem 4), let \(c>0\) be any positive equilibrium. Equation (19) applied to its constant history implies \((c/q)^{y_e}=(c/q)^{y'_e}\) for every reaction, so \(\log(c/q)\in S^\perp\); the same relations and (3) also show that \(c\) itself is complex balanced. For two positive equilibria \(c,\widetilde c\) in the same delayed class,
+\begin{equation*}
+c-\widetilde c+\sum_e k_e\tau_e y_e(c^{y_e}-\widetilde c^{y_e})\in S,\qquad
+\log c-\log\widetilde c\in S^\perp.
+\end{equation*}
+Taking their dot product gives zero, equal to the sum
+\begin{equation*}
+\sum_i(c_i-\widetilde c_i)\log(c_i/\widetilde c_i)
++\sum_e k_e\tau_e(c^{y_e}-\widetilde c^{y_e})
+\log(c^{y_e}/\widetilde c^{y_e}).
+\end{equation*}
+All summands are nonnegative by strict monotonicity of the logarithm. The first sum vanishes only if \(c=\widetilde c\). Denote the unique positive equilibrium in the class by \(q_\varphi\).
+
+Every sequence of late histories has a subsequence converging uniformly to this same constant history, by the preceding complete-translate argument. Hence the entire history converges uniformly to \(q_\varphi\). This proves Theorem 1. If local asymptotic stability relative to the class is also desired, use (18) with reference \(q_\varphi\): the nonnegative coercive state term and continuity of the functional at the constant history give Lyapunov stability of the present state, and controlling the entire initial history gives the same history-norm stability; the established global convergence then gives relative attraction. An empty reaction set is covered directly: \(S=\{0\}\), the solution is constant for \(t\ge0\), and the unique compatible constant is \(\varphi(0)\).
+
+\section*{References and attribution}
+
+[1] Lipt\'ak, Hangos, Pituk and Szederk\'enyi, \emph{Semistability of complex balanced kinetic systems with arbitrary time delays}, \href{https://arxiv.org/abs/1704.05930}{arXiv:1704.05930}, subsequently Systems \& Control Letters (2018). Eq. (2) is precisely model (1); Theorem 2 proves class invariance, Theorem 4 proves at most one positive equilibrium per delayed class, and Eq. (13) and pp. 6--7 supply the entropy functional and calculation. Their remark following the proof explicitly explains how persistence implies the global statement.
+
+[2] OpenAI, \emph{Boundedness and persistence of weakly reversible mass-action systems}, September 25, 2026, \href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Boundedness-and-persistence-of-weakly-reversible-mass-action-systems-September-25-2026/paper.pdf}{pinned public manuscript a2bbc6fd79ca59f967fa6599169d1e688ca75185}. Lemma 2.1/Corollary 2.2 and Lemmas 3.1--3.2 are invoked within the explicitly proved rate-box confinement lemma; their Theorem 1.1/Proposition 3.3 are not cited as variable-rate theorems.
+
+[3] Komatsu and Nakajima, \emph{Persistence in Chemical Reaction Networks with Arbitrary Time Delays}, SIAM J. Appl. Math. (2019), \href{https://doi.org/10.1137/18M117265X}{doi:10.1137/18M117265X}. Sufficient conditions for persistence.
+
+[4] X. Zhang, C. Gao and D. Dochain, \emph{Network Combination to Persistence of High-dimensional Delayed Complex Balanced Mass-action Systems}, \href{https://arxiv.org/abs/2307.10712}{arXiv:2307.10712}, Automatica (2025). Structured network-combination cases.
+
+[5] Moln\'ar, V\'aghy and Szederk\'enyi, \emph{Stability of biochemical reaction networks with general kinetics and distributed time delays}, J. Math. Chem. (2025). Local stability and uniqueness for a broader distributed-delay model; general non-mass-action kinetics are not asserted here.
+
+[6] Komatsu, \emph{Robust Stability for a Class of Complex Balanced Chemical Reaction Networks with Time Delays and Time Varying Perturbations}, IEEE Control Systems Letters (2026), \href{https://doi.org/10.1109/LCSYS.2026.3700662}{doi:10.1109/LCSYS.2026.3700662}. Requires deficiency zero and absence of boundary equilibria, allows perturbations not asserted here.
+
+The new mechanism is the common monomial polynomial sandwich over fixed time windows (Theorem 3) and its use with the source-complex transport in (14)--(16). The delayed entropy and uniqueness structure and the affine-label construction are credited as existing tools. This is not a proof of unconditional boundedness for general delayed weakly reversible kinetics, nor of the distinct spatial reaction--diffusion problem.
+
+\section*{Acknowledgment}
+AI assistance was used in the mathematical research and preparation of this manuscript.
+
+\end{document}
+

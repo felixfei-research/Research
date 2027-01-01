@@ -1,0 +1,390 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\D}{\mathbb D}
+\newcommand{\Hh}{\mathbb H^2}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\dd}{\,\mathrm d}
+\DeclareMathOperator{\diver}{div}
+\title{Nontangential Boundary Limits of Bounded Minimal Graphs over the Hyperbolic Plane: An Answer to Collin and Rosenberg}
+\author{Felix Dongting Fei}
+\date{January 2, 2027}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We answer a question of Collin and Rosenberg by proving that every bounded minimal
+graph over the complete hyperbolic disk has finite radial limits almost
+everywhere. In fact these limits exist nontangentially. In a conformal
+parameter on the graph, its height is bounded and harmonic. The squared
+intrinsic height gradient determines the modulus of the complex dilatation of the
+horizontal projection, and curvature control gives a Carleson estimate
+for that dilatation. Consequently the boundary projection is strongly
+quasisymmetric, allowing the classical harmonic Fatou theorem to be
+transferred to the original ideal circle with its Lebesgue measure.
+\end{abstract}
+
+\section{Introduction}
+
+Let $\D$ be the unit disk with its Poincar\'e metric
+\[
+ g=\frac{4|\mathrm dz|^2}{(1-|z|^2)^2}.
+\]
+A function $u\in C^2(\D)$ determines a minimal graph in $\Hh\times\R$
+if
+\begin{equation}\label{eq:minimal}
+ \diver_g\left(\frac{\nabla_g u}{\sqrt{1+|\nabla_g u|_g^2}}\right)=0.
+\end{equation}
+In \cite[p.~2358]{CR}, Collin and Rosenberg asked whether a bounded
+solution of \eqref{eq:minimal} has radial limits at almost every point of
+$\partial\D$. The question concerns arbitrary bounded entire solutions:
+no continuous data at the ideal boundary are prescribed. The unbounded
+hyperbolic examples in \cite{CR} show why the height hypothesis is
+essential to this formulation.
+
+\begin{theorem}\label{thm:main}
+Let $u\in C^2(\D)$ be bounded and satisfy \eqref{eq:minimal}. For
+Lebesgue-almost every $\xi\in\partial\D$ there is a real number
+$u^*(\xi)$ such that
+\[
+ \lim_{\substack{w\to\xi,\,w\in\D\\
+          |w-\xi|\leq a(1-|w|)}}u(w)=u^*(\xi)\qquad \text{for every } a>1.
+\]
+In particular, $\lim_{r\uparrow1}u(r\xi)$ exists and is finite almost everywhere.
+\end{theorem}
+
+The analogous Euclidean-disk result and the divergent unbounded
+hyperbolic example were proved in \cite{CR}. Espinar and Rosenberg
+\cite[Theorem~2.1]{ER} established a general divergence-form boundary
+theorem under bounded polar metric-density and coercivity hypotheses;
+the complete Poincar\'e metric does not satisfy their density bound.
+The asymptotic Dirichlet theory of Nelli--Rosenberg and S\`a
+Earp--Toubiana concerns graphs with specified continuous boundary data
+(see \cite[Theorem~2.1]{Heinonen} and \cite[Theorem~5.12]{SET}).
+Even the more recent prescribed asymptotic boundary problem in
+\cite[Theorem~6.1]{DelPrete} starts from a given rectifiable graph
+of a continuous function on the ideal circle. These statements do
+not give an almost-everywhere trace for an arbitrary bounded graph.
+
+The harmonicity of the height and the use of conformal parameters in
+minimal graphs over $\Hh$ are classical; see the discussion on
+pp.~1879--1880 of \cite{CRAnnals}. A change to a conformal parameter
+does not by itself suffice for Theorem~\ref{thm:main}: the exceptional
+null set for a harmonic function is measured in the new ideal circle.
+Even a quasisymmetric boundary homeomorphism can fail to preserve
+null sets. We show that the horizontal projection has a stronger
+distortion property which resolves precisely this issue.
+
+\section{Conformal parametrization and projection distortion}
+
+Write $\Sigma=\{(w,u(w)):w\in\D\}$, let $g_\Sigma$ be the induced
+metric, and denote by $p:\Sigma\to\Hh$ the horizontal projection.
+We regard $\Sigma$ as an oriented surface through the orientation of its
+graph. Put
+\[
+ W=\sqrt{1+|\nabla_g u|_g^2},\qquad \nu=W^{-1}.
+\]
+Local elliptic regularity for \eqref{eq:minimal} gives smoothness of
+$u$: on every compactly contained disk its classical equation is
+uniformly elliptic with locally Lipschitz coefficients in non-divergence
+form. Interior Schauder estimates followed by the usual differentiation
+bootstrap apply.
+
+\begin{lemma}\label{lem:geometry}
+The surface $\Sigma$ is complete and simply connected. There are
+constants $\nu_0>0$ and $C_0\geq1$ such that
+\[
+ \nu\geq \nu_0,\qquad -C_0\leq K_\Sigma\leq -\nu_0^2.
+\]
+There is an orientation-preserving conformal diffeomorphism
+$\Psi:\D\to\Sigma$. Writing
+$\Psi^*g_\Sigma=\Lambda^2|\mathrm dz|^2$ and
+$\rho(z)=2/(1-|z|^2)$, the conformal factor satisfies
+\begin{equation}\label{eq:lower}
+ \Lambda(z)^2\geq c\rho(z)^2
+\end{equation}
+for a constant $c>0$.
+\end{lemma}
+
+\begin{proof}
+The graph metric in base coordinates is $g+\mathrm du^2$ and therefore
+dominates the complete base metric. Since a graph is diffeomorphic to
+its base, it is complete (a Cauchy sequence projects to a convergent
+base sequence and subsequently converges in the graph metric)
+and simply connected.
+
+After adding $\|u\|_\infty+1$ we may apply Spruck's interior gradient
+estimate \cite[Theorem~1.1]{Spruck} to a positive solution of
+\eqref{eq:minimal} on each hyperbolic ball of radius one. The estimate
+includes zero prescribed mean curvature. The balls have identical
+ambient geometry, and the height bound is uniform. Hence
+$W\leq C(\|u\|_\infty)$, which gives $\nu\geq\nu_0>0$.
+
+The vertical component $\nu$ of the upward unit normal is a positive
+Jacobi function, since vertical translation is an ambient isometry.
+In particular the graph is two-sided and stable: if $J=\Delta_\Sigma+
+|A_\Sigma|^2+\operatorname{Ric}(N,N)$, then $J\nu=0$ and for
+$\varphi\in C_c^\infty(\Sigma)$ integration by parts gives
+\[
+ \int_\Sigma \left(|\nabla_\Sigma\varphi|^2-
+   (|A_\Sigma|^2+\operatorname{Ric}(N,N))\varphi^2\right)\dd A
+   =\int_\Sigma\nu^2|\nabla_\Sigma(\varphi/\nu)|^2\dd A\geq0.
+\]
+The complete ambient product has bounded sectional curvature, so the
+curvature estimate of Rosenberg, Souam and Toubiana
+\cite[Corollary~1.1]{RST} bounds $|A_\Sigma|$ globally.
+The ambient sectional curvature of its tangent plane is $-\nu^2$:
+the squared area distortion of its horizontal projection is $\nu^2$.
+The trace of $A_\Sigma$ is zero by minimality.
+The Gauss equation now yields
+\[
+ K_\Sigma=-\nu^2-\tfrac12|A_\Sigma|^2,
+\]
+as asserted.
+
+The surface is a simply connected noncompact Riemann surface with
+curvature bounded above by a negative constant. Its conformal type
+is the disk, since the Ahlfors--Schwarz lemma on increasing planar disks
+rules out the plane. We prove \eqref{eq:lower} directly. In the disk
+coordinate let $f=\rho^2/\Lambda^2$, regarded also as a smooth positive
+function on $\Sigma$. The curvature formula for conformal metrics gives
+\[
+ \Delta_\Sigma\log f
+   =2(f+K_\Sigma)\geq 2(f-C_0).
+\]
+Fix any $x\in\Sigma$ and set $r=d_\Sigma(x,\cdot)$.
+By completeness and nonpositive curvature, $r^2$ is smooth and the
+closed unit ball is compact, by the Cartan--Hadamard and Hopf--Rinow
+theorems. With $\eta=1-r^2$ on that ball, $\eta^2 f$ attains its
+positive maximum at an interior point. At this point,
+\begin{align*}
+0&\geq\Delta_\Sigma\log(\eta^2 f)\\
+ &\geq 2(f-C_0)-\frac{2\Delta_\Sigma r^2}{\eta}
+                   -\frac{2|\nabla_\Sigma r^2|^2}{\eta^2}.
+\end{align*}
+Hence the maximum of $\eta^2f$ is bounded by
+$C_0+\sup_{r\leq1}\Delta_\Sigma r^2+4$, since
+$|\nabla_\Sigma r^2|^2=4r^2$ and $\Delta_\Sigma r^2=4$ at the center, so the displayed supremum is positive. Curvature comparison using
+$K_\Sigma\geq-C_0$ bounds $\Delta_\Sigma r^2$ by
+$2+2r\sqrt{C_0}\coth(r\sqrt{C_0})$, interpreted by continuity at
+$r=0$. The resulting bound is independent of $x$. At $x$ the
+cutoff is one, so $f(x)$ is uniformly bounded. This proves
+\eqref{eq:lower}.
+\end{proof}
+
+Let $F=p\circ\Psi:\D\to\D$ and $h=u\circ F$. The map $F$ is a
+smooth orientation-preserving diffeomorphism, and $h$ is a bounded
+Euclidean harmonic function. Indeed the ambient height has zero Hessian
+and the mean curvature vector of its immersed domain is zero, so
+height is harmonic on $\Sigma$; harmonicity is conformally invariant in
+dimension two.
+
+\begin{lemma}\label{lem:mu}
+The complex dilatation $\mu_F=F_{\bar z}/F_z$ satisfies
+\[
+ |\mu_F|=\frac{1-\nu}{1+\nu}
+       =\frac{|\nabla h|^2}{\Lambda^2(1+\nu)^2},
+\]
+where $\nu$ is evaluated at $\Psi(z)$ and $\nabla h$ is the Euclidean
+gradient. In particular $F$ is quasiconformal and
+\begin{equation}\label{eq:measure}
+ \frac{|\mu_F(z)|^2}{1-|z|^2}
+ \leq C(1-|z|^2)|\nabla h(z)|^2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The horizontal projection subtracts the height component from tangent
+vectors. Thus at a point of $\Sigma$ its pullback of the hyperbolic
+metric equals $g_\Sigma-\mathrm du^2$, where $u$ denotes height on
+the graph. The vertical unit vector has tangential projection
+$\nabla_\Sigma u$ of squared norm $1-\nu^2$.
+Relative to an orthonormal basis of $g_\Sigma$, the eigenvalues of
+$g_\Sigma-\mathrm du^2$ are $1$ and $\nu^2$. The singular values of
+the horizontal projection are therefore $1$ and $\nu$; passage to
+the Euclidean disk coordinates rescales both by the same factor.
+For the resulting plane map the ratio of singular values equals
+$(1+|\mu_F|)/(1-|\mu_F|)$. This gives the first equality, and the
+identity $|\nabla_\Sigma u|^2=\Lambda^{-2}|\nabla h|^2$ gives
+the second. The lower bound for $\nu$ makes $\|\mu_F\|_\infty<1$.
+Finally, $|\mu_F|^2\leq|\mu_F|$, and \eqref{eq:lower} proves
+\eqref{eq:measure}.
+\end{proof}
+
+\section{Carleson control and arclength on the ideal circle}
+
+A positive measure $m$ on the disk is called Carleson if, for a fixed
+constant independent of $\xi$ and $r$,
+$m(B(\xi,r)\cap\D)\leq Cr$ for $\xi\in\partial\D$ and $0<r<2$.
+We use Euclidean disks in this definition.
+
+\begin{lemma}\label{lem:carleson}
+If $h$ is bounded and harmonic in $\D$, then
+$(1-|z|^2)|\nabla h|^2\dd A$ is a Carleson measure.
+\end{lemma}
+\begin{proof}
+For $a\in\D$ the logarithmic Green function of the disk is
+\[
+ G(a,z)=\log\left|\frac{1-\bar a z}{z-a}\right|
+   =\frac12\log\left(1+\frac{(1-|a|^2)(1-|z|^2)}{|z-a|^2}\right).
+\]
+Green's formula for $h^2$, with $\Delta h^2=2|\nabla h|^2$,
+on disks of radius $R<1$ containing $a$ implies
+\[
+ \int_\D G(a,z)|\nabla h(z)|^2\dd A(z)\leq\pi\|h\|_\infty^2
+\]
+after increasing $R$ to one (the disk Green functions increase to
+$G$). There is no boundary continuity assumption. Let
+$\xi\in\partial\D$, $0<r<1/4$ and $a=(1-r)\xi$. On
+$B(\xi,r)\cap\D$ we have $|z-a|\leq2r$,
+$1-|a|^2\geq r$ and $0<1-|z|\leq r$.
+It follows from the displayed Green formula that
+$G(a,z)\geq c(1-|z|)/r$ for a universal $c>0$ (use
+$\log(1+x)\geq x/(1+x)$ with $x=(1-|z|)/(4r)$).
+The resulting bound on the ball is $C\|h\|_\infty^2r$, since
+$1-|z|^2\leq2(1-|z|)$. For $r\geq1/4$ use $a=0$ and
+$G(0,z)=-\log|z|\geq1-|z|$ to bound the entire disk integral.
+\end{proof}
+
+For completeness we spell out the particular consequence of the
+Carleson-dilatation theorem needed here.
+\begin{lemma}\label{lem:weld}
+Let $F$ be a quasiconformal homeomorphism of $\D$ onto itself.
+If $|\mu_F(z)|^2(1-|z|^2)^{-1}\dd A$ is Carleson, then the
+boundary homeomorphism $b=F|_{\partial\D}$ takes every arclength-null
+set to an arclength-null set.
+\end{lemma}
+\begin{proof}
+We use Theorem~A of Shen--Wei \cite{SW}, namely the implication
+(B1)$\Rightarrow$(B5) for a conformal map extending
+quasiconformally across the circle with exterior Carleson dilatation.
+That theorem, building on the works cited there including
+Fefferman--Kenig--Pipher \cite{FKP}, requires no smallness of the
+Carleson norm.
+
+We may first postcompose $F$ by a disk automorphism sending $F(0)$ to zero. This leaves the complex dilatation unchanged. The boundary automorphism and its inverse are smooth with bounded derivatives, so a null-set conclusion for the normalized map gives the same conclusion for $b$. With this normalization the reflected map fixes infinity.
+
+The quasiconformal map $F$ extends homeomorphically to the closed disk.
+Reflect it by $j(z)=1/\bar z$ to obtain the quasiconformal map
+$F_e=j\circ F\circ j$ of the exterior disk $\D^*$. Its boundary
+value is $b$. The exterior dilatation has magnitude
+$|\mu_{F_e}(z)|=|\mu_F(j(z))|$, so
+$|\mu_{F_e}|^2(|z|^2-1)^{-1}\dd A$ is Carleson on $\D^*$.
+Indeed Euclidean reflection is uniformly bi-Lipschitz near the
+unit circle with the boundary distances comparable; away from the
+circle the density is bounded and for large $|z|$ it is
+$O(|z|^{-2})$. The mass in a boundary-centered ball of large radius
+$R$ is $O(1+\log R)$; this also satisfies the required linear bound.
+
+By the measurable Riemann mapping theorem there is a sphere
+quasiconformal homeomorphism $Q$, fixing infinity, whose complex
+dilatation equals $0$ in $\D$ and $\mu_{F_e}$ in $\D^*$.
+Thus $q=Q|_\D$ is conformal on the disk, and
+$k=Q\circ F_e^{-1}$ is conformal on $\D^*$, since $Q$ and $F_e$
+have the same complex dilatation there. In this normalization $k(\infty)=\infty$. Their boundary maps yield
+the conformal welding $q^{-1}\circ k=b^{-1}$. The extension
+$Q$ satisfies condition (B1) of \cite[Theorem~A]{SW};
+therefore $b^{-1}$ is strongly quasisymmetric. Strong
+quasisymmetry is invariant under inversion
+\cite[Remark~3.1]{SW}. In particular $b$ is strongly
+quasisymmetric, which means that for each $\varepsilon>0$ there
+is $\delta>0$ such that $|E|\leq\delta|I|$ implies
+$|b(E)|\leq\varepsilon|b(I)|$ for measurable sets $E$ in
+any circle arc $I$. Here lengths are arclengths.
+Cover the circle by finitely many fixed arcs $I_j$. For a Borel null set $E$ its image is Borel by homeomorphism. Apply the implication to each $E\cap I_j$ to obtain
+$|b(E)|\le\varepsilon\sum_j|b(I_j)|$. Letting $\varepsilon$ decrease to zero proves the claim for Borel null sets. Every arclength-null set lies in a Borel null set, so completeness gives the general case.
+\end{proof}
+
+\section{Proof of the boundary limit theorem}
+
+By Lemmas~\ref{lem:mu} and \ref{lem:carleson}, the projection $F$
+satisfies the hypothesis of Lemma~\ref{lem:weld}.
+In particular, the boundary map $b$ preserves null sets in the
+direction from the conformal parameter circle to the original
+base circle.
+
+The inverse $P=F^{-1}$ extends quasiconformally to the sphere by
+reflection. Hence it is quasisymmetric with respect to the spherical
+metric, which is comparable to the Euclidean metric on the closed
+disk. We verify explicitly what this implies for approach regions.
+For $w\in\D$ and $\xi\in\partial\D$ suppose
+$|w-\xi|\leq a(1-|w|)$.
+Choose $\eta\in\partial\D$ so that
+$|P(w)-P(\eta)|=\dist(P(w),\partial\D)$. The boundary image is
+the entire circle, so this choice exists. We have
+$|w-\eta|\geq 1-|w|$, and quasisymmetry applied to the three
+points yields
+\[
+ |P(w)-P(\xi)|
+ \leq C_a |P(w)-P(\eta)|
+ = C_a(1-|P(w)|).
+\]
+Take $C_a>1$ so that this also holds for $\eta=\xi$. Thus the inverse
+takes each fixed nontangential region into a nontangential region with
+vertex $b^{-1}(\xi)$.
+
+The classical Fatou theorem applied to the bounded harmonic function
+$h$ on the conformal parameter disk gives finite nontangential limits
+outside an arclength-null set $N\subset\partial\D$.
+Lemma~\ref{lem:weld} makes $b(N)$ arclength-null. For
+$\xi\notin b(N)$, as $w\to\xi$ in a fixed nontangential region,
+$P(w)\to b^{-1}(\xi)\notin N$ in a nontangential region.
+Since $u(w)=h(P(w))$, the desired limit follows.
+This proves Theorem~\ref{thm:main}.
+
+\paragraph{Acknowledgment.}
+AI assistance was used in developing the proof and preparing the manuscript.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}
+\small
+\bibitem{CR}
+P. Collin and H. Rosenberg,
+Asymptotic values of minimal graphs in a disc,
+\emph{Ann. Inst. Fourier (Grenoble)} \textbf{60} (2010), 2357--2372.
+\bibitem{CRAnnals}
+P. Collin and H. Rosenberg,
+Construction of harmonic diffeomorphisms and minimal graphs,
+\emph{Ann. of Math. (2)} \textbf{172} (2010), 1879--1906.
+\bibitem{ER}
+J. M. Espinar and H. Rosenberg,
+Fatou's theorem and minimal graphs,
+\emph{J. Math. Pures Appl.} \textbf{93} (2010), 436--448.
+\bibitem{Heinonen}
+E. Heinonen,
+Survey on the asymptotic Dirichlet problem for the minimal surface equation,
+arXiv:1909.08437 (2019).
+\bibitem{SET}
+R. S\`a Earp and E. Toubiana,
+Minimal graphs in $\mathbb H^n\times\mathbb R$ and $\mathbb R^{n+1}$,
+\emph{Ann. Inst. Fourier (Grenoble)} \textbf{60} (2010), 2373--2402.
+\bibitem{DelPrete}
+A. Del Prete,
+Constant mean curvature graphs with prescribed asymptotic values in
+$\mathbb E(-1,\tau)$,
+\emph{J. Math. Anal. Appl.} \textbf{555} (2026), article 130169.
+\bibitem{Spruck}
+J. Spruck,
+Interior gradient estimates and existence theorems for constant mean
+curvature graphs in $M^n\times\mathbb R$,
+\emph{Pure Appl. Math. Q.} \textbf{3} (2007), 785--800.
+\bibitem{RST}
+H. Rosenberg, R. Souam and E. Toubiana,
+General curvature estimates for stable $H$-surfaces in 3-manifolds and
+applications,
+\emph{J. Differential Geom.} \textbf{84} (2010), 623--648.
+\bibitem{SW}
+Y. Shen and H. Wei,
+Universal Teichm\"uller space and BMO,
+\emph{Adv. Math.} \textbf{234} (2013), 129--148.
+\bibitem{FKP}
+R. Fefferman, C. Kenig and J. Pipher,
+The theory of weights and the Dirichlet problems for elliptic equations,
+\emph{Ann. of Math. (2)} \textbf{134} (1991), 65--124.
+\end{thebibliography}
+\end{document}
+

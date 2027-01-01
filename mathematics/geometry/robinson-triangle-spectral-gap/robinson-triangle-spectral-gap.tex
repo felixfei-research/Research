@@ -1,0 +1,520 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=29mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ph}{\varphi}
+\newcommand{\tri}{\mathsf{T}}
+\newcommand{\spc}{\operatorname{spec}}
+\newcommand{\diag}{\operatorname{diag}}
+\title{A Certified Bounded Spectral Gap for the Laplacian of the Robinson Triangle Tile Graph}
+\author{Felix Dongting Fei}
+\date{January 2, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that the combinatorial Laplacian $L$ of the tile graph of the
+Robinson triangle tiling has a bounded spectral gap. In fact,
+\[
+ \spc(L)\cap(1071/400,1079/400)=\varnothing.
+\]
+This answers the existence part of Question~8.8 of Damanik, Embree,
+Fillman and Mei. We use an exact classification of collared triangles
+under substitution, together with a partition of unity on the inflated
+tiling. Only nine finite matrix inequalities are required. They are
+verified by integer Gram certificates, and the passage from these
+inequalities to the infinite operator has an explicit error bound.
+\end{abstract}
+
+\section{The operator and statement}
+
+Let $\tri$ be a Robinson triangle tiling of the plane, with the four
+decorated prototiles and substitution specified in
+\cite[Definition~2.4]{DEFM}. We use the substitution hull: each finite patch must occur, up to a decoration-preserving isometry, in some iterate $S^m(P)$ of a single prototile. Its tile graph has a vertex for each
+triangle and an edge between triangles sharing a whole edge. The graph
+is $3$-regular. Write $A$ for its adjacency operator,
+acting on $\ell^2(\tri)$, and
+\[
+                 L=3I-A .
+\]
+Damanik, Embree, Fillman and Mei proved that $2$ and $4$ are spectral
+values \cite[Theorem~1.5]{DEFM}. Their finite-patch calculations
+suggested the presence of several gaps, and they asked whether the
+spectrum has a nontrivial gap and whether it has infinitely many
+\cite[Question~8.8]{DEFM}. Colbrook, Embree and Fillman have since
+computed finer approximations, exposing the spectral pollution of
+ordinary finite sections \cite[Section~6]{CEF}.
+The following theorem settles the first of the two questions.
+
+\begin{theorem}\label{thm:main}
+For every Robinson triangle tiling $\tri$ associated with the substitution
+of \cite[Definition~2.4]{DEFM},
+\[
+ \left\|\left(L-\frac{43}{16}I\right)u\right\|_2^2
+ >\frac{1}{10000}\|u\|_2^2\qquad (u\ne0).
+\]
+Consequently $(1071/400,1079/400)$ lies in a bounded component of
+$\mathbb R\setminus\spc(L)$.
+\end{theorem}
+
+The method is related to the local-patch approach of Hege, Moscolari
+and Teufel \cite{HMT1,HMT2}: rigorous spectral exclusion follows
+from local singular-value bounds rather than finite-section
+eigenvalues. Here the substitution permits a fixed finite collection
+of types at every inflation level, and the squared operator admits a
+particularly useful localization error of order the inverse square of
+the inflation scale. The local bounds will be certified by exact
+integer arithmetic. The question of infinitely many gaps is not
+addressed.
+
+\section{Exact collared substitution}
+
+Put $z=e^{\pi i/5}$, $\ph=z+z^{-1}$ and $\tau=\ph^{-1}=\ph-1$.
+Represent positions in $\mathbb Z[z]$ by their four integer
+coefficients in the basis $1,z,z^2,z^3$, using
+\[
+            z^4=z^3-z^2+z-1.
+\]
+An ordered triangle $(a,b,c)$ has apex $a$ and equal sides of
+length $1$ from the apex to $b,c$. The apex angle is $\pi/5$ in the
+acute type and $3\pi/5$ in the obtuse type. The order of $b,c$
+specifies the decoration: the two reflected triangles give the two
+colors for that shape. Rotations by powers of $z$ and simultaneous
+reflection of coordinates and decorations commute with substitution.
+
+For inflation, put $a'=\ph a$, $b'=\ph b$, $c'=\ph c$.
+The split of an acute triangle uses $p=\tau a+c$; the children
+are
+\[
+                 (b',c',p)_{\rm ac},\quad (p,b',a')_{\rm ob}.
+\]
+For an obtuse triangle put $q=\tau b+a$ and $r=\tau b+c$.
+The children are
+\[
+        (r,c',a')_{\rm ob},\quad(q,r,b')_{\rm ob},
+        \quad(r,a',q)_{\rm ac}.
+\]
+These are the four decorated rules in \cite[Definition~2.4]{DEFM}
+(the negative orientation is the reflected rule). In particular
+$q=b'+(a-b)$, $r=b'+(c-b)$ and $p=a'+(c-a)$,
+so the splitting points lie on the indicated inflated sides.
+The triangles of each rule partition the inflated triangle.
+All points and identities in these formulas are computed in
+$\mathbb Z[z]$.
+
+For a finite triangle patch, endow its triangles with the relation of
+sharing a vertex, and call the collection of triangles at distance
+at most two from a distinguished triangle its second corona.
+Distance here refers to this vertex-sharing relation, not the tile
+graph $A$. Boundary coronas of finite patches may be incomplete.
+We call a second corona complete if all vertices of every triangle
+of distance at most one from the distinguished triangle have total
+angle $2\pi$ in the corona.
+
+\begin{lemma}\label{lem:catalogue}
+The following procedure terminates with $347$ second-corona types,
+including $43$ complete types.
+Every second corona in a Robinson triangle tiling is among the
+complete types. The same inclusion holds for every complete
+second corona in a finite substituted prototile $S^k(P)$.
+For any such complete corona, every star at a vertex of its central
+triangle together with its exterior
+edge-neighbors belongs, up to rotation, translation and reflection,
+to one of nine types.
+\end{lemma}
+
+\begin{proof}
+A state is a distinguished triangle and its second corona. To
+normalize a state, translate the central apex to zero, rotate its
+ordered equal side from the apex to $b$ to $1$, and reflect if needed
+so that $c=z$ or $z^3$. Carry all ordered vertices and types through
+the same transformation. The normalized state is represented by the
+sorted list of its ordered triangles and its distinguished triangle.
+
+Begin with the two normalized prototiles by themselves. For every
+state, inflate and subdivide all its triangles; around each child
+of the distinguished triangle, form its second corona in the
+subdivided state and normalize it. Add each new state to the list
+and repeat until no state remains unprocessed. Partial states are
+retained throughout. The procedure is finite: all edges of a
+unit triangle are from a finite set of oriented vectors, and every
+vertex has valence at most $10$, since triangle angles are integral
+multiples of $\pi/5$. Thus triangles at distance two have vertices
+among a finite set of sums of boundedly many such edge vectors.
+
+The following additional checks are made during the construction.
+Whenever two parent triangles share an edge, the child boundary
+segments on that edge must agree exactly after inflation. This is
+checked by selecting the child edges whose endpoints lie on the
+inflated supporting line of the parent edge; collinearity of
+$w-x,y-x$ is the identity
+$(w-x)\overline{(y-x)}=\overline{(w-x)}(y-x)$ in $\mathbb Z[z]$.
+There are $443$ encountered parent-edge pairs in the normalized
+states, and all their boundary-segment sets agree. Each rule
+partitions its parent without an internal edge mismatch (as can
+also be seen directly from the displayed formulas).
+All vertices of triangles at distance at most one are checked for
+the angle-sum criterion using the angle units $1,2,2$ (acute)
+and $3,1,1$ (obtuse), in units of $\pi/5$.
+
+For completeness, the induction behind this finite procedure is
+important. In a patch produced from a single prototile, the
+substitution preserves the edge-to-edge property: any existing
+parent-edge pair occurs in a parent corona, and the preceding
+boundary-segment check then gives the matching at the next level.
+If two children share a vertex, their parents are either identical
+or share a vertex (possibly both endpoints of a parent edge).
+It follows that all fine triangles at vertex-neighbor distance at
+most two from a central child have parents at distance at most two
+from its parent. Hence their entire second corona is found by the
+procedure; the same assertion remains valid for partial boundary
+coronas. Conversely, restricting to the parent corona cannot add
+any triangle not in the actual substituted patch. Starting from
+the single prototiles, this proves inductively that the construction
+contains all their finite substituted second coronas.
+By the definition of a legal substitution tiling, every finite
+corona in $\tri$ occurs inside an iterated prototile. Its corona is
+complete in the stated angle-sum sense and is therefore included
+in the list.
+
+In each complete state take each of the three central vertices $v$.
+Collect the triangles containing $v$, and then all other triangles
+sharing a whole edge with one of them. The former have
+vertex-neighbor distance at most one from the central triangle,
+and the latter have distance at most two. Thus the complete corona
+contains the entire star and its entire edge-neighbor halo.
+Translate $v$ to zero and take the lexicographically least sorted
+pair of these lists over the twenty rotations and reflections.
+The exact computation gives the counts in Table~\ref{tab:closure}.
+The appendix describes the accompanying reproducible certificate.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lr}
+\toprule
+Normalized second coronas &347\\
+Complete second coronas &43\\
+Largest corona &59\text{ triangles}\\
+Shared parent edges checked &443\\
+Normalized star--halo pairs &9\\
+\bottomrule
+\end{tabular}
+\caption{Exact finite catalogue for the decorated substitution.}
+\label{tab:closure}
+\end{table}
+
+\section{A localization bound for the squared operator}
+
+We use the barycenters $x_i$ of the fine triangles as positions
+for the vertices $i$ of the graph. Set
+\[
+ E=\frac{43}{16},\qquad e=3-E=\frac5{16},\qquad
+ G=(L-EI)^2=A^2-2eA+e^2I .
+\]
+Since a tile graph edge joins triangles sharing a vertex, the
+second corona of Lemma~\ref{lem:catalogue} contains all
+graph-distance-two neighbors of a tile and their required
+incidences.
+
+\begin{lemma}\label{lem:row}
+For every fine tile $i$ in $\tri$,
+\[
+        \sum_{j\ne i}|G_{ij}|\,|x_i-x_j|^2<7.
+\]
+\end{lemma}
+
+\begin{proof}
+For each complete second corona use the shared whole edges to
+form the first and second adjacency rows at its central tile.
+For $i\ne j$ the coefficient in the sum is
+$|(A^2)_{ij}-(5/8)A_{ij}|$. The difference of barycenters has
+the form $w/3$, $w\in\mathbb Z[z]$, and its squared norm is
+$w\overline w/9\in\mathbb Q(\ph)$. Thus each of the $43$ row
+sums is $a+b\ph$ with rational $a,b$. The exact computation uses
+\[
+        1618/1000<\ph<1619/1000
+\]
+to bound this quantity from above, taking the lower endpoint
+when $b<0$. The maximum of these rational upper bounds is
+$491471/72000<7$. The complete list is obtained by the
+arithmetic described in the appendix. Lemma~\ref{lem:catalogue}
+places every central tile in one of the checked types.
+\end{proof}
+
+Inflate the coarse triangular mesh by $s=\ph^{10}$
+and subdivide its triangles ten times to obtain the fine
+tiling. On the mesh, let $b_v$ be the continuous piecewise
+affine barycentric hat belonging to a mesh vertex $v$. At
+any point of the mesh, $b=(b_v)_v$ consists of at most three
+nonnegative coordinates of sum one. Define
+\[
+               \chi_v(x)=\frac{b_v(x)}{\|b(x)\|_2}.
+\]
+The denominator is at least $1/\sqrt3$, and
+$\sum_v\chi_v^2=1$. The support of $\chi_v$ is the closed
+vertex star.
+
+\begin{lemma}\label{lem:lip}
+On a convex coarse mesh domain, in particular on the inflated triangle $S^m(P)$, the vector $x\mapsto(\chi_v(x))_v$ is Lipschitz with
+squared Lipschitz constant at most $16/s^2$.
+\end{lemma}
+
+\begin{proof}
+In an isosceles triangle of base length $b_0$ and height $h_0$
+before inflation, the constant matrix of barycentric
+derivatives has squared singular values
+$2/b_0^2$ and $3/(2h_0^2)$, using axes parallel and
+perpendicular to the base. This follows from the barycentric
+formulas
+\[
+ \lambda_1=y/h_0,\quad
+ \lambda_2=(1-y/h_0)/2-x/b_0,\quad
+ \lambda_3=(1-y/h_0)/2+x/b_0 .
+\]
+For our two prototiles, $b_0$ equals $\tau$ or $\ph$ and
+$h_0^2=1-b_0^2/4$. Differentiation of normalization
+$w\mapsto w/\|w\|_2$ has norm at most $\sqrt3$ at such
+barycentric vectors. Therefore the asserted square bound
+follows from
+\[
+ 3\max\left\{\frac2{b_0^2},\frac3{2(1-b_0^2/4)}\right\}<16
+       \qquad(b_0=\tau,\ph),
+\]
+which follows already from the rational bounds on $\ph$ above.
+The derivative is divided by $s$ under inflation.
+The normalized hats agree across mesh edges. Integrating the
+piecewise derivative along a line segment gives the same
+Lipschitz bound on the mesh domain.
+\end{proof}
+
+We only need a coarse mesh on a finite region at a time.
+Indeed, let $u$ be finitely supported in the infinite graph.
+Take a finite patch containing a sufficiently large Euclidean
+neighborhood of its support, with padding exceeding four times
+the largest coarse triangle diameter $s\ph$. By legality
+this patch occurs in $S^m(P)$ for one prototile $P$, with
+$m>10$ (the padding forces this). The occurrence has the
+induced coarse triangulation from $S^{m-10}(P)$.
+Starting from a coarse triangle containing a support barycenter, each step to a triangle sharing a vertex adds at most one coarse diameter to the distance bound. Its second corona therefore lies within three diameters of the barycenter. All vertices of the first corona are within
+two diameters, hence strictly inside the inflated prototile.
+Their incident triangles fill the full angle, giving completeness
+in the sense of Lemma~\ref{lem:catalogue}.
+Each coarse vertex star whose hat meets the support, together with
+its edge-neighbor halo, lies in the padded region. Thus all
+graph incidences used in $G$ and all such local matrices agree
+with those in the infinite tiling. This observation avoids any
+requirement of a canonical global choice of supertiles.
+
+For $i,j$ in the support write
+$K_{ij}=\sum_v\chi_v(x_i)\chi_v(x_j)$.
+The normalization gives
+\[
+ K_{ij}=1-\tfrac12\|\chi(x_i)-\chi(x_j)\|_2^2 .
+\]
+The localized forms satisfy
+\[
+ \sum_v\langle\chi_v u,G\chi_v u\rangle
+    =\sum_{i,j}\overline{u_i}G_{ij}K_{ij}u_j .
+\]
+By Lemmas~\ref{lem:row} and \ref{lem:lip}, the symmetric
+matrix of the difference from $G$ has operator norm at most
+\begin{equation}\label{eq:IMS}
+ \frac12\frac{16}{\ph^{20}}\,7
+      =\frac{56}{\ph^{20}}<\frac1{270}.
+\end{equation}
+For the last inequality, use
+$\ph^{20}=6765\ph+4181>15120$.
+This is simply the absolute row-sum bound for a symmetric
+matrix, applied to the finite support of $u$.
+
+\section{Local matrix certificates}\label{sec:matrix}
+
+Take one of the nine star--halo pairs of Lemma~\ref{lem:catalogue}.
+After ten substitutions let $S$ be the set of fine triangles in
+the coarse star and $H$ the descendants of its edge-neighbor halo.
+Every fine triangle with an edge to $S$ is in $S\cup H$:
+the fine edge lies either inside a single coarse triangle or
+on a whole coarse edge, whose other parent is included in the
+halo. Let $A_{S\cup H,S}$ be the corresponding rectangular
+adjacency matrix and $A_{S,S}$ its square core restriction.
+Then the exact principal matrix of $G$ on $S$ is
+\[
+ G_S=A_{S\cup H,S}^{\mathsf T}A_{S\cup H,S}
+             -\frac58 A_{S,S}+\frac{25}{256}I .
+\]
+In particular
+\begin{equation}\label{eq:num}
+       B_S:=256\bigl(G_S-\tfrac1{256}I\bigr)
+       =256 A_{S\cup H,S}^{\mathsf T}A_{S\cup H,S}
+               -160 A_{S,S}+24I
+\end{equation}
+has integer entries.
+
+For each $S$ we certify
+\begin{equation}\label{eq:local}
+                   G_S\succeq
+                      \left(\frac1{256}-\frac1{100000}\right)I .
+\end{equation}
+The certificate consists of a permutation $P$ and an integer
+square matrix $M$. The following integer residual is computed:
+\[
+ R=2^{48}P B_S P^{\mathsf T}-MM^{\mathsf T}.
+\]
+Denote by $r_S$ its largest absolute row sum. Because a Gram
+matrix is positive semidefinite, and the operator norm of
+a symmetric residual is bounded by its largest absolute row sum,
+\[
+ P\bigl(G_S-\tfrac1{256}I\bigr)P^{\mathsf T}
+       \succeq-2^{-56} r_S I .
+\]
+The numbers in Table~\ref{tab:residuals} give
+$2^{-56}r_S<1/100000$ for all nine types.
+All matrix entries, sums and comparisons in the verification
+are integers. Details ensuring the absence of machine integer
+overflow are given in the appendix.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{rrrrr}
+\toprule
+Type & $|S|$ & $|H|$ & $r_S$ & $2^{-56}r_S$ (approx.)\\
+\midrule
+0 & 57314 & 64079 & 106803429873 & $1.4822\cdot10^{-6}$\\
+1 & 57314 & 70844 & 106803429873 & $1.4822\cdot10^{-6}$\\
+2 & 79206 & 106266 & 141307085295 & $1.9610\cdot10^{-6}$\\
+3 & 128158 & 114628 & 147101287593 & $2.0414\cdot10^{-6}$\\
+4 & 150050 & 136520 & 159665097543 & $2.2158\cdot10^{-6}$\\
+5 & 163580 & 122990 & 156769137818 & $2.1756\cdot10^{-6}$\\
+6 & 92736 & 92736 & 135368056594 & $1.8786\cdot10^{-6}$\\
+7 & 177110 & 109460 & 153143315587 & $2.1253\cdot10^{-6}$\\
+8 & 177110 & 109460 & 162012835389 & $2.2484\cdot10^{-6}$\\
+\bottomrule
+\end{tabular}
+\caption{Integer certificate at inflation level ten.
+The exact inequality compares the integer fourth column with
+$2^{56}/100000$; the last column is for orientation only.}
+\label{tab:residuals}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Take a nonzero finitely supported $u$. Use the coarse
+triangulation of the padded patch in Section~3. Each fine barycenter lies strictly inside its parent coarse triangle. Hence each nonzero $\chi_v u$
+is supported on a fine vertex-star descendant set.
+By Lemma~\ref{lem:catalogue} its local matrix is one of the
+nine matrices satisfying \eqref{eq:local}. Thus
+\[
+ \sum_v\langle\chi_v u,G\chi_v u\rangle
+ \ge\left(\frac1{256}-\frac1{100000}\right)
+        \sum_v\|\chi_v u\|_2^2
+ =\left(\frac1{256}-\frac1{100000}\right)\|u\|_2^2 .
+\]
+Apply \eqref{eq:IMS}. We obtain
+\[
+   \langle u,Gu\rangle
+   \ge\left(\frac1{256}-\frac1{100000}-\frac1{270}\right)
+             \|u\|_2^2
+   >\frac1{10000}\|u\|_2^2 .
+\]
+The strict numerical margin over $1/10000$ is
+$1999/21600000$. The operator $G$ is bounded and
+self-adjoint, so the same lower bound holds on all of $\ell^2$.
+The spectral theorem excludes the interval with center $43/16$
+and radius $1/100$. By \cite[Theorem~1.5]{DEFM}, $2$ and
+$4$ are in $\spc(L)$, on opposite sides of this interval.
+Its containing component of $\mathbb R\setminus\spc(L)$ is
+therefore bounded.
+\end{proof}
+
+\appendix
+\section{Verification and reproducibility}
+
+The accompanying verification package provides Python scripts to generate nine signed 64-bit CSR factors (\texttt{.npz}), nine permutation vectors (\texttt{.npy}), and a replay report. A SHA-256 manifest accompanies the scripts. The resulting witnesses were checked using Python 3.12.16, NumPy 2.3.5 and SciPy 1.17.0 with assertions enabled. For each class the verifier checks that the factor is square of order $|S|$ and the permutation has length $|S|$.
+
+The companion computation uses three finite verifications. The integer factors are witnesses and need not be unique. Changing the sparse ordering can change the residuals in Table~\ref{tab:residuals}. To reproduce that table, regenerate the factors and permutations in the documented environment and run the independent verifier. For a new factorization it suffices to verify the same strict rational threshold separately for every type.
+The scripts \texttt{robinson\_corona\_k.py},
+\texttt{robinson\_ims\_exact.py}, and
+\texttt{robinson\_verify\_factors.py} carry these out.
+The integer factors are generated using
+\texttt{robinson\_propose\_factors.py}.
+The geometric one implements the exact substitution in
+Section~2 with four integer coefficients for each vertex.
+It checks all boundary-edge subdivisions and angle counts;
+the fixed-point list is not given as an input to the closure
+algorithm. The row calculation in Lemma~\ref{lem:row} uses
+rational arithmetic on the real subfield of this ring:
+if $w\overline w$ has coefficient list $(a,0,b,-b)$ then
+$w\overline w=(a-b)+b\ph$. All central row sums are
+computed by exact adjacency and vertex arithmetic and are
+bounded using the rational endpoints given there.
+
+For the matrix check, the fine graph of a star and its halo
+is obtained by ten iterations of the same exact rule.
+An edge is keyed by its unordered pair of cyclotomic
+endpoints. Every fine core tile has precisely three distinct
+neighbors included among the core and halo tiles. This is
+verified directly and gives the adjacency matrices in
+\eqref{eq:num}. The factor proposal uses a sparse numerical
+factorization of $G_S-1/256$ after permutation. Its sole
+purpose is to find a suitable $M$: a proposed real Gram
+factor is rounded after multiplication by $2^{28}$.
+No accuracy, positive pivot, or roundoff claim for that
+factorization is an input to the certificate. The verifier
+reads the integer factors and checks the residual from
+scratch.
+
+For signed $64$-bit integer arithmetic the following bounds
+ensure exactness, including in the sparse multiplication.
+For each row $m_i$ of $M$, the sum of its squared entries
+is computed using arbitrary-precision integers, and the
+largest of these sums is strictly below $2^{61}$.
+Thus for any rows $m_i,m_j$,
+\[
+ \sum_k |m_{ik}m_{jk}|\le
+          \left(\sum_k m_{ik}^2\sum_k m_{jk}^2\right)^{1/2}
+                <2^{61}.
+\]
+Every multiplication and every possible partial sum in the
+integer Gram product lies inside the signed $64$-bit range.
+The entries of the other term $2^{48}PB_SP^{\mathsf T}$
+are checked to have absolute value $<2^{61}$, so the
+residual subtraction has absolute value $<2^{62}$.
+Finally the maximum number of nonzero entries in a residual
+row times the maximum absolute residual entry is checked to
+be $<2^{62}$. Every absolute row sum is therefore computed
+without overflow. The permutation is checked to be a
+bijection. These verifications depend only on the
+integer certificate data, not on the method used to
+generate the factors.
+
+\paragraph{Acknowledgement of assistance.}
+AI-assisted mathematical exploration and computational preparation
+were used for this work. The statement and scope of the
+certified result are those of Theorem~\ref{thm:main}.
+
+\begin{thebibliography}{9}
+\bibitem{DEFM} D.~Damanik, M.~Embree, J.~Fillman and M.~Mei,
+Discontinuities of the integrated density of states for Laplacians
+associated with Penrose and Ammann--Beenker tilings,
+\emph{Experimental Mathematics} 33 (2024), 588--610.
+\href{https://arxiv.org/abs/2209.01443}{arXiv:2209.01443}.
+
+\bibitem{CEF} M.~J. Colbrook, M.~Embree and J.~Fillman,
+Computing spectral size: rigorous algorithms and the limits of
+computation, \href{https://arxiv.org/abs/2407.20353}{arXiv:2407.20353v2}.
+
+\bibitem{HMT1} P.~Hege, M.~Moscolari and S.~Teufel,
+Finding spectral gaps in quasicrystals,
+\emph{Physical Review B} 106 (2022), 155140.
+\href{https://arxiv.org/abs/2205.10622}{arXiv:2205.10622}.
+
+\bibitem{HMT2} P.~Hege, M.~Moscolari and S.~Teufel,
+Computing the spectrum and pseudospectrum of infinite-volume
+operators from local patches,
+\href{https://arxiv.org/abs/2403.19055}{arXiv:2403.19055}.
+\end{thebibliography}
+\end{document}
+

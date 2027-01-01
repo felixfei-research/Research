@@ -27,6 +27,10 @@ The analysis of [heterogeneous channel products and extremizers](thermal-gaussia
 
 </details>
 
+## Multipartite states
+
+**[Geometric entanglement](geometric-entanglement-deficit/README.md).** The maximum geometric entanglement of N complex qubits falls short of N by a quantity asymptotic to log₂ N.
+
 ---
 
 [All papers](../../catalog/index.md) · [Lean](../../catalog/formalization.md)

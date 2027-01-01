@@ -2,7 +2,7 @@
 
 # Probability and stochastic analysis
 
-[Persistence](#persistence) · [Random paths](#random-paths) · [Interacting particles](#interacting-particles) · [Random media](#random-media) · [Spectra](#spectra) · [Limit laws](#limit-laws)
+[Persistence](#persistence) · [Random paths](#random-paths) · [Interacting particles](#interacting-particles) · [Random media](#random-media) · [Spectra](#spectra) · [Limit laws](#limit-laws) · [Conditioned Brownian motion](#conditioned-brownian-motion) · [Random stable roommates](#random-stable-roommates)
 
 <!-- topics -->
 
@@ -114,6 +114,18 @@ For [asymmetric maximal-entropy exclusion](asymmetric-metasep-hydrodynamics/READ
 **[Problem 1. Finite variance](zwart-symmetric-queues-heavy-traffic-problem-1/README.md).** Every symmetric positional discipline gives a reflected Brownian limit.
 
 **[Problem 2. Infinite variance](zwart-problem-2-fixed-annular-counterexample/README.md).** For each Pareto index between one and two in the strictly subcritical regime, a fixed symmetric policy has no full process limit, despite discipline-independent fixed-time laws.
+
+## Conditioned Brownian motion
+
+**[Boundary maxima](conditioned-brownian-lifetime/README.md).** In a smooth bounded simply connected planar domain, the expected lifetime strictly increases as either interior endpoint moves away from the other along their hyperbolic geodesic.
+
+## Random stable roommates
+
+**[Density independence](stable-roommates-density/README.md).** For even n and np/(log n)² tending to infinity, the solvability probabilities on G(n,p) and the complete graph differ by less than any fixed inverse power of n asymptotically.
+
+**[Fixed mean degree](stable-roommates-sparse/README.md).** For every fixed c > 0, the solvability probability on G(n,c/n) has an explicit limit through both parities.
+
+**[Odd-cycle mass](stable-roommates-odd-cycle-mass/README.md).** The number of vertices on nontrivial odd cycles of a random stable partition, divided by √n, converges in law and in every positive moment to a product of independent arcsine and Rayleigh variables.
 
 ---
 

@@ -79,11 +79,27 @@ Each title opens the project with its papers, references and supporting material
 
 </details>
 
+<details>
+<summary>Conditioned Brownian motion (1)</summary>
+
+- [Hyperbolic Geodesic Monotonicity and the Boundary-Maximum Conjecture for Conditioned Brownian Motion in Smooth Bounded Simply Connected Planar Domains](../mathematics/probability/conditioned-brownian-lifetime/README.md)
+
+</details>
+
+<details>
+<summary>Random stable roommates (3)</summary>
+
+- [Density Independence of Random Stable Roommates on Erdős–Rényi Graphs Beyond Fixed Density](../mathematics/probability/stable-roommates-density/README.md)
+- [The Exact Solvability Limit for Sparse Random Stable Roommates and the Failure of Mertens’s Exponential Law](../mathematics/probability/stable-roommates-sparse/README.md)
+- [The √n-Scale Arcsine–Rayleigh Limit for Odd-Cycle Mass in Random Stable Roommates: Disproving Mertens’s Conjecture 2](../mathematics/probability/stable-roommates-odd-cycle-mass/README.md)
+
+</details>
+
 <a name="partial-differential-equations"></a>
 ### Analysis and partial differential equations
 
 <details>
-<summary>Papers (13)</summary>
+<summary>Papers (14)</summary>
 
 - [Continuous lifting and Lieb’s openness problem for the many-fermion density map](../mathematics/analysis/lieb-density-openness/README.md)
 - [Chasman’s free-plate isoperimetric inequality under positive tension for all admissible Poisson ratios](../mathematics/analysis/chasman-free-plate-isoperimetric/README.md)
@@ -94,6 +110,7 @@ Each title opens the project with its papers, references and supporting material
 - [Gaussian Schrödinger Strichartz thresholds: strict quartic local stability in dimensions 1–4](../mathematics/analysis/schrodinger-strichartz-gaussian-all-five-thresholds/README.md)
 - [Linear stability without global minimality of the Oseen–Frank radial hedgehog](../mathematics/analysis/oseen-frank-radial-hedgehog/README.md)
 - [Concurrent position-only logarithmic energy bound for conical thin sheets](../mathematics/analysis/conical-thin-sheets-position-only/README.md) · Concurrent with Conti and Dondl
+- [Persistence and Global Convergence in Complex-Balanced Mass-Action Systems with Arbitrary Fixed Reaction Delays](../mathematics/analysis/delayed-complex-balance/README.md)
 - [Simple spectrum and exact free-surface nodal counts for planar sloshing](../mathematics/partial-differential-equations/planar-sloshing-nodal-count/README.md)
 - [The periodic Benjamin–Ono zero-dispersion limit for arbitrary real L² data](../mathematics/partial-differential-equations/periodic-benjamin-ono-zero-dispersion-real-l2/README.md)
 - [Critical-regularity BGK waves for the periodic Vlasov–Poisson equation](../mathematics/partial-differential-equations/critical-regularity-bgk-waves/README.md)
@@ -104,7 +121,7 @@ Each title opens the project with its papers, references and supporting material
 ### Geometry
 
 <details>
-<summary>Papers (8)</summary>
+<summary>Papers (10)</summary>
 
 - [Robin fundamental gap: planar lower bound and higher-dimensional collapse](../mathematics/geometry/robin-fundamental-gap-dimension-dichotomy/README.md)
 - [Sharp asymptotics for maximal Steklov eigenvalues of planar convex domains at fixed diameter](../mathematics/geometry/sharp-high-index-steklov-isodiametric-asymptotics/README.md)
@@ -114,6 +131,8 @@ Each title opens the project with its papers, references and supporting material
 - [Two thresholds for fractional Sobolev distance on the Virasoro–Bott circle group](../mathematics/geometry/virasoro-bott-fractional-distance-two-thresholds/README.md)
 - [Proof of the Lu–Rowlett signed mean-curvature conjecture](../mathematics/geometry/lu-rowlett-quantum-layer-conjecture/README.md)
 - [Regular nonorientable covers of compact hyperbolic 2-orbifolds](../mathematics/geometry/regular-nonorientable-orbifold-covers/README.md)
+- [A Certified Bounded Spectral Gap for the Laplacian of the Robinson Triangle Tile Graph](../mathematics/geometry/robinson-triangle-spectral-gap/README.md)
+- [Nontangential Boundary Limits of Bounded Minimal Graphs over the Hyperbolic Plane: An Answer to Collin and Rosenberg](../mathematics/geometry/hyperbolic-minimal-graph-fatou/README.md)
 
 </details>
 
@@ -228,11 +247,12 @@ Each title opens the project with its papers, references and supporting material
 ### Quantum information
 
 <details>
-<summary>Papers (3)</summary>
+<summary>Papers (4)</summary>
 
 - [Equality of projective and POVM steering thresholds for high-dimensional isotropic states](../physics/quantum-information/isotropic-steering/README.md)
 - [Multipartite polynomial separability obstruction and open missed-state neighborhoods](../physics/quantum-information/finite-polynomial-separability/README.md) · Bipartite result shared with Eriksson
 - [Sharp Schatten norms and extremizers of heterogeneous bosonic Gaussian channel products](../physics/quantum-information/thermal-gaussian-schatten-norms/README.md) · Overlap with Li · Further review pending
+- [A Negative Answer to the Aubrun–Szarek Problem on Maximal Geometric Entanglement](../physics/quantum-information/geometric-entanglement-deficit/README.md)
 
 </details>
 
