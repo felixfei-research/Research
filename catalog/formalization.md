@@ -127,7 +127,7 @@ For projects with several packages, the title identifies the paper. Each package
 <details>
 <summary><a name="mathematics--geometry--robin-fundamental-gap-dimension-dichotomy"></a><a name="mathematics--geometry--sharp-high-index-steklov-isodiametric-asymptotics"></a><a name="mathematics--geometry--semidisk-sharp-peak-heat-flux"></a><a name="mathematics--geometry--symplectic-polar-ehz-capacity-equality"></a><a name="mathematics--geometry--capillary-santalo-all-acute"></a><a name="mathematics--geometry--virasoro-bott-fractional-distance-two-thresholds"></a><a name="mathematics--geometry--lu-rowlett-quantum-layer-conjecture"></a><a name="mathematics--geometry--regular-nonorientable-orbifold-covers"></a>Proofs by project (8)</summary>
 
-- [Robin fundamental gap: planar lower bound and higher-dimensional collapse](../mathematics/geometry/robin-fundamental-gap-dimension-dichotomy/README.md#lean) · 6 packages
+- [Complete original Robin fundamental gap dimension dichotomy; 714 new verified Lean modules](../mathematics/geometry/robin-fundamental-gap-dimension-dichotomy/README.md#lean) · 7 packages
 - [Complete original sharp high-index Steklov isodiametric asymptotics; 125 new verified Lean modules](../mathematics/geometry/sharp-high-index-steklov-isodiametric-asymptotics/README.md#lean) · 2 packages
 - [Complete original sharp semidisk peak heat flux; 119 new verified Lean modules](../mathematics/geometry/semidisk-sharp-peak-heat-flux/README.md#lean) · 4 packages
 - [Equality in the Ekeland–Hofer–Zehnder capacity product inequality for symplectic polar pairs](../mathematics/geometry/symplectic-polar-ehz-capacity-equality/README.md#lean) · 2 packages

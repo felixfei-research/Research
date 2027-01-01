@@ -14,12 +14,15 @@ At fixed diameter, the planar Robin fundamental gap nevertheless admits a positi
 
 ## Lean
 
+The [complete original theorem](lean-full-paper/README.md) proves the physical planar bound including endpoints, higher-dimensional smooth exponential collapse, every-index capsule limit and smooth strict same-parameter interval reversal (714 new native modules, 710 in the main closure; 1733 named audits).
+
 <details>
-<summary>6 proof packages</summary>
+<summary>7 proof packages</summary>
 
 - [Robin fundamental-gap cross-section ratio](lean/README.md)
 - [The shifted Robin limit on thin capsules](lean-capsule-shifted-limit/README.md)
 - [Classical Robin interval eigenvalues and gap](lean-classical-interval/README.md)
+- [Complete original Robin fundamental gap dimension dichotomy](lean-full-paper/README.md)
 - [Smooth strictly convex Robin interval reversal](lean-smooth-capsule-reversal/README.md)
 - [Smooth strictly convex Robin gap collapse at fixed diameter](lean-smoothed-exponential-gap/README.md)
 - [Exponential Robin gap collapse on the fixed-diameter thin cut-cube family](lean-thin-exponential-gap/README.md)

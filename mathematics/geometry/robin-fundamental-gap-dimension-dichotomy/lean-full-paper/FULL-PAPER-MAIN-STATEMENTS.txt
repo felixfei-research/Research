@@ -1,0 +1,69 @@
+'RobinFull.weak_H1_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobinFull.graph_weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobinFull.radial_surface_intrinsic_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobinFull.radial_surface_green_literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobinFull.trace_graph_equiv_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobinFull.robin_physical_eigenpair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobinFull.robin_physical_trial_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobinFull.robin_dirichlet_energy_trial_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobinFull.dirichlet_weak_H10_smooth_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobinFull.fixed_robin_dirichlet_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobinFull.planar_uniform_gap_all_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobinFull.thin_smooth_higher_dim_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobinFull.higher_dim_smooth_gap_inf_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobinFull.capsule_actual_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobinFull.capsule_fixed_index_sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobinFull.capsule_fixed_index_original_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobinFull.cap_interval_surface_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobinFull.cap_interval_physical_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobinInterval.actual_interval_gap_increasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobinCapsule.effective_parameter_smaller' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobinFull.actual_capsule_gap_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobinFull.actual_capsule_strict_interval_reversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobinFull.cap_smooth_scaled_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobinFull.cap_smooth_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobinFull.smooth_strictly_convex_capsule_interval_reversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+RobinFull.planar_uniform_gap_all_parameters :
+  ∃ c,
+    0 < c ∧
+      (∀ (K : CenteredRegion 2),
+          ∀ β ≥ 0, c / Metric.diam K.region.carrier ^ 2 ≤ robinEigenvalue K β 1 - robinEigenvalue K β 0) ∧
+        ∀ (K : CenteredRegion 2),
+          c / Metric.diam K.region.carrier ^ 2 ≤ robinDirichletEigenvalue K 1 - robinDirichletEigenvalue K 0
+RobinFull.thin_smooth_higher_dim_gap (k : ℕ) {D β : ℝ} (hD : 0 < D) (hβ : 0 < β) :
+  ∃ A c,
+    0 < A ∧
+      0 < c ∧
+        ∀ᶠ (ε : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+          ∃ (hε : 0 < ε),
+            ∃ n,
+              have K := thinSmoothScale k D ε hD hε n;
+              Metric.diam K.region.carrier = D ∧
+                (∃ F,
+                    K.region.carrier = {z | F z < 1} ∧
+                      ContDiff ℝ ⊤ F ∧
+                        StrictConvex ℝ {z | F z ≤ 1} ∧ ∀ (z : Point (k + 3)), F z = 1 → fderiv ℝ F z ≠ 0) ∧
+                  0 ≤ robinEigenvalue K β 1 - robinEigenvalue K β 0 ∧
+                    robinEigenvalue K β 1 - robinEigenvalue K β 0 ≤ A * Real.exp (-c / √ε)
+RobinFull.higher_dim_smooth_gap_inf_zero (k : ℕ) {D β δ : ℝ} (hD : 0 < D) (hβ : 0 < β) (hδ : 0 < δ) :
+  ∃ K,
+    Metric.diam K.region.carrier = D ∧
+      (∃ F,
+          K.region.carrier = {z | F z < 1} ∧
+            ContDiff ℝ ⊤ F ∧ StrictConvex ℝ {z | F z ≤ 1} ∧ ∀ (z : Point (k + 3)), F z = 1 → fderiv ℝ F z ≠ 0) ∧
+        0 ≤ robinEigenvalue K β 1 - robinEigenvalue K β 0 ∧ robinEigenvalue K β 1 - robinEigenvalue K β 0 < δ
+RobinFull.capsule_fixed_index_original_limit (d k : ℕ) {D β : ℝ} (hD : 0 < D) (hβ : 0 ≤ β) :
+  Filter.Tendsto (capsuleShiftedPhysicalEigenvalue d k D β) (nhdsWithin 0 (Set.Ioo 0 (D / 2)))
+    (nhds (robinEigenvalue (capIntervalBody (D / 2) ⋯) (β * RobinCapsule.capBulk d / RobinCapsule.omegaCross d) k))
+RobinFull.smooth_strictly_convex_capsule_interval_reversal (d : ℕ) {D β : ℝ} (hD : 0 < D) (hβ : 0 < β) :
+  ∃ K,
+    Metric.diam K.region.carrier = D ∧
+      (∃ F,
+          K.region.carrier = {z | F z < 1} ∧
+            ContDiff ℝ ⊤ F ∧ StrictConvex ℝ {z | F z ≤ 1} ∧ ∀ (z : Point (d + 2)), F z = 1 → fderiv ℝ F z ≠ 0) ∧
+        robinEigenvalue K β 1 - robinEigenvalue K β 0 <
+          robinEigenvalue (capIntervalBody (D / 2) ⋯) β 1 - robinEigenvalue (capIntervalBody (D / 2) ⋯) β 0
+def RobinFull.capShift : ℕ → ℝ → ℝ → ℝ :=
+fun d ε β => robinEigenvalue (capUnitBall d) (ε * β) 0 / ε ^ 2
+def RobinCapsule.betaStar : ℕ → ℝ → ℝ :=
+fun d β => β * RobinCapsule.capBulk d / RobinCapsule.omegaCross d
