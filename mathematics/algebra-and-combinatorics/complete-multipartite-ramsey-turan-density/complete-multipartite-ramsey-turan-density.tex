@@ -1,0 +1,108 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\RT}{\operatorname{RT}}
+\title{The Ramsey--Tur\'an density of every complete multipartite graph}
+\author{Felix Dongting Fei}
+\date{January 2, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the classical Ramsey--Tur\'an density of every complete multipartite graph. For parts of sizes $a_1\geq\cdots\geq a_r\geq1$, write $m=\sum_i a_i$ and let $S_j$ be the sum of the $j$ largest parts, or of all parts if $j>r$. The density equals that of the clique on the least integer $2k+\varepsilon$, $\varepsilon\in\{0,1\}$, for which $S_{k+\varepsilon}+k\geq m$. The upper bound follows from the classical Arboricity Theorem. The matching lower bound in the nontrivial even case uses the recently established octahedron density together with a count of the vertices of the forbidden multipartite graph that can be placed in each constituent of a join.
+\end{abstract}
+
+\section{Introduction and result}
+For a finite simple graph $F$, let $\RT(n,F,s)$ be the maximum number of edges in a graph on $n$ vertices containing no copy of $F$ as a (not necessarily induced) subgraph and having independence number less than $s$. When no such graph exists, the maximum is defined to be zero. We normalize the Ramsey--Tur\'an density by
+\[
+ \theta(F)=\lim_{\eta\downarrow0}\limsup_{n\to\infty}
+ \frac{\RT(n,F,\eta n)}{n^2}.
+\]
+The Arboricity Theorem of Erd\H{o}s, Hajnal, Simonovits, S\'os and Szemer\'edi \cite[p.~40]{EHSSS93}, whose one-color case appears in \cite[Theorem~1, p.~72]{EHSS83}, relates this density to vertex colorings into induced forests and independent sets. In particular, if the vertices of $F$ can be partitioned into $k$ induced forests and $\varepsilon$ independent sets, $\varepsilon\in\{0,1\}$, then $\theta(F)\leq\theta(K_{2k+\varepsilon})$. Here and below unused colors may be empty. The structural problem of determining Ramsey--Tur\'an densities from modified arboricity was emphasized by these authors and by Simonovits and S\'os \cite[Section~2.6]{Survey01}. The first nontrivial even case is the octahedron $K_{2,2,2}$. The matching lower bound $\theta(K_{2,2,2})\geq1/8$ was recently proved by Balogh, Chen, Jiang, Liu and Yang \cite[Theorem~1.1]{BCJLY26}. We use that theorem to determine the density for the entire class of complete multipartite graphs.
+
+\begin{theorem}\label{thm}
+Let $F=K_{a_1,\ldots,a_r}$, where $a_1\geq\cdots\geq a_r\geq1$, $r\geq1$, and $m=\sum_{i=1}^r a_i$. Set $S_j=\sum_{i=1}^{\min(j,r)}a_i$ for $j\geq0$ and define
+\[
+ p=\min\{2k+\varepsilon:\ k\geq0,\ \varepsilon\in\{0,1\},\ S_{k+\varepsilon}+k\geq m\}.
+\]
+Then $\theta(F)=\theta(K_p)$. More explicitly,
+\[
+ \theta(F)=
+ \begin{cases}
+ 0,&p\leq2,\\[2pt]
+ \dfrac{k-1}{2k},&p=2k+1,\quad k\geq1,\\[5pt]
+ \dfrac{3k-5}{2(3k-2)},&p=2k,\quad k\geq2.
+ \end{cases}
+\]
+\end{theorem}
+For example, $\theta(K_{3,3,3,3})=2/7$, $\theta(K_{2,2,2,2,2,2})=7/20$ and $\theta(K_{5,4,3,2,1})=2/7$. The cases below with odd $p$ follow from the classical upper bound and the join of graphs of large girth. The case in which vertex arboricity equals chromatic number was already noted in \cite[Theorem~33 and preceding discussion]{Survey01}. In the even case, the classical join architecture of \cite[Sections~5.3--5.4]{EHSS83} is adapted by replacing its Bollob\'as--Erd\H{o}s block with an octahedron-free extremal block. A new uniform counting argument controls embeddings of arbitrary multipartite graphs in that join.
+
+\section{Upper bound: the exact forest-coloring parameter}
+A subgraph induced by a subset of vertices of $F$ is again complete multipartite on its nonempty parts. If it is a forest, it meets at most two parts, since three occupied parts give a triangle. If two parts are occupied, one of them contains at most one selected vertex, since two vertices in both parts give a quadrilateral. Consequently a nonempty forest color has a distinguished original part containing all but at most one of its vertices. A nonempty independent color lies wholly in a single original part.
+
+Suppose there is a coloring into $k$ forest colors and $\varepsilon$ independent colors. Among their distinguished parts there are at most $k+\varepsilon$ distinct original parts. The total number of vertices in these colors that belong to their own distinguished part is at most $S_{k+\varepsilon}$: even if several colors distinguish the same original part, their vertices are disjoint. There are at most $k$ further vertices, one per forest color, so
+\[
+ m\leq S_{k+\varepsilon}+k.
+\]
+Conversely, at the minimal $p$ in the theorem, $k+\varepsilon\leq r$, as $p\leq2r-1$ by assigning each original part to a color. Assign the $k+\varepsilon$ largest parts, in their entirety, to their own colors, with one of these designated independent if $\varepsilon=1$. There are at most $k$ remaining vertices, so assign each to a different forest color. Such a color consists of one original part, possibly with a single vertex from a different part, and therefore induces an independent set or a star. The minimal forest-coloring parameter is exactly $p$. For $p\geq3$ the Arboricity Theorem gives
+\begin{equation}\label{ub}
+ \theta(F)\leq\theta(K_p).
+\end{equation}
+For $p=1$, $F$ has only one part and every sufficiently large graph contains it as a noninduced subgraph. For $p=2$, $F$ is a forest on $m$ vertices. Every graph with more than $(m-2)n$ edges contains a nonempty subgraph of minimum degree at least $m-1$ (successively remove vertices of degree at most $m-2$), in which one can greedily embed the forest. Thus $\theta(F)=0$. We henceforth consider $p\geq3$.
+
+\section{High-girth blocks and the odd case}
+We will use a sequence of graphs $H_M$ with $M\to\infty$, no triangles or quadrilaterals, and $\alpha(H_M)=o(M)$. For completeness, take a random graph on $N$ vertices with edge probability $q=N^{-4/5}$. The expected total number of triangles and quadrilaterals is $O(N^3q^3+N^4q^4)=o(N)$. With probability tending to one it has at most $N^{9/10}$ of these cycles, by Markov's inequality. For $s=\lceil4N^{4/5}\log N\rceil$ the union bound gives
+\[
+ \mathbb P(\alpha\geq s)
+ \leq \binom Ns(1-q)^{s(s-1)/2}
+ \leq \exp\left(s\log\frac{eN}{s}-\frac{qs(s-1)}2\right)\longrightarrow0.
+\]
+Deleting one vertex from each short cycle produces the required graph on $M=N-o(N)$ vertices. All occurrences of such a block may use copies of the same graph.
+
+Suppose $p=2k+1$. The preceding even parameter fails, hence $S_k+k<m$. Join $k$ copies of $H_M$ by placing every possible edge between distinct blocks. If this join contains a copy of $F$, the vertices of that copy in any one block occupy at most two of the original parts of $F$, and if they occupy two, one of the occupied parts contributes only one vertex. Indeed otherwise the copy would require a triangle or a quadrilateral within that block. The vertices of the copy in the $k$ blocks therefore all come from at most $k$ distinguished original parts, except for at most $k$ individual vertices. This would imply $m\leq S_k+k$, a contradiction. The join has independence number $o(kM)$ and at least $\binom k2 M^2$ edges. Consequently
+\[
+ \theta(F)\geq\frac{k-1}{2k}=\theta(K_{2k+1}).
+\]
+We use here the classical odd clique formula of Erd\H{o}s and S\'os; the even clique formula below is due to Erd\H{o}s, Hajnal, S\'os and Szemer\'edi \cite{EHSS83,Survey01}.
+
+\section{Octahedron blocks and the even case}
+Suppose $p=2k$, $k\geq2$. Minimality means that the inequality fails at $2k-1$ but holds at $2k$, so, by integrality,
+\begin{equation}\label{tail}
+ m=S_k+k.
+\end{equation}
+There are at least $k$ original parts. If $a_k=1$, all the remaining parts have size one; \eqref{tail} then implies $r=2k$. Hence $F$ contains $K_{2k}$ and the lower bound follows at once from clique-free graphs. We may assume $a_k\geq2$.
+
+\begin{lemma}\label{cap}
+In any octahedron-free block of a graph containing a copy of $F$, if $b_i$ vertices of the copy in the block belong to original part $i$, then $\sum_i\min(b_i,2)\leq5$.
+\end{lemma}
+\begin{proof}
+If the sum is at least six, select six vertices in the block, with at most two from each original part. Those from any original part represented twice are paired together; the remaining singleton vertices can be paired arbitrarily to make three pairs in total. Any two vertices from distinct pairs belong to different original parts. Thus all cross-pair edges must occur in the copy of $F$, producing a $K_{2,2,2}$ in the block, a contradiction.
+\end{proof}
+
+By \cite[Theorem~1.1]{BCJLY26}, for every $\eta,\zeta>0$ and all sufficiently large $L$, there is a $K_{2,2,2}$-free graph $B_L$ with $\alpha(B_L)<\eta L$ and $e(B_L)>(1/8-\zeta)L^2$. Choosing the two small parameters by a diagonal argument gives such blocks for all large $L$ with $\alpha(B_L)=o(L)$ and $e(B_L)\geq(1/8-o(1))L^2$. Join one such block to $k-2$ copies of $H_M$, taking $L$ to be a nearest integer to $4M/3$. When $k=2$ only the octahedron-free block is used.
+
+Assume for contradiction that the resulting graph contains a copy of $F$. In the octahedron-free block let $d$ be the number of original parts contributing at least two vertices. By Lemma~\ref{cap}, $0\leq d\leq2$, and the number of vertices there from other parts is at most $5-2d$. In each of the $k-2$ remaining blocks, all but at most one vertex of the copy come from a single distinguished original part, by the triangle and quadrilateral argument above. Across the join, all but at most $(k-2)+(5-2d)$ vertices of the copy belong to a union of at most $k-2+d$ distinct original parts. Thus
+\begin{equation}\label{count}
+ m\leq S_{k-2+d}+k+3-2d.
+\end{equation}
+If $d=2$, the right side is $S_k+k-1=m-1$. If $d=1$, it is $S_{k-1}+k+1=m+1-a_k\leq m-1$. If $d=0$, it is $S_{k-2}+k+3=m+3-a_{k-1}-a_k\leq m-1$. Each case contradicts \eqref{count}. This proves the required exclusion of $F$; the proof uses subgraph copies throughout, not induced copies.
+
+The independence number of the join is the maximum independence number of its blocks and is therefore sublinear in its order $n$. In the limit the $k-2$ high-girth blocks each have weight $w=3/(3k-2)$, and the octahedron-free block has weight $v=4/(3k-2)$. Counting the cross edges of the join and the edges within the latter block gives
+\[
+ \liminf\frac{e(G)}{n^2}
+ \geq \frac12\bigl(1-(k-2)w^2-v^2\bigr)+\frac{v^2}8
+ =\frac{3k-5}{2(3k-2)}.
+\]
+Since the last expression equals $\theta(K_{2k})$, this is the lower bound matching \eqref{ub}. Together with the odd case this proves Theorem~\ref{thm}.
+
+\section*{Acknowledgment}
+The proof relies on the classical Arboricity Theorem and the new octahedron lower-bound construction of Balogh, Chen, Jiang, Liu and Yang; we do not reprove either result. The research was AI-assisted.
+
+\begin{thebibliography}{9}
+\bibitem{BCJLY26} J. Balogh, C. Chen, S. Jiang, H. Liu and N. Yang, \emph{The Ramsey--Tur\'an density of the octahedron}, December 29, 2026, \href{https://hexagonmath.org/pdf/2612.12259v1}{hexagon:2612.12259v1}.
+\bibitem{EHSS83} P. Erd\H{o}s, A. Hajnal, V. T. S\'os and E. Szemer\'edi, \emph{More results on Ramsey--Tur\'an type problems}, Combinatorica \textbf{3} (1983), 69--81, \href{https://doi.org/10.1007/BF02579342}{doi:10.1007/BF02579342}; \href{https://combinatorica.hu/~p_erdos/1983-09.pdf}{full text}.
+\bibitem{EHSSS93} P. Erd\H{o}s, A. Hajnal, M. Simonovits, V. T. S\'os and E. Szemer\'edi, \emph{Tur\'an--Ramsey theorems and simple asymptotically extremal structures}, Combinatorica \textbf{13} (1993), 31--56, \href{https://real.mtak.hu/110601/1/Erdos1993_Article_Turan-RamseyTheoremsAndSimpleA.pdf}{full text}.
+\bibitem{Survey01} M. Simonovits and V. T. S\'os, \emph{Ramsey--Tur\'an theory}, Discrete Mathematics \textbf{229} (2001), 293--340.
+\end{thebibliography}
+\end{document}

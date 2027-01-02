@@ -1,0 +1,362 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.875in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\one}{\mathbf 1}
+\title{Pathwise uniqueness for catalytic branching diffusions with coupled square-root rates}
+\author{Felix Dongting Fei}
+\date{January 2027}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove pathwise uniqueness for finite catalytic branching diffusions whose rate roots are locally Lipschitz in square-root coordinates and are locally Lipschitz in physical coordinates wherever the rate is positive. This includes every nonnegative locally $C^{1,1}$ rate, self-catalysis, and unrestricted additive and multiplicative networks. The drift and the row coefficients after removal of the square-root catalytic factors are locally Lipschitz; the drift is strictly inward on the zero face of each interacting vertex. Neither a drift-to-variance lower bound nor nondegeneracy or independence of the noise rows is needed. The result holds from every point of the closed orthant, including simultaneous extinction of reactant mass and catalytic rate. Isolated vertices require no strict inwardness. The proof combines a compensated comparison for active catalytic depths with running-maximum smoothing for isolated coordinates. A time-weighted discrepancy handles singular entrance.
+\end{abstract}
+
+\section{Statement and context}
+Let $V=\{1,\ldots,n\}$. For each $i\in V$ let $f_i:[0,\infty)^n\to[0,\infty)$ satisfy the following two conditions:
+\begin{equation}\label{rootmetric}
+ |\sqrt{f_i(x)}-\sqrt{f_i(y)}|^2\le C_K\sum_{j=1}^n(\sqrt{x_j}-\sqrt{y_j})^2,
+ \qquad x,y\in K,
+\end{equation}
+for every bounded closed box $K$ in the orthant, and $\sqrt{f_i}$ is locally Lipschitz in the physical coordinates on its relatively open positivity set $\{f_i>0\}$. The first condition implies that $f_i$ is continuous. These conditions include all nonnegative rates admitting a $C^{1,1}_{\mathrm{loc}}$ extension to a neighborhood of the closed orthant (the extension need not be nonnegative off the orthant); we prove this below. Let $g_i(x)=x_i f_i(x)$. Call $i$ a reactant when $f_i$ is nonconstant and a catalyst when it is a coordinate on which any nonconstant rate depends (including its own rate). Let $A$ be the union of these vertices and $B=V\setminus A$ the isolated vertices. Any constant rate, including a zero rate, can be taken to be one by absorbing its square root into the corresponding noise row. We do so before defining the natural state space. In particular the additive and multiplicative graph models have $f_i(x)=\sum_{j\in C_i} x_j$ and $f_i(x)=\prod_{j\in C_i}x_j$, respectively, for each nonempty catalyst set $C_i\subseteq V$, with $f_i=1$ otherwise. Nonnegative polynomials also qualify, as do nonnegative smooth rates with non-polynomial dependence and interior zeros. The class also includes nonsmooth positive locally Lipschitz rates. There is no restriction on the graph.
+Let $W$ be a $k$-dimensional Brownian motion. Consider nonnegative solutions of
+\begin{equation}\label{sde}
+ \dd X_i=b_i(X)\dd t+\sqrt{g_i(X)}R_i(X)\cdot\dd W,
+ \qquad i\in V,
+\end{equation}
+where $b_i:[0,\infty)^n\to\R$ and $R_i:[0,\infty)^n\to\R^k$ are locally Lipschitz. The same driver may occur in arbitrary rows. Assume
+\[
+ b_i(x)>0\quad\text{if }x_i=0,\ i\in A.
+\]
+The natural state space is
+\[
+ \mathcal S=\{x\in[0,\infty)^n:x_i+f_i(x)>0\text{ for every }i\in V\}.
+\]
+
+\begin{theorem}\label{main}
+Equation \eqref{sde} has pathwise uniqueness up to explosion among continuous nonnegative solutions, for each common initial point in $[0,\infty)^n$. If additionally $b_i\ge0$ on the zero faces of isolated vertices and $|b(x)|\le C(1+|x|)$, it has a unique global strong nonnegative solution from each point of $[0,\infty)^n$.
+\end{theorem}
+
+In particular, the cyclic equations with $f_i(x)=x_{i+1}$ cyclically and $R_i(x)=\sqrt{\gamma_i(x)}e_i$ satisfy the theorem for strictly positive locally Lipschitz $\gamma_i$ and locally Lipschitz strictly inward drift. The theorem includes the affine catalytic system with
+\[
+ b_i(x)=\sum_j q_{ij}x_j+\theta_i,\qquad q_{ij}\ge0\ (i\ne j),\quad\theta_i>0,
+\]
+without a lower bound on $q_{i,i+1}$ relative to $\gamma_i$.
+
+Dawson and Perkins \cite[Hypotheses 1 and 2, Theorem 4]{DP} established weak uniqueness on the natural state space of one-catalyst networks, with diagonal noise, positive H\"older multipliers, and the corresponding inward drift assumptions. Bass and Perkins \cite[Theorem 1.4]{BP} later removed the H\"older assumption for a related class. Kliem \cite[Theorem 1.6 and Remark 1.9]{Kliem} proves weak uniqueness for the additive model with arbitrary catalyst sets on its natural state space, and describes an extension for the multiplicative model under an additional graph restriction. He \cite[Theorem 1]{HeAdditive} establishes weak well-posedness for continuous, strictly positive multipliers on arbitrary additive networks under strict inwardness at all zero faces, from the natural state space. We prove strong uniqueness for this coupled square-root-rate model, with no additional graph restriction even in the multiplicative case, and permit self-catalysis and non-polynomial rates. Strong uniqueness for absorbing cyclic systems was established by Dawson, Fleischmann and Xiong \cite{DFX}. Hui He \cite[Theorem 2.1]{HuiHe} treats general nonnegative rates under an extended Lipschitz condition and a zero-set restriction: each rate is either positive, or its zeros lie on boundary strata and contain any entire stratum they meet. His drift has the form $b_i(x)=\alpha_i x_i$ and each zero coordinate remains zero. This trapping argument does not apply to immigration. Here the rates may have arbitrary zero sets, including interior zeros, and we instead require strict inward drift on interacting faces. Xiong and Xu \cite[Theorem 1.3 and Corollary 1.4]{XX} establish pathwise uniqueness for cyclic catalytic equations with mutation and immigration under differentiability and structural inequalities, including the lower bound on incoming drift given by their (1.7). Their two-type affine result \cite{XXtwo} does not impose the ratio condition, but has no immigration term and constant catalytic multipliers. Their related stochastic partial differential equation result \cite[Assumption 2.2]{XXspde} also uses a drift-to-covariance gap. The two-type entrance problem at the origin formulated by Bass and Perkins was addressed for uniqueness in law by He \cite{HeEntrance}, not for pathwise uniqueness. Our result is for finite networks; it does not require these gaps. He \cite[Theorem 1]{HeWRS} gives pathwise uniqueness for orthant equations of the form $\dd X_i=b_i(X)\dd t+\sqrt{X_i}R_i(X)\cdot\dd W$ with Lipschitz row multipliers and without strict inwardness, answering the Lipschitz-coefficient case of DeBlassie's fourth question \cite[Section 5]{DeB}. Liu \cite[Theorems 3.1--3.2]{Liu} treats such rows under a sharp physical-coordinate modulus condition for uniform uniqueness. His Theorem B.1 also mixes original and square-root coordinates, and Corollary B.2 gives uniqueness for general smooth rates under the face inequality $4b_i\ge |a_i|^2$ at $x_i=0$, where $a_i=\sqrt{f_i}R_i$. Here a catalytic rate root can fail physical Lipschitz continuity, and the face inequality is not required: in a cyclic network all coordinates may enter as singular catalysts despite arbitrarily small positive inward drift.
+
+The proof uses the natural-state-space localization of Dawson and Perkins, a joint compensated depth comparison from \cite{Fei}, and the running-maximum smoothing argument of \cite{HeWRS}. Its additional feature is a coupled estimate that permits multiple singular depths and simultaneous zero faces, as well as weakly inward isolated rows. A time-weighted comparison at these singular entrance states extends it to the entire closed orthant. We provide the complete estimates below.
+
+\section{The natural state space}
+We first prove invariance before explosion. Stop on a bounded box. For each $i\in A$, the drift of $X_i$ is uniformly positive on a sufficiently small collar $X_i\le a$, and its bracket rate is at most $CX_i$ before the stop. Choose $p\in(1/2,1)$ sufficiently close to one. The drift of $(X_i+\varepsilon)^p$ is
+\[
+ p(X_i+\varepsilon)^{p-1}
+ \left[b_i(X)-\frac{1-p}{2}\frac{g_i(X)}{X_i+\varepsilon}|R_i(X)|^2\right].
+\]
+It is bounded below by $c(X_i+\varepsilon)^{p-1}-C'$ with $c>0$ uniformly for $0<\varepsilon\le1$. It\^o's formula, expectation and Fatou give, before the box stop on each finite time interval,
+\begin{equation}\label{occupation}
+ \E\int X_i^{p-1}\dd t<\infty .
+\end{equation}
+In particular each connected coordinate spends zero Lebesgue time at zero.
+
+Fix a reactant $i$ and restrict to a collar where both $X_i$ and $f_i(X)$ are less than $a$. We can decrease $a$ so that the bracket of $X_i$ there is at most $C a X_i$ and $b_i\ge b_*>0$ with $C a<b_*$. From a strictly positive $X_i$ in the collar, the process $X_i^{-1}$, stopped before leaving the collar or hitting $\varepsilon>0$, has nonpositive drift:
+\[
+ -X_i^{-2}b_i(X)+X_i^{-3}g_i(X)|R_i(X)|^2
+ \le X_i^{-2}(-b_*+Ca)<0.
+\]
+On a finite time interval, conditional optional stopping bounds the probability of hitting $\varepsilon$ before collar exit by $\varepsilon/X_i$ at the starting time. Letting $\varepsilon\downarrow0$ shows that $X_i$ cannot hit zero before exiting the collar. The same argument applies from any rational time with $X_i>0$ in that collar.
+
+If a reactant and its catalytic rate were both zero at some positive time before the box stop, continuity would supply an interval of times immediately before it in the collar. By \eqref{occupation} and continuity, a rational time in that interval has $X_i>0$. The preceding countable family of no-hit events excludes this. Exhausting boxes and taking the finite union over reactants shows that every solution lies in $\mathcal S$ at all positive times before explosion. This elementary argument also applies with singular or correlated rows. It proves the invariance part independently of the earlier diagonal martingale-problem results \cite[Lemma 5]{DP} and \cite[Lemma 1.5]{Kliem}.
+
+\section{Local form of the noise}
+Fix $x^0\in\mathcal S$. In a sufficiently small bounded neighborhood $U$ of $x^0$ in the closed orthant, each connected coordinate positive at $x^0$ is bounded away from zero. Let $J=\{i\in A:x_i^0=0\}$. For $j\in J$, $f_j(x^0)>0$ by the definition of $\mathcal S$, so $\sqrt{f_j}$ is Lipschitz on a sufficiently small neighborhood. Its own noise row therefore is $\sqrt{x_j}$ times a Lipschitz row.
+
+For the remaining connected rows the square-root metric assumption yields
+\begin{equation}\label{polyroot}
+ \left|\sqrt{f_i(x)}-\sqrt{f_i(y)}\right|^2
+ \le C\sum_{j:\,f_i\text{ depends on }x_j}(\sqrt{x_j}-\sqrt{y_j})^2.
+\end{equation}
+Indeed, in \eqref{rootmetric} one may keep every irrelevant coordinate fixed at the same value for both arguments. All coordinates in this sum belong to $A$ when the rate is nonconstant. As in the proof of Liu \cite[Corollary B.2]{Liu} for $C^2$ rates, the rate assumptions follow by a Glaeser-type estimate, valid also for $C^{1,1}$ regularity: put $F_i(z)=f_i(z_1^2,\ldots,z_n^2)$ on $\R^n$, which is nonnegative and locally $C^{1,1}$ by the extension assumption. In a larger box about the compact box under consideration choose a Lipschitz constant $L$ for $\nabla F_i$, increasing it to ensure all points $z-\nabla F_i(z)/L$ lie in the larger box. Taylor's inequality gives
+\[
+ 0\le F_i(z-\nabla F_i(z)/L)\le F_i(z)-|\nabla F_i(z)|^2/(2L).
+\]
+The gradients of $\sqrt{F_i+\varepsilon}$ are therefore bounded by $\sqrt{L/2}$ uniformly on the smaller box. Integrating on segments and passing to the limit proves \eqref{rootmetric}. The other condition is immediate from positivity and local Lipschitz continuity of $f_i$. Initially positive coordinates in the right-hand side have Lipschitz square roots on $U$. For a connected row indexed by $i\notin J$, its own mass is bounded away from zero, so taking differences of the factors $\sqrt{x_i}\sqrt{f_i(x)}R_i(x)$ and using \eqref{polyroot} bounds its squared noise discrepancy by $C(|X-Y|^2+\sum_{j\in J}\ell_j)$, where $\ell_j=(\sqrt{X_j}-\sqrt{Y_j})^2$. The same bound holds for the row of any active $j\in J$, whose multiplier after removing its own square root is Lipschitz. In particular, each active coordinate $j\in J$ satisfies
+\begin{equation}\label{depth}
+ \dd X_j=b_j(X)\dd t+\sqrt{X_j}\,S_j(X)\cdot\dd W
+\end{equation}
+on $U$, for a bounded Lipschitz row $S_j$. The depth drift is uniformly positive when $X_j$ is small. This representation does not require independence of noise groups.
+
+Consider two solutions $X,Y$ with the same driver and common starting point, stopped at the first exit of either from $U$. All estimates below apply before this common stop and an additional discrepancy stop specified later. Set
+\[
+ d=|X-Y|,\quad Q=\sum_{i\in A}|X_i-Y_i|^2,\quad
+ M=\varepsilon\vee\sup_{s\le t}d_s,\qquad
+ P=Q+\eta M^2,
+\]
+where $0<\varepsilon,\eta\le1$. The running maximum is continuous and of finite variation, and $\dd M$ is carried by $\{d=M\}$. We use $\mathcal L$ for the ordinary $\dd t$ drift in It\^o's formula, treating $M$ as a state variable of zero bracket and separating its finite-variation differential. Constants are uniform in $\varepsilon$ and may depend on $\eta$ unless expressly stated otherwise.
+
+For each $j\in J$, let $m_j=(X_j+Y_j)/2$, $w_j=(X_j-Y_j)/2$ and
+\[
+ \ell_j=(\sqrt{X_j}-\sqrt{Y_j})^2
+ =\frac{2w_j^2}{m_j+\sqrt{X_jY_j}}\le\frac{2w_j^2}{m_j}
+\]
+for $m_j>0$, with zero value for $m_j=0$. Put $D^2=M^2+\sum_{j\in J}w_j^2/m_j$, with the same convention at zero. The local representation gives the connected-coordinate noise difference a squared norm at most $C D^2$. Consequently
+\begin{equation}\label{Q}
+ \mathcal L Q\le C D^2,\qquad
+ |\text{noise row of }Q|\le C\sqrt Q D ,
+\end{equation}
+with constants independent of $\eta$. In particular $w_j^2\le Q/4\le P$, $M\le\eta^{-1/2}\sqrt P$.
+
+\section{Simultaneous strictly inward comparisons}
+Choose $r\in(1/4,1/2)$ close enough to $1/2$ and then $\alpha>0$ small enough that
+\begin{equation}\label{parameters}
+ p=(2-\alpha)r>1/2,\quad
+ (1-p)\sup_{j,U}|S_j|^2/2< d_*,\quad
+ \alpha(1+\alpha r)\le (1-2r)/4.
+\end{equation}
+Here $d_*>0$ is a common lower bound on the active depth drifts for small depths. This is possible, and the corresponding $p<1$ satisfies \eqref{occupation} for all active coordinates in the neighborhood. Thus $K_t=1+\sum_{j\in J}m_j^{p-1}$ is time-integrable almost surely.
+
+For one active depth suppress the index, put
+\[
+ H=w^2+m^2P,\quad F=m^{-\alpha r}H^r,\quad
+ \theta=w^2/H,\quad \kappa=\sqrt{X_jY_j}/m
+\]
+for $m>0$, and extend $F=0$ at $m=0$. Both $\theta,\kappa$ lie in $[0,1]$ and
+$m^2P/H=1-\theta$, $m^2(1-\kappa)/H=\theta/(1+\kappa)$.
+The function $F$ is continuous because $H\le C m^2$ on the stopped region.
+
+We give the depth derivatives and drift estimates explicitly. Write $S_+=(S_j(X)+S_j(Y))/2$, $S_-=(S_j(X)-S_j(Y))/2$, $a_0=|S_+|^2$, $k_0=\sqrt{X_jY_j}$. The drift of $m$ is $d_m=(b_j(X)+b_j(Y))/2$, and that of $w$ is bounded in magnitude by $CM$. Their bracket rates satisfy
+\begin{align*}
+ G_{mm}&=a_0(m+k_0)/2+|S_-|^2(m-k_0)/2+w S_+\cdot S_-,\\
+ G_{ww}&=a_0(m-k_0)/2+|S_-|^2(m+k_0)/2+w S_+\cdot S_-,\\
+ G_{mw}&=w(a_0+|S_-|^2)/2+m S_+\cdot S_- .
+\end{align*}
+Here $|S_-|\le CM$. Regarding $m,w,P$ as independent variables, and writing $a=2(1-\theta)-\alpha$, differentiation gives
+\begin{align*}
+ F_m&=rFa/m, & F_w&=2rFw/H,\\
+ F_{mm}&=\frac{rF}{m^2}\left(ra^2+\alpha+2(1-\theta)-4(1-\theta)^2\right),\\
+ F_{ww}&=\frac{2rF}{H}(1-2(1-r)\theta),&
+ F_{mw}&=\frac{2rFw}{mH}(ra-2(1-\theta)).
+\end{align*}
+Taking only the terms with $a_0$ in the brackets and the $m$ drift, the normalized drift (divided by $rF/m$) is
+\begin{multline}\label{principal}
+ d_m a+\frac{a_0}4(1+\kappa)
+ \left(ra^2+\alpha+2(1-\theta)-4(1-\theta)^2\right)\\
+ +\frac{a_0\theta}{2(1+\kappa)}(1-2(1-r)\theta)
+ +a_0\theta(ra-2(1-\theta)).
+\end{multline}
+At $\theta=1$ this is at most
+$-\alpha d_m-a_0(1-2r)/8$ by \eqref{parameters}. Thus, on a sufficiently small mean-depth collar, it is at most $-\alpha d_*/2$ for $\theta$ sufficiently close to one, uniformly over the bounded coefficient parameters.
+
+The other terms with only depth derivatives have the following bounds, again after normalization by $rF/m$. The $w$ drift contributes at most $C m|w|M/H\le C\eta^{-1/2}\sqrt{\theta(1-\theta)}$. The $G_{mm}$ error contributes at most $C(M+M^2)$ since $|w|\le m$. For $\theta$ close to one, $F_{ww}<0$, so the nonnegative term in $|S_-|^2$ can be discarded; the $G_{ww}$ mixed error contributes at most $C\eta^{-1/2}\sqrt{\theta(1-\theta)}$. The $G_{mw}$ error contributes at most $C(M^2+\eta^{-1/2}\sqrt{\theta(1-\theta)})$. These follow immediately from the displayed derivatives and $M\le\eta^{-1/2}\sqrt P$. Uniformly on the remaining range the entire depth drift is bounded above by $C_\eta F/m$ (for the $|S_-|^2$ term use $m^2M^2/H\le\eta^{-1}$).
+Choosing the angular threshold $\theta_0<1$ close enough to one and then stopping when $M$ exceeds a sufficiently small fixed value, we obtain
+\begin{equation}\label{depthgain}
+ \mathcal L_{m,w}F\le -c_0 F/m\quad
+ \text{for }m\text{ small and }\theta\ge\theta_0 ,
+\end{equation}
+where $c_0>0$ can be fixed independently of $\eta$. The threshold and discrepancy stop may depend on $\eta$. For $\theta<\theta_0$, we have $F\le C_{\theta_0}m^p P^r$.
+
+We now estimate terms involving $Q$ and sum them over the different active depths. The $P$ derivatives satisfy
+\begin{align}
+ 0\le F_P&=r m^2 F/H\le r m^pP^{r-1},& F_{PP}&\le0,\
+ |F_{mP}|&\le C mF/H,&
+ |F_{wP}|&\le C m^2|w|F/H^2 .\label{derivatives}
+\end{align}
+The first bound uses $r-1<0$ and $H\ge m^2P$. In the ordinary time drift, $P$ has the same characteristics as $Q$. From \eqref{depth} and \eqref{Q},
+\[
+ |G_{mQ}|\le C\sqrt m\sqrt P D,\qquad
+ |G_{wQ}|\le C(|w|/\sqrt m+\sqrt m M)\sqrt P D.
+\]
+In the two mixed terms of It\^o's formula, \eqref{derivatives}, $|w|^2\le H$ and $m|w|M/H\le C\eta^{-1/2}$ give the bound
+\[
+ C_\eta m^{p-1/2}P^{r-1/2}D .
+\]
+Young's inequality, since $p>1/2$ and $m$ is bounded, bounds it by
+$\delta P^{r-1}\sum_{j\in J} w_j^2/m_j+C_{\delta,\eta}P^r$ for arbitrarily small $\delta>0$. The $F_{PP}$ term is nonpositive. The drift term $F_P\mathcal L Q$ is at most
+\[
+ C_\eta P^r+C m^p P^{r-1}\sum_{j\in J}w_j^2/m_j .
+\]
+The constant in the second term is independent of $\eta$.
+
+Choose a fixed cutoff $\chi(m)$ equal to one on $[0,\rho]$, zero on $[2\rho,\infty)$, with $0\le\chi\le1$, and use $\chi F$ for each depth. The collar $2\rho$ lies in the range where $d_m\ge d_*$. Derivatives of the cutoff occur only when $m\ge\rho>0$. There $F\le C_\rho P^r$, $F_m\le C_\rho P^r$ in absolute value, $|F_w|\le C_\rho P^{r-1/2}$, and $|G_{mw}|\le C_\eta\sqrt P$, so the new depth terms are at most $C_{\rho,\eta}P^r$. The new mixed $Q$ term has the same bound $C_{\rho,\eta}P^{r-1/2}D$ and is treated by Young's inequality. On the transition collar any nonnegative depth contribution is bounded by $C_{\rho,\eta}P^r$. Let
+\[
+ S_Q=P^{r-1}\sum_{j\in J}w_j^2/m_j,\qquad
+ S_F=\sum_{\substack{j\in J:m_j<\rho,\ \theta_j\ge\theta_0}}
+ F_j/m_j .
+\]
+In the radial region, $P^{r-1} w_j^2\le(w_j^2)^r\le m_j^{\alpha r}F_j$, because $w_j^2\le P$. In the complementary small-depth angular region $w_j^2\le C_{\theta_0}m_j^2P$. For $m_j\ge\rho$, the term is at most $P^r/\rho$. Therefore
+\begin{equation}\label{absorb}
+ S_Q\le B_0 S_F+C_{\rho,\eta}P^r
+\end{equation}
+with $B_0$ independent of $\eta,\rho$. Using \eqref{depthgain} and the angular bound gives
+\begin{equation}\label{sum}
+ \mathcal L\sum_{j\in J}\chi(m_j)F_j
+ \le -c_0 S_F+C_{\rho,\eta,\delta}K_tP^r
+       +\bigl(C|J|(2\rho)^p+\delta\bigr)S_Q .
+\end{equation}
+Here Young coefficients were chosen to have total at most $\delta$ across all mixed terms. First choose $\delta>0$ and $\rho>0$ small enough that the last coefficient times $B_0$ is at most $c_0/2$. These choices do not depend on $\eta$. Only $\theta_0$ and the small discrepancy stop depend on $\eta$.
+
+Concavity and \eqref{Q} also give
+$\mathcal L P^r\le C_\eta P^r+C S_Q$ with the second constant independent of $\eta$. Combining \eqref{absorb} and \eqref{sum}, choose a constant $K$ independent of $\eta$ large enough to absorb the radial contribution from $\mathcal L P^r$. We obtain
+\[
+ \mathcal L L_A\le C_\eta K_t P^r\le C_\eta K_t M^{2r},
+ \qquad L_A=P^r+K\sum_{j\in J}\chi(m_j)F_j.
+\]
+The $\dd M$ coefficient in $\dd L_A$, arising only from $\dd P=\dd Q+2\eta M\dd M$, is nonnegative and is at most
+\[
+ C(1+K)\eta M P^{r-1}\le C(1+K)\eta^r M^{2r-1}.
+\]
+The constant here is independent of $\eta$. This order of choices is crucial: the compensating weight $K$ was fixed independently of the running-maximum smoothing scale.
+
+\section{Isolated coordinates and completion}
+If $B$ is nonempty, for each of its coordinates set
+\[
+ D_i=X_i-Y_i,\quad s_i=X_i+Y_i,\quad
+ J_i=\zeta M s_i,\quad V_i=\sqrt{D_i^2+J_i^2},
+\]
+with $0<\zeta\le1$. We recall and verify the running-maximum estimate of \cite[Section 2.1]{HeWRS}. In ordinary time the drift of $(D_i,J_i)$ is bounded by $C_\zeta M$, and its additional finite-variation term is $(0,\zeta s_i\dd M)$. The first noise row is the sum of the principal row $(\sqrt{X_i}-\sqrt{Y_i})R_i(X)$ and the residual $\sqrt{Y_i}(R_i(X)-R_i(Y))$. The squared norm of the principal row is at most $C D_i^2/s_i$ when $s_i>0$. The squared Frobenius norm of the joint residual rows, including the row for $J_i$, is at most $C_\zeta M^2s_i$. The Hessian of the Euclidean norm at $(D_i,J_i)$ has first diagonal $J_i^2/V_i^3$ and operator norm $1/V_i$. Positivity of this Hessian allows the two noise matrices to be estimated separately, with factor two. Their total cost is at most
+\[
+ C_\zeta\left(\frac{J_i^2 D_i^2}{s_i V_i^3}+\frac{M^2s_i}{V_i}\right)
+ \le C_\zeta' M,
+\]
+using $J_i D_i^2\le V_i^3$ and $V_i\ge J_i$. Thus for $V_B=\sum_{i\in B}V_i$,
+\begin{equation}\label{isolated}
+ \dd V_B\le \dd N_B+C_\zeta M\dd t+C\zeta\dd M
+\end{equation}
+for a local martingale $N_B$. The $\dd M$ constant is independent of $\zeta$. No inward condition or independence is used in this estimate. When $s_i=0$ both rows vanish. To justify the estimate across zero one can apply It\^o's formula to $\sqrt{V_i^2+\lambda^2}$ for fixed $\varepsilon$ and let $\lambda\downarrow0$. The Hessian cost is bounded by a constant since $D_i^2/(s_i\sqrt{V_i^2+\lambda^2})\le1$ and $M^2s_i/\sqrt{V_i^2+\lambda^2}\le M/\zeta$. Gradients are bounded and converge (to zero at the zero vector). Dominated convergence for both finite-variation parts and the It\^o isometry give the claimed formula. Set $V_B=0$ if $B$ is empty.
+
+For the strictly inward comparison, at fixed $\varepsilon>0$ justify the formula at $m_j=0$ by replacing $F$ by
+\[
+ F_\lambda=(m+\lambda)^{-\alpha r}
+             \bigl(w^2+(m+\lambda)^2P\bigr)^r
+\]
+and let $\lambda\downarrow0$. Since $|w|\le m$ and $P$ is bounded above and below by positive constants for fixed $\varepsilon,\eta$, the derivatives of orders $j=0,1,2$ in $m,w$, with up to $2-j$ additional $P$ derivatives, are bounded by $C_{\varepsilon,\eta}(m+\lambda)^{p-j}$. The depth brackets are $O(m)$; the mixed depth-$Q$ brackets are $O(\sqrt m)$; and the $Q$ characteristics are bounded. Consequently the ordinary drift has an integrable dominating bound $C_{\varepsilon,\eta}(1+m^{p-1})$ by \eqref{occupation}. The depth contributions to the martingale bracket are bounded by $C_{\varepsilon,\eta}m^{2p-1}$; the remaining contributions are bounded. The $\dd M$ derivative is bounded for fixed $\varepsilon$. Dominated convergence and the It\^o isometry justify the limiting formula, including the cutoff. The depth-zero sets have Lebesgue measure zero. These arguments show the local martingales used on the stopped region are true martingales on bounded time intervals for fixed $\varepsilon,\eta,\zeta$.
+
+Define $L=L_A+M^{2r-1}V_B$. The exponent $2r-1<0$ makes the extra derivative of the weight in \eqref{isolated} nonpositive. We have proved
+\[
+ \dd L\le \dd N+C_{\eta,\zeta}K_t M^{2r}\dd t
+                  +\delta_1 M^{2r-1}\dd M ,
+\]
+where $\delta_1$ can be made arbitrarily small by choosing $\eta,\zeta$ small, in the order specified above. On the support of $\dd M$, $d=M$. Either $Q\ge M^2/2$, giving $L_A\ge 2^{-r}M^{2r}$, or $\sum_{i\in B}D_i^2\ge M^2/2$, giving $M^{2r-1}V_B\ge 2^{-1/2}M^{2r}$. In particular $L\ge c M^{2r}$ there for $c=2^{-1/2}$. Choose $\delta_1<cr/2$.
+
+Multiplying by $M^{-r}$ and adding $(c/2)M^r$ to the left-hand quantity gives a nonnegative process
+\[
+ Y=M^{-r}L+(c/2)M^r
+\]
+satisfying
+\[
+ \dd Y\le M^{-r}\dd N+C_{\eta,\zeta}' K_tY\dd t .
+\]
+Indeed the negative derivative $-rM^{-r-1}L\dd M$ pays both the positive smoothing contribution and the added derivative $(cr/2)M^{r-1}\dd M$. At the common start $Y_0\le C\varepsilon^r$. Applying the integrating factor $\exp(-C_{\eta,\zeta}'\int_0^t K_s\dd s)$ gives
+\[
+ \E\left[e^{-C_{\eta,\zeta}'\int_0^t K_s\dd s}Y_t\right]
+ \le C\varepsilon^r .
+\]
+We set coefficients to zero after stopping, or equivalently use integrals up to the common stop. The integrating factor is positive almost surely by \eqref{occupation}. It is independent of $\varepsilon$ (the discrepancy stop can be taken as the first time $d$ reaches the fixed small threshold, with $\varepsilon$ smaller than that threshold). Since $Y_t\ge(c/2)M_t^r$, Fatou as $\varepsilon\downarrow0$ proves zero discrepancy up to the stop. The discrepancy stop cannot occur before the neighborhood stop.
+
+The preceding proof applies on each deterministic local neighborhood in a countable cover of $\mathcal S$, with uniform bounds in that neighborhood, also for a random common initial point there and Brownian increments after a stopping time. Such increments remain Brownian in the shifted filtration. For two solutions, at the first possible separation time before explosion their common position belongs to $\mathcal S$ by invariance and continuity. Choose a neighborhood in the countable cover containing that position. The local argument implies equality until either exits it, a positive interval by continuity, contradicting first separation. Equivalently one may concatenate local comparisons along the two paths. This proves pathwise uniqueness from $\mathcal S$.
+
+
+\section{Entrance from zero reactant and rate}
+It remains to establish uniqueness from a deterministic $x^0\notin\mathcal S$. We cannot simply start the preceding comparison at a small positive time, since the two solutions need not yet agree there. Instead we modify the discrepancy near the initial state.
+
+Let $L=\{i\in A:x_i^0=f_i(x^0)=0\}$ be the connected coordinates whose reactant mass and catalytic rate both vanish initially, let $Z=\{i\in A:x_i^0=0\}\setminus L$, and let $U_+=\{i\in A:x_i^0>0\}$. These sets partition $A$. For each $i\in Z$ its catalytic rate is initially positive.
+
+\begin{lemma}\label{initial}
+For any fixed $0<\delta<1/4$, every initially zero coordinate is $O(t^{1-\delta/2})$, and every initially positive coordinate differs from its initial value by $O(t^{(1-\delta/2)/2})$, almost surely as $t\downarrow0$. Moreover for every $i\in L$,
+\[
+ \frac{X_i(t)}{t}\longrightarrow b_i(x^0)>0\qquad\text{almost surely}.
+\]
+\end{lemma}
+\begin{proof}
+Stop at a large bounded box containing $x^0$. For an initially zero coordinate nonnegativity and bounded drift give $\E X_i(t\wedge\tau)\le Ct$. Its bracket rate before the stop is at most $CX_i$, so the Burkholder--Davis--Gundy inequality gives
+$\E\sup_{s\le t}X_i(s\wedge\tau)^2\le C't^2$. Chebyshev, Borel--Cantelli along dyadic times and continuity yield the first assertion. The stop is strictly positive almost surely. For every initially positive coordinate, its martingale has bounded cumulative bracket rate on the stopped box, hence is $O(t^{(1-\delta/2)/2})$ by the time-change representation and Brownian H\"older continuity, while its drift is $O(t)$. Now for $i\in L$, $f_i(x^0)=0$. The square-root metric bound \eqref{rootmetric} and Lipschitz continuity of the square root around each positive coordinate of $x^0$ give for $x$ in the initial neighborhood
+\begin{equation}\label{zerorate}
+ 0\le f_i(x)\le C\left(\sum_{j:\,x_j^0=0}x_j+|x-x^0|^2\right).
+\end{equation}
+The two stochastic scales just established imply $f_i(X(t))=O(t^{1-\delta/2})$. The bracket of its local martingale is therefore $O(t^{3-\delta})$. The continuous martingale time-change representation and the local H\"older continuity of Brownian motion of every exponent below $1/2$ imply that this martingale is $o(t)$ (choose a H\"older exponent with product with $3-\delta$ greater than one). The drift average converges to $b_i(x^0)$ by continuity. This proves the second assertion, since connected vertices have strictly inward drift.
+\end{proof}
+
+For two solutions with the same $x^0$, stop at time one, at a bounded box exit, or at the first violation, for either solution, of the following open collar conditions at positive times:
+\[
+ \begin{cases}
+ \tfrac12 b_i(x^0)t<X_i(t)< 2 b_i(x^0)t,& i\in L,\\
+ X_i(t)<t^{1-\delta},&x_i^0=0,\ i\notin L,\\
+ |X_i(t)-x_i^0|<t^{(1-\delta)/2},&x_i^0>0,\\
+ \tfrac12 x_i^0<X_i(t)<2x_i^0,&i\in U_+.
+ \end{cases}
+\]
+One may also stop on leaving a neighborhood on which all initially zero connected coordinates have strictly positive inward drift and initially positive coordinates are bounded away from zero. These are stopping times: the paths and the boundary functions are continuous on $(0,1]$ and a first violation can be obtained as the first hit of a closed set there, with infimum over starting times tending to zero. The estimates in Lemma~\ref{initial} imply that the inequalities hold on some interval $(0,\tau_0)$ almost surely, so this common stop is strictly positive. We work before it, and all ensuing constants are deterministic (depending on $x^0$ and the chosen local bounds).
+
+Fix $0<a<1$ and replace the connected discrepancy $Q$ in the local proof by
+\begin{equation}\label{weightedQ}
+ \overline Q(t)=\sum_{i\in A\setminus L}(X_i-Y_i)^2
+                  +t^{-a}\sum_{i\in L}(X_i-Y_i)^2
+ \quad(t>0),\qquad \overline Q(0)=0.
+\end{equation}
+Define $d=(\overline Q+\sum_{i\in B}(X_i-Y_i)^2)^{1/2}$, $M=\varepsilon\vee\sup_{s\le t}d_s$, $P=\overline Q+\eta M^2$, with the usual stopped convention at the collar exit. In view of the linear bounds for the coordinates in $L$, $d$ is continuous also at time zero. For $t\le1$, this discrepancy dominates the physical Euclidean discrepancy. The active depths in the comparison are now $Z$, not $L$. Each $j\in Z$ satisfies \eqref{depth} with a bounded Lipschitz row, because its catalytic rate is initially positive. Its mean-depth occupation estimate \eqref{occupation} remains valid. The isolated rows are unchanged.
+
+We establish the analogue of \eqref{Q}. Let $k(t)=1+t^{a-1}+t^{-\delta}+t^{-a/2}$, integrable on $[0,1]$. For $j\in Z$ continue to write $\ell_j=(\sqrt{X_j}-\sqrt{Y_j})^2\le 2w_j^2/m_j$. On the stated collar the squared noise difference with the weights in \eqref{weightedQ} is at most
+\begin{equation}\label{weightednoise}
+ C\left(k(t)M^2+\sum_{j\in Z}w_j^2/m_j\right)=:C\overline D^2.
+\end{equation}
+Here are the row estimates. A multiplier $R_i$ varies by at most $CM$. For $j\in U_+$ the difference of its own roots is Lipschitz in its coordinate; for $j\in L$ the sum of its two roots is bounded below by a positive constant times $\sqrt t$, so $\ell_j\le Ct^{-1}|X_j-Y_j|^2$; for $j\in Z$ we retain the singular quantity $\ell_j\le2w_j^2/m_j$. On the initial collar, \eqref{polyroot} thus gives for every connected rate
+\begin{equation}\label{polyrate}
+ |\sqrt{f_i(X)}-\sqrt{f_i(Y)}|^2\le
+ C\left(M^2+t^{-1}\sum_{j\in L}|X_j-Y_j|^2+\sum_{j\in Z}\ell_j\right).
+\end{equation}
+Here we used \eqref{polyroot} only over coordinates on which the rate depends, all in $A$.
+
+A row indexed by $Z$ has just its own singular root times a bounded Lipschitz coefficient: $f_i$ is bounded away from zero in the initial neighborhood. A row indexed by $U_+$ has a Lipschitz own root; by \eqref{polyrate} its squared discrepancy is at most
+$C((1+t^{a-1})M^2+\sum_{j\in Z}\ell_j)$.
+
+For $i\in L$, apply \eqref{zerorate} together with the deterministic collar bounds for every coordinate. Hence both $f_i(X),f_i(Y)\le Ct^{1-\delta}$, with a deterministic constant on the stopped interval. The own root difference squared is at most $Ct^{-1}|X_i-Y_i|^2$, and its multiplier squared is bounded by $Ct^{1-\delta}$. This term, multiplied by $t^{-a}$, is at most $Ct^{-\delta}M^2$. The variation of $\sqrt{f_i}$ in the row is multiplied by a squared own root at most $Ct$, so by \eqref{polyrate} its weighted cost is at most
+\[
+ C t^{1-a}M^2+C t^{-a}\sum_{j\in L}|X_j-Y_j|^2
+       +C t^{1-a}\sum_{j\in Z}\ell_j
+ \le C(M^2+\sum_{j\in Z}\ell_j).
+\]
+The multiplier difference contributes at most
+$Ct^{-a}X_i f_i(X) M^2\le Ct^{2-\delta-a}M^2\le CM^2$ (or the same with $Y$). This proves \eqref{weightednoise}. It handles arbitrary zero sets of the rates, without introducing extra singular depth functions.
+
+The derivative of $t^{-a}$ contributes a nonpositive term to the drift of $\overline Q$. The other drift differences contribute at most $C(1+t^{-a/2})M^2$, because a weighted coordinate difference has magnitude at most $t^{-a/2}M$ after multiplication by its squared weight. Thus
+\begin{equation}\label{weighteddrift}
+ \mathcal L\overline Q\le C\overline D^2,\qquad
+ |\text{noise row of }\overline Q|\le C\sqrt{\overline Q}\,\overline D.
+\end{equation}
+These constants are independent of $\eta$. The stochastic differential formula for $\overline Q$ is valid from time zero: first apply It\^o on $[u,t]$, $u>0$, and let $u\downarrow0$. The time derivative of the weight has integrable absolute contribution $O(t^{1-a})$ since $|X_i-Y_i|=O(t)$ for $i\in L$ on the collar. The other drift terms are integrable by the preceding estimates and the boundedness of $M$ and $\ell_j$. The squared bracket rate is integrable by \eqref{weightednoise}, and $\overline Q(u)\to0$. The It\^o isometry on the stopped region gives convergence of the stochastic integrals.
+
+We now use precisely the hybrid comparison of Sections 4--5 with $Q$ replaced by $\overline Q$, $J$ by $Z$, and $D$ by $\overline D$. We spell out the changes to account for the singular time weights. The depth brackets, their radial normalized sign \eqref{principal}, and all purely depth derivatives are unchanged, because $j\in Z$ and $|S_-|\le CM$. Also $w_j^2\le \overline Q/4\le P$. The positive time-dependent coefficient in \eqref{weighteddrift} adds only $C_\eta k(t)P^r$ in the $P^r$ drift. In the cutoff $F_P$ bound in \eqref{derivatives} the singular contribution $C m^p P^{r-1}\sum_j w_j^2/m_j$ is unchanged, and the first contribution is now $C_\eta k(t)P^r$. The mixed terms, including those from derivatives of the cutoff, are bounded by $C_{\rho,\eta}P^{r-1/2}\overline D$ since $p>1/2$. Young's inequality bounds them by arbitrarily small multiples of $S_Q$ plus $C_{\rho,\eta,\delta_1} k(t)P^r$ (here $\delta_1$ denotes a Young parameter). The absorption constant $B_0$ and hence the choice of $K$ remain independent of $\eta$. Consequently \eqref{sum} and the estimate for $\mathcal L L_A$ hold with the integrable time coefficient
+$\overline K_t=k(t)+\sum_{j\in Z}m_j^{p-1}$ in place of $K_t$. The $\dd M$ coefficient is unchanged. The fixed-$\varepsilon$ depth regularization is also valid on this collar: the weighted $Q$ bracket is bounded by a constant times $k(t)$, and the mixed depth-$Q$ brackets by $C\sqrt{m}\sqrt{k(t)}$ on the bounded stopped region. Mixed derivative times bracket is integrable since $m^{p-1/2}$ is bounded and $\sqrt{k(t)}$ is integrable. The other dominating bounds are sums of $C(1+m^{p-1})$, $Ck(t)$ and the integrable absolute weight derivative just verified. The same bounds yield convergence of stochastic terms by the isometry. This justifies the comparison from zero, not only on compact subintervals of positive times.
+
+The isolated comparison uses only $|X-Y|\le d\le M$ and remains valid. On the support of $\dd M$, either $\overline Q\ge M^2/2$ or the sum of squared isolated discrepancies is at least $M^2/2$. The last damping argument of Section 5 therefore applies with the same $c$ and integrable $\overline K_t$. Initially $M=\varepsilon$, $P=\eta\varepsilon^2$, and the comparison quantity $Y_0$ is bounded by $C\varepsilon^r$ as before. The integrating-factor estimate proves equality until the common collar stop, with the additional small discrepancy stop unable to occur first. The collar stop is positive almost surely; at its time the common path is already in $\mathcal S$ by invariance. The local theorem from $\mathcal S$ then continues the equality up to explosion. This proves pathwise uniqueness from every initial point of the closed orthant.
+
+
+Existence under the additional stated sign and growth conditions follows by the usual bounded-coefficient weak approximation, which we detail to clarify the boundary. Truncate all coefficients by coordinatewise projection onto a large nonnegative box, including the arguments of the square roots, and solve the continuous bounded SDE on $\R^n$ weakly. A coordinate below zero has zero noise row and nonnegative drift, by the face condition. It\^o's formula for $((-x_i)_+)^3$ implies nonnegativity of each coordinate started nonnegative. Before the total mass reaches $R$, all truncations beyond $R$ agree with the original coefficients and are bounded. The sum of the coordinates has drift bounded above by $C(1+\sum_i X_i)$; expectation and Gronwall bound the probability of reaching mass $R$ by time $T$ by $C_T(1+|X_0|)/R$. Stopped increments have uniformly bounded fourth moments of order the squared time increment, so tightness follows by localization. Passing the compactly supported martingale identities to a limit gives a global weak solution; the continuous martingale representation recovers the prescribed finite-dimensional diffusion factor (on an enlarged space if necessary). The invariance already proved puts it in $\mathcal S$ at every positive time. Pathwise uniqueness and the Yamada--Watanabe theorem give strong existence and uniqueness with no explosion. This completes Theorem~\ref{main}.
+
+\section*{Acknowledgment}
+OpenAI models assisted with formulation, proof development, checking and manuscript preparation.
+\begin{thebibliography}{99}
+\small\setlength{\itemsep}{1pt}
+\bibitem{Kliem} S. Kliem, Degenerate stochastic differential equations for catalytic branching networks, \emph{Ann. Inst. Henri Poincar\'e Probab. Stat.} 45 (2009), 943--980.
+\bibitem{HeAdditive} Z. He, Weak uniqueness for continuous additive catalytic networks, WRS-P010616, version 1.0, 20 December 2026, \url{https://worldresearchstate.com/research/papers/WRS-P010616/v/1/}.
+\bibitem{BP} R. F. Bass and E. A. Perkins, Degenerate stochastic differential equations arising from catalytic branching networks, arXiv:0801.3257, 2008.
+\bibitem{DP} D. A. Dawson and E. A. Perkins, On the uniqueness problem for catalytic branching networks and other singular diffusions, \emph{Illinois J. Math.} 50 (2006), 323--383.
+\bibitem{DFX} D. A. Dawson, K. Fleischmann and J. Xiong, Strong uniqueness for cyclically symbiotic branching diffusions, \emph{Statist. Probab. Lett.} 73 (2005), 251--257.
+\bibitem{DeB} D. DeBlassie, Uniqueness for diffusions degenerating at the boundary of a smooth bounded set, \emph{Ann. Probab.} 32 (2004), 3167--3190.
+\bibitem{Fei} F. D. Fei, Pathwise uniqueness for strictly inward square-root diffusions without ellipticity, unpublished manuscript, January 2027.
+\bibitem{HuiHe} H. He, Strong uniqueness for a class of singular SDEs for catalytic branching diffusions, \emph{Statist. Probab. Lett.} 79 (2009), 182--187.
+\bibitem{HeWRS} Z. He, Pathwise uniqueness for square-root diffusions on orthants and balls, WRS-P011297, version 1.0, 20 December 2026, \url{https://worldresearchstate.com/research/papers/WRS-P011297/v/1/}.
+\bibitem{Liu} Z. Liu, Pathwise uniqueness for finite-dimensional discounted square-root models: sharp moduli, stability and optimal stopping, preprint, 21 December 2026, \url{https://doi.org/10.5281/zenodo.25506992}.
+\bibitem{XX} J. Xiong and W. Xu, Pathwise uniqueness for cyclically catalytic branching diffusions, arXiv:2607.22220v3, 2026.
+\bibitem{XXtwo} J. Xiong and W. Xu, Strong uniqueness and large deviation principle for mutually catalytic super Markov chains, arXiv:2607.10512, 2026.
+\bibitem{HeEntrance} Z. He, Entrance laws at the origin for two-type catalytic diffusions, WRS-P011278, version 1.0, 20 December 2026, \url{https://worldresearchstate.com/research/papers/WRS-P011278/v/1/}.
+\bibitem{XXspde} J. Xiong and W. Xu, Strong well-posedness for cyclic catalytic reaction--diffusion SPDEs with mutation and immigration, arXiv:2610.41400, 2026.
+\end{thebibliography}
+\end{document}

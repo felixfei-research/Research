@@ -45,4 +45,6 @@ The [classification of quadratic Baran metrics](approximation-and-potential-theo
 ---
 
 <a name="algebra-and-combinatorics"></a>
-**Algebra and combinatorics** &nbsp; [Quantum Pascal and Euclidean descent](quantum-pascal-conjecture/README.md)
+**[Algebra and combinatorics](algebra-and-combinatorics/README.md)** &nbsp; [Quantum Pascal and Euclidean descent](quantum-pascal-conjecture/README.md)
+
+**[Information theory](information-theory/README.md)** · **[Theoretical computer science](theoretical-computer-science/README.md)**

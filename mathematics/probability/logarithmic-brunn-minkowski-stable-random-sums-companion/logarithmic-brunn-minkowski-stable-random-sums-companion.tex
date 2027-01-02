@@ -1,0 +1,256 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\title{Joint logarithmic dilation inequalities for symmetric stable and tempered stable sums}
+\author{Felix Dongting Fei}
+\date{January 2, 2027}
+\begin{document}\maketitle
+
+\begin{abstract}
+For independent symmetric stable random vectors, with arbitrary stability indices and angular measures, the probability that a sum of fixed linear images lies in an origin-symmetric convex body satisfies a joint logarithmic Brunn--Minkowski inequality in the body and the logarithms of the coefficient scales. This gives the strong $B$-inequality for products of stable laws throughout the stable range, and the logarithmic Brunn--Minkowski inequality for every symmetric stable measure. The same result applies to a class of symmetric infinitely divisible laws containing norm-radial tempered stable laws and to products of exponential-power laws for all positive powers. We derive it from the logarithmic volume inequality by convex layer sets, and pass to infinitely divisible limits using truncated jump laws. Arbitrary Gaussian scale mixtures, in contrast, can fail even the scalar $B$-inequality.
+\end{abstract}
+
+\section{Introduction}
+The $B$-inequality for a measure $\mu$ asks that $t\mapsto\mu(e^tK)$ be log-concave for every origin-symmetric convex set $K$. Cordero--Erausquin, Fradelizi and Maurey \cite{CEFM} established the stronger coordinate-dilation inequality for Gaussian measure. Eskenazis, Nayar and Tkocz \cite[Theorem 14 and Corollary 30]{ENT} extended it to products of Gaussian scale mixtures with log-concave logarithmic scale distributions, including symmetric stable product laws of stability parameter at most one. Their work also raised the question of omitting the scale condition and the importance of treating exponential-power product measures with power greater than two. Cordero--Erausquin and Rotem \cite[Theorem 1]{CR} subsequently established the strong $B$-inequality under arbitrary symmetric matrix dilations within one rotationally invariant log-profile class. Their Proposition 11 and the discussion in Section 6 extend the scale-mixture method, while the natural stable and exponential-power product examples there remain in the range at most one. The logarithmic Brunn--Minkowski theorem for volume \cite{OAI} makes available a different mechanism. In \cite{F} we used logarithmic layers and truncated jump kernels to prove shape inequalities for killed stable Dirichlet operators. Here we apply related layer sets directly to unrestricted random sums, with independently varying coefficient scales.
+
+For an origin-symmetric convex body $K$ write $h_K$ for its support function and let
+\[
+ K^{1-\theta}L^\theta=\W[h_K^{1-\theta}h_L^\theta],\qquad
+ \W[f]=\{x:x\cdot u\le f(u)\ \forall u\in S^{d-1}\}.
+\]
+A convex body has nonempty interior. We use the all-dimensional logarithmic volume inequality \cite[Theorem 1.1]{OAI}:
+\begin{equation}\label{vol}
+ |C^{1-\theta}E^\theta|\ge |C|^{1-\theta}|E|^\theta
+\end{equation}
+for origin-symmetric convex bodies $C,E$.
+
+Call a radial layer law on $\R^n$ a probability law with a density of the form
+\begin{equation}\label{base}
+ c\,e^{-V(\rho(x))},
+\end{equation}
+where $\rho$ is a norm, $V$ is nondecreasing on $(0,\infty)$ and
+$s\mapsto V(e^s)$ is convex (extended real values $+\infty$ are permitted).
+Let $\mathcal C$ denote the class of weak limits of finite sums of independent linear images of such laws; the dimensions of the summands can vary. This class includes each radial layer law and its linear images; it is also closed under finite independent sums, linear maps and weak limits, by diagonal approximation.
+
+\begin{theorem}\label{joint}
+Let $X_j$, $1\le j\le N$, be independent with laws in $\mathcal C$, with $X_j\in\R^{n_j}$. Let $A_j:\R^{n_j}\to\R^d$ be fixed linear maps. For an origin-symmetric convex body $K$ and $\boldsymbol t\in\R^N$ put
+\[
+ P(K,\boldsymbol t)=\Prob\left(\sum_{j=1}^N e^{t_j}A_jX_j\in K\right).
+\]
+Then
+\begin{equation}\label{jointineq}
+ P(K^{1-\theta}L^\theta,(1-\theta)\boldsymbol t+\theta\boldsymbol s)
+ \ge P(K,\boldsymbol t)^{1-\theta}P(L,\boldsymbol s)^\theta .
+\end{equation}
+\end{theorem}
+
+\begin{theorem}\label{id}
+The class $\mathcal C$ contains every symmetric stable law centered at the origin in finite dimension, allowing arbitrary angular spectral measures and every stability parameter $0<\alpha\le2$. It also contains every symmetric infinitely divisible law with characteristic function
+\begin{equation}\label{char}
+ \exp\left(-\int_{\R^n}(1-\cos(\xi\cdot z))j(\rho(z))\,dz\right),
+\end{equation}
+where $\rho$ is a norm, $j>0$ is nonincreasing, $s\mapsto\log j(e^s)$ is concave, and
+\[
+ \int_{\R^n}\min(1,|z|^2)j(\rho(z))\,dz<\infty,\qquad
+ \int_{\R^n}j(\rho(z))\,dz=\infty.
+\]
+In particular this includes $j(r)=c r^{-n-\alpha}e^{-\beta r}$, $c>0$,
+$0<\alpha<2$, $\beta\ge0$.
+\end{theorem}
+
+Thus a symmetric stable probability measure satisfies the logarithmic Brunn--Minkowski inequality for two symmetric convex bodies. For products of independent stable blocks, \eqref{jointineq} gives the strong $B$-inequality under exponential block scalings. It includes the ordinary coordinatewise strong $B$-inequality for independent scalar stable variables of different indices, by taking the maps onto the coordinate axes and replacing $\boldsymbol t$ by $-\boldsymbol t$. For the exponential-power density $c e^{-|x|^p}$, every $p>0$ satisfies \eqref{base}, so the same strong $B$-inequality holds for its products throughout the range $0<p<\infty$, and also for the uniform distribution on a symmetric interval. More generally every one-dimensional even log-concave density is of the form \eqref{base}.
+
+\section{Layer sets and independent random sums}
+\begin{proof}[Proof of Theorem \ref{joint}]
+First take each $X_j$ to have density \eqref{base} with its own norm $\rho_j$ and potential $V_j$. The identity
+\[
+ e^{-V_j(r)}=\int_\R e^{-y}\mathbf 1_{\{V_j(r)\le y\}}\,dy
+\]
+holds for all radii where the density is defined. Write
+$R_j(y)=\sup\{r>0:V_j(r)\le y\}$, with the supremum of the empty set taken to be zero. By integrability and monotonicity the radius is finite at each finite $y$. These sublevel sets may be treated as closed balls of radius $R_j(y)$, since their radial boundaries have Lebesgue measure zero. The convexity assumption gives, when both radii on the right are positive,
+\begin{equation}\label{rconc}
+ R_j((1-\theta)y+\theta y')\ge R_j(y)^{1-\theta}R_j(y')^\theta .
+\end{equation}
+Indeed, take positive radii in the two sublevel sets, apply convexity to their logarithms, and let the radii tend to the suprema.
+
+Change variables $z_j=e^{t_j}x_j$ in the probability. For a vector
+$\boldsymbol y$ of level parameters let
+\[
+ C(K,\boldsymbol t,\boldsymbol y)=
+ \left\{(z_j): \sum_j A_j z_j\in K,\quad
+             \rho_j(z_j)\le e^{t_j}R_j(y_j)\ \ (1\le j\le N)\right\}.
+\]
+If all radii are positive, these are origin-symmetric convex bodies in
+$\R^{n_1+\cdots+n_N}$, since $K$ contains a neighborhood of zero and the
+block constraints bound the body. By Tonelli and the change of variables,
+\begin{equation}\label{integral}
+ P(K,\boldsymbol t)=
+ \left(\prod_j c_j\right)\int_{\R^N}
+ |C(K,\boldsymbol t,\boldsymbol y)|
+ \exp\left(-\sum_j(y_j+n_j t_j)\right)\,d\boldsymbol y.
+\end{equation}
+
+For two such bodies, write $C_0=C(K,\boldsymbol t,\boldsymbol y)$,
+$C_1=C(L,\boldsymbol s,\boldsymbol y')$. For a direction in block $j$
+the support of $C_0$ is at most $e^{t_j}R_j(y_j)\rho_j^*$, with the dual norm
+evaluated at that direction. For a functional $(z_j)\mapsto
+u\cdot\sum_jA_j z_j$ the support is at most $h_K(u)$; $C_1$ has the
+analogous bounds with $L,\boldsymbol s,\boldsymbol y'$. The defining
+bounds of the Wulff combination of $C_0,C_1$, together with \eqref{rconc},
+give the inclusion
+\[
+ C_0^{1-\theta}C_1^\theta
+ \subset C(K^{1-\theta}L^\theta,(1-\theta)\boldsymbol t+\theta\boldsymbol s,
+                               (1-\theta)\boldsymbol y+\theta\boldsymbol y').
+\]
+The volume inequality \eqref{vol} applies to the left. If a radius of
+one input is zero its volume is zero, and the required product comparison
+of volumes is trivial. The exponential factor in \eqref{integral} is
+log-affine in the level and dilation variables. The integrands are
+nonnegative, measurable and integrable by \eqref{integral}. Thus
+Pr\'ekopa--Leindler in the level variables proves \eqref{jointineq}.
+
+If each $X_j$ is a finite independent sum of linear images of radial
+layer laws, apply the preceding argument to all summands, keeping the
+same $t_j$ for the summands forming $X_j$. This gives the same inequality.
+Choose independent such approximations for the general $X_j$ and use
+weak convergence of the joint product laws; the three weighted sums
+converge in law. For clarity, the boundary issue can be avoided without
+any density assumption. Dilate both $K,L$ by the common factor $1+\epsilon$;
+the logarithmic combination then dilates by exactly that factor.
+For each of the three limiting laws, the boundaries of distinct
+positive dilates of its origin-symmetric convex body are disjoint,
+so at most countably many factors have boundary of positive measure.
+Choose factors decreasing to $1$ which avoid those exceptional factors
+for all three laws. At each such factor pass the inequality to the weak
+limit using continuity sets. Continuity of measure from above for closed
+bodies as the factors decrease to one proves the desired inequality.
+\end{proof}
+
+\section{Infinitely divisible limits}
+
+\begin{proof}[Proof of Theorem \ref{id}]
+For the second claim, put
+\[
+ J_\epsilon(z)=j(\max(\epsilon,\rho(z))),\qquad
+ M_\epsilon=\int_{\R^n}J_\epsilon(z)dz,\qquad
+ f_\epsilon=J_\epsilon/M_\epsilon.
+\]
+Monotone convergence gives $M_\epsilon\uparrow\infty$ as $\epsilon\downarrow0$,
+and each $M_\epsilon$ is finite and positive. The density $f_\epsilon$
+has the form \eqref{base}: if $g(s)=\log j(e^s)$ is concave and
+nonincreasing, $g(\max(s,\log\epsilon))$ is concave by the composition
+inequality for a concave nonincreasing function and a convex function.
+It is also nonincreasing. The negative log density therefore has the
+required monotonicity and logarithmic convexity.
+
+Set $\psi_\epsilon(\xi)=
+\int(1-\cos(\xi\cdot z))J_\epsilon(z)dz$.
+By the integrability assumption $\psi_\epsilon(\xi)$ converges to the finite
+integral in \eqref{char}, and the characteristic function of $f_\epsilon$
+is $1-\psi_\epsilon(\xi)/M_\epsilon$ by symmetry. Take the sum of
+$\lfloor M_\epsilon\rfloor$ independent random vectors with density
+$f_\epsilon$. Its characteristic function converges, for every $\xi$, to
+\[
+ \lim_{\epsilon\downarrow0}
+ \left(1-\frac{\psi_\epsilon(\xi)}{M_\epsilon}\right)^{\lfloor M_\epsilon\rfloor}
+ =\exp(-\psi(\xi)).
+\]
+The limit is continuous at zero by dominated convergence. The L\'evy
+continuity theorem gives weak convergence to \eqref{char}, which is
+therefore in $\mathcal C$. For the tempered stable example,
+$\log j(e^s)=\log c-(n+\alpha)s-\beta e^s$ is concave and nonincreasing;
+the integrability assertions follow from $0<\alpha<2$ and equivalence
+of norms.
+
+For arbitrary symmetric stable laws with $0<\alpha<2$, use their
+characteristic exponent representation
+\[
+ \psi(\xi)=\int_{S^{n-1}}|\xi\cdot v|^\alpha\,d\nu(v)
+\]
+for a finite even measure $\nu$ on the sphere (see, for example, \cite[Section 5]{ENT}). Approximate $\nu$ weakly
+by finite positive atomic measures. Each resulting exponent is a sum
+of one-dimensional symmetric stable exponents along fixed directions,
+with positive weights. The one-dimensional stable laws are instances
+of \eqref{char}, since the L\'evy kernel is a positive constant times
+$|z|^{-1-\alpha}$. Thus each finite angular approximation belongs to
+$\mathcal C$; convergence of the exponents and the L\'evy continuity
+theorem give the result, also when the angular support is degenerate.
+For $\alpha=2$ the law is a linear image of a centered isotropic
+Gaussian, which has the form \eqref{base}. This proves the theorem.
+\end{proof}
+
+\section{Quantiles and the limit of the Gaussian-mixture extension}
+
+\begin{corollary}\label{quantile}
+With the notation of Theorem \ref{joint}, let $\|\cdot\|$ be a norm on
+$\R^d$ and $q_\tau(\boldsymbol t)$ the lower $\tau$-quantile of
+$\|\sum_j e^{t_j}A_jX_j\|$, where $0<\tau<1$. Then
+\[
+ q_\tau((1-\theta)\boldsymbol t+\theta\boldsymbol s)
+ \le q_\tau(\boldsymbol t)^{1-\theta}q_\tau(\boldsymbol s)^\theta.
+\]
+For every $r>0$ for which the moments at the two endpoints are finite,
+\[
+ \E\left\|\sum_j e^{(1-\theta)t_j+\theta s_j}A_jX_j\right\|^r
+ \le \left(\E\left\|\sum_j e^{t_j}A_jX_j\right\|^r\right)^{1-\theta}
+      \left(\E\left\|\sum_j e^{s_j}A_jX_j\right\|^r\right)^\theta.
+\]
+\end{corollary}
+\begin{proof}
+Apply \eqref{jointineq} to positive dilates of the norm unit ball whose
+probabilities are at least $\tau$. Their logarithmic combination is the
+geometric-mean dilate. Let the endpoint radii decrease to their quantiles;
+this also handles a zero quantile. Integrating the \(r\)-th powers of the
+quantiles over $0<\tau<1$ and applying H\"older proves the moment inequality.
+\end{proof}
+
+The scale assumption for the Gaussian-mixture result cannot simply be
+deleted. Indeed, let $Z$ be standard Gaussian on $\R$ and let $Y$ be
+independent of $Z$, taking the values $1$ and $M$ with probabilities
+$1/2,1/2$. Write $G(x)=\Prob(|Z|\le x)$ and $\mu_M$ for the law of $YZ$.
+For the interval $K=[-1,1]$, as $M\to\infty$,
+\[
+ \mu_M(2K)\to \tfrac12G(2),\qquad
+ \mu_M(2MK)\to\tfrac12(1+G(2)),\qquad
+ \mu_M(2\sqrt M K)\to\tfrac12.
+\]
+Since $G(2)\ge3/4$ by Chebyshev's inequality, $G(2)(1+G(2))>1$.
+The scalar $B$-inequality would require the third expression to be at
+least the geometric mean of the first two. The displayed limits violate
+that inequality strictly, so every sufficiently large finite $M$ gives
+a counterexample. Thus the positive statement for stable laws is not a
+consequence of a $B$-theorem for arbitrary Gaussian mixtures.
+
+\paragraph{AI disclosure.} OpenAI models assisted the research and manuscript preparation.
+
+\begin{thebibliography}{99}
+\bibitem{CEFM}
+D. Cordero-Erausquin, M. Fradelizi and B. Maurey, The (B) conjecture for the
+Gaussian measure of dilates of symmetric convex sets and related problems,
+\emph{J. Funct. Anal.} 214 (2004), 410--427.
+\bibitem{CR}
+D. Cordero-Erausquin and L. Rotem, Improved log-concavity for rotationally
+invariant measures of symmetric convex sets,
+\emph{Ann. Probab.} 51 (2023), 987--1003.
+\href{https://doi.org/10.1214/22-AOP1604}{doi:10.1214/22-AOP1604}.
+\bibitem{ENT}
+A. Eskenazis, P. Nayar and T. Tkocz, Gaussian mixtures: entropy and geometric
+inequalities, \emph{Ann. Probab.} 46 (2018), 2908--2945.
+\href{https://doi.org/10.1214/17-AOP1242}{doi:10.1214/17-AOP1242}.
+\bibitem{F}
+F. D. Fei, Logarithmic Brunn--Minkowski inequalities for symmetric stable
+Dirichlet operators, manuscript, January 2, 2027.
+\bibitem{OAI}
+OpenAI, The logarithmic Brunn--Minkowski conjecture, September 23, 2026,
+\href{https://github.com/openai/math/tree/main/preprints/The-logarithmic-Brunn-Minkowski-conjecture-September-23-2026}{OpenAI Math preprint}.
+\end{thebibliography}
+\end{document}

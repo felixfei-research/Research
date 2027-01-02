@@ -1,0 +1,248 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\E}{\mathcal E}
+\newcommand{\K}{\mathcal K}
+\newcommand{\W}{\mathcal W}
+\title{No excess energy for collapsing elastic phase boundaries}
+\author{Felix Dongting Fei}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every density in the two-well linearization setting of Davoli and Friedrich, the two collapsing double-profile energies equal twice the single-interface energy. This disproves their conjecture that both double-profile energies can strictly exceed that value. The anisotropic second-gradient penalty freezes the tangential columns of the deformation gradient on almost every transverse slice. The single-interface energy is consequently a weighted path distance for the vector-valued normal column. Two reversed copies of an approximate geodesic, separated by a well plateau, attain the double-profile energies without the additional scalar reduction hypothesis.
+\end{abstract}
+
+\section{Setting and main result}
+
+Davoli and Friedrich \cite{DF} introduced two double-profile constants in the analysis of solid--solid phase transitions. Their Proposition~3.16 gives a lower bound by twice the single-interface cost, and Proposition~3.17 establishes equality under the additional assumption (3.28) of that paper. They conjectured on pp.~645--646 that the inequality can be strict for both double-profile constants. We prove equality for the full class of densities in their linearization theory.
+
+The distinction from the scalar reduction in \cite[Lemma~6.16]{DF} is that the last column of the deformation gradient may follow a vector-valued path. The diverging anisotropic coefficient already eliminates variation in the tangential columns in the single-interface lower bound. No comparison between a general matrix and its scalar normal stretch is needed. Geodesic representations also arise for point wells in the unanisotropic double-gradient model; see \cite{Deutsch,DDFS}. Those models do not have the diverging tangential penalty used here.
+
+Fix an integer $d\geq2$ and a real number $\kappa>0$. Let
+\[
+ A=I_d,\qquad B=I_d+\kappa e_d\otimes e_d,\qquad
+ \K=\SO(d)A\cup\SO(d)B.
+\]
+Assume the density $W:\R^{d\times d}\to[0,\infty)$ satisfies H1--H7 of \cite{DF}: it is continuous and frame indifferent, vanishes at $A$ and $B$, satisfies
+\begin{equation}
+ c_1\dist(F,\K)^2\leq W(F)\leq c_2\dist(F,\K)^2,
+ \label{eq:wells}
+\end{equation}
+is $C^2$ in a neighborhood of $\K$, and satisfies
+\[
+ |W(F)-W(G)|\leq c_3(1+|F|+|G|)|F-G|.
+\]
+Here $c_1,c_2,c_3>0$ and all matrix and tensor norms are Euclidean. On a bounded open set $D$, set
+\begin{equation}
+\begin{split}
+ \E_\varepsilon(y;D)
+ ={}&\varepsilon^{-2}\int_D W(\nabla y)\,dx
+       +\varepsilon^2\int_D|\nabla^2y|^2\,dx\\
+ &+\eta_\varepsilon^2\int_D
+   (|\nabla^2y|^2-|\partial_{dd}y|^2)\,dx,
+ \qquad \eta_\varepsilon=\varepsilon^{-1+1/(2d)}.
+\end{split}
+\label{eq:energy}
+\end{equation}
+We use $H^2$ deformations. Write $Q'=(-1/2,1/2)^{d-1}$ and $Q=Q'\times(-1/2,1/2)$, and define
+\[
+ y_0(x)=\begin{cases}Bx,&x_d<0,\\ Ax,&x_d\geq0.\end{cases}
+\]
+The single-interface constant is
+\begin{equation}
+ K=\inf_{y_\varepsilon\to y_0\text{ in }L^1(Q)}
+      \liminf_{\varepsilon\downarrow0}\E_\varepsilon(y_\varepsilon;Q).
+ \label{eq:K}
+\end{equation}
+For $M=A,B$ put
+\[
+ z^A=e_d\mathbf 1_{\{x_d>0\}},\qquad
+ z^B=-e_d\mathbf 1_{\{x_d>0\}},\qquad D_h=Q'\times(-h,h).
+\]
+Let $\W$ be the positive families $w_\varepsilon\to0$ with
+$\liminf_{\varepsilon\downarrow0}w_\varepsilon/\varepsilon>0$.
+The double-profile constants of \cite[(3.27)]{DF} are
+\begin{equation}
+ K_{\rm dp}^M=\sup_{h>0}\ \sup_{(w_\varepsilon)\in\W} \inf_{(y_\varepsilon-Mx)/w_\varepsilon\to z^M\text{ in measure}}
+ \limsup_{\varepsilon\downarrow0}\E_\varepsilon(y_\varepsilon;D_h).
+ \label{eq:Kdp}
+\end{equation}
+The competitors in \eqref{eq:K} and \eqref{eq:Kdp} have no prescribed boundary traces.
+
+Let $C_0=[e_1,\ldots,e_{d-1}]$, $a=e_d$ and $b=(1+\kappa)e_d$. Define the potential for the last column and its path distance by
+\[
+ U(v)=W([C_0,v]),\qquad
+ D_U(a,b)=\inf_\gamma 2\int_0^1\sqrt{U(\gamma(s))}\,|\gamma'(s)|\,ds,
+\]
+where the infimum is over Lipschitz paths with endpoints $a,b$. Reversing a path leaves the integral unchanged.
+
+\begin{theorem}\label{thm:main}
+For every density and every $d,\kappa$ as above,
+\[
+ K=D_U(a,b),\qquad K_{\rm dp}^A=K_{\rm dp}^B=2K.
+\]
+\end{theorem}
+
+\section{The single-interface energy}
+
+We first record compactness of the gradient for bounded-energy sequences in the single-interface problem.
+
+\begin{lemma}\label{lem:compactness}
+Suppose that $\varepsilon_j\downarrow0$, $y_j\to y_0$ in $L^1(Q)$ and
+$\sup_j\E_{\varepsilon_j}(y_j;Q)<\infty$. Then
+$\nabla y_j\to\nabla y_0$ strongly in $L^2(Q)$.
+\end{lemma}
+\begin{proof}
+Write $\nabla y_j=[C_j,v_j]$, with $C_j$ the first $d-1$ columns and
+$v_j=\partial_d y_j$. By \eqref{eq:energy},
+\[
+ \|\nabla C_j\|_{L^2(Q)}\leq C\eta_{\varepsilon_j}^{-1}\longrightarrow0.
+\]
+By \eqref{eq:wells} and compactness of $\K$, the gradients are bounded in $L^2$ and
+$\|\dist(\nabla y_j,\K)\|_{L^2}=O(\varepsilon_j)$.
+Distributional convergence of the gradients, together with their $L^2$ bound, gives
+$\nabla y_j\rightharpoonup\nabla y_0$ in $L^2$. Poincar\'e's inequality applied to $C_j$, whose mean converges to $C_0$, yields $C_j\to C_0$ strongly in $L^2$.
+
+Choose a measurable nearest well $R_j\operatorname{diag}(1,\ldots,1,1+\kappa\chi_j)$, where $R_j\in\SO(d)$ and $\chi_j\in\{0,1\}$.
+For each $\alpha<d$, the $L^2$ distance between $R_je_\alpha$ and $e_\alpha$ tends to zero by the two preceding estimates. The last column of a positively oriented orthonormal frame is the oriented unit normal to the first $d-1$ columns. The multilinearity of this normal gives
+$|R_je_d-e_d|\leq\sum_{\alpha<d}|R_je_\alpha-e_\alpha|$.
+Thus
+\[
+ \|v_j-(1+\kappa\chi_j)e_d\|_{L^2}\longrightarrow0.
+\]
+The weak limit of $v_j$ implies
+$\chi_j\rightharpoonup\mathbf1_{\{x_d<0\}}$ in $L^2$. Since $\chi_j^2=\chi_j$, their $L^2$ norms converge to the norm of the limiting indicator. This gives strong convergence of $\chi_j$ and of $v_j$.
+\end{proof}
+
+The zeros of $U$ are precisely $a,b$. Indeed the first $d-1$ columns of a well $RA$ or $RB$ determine $R$ uniquely when they are equal to $C_0$. We also have the bounds
+\begin{equation}
+ \begin{split}
+ W([C,v])&\geq c_1(|v|-(1+\kappa))_+^2,\\
+ U(v)&\leq c_2\min\{|v-a|^2,|v-b|^2\}.
+ \end{split}
+ \label{eq:potential}
+\end{equation}
+The first follows because the last column of each well has length at most $1+\kappa$; the second follows by comparing with the wells $A,B$ themselves.
+
+\begin{lemma}\label{lem:lower}
+$K\geq D_U(a,b)$.
+\end{lemma}
+\begin{proof}
+Consider any sequence for \eqref{eq:K} with finite lower limit of the energy and pass to a subsequence attaining that limit. By Lemma~\ref{lem:compactness} and a further subsequence, on almost every slice $x'\in Q'$,
+\[
+ C_j(x',\cdot)\to C_0,\qquad
+ v_j(x',\cdot)\to b\mathbf1_{\{t<0\}}+a\mathbf1_{\{t>0\}}
+ \quad\text{in }L^2(-1/2,1/2).
+\]
+Fubini's theorem gives $H^1$ representatives on these slices. Define $I_j(x')$ to be the integral in $t$ of the full nonnegative energy density in \eqref{eq:energy}. The total energy is $\int_{Q'}I_j\,dx'$.
+Fix a slice as above whose line energies have finite lower limit. Choose a further subsequence attaining this line lower limit. Suppressing $x'$ in the notation, the bound on $I_j$ implies
+\[
+ \|C_j'\|_{L^2(-1/2,1/2)}
+ \leq \eta_{\varepsilon_j}^{-1}\sqrt{I_j}\to0.
+\]
+Here the prime denotes the normal derivative. Together with the sliced $L^2$ convergence, the one-dimensional Sobolev estimate implies $C_j\to C_0$ uniformly. Choose $t_j^-\in(-1/2,-1/4)$ and $t_j^+\in(1/4,1/2)$ with
+$v_j(t_j^-)\to b$ and $v_j(t_j^+)\to a$; these exist by the sliced convergence.
+
+For any subinterval $J\subset[t_j^-,t_j^+]$, the elementary arithmetic-geometric mean inequality gives
+\begin{equation}
+ I_j\geq\int_J
+   (\varepsilon_j^{-2}W([C_j,v_j])+\varepsilon_j^2|v_j'|^2)\,dt
+ \geq 2\int_J\sqrt{W([C_j,v_j])}\,|v_j'|\,dt.
+ \label{eq:MM}
+\end{equation}
+In particular the $v_j$ stay in a common bounded set between the two chosen endpoints. To see this, use the first bound in \eqref{eq:potential} and the derivative inequality $|(|v_j|)'|\leq |v_j'|$ to obtain, for any such $t$,
+\[
+ I_j\geq\sqrt{c_1}
+ \left| (|v_j(t)|-(1+\kappa))_+^2
+       -( |v_j(t_j^-)|-(1+\kappa))_+^2\right|.
+\]
+The endpoint term and $I_j$ are bounded independently of $j$.
+
+Fix $0<r<\kappa/3$. For large $j$ the selected endpoints are inside the respective well balls of radius $r$. Take the first time $v_j$ enters the closed $a$-ball after $t_j^-$, and the last time before that when it is in the closed $b$-ball. The interval between has endpoints on the two spheres and its interior avoids both balls. On the bounded set of last-column values outside both open balls, $U$ has a positive minimum. Uniform continuity of $W$ and uniform convergence of $C_j$ imply
+\[
+ W([C_j(t),v_j(t)])\geq(1-o_j(1))U(v_j(t))
+\]
+on this interval. By \eqref{eq:MM}, the weighted length of the corresponding absolutely continuous path is at most $(1-o_j(1))^{-1/2} I_j$. An absolutely continuous path here has finite ordinary length, since its derivative is square integrable, and can be reparametrized by arclength. Appending two straight segments to the wells produces an admissible Lipschitz path after reparametrization. By the second bound in \eqref{eq:potential}, the weighted length of each appended segment is at most $\sqrt{c_2}r^2$. We obtain
+\[
+ \liminf_j I_j(x')\geq D_U(a,b)-2\sqrt{c_2}r^2.
+\]
+Let $r\downarrow0$. The same lower bound by $D_U(a,b)$ holds when the line lower limit is infinite. Fatou's lemma, and $|Q'|=1$, give the asserted bound.
+\end{proof}
+
+\begin{lemma}\label{lem:upper}
+For every $\delta>0$ there is a finite $T>0$ and an $H^1$ path $g:[0,T]\to\R^d$ from $b$ to $a$ such that
+\[
+ \int_0^T\big(U(g)+|g'|^2\big)\,dt\leq D_U(a,b)+\delta.
+\]
+Consequently $K\leq D_U(a,b)$.
+\end{lemma}
+\begin{proof}
+Choose a Lipschitz path from $b$ to $a$ with weighted length within $\delta/2$ of the infimum. Parametrize it by arclength, as $\gamma(s)$, $0\leq s\leq L$. For $\sigma>0$ introduce the increasing time variable
+\[
+ t(s)=\int_0^s\frac{dr}{\sqrt{U(\gamma(r))+\sigma}},\qquad
+ T=t(L),\qquad g(t)=\gamma(s(t)).
+\]
+This yields finite $T$, and $|\gamma'|=1$ almost everywhere. Hence
+\[
+ \int_0^T(U(g)+|g'|^2)\,dt
+ =\int_0^L\frac{2U(\gamma(s))+\sigma}
+                  {\sqrt{U(\gamma(s))+\sigma}}\,ds
+ \leq2\int_0^L\sqrt{U(\gamma(s))+\sigma}\,ds.
+\]
+For sufficiently small $\sigma$ the last integral is within $\delta/2$ of the selected path's weighted length. Extend $g$ by the constant wells before $0$ and after $T$. The extended function is locally $H^1$. Define
+\[
+ y_\varepsilon(x)=C_0x'+\int_0^{x_d}g(s/\varepsilon^2)\,ds.
+\]
+The gradient equals $[C_0,g(x_d/\varepsilon^2)]$ and only its last column varies with $x_d$. Thus the anisotropic term of \eqref{eq:energy} is zero. The deformation is $H^2$ and converges uniformly to $y_0$, since outside an interval of length $\varepsilon^2T$ its gradient equals $\nabla y_0$ and on that interval it is bounded. For all sufficiently small $\varepsilon$, the rescaled interval contains the entire transition, and the energy is exactly the path action above. Letting $\delta\downarrow0$ proves the upper bound.
+\end{proof}
+
+\section{Collapsing double profiles}
+
+Lemmas~\ref{lem:lower} and \ref{lem:upper} identify $K$. Fix $h>0$, a family $(w_\varepsilon)\in\W$, and $M\in\{A,B\}$. Let $p=Me_d$ and let $q$ be the other well column. Put $\ell_\varepsilon=w_\varepsilon/\kappa$.
+For $\delta>0$ use Lemma~\ref{lem:upper} and, if necessary, reversal to obtain a profile $g:[0,T]\to\R^d$ from $p$ to $q$ with action at most $K+\delta$.
+
+Construct $v_\varepsilon$ on $(-h,h)$ as follows. It equals $p$ initially, then follows $g$ at scale $\varepsilon^2$ starting at $-\ell_\varepsilon/2$. It remains at $q$ for a plateau of length $\ell_\varepsilon$, follows the reversed $g$ at the same scale, and equals $p$ afterwards. For sufficiently small $\varepsilon$ the entire transition and plateau fit in $(-h,h)$ and form an interval of length $\ell_\varepsilon+2\varepsilon^2T\to0$. Define
+\[
+ y_\varepsilon(x)=Mx+\int_{-h}^{x_d}(v_\varepsilon(s)-p)\,ds.
+\]
+The $H^2$ deformation has gradient $[C_0,v_\varepsilon(x_d)]$, so the anisotropic penalty vanishes. Below the transition interval, $y_\varepsilon=Mx$. Above it,
+\[
+ y_\varepsilon-Mx=(q-p)\ell_\varepsilon+O(\varepsilon^2).
+\]
+The error is a vector bounded by a fixed constant times $\varepsilon^2$, from the two fixed transition paths. Now $(q-p)\ell_\varepsilon=\pm w_\varepsilon e_d$, with plus for $M=A$ and minus for $M=B$. Since $\varepsilon^2/w_\varepsilon\to0$, the scaled deformation converges in measure to $z^M$.
+
+The two pure-well portions have zero energy. Both transition energies equal the selected path action, by the same change of variables as in Lemma~\ref{lem:upper}. In particular,
+\[
+ \limsup_{\varepsilon\downarrow0}\E_\varepsilon(y_\varepsilon;D_h)
+ \leq2(K+\delta).
+\]
+For each fixed $h$ and each admissible width family, $\delta$ is arbitrary. Taking the infimum over sequences and the two suprema in \eqref{eq:Kdp} shows $K_{\rm dp}^M\leq2K$. Proposition~3.16 of \cite{DF} gives
+$\min\{K_{\rm dp}^A,K_{\rm dp}^B\}\geq2K$. Thus each constant equals $2K$, completing the proof of Theorem~\ref{thm:main}.
+
+\paragraph{Acknowledgment.} AI assistance was used in developing, checking, and preparing the manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{DF}
+E. Davoli and M. Friedrich,
+\emph{Two-well linearization for solid-solid phase transitions},
+J. Eur. Math. Soc. \textbf{27} (2025), 615--707.
+\href{https://doi.org/10.4171/JEMS/1385}{doi:10.4171/JEMS/1385}.
+
+\bibitem{Deutsch}
+J. Deutsch,
+\emph{A note on the recovery sequence in the double gradient model for phase transitions},
+\href{https://arxiv.org/abs/2510.01893v1}{arXiv:2510.01893v1} (2025).
+
+\bibitem{DDFS}
+E. Davoli, J. Deutsch, M. Friedrich and K. Stinson,
+\emph{Solid-solid phase transitions with space-dependent wells},
+\href{https://arxiv.org/abs/2607.15133v1}{arXiv:2607.15133v1} (2026).
+\end{thebibliography}
+\end{document}

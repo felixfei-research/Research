@@ -1,0 +1,192 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.87in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\title{The sharp coefficient inequality in the injective hull of the circle}
+\author{Felix Fei}
+\date{January 2, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove Z\"ust's sharp $L^1$ inequality for the coefficient of his hemispherical differential form in the injective hull of the Riemannian circle, including the characterization of equality by points of the open hemisphere. A Fourier identity reduces the geometric inequality to a sharp trace inequality for arbitrary reciprocal positive Toeplitz symbols. The deficit is exactly a sum of squares involving adjacent coefficients of an analytic function on the bidisk. We establish the trace inequality with its equality cases and then apply it to the geometric problem. This gives both the inequality and the equality characterization without the Lipschitz constraint beyond the regularity needed to define the coefficient.
+\end{abstract}
+
+\section{The coefficient inequality}
+Let the circle have length $2\pi$. Its injective hull can be identified with the $2\pi$-periodic $1$-Lipschitz real functions $f$ satisfying
+\[
+ f(\alpha+\pi)+f(\alpha)=\pi
+\]
+(Z\"ust \cite[Proposition 2.7]{Z}). The circle itself consists of the distance functions to its points. In particular, for $f$ in the hull but not on that circle, $f$ has range in a compact subinterval of $(0,\pi)$: if $f(\alpha)=0$, its Lipschitz property gives $f(\beta)\le d(\alpha,\beta)$ and the antipodal identity gives the reverse inequality, and the case $f(\alpha)=\pi$ reduces to this one. The copy of the open round hemisphere in this function space consists of
+\begin{equation}\label{eq:hemi}
+ f(\alpha)=\arccos(r\cos(\alpha-\tau)),\qquad 0\le r<1.
+\end{equation}
+Here a point $(r\cos\tau,r\sin\tau,\sqrt{1-r^2})$ on the unit sphere is identified with its distances to the equatorial points.
+
+In his analysis of an almost-calibrating differential form for this hemisphere, Z\"ust defined the coefficient
+\[
+ p_{\alpha,\beta}(f)=
+ \frac{1-\cos^2(\beta-\alpha)-\cos^2 f(\alpha)-\cos^2 f(\beta)
+ +2\cos(\beta-\alpha)\cos f(\alpha)\cos f(\beta)}
+ {\sin^2(\beta-\alpha)\sin^2 f(\alpha)\sin^2 f(\beta)}.
+\]
+For $f$ in the injective hull this is nonnegative whenever the denominator is nonzero, by its spherical geometric interpretation \cite[Lemma 3.1]{Z}. Question 2 of \cite[p.~48]{Z} asks for the following bound and sharp equality characterization.
+\begin{theorem}\label{thm:main}
+For every $f$ in the injective hull of the circle, not on the circle itself,
+\[
+ \int_0^\pi\int_\alpha^\pi p_{\alpha,\beta}(f)\,d\beta\,d\alpha
+ \le \frac{\pi^2}{2},
+\]
+with equality if and only if $f$ has the form \eqref{eq:hemi}.
+\end{theorem}
+Our proof gives a sharp identity, valid even for arbitrary Lipschitz antipodal functions with range in a compact subinterval of $(0,\pi)$ (in that larger class the coefficient need not be nonnegative). This resolves the specified coefficient question; it does not assert a global comass bound of one for Z\"ust's form.
+
+\section{Fourier reduction}
+Use normalized circular integration $\langle a\rangle=(2\pi)^{-1}\int_0^{2\pi}a(\alpha)\,d\alpha$. For the real Sobolev functions below let
+\[
+ D(a,b)=\sum_{k\in\mathbb Z}|k|a_k\overline{b_k},\qquad D(a)=D(a,a),
+\]
+where $a_k$ is the $k$th Fourier coefficient with respect to $e^{ik\alpha}$. Put
+\[
+ h=\cos f,\quad F=\frac{1+h}{1-h},\quad G=F^{-1},\quad
+ A=\frac{F-G}{4},\quad B=\frac{F+G-2}{4}.
+\]
+These functions are Lipschitz and $F,G$ are strictly positive. The antipodal condition implies $G(\alpha)=F(\alpha+\pi)$, so $A$ has odd frequencies and $B$ has even frequencies. Directly,
+\begin{equation}\label{eq:AB}
+ A=\frac{h}{1-h^2},\quad B=\frac{h^2}{1-h^2},\quad
+ A^2=B+B^2,\qquad b:=B_0=\frac{F_0-1}{2}.
+\end{equation}
+
+For $\delta=\beta-\alpha$, let
+\[
+ q=\frac{\cos\delta-h(\alpha)h(\beta)}
+ {\sqrt{1-h(\alpha)^2}\sqrt{1-h(\beta)^2}},
+ \qquad c=\cos\delta .
+\]
+Then $p=(1-q^2)/\sin^2\delta$. Expansion of the square and use of \eqref{eq:AB} give the identity
+\begin{align*}
+ q^2-c^2={}&c^2(A(\alpha)^2+A(\beta)^2)-2cA(\alpha)A(\beta)\\
+ &-c^2(B(\alpha)-B(\beta))^2+\sin^2\delta\,B(\alpha)B(\beta).
+\end{align*}
+In particular the integrand $(q^2-c^2)/\sin^2\delta$ is integrable: at $\delta=0$ the first line can be rewritten as $c^2(A(\alpha)-A(\beta))^2+2(c^2-c)A(\alpha)A(\beta)$, with each term $O(\delta^2)$ by Lipschitz regularity; at $\delta=\pi$ the same bound follows by antipodal symmetry.
+
+We evaluate its integral on the product by first averaging in $\alpha$ at fixed $\delta$. For odd $k$, and even nonzero $k$ respectively, direct trigonometric integration yields
+\[
+ \int_0^\pi \frac{\cos^2\delta-\cos\delta\cos(k\delta)}{\sin^2\delta}\,d\delta
+   =\pi(|k|-1),\qquad
+ \int_0^\pi \cot^2\delta(1-\cos(k\delta))\,d\delta=\pi(|k|-1).
+\]
+The first follows by product to sum and the identity
+$\int_0^\pi (1-\cos(2j\delta))/\sin^2\delta\,d\delta=2\pi|j|$, which is the integral of the squared finite geometric sum; the second follows by subtracting $\int_0^\pi(1-\cos(k\delta))\,d\delta=\pi$ from that identity. Parseval in the $\alpha$ variable gives
+\begin{align*}
+ I&:=\int_0^\pi\left\langle
+       \frac{q^2-\cos^2\delta}{\sin^2\delta}\right\rangle\,d\delta\\
+ &=2\pi\left[\sum_{k\text{ odd}} (|k|-1)|A_k|^2
+     -\sum_{\substack{k\text{ even}\\ k\ne0}} (|k|-1)|B_k|^2\right]+\pi b^2\\
+ &=2\pi\left[D(A)-D(B)-b-\frac{b^2}{2}\right].
+\end{align*}
+Here the last step uses $\langle A^2\rangle=b+\langle B^2\rangle$. Interchanging the Fourier sums and integrals in the preceding identity is valid, since the functions are Lipschitz, hence in $H^1$, and the integrals for each mode displayed above are nonnegative (the first integrand need not be pointwise nonnegative, but its absolute integral is $O(1+k^2)$, which suffices). The symmetric integrand is $\pi$-periodic separately in its two variables, because replacing either variable by its antipode changes the sign of $q$ and $c$. It follows that
+\begin{equation}\label{eq:def}
+ \frac{\pi^2}{2}-\int_0^\pi\int_\alpha^\pi p_{\alpha,\beta}(f)\,d\beta\,d\alpha
+ =\frac{\pi}{2}I
+ =\pi^2\left[D(A)-D(B)-b-\frac{b^2}{2}\right].
+\end{equation}
+Since $D(A)-D(B)=-D(F,G)/4$, the required inequality is equivalent to
+\begin{equation}\label{eq:toeplineq}
+ -\frac12D(F,G)\ge S+\frac{S^2}{4},\qquad S=F_0-1=2b.
+\end{equation}
+
+
+\section{A sharp trace inequality for reciprocal Toeplitz symbols}
+The analytic inequality does not require the antipodal constraint. Write $\langle\cdot\rangle$ for the normalized circular mean as above, and $H^{1/2}$ for the fractional Sobolev space on the circle.
+\begin{theorem}\label{thm:toeplitz}
+Let $F$ be a positive real symbol, bounded above and bounded away from zero, with $\log F\in H^{1/2}$. Normalize its geometric mean to one, namely $\langle\log F\rangle=0$, and write $G=1/F$. The operator $T_F T_G-I$ is trace class on the analytic Hardy space, and
+\[
+ \operatorname{Tr}(T_F T_G-I)\ge
+ \frac{(\langle F\rangle+1)(\langle G\rangle+1)-4}{4}.
+\]
+Equality holds if and only if
+$F(e^{i\alpha})=|(1+t e^{i\alpha})/(1-t e^{i\alpha})|^2$ for some $|t|<1$.
+The inequality is invariant under positive scalar multiplication of $F$ if its means in the displayed bound are taken after the geometric-mean normalization.
+\end{theorem}
+\begin{proof}
+Take the outer analytic factor $g$ of $F$, positive at the origin, so $|g|^2=F$ on the unit circle. Equivalently $\log g$ is analytic, its real part is the harmonic extension of $\tfrac12\log F$, and its imaginary constant is zero. The geometric mean normalization gives $g(0)=1$. Write $v=1/g$, so $|v|^2=G$ and $v(0)=1$. Both functions are bounded analytic multipliers, as the real part of $\log g$ stays in a bounded interval throughout the disk. The boundary values of $\log g$ are in $H^{1/2}$, by the bounded Fourier multiplier for conjugation. The exponential and negative exponential are Lipschitz on any bounded-real-part complex strip (integrate the derivative along the straight segment in the strip), hence $g,v\in H^{1/2}$ by the difference-quotient characterization of that space. The same argument gives $F,G\in H^{1/2}$.
+
+Use the analytic Hardy basis $z^j$, $j\ge0$. Write $H_{\bar v}$ for the Hankel operator projecting multiplication by $\bar v$ onto the negative Hardy space. It is Hilbert--Schmidt because its matrix has squared norm $\sum_{k\ge1}k|v_k|^2$. We have
+\[
+ T_F=T_g^*T_g,\quad T_F^{-1}=T_v T_v^*,\quad
+ T_G=T_v^*T_v,\quad
+ T_G-T_F^{-1}=H_{\bar v}^*H_{\bar v}.
+\]
+The last identity follows by splitting the squared norm of multiplication by $\bar v$ into its nonnegative and negative Fourier parts, then polarizing. Thus $T_F T_G-I$ is trace class, with
+\begin{equation}\label{eq:trace}
+ T:=\operatorname{Tr}(T_F T_G-I)
+ =\|T_g H_{\bar v}^*\|_{\mathrm{HS}}^2 .
+\end{equation}
+The diagonal trace in the Hardy basis is
+\[
+ \sum_{j\ge0}\left(\sum_{k\ge0}F_{j-k}G_{k-j}-1\right)
+ =-\sum_{m\ge1}m F_mG_{-m}.
+\]
+Indeed $FG=1$ supplies the omitted negative terms, and absolute convergence of the weighted series follows from the Sobolev regularity and Cauchy--Schwarz. As $T$ is real by \eqref{eq:trace}, and $F,G$ are real-valued, this yields $T=-D(F,G)/2$.
+
+The matrix in \eqref{eq:trace} has an analytic generating function on the bidisk. With basis $z^{-k-1}$, $k\ge0$, in the negative Hardy space, the $k$th column of $T_gH_{\bar v}^*$ is $g(z)\sum_{j\ge0}v_{j+k+1}z^j$. Summing the columns with weights $w^k$ gives
+\begin{equation}\label{eq:Mkernel}
+ M(z,w)=g(z)\frac{v(z)-v(w)}{z-w}
+ =\frac{1-g(z)v(w)}{z-w}=\sum_{i,j\ge0}m_{ij}z^i w^j,
+ \qquad T=\sum_{i,j\ge0}|m_{ij}|^2 .
+\end{equation}
+The quotient is holomorphic across the diagonal since $gv=1$. Put
+$S_g=\langle F\rangle-1$ and $S_v=\langle G\rangle-1$.
+The first column and row are determined by
+\[
+ M(z,0)=\frac{1-g(z)}{z},\qquad
+ M(0,w)=\frac{v(w)-1}{w},\qquad
+ \sum_{i\ge0}|m_{i0}|^2=S_g,\quad
+ \sum_{j\ge0}|m_{0j}|^2=S_v.
+\]
+Equating coefficients in $(z-w)M=1-g(z)v(w)$ for $i,j\ge1$ gives
+$m_{i-1,j}-m_{i,j-1}=-g_i v_j$.
+The squared norm of the matrix on the right is $S_gS_v$. The sum-and-difference identity for squared norms and subtraction of the two boundary rows give
+\begin{equation}\label{eq:general-def}
+ 4T-2(S_g+S_v)-S_gS_v
+ =\sum_{i,j\ge1}|m_{i-1,j}+m_{i,j-1}|^2 .
+\end{equation}
+Indeed the two squared-norm sums of $m_{i-1,j}$ and $m_{i,j-1}$ are $T-S_g$ and $T-S_v$. Formula \eqref{eq:general-def} gives the desired lower bound since $(2(S_g+S_v)+S_gS_v)/4=((\langle F\rangle+1)(\langle G\rangle+1)-4)/4$.
+
+Equality holds exactly when all successive entries on each antidiagonal of $M$ have opposite signs, i.e. $m_{ij}=(-1)^j(-g_{i+j+1})$ from the first column. The first row then gives $v_j=(-1)^j g_j$ for all $j\ge1$ and the coefficient recurrence gives $2g_{i+j}=g_i g_j$ for all $i,j\ge1$. Writing $t=g_1/2$, we find $g_j=2t^j$ for $j\ge1$. Membership of $g$ in the Hardy space implies $|t|<1$, and thus $g(z)=(1+tz)/(1-tz)$. Conversely this factor and its reciprocal have exactly the alternating-antidiagonal matrix in \eqref{eq:Mkernel}. This proves the equality assertion.
+\end{proof}
+
+\section{Application to the hemisphere}
+For the antipodal function used in Section 2, the symbol $F=(1+h)/(1-h)$ has geometric mean one because $G(\alpha)=F(\alpha+\pi)$. Thus $S_g=S_v=S=2b$. Also $v(w)=g(-w)$ by uniqueness of the normalized outer factor. Substitution $w\mapsto-w$ in \eqref{eq:Mkernel} gives the symmetric analytic function
+\[
+ C(z,w)=\frac{1-g(z)g(w)}{z+w}=\sum_{i,j\ge0}c_{ij}z^i w^j,
+ \qquad c_{ij}=(-1)^j m_{ij}.
+\]
+Consequently \eqref{eq:general-def} becomes
+\[
+ 4(T-S)-S^2=\sum_{i,j\ge1}|c_{i-1,j}-c_{i,j-1}|^2 .
+\]
+By \eqref{eq:def}, $D(A)-D(B)=T/2$, and $b=S/2$, this proves the exact deficit formula
+\[
+ \boxed{\displaystyle
+ \frac{\pi^2}{2}-\int_0^\pi\int_\alpha^\pi p_{\alpha,\beta}(f)\,d\beta\,d\alpha
+ =\frac{\pi^2}{8}\sum_{i,j\ge1}|c_{i-1,j}-c_{i,j-1}|^2.}
+\]
+By Theorem \ref{thm:toeplitz}, equality holds precisely for $g(z)=(1+tz)/(1-tz)$, $|t|<1$. On the circle, since $F=|g|^2$,
+\[
+ \cos f(\alpha)=\frac{F(\alpha)-1}{F(\alpha)+1}
+ =\frac{2\operatorname{Re}(t e^{i\alpha})}{1+|t|^2}.
+\]
+This is precisely the open hemisphere parametrization \eqref{eq:hemi}, including its pole at $t=0$: the map $|t|\mapsto 2|t|/(1+|t|^2)$ takes $[0,1)$ onto $[0,1)$. Every such point conversely gives the equality factor. This completes the proof of Theorem \ref{thm:main}.
+
+\paragraph{AI assistance.}
+OpenAI language models were used in developing and verifying the proof.
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Z} R. Z\"ust, The Riemannian hemisphere is almost calibrated in the injective hull of its boundary, \emph{Calc. Var. Partial Differential Equations} 64 (2025), 297; arXiv:2104.04498v2, Question 2.
+\end{thebibliography}
+\end{document}

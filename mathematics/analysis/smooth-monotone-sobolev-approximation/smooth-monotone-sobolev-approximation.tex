@@ -1,0 +1,126 @@
+\documentclass[11pt]{article}
+\usepackage[left=1in,right=1in,top=.9in,bottom=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\relint}{\operatorname{relint}}
+\title{Smooth monotone Sobolev approximation in every dimension}
+\author{Felix Dongting Fei}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every continuous Lebesgue-monotone scalar Sobolev function on a bounded open subset of Euclidean space admits smooth Lebesgue-monotone approximants, uniformly and strongly in the Sobolev norm, with its original Sobolev boundary class. The proof first removes relatively compact superlevel and sublevel components from a piecewise affine approximation without increasing its Dirichlet energy. We then smooth the resulting function by proper maps with connected fibers that collapse thin neighborhoods of simplex faces in decreasing order of dimension. This gives the higher-dimensional smooth-density result without imposing a one-sided energy bound on the smooth approximants.
+\end{abstract}
+
+\section{Introduction}
+A continuous real function on an open set $\Omega$ is \emph{Lebesgue monotone} if its maximum and minimum on $\overline V$ are attained on $\partial V$ whenever $V\Subset\Omega$ is nonempty and open. Ntalampekos \cite{N} proved planar approximation by locally $C^{1,\alpha}$ monotone functions, with further regularity properties, and asked about smooth approximation and higher-dimensional analogues (Questions 1.7--1.8). Zhong \cite{Z}, Theorem A, establishes locally $C^{1,\alpha}$ monotone approximation in every dimension and smooth approximation in the plane. The final paragraph of \cite[Section 1.4]{Z} distinguishes the remaining higher-dimensional smooth approximation problem with energy convergence from the obstruction to one-sided energy bounds. We settle precisely that remaining approximation question.
+\begin{theorem}\label{main}
+Let $\Omega\subset\R^n$ be bounded and open, $1<p<\infty$, and let $u\in C(\Omega)\cap W^{1,p}(\Omega)$ be Lebesgue monotone. There exist Lebesgue-monotone functions $u_j\in C^\infty(\Omega)\cap W^{1,p}(\Omega)$ such that
+\[
+u_j-u\in W^{1,p}_0(\Omega),\qquad
+\sup_{\Omega}|u_j-u|+\|u_j-u\|_{W^{1,p}(\Omega)}\longrightarrow0.
+\]
+\end{theorem}
+Here $W^{1,p}_0$ is the closure of compactly supported smooth functions, with no regularity assumption on the boundary. In particular the Dirichlet energies converge. The theorem makes no assertion that each smooth approximant has energy at most that of $u$, or that its level sets are manifolds. Our smoothing draws on the idea of normal pinching of simplicial faces in Campbell--Soudsk\'y \cite{CS}, but instead uses noninjective maps with connected fibers and exact local orthogonal collapses.
+
+\section{Piecewise affine approximation}
+\begin{lemma}\label{pl}
+For every $u\in C(\Omega)\cap W^{1,p}(\Omega)$ there are continuous locally piecewise affine $f_j$ on locally finite straight triangulations of $\Omega$, with all closed simplices contained in $\Omega$, such that $f_j-u\in W^{1,p}_0(\Omega)$ and $f_j\to u$ uniformly and strongly in $W^{1,p}$.
+\end{lemma}
+\begin{proof}
+Fix $\eta>0$ and put $d(x)=\min(1,\dist(x,\partial\Omega))$. Choose a locally finite smooth partition of unity subordinate to relatively compact balls, with locally finite enlarged supports. Extend each product of $u$ with a partition function by zero and mollify it with sufficiently small radius. For the $i$th term take both its $W^{1,p}$ error and its uniform error at most $\eta2^{-i-1}$, the latter multiplied by the positive infimum of $d$ on its enlarged support. The sum $f_0$ is smooth and satisfies $\|f_0-u\|_{W^{1,p}}<\eta$, $|f_0-u|\le\eta d$. The difference belongs to $W^{1,p}_0$ by summability of the compactly supported errors.
+
+We describe a fine mesh that permits uniform interpolation estimates on the possibly irregular domain. Choose a positive continuous prescription for the local cube diameters; it can be made arbitrarily small locally. Replace it by a positive Lipschitz minorant $\delta$, with Lipschitz constant at most $1/100$ and $\delta\le d/100$, using the infimum of the prescription (extended by zero on the complement) plus $|x-y|/100$. Take maximal dyadic cubes $Q$ with $\operatorname{diam} Q\le\inf_Q\delta$. They cover $\Omega$, are locally finite, and have disjoint interiors. The parent of each maximal cube fails the test, hence $\delta$ on $Q$ is at most a fixed multiple of its diameter; admissibility gives the opposite bound. The Lipschitz estimate therefore gives a dimension-dependent bound on the side-length ratio of any two cubes whose closures touch, including along lower-dimensional faces. Subdivide their boundary faces by the common dyadic refinement, respecting every lower-dimensional intersection, and triangulate recursively by coning each triangulated boundary to the center of its cell, then to the cube center. There are only finitely many possible boundary subdivisions up to rescaling because the side ratios are bounded. Thus the resulting conforming triangulation is locally finite and uniformly shape regular.
+
+On each simplex of a cube $Q$, affine interpolation $f$ of $f_0$ at its vertices gives
+\[
+|f-f_0|\le\operatorname{diam}(Q)\sup_Q|Df_0|,
+\qquad |Df-Df_0|\le C_n\operatorname{osc}_Q Df_0
+\]
+almost everywhere, by subtracting an affine Taylor polynomial and using shape regularity. Choose the local mesh prescription small enough that these are at most $\eta d(x)$ and $\eta$, respectively. Then $f\in W^{1,p}$ (the local weak derivative is globally integrable), with both required approximation estimates. Also $f-f_0\in W^{1,p}_0$: a $W^{1,p}$ function $w$ with $|w|\le C\dist(x,\partial\Omega)$ can be cut off to zero where the distance is less than $\varepsilon$, with cutoff one where distance is greater than $2\varepsilon$ and gradient bounded by $1/\varepsilon$. The gradient error on the shrinking boundary strip tends to zero, since $|w\nabla\chi_\varepsilon|\le 2C$ there and the strip has measure tending to zero. The compactly supported cutoffs can be mollified. Taking $\eta\downarrow0$ proves the lemma.
+\end{proof}
+
+\section{Monotone piecewise affine approximation}
+A continuous $v$ satisfies the maximum principle if and only if no connected component of $\{v>t\}$ is relatively compact in $\Omega$, for every $t\in\R$. Indeed the boundary of a relatively compact component is at level $t$. Conversely, a strict interior excess over the boundary maximum on $V\Subset\Omega$ yields a relatively compact component at an intermediate level. The analogous statement for the minimum uses $\{v<t\}$. All components of these open sets are path connected.
+
+\begin{lemma}\label{flood}
+Let $f$ be a continuous locally piecewise affine $W^{1,p}$ function with $\sup|f-u|\le e$, where $u$ is Lebesgue monotone. There is a Lebesgue-monotone locally piecewise affine $h$ with
+\[
+\sup|h-u|\le e,\qquad
+\|Dh\|_p\le\|Df\|_p,\qquad
+h-f\in W^{1,p}_0(\Omega).
+\]
+\end{lemma}
+\begin{proof}
+For $t\in\R$, let $U_t$ be the union of the non-relatively-compact components of $\{f>t\}$, and define $g(x)=\sup\{t:x\in U_t\}$. We have $g\le f$, and $g\ge u-e$: for $t<u(x)-e$, the non-relatively-compact component of $\{u>t+e\}$ through $x$ lies in $\{f>t\}$ and hence in $U_t$. In particular $g$ is finite and $|g-u|\le e$.
+
+For every compact path $\gamma$ from $x$ to $y$,
+\begin{equation}\label{path}
+g(y)\ge\min\bigl(g(x),\inf_\gamma f\bigr).
+\end{equation}
+Indeed, for $t$ strictly below both terms on the right, the path lies in $\{f>t\}$ and connects $y$ to $x\in U_t$. This also shows continuity at every $x$ with $g(x)=f(x)$, by using short line segments in a small ball. If $g(x)<f(x)$ then a small ball about $x$ has $f>g(x)+\delta$ for some $\delta>0$. Applying \eqref{path} both ways to its segments shows $g$ is constant there. Thus $g$ is continuous everywhere. Moreover $\{g>t\}=\bigcup_{s>t}U_s$, so its components are non-relatively-compact.
+
+On a simplex $T$ where $f$ is affine, choose a maximizing vertex $z$. Formula \eqref{path} on segments inside $T$ implies $g(z)\ge g(x)$ and $g(x)\ge\min(g(z),f(x))$. Hence $g(x)=\min(f(x),g(z))$ on $T$. Cutting each simplex by this one level gives a locally finite polyhedral subdivision; common subdivision on shared faces and recursive coning yields a conforming triangulation. Consequently $g$ is locally piecewise affine and $Dg$ is either $Df$ or zero almost everywhere. Together with the uniform bound this proves $g\in W^{1,p}$ and $\|Dg\|_p\le\|Df\|_p$.
+
+To verify its boundary class, put $w=f-g\ge0$ and $w_\delta=(w-\delta)_+$ for $\delta>0$. The function $g$ is constant, say $c$, on each component of $\{w>0\}$. Each component $D$ of $\{w_\delta>0\}$ inside it is an entire component of $\{f>c+\delta\}$: along paths in that superlevel, \eqref{path} in both directions forces $g=c$. It is relatively compact since a point with $g=c$ is not in $U_{c+\delta}$. The restriction of $w_\delta$ to $D$, extended by zero, is compactly supported in $\Omega$ and locally Lipschitz across the boundary, where $w_\delta=0$; this follows along segments by taking a first exit from $D$. Its gradient is $Dw_\delta$ on $D$ and zero elsewhere. Finite sums over the countably many disjoint components converge in $W^{1,p}$ to $w_\delta$ (the gradient vanishes almost everywhere on the zero set). Thus $w_\delta\in W^{1,p}_0$, and truncation convergence as $\delta\downarrow0$ gives $w\in W^{1,p}_0$.
+
+Apply the same construction to $-g$ and reverse signs, obtaining $h\ge g$ with the minimum principle, $|h-u|\le e$, no gradient norm increase, and $h-g\in W^{1,p}_0$. The maximum principle survives: if $h(x)>t$ and $g(x)>t$, the component through $x$ already contains a non-relatively-compact component of $\{g>t\}$. Otherwise choose $t<s<h(x)$ with $g(x)<s$. The component $D$ of $\{g<s\}$ through $x$ is relatively compact by the lower-envelope definition and $h\ge s$ on all of $D$ (a non-relatively-compact sublevel component at any level below $s$ would make $D$ non-relatively-compact). Its nonempty boundary lies at $g=s$. Thus $\overline D$ lies in $\{h>t\}$ and joins $x$ to $\{g>t\}$. This proves the maximum principle for $h$ as well.
+\end{proof}
+Apply Lemma \ref{flood} to the $f_j$ of Lemma \ref{pl}, obtaining $h_j$. Then $h_j-u\in W^{1,p}_0$, $h_j\to u$ uniformly and $\limsup\|Dh_j\|_p\le\|Du\|_p$. Since $\Omega$ has finite measure, uniform convergence gives strong $L^p$ convergence. Weak compactness identifies the weak gradient limit with $Du$, while lower semicontinuity and uniform convexity of $L^p$ give strong $W^{1,p}$ convergence.
+
+\section{Connected-fiber smoothing}
+\begin{lemma}\label{smooth}
+If $h\in W^{1,p}(\Omega)$ is continuous, locally piecewise affine and Lebesgue monotone, then for every $\varepsilon>0$ there is smooth Lebesgue-monotone $v\in W^{1,p}(\Omega)$ with $v-h\in W^{1,p}_0$ and $\sup|v-h|+\|v-h\|_{W^{1,p}}<\varepsilon$.
+\end{lemma}
+\begin{proof}
+Let $\mathcal T$ be the locally finite straight triangulation on which $h$ is affine. We construct a proper continuous surjection $H:\Omega\to\Omega$ with connected fibers that maps every closed simplex into itself. We will arrange that $h\circ H$ is smooth and arbitrarily close to $h$.
+
+For a face $\sigma$ of dimension $k<n$, let $P_\sigma$ be orthogonal projection onto its affine hull. On $\relint\sigma$ choose a positive smooth radius $R_\sigma(y)$, extended by zero off $\relint\sigma$, with Lipschitz constant at most one. Require $R_\sigma$ to be less than one-quarter of the distances from $y$ to $\partial\Omega$, to $\partial\sigma$ if $k>0$, and to the union of all closed simplices not containing $\sigma$. These distances are positive on $\relint\sigma$ by local finiteness. Such a radius below any specified additional positive constant is obtained by a locally finite sum of nonnegative smooth bumps with sufficiently small coefficients, controlling both the values and the sum of the derivative bounds. The distance bound at the boundary permits the zero extension. For $k=0$, simply take a small positive constant radius at the vertex.
+
+Choose a smooth nondecreasing $b:[0,\infty)\to[0,\infty)$, zero on $[0,1/3]$, strictly increasing on $(1/3,\infty)$, equal to $r$ on $[1,\infty)$ and satisfying $b(r)\le r$; for example use $b(r)=r\theta(r)$ with a smooth increasing flat cutoff $\theta$. Write $x=y+w$ with $y=P_\sigma x$ and $w$ normal to the affine hull. Define
+\[
+B_\sigma(y+w)=y+
+ R_\sigma(y)b\bigl(|w|/R_\sigma(y)\bigr)\frac{w}{|w|}.
+\]
+At $w=0$ use $y$ and at $R_\sigma(y)=0$ use $x$. This is identity outside the tube $|w|<R_\sigma(y)$ and exact orthogonal projection on the smaller tube $|w|<R_\sigma(y)/3$. It is smooth off $\partial\sigma$ and continuous everywhere. The Lipschitz bound is universal: at fixed radius the radial and tangential derivative factors are $b'$ and $b(r)/r$, and the derivative with respect to the radius is bounded by $\sup_{[0,1]}|b(r)-rb'(r)|$; these bounds extend by continuity to radius zero. The map is proper, with compact support in $\Omega$. Each fixed-$y$ radial map is onto, with its zero fiber a closed ball and all other fibers singletons. The radius constraints ensure that any point in the tube belongs only to simplices containing $\sigma$, and the map moves the point along the segment to $y\in\sigma$. It therefore preserves every simplex. The tube is invariant and points outside are fixed; surjectivity and connected fibers hold on $\Omega$.
+
+For distinct faces $\sigma,\tau$ of equal dimension the tubes are disjoint: if a point lies in both with projections $y,z$, its distances to the projections are each less than $|y-z|/4$, a contradiction. Apply all maps of dimension $k$ simultaneously, denoting the result by $B_k$. Their supports are locally finite since they lie in incident simplices. The uniform Lipschitz bound holds locally also across distinct tubes, by taking the first exit and last entry along a segment inside a small ball and using identity at tube boundaries. Each $B_k$ is continuous, surjective, and has connected fibers; it is proper because the preimage of a compact set is contained in the finite union of closed simplices that intersect that set, by simplex preservation and local finiteness. Define
+\[
+H=B_0\circ B_1\circ\cdots\circ B_{n-1}.
+\]
+The highest dimensional faces thus act first.
+
+We verify smoothness rather than merely differentiability at the skeleton. For $x$ in the relative interior of a maximal simplex, the point immediately before $B_k$ lies in the relative interior of a face of dimension greater than $k$. Indeed a collapse at dimension $\ell>k$ ends in the relative interior of an $\ell$-face, and a noncollapse preserves the relative interior of the current simplex, by the strict positive coefficient of its input in the segment formula. Thus every $B_k$ is smooth near the corresponding intermediate point. Also $H$ preserves the original maximal simplex, so $h\circ H$ there is its affine formula composed with a smooth map.
+
+At $x\in\relint\tau$ of dimension $j<n$, sufficiently near $x$ only higher-face tubes of faces containing $\tau$ can act before $B_j$. In fact for any other such face $\sigma$, the radius is at most $\dist(y,\tau)/4$ and the tube closure cannot meet $x\notin\sigma$; local finiteness gives a neighborhood avoiding these closures. All higher maps fix $x$ and preserve $P_\tau$ since their displacements are normal to affine hulls containing $\tau$. By continuity their intermediate images of a small enough neighborhood lie in the exact-collapse region of the $\tau$ map in $B_j$. Accordingly $B_j\circ\cdots\circ B_{n-1}$ equals $P_\tau$ on this neighborhood. Subsequent lower-face maps may act, but starting from $\relint\tau$ their intermediate points have dimension greater than the next map's dimension by the same descent argument. They are smooth near those points and preserve $\tau$. Hence locally $H$ is a smooth composition with $P_\tau$, and $h\circ H$ is its composition with the affine formula of $h$ on $\tau$. This proves smoothness everywhere. The derivative of $H$ is bounded by a universal dimension-dependent constant $C_n$ from the successive Lipschitz bounds.
+
+A proper continuous surjection with connected fibers is closed and the preimage of every connected subset is connected: a separated preimage would give disjoint nonempty relatively closed images separating the subset, because each fiber belongs to just one part. This property persists under composition. The preimage of a non-relatively-compact set under $H$ cannot be relatively compact, since the image of its compact closure would contain that set. Thus every component of each strict superlevel or sublevel of $h$ pulls back to a connected non-relatively-compact component for $h\circ H$ (any larger connected set would have connected image). The component criterion proves monotonicity.
+
+It remains to control the approximation and trace. In a closed maximal simplex $T$, only tubes of its own faces can act; therefore $H$ equals identity on $T$ outside their union. The measure of that union in $T$ tends to zero as the finitely many radii bounds tend to zero. Write $a_T$ for the constant gradient of $h$ on the interior of $T$. There
+\[
+D(h\circ H)=a_T DH,\qquad
+\int_T|D(h\circ H)-Dh|^p
+\le (C_n+1)^p|a_T|^p |T\cap\textstyle\bigcup_{\sigma\subset T}\mathrm{tube}(\sigma)|.
+\]
+The derivative difference is zero almost everywhere off this union by Sobolev locality. Enumerate maximal simplices; allocate a summable sequence of positive error budgets to them. Each face has only finitely many incident maximal simplices, so choose its radius bound small enough to meet the allocated measure bounds of each, dividing each budget among its finitely many faces. This makes the summed gradient error arbitrarily small. The displacement of $H$ is at most the sum, over at most $n$ successive layers, of their radius bounds. On each $T$, choose these bounds also to make $|a_T||H(x)-x|$ arbitrarily small uniformly. Then the $L^p$ error tends to zero as well, because $\Omega$ has finite measure.
+
+Finally, exhaust the faces by finite sets and form the corresponding truncated compositions $H_N$ in the same order. Their differences from identity have compact support in $\Omega$. They preserve each simplex, have the uniform derivative bound, and $H_N=H$ eventually on each $T$ since only finitely many faces of $T$ can act. Thus $h\circ H_N-h\in W^{1,p}_0$ and converges strongly in $W^{1,p}$ to $h\circ H-h$, by dominated convergence using the bound $(C_n+1)|a_T|$ on each simplex and the uniform value error. This proves the claimed trace and concludes the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{main}]
+The monotone piecewise affine sequence from Lemmas \ref{pl} and \ref{flood} converges uniformly and strongly as shown above. Apply Lemma \ref{smooth} to its $j$th element with $\varepsilon=1/j$. The triangle inequality and linearity of the boundary class yield all assertions.
+\end{proof}
+
+\section*{AI disclosure}
+GPT-6.3 Astra assisted the research.
+
+\begin{thebibliography}{9}
+\bibitem{CS} D. Campbell and F. Soudsk\'y, Smooth homeomorphic approximation of piecewise affine homeomorphisms, \emph{Rend. Lincei Mat. Appl.} \textbf{32} (2021), 511--534. \href{https://arxiv.org/abs/2102.06450v1}{arXiv:2102.06450v1}.
+\bibitem{N} D. Ntalampekos, Monotone Sobolev functions in planar domains: level sets and smooth approximation, \emph{Arch. Ration. Mech. Anal.} \textbf{238} (2020), 1199--1230. \href{https://arxiv.org/abs/1911.06619v1}{arXiv:1911.06619v1}.
+\bibitem{Z} D. Zhong, Monotone Sobolev functions: approximation, critical points, and level sets, preprint (2026). \href{https://arxiv.org/abs/2609.34295v1}{arXiv:2609.34295v1}.
+\end{thebibliography}
+\end{document}

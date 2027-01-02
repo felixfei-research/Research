@@ -1,0 +1,240 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\mathrm d}
+\title{Sharp dimension-uniform R\'enyi--Costa concavity for log-concave densities}
+\author{Dongting Fei}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For log-concave probability densities under linear heat flow, we prove that R\'enyi entropy of every order \(0<\alpha<1\) is concave in time in arbitrary Euclidean dimension, and that the sharp dimension-uniform exponent for entropy-power concavity in this range is \(2\alpha\). The positive result follows from a Brascamp--Lieb variance inequality for the escort measure, and the sharpness follows from radial exponential profiles. Combined with the established higher-order results, this gives the exact universal entropy-concavity interval \(0<\alpha\leq2\) and the entropy-power region \(0<\alpha<2\), \(0<\beta\leq2\min(\alpha,2-\alpha)\) for \(\exp(\beta h_\alpha/d)\). We give a unified proof, including complementary smooth counterexamples for the higher-order bounds, with strict failures witnessed even by smooth positive strongly log-concave inputs.
+\end{abstract}
+
+\section{Introduction}
+For a probability density \(f\) on \(\R^d\), let \(u_t=e^{t\Delta}f\), equivalently the density after adding an independent Gaussian of covariance \(2tI\). We use
+\[
+ h_\alpha(u)=\frac{1}{1-\alpha}\log\int_{\R^d}u^\alpha\,\dd x
+ \quad(0<\alpha<\infty,\ \alpha\ne1),\qquad
+ h_1(u)=-\int_{\R^d}u\log u\,\dd x,
+\]
+and \(h_\infty(u)=-\log\|u\|_\infty\). For \(\beta>0\), the generalized entropy power is
+\[
+ N_{\alpha,\beta}(u)=\exp\!\left(\frac{\beta}{d}h_\alpha(u)\right).
+\]
+Costa's theorem \cite{Costa} gives concavity of \(N_{1,2}(u_t)\). For arbitrary initial densities in one dimension, Wu, Yu and Guo \cite{WYG} established R\'enyi entropy concavity over the range \(0<\alpha\leq3\). Wu and Yu \cite[Theorems 5 and 8]{WY} established dimension-uniform concavity of \(h_\alpha\) for \(1\leq\alpha\leq2\) and of \(N_{\alpha,\beta}\) for \(1\leq\alpha<2\), \(0<\beta\leq2(2-\alpha)\). The unrestricted dimension-uniform thresholds were subsequently obtained in \cite{unrestricted,Eriksson}. For the log-concave class, a sharp one-dimensional result was obtained by Lv \cite{Lv}. The higher-order dimension-uniform obstruction already follows from Eriksson's Barenblatt examples \cite[Theorem~1.5, equation~(8) and Section~6.1]{Eriksson}: the underlying profiles \((1-|x|^2)_+^m\) are log-concave, since \(\log(1-|x|^2)\) is concave on the unit ball. Their computed curvature limit is \(2(2-\alpha)\); for \(\alpha>1\) it passes to positive heat times through Gaussian smoothing of these profiles for sufficiently large \(m\), as can also be seen from the derivative bounds in Section~4 below. Indeed for integer \(m>4\), the quotients \((\Delta f)^2/f\) (taken as zero where \(f=0\)) and \(\Delta^2 f\) are integrable, so the same Cauchy--Schwarz and heat-kernel domination argument applies. These examples thus yield the log-concave sharp upper bound for \(1<\alpha\leq2\) and failure of entropy concavity for \(\alpha>2\). Eriksson's three-point heat flows \cite[Theorem~1.4]{Eriksson} also imply failure of the classical exponent \(\beta=2\) within the log-concave class at every finite \(\alpha\ne1\), since a Gaussian convolution of a bounded-support measure is log-concave once the noise variance dominates its squared support radius.
+
+The remaining dimension-uniform question is the positive regime below order one, in which known unrestricted counterexamples do not apply to the log-concave class. We determine this regime and its sharp power exponent. For completeness we give a unified argument, with alternative strictly positive smooth examples proving the complementary inequalities above order one.
+
+\begin{theorem}\label{main}
+The set of finite orders \(\alpha>0\) for which \(t\mapsto h_\alpha(u_t)\) is concave on \((0,\infty)\) for every log-concave probability density in every dimension \(d\geq1\) is precisely
+\[
+ 0<\alpha\leq2.
+\]
+Here the universal condition fails also for \(\alpha=\infty\).
+
+For \(\alpha\in(0,\infty]\) and \(\beta>0\), the map \(t\mapsto N_{\alpha,\beta}(u_t)\) is concave for every log-concave probability density in every dimension if and only if
+\begin{equation}\label{range}
+ 0<\alpha<2,\qquad 0<\beta\leq2\min\{\alpha,2-\alpha\}.
+\end{equation}
+In each excluded case there is a counterexample in a finite dimension with smooth, strictly positive, strongly log-concave initial density.
+\end{theorem}
+The positive range \(0<\alpha<1\), together with the sharp exponent \(\beta=2\alpha\) there, is the new dimension-uniform contribution of Theorem~\ref{main}. It depends essentially on log-concavity. The conclusions are dimension-uniform, not an assertion of sharp constants in each fixed dimension. We consider time concavity along linear heat flow, distinct from convolution inequalities for lower R\'enyi orders \cite{MM} and nonlinear-diffusion entropy powers \cite{ST}.
+
+\section{A curvature identity and the new positive range}
+We first work with smooth positive heat-flow densities whose spatial and time derivatives justify the integrations below. The necessary regularity and approximation are established at the end of this section.
+
+For \(0<\alpha<\infty\), write
+\[
+ w=u^{\alpha/2}=e^{-V},\quad F=\int w^2,\quad I_w=\int |\nabla w|^2,\quad
+ \dd\mu=\frac{w^2}{F}\,\dd x,\quad \delta=\frac{2}{\alpha}-1,
+\]
+where expectations, variances and covariances in this section are with respect to \(\mu\).
+Put \(g=|\nabla V|^2\), \(L=\Delta V\), \(Z=\Delta w/w=g-L\), and \(b=\E g=I_w/F\). The heat equation gives
+\[
+ w_t=\Delta w+\delta\frac{|\nabla w|^2}{w}=w(Z+\delta g).
+\]
+By integration by parts,
+\[
+ \E Z=-b,\qquad
+ F'=-2(1-\delta)I_w,\qquad
+ I_w'=-2\int\Delta w\,w_t=-2F\,\E[Z^2+\delta Zg].
+\]
+It follows by differentiating \(b\) that
+\begin{equation}\label{W}
+ b'=-2W_\delta,\qquad W_\delta=\operatorname{Var}(Z)+\delta\operatorname{Cov}(Z,g).
+\end{equation}
+For \(\alpha\ne1\) direct differentiation of the definition of entropy now gives
+\begin{equation}\label{h-deriv}
+ h_\alpha'=\frac4\alpha b,\qquad h_\alpha''=-\frac8\alpha W_\delta.
+\end{equation}
+The first identity for \(\alpha=1\) follows from the Shannon entropy dissipation formula, and the second then follows from \eqref{W} with \(\delta=1\). Since \(b>0\) for any integrable probability density of the indicated regularity, the entropy-power concavity condition is
+\begin{equation}\label{T}
+ T_{\alpha,d}:=-\frac{d h_\alpha''}{(h_\alpha')^2}
+       =\frac{\alpha d}{2}\frac{W_\delta}{b^2}\ \geq\ \beta.
+\end{equation}
+
+Set \(D=\nabla V^T(\nabla^2V)\nabla V\). The next identities give the required curvature bounds.
+\begin{lemma}\label{lem:cov}
+Under the integrations by parts above,
+\begin{align}
+ W_1&=\E\|\nabla^2 V\|_{\rm HS}^2\geq \frac{4b^2}{d},\label{Wone}\\
+ \operatorname{Cov}(Z,g)&=2\E D-\operatorname{Var}(g).\label{cov}
+\end{align}
+If \(V\) is convex, then \(\operatorname{Cov}(Z,g)\geq0\).
+\end{lemma}
+\begin{proof}
+Integration by parts against \(e^{-2V}\) gives
+\[
+ \E L=2b,\qquad
+ 2\E D=\E(\nabla V\cdot\nabla g)=2\E g^2-\E(gL).
+\]
+Substituting \(Z=g-L\) immediately gives \eqref{cov}. By the Euclidean Bochner identity,
+\[
+ \tfrac12\Delta g=\nabla V\cdot\nabla L+\|\nabla^2V\|_{\rm HS}^2.
+\]
+Taking expectations and integrating by parts,
+\[
+ \E\|\nabla^2V\|_{\rm HS}^2
+ =2\E D-2\E(gL)+\E L^2=2\E g^2-3\E(gL)+\E L^2.
+\]
+Since \(\E L=2\E g\), this equals
+\(\operatorname{Var}(Z)+\operatorname{Cov}(Z,g)\). The inequality in \eqref{Wone} follows from the trace inequality and Jensen's inequality.
+
+If \(\nabla^2V\) is positive definite, the Brascamp--Lieb variance inequality \cite{BL} for the potential \(2V\), applied to \(g\), gives
+\[
+ \operatorname{Var}_\mu(g)
+ \leq \E\!\left[(\nabla g)^T(2\nabla^2 V)^{-1}\nabla g\right]
+ =2\E D,
+\]
+where we used \(\nabla g=2(\nabla^2V)\nabla V\). This proves nonnegativity of \eqref{cov}. In the semidefinite case apply the inequality with \(V_\epsilon=V+\epsilon |x|^2\), including the corresponding functions \(g_\epsilon=|\nabla V_\epsilon|^2\) and measures proportional to \(e^{-2V_\epsilon}\). Dominated convergence gives the same inequality in the limit; the inverse Hessian is not needed at the limit.
+\end{proof}
+
+For \(\alpha\in[1,2]\) one has \(\delta\in[0,1]\), and therefore
+\[
+ W_\delta=(1-\delta)\operatorname{Var}(Z)+\delta W_1\geq\frac{4\delta b^2}{d}.
+\]
+This recovers the positive range of Wu--Yu \cite{WY}. If \(0<\alpha\leq1\), then \(\delta\geq1\). The covariance inequality for convex \(V\) gives
+\[
+ W_\delta=W_1+(\delta-1)\operatorname{Cov}(Z,g)\geq W_1\geq\frac{4b^2}{d}.
+\]
+In particular \(h_\alpha''\leq0\) for \(0<\alpha\leq2\). Equations \eqref{h-deriv}--\eqref{T} prove entropy-power concavity when \eqref{range} holds, because
+\[
+ T_{\alpha,d}\geq
+ \begin{cases}
+ 2\alpha,&0<\alpha\leq1,\\
+ 2(2-\alpha),&1\leq\alpha\leq2.
+ \end{cases}
+\]
+
+\paragraph{Regularity and approximation.}
+Consider first a compactly supported log-concave probability density \(f\). Its Gaussian convolutions \(u_t\) are positive, smooth and log-concave by the Pr\'ekopa--Leindler inequality. On a compact positive time interval, \(u_t\) has uniform exponential upper tails and all ratios \(\partial_x^k u_t/u_t\) needed above are polynomially bounded in \(x\), by differentiating the Gaussian kernel with its centers in the bounded support of \(f\). Furthermore, the conditional covariance formula gives
+\[
+ -\frac{1}{2t}I\preceq\nabla^2\log u_t\preceq0.
+\]
+Thus \(V=-\frac{\alpha}{2}\log u_t\) is convex, its Hessian is bounded and its gradient grows at most linearly. Consequently the spatial integrations by parts, differentiations of \(F\) and \(I_w\), and the cutoff approximation in the variance inequality are justified by polynomial bounds and exponential decay, including when \(\alpha<1\). For the convex regularization \(V_\epsilon\) in Lemma~\ref{lem:cov}, all relevant moments converge by the same bounds.
+
+An arbitrary log-concave probability density satisfies an upper bound \(f(x)\leq C e^{-c|x|}\) with \(c>0\), after choosing a representative. Its normalized restrictions \(f_R\) to balls are log-concave and converge to \(f\) in \(L^1\). For large \(R\) they obey a common exponential upper bound. At every positive time their Gaussian convolutions converge pointwise to \(u_t\) and have a common exponential upper bound, by averaging \(e^{-c|x-z|}\) against the Gaussian. Dominated convergence of the R\'enyi integrals holds for every positive order, and for Shannon entropy one uses \(|z\log z|\leq C(z^{1/2}+z^2)\) for bounded \(z\geq0\). Thus the entropies and their powers converge pointwise, and concavity passes by the three-point inequality. This proves the asserted positive ranges for all log-concave probability densities.
+
+\section{Sharpness below order one}
+Fix \(\alpha\in(0,1)\), and let \(d>2\). Consider the auxiliary radial profile \(w(x)=e^{-|x|}\). Under \(\mu\) of density proportional to \(w^2\), the radius \(r=|x|\) has Gamma distribution of shape \(d\) and rate \(2\). Off the origin,
+\[
+ g=1,\qquad Z=1-\frac{d-1}{r}.
+\]
+The negative moments of the Gamma distribution give
+\[
+ \E g=1,\qquad
+ \operatorname{Cov}(Z,g)=0,\qquad
+ \operatorname{Var}(Z)=(d-1)^2\left[\frac{4}{(d-1)(d-2)}
+                          -\frac{4}{(d-1)^2}\right]
+ =\frac4{d-2}.
+\]
+Thus \(dW_\delta/b^2=4d/(d-2)\) tends to \(4\) as \(d\to\infty\), and the associated curvature quotient in \eqref{T} tends to \(2\alpha\).
+
+If \(\beta>2\alpha\), choose a finite dimension \(d\) sufficiently large that \(2\alpha d/(d-2)<\beta\). To obtain smooth initial data, replace the profile by
+\[
+ w_\epsilon(x)=\exp(-\sqrt{|x|^2+\epsilon^2}),\qquad 0<\epsilon\leq1.
+\]
+This has a smooth convex potential, with gradient bounded by one and Laplacian bounded in absolute value by \(d/r\) for \(r>0\). The squared profiles are bounded by \(e^{-2r}\); all moments entering \eqref{T} converge by dominated convergence since \(d>2\). For a fixed sufficiently small \(\epsilon\), the strict inequality \(T_{\alpha,d}<\beta\) holds for the corresponding static moments.
+
+Take the initial probability density \(f=w_\epsilon^{2/\alpha}/\int w_\epsilon^{2/\alpha}\). It is smooth and log-concave. The spatial derivatives of \(\log f\) through order four are bounded for fixed \(\epsilon\). Thus \(|\partial_x^k f|\leq C_{\epsilon,k} f\) for \(k\leq4\); and bounded log-gradient and Gaussian averaging give \(c_\epsilon f\leq P_t f\leq C_\epsilon f\) for \(0\leq t\leq1\). Differentiating convolution yields the corresponding relative derivative bounds for \(P_t f\), with continuity to \(t=0\). Hence the first two entropy time derivatives converge to their values at zero by exponential domination, also when \(\alpha<1\). The strict inequality in \eqref{T} therefore yields a positive second derivative of \(N_{\alpha,\beta}\) at sufficiently small positive time. This proves sharpness of \(\beta=2\alpha\) over all dimensions.
+
+\section{Complementary sharpness proofs above order one}
+The Barenblatt construction of \cite[Theorem~1.5]{Eriksson} already gives the sharp upper obstruction in this range by the log-concavity observation in the introduction. We give another proof using strictly positive smooth profiles on the whole space.
+
+For an even integer \(p\geq2\) now take
+\[
+ w=e^{-r^p},\qquad f=\frac{w^{2/\alpha}}{\int w^{2/\alpha}}.
+\]
+These are smooth positive log-concave probability profiles. Under \(\mu\) proportional to \(w^2\), \(X=2r^p\) has the Gamma distribution of shape \(k=d/p\) and rate one. Let
+\[
+ b_0=1-\frac2p,\qquad a_0=b_0+1=2-\frac2p,\qquad C=p^2 2^{-a_0}.
+\]
+A radial Laplacian calculation yields the exact identities
+\[
+ g=C X^{a_0},\qquad L=2C(k+b_0)X^{b_0},\qquad
+ Z=C\big(X^{a_0}-2(k+b_0)X^{b_0}\big).
+\]
+For each fixed \(q\geq0\), the Gamma moment expansion is
+\[
+ \E X^q=\frac{\Gamma(k+q)}{\Gamma(k)}
+       =k^q\left(1+\frac{q(q-1)}{2k}+O_q(k^{-2})\right),
+\]
+as follows from Stirling's expansion. Thus for fixed \(r,s\geq0\),
+\[
+ \operatorname{Cov}(X^r,X^s)=rs\, k^{r+s-1}+O_{r,s}(k^{r+s-2}).
+\]
+Using \(a_0=b_0+1\), substitution in the expressions above gives, for fixed \(p\) and \(d\to\infty\),
+\begin{align*}
+ \operatorname{Var}(Z)&=C^2(a_0-2b_0)^2 k^{2a_0-1}+O_p(k^{2a_0-2}),\\
+ \operatorname{Cov}(Z,g)&=C^2 a_0(a_0-2b_0) k^{2a_0-1}+O_p(k^{2a_0-2}),\\
+ \E g&=C k^{a_0}(1+O_p(k^{-1})).
+\end{align*}
+Because \(a_0-2b_0=1-b_0=2/p\) and \(d=pk\), these yield the limit
+\begin{equation}\label{limit}
+ \lim_{d\to\infty}T_{\alpha,d}
+ =\frac{\alpha}{2}p\big[(1-b_0)^2+\delta a_0(1-b_0)\big]
+ =2(2-\alpha)+\frac{4(\alpha-1)}{p}.
+\end{equation}
+
+For \(1<\alpha\leq2\) and \(\beta>2(2-\alpha)\), choose an even \(p\) large enough for the right side of \eqref{limit} to be below \(\beta\), then a dimension \(d\) large enough to retain the strict inequality. If \(\alpha>2\), choose \(p\) large enough for that limit to be negative; for large finite \(d\) it gives \(T_{\alpha,d}<0\), hence positive entropy curvature and positive curvature of every \(N_{\alpha,\beta}\). At \(\alpha=1\), the Gaussian has \(T_{1,d}=2\), so any \(\beta>2\) fails.
+
+For the super-Gaussian profiles the curvature calculations at time zero transfer to strictly positive times as follows. Since \(\alpha>1\), write \(u_t=P_t f\). Positivity of the heat kernel and Cauchy--Schwarz give
+\[
+ u_t^{\alpha-2}(\Delta u_t)^2
+ \leq \|f\|_\infty^{\alpha-1}P_t[(\Delta f)^2/f],
+ \qquad
+ u_t^{\alpha-1}|\Delta^2u_t|
+ \leq\|f\|_\infty^{\alpha-1}P_t|\Delta^2 f|.
+\]
+Both right sides are integrable; the initial derivatives divided by \(f\) are polynomials, and \(f\) is rapidly decreasing. The right sides converge in \(L^1\) as \(t\downarrow0\) by heat semigroup continuity. These bounds and pointwise convergence justify continuity of the differentiated entropy integrals to zero, including the first derivative by the corresponding direct bound. At time zero one may perform the integrations by parts of Section 2 directly on the initial profile. Thus the strict curvature inequalities persist for small positive \(t\).
+
+For \(\alpha=\infty\), failure also follows from the two-atom member of the previously studied family in \cite[Theorem~1.4]{Eriksson}. For atoms at \(\pm a\) of equal mass, the heat density is log-concave when \(t\geq a^2/2\), as follows from the Hessian of the logarithm of the two-Gaussian mixture; the maximum is then at the origin. Thus \(h_\infty=\tfrac12\log(4\pi t)+a^2/(4t)\), whose second derivative is positive for \(a^2/2<t<a^2\). Starting from a time in this interval yields a log-concave initial density. An alternative smooth example is the following. For \(\alpha=\infty\), take the radial log-concave density \(f(x)=C e^{-|x|^4}\). Its heat flow stays radial and log-concave, hence its maximum is at the origin. With \(Z\) a standard Gaussian vector,
+\[
+ u_t(0)=C\,\E e^{-4t^2|Z|^4}
+       =C\big[1-4t^2\E|Z|^4+O(t^4)\big].
+\]
+It follows that \(h_\infty(u_t)=-\log C+4t^2\E|Z|^4+O(t^4)\). Its second forward difference at positive times \(t,2t,3t\) is strictly positive for small \(t\), as is that of \(N_{\infty,\beta}\) for any \(\beta>0\).
+
+Finally the excluded parameter choices can all be witnessed by strongly log-concave densities: replace a smooth positive log-concave witness \(f\) by the normalized density \(f_\rho\propto f e^{-\rho|x|^2}\) with \(\rho>0\). This adds a positive quadratic part to its potential. A strict failure is witnessed by a strict second forward difference on a positive mesh. The uniform exponential upper bound implies continuity of the entropy and entropy power at these mesh times as \(\rho\downarrow0\), as in Section 2. For the min-entropy the radial example remains radial, and convergence at the origin suffices. Thus the strict violations persist. This completes the proof of Theorem~\ref{main}.
+
+\paragraph{AI disclosure.}
+OpenAI models assisted the mathematical research and manuscript preparation.
+
+\begin{thebibliography}{99}
+\bibitem{Costa} M. H. M. Costa, A new entropy power inequality, \emph{IEEE Trans. Inform. Theory} \textbf{31} (1985), 751--760.
+\bibitem{BL} H. J. Brascamp and E. H. Lieb, On extensions of the Brunn--Minkowski and Pr\'ekopa--Leindler theorems, including inequalities for log concave functions, and with an application to the diffusion equation, \emph{J. Funct. Anal.} \textbf{22} (1976), 366--389.
+\bibitem{WYG} H. Wu, L. Yu and L. Guo, On the complete monotonicity of R\'enyi entropy, \emph{IEEE Trans. Inform. Theory} \textbf{71} (2025), 4895--4914, \href{https://arxiv.org/abs/2312.01819}{arXiv:2312.01819}.
+\bibitem{WY} H. Wu and L. Yu, On the concavity of R\'enyi entropy and R\'enyi entropy power along heat flows on manifolds, \href{https://arxiv.org/abs/2611.13040}{arXiv:2611.13040} (2026).
+\bibitem{unrestricted} Sharp dimension-uniform concavity for R\'enyi entropy along the linear heat flow, public research note, \href{https://github.com/mxym/math/pull/59}{mxym/math, PR 59}, 18 November 2026, revision \href{https://github.com/mxym/math/blob/57b9de58375faea3b1180336c6fc102dcb281729/notes/renyi-linear-heat-sharp-range/reviewed/PROOF.md}{57b9de5}.
+\bibitem{Eriksson} L. Eriksson, Exact phase diagrams for Tsallis entropy, R\'enyi entropy, and Costa R\'enyi entropy power concavity along the heat flow, public working paper, AIRR.SCIENCE, \href{https://airr.science/papers/ARR-2026-056449501V9PHAHM/ARR-2026-056449501V9PHAHM-v1.pdf}{ARR-2026-056449501V9PHAHM v1}, 19 December 2026.
+\bibitem{Lv} S. Lv, Sharp 1-D R\'enyi--Costa concavity for log-concave densities, \emph{IEEE Trans. Inform. Theory}, \href{https://doi.org/10.1109/TIT.2026.3735910}{doi:10.1109/TIT.2026.3735910}.
+\bibitem{MM} A. Marsiglietti and J. Melbourne, On the entropy power inequality for the R\'enyi entropy of order $[0,1]$, \href{https://arxiv.org/abs/1710.00800}{arXiv:1710.00800v3} (2018).
+\bibitem{ST} G. Savar\'e and G. Toscani, The concavity of R\'enyi entropy power, \emph{IEEE Trans. Inform. Theory} \textbf{60} (2014), 2687--2693.
+\end{thebibliography}
+\end{document}

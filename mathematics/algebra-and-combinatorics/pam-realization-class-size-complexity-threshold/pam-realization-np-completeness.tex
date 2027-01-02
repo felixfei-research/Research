@@ -1,0 +1,106 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=29mm,vmargin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}
+\title{NP-completeness of partition adjacency matrix realization}
+\author{Felix Dongting Fei}
+\date{January 2, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that deciding whether a prescribed degree sequence and partition adjacency matrix are simultaneously realizable by a simple graph is NP-complete, resolving the conjecture of Erd\H{o}s, Hartke, van Iersel and Mikl\'os. This remains true for positive graphical degree sequences and internally consistent data with equal-sized partition classes, a complete bipartite skeleton, and $\Theta(\sqrt{|V|})$ classes. A weighted degree certificate forces a triangular pattern of edges in each block, leaving an exact encoding of partial Latin square completion.
+\end{abstract}
+
+\section{The realization problem}
+Given a finite labeled vertex set $V$, a partition into nonempty classes $V_i$, a prescribed degree $d(v)$ for each $v\in V$, and nonnegative integers $c_{ij}=c_{ji}$, the partition adjacency matrix (PAM) realization problem asks whether there is a simple graph with those individual degrees and exactly $c_{ij}$ edges between each unordered pair of classes. For $i=j$, the number counts internal edges once. The skeleton is the graph on the classes with edges indicating positive block counts. In the joint degree matrix model, all vertices in a class have the same degree; a PAM admits arbitrary degrees within a class.
+
+The PAM model was introduced by Czabarka \cite{Czabarka}. Erd\H{o}s, Hartke, van Iersel and Mikl\'os \cite[p.~3]{Erdos} proved polynomial-time realizability for certain skeletons and conjectured that the unrestricted problem is NP-complete, specifically raising the case of order $\sqrt{|V|}$ classes. Czabarka, Sz\'ekely, Toroczkai and Walker \cite[pp.~117, 123]{Czabarka2021} reiterated the conjecture and developed an algebraic algorithm for the related realization problem with a bounded number of classes. They distinguished unrestricted PAM from a model with an additional forbidden graph, for which hardness can arise from the forbidden edges. The graph realization problem with general cut constraints studied by Chagas et al. \cite{Cut} allows arbitrary constrained vertex subsets. Its hardness does not establish hardness for the partition structure required here.
+
+\begin{theorem}\label{thm:main}
+PAM realization is NP-complete. It remains NP-complete when the following restrictions hold simultaneously:
+\begin{enumerate}
+\item all prescribed degrees are positive and the degree sequence alone is graphical;
+\item all block capacities and class degree-sum identities hold;
+\item the classes have equal sizes, their skeleton is complete bipartite, and the number of classes is $\Theta(\sqrt{|V|})$.
+\end{enumerate}
+In these instances every realization is connected. No additional forbidden graph besides the specified block counts is imposed.
+\end{theorem}
+
+\section{Latin squares and weighted degrees}
+A partial Latin square of order $n$ is an $n\times n$ array whose filled cells have symbols in $[n]=\{1,\ldots,n\}$, with no repeated symbol in a row or column. Completion asks whether its blank cells can be filled to make each row and column contain every symbol exactly once. By Colbourn \cite{Colbourn}, this problem is NP-complete. We may restrict to $n\geq2$ since the smaller case is trivial.
+
+Let $L$ be such a partial Latin square, and define indicators
+\[
+ \begin{aligned}
+ e_{xy}&=\mathbf1\{L_{xy}\text{ is blank}\},\\
+ r_{xz}&=\mathbf1\{z\text{ is missing from row }x\},\\
+ s_{yz}&=\mathbf1\{z\text{ is missing from column }y\}.
+ \end{aligned}
+\]
+The partial Latin property gives
+\begin{equation}\label{eq:margins}
+ \sum_z r_{xz}=\sum_y e_{xy},\qquad
+ \sum_z s_{yz}=\sum_x e_{xy},\qquad
+ \sum_x r_{xz}=\sum_y s_{yz}.
+\end{equation}
+For the last equality, both sides are $n$ minus the number of filled cells containing symbol $z$.
+
+Construct classes
+\[
+ A_x=\{a_{xz}:z\in[n]\},\qquad
+ B_y=\{b_{yz}:z\in[n]\}\qquad (x,y\in[n]).
+\]
+Set all block counts within the $A$ side or within the $B$ side equal to zero. Thus every permissible edge joins some $a_{xz}$ to $b_{yw}$, where $x,y,z,w\in[n]$. The prescribed counts and degrees are
+\begin{align}
+ c(A_x,B_y)&=\binom n2+e_{xy},\label{eq:block}\\
+ d(a_{xz})&=n(z-1)+r_{xz},\label{eq:dega}\\
+ d(b_{yz})&=n(n-z)+s_{yz}.\label{eq:degb}
+\end{align}
+Every block count is at most $n^2$. By \eqref{eq:margins}, the degree sum in $A_x$ equals $\sum_y c(A_x,B_y)$. The analogous identity holds for $B_y$.
+
+We now show that any realizing graph has exactly one possible form outside the equal-symbol edges. Assign vertex weights
+\[
+ w(a_{xz})=z,\qquad w(b_{yz})=-z.
+\]
+A cross edge $a_{xz}b_{yt}$ then has weight $z-t$. In the unrestricted set of all cross edges, the largest total weight of a simple graph is
+\[
+ M=\sum_{x,y}\sum_{z>t}(z-t),
+\]
+obtained by taking all positive-weight edges and no negative-weight edges. Weight-zero edges do not affect the maximum. For any graph $G$ with the prescribed degrees,
+\[
+ \sum_{uv\in E(G)}(w(u)+w(v))=\sum_v w(v)d(v).
+\]
+The baseline terms of \eqref{eq:dega}--\eqref{eq:degb} are precisely the degrees of the graph containing every edge with $z>t$ and no others, so their contribution is $M$. The remainder is
+\[
+ \sum_z z\left(\sum_x r_{xz}-\sum_y s_{yz}\right)=0
+\]
+by \eqref{eq:margins}. Thus any graph realizing the prescribed data attains the maximum $M$. It must contain all edges of positive weight and no edge of negative weight: every omitted positive edge or included negative edge would create a strictly positive loss from the maximum, and these losses cannot cancel.
+
+Consequently the only freedom is whether to include each zero-weight edge $a_{xz}b_{yz}$. Write its indicator as $X_{xyz}$. After subtracting the forced-edge contributions, \eqref{eq:block}--\eqref{eq:degb} are exactly
+\begin{equation}\label{eq:residual}
+ \sum_z X_{xyz} =e_{xy},\qquad
+ \sum_y X_{xyz}=r_{xz},\qquad
+ \sum_x X_{xyz}=s_{yz},\qquad X_{xyz}\in\{0,1\}.
+\end{equation}
+A blank cell has exactly one chosen symbol, and a filled cell none. A symbol absent from a row or column is used exactly once there, and a symbol already present is not used again. These conditions are equivalent to a completion of $L$. Conversely each completion produces the graph consisting of all forced positive-weight edges and the corresponding zero-weight edges. This proves a bijection between completions and realizations.
+
+The degree sequence in the reduction is always graphical, regardless of completable status. For each $z$, take any perfect matching between the set of rows missing $z$ and the set of columns missing $z$; the sizes agree by \eqref{eq:margins}. Use the associated zero-weight edges and all positive-weight edges, disregarding the block count conditions. Distinct symbols use different vertices and the zero-weight edges do not duplicate positive-weight edges. The resulting simple graph has all the prescribed degrees.
+
+\section{Positive degrees and the full skeleton}
+To meet the positive-degree restriction while keeping equal class sizes, add two classes $A_0,B_0$, of $n$ vertices each, to the respective sides of the bipartition. Prescribe all cross block counts incident with either new class to be $n^2$, including $c(A_0,B_0)=n^2$. These blocks must be complete. Prescribe degree $n(n+1)$ for all the new vertices and increase every original prescribed degree by $n$. This maintains the class identities, and the extended degree sequence is graphical by adding the same complete blocks to any realization of the old degree sequence alone.
+
+In every extended realization, the added complete blocks are forced, and deleting the two new classes recovers exactly the old PAM realization data. The correspondence with Latin square completions is therefore still a bijection. All degrees are positive, and the added classes ensure connectedness: every vertex on one side is adjacent to every vertex of the new class on the other side, and the two new classes are adjacent to one another. Because $n\geq2$, even the original cross block counts $\binom n2+e_{xy}$ are positive. The extended skeleton is exactly $K_{n+1,n+1}$. The total number of vertices and classes are $2n(n+1)$ and $2(n+1)$ respectively.
+
+The construction and all output integers have polynomial size in the partial Latin square input. A graph itself is a polynomial certificate for PAM realizability: checking individual degrees, simplicity, and every block count takes polynomial time. Hence the problem lies in NP, and the reduction from partial Latin square completion proves Theorem~\ref{thm:main}.
+
+\paragraph{AI assistance.} OpenAI AI systems assisted the research and manuscript preparation.
+\begin{thebibliography}{9}
+\bibitem{Czabarka} \'E. Czabarka, Partition adjacency matrices in network modeling, Technical report on GRAPHS project FA9550-12-1-0405, AFOSR and DARPA, 2014, \href{https://apps.dtic.mil/sti/citations/ADA627064}{ADA627064}.
+\bibitem{Erdos} P. L. Erd\H{o}s, S. G. Hartke, L. van Iersel and I. Mikl\'os, Graph realizations constrained by skeleton graphs, \emph{Electron. J. Combin.} \textbf{24} (2017), P2.47. \href{https://doi.org/10.37236/5459}{doi:10.37236/5459}; \href{https://arxiv.org/abs/1508.00542}{arXiv:1508.00542}.
+\bibitem{Czabarka2021} \'E. Czabarka, L. Sz\'ekely, Z. Toroczkai and S. Walker, An algebraic Monte-Carlo algorithm for the partition adjacency matrix realization problem, \emph{Algebraic Statistics} \textbf{12} (2021), 115--124. \href{https://doi.org/10.2140/astat.2021.12.115}{doi:10.2140/astat.2021.12.115}.
+\bibitem{Cut} V. Gomes Chagas, S. Pla\c{c}a de Paula, G. Yvet Oropeza Quesqu\'en, L. de Oliveira Silva and U. dos Santos Souza, Realizing graphs with cut constraints, in \emph{Algorithms and Complexity}, LNCS \textbf{15679}, 2025, 326--342. \href{https://doi.org/10.1007/978-3-031-92932-8_21}{doi:10.1007/978-3-031-92932-8\_21}; \href{https://arxiv.org/abs/2502.09358}{arXiv:2502.09358}.
+\bibitem{Colbourn} C. J. Colbourn, The complexity of completing partial Latin squares, \emph{Discrete Applied Mathematics} \textbf{8} (1984), 25--30. \href{https://doi.org/10.1016/0166-218X(84)90075-1}{doi:10.1016/0166-218X(84)90075-1}.
+\end{thebibliography}
+\end{document}

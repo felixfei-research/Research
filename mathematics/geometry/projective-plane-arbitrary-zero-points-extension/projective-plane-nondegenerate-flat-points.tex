@@ -1,0 +1,104 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\title{Isometric embeddings of projective planes with nondegenerate flat points}
+\author{Felix Fei}
+\date{January 2, 2027}
+\begin{document}\maketitle
+\begin{abstract}
+Every smooth metric of nonnegative Gaussian curvature on the real projective plane with at least two nondegenerate zero-curvature points admits a smooth isometric embedding in Euclidean four-space. In particular, if curvature is positive except at finitely many nondegenerate zeros, the existence of at least two is necessary and sufficient. The positive result follows by turning the formal local solutions at nondegenerate zeros into exact smooth indexed patches through a relative correction with a slowly vanishing flat reserve, and then inserting two such patches in the prescribed normal Euler class.
+\end{abstract}
+\section{Introduction}
+An embedded real projective plane in $\R^4$ has normal Euler number $\pm2$. Its mean curvature vector can vanish under nonnegative Gaussian curvature only where the entire second fundamental form vanishes. Therefore everywhere positive curvature is impossible by Gromov--Rokhlin; Goel \cite[Proposition 6.1]{goel} showed that one nondegenerate zero is insufficient, since the single possible mean-curvature index is $\pm1$. Goel also constructed examples with two such zeros and showed that general metrics at such a point admit formal isometric jets \cite[Propositions 6.2--6.3]{goel}. The missing ingredients in his Conjecture 7.2 are an exact local embedding at an arbitrary nondegenerate zero with prescribed nonzero index, and a global exact correction allowing these flat points. In \cite{klein} we developed a relative correction for the latter issue using the small oscillatory modes of OpenAI \cite{openai}. Here we adapt its reserve to arbitrary smooth flat remainders, which also resolves the local issue.
+\begin{theorem}
+Let $g$ be a smooth metric on the real projective plane with $K_g\ge0$ and at least two distinct points where $K_g=0$ and $\operatorname{Hess}K_g$ is positive definite. Then $(\mathbb{RP}^2,g)$ admits a smooth isometric embedding into $\R^4$. In particular, if $K_g>0$ except at finitely many such points, an embedding exists if and only if the number of these points is at least two.
+\end{theorem}
+For the subclass in the last sentence the ``only if'' is the preceding cited obstruction. We prove the other direction, including exactness at the two points carrying the normal indices.
+
+\section{The relative correction with subpower bounds}
+In the relative correction lemma of \cite[Lemma 2]{klein}, write $\ell=1+|\log w|$ on the active open support $U=\{w>0\}$ of the reserve. We will use the following version of its hypotheses:
+\begin{equation}\label{eq:subpower}
+ \frac{|D^j w|}{w}+|D^j h|+|h^{-1}|+|B_F|^{-1}
+ \le C_{j,\eta} w^{-\eta}\qquad(\eta>0).
+\end{equation}
+The inverse in the last term means reciprocal of the norm, not an inverse of the tensor. The remaining hypotheses (initial defect $w(h+e_0)$, small finite normalized error with support away from the initial activation boundary, uniform finite geometry bounds on the retained neighborhood) are as in that lemma. We also permit a parameter $R\downarrow0$ in the construction with a polynomial loss in $R^{-1}$ in any fixed finite collection of bounds in \eqref{eq:subpower}, and uniform finite input bounds on the reference maps. In this case set $t_0=R^A$ with $A$ sufficiently large for the finite initial block.
+
+\begin{lemma}\label{lem:subpower}
+The relative small correction of \cite[Lemma 2]{klein} remains valid with \eqref{eq:subpower}, including the stated polynomial parameter loss; all finite increments still vanish on a neighborhood of the inactive closed set. With a fixed sufficiently large initial integer, convergence can be made small in any prescribed finite derivative order.
+\end{lemma}
+\begin{proof}
+We detail the change of estimates; no new oscillatory identity is required. In the notation of that lemma, at a given step let $t=t_n$, $k=k_n$, $s=t^{11/10}$, $\tau=t^{6/5}$, $\delta=t^k$, $\delta'=\tau^{k'}$, $k'=k$ or $k+1$. The active set and its cover are in $w\ge a\delta'^2/2$. For any fixed required derivative and finite-mode order all quantities formerly polynomial in $\ell$ now have bounds $C_{k,m,\zeta}R^{-N}t^{-\zeta}$ for arbitrarily small $\zeta>0$: apply \eqref{eq:subpower} with the exponent reduced to account for $2(6/5)(k+1)$, and for the finitely many products and inversions. The same holds for derivatives of the reserve functions relative to their amplitudes on the high region and for the lower-amplitude estimates on the activation neighborhood. The smoothing kernel still avoids the inactive set: on the enlarged active set $|D\log w|\le C t^{-\zeta}R^{-N}$ and its small fixed multiple of radius $s$ lies in a comparable weight neighborhood. The old normalized error's smoothing support remains separated from the new activation level as before.
+
+For the phase cover use cells of sufficiently small radius with reciprocal bounded by $t^{-o(1)}$ for fixed $R$ rather than a polynomial in $\ell$; for example take the inverse of a sufficiently large fixed power of the largest finite required bound on the enlarged active set. The number of cells, cutoff derivatives, reference frame transformations, and dominant phase weights are then $t^{-o(1)}$ for every fixed differentiation order. The proof of positive good triples gives a local angular margin bounded below by $C w(p)^\eta$ for arbitrarily small $\eta>0$ (with polynomial $R$ factor), not by a margin depending only on the global active scale. The phase construction is otherwise unchanged. For fixed $R$, the bounds $t^{-o(1)}$ are swallowed by any prescribed positive power of $t$ for every fixed observation order. At the initial block only finitely many bounds and exponents are needed; with $t_0=R^A$, choose the fixed $A$ so large that their polynomial losses, including the mesh and phase inverses, are swallowed by the same strict powers. The subpower constants themselves are independent of $R$ and hence also absorbed for small $R$. At later blocks with $R$ fixed the finite waiting argument applies without any restriction on the (finite) higher unsmoothed input derivatives.
+
+The exact leading mean, the cutoff mean-substitution step, the nonzero quadratic corrections, and the smoothing comparison give precisely the same error expressions as in the cited proof. In particular the low-amplitude region still contributes $\delta'^2\tau/s$ times only subpower factors. All normalized errors and the all-order recurrence therefore retain fixed positive powers of $t$ (choose $\zeta$ sufficiently small, for example to retain $t^{1/20}$). The pointwise cumulative $C^2$ change is again bounded by $Cw(p)^{3/10}$, which beats the local inverse subpower margins, including polynomial factors of $R^{-1}$ because $w\le aR^{2Ak_0}$. The activation supports and summability proof apply literally. This proves the lemma.
+\end{proof}
+
+\section{From the formal patch to an exact local solution}
+We need a slowly decaying envelope of a flat remainder. The following elementary construction is useful.
+\begin{lemma}\label{lem:envelope}
+Given finitely many smooth functions $E$ flat at $0$ in a Euclidean disk, there is a smooth radial function $v>0$ away from $0$, flat at $0$, nondecreasing as a function of radius, such that for any finite $m,N$,
+\[
+ |D^m E(x)|\le C_{m,N} v(|x|)^N,\qquad
+ |D^m v|/v\le C_{m,\eta}v^{-\eta}\quad(\eta>0),\qquad
+ |x|^{-m}\le C_{m,\eta}v^{-\eta}.
+\]
+Moreover, after shrinking the disk, the rescaled flat error satisfies, uniformly for $0<R<1$, $|x|\le1$ and all fixed $m,N,M$,
+\begin{equation}\label{eq:flatfactor}
+ |D_x^m E(Rx)|\le C_{m,N,M}R^N v(|x|)^M.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Extend the functions smoothly on a fixed disk; the conclusions need only be controlled near its center. Choose decreasing radii $r_j\le e^{-j^2}$ such that all derivatives of order at most $j$ have magnitude at most $|x|^{j^2}$ for $|x|\le r_j$. Put $X_j=-\log r_j$, with successive differences at least two. Choose a smooth nondecreasing function $k(X)$ tending to infinity, equal to integer plateaus between short smooth transitions, with $k(X)\le j+1$ when $X_j\le X<X_{j+1}$, $k$ and $X$ having at most polynomial size in $X$, and all positive-order derivatives of $k$ bounded; this is obtained by placing the fixed smooth unit transitions at the spaced times $X_j$. Near zero set $v(r)=\exp(-X k(X))$ for $X=-\log r$, and continue smoothly, positively and nondecreasingly in the radius away from zero. Flatness follows from $k(X)\to\infty$ and the derivative bounds, since derivatives of $v$ divided by $v$ are bounded by $r^{-m}$ times polynomials in $X,k$ (each derivative of $r$ also costs at most a fixed inverse power of $r$). Such quantities are $v^{-o(1)}$. The prescribed $j^2$ bounds on the derivatives of $E$ give the first assertion because $j^2\ge N(j+1)$ eventually for each fixed $N$. For the last assertion the flatness estimates bound $|D_x^mE(Rx)|$ by $C R^{2N}$, and the envelope estimates and radial monotonicity also bound it by $C v(R|x|)^{2M}\le C v(|x|)^{2M}$. The geometric mean of the two bounds gives \eqref{eq:flatfactor}. Constants for the larger compact range are absorbed by smooth continuation.
+\end{proof}
+
+\begin{lemma}[Exact indexed flat point]\label{lem:index}
+If $g$ is smooth near $p$, $K_g\ge0$ in a neighborhood of $p$, $K_g(p)=0$, and $\operatorname{Hess}K_g(p)$ is positive definite, there is a smooth isometric embedding of a neighborhood of $p$ in $\R^4$ whose mean-curvature vector has isolated zero of either specified paired index $1$ or $-1$ at $p$.
+\end{lemma}
+\begin{proof}
+Goel \cite[Proposition 6.3 and its proof]{goel} gives a smooth local immersion $f$ with $\gamma(f)-g$ flat at $p$, entire second form vanishing there, and $\nabla H(p)$ invertible with either specified index. To be explicit, when $B(p)=0$ the differentiated Gauss equation gives, with $A=(B_{11}-B_{22})/2$ and $C=B_{12}$ in an orthonormal frame, $\tfrac12\operatorname{Hess}K_g(v,v)=|\nabla_v H|^2-|\nabla_v A|^2-|\nabla_v C|^2>0$ for nonzero $v$. Thus $v\mapsto\nabla_v H$ is invertible, as in Goel's Proposition 6.1; reflecting the normal plane reverses its index. In particular $|B_f(y)|\ge c|y|$ in sufficiently small normal coordinates about $p$. Choose the envelope $v$ for the components of the flat metric error. Center the coordinates and use a small radius parameter $R$: on the unit disk let
+\[
+ f_R(x)=R^{-1}(f(Rx)-f(0)),\quad g_R(x)=g(Rx),
+\]
+where the metric notation means the scaled pullback. Its derivatives of each fixed order are uniformly bounded, its metric uniformly positive, and $|B_{f_R}(x)|\ge cR^2|x|$. Its metric discrepancy has the bounds \eqref{eq:flatfactor}. The polar expression for $g_R$ is $dr^2+J_R(r,\theta)^2d\theta^2$, with $J_R/r$ bounded above and below and $\partial_rJ_R\ge c>0$ on the small disk uniformly. Use an initial integer $k_0\ge10$, take $t_0=R^A$ and $\eps=t_0^{2k_0}$ as in Lemma~\ref{lem:subpower}. Define the radial map $\Pi$ of the disk by $r\mapsto r(1-\eps v(r))$; normalize $v$ bounded and take $R$ small. This is a smooth immersion of the disk into itself with uniformly invertible derivative, agrees with the identity to infinite order at its center, and is nonexpanding for $g_R$. Indeed the radial derivative is $1-\eps(v+rv')\in(0,1]$, and the angular length decreases since $J_R$ is increasing. The tensor $g_R-\Pi^*g_R$ is positive definite away from zero and bounded below by $c\eps v$ times the Euclidean metric. This follows in the radial direction by the displayed derivative and in the angular direction from
+\[
+ J_R(r,\theta)-J_R(r(1-\eps v),\theta)\ge c\eps r v.
+\]
+In Cartesian coordinates, the derivatives of $(g_R-\Pi^*g_R)/(\eps v)$ of every fixed order have subpower bounds in $v$ uniformly for small $R$. One may see this by differentiating the integral formula for the angular difference and the radial derivative formula; conversion from the polar radial and tangential projections costs only fixed inverse powers of $r$, the smooth geodesic coordinate coefficients have uniform bounds, and the envelope ratios are subpower. Alternatively use the integral formula for the pullback difference along $r\mapsto r(1-u\eps v)$, $0\le u\le1$, where each first differentiation in $u$ supplies $\eps v$ times quantities with subpower derivative ratios. The radial and angular estimates give the same lower bound independently of these derivative estimates.
+
+Set $G=f_R\circ\Pi$. Its second form obeys $|B_G(x)|\ge c R^2|x|$ because the second form pulls back by the uniformly invertible $d\Pi$, and $\Pi$ maps radii to comparable radii. By \eqref{eq:flatfactor}, the metric discrepancy contributed by $f_R$ after pullback is smaller than $R^N v^M$ in every fixed norm for arbitrary $N,M$ (compose with $\Pi$, whose derivatives are uniformly bounded, and use monotonicity of $v$). Thus for small $R$, upon choosing $N>2Ak_0$, the actual defect
+\[
+ g_R-\gamma(G)=\eps v h_R
+\]
+is positive definite off the center; $h_R$ has a uniform positive lower bound and subpower derivative bounds in $v$.
+
+Choose a fixed nonnegative bump $\chi$ equal to one on a smaller disk and supported compactly in the unit disk, positive in its interior and flat at its boundary, with the ordinary exponential bump derivative estimates. Define a target on the disk by
+\[
+ g_* =\gamma(G)+\chi(g_R-\gamma(G)).
+\]
+The desired change is $w h_R$ with $w=\eps\chi v$, normalized to have $\chi v\le a$ by absorbing a fixed factor in $h_R$. Its initial normalized error is zero. On $\{w>0\}$ all required derivative ratios, tensor bounds and inverse second-form bounds satisfy \eqref{eq:subpower}, with only polynomial $R^{-1}$ losses: $|x|^{-m}$ is subpower in $v$, the support-boundary bump derivatives are subpower in $\chi$, and $w$ is a product of both and $\eps$. The factors in $\eps$ cancel in the derivative ratios; the flat error divided by $\eps v$ is bounded uniformly in the required finite orders by making $N$ sufficiently large in \eqref{eq:flatfactor}. The initial $C^j$ input bounds on $G$ are uniform, and the inverse second form has the factor $R^{-2}$. This is exactly the parameter-dependent situation of Lemma~\ref{lem:subpower}. For a compact setting one may extend the immersed disk to an auxiliary closed surface by thickening with any smooth local unit normal and rounding its boundary, retaining a neighborhood of $\supp\chi$ on its top sheet. No second-form condition is used off the active support. The relative lemma gives an exact smooth map for $g_*$, equal to $G$ off the reserve, arbitrarily close locally in $C^1$, and with the same full Taylor jet at the center: every finite correction vanishes on a neighborhood of the center and their convergence is in every derivative order. On the smaller disk $g_*=g_R$. Scaling back gives an exact local isometry for $g$. The mean-curvature index remains that of the formal model since its first nonzero jet is unchanged, and local embeddedness follows by shrinking to a convex coordinate disk with invertible fixed tangential projection. This proves the assertion.
+\end{proof}
+
+\section{Two indexed patches on the projective plane}
+Choose any two of the nondegenerate zeros. The actual local embeddings just constructed supply two disjoint disks of exact metric with mean-curvature index $1$ if the desired normal Euler number is $2$, or index $-1$ if it is $-2$. Their second form is nowhere zero outside their centers because $K>0$ there. On each small punctured disk $B(H/|H|)$ is positive definite: by the Gauss identity in the introduction, writing $A=(B_{11}-B_{22})/2$ and $C=B_{12}$, one has for a unit vector $v$
+\[
+ \langle B(v,v),H\rangle\ge |H|(|H|-\sqrt{|A|^2+|C|^2})>0.
+\]
+Consequently the positive transverse and crossing tests in Goel's finite phase preparation hold with the preferred direction $H/|H|$ on compact annuli, by taking all the nearby phase normals close to the angular normal. Their index is the same by the positive inner product. The Hessian of $r^2/2$ is positive definite on a sufficiently small normal coordinate disk.
+
+For each of these exact local models prepare a compactly supported positive shortening reserve, as in \cite[Lemma 3]{klein}, with the following simpler shortening on the annulus. In the core use the flat tangent displacement $dI(-\exp(-1/r^2)x)$, cut off before the annular exterior. Its negative linear metric variation is positive definite before the cutoff: differentiate at zero the nonexpanding radial compression used above, or directly compute the Lie derivative in geodesic polar coordinates with $\partial_rJ>0$. It bounds its quadratic derivative tensor there since the ratio of any derivative of the exponential to the exponential is polynomial in $1/r$. On the compact transition annulus, a displacement in the preferred normal with positive squared bump coefficient has negative metric variation positive definite, as proved by the preceding strict inequality. Its quadratic derivative tensor is bounded by a constant times its positive linear shortening as in the reference proof. Add a finite collection of these with large enough fixed coefficients to pay the core cutoff error. This yields exactly a reserve $g-\gamma(I_\eps)=\eps w_0h_\eps$ with $w_0$ flat at the center and support boundary, and all the polynomial logarithmic bounds of the original local-shortening lemma. The central nondegenerate curvature zero ensures $|B_I|\ge cr$; the shortening is flat at the center and preserves the second-form margin. The compact protected bands can be chosen on the strictly positive portion.
+
+Finally use the protected initialization of \cite[Section 4]{klein}, in the topological Euler class $\pm2$ of an embedded projective plane, with these two local reserves instead of four product reserves. Its only uses of the specific local geometry are (i) an exact indexed immersion on each chosen disk, (ii) the positive normal and crossing tests for the fixed annular phases, (iii) smooth positive shortening reserves on a smaller protected region, and (iv) the metric nonexpanding radial compression in the coordinate disk. In the present case (i)--(iii) were just proved; (iv) is true in the geodesic polar metric since $\partial_r J>0$ on sufficiently small disks and the compression has radial derivative at most one and shrinks radii. This is also the original compression in \cite[Section 3.3]{goel}. The normal indices sum to the Euler number, so the preferred normal extends over the remaining punctured surface. The remaining compact metric need not have strictly positive curvature: the auxiliary large corrections only require a nowhere-zero second form there, achieved by the same relative jet preparation away from the protected points. In particular the other curvature zeros cause no obstacle to that preparation. All large corrections miss the protected neighborhoods, and the signed cutoff error is as small as required in the chosen strictly positive reserve bands. Apply the relative correction to the final reserves. Its compact support and $C^1$ closeness preserve embeddedness and the normal Euler class by the same isotopy argument. The resulting map is exactly isometric on the whole projective plane. This proves the asserted existence independent of any other zero-curvature points, and hence the stated equivalence in the finite nondegenerate subclass.
+
+\paragraph{Acknowledgment.} AI assistance was used for mathematical exploration and manuscript preparation. The author is responsible for the result. Goel's formal jet theorem and the small oscillatory construction of OpenAI are explicitly used as indicated.
+\begin{thebibliography}{9}
+\bibitem{goel} D. Goel, \emph{Every Surface Except the Projective Plane Embeds Smoothly in Four Dimensions Without Stretching or Shrinking}, version 4, December 24, 2026, \href{https://doi.org/10.5281/zenodo.25607909}{doi:10.5281/zenodo.25607909}.
+\bibitem{klein} F. Fei, \emph{Flat Klein bottles with nonzero normal Euler number}, manuscript, January 2, 2027.
+\bibitem{openai} OpenAI, \emph{Smooth isometric immersions of closed surfaces into Euclidean four-space}, September 23, 2026, \href{https://github.com/openai/math/tree/main/preprints/Smooth-isometric-immersions-of-closed-surfaces-into-Euclidean-four-space-September-23-2026}{public manuscript}.
+\end{thebibliography}
+\end{document}

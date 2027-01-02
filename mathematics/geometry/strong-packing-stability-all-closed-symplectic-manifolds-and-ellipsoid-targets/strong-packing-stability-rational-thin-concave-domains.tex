@@ -1,0 +1,339 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref,geometry}
+\geometry{margin=1.08in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Int}{\operatorname{int}}
+\newcommand{\supp}{\operatorname{supp}}
+\title{Strong packing stability for balls and thin concave toric domains in rational symplectic manifolds}
+\author{Felix Dongting Fei}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every closed connected rational symplectic manifold admits a positive capacity threshold below which any finite collection of open symplectic balls embeds disjointly if and only if its total volume does not exceed that of the manifold. More generally, the same conclusion holds for heterogeneous concave toric domains given by convex nonnegative height profiles, with only their transverse moment support required to be small. Unbounded domains of finite volume are allowed. For ellipsoids, volume alone suffices whenever the smallest axis is sufficiently small, with no restrictions on the other axes. Both statements include actual full-volume embeddings. The proof iterates symplectic polarizations down to a positive-genus surface and adapts packing over a toric fiber to general convex profiles. A parameter-dependent construction obtained by nested disk rearrangements gives full-volume embeddings by exhaustion.
+\end{abstract}
+
+\section{Introduction}
+Write $B^{2n}(a)=\{z\in\C^n:\pi|z|^2<a\}$ with the standard symplectic form, so its symplectic volume is $a^n/n!$. Strong packing stability, in the terminology of Buse, Hind and Opshtein \cite[Definition 1.1]{BHO}, asks that a positive threshold for the ball capacities make disjoint embeddings possible whenever the total volume inequality is satisfied. They proved this property for all closed symplectic four-manifolds and asked whether it holds for rational symplectic manifolds of higher dimension \cite[Related results, p.~3]{BHO}. Earlier work of Biran \cite{Biran} and Buse--Hind \cite{BH} established stability for equal balls on closed rational symplectic manifolds. In particular, Buse--Hind \cite[Theorem 1.2]{BH} obtain a single-ellipsoid filling up to shrinkage when its ratio of largest to smallest axis is sufficiently large. The four-dimensional ball-weight expansion of concave toric domains and its stabilized extensions give embedding criteria in specific toric targets \cite{SY,Trejos}. The recent ball-packing theorem of OpenAI \cite{OAI} gives a sharp criterion for arbitrary unequal balls packed into a ball in real dimension at least six. Its packing lemma over a surface of positive genus is the input used here. Song \cite{Song} gives explicit Hamiltonian realizations for the strict packing inequalities in a ball. Goel \cite[Theorems 1A--1C]{Goel} announces stability of the equal-ball and identical-ellipsoid packing numbers for arbitrary cohomology classes, with fillings up to shrinkage. The present results concern unequal balls and finite heterogeneous lists of concave toric domains in general rational targets, including actual embeddings at equal total volume. Cristofaro-Gardiner and Hind \cite{CGH} exhibit unbounded finite-volume concave toric domains which themselves fail packing stability; our result permits such domains as sources, with the transverse support condition.
+
+\begin{theorem}\label{thm:main}
+Let $(M^{2n},\omega)$ be a closed connected symplectic manifold with $[\omega]\in H^2(M;\mathbb Q)$. There is a number $a_0>0$ such that for every finite list $0<a_i<a_0$ there exists a symplectic embedding
+\[
+\coprod_i B^{2n}(a_i)\longrightarrow M
+\quad\Longleftrightarrow\quad
+\frac1{n!}\sum_i a_i^n\leq\vol(M,\omega).
+\]
+If the inequality is strict, the corresponding closed balls can be embedded disjointly by maps defined on neighborhoods.
+\end{theorem}
+
+For $m=n-1\geq1$, consider a nonnegative lower-semicontinuous convex function $h:\R_{\geq0}^{m}\to[0,\infty]$ which is finite on the open orthant, satisfies $h(0)>0$, and vanishes outside a compact subset of the orthant. Assume $0<\int h(p)\,\dd p<\infty$. Values $+\infty$ on coordinate faces are allowed. The associated concave toric domain is
+\[
+ X_h=\{(z_0,z')\in\C\times\C^m:\pi|z_0|^2<h(p_1,\ldots,p_m)\},\qquad p_j=\pi|z'_j|^2 .
+\]
+Write $S_h=\overline{\{h>0\}}$ (closure in the orthant). The symplectic volume of $X_h$ is $\int h(p)\,\dd p$. For $b>0$ we use capacity scaling $bX_h=\sqrt b X_h$, which has height profile $b h(p/b)$.
+
+\begin{theorem}\label{thm:concave}
+Let $(M^{2n},\omega)$ be as in Theorem \ref{thm:main}, with $n\geq2$. There is a positive number $a_0$ such that for any finite list of the above profiles $h_i$ satisfying
+\[
+ S_{h_i}\subset\{p\geq0:\textstyle\sum_jp_j<a_0\},
+\]
+there is an open symplectic embedding
+\[
+ \coprod_i X_{h_i}\longrightarrow M
+ \quad\Longleftrightarrow\quad
+ \sum_i\int h_i(p)\,\dd p\leq\vol(M,\omega).
+\]
+If the inequality is strict and the profiles are finite and continuous on the closed orthant, the compact closures embed disjointly by maps defined on neighborhoods. There is no height bound on $h_i(0)$. In particular the volume criterion holds for any finite list of ellipsoids in which every axis but the longest is below $a_0$, without a common shape or a bound on the longest axis.
+\end{theorem}
+
+\begin{theorem}\label{thm:width}
+For $(M^{2n},\omega)$ as in Theorem \ref{thm:main}, there is a number $w_0>0$ such that any finite list of open ellipsoids $E(a_{i,1},\ldots,a_{i,n})$ with $\min_j a_{i,j}<w_0$ embeds disjointly into $M$ if and only if
+\[
+ \frac1{n!}\sum_i\prod_j a_{i,j}\leq\vol(M,\omega).
+\]
+Under strict inequality the maps may be taken on neighborhoods of the closed ellipsoids. In particular only the smallest axis, or equivalently the Gromov width, must be small.
+\end{theorem}
+Here $E(a_1,\ldots,a_n)=\{z:\sum_j\pi|z_j|^2/a_j<1\}$ has the standard symplectic form.
+
+
+
+The assertion is invariant under constant rescaling of the symplectic form, and thus also applies to a positive real multiple of a rational class. For $n=1$, remove the finite graph of a polygon presentation of the surface to leave an open disk of full area. The noncompact volume-form theorem of Greene--Shiohama \cite{GS} identifies this disk area-preservingly with an open rectangle of the same area. Divide the rectangle into open subrectangles of the prescribed areas and use the same theorem to map open disks into them. Strict packings of closed disks follow by first increasing the prescribed areas slightly. For $n\geq2$ we will use a geometric model and a parameter-dependent comparison. The latter is necessary at equality: a sequence of unrelated packings of volumes tending to full volume does not itself give an embedding of the open balls.
+
+\section{A full-measure model over a surface}
+
+We normalize all angle coordinates to have period one. If $N$ is a Donaldson hypersurface Poincar\'e dual to $k[\omega]$ in a closed rational symplectic manifold, the standard symplectic disk bundle over $(N,\tau=\omega|_N)$ is supplied with the form
+\[
+ \omega_{\mathrm{disk}}=\tau+\dd(s\alpha),\qquad
+ 0\leq s<1/k,\qquad \dd\alpha=-k\tau.
+\]
+Its circle connection $\alpha$ has integral one on each circle fiber. Biran's decomposition identifies this disk bundle with an open full-measure subset of the ambient manifold; we use the symplectic version in \cite[Theorem 1 and Section 1]{Opshtein}, also stated in \cite[Theorem 4.3]{BH}. At the zero section, $s\alpha$ is interpreted by its smooth extension.
+
+\begin{lemma}\label{lem:model}
+For $n\geq2$, there are a closed oriented surface $C$ of positive genus with a positive area form $\sigma$, positive numbers $k_1,\ldots,k_{n-1}$, and an open full-measure symplectic embedding into $M$ of the model
+\[
+ C^\circ\times V^\circ,\qquad C^\circ=C\setminus\{c_0\},\qquad
+ V^\circ=\left\{z\in\C^{n-1}:\sum_j k_j p_j<1\right\},
+ \quad p_j=\pi|z_j|^2 .
+\]
+The form on this model is
+\begin{equation}\label{eq:model}
+ \Omega=\omega_V+\dd\Gamma,\qquad
+ \Gamma=\left(1-\sum_j k_jp_j\right)\gamma+\sum_jp_j\eta_j,
+ \quad \dd\gamma=\sigma,\quad \dd\eta_j=0 ,
+\end{equation}
+where $\gamma,\eta_j$ are one-forms on $C^\circ$ and $\omega_V$ is the standard fiber form.
+\end{lemma}
+\begin{proof}
+Rescale so that $[\omega]$ is integral. Apply Donaldson's hypersurface theorem \cite{Donaldson} successively to cut down to dimension two, choosing connected hypersurfaces of sufficiently large degree. Each restriction class is integral. In the final four-dimensional stage the genus of a connected hypersurface Poincar\'e dual to $k[\tau]$ is
+\[
+ 1+\frac12\big(k^2[\tau]^2+kK\cdot[\tau]\big),
+\]
+by symplectic adjunction, where $K$ is the canonical class. It is positive for sufficiently large $k$. Denote this final surface by $C$. Removing one point changes no area, and $\sigma$ is exact on $C^\circ$.
+
+We build the model from the inside out. The primitive of the form at an intermediate stage is
+\[
+ \xi=\sum_jp_j\dd\theta_j+
+       \left(1-\sum_j k_jp_j\right)\gamma+\sum_jp_j\eta_j ,
+ \qquad \dd\xi=\Omega .
+\]
+For the initial surface the sums are empty. Pull the next standard disk bundle, of degree $k$, back to the open model. The fiber domain of the model is contractible and $H^2(C^\circ;\mathbb Z)=0$, so the pulled-back complex line bundle is trivial. In a unitary frame its connection is $\dd\theta+A$, with $\dd A=-k\Omega$. The one-form $A+k\xi$ is closed. The product retracts to $C^\circ$, so
+\[
+ A+k\xi=\eta+\dd F
+\]
+for a closed one-form $\eta$ on $C^\circ$ and a smooth real function $F$. Rotating the new fiber coordinate by the angle $F$ absorbs the exact term. With the new radial area coordinate $s$, the disk-bundle form becomes
+\[
+ \dd\big((1-ks)\xi+s\dd\theta+s\eta\big).
+\]
+Set $p_j'=(1-ks)p_j$ and $p_{\rm new}=s$. This is a smooth coordinate change, using positive scalar multiplication of each complex coordinate also at its zero. The old fiber inequality and $0\leq s<1/k$ are equivalent to
+\[
+ \sum_j k_jp_j'+kp_{\rm new}<1.
+\]
+The new primitive has exactly the same form as $\xi$, with the added coefficient $p_{\rm new}\eta$. This proves the model inductively. At every stage the omitted set has zero volume: the disk bundle over a zero-measure set has zero volume by its smooth volume density and Fubini's theorem. The Biran embeddings therefore give the asserted full-measure embedding. If the original form was rescaled by a factor $\lambda>0$, undo the scaling by $z_j\mapsto z_j/\sqrt\lambda$, $\sigma\mapsto\sigma/\lambda$, $\gamma\mapsto\gamma/\lambda$, $k_j\mapsto\lambda k_j$; this retains the displayed model for the original form.
+\end{proof}
+
+Write $m=n-1$, $A=\int_C\sigma$. On the moment simplex
+$\Delta=\{p\geq0:\sum k_jp_j<1\}$ the integrated base area is
+\begin{equation}\label{eq:area}
+ H(p)=A\left(1-\sum_j k_jp_j\right).
+\end{equation}
+In particular, using the normalized angle measures,
+\[
+ \vol(M,\omega)=\int_\Delta H(p)\,\dd p.
+\]
+Indeed, when taking the top exterior power of \eqref{eq:model}, the mixed terms of $\dd\Gamma$ cannot contribute to the horizontal-degree-two, vertical-degree-$2m$ term: their fiber components are combinations of the $\dd p_j$. Equivalently, this is the disk-bundle volume formula at each stage.
+
+\section{Smooth families of planar rearrangements}
+
+Here and below a smooth family on a noncompact parameter set means smooth locally, with the supports in the auxiliary disk uniformly compact on compact subsets of the parameters. Let $D=\{z\in\C:\pi|z|^2<1\}$. If $f:[0,1]\to\R$ is continuous and convex, write
+\[
+ (Rf)(h)=\min_{0\leq a\leq 1-h}\max(f(a),f(a+h)).
+\]
+This is its increasing rearrangement for Lebesgue measure. The following is a parameter version of \cite[Lemmas 2.4--2.5]{OAI}. Unlike a construction with a fixed finite grid, it allows the accuracy to tend to zero along a noncompact parameter interval.
+
+\begin{lemma}\label{lem:parameter}
+Let $Y$ be a compact convex subset of a Euclidean space, and let $f_{t,y}$, for $t\in(0,1)$ and $y\in Y$, be a jointly continuous family of convex functions on $[0,1]$. For every continuous positive error $e(t)$ there is a smooth family of compactly supported Hamiltonian isotopies of $D$, with endpoints $\psi_{t,y}$, such that
+\[
+ f_{t,y}\big(\pi|\psi_{t,y}(z)|^2\big)
+ \leq (Rf_{t,y})(\pi|z|^2)+e(t).
+\]
+The family extends smoothly to a neighborhood in the parameter variables.
+\end{lemma}
+
+\begin{proof}
+All small positive parameters below can be chosen to be smooth functions of $t$ alone. The required estimates are strict and locally uniform on $(t,y)\in(0,1)\times Y$; a locally finite partition of unity gives smooth positive minorants of the admissible bounds. We may first replace $e$ by a smaller smooth positive function.
+
+Choose a smooth $b(t)>0$ small enough that the oscillation of $Rf_{t,y}$ on either end interval of length $2b(t)$ is less than $e(t)/8$. The minimum formula makes $Rf_{t,y}$ jointly continuous, so the choice is possible. Work first on the enlarged radial-area band
+\[
+ b(t)/2\leq h\leq1-b(t)/2 .
+\]
+For a small smooth $\rho(t)>0$ regularize $f=f_{t,y}$ to $f^\rho(v)=f(v)+\rho v^2$, whose difference from $f$ and whose rearrangement difference are at most $\rho$. The regularized function has a unique minimum. For $0<\ell<1$ its sublevel interval of length $\ell$,
+$[l(\ell),r(\ell)]$, is unique and depends continuously on the parameters and $\ell$. This follows from strict convexity and the continuity and strict increase of the length of the sublevel intervals between the minimum and maximum. The intervals are nested, hence their centers $c=(l+r)/2$ satisfy
+\[
+ |c(\ell_2)-c(\ell_1)|\leq\tfrac12|\ell_2-\ell_1|.
+\]
+Extend the centers constantly in $\ell$ outside $[0,1]$, and continuously in $y$ by nearest-point projection onto $Y$. Convolution with a smooth kernel of sufficiently small radius depending only on $t$ approximates $c$ locally uniformly and retains the same Lipschitz bound in $\ell$. Write $\widetilde c$ for the smoothed function. For a small $0<\tau(t)<1$ replace this center by
+\[
+ c_*(\ell)=(1-\tau(t))\widetilde c(\ell)+\tau(t)/2 .
+\]
+Its derivative in $\ell$ has absolute value at most $(1-\tau(t))/2$. For $\ell$ bounded away from one the mixing gives a strict margin at both endpoints of $[0,1]$, and smoothing can be chosen smaller than this margin.
+
+Choose $w=w(t,h)=1-\eta(t)(2-h)$ with $\eta(t)>0$ small compared with $b(t)$, and put $\ell=h/w$. Thus $w$ and $\ell$ increase strictly in $h$, $0<\ell<1$, and $\ell-h$ can be made uniformly small for each $t$. The rectangle with horizontal center $c_*(\ell)$ and width $\ell$, and vertical center $1/2$ and height $w$, has area $h$ and is contained in the open polar chart $(0,1)^2$ of $D$. Its horizontal interval differs arbitrarily little from $[l(\ell),r(\ell)]$. On the full rectangle the value of $f$ is therefore at most $(Rf)(h)+e(t)/4$, by the regularization bound and uniform continuity (taking the preceding choices sufficiently small).
+
+For precision we smooth these rectangles while keeping exact area and strict nesting. For $0<d<1$ let $E_x(d),E_y(d)$ be ellipses centered at zero with semiaxes $(1,d)$ and $(d,1)$. Their Minkowski sums have smooth strictly convex boundary. Put $B=w/2$ and choose $A_*>0$ so that the Minkowski sum
+\[
+ A_* E_x(d)+B E_y(d)
+\]
+has area $h$. Its area is $\pi d(A_*^2+B^2)+2V_d A_*B$, where $V_d$ is the mixed area of the two ellipses and $V_d\to2$ as $d\downarrow0$ by continuity of mixed area. The positive solution exists for all the indicated $h$ if $d$ is small. It converges to $\ell/2$ together with its derivative in $h$, by the explicit quadratic or the implicit function theorem; the convergence is uniform on each of the compact radial bands. Choose $d=d(t)$ small, independent of $h$, so that $A_*'>|\partial_h c_*(\ell)|$ and $B'>0$. This is possible because of the strict derivative margins. Translate the sum to the center $(c_*(\ell),1/2)$ and denote the resulting disk by $E_h$. For every nonzero normal $u=(u_1,u_2)$ its support function has derivative
+\[
+  u_1\partial_h c_*+
+  A_*'\sqrt{u_1^2+d^2u_2^2}+
+  B'\sqrt{d^2u_1^2+u_2^2}>0.
+\]
+Thus the closed disks $E_h$ are strictly nested with strictly positive normal velocity. Their areas are exactly $h$. By making $d$ smaller they remain in the open polar chart and satisfy $f(v)<(Rf)(h)+e(t)/2$ on their first-coordinate projections. All choices are smooth, and the estimates hold throughout the enlarged band.
+
+We describe the corresponding family of area maps. On the band of centered circles in $D$ map the circle of area $h$ to the boundary of $E_h$, using its outward normal angle as a smooth parameter in the polar chart. Strict positive normal velocity gives an orientation-preserving diffeomorphism of annuli, including a collar of the smaller band $b(t)\leq h\leq1-b(t)$. It extends to a smooth family of compactly supported orientation-preserving diffeomorphisms $\Phi_{t,y}$ of $D$. To see the parameter assertion, identify the varying source annuli with a fixed annulus by smooth radial diffeomorphisms, equal to the identity near the disk boundary. Use an intermediate annulus strictly between the smaller and enlarged bands. At a reference parameter extend its map over the inner disk and outer annulus by smooth planar Schoenflies and collar extension. At any other parameter follow the straight parameter segment from the reference point. The velocity of the embedded annulus on that segment extends to a compactly supported ambient field using its collar and a cutoff. Such extensions may be chosen smoothly by local extensions and a parameter partition of unity. Integrating gives the desired extension. This is the annular version of the isotopy-extension construction for nested disks in \cite[Lemma 2.4]{OAI}. Compactness on each compact parameter set gives uniform collars and support. The construction also provides ordinary isotopies from the identity.
+
+Let $\zeta_{t,y}=\Phi_{t,y}^*\omega_{\C}-\omega_{\C}$. It has integral zero and is compactly supported. Choose a smoothly dependent compactly supported primitive by the linear operator of \cite[Lemma 2.4]{OAI}. For every centered circle in the enlarged band the primitive's tangential restriction has period zero, because its enclosed disk and the image disk have equal area. Integrating on each circle from a fixed angle gives a smooth, periodic primitive along the circle. Subtract the differential of this function times a radial cutoff, equal to one on the smaller band and supported in the enlarged one. The corrected primitive annihilates the tangents of every circle in the smaller band. Moser's method for the positive area forms $\omega_{\C}+s\zeta_{t,y}$ then gives an area-preserving map $\psi_{t,y}$ carrying the smaller band's centered disks to $E_h$. The ordinary isotopies can in turn be corrected by the same Moser method without prescribed circles, keeping both endpoints; this produces smoothly dependent compactly supported symplectic isotopies. On a disk these are Hamiltonian, with Hamiltonians normalized to be zero near its boundary. The construction is local in the parameters and has locally uniform compact supports.
+
+For radial areas within the smaller band, the desired inequality follows from membership in $E_h$. For smaller areas use membership in $E_{b(t)}$ and the oscillation bound at zero. For larger areas use $f\leq Rf(1)$ and the oscillation bound at one. There is room in the error estimates, completing the proof.
+\end{proof}
+
+We will also use the following simple variant of the planar construction. If $a(t)>0$ is smooth and bounded, and $e(t)>0$ is smooth, there are smoothly dependent area-preserving maps of a neighborhood of the closed disk of area $a(t)$ into $\R^2$ satisfying
+\begin{equation}\label{eq:strip}
+ 0<T<1,\qquad 0<x<\pi|z|^2+e(t).
+\end{equation}
+We may decrease $e$ so that it is bounded. Here the target area form is $\dd x\wedge\dd T$. For clarity, the construction is the same continuous-nesting argument, in a fixed large ambient plane disk containing both source and target regions. For $h$ between a small $h_0(t)>0$ and $a(t)+h_0(t)$, choose rectangles of height $w(t,h)$ strictly increasing and uniformly close to one, width $\ell=h/w$, and left endpoint $b(t,h)>0$ strictly decreasing and uniformly close to zero. Choose these functions so that $b+\ell$ is strictly increasing and $b+\ell<h+e(t)/2$; these are strict inequalities on a compact band for each $t$. For instance one can use affine functions of $h$ with sufficiently small nonzero slopes and select $h_0<\min(a/4,e/8)$. Replace the rectangles by the smooth Minkowski sums of ellipses above, centered at $b+\ell/2,1/2$, with exact area $h$. The left endpoint derivative condition gives $|\partial_h(b+\ell/2)|<\ell'/2$ after choosing the negative slope of $b$ sufficiently small; the same support-function argument proves strict nesting. With the rounding sufficiently small, the disks lie in $0<x<h+e(t)/2$, $0<T<1$. Use the annulus extension and simultaneous circle-preserving Moser correction just proved. For $h<h_0$ membership in the disk of area $h_0$ gives $x<h+e(t)$ as well. The upper band endpoint is beyond the required closed source disk, proving \eqref{eq:strip} on a neighborhood. All choices can depend smoothly on $t$.
+
+\section{A parameter-dependent packing construction}
+
+We recall the two comparison and packing steps of \cite{OAI} and make explicit their dependence on a parameter. Let $\Delta_0$ be a full-dimensional compact downward polytope in the nonnegative orthant, cut out by inequalities with nonnegative coefficients. Let $\Delta_t=s(t)\Delta_0$ for a smooth positive function $s(t)$, and let $V_t$ be its compact toric domain. Suppose $P_t$ is a jointly continuous concave function on $\Delta_t$, with positive mean and strictly positive minimum on $\Delta_t\setminus\tau\Delta_t$ for some fixed $0<\tau<1$. All these positive bounds need only be locally uniform in $t$. Then the Hamiltonian comparison construction of \cite[Lemma 2.1]{OAI} can be made smoothly dependent on $t$:
+\begin{equation}\label{eq:comparison}
+ (K_t-P_t)\circ q_t<K_t
+\end{equation}
+for smooth toric $K_t$ and Hamiltonian isotopies from the identity to $q_t$ preserving $V_t$, whose generators commute with each outer-face moment in a collar locally uniform in $t$.
+
+Here are the details needed for this assertion. Normalize the polytopes to $\Delta_0$. On continuous convex functions let $\mathcal R$ be the composition of coordinatewise increasing rearrangements of \cite[Lemma 2.2]{OAI}. This operator preserves integrals, is order-preserving and nonexpansive in the uniform norm, and has coordinatewise nondecreasing output. For $0<\lambda<1$, the fixed point
+\[
+ F_{\lambda,t}=\mathcal R(\lambda F_{\lambda,t}-P_t)
+\]
+exists by contraction. Its dependence on $(\lambda,t)$ is continuous in the uniform norm, by the contraction estimate on compact parameter sets. The proof of \cite[Lemma 2.1]{OAI} gives a positive number $d(t)$ smaller than the mean and outer-region minimum of $P_t$, and for $\lambda$ sufficiently close to one gives
+\[
+ \mathcal R(F_{\lambda,t}-P_t)\leq F_{\lambda,t}-d(t).
+\]
+The choice of $\lambda$ is locally uniform: the estimate used there depends only on the mean, the outer-region lower bound, $\min P_t$, $d(t)$ and $\tau$. We can consequently choose smooth functions $d(t)>0$ and $\lambda(t)<1$ satisfying it everywhere (a smooth majorant of the required lower bound on $\lambda$ can be taken strictly below one). Let $F_t=F_{\lambda(t),t}$.
+
+For each coordinate rearrangement in the finite composition apply Lemma \ref{lem:parameter}, as follows. On normalized slices with other moments $y$ fixed, the actual endpoint $L(y)$ is the minimum of the affine upper bounds on the coordinate. Choose a smooth nonnegative scale $\ell_t(y)\leq L(y)$, close to $L(y)$, positive where $L\geq\eta(t)$, and a cutoff $\chi_t(y)$ supported there and equal to one on $L\geq2\eta(t)$. Such a scale can be obtained by a smooth soft minimum of the affine bounds, shifted down slightly and followed by a smooth nonnegative cutoff of its positive part. Its approximation error can be arbitrarily small locally uniformly in $t$. On all slices use the jointly continuous family of convex functions $f_{t,y}(v)=F(y,\ell_t(y)v)$, where $F$ denotes the continuous convex input to that step; the family is constant when $\ell=0$. Lemma \ref{lem:parameter} gives Hamiltonians $B_u(t,y,z)$ on $D$ with arbitrarily small locally prescribed error. The lifted Hamiltonian, in the coordinate $z_j$, is
+\[
+ \chi_t(y)\ell_t(y)
+ B_{\chi_t(y)u}\big(t,y,z_j/\sqrt{\ell_t(y)}\big)
+\]
+on positive active slices, extended by zero. It is smooth, fixes the other moments, and vanishes in genuine collars of the outer faces involving the $j$th coordinate. For the other faces its Poisson bracket with the face moment is zero. The error estimate on truncated slices is exactly \cite[(2.8)--(2.9)]{OAI}: moving the ends of a minimizing interval by at most $L-\ell$ incurs only the modulus of continuity of $F$; on small slices the entire oscillation is small. Taking $\eta$, the scale error and the planar error successively small ensures the total error of the finite composition is less than $d(t)/2$. All the estimates are locally uniform. The Hamiltonians scale by $s(t)$ when scaling back to $V_t$. Concatenate the finite isotopies with smooth time cutoffs. Finally approximate the continuous family $F_t$ uniformly by smooth toric functions $K_t$ to accuracy less than $d(t)/8$; joint local approximation extends across the compact polytope by the same smoothing and partition-of-unity procedure. The comparison survives. This proves \eqref{eq:comparison} with the stated smooth dependence of the isotopies.
+
+The boundedness assumption on $a(t)$ can be removed. Choose a smooth function $A(t)>a(t)+1$, normalize the source by $z\mapsto z/\sqrt{A(t)}$, and use the bounded construction with disk area $a(t)/A(t)$ and error $e(t)/A(t)$. Stretch the resulting $x$-coordinate by $A(t)$, leaving $T$ fixed. The composition preserves area and satisfies \eqref{eq:strip}. This also allows a smooth majorant $a(t)$ of a positive continuous disk area.
+
+\begin{lemma}\label{lem:profile}
+Every profile $h$ above is coordinatewise nonincreasing. If $h$ is finite and continuous on the closed orthant, then for $0<b<r$ the compact closure of the capacity-scaled domain $bX_h$ is contained in $rX_h$. More precisely, for every $q\in S_h$,
+\[
+ r h(bq/r)-b h(q)>0.
+\]
+The open domains and their capacity-scaled copies are star-shaped and hence contractible.
+\end{lemma}
+\begin{proof}
+Along a ray parallel to any coordinate axis, the function is nonnegative, convex and eventually zero, so it is nonincreasing. If $q\in S_h$ and $0\leq c<1$, take $q_\ell\to q$ with $h(q_\ell)>0$. Eventually $cq\leq q_\ell$ coordinatewise: on positive coordinates the margin is strict, and on zero coordinates this is automatic. Thus $h(cq)>0$. If $h(q)>0$, the desired inequality follows from monotonicity and $r>b$; otherwise it follows from the strict positivity just proved. For a finite continuous profile the inequality is continuous and therefore has a positive minimum on the compact $S_h$. A point of the source closure satisfies $p=bq$, $w\leq b h(q)$, so it belongs to the larger domain. Finally each open domain is star-shaped since shrinking coordinates decreases their moments and cannot decrease the height profile.
+\end{proof}
+
+\begin{proposition}\label{prop:family}
+Consider the fixed model \eqref{eq:model} of Lemma \ref{lem:model}. Let $f_{i,t}$ and $g_{i,t}$ be finite lists of jointly continuous families of finite profiles as in Theorem \ref{thm:concave}, indexed by $0<t<1$. Suppose, with $k_*=\max_j k_j$, that the transverse supports of $f_{i,t}$ and $g_{i,t}$ lie in $\{\sum p_j<1/(4k_*)\}$ and $\{\sum p_j<1/(2k_*)\}$ respectively, and
+\[
+ \sum_i\int g_{i,t}(p)\,\dd p<\int_\Delta H(p)\,\dd p .
+\]
+Suppose also that on $S_{f_{i,t}}$ the differences $g_{i,t}-f_{i,t}$ have a positive lower bound locally uniform in $t$. Then there is a smooth family of disjoint symplectic embeddings of the compact closures of the $X_{f_{i,t}}$, defined on neighborhoods, into the fixed open model.
+\end{proposition}
+\begin{proof}
+Put
+\[
+ C_t(p)=\sum_i g_{i,t}(p).
+\]
+Choose smooth $0<\delta(t)<1/4$ so small that on
+$\Delta_t=\{p\geq0:\sum k_jp_j\leq1-\delta(t)\}$ the integral of $P_t=H-C_t$ is positive. On the whole simplex the integral is the target volume minus $\sum_i\int g_{i,t}$, since the enlarged transverse supports lie strictly inside it; convergence of the truncated integrals is immediate. Thus smooth choices are possible. The function $P_t$ is concave, since $H$ is affine and $C_t$ convex. On $\Delta_t\setminus(3/4)\Delta_t$, we have
+\[
+ \sum_jp_j\geq k_*^{-1}\sum_jk_jp_j
+ >\frac{3(1-\delta(t))}{4k_*}>\frac1{2k_*},
+\]
+so $C_t=0$ and $P_t\geq A\delta(t)>0$. All enlarged transverse supports avoid the outer face. We have the parameter-dependent comparison \eqref{eq:comparison}. Write
+\[
+ g(t)=\min_{v\in V_t}\{K_t(q_t^{-1}v)-K_t(v)+H(p(v))-C_t(p(v))\}>0 .
+\]
+It is a continuous positive function.
+
+We give the details of the subsequent parameter dependence in the surface-packing argument \cite[Lemma 3.3]{OAI}, so that its use here produces packings in a fixed target rather than unrelated packings. Fix a handle and the annuli $A_1\Subset A_1^+$ and $B_1$ used there, in a compact subset of $C^\circ$. Fix their functions $S$, $\beta$ and the packing subintervals as in that lemma; they are independent of $t$. Choose a smooth positive error $\epsilon(t)<\min(g(t),\min_{\Delta_t}H)/8$. Exhaust the punctured surface by complements $\Sigma_t$ of small coordinate disks about the puncture, with the disk radius chosen to be a smooth positive function of $t$, small enough to contain the fixed handle in the interior and satisfy
+\[
+ \sup_{p\in\Delta_t}\left|\int_{\Sigma_t}(1-\textstyle\sum k_jp_j)\sigma-H(p)\right|<\epsilon(t).
+\]
+The surfaces may be identified by smooth boundary-moving diffeomorphisms, identical near the fixed handle, with one fixed compact bordered surface. Every auxiliary construction below, pulled back by these identifications and the fiber scaling, is on fixed compact domains locally in $t$.
+
+In Step 2 of the surface-packing lemma the small positive area form is chosen by a base boundary collar cutoff and a small positive constant on the fixed annulus. Choose the collar thickness and the constant to be smooth functions of $t$, sufficiently small that its integrated area, uniformly on the fibers, is less than $\epsilon(t)$. The curvature modification has zero base integral and support away from the base boundary. The fixed linear relative primitive operator of \cite[Lemma 3.1]{OAI}, used on the identified bordered surface, depends smoothly on these data. For such data a locally uniform compact support for its output follows by the disk-and-chains proof of that lemma; if supports vary with $t$, use a locally finite parameter partition of unity and the linear operators on compact subintervals. The annular normalization of the primitive uses only its period and integration of a zero-period form along paths from a fixed point. Consequently it too depends smoothly on $t$, and gives the form and functions denoted $\Gamma_1$, $H^*$ and $\gamma$ in that proof, with $\|H^*-H\|_\infty<2\epsilon(t)$.
+
+For Step 3 choose smooth positive upper approximations $u_i(t,p)>g_{i,t}(p)$ with $0<\sum_i u_i-C_t<\epsilon(t)$. Joint local smooth approximation on the identified compact moment simplex and a locally finite parameter partition of unity provide such functions (first approximate to smaller error, then add a smooth positive error bound). To approximate at the coordinate axes one can convolve with kernels whose argument shifts are strictly positive in every moment coordinate. This gives functions smooth on a neighborhood of the closed orthant on each compact parameter set. No convexity of these approximations is needed.
+Put $J=K_t-H^*$ and $R^*=K_t\circ q_t^{-1}-J-\sum u_i$. The comparison margin gives $R^*>0$. Both exact deformation paths of \cite[(3.9)--(3.13)]{OAI} now depend smoothly on $t$: their functions are explicit compositions with the smoothly dependent comparison isotopy, sums, cutoffs in the fixed annulus, and linear interpolation. They remain symplectic by the nonnegative derivative and positive background area calculation of that lemma. Their boundary forms agree, and their horizontal variation primitives are supported away from the base boundary. The comparison isotopies commute with the face moment in a locally uniform collar, so the face-preservation hypotheses of the relative Moser lemma \cite[Lemma 3.2]{OAI} hold locally uniformly in $t$. Solving that Moser equation gives smoothly dependent diffeomorphisms on neighborhoods of the compact models. This uses ordinary smooth dependence of flows on parameters, after the smoothly varying domains are identified as above.
+
+The layer coordinates in Step 5 of \cite{OAI} are likewise smooth in $t$: their inverse uses the strictly positive area derivative in the base interval, and the toric angle change is a Hamiltonian flow. In the $i$th layer they give product symplectic coordinates containing
+\[
+ v\in\Int(V_t),\qquad 0<T<1,\quad 0<x<u_i(t,p(v)).
+\]
+At a point of the compact source closure its transverse moment lies in $S_{f_{i,t}}$, and its last radial area satisfies $0\leq w\leq f_{i,t}(p)$. Use the plane area map \eqref{eq:strip} with a smooth majorant $a(t)>f_{i,t}(0)$, and a smooth positive error smaller than the locally uniform margin of $g_{i,t}-f_{i,t}$, keeping the transverse complex coordinates. Then
+\[
+ x<w+e(t)<g_{i,t}(p)<u_i(t,p).
+\]
+This gives positive margins on neighborhoods of the compact source closures. The layers have pairwise disjoint base subintervals. Applying the inverse layer charts and the Moser identification yields the required smoothly dependent embeddings. The identifications used to solve the flow equations do not alter the result's target: all maps are returned to the actual $\Sigma_t\times V_t$ in the fixed open model \eqref{eq:model}.
+\end{proof}
+
+\section{Full-volume fillings}
+
+Let $a_0=1/(4k_*)$, with the model chosen once for $M$. The necessity of the total volume bound follows from preservation of symplectic volume.
+
+For finite continuous profiles in the strict case, choose constant numbers $r_i>1$ sufficiently close to one that the enlarged profiles $g_i(p)=r_i h_i(p/r_i)$ have supports in $\{\sum p_j<1/(2k_*)\}$ and their total volume remains strictly below that of $M$. With $f_i=h_i$ the positive margin is Lemma \ref{lem:profile}. Apply Proposition \ref{prop:family} to these constant families and then embed the model into $M$ by Lemma \ref{lem:model}. This gives the assertion about neighborhoods of compact closures.
+
+In every case, including extended-valued profiles and equality, construct a nested exhaustion as follows. Choose $\epsilon_i>0$ sufficiently small that $h_i(\epsilon_i\mathbf{1})>0$, which is possible by lower semicontinuity at the origin; here $\mathbf{1}$ is the vector of ones. For $0<t<1$ put
+\[
+ f_{i,t}(p)=t h_i\big(p/t+\epsilon_i(1-t)\mathbf{1}\big),
+ \qquad g_{i,t}=f_{i,(1+t)/2} .
+\]
+Every argument of $h_i$ lies in the open orthant, where convex finite functions are continuous. Thus these are jointly continuous finite convex profiles, with compact positive supports contained in $t S_{h_i}$ and $((1+t)/2)S_{h_i}$ respectively by monotonicity. Their heights at zero are positive. Changing variables gives
+\[
+ \int f_{i,t}\leq t^n\int h_i .
+\]
+The total volume of the enlarged demands is therefore strictly below that of $M$ for every $t<1$.
+
+For $0<t<s<1$ and $p\in S_{f_{i,t}}$, the argument of $h_i$ defining $f_{i,s}(p)$ is strictly smaller in every coordinate than the argument defining $f_{i,t}(p)$. Choose $p_\ell\to p$ with $f_{i,t}(p_\ell)>0$. The first argument is coordinatewise below the arguments at $p_\ell$ for all sufficiently large $\ell$. Hence $f_{i,s}(p)>0$; if $f_{i,t}(p)>0$, monotonicity also gives $f_{i,s}(p)\geq(s/t)f_{i,t}(p)>f_{i,t}(p)$. This proves strict enlargement on the compact source support. The positive margin of $g_{i,t}-f_{i,t}$ is locally uniform: at a fixed $t_0$, choose $u$ strictly between $t_0$ and $(1+t_0)/2$. For $t$ near $t_0$ all source supports lie in the compact $S_{f_{i,u}}$. On this compact set the profile at $(1+t_0)/2$ strictly dominates that at $u$, and continuity preserves a positive margin for nearby parameters.
+
+These comparisons also show that the compact closure of $X_{f_{i,t}}$ is contained in $X_{f_{i,s}}$ when $t<s$. As $t\uparrow1$, the arguments in the definition of $f_{i,t}$ decrease to $p$ coordinatewise; lower semicontinuity and monotonicity give $f_{i,t}(p)\uparrow h_i(p)$, including when $h_i(p)=+\infty$. It follows that the union of the nested open domains is $X_{h_i}$.
+
+Proposition \ref{prop:family} gives a smooth family $F_t$ of packings into $M$ on neighborhoods of the compact source closures. Choose an increasing sequence $t_j\uparrow1$. On the fixed union of compact closures of $X_{f_{i,t_j}}$, the restriction of $F_t$, for $t_j\leq t\leq t_{j+1}$, is a smooth symplectic isotopy of embeddings, defined on a common neighborhood: this follows by compactness and the neighborhood property of the maps. A symplectic isotopy of embeddings of these disjoint star-shaped domains extends on the compact closures to a Hamiltonian isotopy of the target. Indeed, the contraction of its velocity with the symplectic form pulls back to a closed one-form, which is exact on each star-shaped neighborhood. Such common neighborhoods can be taken as the Minkowski sums of the compact star-shaped source closures with sufficiently small open Euclidean balls. Extend the corresponding smooth family of Hamiltonian functions using cutoffs on disjoint moving neighborhoods. The resulting ambient Hamiltonian flow realizes the isotopy.
+
+In particular there is a Hamiltonian diffeomorphism $\phi_j$ of $M$ such that $\phi_j\circ F_{t_{j+1}}=F_{t_j}$ on the smaller union. Set $G_1=F_{t_1}$ and, inductively, $G_{j+1}=\phi_1\circ\cdots\circ\phi_j\circ F_{t_{j+1}}$. The maps agree on each preceding union. Their union is a smooth symplectic embedding on $\coprod_i X_{h_i}$: each point has a neighborhood belonging to one of the earlier domains, and injectivity follows by placing any two points in a common stage. This proves Theorem \ref{thm:concave}, including exact full-volume packings. For balls use $h_i(p)=(a_i-\sum_jp_j)_+$, whose transverse support has maximum sum $a_i$ and whose volume is $a_i^n/n!$. This proves Theorem \ref{thm:main} for $n\geq2$; the ambient dimension-two case was established in the introduction.
+
+\section{Ellipsoid packings with small Gromov width}
+
+We use the finite sequence of four-dimensional ellipsoid embeddings in the proof of Buse--Hind's volume-filling theorem \cite[Theorem 3.1]{BH}. Each of its four-dimensional embeddings, initially expressed in the shrinkage notation, is an actual open embedding: this follows from McDuff's ellipsoid criterion \cite[Theorem 1.1]{McDuff}, as stated also in \cite[Theorem 2.3 and the subsequent paragraph]{BH}. We spell out the exact lifting for these open embeddings.
+
+Let $f:E(a,b)\to E(c,d)$ be a symplectic embedding of open four-dimensional ellipsoids. Since its source is contractible, $f^*\lambda_0-\lambda_0=\dd F$ for a smooth function $F$, where $\lambda_0$ is the standard Liouville form. On the larger source $E(a,b,A_1,\ldots,A_k)$, write its coordinates as $(z,w)$ with $z\in\C^2$, $w\in\C^k$, put $p_j=\pi|w_j|^2$, and set
+\[
+ \ell=1-\sum_j p_j/A_j>0,\qquad v=z/\sqrt\ell .
+\]
+Then the map
+\[
+ z'=\sqrt\ell\,f(v),\qquad w'_j=w_j\exp(2\pi i F(v)/A_j)
+\]
+lands in $E(c,d,A_1,\ldots,A_k)$. It is smooth at all axes and injective, since the moments of $w$ are unchanged and $v$ can be recovered from $f(v)$. In these coordinates the source Liouville form is $\ell\lambda_0(v)+\sum_jp_j\dd\theta_j$. The pullback of the target form differs from it by
+\[
+ \left(\ell+\sum_j p_j/A_j\right)\dd F=\dd F .
+\]
+It is therefore symplectic. This proves the lifting used in \cite[Proposition 3.4]{BH} with open domains. Applying it to the finite sequence of equal-volume four-dimensional steps in that proof upgrades its conclusion to an actual open ellipsoid embedding. The threshold for the aspect ratio in that theorem is invariant under common capacity scaling of the target.
+
+For $n\geq2$, fix one ellipsoid $E_*$ of volume $\vol(M,\omega)$ whose first $n-1$ axes are less than $a_0$ from Theorem \ref{thm:concave}; choose the last axis to meet the volume requirement. Let $S>1$ exceed the threshold of \cite[Theorem 3.1]{BH} for its shape. Take $w_0=a_0/S$. For each ellipsoid in a proposed finite packing with volume $V_i$, there are two cases. If the aspect ratio (largest axis divided by smallest axis) is at most $S$, every axis is below $a_0$. It already belongs to the class of Theorem \ref{thm:concave}. If its aspect ratio exceeds $S$, the exact open version of the Buse--Hind embedding just established embeds it into the $(V_i/\vol(M,\omega))^{1/n}$ capacity-scaled copy of $E_*$. That copy has the same volume and its first $n-1$ axes are below $a_0$, since $V_i\leq\vol(M,\omega)$. Apply Theorem \ref{thm:concave} to the resulting list of ellipsoids and compose. This proves the open embedding under the volume inequality, including equality. If the inequality is strict, enlarge all source capacities by a common factor slightly bigger than one, retaining the width and total-volume conditions, and restrict the resulting open embeddings to neighborhoods of the original closed ellipsoids. This proves Theorem \ref{thm:width}; for $n=1$ it is the disk case of Theorem \ref{thm:main}.
+
+\paragraph{Acknowledgment.} ChatGPT (OpenAI) assisted the research and manuscript preparation.
+
+\begin{thebibliography}{13}
+\bibitem{Biran} P. Biran, Lagrangian barriers and symplectic embeddings, \emph{Geom. Funct. Anal.} \textbf{11} (2001), 407--464.
+\bibitem{BH} O. Buse and R. Hind, Ellipsoid embeddings and symplectic packing stability, \emph{Compos. Math.} \textbf{149} (2013), 889--902. arXiv:1112.1149.
+\bibitem{BHO} O. Buse, R. Hind and E. Opshtein, Packing stability for symplectic $4$-manifolds, \emph{Trans. Amer. Math. Soc.} \textbf{368} (2016), 8209--8222. arXiv:1404.4183.
+\bibitem{CGH} D. Cristofaro-Gardiner and R. Hind, Boundaries of open symplectic manifolds and the failure of packing stability, arXiv:2307.01140v2, 2023.
+\bibitem{Donaldson} S. K. Donaldson, Symplectic submanifolds and almost-complex geometry, \emph{J. Differential Geom.} \textbf{44} (1996), 666--705.
+\bibitem{GS} R. E. Greene and K. Shiohama, Diffeomorphisms and volume-preserving embeddings of noncompact manifolds, \emph{Trans. Amer. Math. Soc.} \textbf{255} (1979), 403--414.
+\bibitem{Goel} D. Goel, Ellipsoid Filling Breaks the Irrationality Barrier in Symplectic Ball Packing Across All Dimensions, manuscript, December 14, 2026. \href{https://doi.org/10.5281/zenodo.25226803}{DOI~10.5281/zenodo.25226803}.
+\bibitem{McDuff} D. McDuff, The Hofer conjecture on embedding symplectic ellipsoids, arXiv:1008.1885v4, 2011.
+\bibitem{Opshtein} E. Opshtein, Polarizations and symplectic isotopies, \emph{J. Symplectic Geom.} \textbf{11} (2013), 109--133. arXiv:0911.3601.
+\bibitem{OAI} OpenAI, Symplectic Ball Packings in Higher Dimensions, manuscript, September 23, 2026. \href{https://github.com/openai/math}{openai/math}, result 343.
+\bibitem{SY} K. Siegel and Y. Yao, On symplectic packing problems in higher dimensions, arXiv: \href{https://arxiv.org/abs/2312.13224}{2312.13224}, 2023.
+\bibitem{Trejos} J. Trejos, Symplectic embeddings of toric domains with boundary a lens space, arXiv: \href{https://arxiv.org/abs/2312.15374v3}{2312.15374v3}, 2024.
+\bibitem{Song} L. Song, Explicit Hamiltonian ball packings: general capacities, higher dimensions and the Siegel--Yao criterion, manuscript, version 1.2.0, 2026.\\ \href{https://doi.org/10.5281/zenodo.24209739}{DOI~10.5281/zenodo.24209739}.
+\end{thebibliography}
+\end{document}

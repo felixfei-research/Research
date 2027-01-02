@@ -1,0 +1,281 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\g}{\gamma}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\title{Flat Klein bottles with nonzero normal Euler number}
+\author{Felix Fei}
+\date{January 2, 2027}
+\begin{document}\maketitle
+\begin{abstract}
+Every smooth flat metric on the Klein bottle admits a smooth isometric embedding in Euclidean four-space of either normal Euler number $4$ or $-4$. The construction places four local index-one flat product patches in the desired regular homotopy class and performs the metric correction relative to their flat points. A spatially truncated decreasing reserve permits the smooth oscillatory correction to remain on compact sets avoiding the degeneracies at every finite step, while converging in all derivative orders.
+\end{abstract}
+\section{Introduction}
+A smooth embedding of a Klein bottle in $\R^4$ can have normal Euler number $0,4,$ or $-4$ \cite{massey}. The number is evaluated using the orientation local system; the orientation of the ambient four-space pairs a tangent orientation with a normal orientation. For an immersed surface the Gauss equation in orthonormal tangent coordinates reads
+\[
+ K=|H|^2-\left|\tfrac12(B_{11}-B_{22})\right|^2-|B_{12}|^2,
+ \qquad H=(B_{11}+B_{22})/2.
+\]
+Consequently a nonzero normal Euler number in nonnegative curvature requires zeros of the entire second fundamental form. This conflicts with the nonvanishing hypothesis of the exact correction theorem used to obtain smooth four-dimensional isometric immersions in \cite{openai}. Goel \cite[Question~7.3]{goel} explicitly asks whether a flat Klein bottle can be embedded isometrically in $\R^4$ with normal Euler number $\pm4$. Goel's Theorem~A gives embeddings of flat Klein bottles, but does not imply these two Euler numbers. His method places normal indices in disks of negative curvature and uses the nonvanishing second-form correction. We use exact flat product patches instead and modify the analytic correction to preserve the flat points.
+\begin{theorem}\label{thm:main}
+Let $(M,g)$ be a smooth flat Klein bottle. For each $e\in\{-4,4\}$ there is a smooth isometric embedding $F:(M,g)\to\R^4$ with normal Euler number $e$.
+\end{theorem}
+We use the differential finite-mode construction and the smoothing argument of \cite[Sections 4--5]{openai}. Our modification concerns the reserve and the domains of the increments, not the periodic large-oscillation construction. We give the support and all-order estimates because approximation merely on the punctured surface would not imply smoothness at the punctures.
+
+\section{A relative small metric correction}\label{sec:relative}
+We first record a precise version of the modification. All norms are measured in fixed smooth coordinate charts; for a compactly supported Euclidean-vector-valued function write $|u|_{m,t}=\sum_{j=0}^m t^j\|u\|_{C^j}$. The same convention applies to tensors in local frames, with a finite chart partition. Constants may depend on finitely many chart and reference data bounds. Choice of these data on shrinking domains is specified below.
+
+\begin{lemma}[Truncated reserves]\label{lem:relative}
+Let $M$ be a compact smooth surface, $U\subset M$ an open set with closure in a fixed coordinate-covered neighborhood $V$, and $F_0$ a smooth immersion. Let $w\ge0$ be smooth, positive precisely on $U$, and let $h$ be a smooth positive definite tensor on $U$. For a parameter $t_0>0$ and a fixed integer $k_0\ge10$, assume
+\[
+ 0\le w\le a t_0^{2k_0},\qquad g-\gamma(F_0)=w(h+e_0)\text{ on }U,
+ \qquad g=\gamma(F_0)\text{ outside }U,
+\]
+where $a>0$ is the fixed constant chosen below, $e_0$ is smooth with compact support in $\{w\ge c_0t_0^{2k_0}\}$ for some $c_0>0$. Set $\ell=1+|\log w|$ on $U$. Assume for every fixed $m$ the bounds
+\begin{align}
+ |D^m w|&\le C_m w\ell^{C_m},&
+ |D^m h|&\le C_m\ell^{C_m},&
+ h&\ge C^{-1}\ell^{-C}I,\label{eq:weight}\\
+ |B_{F_0}|&\ge C^{-1}\ell^{-C},&&&\label{eq:B}
+\end{align}
+where the induced metric is uniformly positive on $V$, and the finite input bounds on $F_0|_V$ and $e_0$ needed at the first smoothing step are uniform. Assume also that a sufficiently small initial $C^0$ normalized error is given, for example $\|e_0\|_{C^r}\le t_0$ for the finite integer $r$ in the proof. All bounds in \eqref{eq:weight}--\eqref{eq:B} are uniform as $t_0$ decreases; for each fixed higher derivative order the bounds on $h$ and $w$ are assumed uniform, while higher derivatives of $F_0$ and $e_0$ need only be finite. Then, for sufficiently small $t_0$, there is a smooth immersion $F$ with $\gamma(F)=g$ which coincides with $F_0$ outside $U$ and tends to $F_0$ in $C^1$ as $t_0\to0$. The estimates can use only the data on $V$, rather than higher derivatives of $F_0$ elsewhere.
+\end{lemma}
+
+\begin{proof}
+We give the construction, including the estimates at the boundary of the active region.
+
+\paragraph{Reserve and active sets.}
+Choose a smooth concave nondecreasing function $\eta:[0,\infty)\to[0,\infty)$ with $\eta(s)=s$ for $s\le a$, $\eta$ constant $c>0$ for $s\ge b$, where $0<a<b$. We require $\sqrt{s-\eta(s)}$ to be smooth for $s\ge0$. For example, take $s-\eta(s)=\exp(-1/(s-a))$ just above $a$, zero below $a$, and continue its derivative smoothly and monotonically to $1$ on a compact interval; near $a$ that derivative is increasing, so the continuation can be chosen nondecreasing with values in $[0,1]$. The difference is positive elsewhere above $a$, hence has a smooth square root. Set
+\[
+ \beta=6/5,\quad \lambda=11/10,\quad t_{n+1}=t_n^\beta,
+ \quad \delta_n=t_n^{k_n},\quad
+ \rho_n=\delta_n^2\eta(w/\delta_n^2),
+\]
+where $k_n$ remains constant or increases by one at a time, according to the schedule given below. For small $t_0$, $
+\delta_{n+1}^2\ll\delta_n^2$. Concavity implies $\rho_{n+1}\le\rho_n$. On $\{w\le a\delta_{n+1}^2\}$ both equal $w$. Our maintained metric defect is
+\[
+ g-\gamma(G_n)=\rho_n(h+E_n),\qquad
+ \supp E_n\subset \{w\ge a\delta_n^2\}\quad(n\ge1),
+\]
+with $E_0=e_0$ permitted on the stated initial compact set. Thus each $E_n$ is smoothly zero outside its indicated set and can be treated as a smooth global tensor. The actual map is unchanged from $F_0$ on $\{w<a\delta_n^2\}$ for $n\ge1$. Initially $G_0=F_0$ and $\rho_0=w$.
+
+At step $n$, abbreviate $t=t_n$, $s=t^\lambda$, $\tau=t^\beta$, $\delta=\delta_n$, $\delta'=\delta_{n+1}$, $L=1+|\log t|$, and use $C L^C$ for harmless bounds that are polynomial in $L$. Their exponents and constants may depend on the fixed block integer $k=k_n$ and fixed differentiation and finite-mode orders. They do not depend on $n$ in that block. The phase supports will lie in a neighborhood of the compact active set $\{w\ge a\delta'^2\}$ where $w\ge a\delta'^2/2$. On this neighborhood $\ell\le C_k L$. The derivatives of $\log w$ and the ratios of derivatives of $w$ to $w$ are polynomially bounded in $L$. In particular the neighborhood and a fixed-size multiple of the smoothing scale $s$ around it avoid $M\setminus U$: the bounds on $D\log w$ show that a coordinate ball of radius $L^{-C}$ about an active point keeps $w$ comparable to its value. The same statement applies with $\delta$ in place of $\delta'$.
+
+\paragraph{Two amplitude regions.}
+Define the nonnegative smooth function
+\[
+ b_n=\frac{\sqrt{\rho_n-\rho_{n+1}}}{\delta}.
+\]
+In an activation neighborhood $w\le (b+3)\delta'^2$, one has $\rho_n=w$ and
+\[
+ b_n=(\delta'/\delta)\sqrt{w/\delta'^2-\eta(w/\delta'^2)}.
+\]
+Therefore on this neighborhood, including its zero boundary,
+\begin{equation}\label{eq:b-low}
+ |D^m b_n|\le C L^C\delta'/\delta.
+\end{equation}
+On the region $w\ge(b+1)\delta'^2$, the difference of the two reserves is bounded below by a fixed positive fraction of $\rho_n$. To see this, use $\rho_n=w$ if $w\le a\delta^2$, and otherwise $\rho_n\ge a\delta^2$, while $\rho_{n+1}=c\delta'^2$. In the first range $c\le b$ gives the strict fraction at the lower endpoint. It follows from differentiating the reserve formulas that on this region
+\begin{equation}\label{eq:b-high}
+ |D^m b_n|\le C L^C b_n,\qquad
+ \left|D^m\frac{\rho_n}{\rho_n-\rho_{n+1}}\right|\le C L^C.
+\end{equation}
+On the entire active set $b_n\le C$, with derivatives polynomially bounded in $L$; also $\rho_{n+1}\ge c_1\delta'^2$ there, and the derivatives of its reciprocal satisfy $|D^m(1/\rho_{n+1})|\le C L^C/\delta'^2$.
+
+\paragraph{Norms, fixed phases and smoothing.}
+Extend $G_n|_V$ from a slightly smaller neighborhood containing $\overline U$ by multiplying the coordinate-valued map on $M$ by a fixed cutoff supported in $V$. Denote this extension by $G_n$ in all norms and smoothing formulas; its values coincide with the actual immersion wherever the increments are constructed. The function $E_n$ is extended by zero as above. Write
+\[
+ S_m(t)=\sum_{j=0}^m t^j(\|G_n\|_{C^{j+2}}+\|E_n\|_{C^j}).
+\]
+Let $r=r(k)=40(k+1)$ and $q=q(k)=40(k+1)$. Suppose $S_r(t)\le B$ for a fixed sufficiently large constant $B$, and the current map remains close enough in $C^2$ on $U$ to preserve the phase data described next. Use the moment-$r$ smoothing operators of \cite[Lemma~5.2]{openai} with scale $s$ to define $G_s,E_s$. For every fixed $m$, writing $S_m=S_m(t)$, their usual estimates give
+\begin{align}
+ |j^2G_s|_{m,s}+|E_s|_{m,s}&\le C_{m,r} B,\label{eq:smooth1}\\
+ |j^2(G_n-G_s)|_{m,\tau}+|E_n-E_s|_{m,\tau}
+ &\le C_{m,r}\bigl[B(s/t)^r+S_m(\tau/t)^r\bigr].\label{eq:smooth2}
+\end{align}
+Here $|j^2G|_{m,s}=\sum_{j=0}^m s^j\|G\|_{C^{j+2}}$. These bounds need no control of derivatives of the unsmoothed input above order $r+2,r$ except for the displayed linear $S_m$ term. The compact support of the smoothing kernel ensures $E_s=0$ near the new activation boundary: the old support has $w\ge a\delta^2$ (or $c_0\delta^2$ initially) and the smoothing neighborhood has $w$ comparable there.
+
+The small oscillations will use positive phase decompositions as in \cite[Lemmas~2.2--2.3]{openai}, with reference tensor $h$. We need only a finite cover of the active neighborhood. For clarity, the quantitative choices are as follows. Take coordinate cells of radius $L^{-C}$, with their fixed enlargements, whose centers cover this neighborhood and on which the geometry bounds above hold. The integer $C$ can be chosen from the polynomial bounds on $h$, $h^{-1}$, the second-form margin \eqref{eq:B}, and the fixed $C^3$ bound of $F_0$ on $V$. In an $h$-orthonormal covector frame at a center choose a rotated positive triple of rank-one forms. The directions transverse to these phases can all be chosen to have nonzero second form: after normalizing the nonzero quadratic form to norm one, compactness of the set of such forms gives a uniform angular margin for some rotated triple. Changing from the $h$-frame to the coordinate frame incurs polynomial losses in the local value $\ell(p)$ at the cell center, bounded globally by a power of $L$. In particular the angular goodness margin relative to the size of the second form is bounded below by $c\ell(p)^{-C}$, with a fixed exponent independent of the current step. Shrinking the cells preserves these local margins and the positive basis coefficients. A partition of unity by squares with derivative bounds polynomial in $L$ is obtained by normalizing the squares of cell cutoffs. A finite coloring of the enlarged coordinate grids gives a bounded number of colors with disjoint supports for a single color. Assign successive dominant weights (powers of a sufficiently large fixed power of $L$) to the phase directions by color and position in the triple. As in \cite[Lemma~2.3]{openai}, this ensures that every phase, doubled phase, and sum or difference of two distinct overlapping phases is good; all covector and reciprocal second-form bounds remain polynomial in $L$. The number of cells and all finite derivatives of the cutoffs, phases, and coefficient forms have polynomial bounds. This gives the decomposition
+\[
+ A=\sum_\nu b_\nu(A)^2 d\phi_\nu^2,\qquad
+ b_\nu(A)=\psi_\nu\sqrt{q_\nu(A)},
+\]
+for $A$ in a uniform polynomially small positive neighborhood of $h$ on these cells. The square-root arguments before multiplication by the cutoffs have reciprocal polynomial bounds. The phases use $F_0$, not the high derivatives of $G_n$. Although the common weights can be powers of the global $L$, each mixed direction is within half of the local goodness margin of its dominating phase: choose the weight ratio to achieve this at the worst cell. Scaling a phase changes neither its direction nor the relative positivity margin of its coefficient, since the coefficient form is rescaled by the inverse square of that scalar. Thus the phase goodness is preserved provided the $C^2$ difference at each cell is below $c\ell(p)^{-C}$ for a fixed exponent. In a cell $\ell$ is comparable to its value at the center. Preservation is proved below. The number of phase terms and their finite-mode operations is absorbed in the polynomial bounds. The cover may be chosen anew at each step.
+
+The desired smoothed increment is
+\[
+ (\rho_n-\rho_{n+1})A_n,\qquad
+ A_n=h+\frac{\rho_n}{\rho_n-\rho_{n+1}}E_s.
+\]
+The formula for $A_n$ is interpreted as $h$ near the activation boundary, where $E_s=0$. On the support of $E_s$ the ratio and its finite derivatives have polynomial bounds by \eqref{eq:b-high}. If $E_n$ is sufficiently small compared to the polynomial phase margins (in the sense specified below), $A_n$ belongs to the positive neighborhood just described. Its weighted smoothed bounds are polynomial in $L$ by \eqref{eq:smooth1}, \eqref{eq:weight} and \eqref{eq:b-high}.
+
+\paragraph{The small increment with activation.}
+We spell out how \cite[Proposition~4.1]{openai} is applied with the scalar $b_n$. Put $\vartheta=\tau/s$. For a trial tensor $A$ near $A_n$, take free normal amplitudes in the good phases
+\[
+ v_{0,\nu}=\sqrt2\,\delta\tau b_n b_\nu(A)n_\nu,
+\]
+where $n_\nu$ is the local unit normal perpendicular to the transverse second form. Use the differential finite mode inverses of \cite[(4.5)--(4.16)]{openai}, with unperturbed metric operator and accuracy $q$. Their construction is a finite iteration of differential operators with coefficients obtained by metric inversion, division by the transverse second-form length squared, and differentiation. Hence, for each fixed accuracy and output order, their constants are polynomial in the preceding finite-input bounds and inverse margins; this is also \cite[Remark~4.2]{openai}. Derivatives of $b_n$ occur only through the displayed amplitude. The initial real normal-wave displacement $U_1(A)$ satisfies $U_1=O_\tau(C L^C\delta\tau)$ and its leading gradient in phase $\nu$ is the real oscillation with complex amplitude $i\sqrt2\delta b_n b_\nu(A)n_\nu d\phi_\nu$. Its linearized metric is $O_\tau(C L^C\delta\vartheta^q)$ (we may drop a favorable factor $\tau$). All supports are contained in $\supp b_n$.
+
+Let $Q_0(A)$ be the zero-phase part of the quadratic metric term of $U_1(A)$. Its leading value is $\delta^2 b_n^2 A$. On $w\ge(b+1)\delta'^2$, divide by $\delta^2b_n^2$ and set
+\[
+ T(A)=\frac{Q_0(A)}{\delta^2b_n^2}-A.
+\]
+The estimates in \cite[(4.18)--(4.19)]{openai} hold here with an extra polynomial factor: every error in a leading gradient includes a factor $\vartheta$, and all derivatives of the scalar amplitude divided by the scalar amplitude are polynomially bounded by \eqref{eq:b-high}. The mode formulas are differential. Thus pointwise derivative estimates before taking a supremum can be divided by $b_n$ on this region; products of two amplitudes can be divided by $b_n^2$. This gives $T(A)=O_s(C L^C\vartheta)$ and the corresponding finite derivative-loss Lipschitz estimate. On $w\le(b+3)\delta'^2$, no division is used: \eqref{eq:b-low} bounds each amplitude and its slow derivatives by the same estimates with $\delta'$ in place of $\delta$. In this region
+\[
+ Q_0(A)-\delta^2 b_n^2 A=O_s(C L^C\delta'^2\vartheta).
+\]
+
+Choose a smooth function of $w/\delta'^2$ denoted $\xi$ that is zero for $w/\delta'^2\le b+1$, one for $w/\delta'^2\ge b+2$. Its derivatives on the transition region have polynomial bounds. Starting with $A_0=A_n$, make the finite substitutions $A_{j+1}=A_n-\xi T(A_j)$, extending the correction by zero where $\xi=0$. The arguments stay in the positive neighborhood because their deviations are $O_s(C L^C\vartheta)$. At every point where $\xi=1$ on a neighborhood the finite difference estimate is exactly the substitution estimate of \cite[(4.19)--(4.20)]{openai}; the resulting residual has size $O_s(C L^C\delta^2\vartheta^q)$. At the transition points and below, no small denominator is used and the residual has size $O_s(C L^C\delta'^2\vartheta)$ by the low-amplitude bound and the size of the substitutions. The estimates include all fixed derivatives: derivatives of $\xi$ occur only in the low-amplitude region, and at endpoints the cutoff is smooth and flat. We have, for the resulting $A$,
+\[
+ |Q_0(A)-(\rho_n-\rho_{n+1})A_n|_{m,\tau}
+ \le C L^C(\delta^2\vartheta^q+\delta'^2\vartheta).
+\]
+For the remaining nonzero quadratic modes use \cite[(4.21)]{openai}, with the same good phase collection. The resulting $U_2$ is $O_\tau(C L^C\delta^2)$, and its linear error is $O_\tau(C L^C\delta^2\vartheta^q)$. The mixed quadratic terms are bounded by $C L^C\delta^3/\tau$ as in \cite[Section~4.5]{openai}, provided $\delta/\tau$ is small. For $U=U_1+U_2$ the complete bounds are
+\begin{align}
+ |U|_{m,\tau}&\le C_{k,m}L^{C_{k,m}}\delta\tau,\label{eq:U}\\
+ |\gamma(G_s+U)-\gamma(G_s)-(\rho_n-\rho_{n+1})A_n|_{m,\tau}
+ &\le C_{k,m}L^{C_{k,m}}(\delta\vartheta^q+\delta^3/\tau+\delta'^2\vartheta).\label{eq:increment}
+\end{align}
+Each finite formula is differential in its amplitudes and uses only original or overlapping phase supports. It vanishes outside the activation set and extends smoothly by zero there. The auxiliary cutoffs used in the mean substitution do not change this property. The estimates used only finitely many weighted bounds of the smoothed input, obtained from \eqref{eq:smooth1} for any fixed required order; their constants did not depend on higher unsmoothed derivatives.
+
+\paragraph{Recurrence and positivity.}
+Set $G_{n+1}=G_n+U$, adding to the unsmoothed map. The induced metric is quadratic in the first derivatives, so
+\begin{multline*}
+ \rho_{n+1}E_{n+1}=\rho_n(E_n-E_s)
+ -[\gamma(G_s+U)-\gamma(G_s)-(\rho_n-\rho_{n+1})A_n]\\
+ -\mathcal C(G_n-G_s,U),
+\end{multline*}
+where $\mathcal C(V,W)_{ij}=\langle\partial_i V,\partial_j W\rangle+\langle\partial_j V,\partial_i W\rangle$. Outside the activation set both $U$ and the smoothing difference vanish in this identity (the normalized smoothing correction uses only $E_n$); hence $E_{n+1}$ extends smoothly by zero. Dividing by $\rho_{n+1}$ in the active region costs $C L^C/\delta'^2$ in weighted norms. The terms from \eqref{eq:smooth2} are bounded by the same expressions as in \cite[(5.17)]{openai}, times polynomial factors: $\delta^2 B(s/t)^r$, $\delta^2 S_m(\tau/t)^r$, $\delta B(s/t)^r$, $\delta S_m(\tau/t)^r$. Since $k'\in\{k,k+1\}$, $r=q=40(k+1)$, all their powers after division by $\delta'^2$ are positive. For \eqref{eq:increment} the respective powers are at least
+\[
+ k+q/10-2\beta(k+1)>0,\quad
+ 3k-\beta-2\beta(k+1)>0,\quad 1/10.
+\]
+Polynomial factors in $L$ can be absorbed in any fixed smaller positive power of $t$ once $t$ is sufficiently small for the given block and observation order. In particular we may take a fixed $\gamma_0=1/20$ in
+\begin{equation}\label{eq:Erec}
+ |E_{n+1}|_{m,\tau}\le C_{k,m}t^{\gamma_0}(1+S_m).
+\end{equation}
+The inherited derivatives of $G_n$ of positive weighted order gain at least $\tau/t=t^{1/5}$, and \eqref{eq:U} bounds $|j^2U|_{m,\tau}$ by $C L^C t^{k-\beta}$. Consequently
+\begin{equation}\label{eq:rec}
+ S_m(\tau;G_{n+1},E_{n+1})\le C_0+C_{k,m}t^{\gamma_0}(1+S_m),
+\end{equation}
+where $C_0$ bounds the unweighted $C^2$ norm of the extended current map. These inequalities require only the bound $S_r\le B$ in the current block.
+
+For completeness we verify the geometric margins used in this induction. From \eqref{eq:U} we may bound each $C^2$ increment by $t^{k-\beta-1/10}$, increasing fixed thresholds to absorb its polynomial factor and constant. If $U$ is nonzero at a point, then $w\ge a\delta'^2$. For $k\ge10$ and $k'\le k+1$,
+\[
+ t^{k-\beta-1/10}\le (\delta'^2)^{3/10}\le C w^{3/10}.
+\]
+Along the steps after activation these bounds are summable with first term bounded by $Cw^{3/10}$: use the same estimate by $(\delta'^2)^{3/10}$ and the fact that the successive $\delta'^2$ decrease at least by the fixed power $\beta$. Since $w\le at_0^{2k_0}$, the total perturbation of the first two derivatives at a point is smaller than any fixed required inverse power of $\ell$ by taking $t_0$ small. This maintains \eqref{eq:B}, the metric margins, and the phase margins relative to the data of $F_0$ (the phase nondegeneracy is determined by the local value of $\ell$, not by a global $L$ that grows even at a fixed point). The same is true of $G_s-G_n$ on active cells by \eqref{eq:smooth2}; there $\ell\le C_kL$. In an active cell, the normalized error needs to be below a fixed inverse power of $L$ to keep positivity and the square-root arguments positive. The initial error is arbitrarily small in finite norms. At subsequent stages \eqref{eq:Erec} at $m=0$ and $S_r\le B$ give this margin after making the step threshold small. On the newly exposed cells $E_n$ was zero before smoothing, and the smoothing support and estimates above give exactly the same or better margin. Thus no infinite-order condition is imposed on the original error. This proves preservation of the domain conditions of the finite formulas. The target metric defect at every stage remains positive on $U$ because $h+E_n$ does.
+
+\paragraph{All derivative orders.}
+Choose $B>4(C_0+1)$ and initialize the finite controlled order $r(k_0)$ with $S_r\le B$ by the assumed initial finite bounds and small $t_0$. Fix for each block $k$ a sufficiently small threshold so that \eqref{eq:rec} preserves $S_r\le B$, all the strict domain tests above hold, and
+\[
+ \|U\|_{C^{\lfloor k/2\rfloor}}\le t,
+ \qquad \|U\|_{C^2}\le t^{k-\beta-1/10}.
+\]
+These are consequences of \eqref{eq:U}; their constants have only the fixed finite dependence in the block. At fixed $k$ the recurrence \eqref{eq:rec} for any fixed observation order $m$ has coefficient tending to zero. It first bounds $S_m$ and then gives $\limsup S_m\le C_0$ if the block is held indefinitely. Wait until the next controlled order $r(k+1)$ satisfies $S_{r(k+1)}\le B$ and the scale is below the next block's threshold; wait also until its recurrence with the current block constants is strong enough to maintain the higher bound on the transition step. Then take $k'=k+1$. This is precisely the finite-wait argument of \cite[Section~5.3]{openai}; the coefficients here still tend to zero, including the polynomial losses. Every block ends in finite time and $k\to\infty$.
+
+Every finite increment is supported a positive distance from $M\setminus U$. For every fixed $m$, $\lfloor k/2\rfloor\ge m$ eventually, and the increments are thereafter absolutely summable in $C^m$ on the compact surface. The finite initial increments are smooth as well. Thus $G_n$ converges in all orders to a smooth map, unchanged from $F_0$ on $M\setminus U$. The defect tends uniformly to zero: $\rho_n\le C\delta_n^2$, and on the active region $|h|$ is at most polynomial in $1+|\log \delta_n|$; on the remaining region $\rho_n=w$ and $w|h|\to0$ uniformly as the cutoff level tends to zero. This proves $\gamma(F)=g$ and the immersion assertion. The $C^1$ closeness follows from the summable increment bounds and small initial $t_0$. More generally the same estimates give $C^j$ closeness for any prescribed finite $j$ if the initial integer satisfies $k_0\ge 2j$ (and the corresponding finite initial bounds are used). All smoothing and phase estimates were on a fixed neighborhood of the active support, so higher derivatives on its complement did not enter the thresholds.
+\end{proof}
+
+\paragraph{Small changes on an ordinary compact piece.} We will also use an immediate consequence that allows arbitrary small signed changes of a metric on a closed auxiliary immersed surface whose second form is nowhere zero. Given a fixed such immersion $J$ and a fixed smooth tensor family $h_1$ with bounded finite norms, let the target be $\gamma(J)+d h_1$. Apply Lemma~\ref{lem:relative} with $U$ the whole auxiliary surface, $J_0=\sqrt{1-s_0}J$, $w=s_0=a t_0^{2k_0}/2$, $h=\gamma(J)$ and initial error $d h_1/s_0$. The metric defect is exactly $s_0 h+d h_1$. For sufficiently small $d$ the required finite error norm is satisfied, and the nonvanishing and other bounds are uniform as $t_0$ decreases. Taking $k_0\ge2j$ first gives an exact correction arbitrarily small in any prescribed $C^j$ norm. This is also the ordinary small-defect argument in \cite[Section 5.3]{openai}. It does not impose any smallness condition on derivatives in excess of the finite input bound for the prescribed convergence order.
+
+\section{Flat indexed patches and local reserves}\label{sec:local}
+Here and below a normal index uses paired tangent and normal orientations. In a Euclidean disk choose two unit-speed plane curves $\alpha,\beta$ with signed curvatures $s,t$, respectively, and tangent angles $s^2/2,t^2/2$. The product
+\[
+ I(s,t)=(\alpha(s),\beta(t))\in\R^2\times\R^2
+\]
+is an isometric embedding on a sufficiently small disk. In its natural orthonormal normal frame $(N_1,N_2)$ and tangent frame $(T_1,T_2)$,
+\[
+ B_{11}=sN_1,\quad B_{22}=tN_2,\quad B_{12}=0.
+\]
+Thus $B$ vanishes only at the center and the mean curvature vector has index $1$ there. Reflecting one plane changes the paired index to $-1$. We use the normal $H/|H|$ away from the center.
+
+There is a convenient boundary choice for the phase conditions of \cite[Section 3.3]{goel}. Let
+\[
+ \Phi(s,t)=s^2+2\mu st+t^2,\qquad 0<|\mu|<1,
+\]
+and let $Y$ span the tangent line $\ker d\Phi$. On every nonzero ellipse $\{\Phi=r\}$, $B(Y,Y)$ is nonzero: if $s=0$ then $Y_t=\partial_s\Phi=2\mu t\ne0$, and if $t=0$ then $Y_s=-\partial_t\Phi=-2\mu s\ne0$ for $Y=J\nabla\Phi$. At all other points nonvanishing follows from the two nonzero curvatures. Its inner product with $H$ is strictly positive. The direction is homotopic to $H$ on the ellipse, since $B(Y,Y)$ has components $(sY_s^2,tY_t^2)$ in the natural normal frame. The Hessian of $\Phi$ is positive definite. These strict facts persist on fixed compact elliptical annuli under small changes of the map, metric, and vector fields. In particular, Goel's crossing test $Q(v,w)>0$ for neighboring directions follows by continuity from $Q(v,v)=|B(v,v)|^2>0$. Phases obtained by small distinct linear perturbations of $\Phi$ therefore permit the same finite annular preparation used by Goel. Three distinct covector lines in two dimensions have linearly independent squares.
+
+We next give a compactly supported short perturbation of the product patch. We use standard positive smooth bumps on intervals, flat at endpoints, chosen from products of functions $x\mapsto \exp(-1/x^2)$ for $x>0$, zero otherwise. Each such bump $p$ satisfies $|D^j p|\le C_j p(1+|\log p|)^{C_j}$ where positive, and $|p'|^2\le Cp$. The latter inequality also follows from nonnegativity and bounded second derivative.
+
+\begin{lemma}[Local shortening]\label{lem:short}
+On a sufficiently small disk in the product patch $I$ there is a smooth compactly supported vector displacement $W$, flat at the center, and a nonnegative smooth scalar $w_0$, positive precisely on an open subset of that disk except at the center, such that for sufficiently small $\eps>0$
+\[
+ g-\gamma(I+\eps W)=\eps w_0 h_\eps,
+\]
+where $h_\eps$ is positive definite on $\{w_0>0\}$, satisfies the bounds \eqref{eq:weight} with constants uniform in $\eps$ (with $w_0$ or $\eps w_0$), and $|B_{I+\eps W}|\ge C^{-1}(1+|\log w_0|)^{-C}$ there. The open support contains a punctured disk about the center. The support and a compact band in its interior can be chosen inside the original product patch and disjoint from any prescribed finite outer annular phase disks.
+\end{lemma}
+\begin{proof}
+First we exhibit compact shortening near an axis away from the center. In a rectangle crossing $s=0$ whose $t$-interval avoids $0$, write the displacement in the product frame as
+\[
+ W_1=V T_1+n_1N_1+n_2N_2,
+\]
+where
+\[
+ V=-s\varphi(s)^2\psi(t)^2,\quad
+ n_1=C_1s\zeta(s)^2\psi(t)^2,\quad
+ n_2=C_2\zeta(s)^2(\psi(t)^2+\psi'(t)^2)/t.
+\]
+Here $\varphi$ equals one near $s=0$, with support compactly inside the positive interval of $\zeta$; $\zeta$ and $\psi$ are positive bumps on their respective intervals. If $P_1$ is minus the first variation of the metric at $I$, its components are
+\begin{align*}
+ (P_1)_{11}&=2\psi^2(\varphi^2+2s\varphi\varphi'+C_1s^2\zeta^2),\\
+ (P_1)_{22}&=2C_2\zeta^2(\psi^2+\psi'^2),\\
+ (P_1)_{12}&=2s\varphi^2\psi\psi'.
+\end{align*}
+Choose $C_1$ sufficiently large so the first bracket is bounded below by a positive constant times $\zeta^2$: this holds by $\varphi=1$ near zero, and elsewhere the possible negative term has support compactly inside $\{\zeta>0\}$ and can be paid by $s^2\zeta^2$. Then choose $C_2$ large enough to pay the squared mixed term by a strict part of the product of the diagonal terms. This yields
+\[
+ P_1\ge c\,\operatorname{diag}(\zeta^2\psi^2,\zeta^2(\psi^2+\psi'^2)).
+\]
+The quadratic tensor $dW_1\cdot dW_1$ is bounded above by a constant times this diagonal tensor. Indeed $\partial_s W_1$ is bounded by $C\zeta\psi$ using $|\psi'|^2\le C\psi$, the support of $\varphi$ inside $\{\zeta>0\}$, and bounded derivatives of $\zeta$. The derivative $\partial_t W_1$ is bounded by $C\zeta(\psi^2+\psi'^2)^{1/2}$ using the bounded second derivative of $\psi$ and the positive lower bound for $|t|$. The product-frame derivative terms have the same bounds. All these formulas extend smoothly by zero. The analogous construction near $t=0$ exchanges the two directions. Away from both axes the normal displacement proportional to a nonnegative squared bump times $H$ has strictly shortening linearization, and its quadratic derivative term is bounded by the positive linear shortening on a sufficiently small rectangle: both coordinate curvatures are bounded below there, and the derivative of a squared bump has square bounded by a constant times the squared bump.
+
+Now take a core displacement $W_0=dI(V_0)$ with $V_0=-\exp(-1/r^2)(s,t)$ near the center $r=(s^2+t^2)^{1/2}$, multiplied by a radial cutoff equal to one there and supported inside the disk. In the region before the cutoff changes, minus its first metric variation is twice the positive tensor
+\[
+ \exp(-1/r^2)I_2+\frac{(\exp(-1/r^2))'}r(s,t)\otimes(s,t).
+\]
+The quadratic derivative tensor is bounded by a constant times this tensor since every derivative of the flat exponential is the exponential times a polynomial in $1/r$. Cover the compact transition annulus of the radial cutoff, together with a small closed band on both sides, by finitely many rectangles of the preceding types whose closures miss the center. Add sufficiently large fixed multiples of their shortening displacements to $W_0$ to obtain $W$. The sum $P$ of minus the linear variations pays the possibly indefinite linear term of $W_0$ on this transition with a strict positive reserve. The tensor $dW\cdot dW$ is bounded by $CP$: in the transition use the positive lower bound from the finite rectangle cover, elsewhere use the individual quadratic estimates and the elementary finite sum Cauchy inequality. The tensor $P$ is positive definite on the union of the punctured core and active rectangles and is zero outside the support. Set $w_0$ equal to the sum of the weights $\zeta^2\psi^2$ (or squared bumps away from axes) and the core exponential with a smooth cutoff supported inside the core and covered transition. We can choose the cutoff leaving the core exponential unchanged near the center, and take it of the above bump type at its zero boundary. On the compact covered transition the other weights have a positive lower bound. These choices give $P\ge c w_0 I_2$, $|D^m P|+|D^m(dW\cdot dW)|\le C_m w_0(1+|\log w_0|)^{C_m}$. For the individual rectangle formulas these bounds follow directly from the bump derivative estimates, including the term $\psi'^2$; for the core they follow from the exponential. For a finite sum of weights the same estimates hold because $x(1+|\log x|)^C$ is bounded by a constant times $y(1+|\log y|)^C$ when $0<x\le y$ in a bounded interval, after including the constant for the compact nonsmall range. Terms supported on the covered transition have the ordinary finite smooth bounds. These estimates also control derivatives of $w_0$ itself. Since $\gamma(I+\eps W)=g-\eps P+\eps^2dW\cdot dW$, take $\eps$ small and put $h_\eps=(P-\eps dW\cdot dW)/w_0$. This has the claimed bounds and a uniform positive lower bound. Near the center all changes are flat, whereas $|B_I|=r$, and $w_0=\exp(-1/r^2)$ there. Away from the center $B_I$ is nonzero and the perturbation is uniformly $C^2$-small. This proves the second-form bound. These local supports can be shrunk and placed before any prescribed outer disks are chosen. Reflection of the patch preserves the shortening construction and reverses the index.
+\end{proof}
+
+\section{Preparing a small protected reserve}\label{sec:prep}
+We describe the initialization of Lemma~\ref{lem:relative}. It is important that the large oscillation parameters needed to fill the exterior metric do not force the small relative correction parameter to be chosen afterwards.
+
+Choose a smooth embedding of the Klein bottle in the desired normal Euler class (such embeddings exist by \cite{massey}). Scale it down to be strictly short for $g$. At four distinct points choose disjoint flat coordinate disks. In each insert the local product patch above with the sign of $e$; prescribe the normal direction by the index on a punctured disk. In the following preparation we only use the normal on the punctured surface. The elementary cutoff and compression construction of \cite[Section 3.3]{goel} inserts these patches without changing the smooth isotopy class of the embedding. We recall the relevant details, including the modification for the protected metric reserves.
+
+Work in paired tangent and normal coordinates in each disk. The initially scaled embedding can be made linear near its center by a local interpolation that preserves strict shortness and rank: its derivative is uniformly close to an injective linear contraction on a small disk. Choose the plane frame so that, after a further interpolation on a logarithmic radial interval if necessary, the linear map there is $(s x,0)$ with $0<s<1$. The interpolating matrices have positive symmetric tangential part and a strict upper singular-value bound; on a long logarithmic interval the derivative of the interpolation coefficient can be made arbitrarily small. These are the local linear-patch constructions in \cite[Section 3.3]{goel}. The flat product immersion $I$ has derivative $(I_2,0)$ at the center. By taking the disk small its difference from $(x,0)$ in the first derivative is small. The reserve displacement from Lemma~\ref{lem:short} has compact support in a much smaller disk, and the local model is $I_\eps=I+\eps W$. Reflect its normal model as needed. We will keep its metric $g_\eps=g-\eps w_0h_\eps$ as the intermediate target on this reserve, and use $g$ elsewhere. Choose in each reserve a closed band encircling the puncture, contained in the strictly positive core of $w_0$ and separated from the puncture. All gluing-error cutoffs below change only in this band (two nested subbands can be used). Choose a fixed smaller neighborhood $V$ of the union of the reserve supports, inside the uncompressed local product patches, separated by a positive distance from the outer phase disks chosen next. On $V$ all maps are to remain as close as desired to $I_\eps$ in any specified finite order.
+
+Outside $V$ but still in the local product patch choose fixed elliptical annuli and a finite list of phase disks as in \cite[Sections 3.3--3.4]{goel}, using the tilted elliptic function $\Phi$ in place of $r^2/2$. The strict transverse-Hessian and normal tests were established in Section~\ref{sec:local}; small linear changes and small disk radii preserve them. Choose these finite disks so on a closed intermediate annulus their squared phase tensors span all symmetric two-tensors by triples, and put $\Theta=\sum b_i^2 d\phi_i^2$. Let $\psi=0$ inside the overlap annulus, positive thereafter and equal one beyond it. We need a local immersion inducing $g_\eps-\delta\Theta-\delta\psi g$ before radial compression, with $\delta>0$ arbitrarily small. The model $I_\eps$ induces $g_\eps$. Away from the center the second form is nonzero, so the following application of the exact correction supplies the perturbed local map. Take a compact annular piece whose inner boundary is inside the protected band and whose exterior contains the fixed disks and the compression region. Thicken it on the side of a unit normal, round its corners and take the immersed boundary, as in \cite[Section 2.4]{goel}. This is an actual closed auxiliary immersed surface retaining the top sheet on the indicated compact annulus; the second form can be made nonzero away from that top sheet by relative jet transversality. Extend the metric change $-\delta\Theta-\delta\psi g$ smoothly to the auxiliary surface, zero outside a larger neighborhood of the top annulus. For small $\delta$ the actual target is positive and the compact-piece consequence of Lemma~\ref{lem:relative} applies. This gives immersions inducing the perturbed metric and converging in any prescribed finite norm on the compact annulus to $I_\eps$ as $\delta\to0$; the second form stays nonzero there. Restrict to the top sheet, cut off the change inside the protected band, and leave $I_\eps$ at the center. The only cutoff metric error is supported in that band, where $w_0$ has a positive minimum; its $C^q$ norm can be made arbitrarily small relative to $\eps$. The local immersion is unchanged by the outer compression on the reserve and $V$.
+
+Beyond the fixed phase annuli use the radial compression of \cite[Section 3.3]{goel}: $r\mapsto R(r)$, equal to $r$ before compression, $sr$ afterwards, with $s/2\le R'\le1$ and $s\le R/r\le1$. This is nonexpanding for the flat metric, and the modified local immersion there induces $(1-\delta)g$. It is therefore strictly short there. Join its compressed version to the original linear patch $sx$ in a compact outer ring. The difference from $sx$ is $O(r^2)$ in value and $O(r)$ in derivative, so the join is strictly short and has positive symmetric tangential derivative for sufficiently small outer radius (with $s<1$ fixed). The small $\delta$ is chosen last so the local map retains these estimates and the boundary tests. This is the same actual compression and cutoff estimate of Goel; all compression occurs outside the reserve. It provides an embedded immersion on the closed surface with metric defect, relative to $g_\eps$, outside the protected bands of the form
+\begin{equation}\label{eq:large-defect}
+ \delta\Theta+\psi h_1,\qquad h_1>0,
+\end{equation}
+with $h_1$ smooth where used and $h_1=\delta g$ before compression. Extend $h_1$ smoothly and positively across the region where $\psi=0$ if needed for constructing the second list; that extension does not change the tensor in \eqref{eq:large-defect}. Within the protected bands the defect is the already small signed cutoff error, which we leave untouched at this stage. The local and global embeddings before and after this preparation are isotopic: each linear-patch and joining interpolation has uniformly invertible positive symmetric tangential derivative on the fixed small convex coordinate disk, and its $C^0$ change is small compared to separation from the complement. This also holds for the $C^1$-small local perturbation and cutoff. It is the straight-interpolation argument in \cite[Section 3.3]{goel}.
+
+The four normal directions on the annuli have index $\pm1$ with common sign. Their sum is $e$, the normal Euler number of the actual embedded surface, so they extend to a unit normal on the punctured surface. The extension criterion is \cite[Section 3.1]{goel}: the obstruction is the Euler class with the tangent orientation local system. Outside the local disks no preferred normal was prescribed; on the annuli use the angular pure-form direction, paired positively with the original $H$ and of the same index. This makes the strict boundary conditions on the fixed phase disks valid.
+
+The finite positive decomposition of \eqref{eq:large-defect} and its boundary preparation are exactly the construction of \cite[Section 3.4]{goel}. To clarify applicability despite the central flat points and cutoff errors, choose the second list subordinate to a cover of $\supp\psi$, all disk closures disjoint from $\overline V$ and the protected bands. Use the fixed annulus's right inverse of the coefficient map on the overlap to absorb the small tensor needed to make every coefficient positive on its retained disk (the additional $\eta\zeta$ padding in that construction, with that notation unrelated to our reserve profile). All transverse Hessian tests are open conditions on the actual prescribed partial metrics on these disks, and their computation uses \eqref{eq:large-defect} there, not the untouched central signed error. The position conditions are obtained by the same finite variations of radii and linear phase terms: the tilted quadratic restricted to a circle is a trigonometric polynomial of degree at most two, nonconstant after avoiding its exceptional centers and linear terms, so its tangencies are finite. The determinant of two gradients with a common quadratic part and distinct linear parts is affine in the coordinates, so the fixed-list intersection tests have the same finite exclusions as those in Goel. Conditions at crossings are the corresponding finite affine-line exclusions in phase parameters. The last boundary jet preparation will be made after closing the auxiliary surface below, so that the hypotheses of the cited jet lemma never need to hold at a flat point. The resulting coefficient list adds no tensor on $V$.
+
+There is no need to apply the exact correction across the flat points in this finite large stage. Cut out smaller disks inside the protected bands and close up the remaining compact piece by thickening it to the side of the preferred normal, as in \cite[Section 2.4]{goel}. Keep the top sheet on the entire retained portion containing $V$ outside those smaller disks, all phase disks and their collars. Relative jet transversality makes the second form nonzero on the auxiliary part off the fixed top sheet. Apply the boundary jet preparation of \cite[Lemma~2.5]{goel} on this auxiliary surface, keeping fixed the protected top portion and any fixed annular arcs already satisfying the strict tests. Its changes near the remaining phase disks and crossings are supported away from $\overline V$, and their metric tensor is absorbed by the coefficient right inverse on the exterior top sheet. This is exactly the absorption on the set $\Omega$ of \cite[Section 3.4]{goel}; no change is needed on the reserve. At this point the auxiliary surface is closed, its second form is nowhere zero, and it has a unit normal (the extension supplied by the thickening followed by normal projection). The resulting finite list has the exact desired exterior metric upon adding its primitive tensors. Apply the exact correction theorem of \cite[Proposition~3.1]{openai}, in the exterior $C^q$ form of \cite[Lemma~2.2]{goel}. The metric change is exactly the sum of the retained tensors. Since the disks miss $V$, the changes there, restricted to the top sheet, can be made as small as desired in any prescribed finite norm. This includes the whole chosen band where the final change will be cut off to glue back the central patches. The top-sheet restriction stays an embedding: the local projection to a complement of $\operatorname{span}(F_y,F_{yy})^\perp$ used in \cite[Lemma~2.2]{goel} proves injectivity uniformly near the diagonal along the straight interpolation on each changed disk. Outside the disks the changes are $C^1$-small; distant pairs are separated by compactness of the original embedded surface and the small uniform displacement. These arguments use only the top sheet and do not require the auxiliary closure itself to embed. Cutting the change off in the fixed inner band preserves both the smallness there and embeddedness. Concatenate the finite isotopies.
+
+Let $F_0$ denote the actual resulting map on the closed surface. Its metric satisfies $\gamma(F_0)=g$ outside the local reserve supports, and inside them
+\begin{equation}\label{eq:initial-final}
+ g-\gamma(F_0)=\eps w_0 h_\eps+E_{\rm cut},
+\end{equation}
+where $E_{\rm cut}$ is supported in the fixed protected bands. By first taking $\delta$ small in the local annular perturbations and then choosing the exterior tolerances in the finite primitive corrections, we can make $\|E_{\rm cut}\|_{C^q}$ arbitrarily small compared to $\eps$ for any fixed $q$. On the neighborhood $V$ the actual map has finite bounds arbitrarily close to those of the fixed local models $I_\eps$; it equals them in a neighborhood of every center. The large-frequency derivative bounds on the exterior of $V$ are irrelevant. This is why the reserve $\eps$ can be chosen before the large corrections: the finite input bounds for the subsequent local relative correction on $V$ are uniform as $\eps$ decreases. The nonzero second form away from the centers inside $V$ persists by exterior $C^2$ closeness on compact bands, and near the centers the actual map is the unchanged flat-jet product perturbation. The normal Euler number remains $e$ by the established isotopies.
+
+\section{Completion}\label{sec:completion}
+Normalize the finite scalar weights in Lemma~\ref{lem:short} so their sum $w_0$ on the four disjoint reserves is at most $a$ (absorbing the constant into $h_\eps$). Set $w=t_0^{2k_0}w_0$, $\eps=t_0^{2k_0}$. The four disks and reserve reference bounds can be chosen independently of $t_0$. For sufficiently small $t_0$ construct $F_0$ as in Section~\ref{sec:prep}. Equation \eqref{eq:initial-final} gives the hypotheses of Lemma~\ref{lem:relative} with $e_0=E_{\rm cut}/w$, extended by zero outside its compact support. The minimum of $w_0$ on the protected bands is positive. We can therefore impose the required finite normalized error $\|e_0\|_{C^r}\le t_0$ by the preceding exterior tolerances. Conditions \eqref{eq:weight}--\eqref{eq:B} follow from Lemma~\ref{lem:short} and the uniform local estimates in the preparation. The resulting map $F$ is exactly isometric and agrees with $F_0$ everywhere outside the reserves. Inside and on a neighborhood of these reserves it is arbitrarily close to $F_0$ in $C^1$, with $F_0$ itself uniformly $C^1$-close there to the embedded local models. Choose the reserve neighborhoods with a fixed margin from the exterior phase disks. The local positive tangential projection on each small disk gives injectivity of the interpolation within that disk; the original local patch image is separated from the compact complement of a larger disk. The small uniform exterior changes during preparation preserve this separation. Hence sufficiently small subsequent relative correction preserves global embeddedness and the straight interpolation is an embedding at all times. The normal Euler number is unchanged by this last isotopy. This proves Theorem~\ref{thm:main}.
+
+\paragraph{Acknowledgment.}
+This work used AI assistance for mathematical exploration and manuscript preparation. The author is responsible for the arguments and claims. The periodic and smoothing constructions used here are attributed to the cited work of OpenAI; Goel's boundary data, finite preparation and compact-piece closure argument are essential inputs.
+
+\begin{thebibliography}{9}
+\bibitem{goel} D. Goel, \emph{Every Surface Except the Projective Plane Embeds Smoothly in Four Dimensions Without Stretching or Shrinking}, version 4, December 24, 2026, \href{https://doi.org/10.5281/zenodo.25607909}{doi:10.5281/zenodo.25607909}.
+\bibitem{massey} W. S. Massey, \emph{Proof of a conjecture of Whitney}, Pacific J. Math. \textbf{31} (1969), 143--156.
+\bibitem{openai} OpenAI, \emph{Smooth isometric immersions of closed surfaces into Euclidean four-space}, September 23, 2026, \href{https://github.com/openai/math/tree/main/preprints/Smooth-isometric-immersions-of-closed-surfaces-into-Euclidean-four-space-September-23-2026}{public manuscript}.
+\end{thebibliography}
+\end{document}

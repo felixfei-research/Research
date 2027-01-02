@@ -1,0 +1,248 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\lp}{\lambda_{p,\beta}}
+\DeclareMathOperator{\Tr}{Tr}
+\title{The weighted Robin Faber--Krahn profile for radial log-convex densities}
+\author{Felix Dongting Fei}
+\date{January 2, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every $1<p<\infty$, positive Robin parameter and prescribed weighted volume in Euclidean or real hyperbolic space with a smooth radial log-convex density, we determine the infimum of the first weighted Robin $p$-Laplacian eigenvalue over bounded connected Lipschitz domains. It is the minimum of the centered-ball eigenvalues over all smaller volumes, not necessarily the eigenvalue of the ball of the prescribed volume. In particular we characterize the weights for which centered balls minimize for all volumes and all positive parameters. For superlinear radial log-densities the optimal value is eventually constant in the volume, and a sufficiently large centered ball is never optimal. For the density $e^{r^2/2}$ the centered-ball eigenvalue has exactly one minimizing radius. The proof uses a bounded normalized radial flux at the smaller-ball minimum, a weighted level-set inequality valid on arbitrary domains, and a thin connecting tube which allows the remaining volume to be filled at asymptotically no energy cost.
+\end{abstract}
+
+\section{Introduction and main results}
+
+Let $M=\R^n$ or $\HH^n$, $n\ge2$, where hyperbolic curvature is normalized to $-1$. A base point $o$ is fixed, and $r(x)=d(o,x)$. Let
+\[
+ \dd\mu=e^{h(r)}\dd x,\qquad \dd\sigma_\mu=e^{h(r)}\dd\sigma ,
+\]
+where $h\colon\R\to\R$ is smooth, even and convex, and $\dd x,\dd\sigma$ denote the Riemannian volume and hypersurface measures. In particular the density is positive and bounded above and below on compact sets. For a bounded Lipschitz domain $\Omega$, put
+\[
+ \lp(\Omega)=\inf_{0\ne u\in W^{1,p}(\Omega)}
+ \frac{\int_\Omega |\nabla u|^p\dd\mu+
+ \beta\int_{\partial\Omega}|\Tr u|^p\dd\sigma_\mu}
+ {\int_\Omega |u|^p\dd\mu},\qquad 1<p<\infty,\quad\beta>0 .
+\]
+Throughout, a domain is connected. The same quotient can also be used for a finite disjoint union of bounded Lipschitz domains with disjoint closures.
+
+For the usual Euclidean density, Bossel and Daners~\cite{Bossel,Daners} and the nonlinear extensions of Bucur--Daners and Dai--Fu~\cite{BD,DaiFu} established that a ball minimizes this quotient at fixed volume. For related nonlinear comparisons on Riemannian manifolds see Chen, Li and Wei~\cite{CLW}. Weighted Robin comparison requires additional care. Chen, Wang and Zhu~\cite{CWZ} establish the linear same-density Faber--Krahn inequality for radial log-convex densities under conditions on the radial derivative or the Robin parameter. Their Remark~4.1 shows that the normalized radial flux need not take its maximum at the boundary when these conditions are absent. Do, Trong and Truong~\cite{DTT} develop a related nonlinear comparison method for a different compatible pair of volume and perimeter densities. Their formulation uses monotone normalized flux and a nonatomic rank construction to handle level-set plateaus.
+
+We determine the optimum without any condition on the size of $\beta$ or on upper bounds for derivatives of $h$. Write $B_r=B(o,r)$ and
+\[
+ V(r)=\mu(B_r),\qquad P(r)=\sigma_\mu(\partial B_r)=V'(r).
+\]
+Thus, with $\omega_{n-1}$ the area of the Euclidean unit sphere, $P(r)=\omega_{n-1}s(r)^{n-1}e^{h(r)}$, where $s(r)=r$ or $\sinh r$ respectively.
+
+\begin{theorem}\label{thm:profile}
+For every $R>0$,
+\begin{equation}\label{eq:profile}
+ \inf_{\substack{\Omega\text{ bounded connected Lipschitz}\\\mu(\Omega)=V(R)}}
+ \lp(\Omega)
+ =\min_{0<r\le R}\lp(B_r)=:\Lambda(R).
+\end{equation}
+The minimum on the right exists. Consequently the centered ball of radius $R$ is optimal exactly when its eigenvalue is the running minimum in \eqref{eq:profile}.
+
+In Euclidean space put $R_f=\sup\{r\ge0:h(r)=h(0)\}$. If $R>R_f$, every connected optimizer is $B_R$ up to a null set; if $R\le R_f$, the optimizers are exactly the balls of radius $R$ contained in the constant-density core (up to null sets). If $h$ is strictly convex in hyperbolic space, every connected optimizer is $B_R$ up to a null set. In both geometries, under these equality hypotheses, the infimum is not attained by a connected domain if $\Lambda(R)<\lp(B_R)$.
+\end{theorem}
+
+The volume may be assigned to smaller disconnected components, but \eqref{eq:profile} does not require disconnected competitors. This distinction matters for the sharp failure of the ball comparison.
+
+\begin{theorem}\label{thm:class}
+Fix any $p\in(1,\infty)$. Centered balls minimize $\lp$ at every prescribed weighted volume and for every $\beta>0$ if and only if
+\begin{equation}\label{eq:ratio}
+ r\longmapsto \frac{P(r)}{V(r)}\quad\text{is nonincreasing on }(0,\infty).
+\end{equation}
+If \eqref{eq:ratio} holds, then $r\mapsto\lp(B_r)$ is strictly decreasing for each $\beta>0$.
+\end{theorem}
+
+\begin{corollary}\label{cor:plateau}
+If $h'(r)\to+\infty$, then for every fixed $p,\beta$ there exists $R_0$ such that $\Lambda(R)$ is constant on $[R_0,\infty)$ and $\lp(B_R)>\Lambda(R)$ for all sufficiently large $R$. In particular this holds for $h(r)=r^2/2$ in both geometries and all $1<p<\infty$. Under the strict isoperimetric equality hypotheses of Theorem~\ref{thm:profile}, the constant value is then not attained by connected domains of sufficiently large volume.
+\end{corollary}
+
+\begin{corollary}\label{cor:gauss}
+For $h(r)=r^2/2$ and each fixed $p,\beta$, there is a unique radius $R_*>0$ minimizing $r\mapsto\lp(B_r)$ on $(0,\infty)$. The ball eigenvalue is strictly decreasing before $R_*$ and strictly increasing afterwards, so the exact profile is $\Lambda(R)=\lp(B_{\min(R,R_*)})$. In Euclidean space $R_*>\sqrt{n-1}$, and in hyperbolic space $R_*>\operatorname{arsinh}\sqrt{n-1}$.
+\end{corollary}
+
+The geometric input is the weighted isoperimetric inequality
+\begin{equation}\label{eq:iso}
+ \operatorname{Per}_\mu(E)\ge P\bigl(V^{-1}(\mu(E))\bigr)
+\end{equation}
+for bounded sets of finite perimeter. For $M=\R^n$ this is Chambers's theorem~\cite{Chambers}, with the equality cases precisely centered balls or balls contained in the region of constant density. For $M=\HH^n$ and strictly convex $h$ it is Silini's theorem~\cite{Silini}, with unique centered-ball equality. The inequality for merely convex $h$ in $\HH^n$ follows by applying the strict result to $h(r)+\varepsilon r^2$ and sending $\varepsilon\downarrow0$: for each bounded $E$, both weighted volume and perimeter converge, and the radius of its equal-volume ball converges by strict increase and continuity of $V$. We use no equality assertion for the latter limiting case.
+
+\section{Radial eigenvalues and a bounded flux}
+
+We recall elementary variational properties. On a bounded connected Lipschitz domain, compactness of the Sobolev embedding into $L^p$ and the trace estimates give a normalized nonnegative first minimizer. The eigenvalue is positive for $\beta>0$, since a zero-energy function would be a constant with zero trace. The strong maximum principle gives positivity in the interior, and the Picone identity gives simplicity among nonnegative minimizers. On balls, rotational invariance thus makes the positive first eigenfunction radial. These standard $p$-Laplacian properties hold for the smooth positive density here (the local weak equation has a positive smooth scalar coefficient). For the positivity and Picone use in the Robin setting, see~\cite{BD,DTT,Picone}; the usual local comparison argument is unchanged by multiplying all terms by a smooth positive weight.
+
+On $B_R$, let $L=\lp(B_R)$ and let $z(r)>0$ be its radial eigenfunction in the interior. The radial weak equation and the regular condition at zero give
+\begin{equation}\label{eq:flux_z}
+ -P(r)|z'(r)|^{p-2}z'(r)=L\int_0^r P(a)z(a)^{p-1}\dd a .
+\end{equation}
+Indeed rotation invariance and local $C^{1,\alpha}$ regularity yield $z'(0)=0$; alternatively testing the radial weak equation across the center gives zero integration constant. The right side of \eqref{eq:flux_z} is positive for $r>0$. The Robin boundary identity at $R$ says that the left side equals $\beta P(R) z(R)^{p-1}$ there, so $z(R)>0$. Local regularity for $r>0$ also follows directly from \eqref{eq:flux_z}. Define $p'=p/(p-1)$ and
+\[
+ w_R(r)=\frac{|z'(r)|^{p-1}}{z(r)^{p-1}}.
+\]
+It is continuous on $[0,R]$, differentiable away from zero, and obeys
+\begin{equation}\label{eq:volterra}
+ w_R(r)=\frac1{P(r)}\int_0^r P(a)\bigl[L+(p-1)w_R(a)^{p'}\bigr]\dd a,
+ \qquad w_R(0)=0,\quad w_R(R)=\beta .
+\end{equation}
+This follows by dividing the flux in \eqref{eq:flux_z} by $z^{p-1}$ and differentiating; the integrated identity also uses $P(r)\sim\omega_{n-1}e^{h(0)}r^{n-1}$ near zero. In particular $w_R>0$ on $(0,R]$.
+
+The map $r\mapsto\lp(B_r)$ is continuous on $(0,\infty)$. To see this, pull the Rayleigh quotient back by radial scaling to a fixed ball. On any compact interval of positive radii, the pulled-back smooth metric coefficients, density and surface factors vary uniformly, and the quotients are uniformly comparable, tending to each other multiplicatively as the radii approach. Also
+\begin{equation}\label{eq:smallradius}
+ \lp(B_r)\sim \frac{n\beta}{r}\qquad (r\downarrow0).
+\end{equation}
+Under the same rescaling to the unit ball in normal coordinates, the quotient is $r^{-p}$ times a weighted quotient uniformly multiplicatively close to the ordinary Euclidean quotient with Robin parameter $\eta=\beta r^{p-1}$. All volume, gradient and trace factors approach their Euclidean values, with the constant density factor canceling. On a fixed ball, as $\eta\downarrow0$ the first eigenvalue divided by $\eta$ tends to perimeter divided by volume. More generally, on any fixed weighted ball,
+\begin{equation}\label{eq:smallbeta}
+ \lim_{\eta\downarrow0}\frac{\lambda_{p,\eta}(B_r)}{\eta}
+ =\frac{P(r)}{V(r)}.
+\end{equation}
+For proof, the constant test function gives the upper estimate. Unit-$L^p(\mu)$ nonnegative minimizers have $\int |\nabla z_\eta|^p\dd\mu=O(\eta)$, and Poincar\'e on the fixed connected ball and compactness force convergence in $W^{1,p}$ to the normalized constant. The trace therefore converges in $L^p(\sigma_\mu)$. The boundary energy divided by $\eta$ gives the matching lower estimate. Formula \eqref{eq:smallradius} follows from the unit Euclidean case, and proves existence of the minimum defining $\Lambda(R)$.
+
+\begin{lemma}\label{lem:boundedflux}
+For $\Lambda=\Lambda(R)$ there exists a continuous function $w$ on $[0,R]$ with $w(0)=0$, $0<w(r)\le\beta$ for $0<r\le R$, and
+\begin{equation}\label{eq:boundedflux}
+ P(r)w(r)=\int_0^r P(a)[\Lambda+(p-1)w(a)^{p'}]\dd a .
+\end{equation}
+Moreover for each $0<r\le R$,
+\begin{equation}\label{eq:restriction}
+ \lambda_{p,w(r)}(B_r)=\Lambda.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use the iteration $w_0=0$ and
+\[
+ w_{j+1}(r)=\frac1{P(r)}\int_0^rP(a)[\Lambda+(p-1)w_j(a)^{p'}]\dd a
+\]
+with value zero at $r=0$. These functions increase in $j$ and are pointwise bounded above by $w_R$ in \eqref{eq:volterra}, because $\Lambda\le L$. The limit satisfies \eqref{eq:boundedflux} by monotone convergence; its integral representation gives continuity away from zero, and the upper bound by $w_R$ gives continuity at zero. For $r>0$ it is positive.
+
+Set $Z(r)=\exp(-\int_0^r w(a)^{1/(p-1)}\dd a)$. It is positive on $[0,R]$ and has zero derivative at zero. Differentiating \eqref{eq:boundedflux} gives the radial weighted $p$-Laplacian equation for $Z$ with eigenvalue $\Lambda$. It is a weak solution across the center because the integrated flux at zero is zero. Restricted to $B_r$, it satisfies Robin parameter $w(r)$. To identify its eigenvalue, one can test its equation by $|v|^p/Z^{p-1}$ for any smooth $v$ and use the Picone inequality; equivalently,
+\[
+ |\nabla v|^p\ge |\nabla Z|^{p-2}\nabla Z\cdot \nabla\bigl(|v|^p/Z^{p-1}\bigr)
+\]
+pointwise. Since $Z$ is strictly positive on the closed ball, integration, the Robin term and density give the lower Rayleigh bound $\Lambda$, attained at $Z$. This proves \eqref{eq:restriction}. The first eigenvalue on each ball is strictly increasing in a nonnegative Robin parameter: for two positive parameters, testing the smaller one with the minimizing positive radial eigenfunction for the larger gives strict inequality because its boundary trace is positive, as in \eqref{eq:flux_z}. The same argument applies when the smaller parameter is zero. By the definition of $\Lambda$, $\lambda_{p,\beta}(B_r)\ge\Lambda$, and hence $w(r)\le\beta$.
+\end{proof}
+
+\section{A level-set lower bound}
+
+Fix a bounded Lipschitz domain $\Omega$ of weighted volume $V(R)$. The rank construction below also applies to finite disjoint unions. For nonnegative $u\in W^{1,p}(\Omega)$, put $E_t=\{u>t\}\subset\Omega$ and $r(t)=V^{-1}(\mu(E_t))$. We use a measurable map $a\colon\Omega\to[0,R]$ with
+\begin{equation}\label{eq:rank}
+ a_\#(\mu|_\Omega)=P(r)\dd r,qquad
+ a_\#(\mu|_{E_t})=\mathbf 1_{[0,r(t)]}(r)P(r)\dd r .
+\end{equation}
+Here pushforward is taken for the unnormalized measures. For clarity, start with the rank $b(x)=\mu(\{y:u(y)>u(x)\})$. For values of $u$ occurring on sets of positive measure, break each tie by the cumulative measure within the level set ordered by the first coordinate in a global smooth chart (use e.g. the ball model for hyperbolic space). Its conditional cumulative function is continuous since each coordinate hyperplane has zero volume. There are at most countably many such values. The resulting rank $b$ is uniformly distributed on $[0,V(R)]$ and maps $E_t$ onto the initial interval up to sets of measure zero, by the elementary distribution-function quantile identity. Set $a=V^{-1}(b)$. For any non-atomic value $t$ of the distribution of $u$, $a(x)=r(t)$ whenever the chosen representative satisfies $u(x)=t$. This also holds on almost every interior level set in the coarea formula; the countably many atomic values can be omitted when integrating over $t$. This construction is the nonatomic-rank method used in~\cite{DTT}.
+
+Let $\phi(x)=w(a(x))$ with the flux from Lemma~\ref{lem:boundedflux}. The scalar Young inequality gives
+\begin{equation}\label{eq:young}
+ |\nabla u|^p\ge p\phi u^{p-1}|\nabla u|-(p-1)\phi^{p'}u^p.
+\end{equation}
+Coarea, the trace identity and the bound $\phi\le\beta$ imply
+\begin{align*}
+ &\int_\Omega p\phi u^{p-1}|\nabla u|\dd\mu+
+  \beta\int_{\partial\Omega}|\Tr u|^p\dd\sigma_\mu\\
+ &\qquad =
+ \int_0^\infty pt^{p-1}\left[
+ w(r(t))\operatorname{Per}_\mu(E_t;\Omega)+
+ \beta\sigma_\mu(\{\Tr u>t\}\cap\partial\Omega)
+ \right]\dd t\\
+ &\qquad\ge\int_0^\infty pt^{p-1}w(r(t))\operatorname{Per}_\mu(E_t)\dd t\\
+ &\qquad\ge\int_0^\infty pt^{p-1} w(r(t))P(r(t))\dd t .
+\end{align*}
+The perimeter on the whole space counts the boundary trace of the zero extension; for almost every $t>0$ this is the sum of the displayed relative perimeter and trace term with coefficient one. This is the standard BV trace formula on Lipschitz domains, valid here with the smooth positive weight (see~\cite{AFP,DTT}); a local coordinate calculation gives the identical statement on manifolds. The first equality follows from coarea for the measurable factor $\phi$ with $u$ represented on reduced level boundaries, and layer-cake for the nonnegative trace. All terms are finite where needed: $w\le\beta$ and the cross integral is bounded by H\"older. The last inequality is \eqref{eq:iso}. On empty levels use the convention $w(0)P(0)=0$.
+
+By \eqref{eq:rank}, layer-cake and Tonelli,
+\[
+ \int_\Omega\phi^{p'}u^p\dd\mu
+ =\int_0^\infty pt^{p-1}\int_0^{r(t)} w(r)^{p'}P(r)\dd r\dd t .
+\]
+Combining these equations with \eqref{eq:young} and using \eqref{eq:boundedflux} gives
+\begin{align}
+ \int_\Omega |\nabla u|^p\dd\mu+\beta\int_{\partial\Omega}|\Tr u|^p\dd\sigma_\mu
+ &\ge\int_0^\infty pt^{p-1}\left[
+ P(r(t))w(r(t))-(p-1)\int_0^{r(t)} w^{p'}P\dd r\right]\dd t\notag\\
+ &=\Lambda\int_0^\infty pt^{p-1}V(r(t))\dd t
+ =\Lambda\int_\Omega u^p\dd\mu .\label{eq:lower}
+\end{align}
+For general signed or complex scalar trials, replace $u$ by $|u|$, which does not increase the gradient term. This proves the lower inequality in \eqref{eq:profile}.
+
+The equality case of \eqref{eq:lower} forces equality in \eqref{eq:iso} for almost every $t>0$ with $\mu(E_t)>0$, since $w(r)>0$ for $r>0$ and the discarded quantities are all nonnegative. For a positive first eigenfunction on a connected optimizer, the superlevel sets exhaust $\Omega$ up to null sets as $t\downarrow0$. In the strict hyperbolic case, almost every nonempty level set is a ball about $o$, and its exhaustion has limiting radius $R$. In the Euclidean case choose admissible levels $t_j\downarrow0$; their nested level sets are balls up to null sets, and are centered or contained in the constant-density core. When $R>R_f$, all sufficiently large such sets have weighted volume greater than $V(R_f)$, hence must be centered. When $R\le R_f$, they are all contained in the core and have ordinary radii $r(t_j)\uparrow R$. The centers of these nested balls are Cauchy, since the distance of two centers is at most the difference of their radii. Thus their union is a ball of radius $R$ in the core. Conversely every ball of that radius contained in the core has the same first eigenvalue as the centered one, and the ordinary scaling comparison gives strict radius decrease for smaller core balls: dilation by $c>1$ multiplies the gradient and boundary contributions by $c^{-p}$ and $c^{-1}$ respectively. Hence these balls attain the infimum. In all these cases $\Omega$ agrees up to a null set with the stated ball. For Lipschitz domains, agreement up to null sets here implies equality as domains: at any boundary point the Lipschitz exterior has positive local volume, so removing an interior part of the ball only on a null set is impossible. The same reasoning excludes points of $\Omega$ outside the ball. This proves the claimed characterization of connected optimizers once the matching upper bound is established.
+
+\section{Connecting the smaller ball to unused volume}
+
+Choose $r_*\in(0,R]$ with $\lp(B_{r_*})=\Lambda(R)$. If $r_*=R$, the upper inequality is immediate. Otherwise let $D=B_{r_*}$ and $W=V(R)-V(r_*)>0$.
+
+Choose a point $y$ far enough along a geodesic ray from $o$ that a closed ball $B(y,s_1)$ lies at positive distance from $D$ and has weighted volume greater than $W$. This is possible because $e^{h(r)}\ge e^{h(0)}>0$ and the ordinary volume of balls is unbounded as their radius grows; take $s_1$ first and then choose $y$. There are radii $0<s_-<s_+<s_1$ with $\mu(B(y,s_-))<W<\mu(B(y,s_+))$. Take a thin open tube of radius $\varepsilon$ along the joining geodesic, starting slightly inside $D$ and ending at $y$. Let $\Omega_{\varepsilon,s}$ be the union of $D$, the tube and $B(y,s)$. The tube can be described in Fermi coordinates with a circular $(n-1)$-dimensional cross-section, using fixed endpoints interior to the balls. For sufficiently small radius, its lateral boundary intersects the ball boundaries transversely, since the geodesic leaves both spheres in the radial direction and the tube axis is normal to their tangent hyperplanes. These unions are connected bounded Lipschitz domains. The volume added by the tube is $O(\varepsilon^{n-1})$ uniformly in $s\in[s_-,s_+]$, since the relevant geometry and density are on one fixed compact region. The union's weighted volume varies continuously with $s$; therefore for all sufficiently small $\varepsilon$ there is $s_\varepsilon\in[s_-,s_+]$ with $\mu(\Omega_{\varepsilon,s_\varepsilon})=V(R)$.
+
+Let $z$ be a positive first eigenfunction on $D$, extended radially with bounded first derivative in a fixed exterior collar (the boundary flux formula ensures this regularity). On $\Omega_{\varepsilon,s_\varepsilon}$ use the trial function $z$ on $D$, continued by this extension times a cutoff
+\[
+ \chi\big((r(x)-r_*)/\ell\big)
+\]
+outside $D$, where $\chi$ is Lipschitz, $\chi(0)=1$, $0\le\chi\le1$, and $\chi=0$ on $[1,\infty)$. Choose $\ell=\varepsilon^a$ with $0<a<\min(1,(n-1)/(p-1))$. In the exterior region where this trial is nonzero, only the tube is present, because the far ball stays separated. The longitudinal coordinate along the ray has derivative of the radial distance bounded away from zero near the intersection with $\partial D$. Thus the nonzero part of the exterior tube has length $O(\ell+\varepsilon)$; its volume is $O(\varepsilon^{n-1}\ell)$ and its lateral boundary area is $O(\varepsilon^{n-2}\ell)$, with any end pieces of area $O(\varepsilon^{n-1})$. These estimates hold in both geometries by the smooth Fermi-coordinate bounds on the fixed compact region and $\ell\gg\varepsilon$. The weighted estimates differ by fixed factors only.
+
+The extension has bounded size and gradient $O(1+\ell^{-1})$ there. Its added gradient energy is therefore $O(\varepsilon^{n-1}\ell^{1-p})=o(1)$, and the added boundary energy is $O(\varepsilon^{n-2}\ell+\varepsilon^{n-1})=o(1)$, including $n=2$. On the part of $\partial D$ that remains a boundary, the original Robin energy remains unchanged, and the omitted part contributes nothing. The mass is at least the original mass on $D$. Hence the Rayleigh quotient is at most $\lp(D)+o(1)=\Lambda(R)+o(1)$. This completes the proof of Theorem~\ref{thm:profile}.
+
+\section{The all-parameter criterion and large-volume failure}
+
+If centered balls minimize at all volumes and all positive Robin parameters, Theorem~\ref{thm:profile} implies $\lambda_{p,\beta}(B_R)\le\lambda_{p,\beta}(B_r)$ whenever $r<R$. Dividing by $\beta$ and taking $\beta\downarrow0$ in \eqref{eq:smallbeta} gives \eqref{eq:ratio}.
+
+Conversely, assume \eqref{eq:ratio}, or equivalently that $k(r)=V(r)/P(r)$ is nondecreasing. Fix $R$ and $L=\lp(B_R)$. Iterate the Volterra operator
+\[
+ T f(r)=\frac1{P(r)}\int_0^r P(a)[L+(p-1)f(a)^{p'}]\dd a
+\]
+starting at zero. The iterates increase and are bounded by $w_R$, and their limit solves \eqref{eq:volterra}. It equals $w_R$: on $[0,R]$ the nonlinear term is Lipschitz in the bounded range of the two solutions. If their difference is $d(r)$, the integral equation gives
+\[
+ |d(r)|\le C P(r)^{-1}\int_0^r P(s)|d(s)|\dd s.
+\]
+The coefficient $P$ is nondecreasing here because $s(r)$ is increasing and $h'(r)\ge0$, so the right side is at most $C\int_0^r|d(s)|\dd s$. Gronwall's inequality gives zero difference.
+
+If $f$ is nonnegative and nondecreasing then $Tf$ is also nondecreasing: it is $k(r)$ times the $P(a)\dd a$-weighted running average of the nondecreasing function $L+(p-1)f^{p'}$. By iteration $w_R$ is nondecreasing. Indeed it is strictly increasing on $(0,R)$: it is continuous, starts at zero, and is positive for every positive radius. For any $r_1>0$ the running average of $L+(p-1)w_R^{p'}$ at $r_1$ is strictly smaller than its value at $r_1$ (it is smaller in a neighborhood of zero). The running average thus strictly increases between $r_1$ and any $r_2>r_1$, while $k$ is positive and nondecreasing. The flux equation then gives $w_R(r_2)>w_R(r_1)$.
+
+Restricting the positive eigenfunction on $B_R$ to $B_r$, for $r<R$, gives positive Robin parameter $w_R(r)<\beta$ and the same eigenvalue $L$, by the argument establishing \eqref{eq:restriction}. Strict increase in the parameter gives $\lp(B_r)>\lp(B_R)$. Theorem~\ref{thm:profile} proves the desired universal centered-ball optimality and completes Theorem~\ref{thm:class}.
+
+Finally, assume $h'(r)\to\infty$. The ball eigenvalues for $R\ge1$ are bounded above by a constant $C$ independent of $R$, by testing with a fixed nonzero smooth function compactly supported in $B_1$. Differentiating the radial flux at $R$ gives
+\begin{equation}\label{eq:deriv}
+ w_R'(R)=\lp(B_R)+(p-1)\beta^{p'}-\frac{P'(R)}{P(R)}\beta .
+\end{equation}
+Here $P'/P=(n-1)s'/s+h'$ tends to infinity. For all sufficiently large $R$ the expression in \eqref{eq:deriv} is negative. Consequently there is $r<R$ near $R$ with $w_R(r)>\beta$. Restricting the radial eigenfunction to $B_r$ now yields
+\[
+ \lp(B_r)<\lambda_{p,w_R(r)}(B_r)=\lp(B_R).
+\]
+Such an $R$ is not a minimizer in the running minimum of the ball eigenvalues. Choose $R_0$ beyond the range where this argument may fail. Any minimizer for the running minimum on $[0,R]$ with $R\ge R_0$ must lie below $R_0$, because otherwise restricting to a smaller radius would improve it. Therefore $\Lambda(R)=\Lambda(R_0)$ for every $R\ge R_0$, while the ball eigenvalue exceeds this value for every sufficiently large $R$. This proves Corollary~\ref{cor:plateau}. For $p=2$ and $h(r)=r^2/2$, the more explicit flux calculation of~\cite[Remark~4.1]{CWZ} already shows $w_R'(R)<0$ when $R>\beta+n/\beta$; the smaller-ball construction above converts that flux obstruction into an actual shape-optimization counterexample.
+
+It remains to establish Corollary~\ref{cor:gauss}. Write $\lambda(r)=\lp(B_r)$ and $H(r)=P'(r)/P(r)$. We first justify differentiating the radial shooting equation in its eigenvalue parameter. For a positive parameter $L$ near $\lambda(r)$, the Volterra equation with $L$ in \eqref{eq:volterra} has a unique local solution $w_L$, continuous at zero and starting at zero. Indeed the integral operator is a contraction on a fixed bounded ball of continuous functions for sufficiently short intervals, as $V/P=O(r)$ at zero; one can extend the power to $|w|^{p'}$ on the real line in this local construction. The same contraction or its linearized integral equation shows continuously differentiable dependence on $L$ there, since $p'>1$. Away from zero the equation is an ordinary differential equation with a continuously differentiable right-hand side in $w,L$. By continuous dependence, the bounded solution at $L=\lambda(r)$ extends to slightly larger radii and nearby parameters, with the same $C^1$ dependence. The derivative $K_L(s)=\partial_Lw_L(s)$ satisfies
+\[
+ K_L(s)=\frac1{P(s)}\int_0^sP(a)
+ \bigl[1+p w_L(a)^{p'-1}K_L(a)\bigr]\dd a .
+\]
+It is strictly positive for $s>0$ (the linear Volterra equation has a nonnegative kernel and positive inhomogeneity). Thus $w_{\lambda(r)}(r)=\beta$ and the implicit function theorem show that $\lambda$ is $C^1$ on $(0,\infty)$, with
+\[
+ \lambda'(r)=-\frac{D(r)}{K_{\lambda(r)}(r)},\qquad
+ D(r)=\lambda(r)+(p-1)\beta^{p'}-\beta H(r).
+\]
+In particular $D'+D/K_{\lambda(r)}(r)=-\beta H'(r)$. As $r\downarrow0$, \eqref{eq:smallradius} and $H(r)\sim(n-1)/r$ imply $D(r)\sim\beta/r>0$. For $r$ sufficiently large, the compactly supported trial used above gives $D(r)<0$. With $h(r)=r^2/2$, $H(r)=(n-1)s'(r)/s(r)+r$, and its derivative is strictly negative before, and strictly positive after, $r_0=\sqrt{n-1}$ in Euclidean space and $r_0=\operatorname{arsinh}\sqrt{n-1}$ in hyperbolic space. The positive integrating factor for the linear equation for $D$ implies that $D$ stays positive through $r_0$ and can cross zero exactly once after $r_0$: beyond $r_0$ the integrating factor times $D$ decreases strictly and is eventually negative. Hence there is a unique $R_*>r_0$ at which $D$ vanishes, with the stated strict monotonicity on either side. Theorem~\ref{thm:profile} then gives the exact profile.
+
+\paragraph{AI assistance.} OpenAI models assisted the research and manuscript preparation.
+
+\begin{thebibliography}{9}
+\bibitem{AFP} L. Ambrosio, N. Fusco and D. Pallara, \emph{Functions of bounded variation and free discontinuity problems}, Oxford University Press, 2000.
+\bibitem{Picone} W. Allegretto and Y. X. Huang, A Picone's identity for the $p$-Laplacian and applications, \emph{Nonlinear Anal.} 32 (1998), 819--830.
+\bibitem{Bossel} M.-H. Bossel, Membranes élastiquement liées: extension du théorème de Rayleigh--Faber--Krahn et de l’inégalité de Cheeger, \emph{C. R. Acad. Sci. Paris Sér. I Math.} 302 (1986), 47--50.
+\bibitem{Daners} D. Daners, A Faber--Krahn inequality for Robin problems in any space dimension, \emph{Math. Ann.} 335 (2006), 767--785.
+\bibitem{DaiFu} Q.-Y. Dai and Y.-X. Fu, Faber--Krahn inequality for Robin problems involving $p$-Laplacian, \emph{Acta Math. Appl. Sin. Engl. Ser.} 27 (2011), 13--28.
+\bibitem{CLW} D. Chen, S. Li and Y. Wei, On the Bossel--Daners inequality for the $p$-Laplacian on complete Riemannian manifolds, \emph{Results Math.} 81 (2026), article 24.
+\bibitem{BD} D. Bucur and D. Daners, An alternative approach to the Faber--Krahn inequality for Robin problems, \emph{Calc. Var. Partial Differential Equations} 37 (2010), 75--86.
+\bibitem{Chambers} G. R. Chambers, Proof of the log-convex density conjecture, \emph{J. Eur. Math. Soc.} 21 (2019), 2301--2332; \href{https://arxiv.org/abs/1311.4012}{arXiv:1311.4012}.
+\bibitem{CWZ} D. Chen, K. Wang and A. Zhu, Faber--Krahn inequalities for weighted Robin eigenvalues, \href{https://arxiv.org/abs/2607.06947v2}{arXiv:2607.06947v2} (2026).
+\bibitem{DTT} T. D. Do, N. N. Trong and N. N. H. Truong, A weighted Bossel--Daners transfer principle and a pure-power Robin Faber--Krahn inequality, \href{https://arxiv.org/abs/2608.21745}{arXiv:2608.21745} (2026).
+\bibitem{Silini} L. Silini, Approaching the isoperimetric problem in $H^m_\mathbb C$ via the hyperbolic log-convex density conjecture, \emph{Calc. Var. Partial Differential Equations} 63 (2024), article 11; \href{https://arxiv.org/abs/2208.00195}{arXiv:2208.00195}.
+\end{thebibliography}
+\end{document}

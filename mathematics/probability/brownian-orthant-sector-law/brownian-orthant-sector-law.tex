@@ -1,0 +1,210 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\dd}{\,\mathrm d}
+\title{Explicit spectral laws for Brownian occupation times of orthants and planar sectors}
+\author{Felix Dongting Fei}
+\date{January 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give explicit convergent finite-matrix formulas for the joint distribution of the occupation times of all orthants of a multidimensional Brownian motion, and of any finite sector partition of planar Brownian motion. The entries require only factorials and elementary constants, or finite trigonometric integrals evaluated at sector endpoints. We obtain a quantitative Wasserstein approximation by discrete probability measures, and, for unions of orthants, a uniform quantitative approximation of the distribution functions. For each fixed dimension, the formulas yield deterministic algorithms with polynomial arithmetic cost in the reciprocal accuracy. The method combines random sampling with logarithmic time, independent exponential spacings and an orthogonal spectral expansion of the resulting Markov chain.
+\end{abstract}
+\section{Introduction}
+Bingham and Doney \cite{BD} asked for the law of the time spent by Brownian motion in a quadrant and more general cones. Desbois \cite{Desbois} computed low-order moments using integral transforms. For the union of opposite quadrants, Ernst and Shepp \cite{ES} developed an incomplete approach using Kontorovich--Lebedev transforms. More recently Aurzada, Döring and Pitters \cite[Proposition~1 and Remark~1]{ADP} related the moments to random-walk persistence by uniform random sampling and proposed using this relation to study multidimensional occupation times; see also Pitters \cite[Remark~5]{Pitters}. We combine their sampling viewpoint with the stationary Gaussian Markov process in logarithmic time. The resulting explicit matrix product simultaneously computes all probabilities of the sampled occupation counts. Its orthogonal structure gives error bounds without inversion of an ill-conditioned moment sequence.
+ 
+Let $B$ be standard Brownian motion in $\R^d$ started at zero. Partition $\R^d$ into the $q=2^d$ coordinate orthants $C_a$, assigning their boundaries arbitrarily. When $d=2$, we also allow any finite sector partition by rays from zero. Put
+\[
+ A_a=\int_0^1\mathbf1_{C_a}(B_t)\dd t,\qquad
+ A=(A_1,\ldots,A_q).
+\]
+The same definitions and formulas apply to coarser partitions formed by merging cells. Let $\gamma_d$ be the standard Gaussian measure and let $H$ be the nonnegative Ornstein--Uhlenbeck generator $-\frac12(\Delta-x\cdot\nabla)$ on $L^2(\gamma_d)$. In the normalized tensor Hermite basis $e_\nu$ ($\nu\in\mathbb N_0^d$), $He_\nu=|\nu|e_\nu/2$ and $e_0=1$. Let $P_a$ be multiplication by $\mathbf1_{C_a}$, and $\Pi_M$ the projection onto $|\nu|\le M$. On this finite space define
+\[
+ P_a^M=\Pi_M P_a\Pi_M,\qquad
+ R_j^M e_\nu=\frac{j}{j+|\nu|/2}e_\nu,\qquad
+ D^M(z)=\sum_a z_aP_a^M.
+\]
+All entries of these matrices will be specified explicitly below.
+ 
+\begin{theorem}\label{char}
+For $t\in\R^q$ and integers $n,M\ge1$, set $z_a=\exp(it_a/n)$ and
+\[
+ \Phi_{n,M}(t)=\langle e_0,D^M(z)R_{n-1}^M D^M(z)\cdots
+                        R_1^M D^M(z)e_0\rangle.
+\]
+Here and below the scalar matrix element is understood in the standard sense $e_0^{\mathsf T}D^M(z)\cdots e_0$. Then
+\begin{equation}\label{phierr}
+ \left|\E e^{it\cdot A}-\Phi_{n,M}(t)\right|
+ \le \frac{|t|^2}{2n}+\frac{n(n-1)}{M+1}.
+\end{equation}
+Thus, for instance, $M=n^4$ gives an explicit formula for the joint characteristic function as the limit of elementary finite-matrix expressions. In the binary partition with just one occupation variable, $|t|^2/(2n)$ can be replaced by $t^2/(8n)$.
+\end{theorem}
+ 
+The joint characteristic function determines the law on the simplex. For a direct distribution approximation, use the following real recursion indexed by integer count vectors $k\in\mathbb N_0^q$. Initialize $f_{\mathbf e_a}=P_a^M e_0$ at count size one and set all other entries to zero. For $j=n-1,n-2,\ldots,1$, replace $f$ by
+\begin{equation}\label{rec}
+ f'_k=\sum_a P_a^M R_j^M f_{k-\mathbf e_a}.
+\end{equation}
+Missing indices are zero. At count size $n$ put $\widehat p_k=\langle e_0,f_k\rangle$, and define probabilities
+\[
+ \widetilde p_k=\frac{(\widehat p_k)_+}{\sum_l(\widehat p_l)_+}.
+\]
+ 
+\begin{theorem}\label{wasserstein}
+Let $\mu_{n,M}=\sum_{|k|_1=n}\widetilde p_k\delta_{k/n}$ and
+$N_{n,q}=\binom{n+q-1}{q-1}$. In the Euclidean Wasserstein distance of order one,
+\begin{equation}\label{wass}
+ W_1(\mathcal L(A),\mu_{n,M})\le
+ n^{-1/2}+\sqrt{2N_{n,q}}\frac{n(n-1)}{M+1}.
+\end{equation}
+For each fixed partition and dimension the recursion has polynomial arithmetic cost in the reciprocal accuracy of this bound.
+\end{theorem}
+ 
+For a single nontrivial union of coordinate orthants $C$, use the binary partition $(C,C^c)$. Write $A_C$ for its occupation time and $F_C$ for its distribution function, and let $\widehat F_{n,M}$ denote the distribution function of its approximating coordinate under $\mu_{n,M}$.
+\begin{theorem}\label{cdf}
+Set $p=\gamma_d(C)$ and $\eta=\min(p,1-p)/128$. For $d\ge2$ there is a finite explicitly bounded constant $K(d,p)$ such that
+\begin{equation}\label{concentration}
+ \sup_x\Prb\{A_C\in[x,x+\delta]\}\le K(d,p)\delta^\eta
+ \qquad(0<\delta<1).
+\end{equation}
+For $0<\delta<1$,
+\begin{equation}\label{cdferr}
+ \sup_x|F_C(x)-\widehat F_{n,M}(x)|
+ \le K(d,p)\delta^\eta+2e^{-2n\delta^2}
+       +\sqrt{n+1}\frac{n(n-1)}{M+1}.
+\end{equation}
+The formula therefore gives a uniformly convergent explicit distribution function; for example take $\delta=n^{-1/4}$, $M=n^4$. This includes both the quadrant of Bingham and Doney and the two opposing quadrants of Ernst and Shepp.
+\end{theorem}
+ 
+\section{Random sampling and logarithmic time}
+The process $Z_s=e^{s/2}B_{e^{-s}}$, $s\ge0$, is centered stationary Gaussian with covariance
+$\E Z_s Z_t^{\mathsf T}=e^{-|s-t|/2}I_d$. Its law is that of the stationary Ornstein--Uhlenbeck process with transition operators $e^{-sH}$. Positive radial scaling does not change cell membership. In particular
+\[
+ A_a=\int_0^\infty e^{-s}\mathbf1_{C_a}(Z_s)\dd s.
+\]
+Let $U_1,\ldots,U_n$ be independent uniform random times on $(0,1)$ independent of $B$, and $K_a=\sum_{i\le n}\mathbf1_{C_a}(B_{U_i})$. Conditional on $B$, the vector $K$ is multinomial with probabilities $A$.
+ 
+The variables $-\log U_i$ are independent exponentials of rate one. Their increasing order statistics have independent spacings of rates $n,n-1,\ldots,1$, respectively, by the memorylessness of exponentials. At the first sampled time the law of $Z$ is stationary, independently of all the time spacings. Each subsequent averaged transition is
+\[
+ R_j=\int_0^\infty j e^{-js}e^{-sH}\dd s=j(j+H)^{-1},
+ \qquad j=n-1,\ldots,1.
+\]
+Writing $D(z)=\sum_a z_aP_a$, the Markov property gives
+\[
+ \E \prod_a z_a^{K_a}=
+ \langle e_0,D(z)R_{n-1}D(z)\cdots R_1D(z)e_0\rangle.
+\]
+For $|z_a|=1$, $D(z)$ is unitary, because the $P_a$ are mutually orthogonal projections with sum the identity. All $R_j$ are contractions, and
+\[
+ \|R_j-\Pi_M R_j\Pi_M\|=\frac{j}{j+(M+1)/2}.
+\]
+A telescoping replacement of all the $R_j$ gives an error at most
+\[
+ e_{n,M}:=\sum_{j=1}^{n-1}\frac{j}{j+(M+1)/2}
+ \le\frac{n(n-1)}{M+1}.
+\]
+The truncated product equals the finite matrix product in Theorem~\ref{char}, since $e_0\in\operatorname{ran}\Pi_M$. Conditional on $B$, $K/n-A$ has mean zero and
+$\E[|K/n-A|^2\mid B]=(1-\sum_a A_a^2)/n\le1/n$. Using the same conditional mean-zero property and $|e^{ix}-1-ix|\le x^2/2$ proves that the difference between the characteristic functions of $K/n$ and $A$ is at most $|t|^2/(2n)$. For one binomial count the variance is at most $1/(4n)$. This proves Theorem~\ref{char}.
+ 
+\section{Stable distribution recursion}
+For the untruncated chain, let $f_k$ be the density with respect to $\gamma_d$ of the current sampled state together with the event that its occupation count is $k$. Initially $f_{\mathbf e_a}=P_a e_0$. Since $R_j$ is self-adjoint in the stationary measure, the forward density step is
+\[
+ f'_k=\sum_a P_aR_j f_{k-\mathbf e_a}.
+\]
+On the Hilbert direct sum over all count indices the map $g\mapsto(\sum_aP_a g_{k-\mathbf e_a})_k$ is an isometry: the summands for each $k$ are orthogonal and summing their squared norms over $k$ gives $\sum_l\|g_l\|_2^2$. The initial array has norm one. The transition step is a contraction, as is its spectral truncation. Replacing the $R_j$ consequently changes the final density array by at most $e_{n,M}$ in direct-sum norm. Projecting initially and after each cell multiplication in the truncated recursion gives precisely \eqref{rec}: the projection at the last multiplication does not alter the mass, and the projections at intermediate multiplications are already part of the next truncated $R_j$.
+ 
+Write $p_k=\Prb\{K=k\}$. Taking scalar products with $e_0$ gives
+\[
+ \sum_{|k|_1=n}|p_k-\widehat p_k|
+ \le \sqrt{N_{n,q}}\,e_{n,M}.
+\]
+The entries $\widehat p_k$ are real and sum to one, since $\sum_aP_a^M=I$ on the finite space and $R_j^M e_0=e_0$. If $b$ is their total negative mass, clipping and normalizing changes the array in $\ell^1$ by $2b\le\sum|p_k-\widehat p_k|$. Thus the total variation distance from $\mathcal L(K/n)$ to $\mu_{n,M}$ is at most $\sqrt{N_{n,q}}e_{n,M}$. The simplex has Euclidean diameter $\sqrt2$, and the conditional multinomial coupling gives $W_1(\mathcal L(A),\mathcal L(K/n))\le n^{-1/2}$. This proves \eqref{wass}.
+ 
+For fixed $d,q$ the finite matrix dimension is $\binom{M+d}{d}$ and the number of count states is bounded by $N_{n,q}$. Choose $n$ of order $\varepsilon^{-2}$ and $M$ of order $\varepsilon^{-1}\sqrt{N_{n,q}}n^2$. The number of arithmetic operations in the direct recursion is polynomial in $\varepsilon^{-1}$. The contraction proof also provides finite-precision control: if each step's linear maps on the direct sum are perturbed by at most $r$ in operator norm, their norms are at most $1+r$ and accumulated error is at most $(1+r)^n-1$ on a unit initial array, with the same bound for initial array errors. Entrywise precision can be chosen using the finite matrix dimensions to bound these operator errors. The complexity assertion here counts arithmetic operations on the explicit constants below.
+ 
+\section{The explicit matrix entries}
+In one coordinate put $h_m(x)=\mathrm{He}_m(x)/\sqrt{m!}$, where $\mathrm{He}_m$ is the probabilists' Hermite polynomial and $\mathrm{He}_m'=m\mathrm{He}_{m-1}$. The positive half-line multiplication matrix has entries
+\[
+ J_{ml}=\int_0^\infty h_m(x)h_l(x)\frac{e^{-x^2/2}}{\sqrt{2\pi}}\dd x
+ =\begin{cases}
+ \frac12,&m=l,\\[3pt]
+ \displaystyle\frac{h_m(0)h_l'(0)-h_m'(0)h_l(0)}
+                   {\sqrt{2\pi}(l-m)},&m\ne l.
+ \end{cases}
+\]
+The off-diagonal identity follows by subtracting the two Hermite differential equations, multiplying with the other polynomial, and integrating their weighted Wronskian from zero to infinity. The required values are
+\[
+ h_{2r}(0)=\frac{(-1)^r\sqrt{(2r)!}}{2^rr!},\quad
+ h_{2r+1}(0)=0,\quad h_m'(0)=\sqrt m h_{m-1}(0)
+\]
+with $h_0'=0$. The negative half-line matrix is $I-J$. For each orthant $C_a$ its Hermite multiplication matrix is the product of the corresponding $d$ entries of $J$ or $I-J$, by independence of the Gaussian coordinates. Summation gives matrices for unions of orthants. Truncate to the indices $|\nu|\le M$.
+ 
+For a planar sector $\theta_1<\arg x<\theta_2$, expand the Hermite product $e_\nu(x)e_\mu(x)$ as a finite polynomial. A monomial $x_1^i x_2^j$ integrates against the planar Gaussian on this sector to
+\[
+ \frac{2^{(i+j)/2}\Gamma((i+j+2)/2)}{2\pi}
+ \int_{\theta_1}^{\theta_2}\cos^i\theta\sin^j\theta\dd\theta .
+\]
+The radial gamma factor at integer or half-integer argument is explicit in factorials and $\sqrt\pi$. The angular integrand is a finite trigonometric polynomial, so the integral is an elementary evaluation at the two endpoints. The entries thus require no multidimensional quadrature or unknown eigenfunctions.
+ 
+\section{Quantitative distribution functions for orthant unions}
+The following small-tail bound uses only the Gaussian spectral gap. Let $C$ be any cone of Gaussian mass $p\in(0,1)$ and $V=\mathbf1_C$ as a multiplication operator. For any $f$ of $L^2(\gamma_d)$ norm one, put $m=\langle1,f\rangle$ and $b=\|f-m\|_2$. The gap of $H$ is $1/2$. If $b\ge\sqrt p/4$, then $\langle f,Hf\rangle\ge p/32$. Otherwise $|m|\ge\sqrt{15}/4$ and $\|Vf\|_2\ge\sqrt p|m|-b\ge\sqrt p/2$. In either case $H+V\ge pI/32$ in quadratic form. For $0<u<1$, let $s=\frac12\log(1/u)$. The event $A_C\le u$ implies $\int_0^s V(Z_v)\dd v\le\sqrt u$. The Feynman--Kac formula and the spectral bound give
+\begin{equation}\label{tail}
+ \Prb\{A_C\le u\}\le e^{\sqrt u}\langle1,e^{-s(H+V)}1\rangle
+ \le e u^{p/64}.
+\end{equation}
+The complement has the same bound with $p$ replaced by $1-p$. If $\eta=\min(p,1-p)/128$, then
+\begin{equation}\label{negative}
+ \E A_C^{-\eta},\ \E(1-A_C)^{-\eta}\le 1+e.
+\end{equation}
+Indeed the tail integral for either negative moment is bounded by
+$1+e\eta/(p/64-\eta)$ or its complement counterpart.
+ 
+We now assume $d\ge2$ and $C$ is a union of coordinate orthants. Let $L_i$ be the last zero before time one of the $i$th coordinate. The $L_i$ are independent arcsine variables, with density $1/(\pi\sqrt{l(1-l)})$. By the Brownian last-zero decomposition \cite[Chapter~XII]{RY}, the normalized bridges up to $L_i$ and the signs of the final excursions are independent of these last-zero times. The signs of a coordinate before $L_i$ are those of its normalized bridge at the rescaled time, and after $L_i$ the sign is constant. Let $L=\max_i L_i$ and $r_i=L_i/L$. One ratio is one almost surely; fix its index temporarily. In these variables the joint density (for that index) is
+\[
+ \pi^{-d} L^{d/2-1}(1-L)^{-1/2}
+      \prod_{i:r_i\ne1}r_i^{-1/2}(1-Lr_i)^{-1/2},
+ \quad 0<L,r_i<1 .
+\]
+Conditional on the ratios, bridges and final signs, the occupation fraction before time $L$ is $L U$, where $U\in[0,1]$ depends only on the ratios, bridges and final signs, not on $L$. The post-$L$ membership $\xi\in\{0,1\}$ is constant and likewise independent of $L$ when these data are fixed. Thus
+\begin{equation}\label{affine}
+ A_C=L U+(1-L)\xi.
+\end{equation}
+This affine identity does not require independence of $U$ and $\xi$.
+ 
+For the ratios fixed, write $r_* =\min_i r_i$ and $l=r_*/2$. On $[0,l]$ in the rescaled time all coordinates are independent Brownian bridges of durations $r_i$ for purposes of their signs (the positive amplitude normalizations do not affect orthant membership). Their joint law on this segment is absolutely continuous with respect to $d$-dimensional Brownian motion, with density bounded by $\prod_i(r_i/(r_i-l))^{1/2}\le 2^{d/2}$, by the Gaussian bridge density. The occupation fraction $U$ dominates the contribution from this segment, and $1-U$ dominates its complement. Brownian scaling and \eqref{negative} yield
+\[
+ \E[U^{-\eta}+(1-U)^{-\eta}\mid (r_i)]
+ \le 2^{1+d/2}(2/r_*)^\eta(1+e).
+\]
+This also proves that the two slopes in \eqref{affine} are nonzero almost surely.
+ 
+For a fixed interval of length $\delta$, the set of $L$ for which \eqref{affine} belongs to it has length at most $\min(1,\delta/a)$, where $a=U$ or $1-U$ according to the final sign. Since $d\ge2$ and $L\in(0,1)$, the joint density above is bounded (apart from $\pi^{-d}$ and the ratios) by
+$(1-L)^{-1/2}\prod_{i:r_i\ne1}r_i^{-1/2}(1-r_i)^{-1/2}$. Integrating in $L$ over the indicated set costs at most $2\min(1,\sqrt{\delta/a})\le2(\delta/a)^\eta$. Average over the bridges and signs and sum over the $d$ choices of maximal index. The ratio integral
+\[
+ \int_{(0,1)^{d-1}} r_*^{-\eta}\prod_{j=1}^{d-1}r_j^{-1/2}(1-r_j)^{-1/2}\dd r
+ \le(d-1)\pi^{d-2}\mathrm B(1/2-\eta,1/2)
+\]
+is finite, using $r_*^{-\eta}\le\sum_j r_j^{-\eta}$. This proves \eqref{concentration}, including the explicit permissible constant
+\[
+ K(d,p)=\frac{d(d-1)}{\pi^2}2^{2+d/2+\eta}(1+e)
+                         \mathrm B(1/2-\eta,1/2).
+\]
+ 
+Finally the sampled binary count satisfies
+$\Prb\{|K_C/n-A_C|>\delta\}\le2e^{-2n\delta^2}$ by the conditional Hoeffding inequality. This brackets $\Prb\{K_C/n\le x\}$ between $F_C(x-\delta)$ and $F_C(x+\delta)$ with that error. The total variation approximation from Theorem~\ref{wasserstein}'s proof, for $q=2$, and the concentration bound prove \eqref{cdferr}.
+ 
+\paragraph{Acknowledgment.} OpenAI models assisted with the mathematical exploration and preparation of the manuscript.
+\begin{thebibliography}{9}
+\bibitem{BD} N. H. Bingham and R. A. Doney, On higher-dimensional analogues of the arc-sine law, \emph{J. Appl. Probab.} 25 (1988), 120--131.
+\bibitem{Desbois} J. Desbois, Occupation times for planar and higher dimensional Brownian motion, \emph{J. Phys. A: Math. Theor.} 40 (2007), 2251--2262.
+\bibitem{ES} P. A. Ernst and L. Shepp, On occupation times of the first and third quadrants for planar Brownian motion, \emph{J. Appl. Probab.} 54 (2017), 337--342, \href{https://arxiv.org/abs/1602.07605}{arXiv:1602.07605}.
+\bibitem{ADP} F. Aurzada, L. Döring and H. H. Pitters, Occupation times and areas derived from random sampling, \href{https://arxiv.org/abs/2406.09886}{arXiv:2406.09886}; Ann. Inst. H. Poincaré Probab. Statist. (2026).
+\bibitem{Pitters} H. H. Pitters, Lévy's second arcsine law via the ballot theorem, \href{https://arxiv.org/abs/2505.12374}{arXiv:2505.12374}.
+\bibitem{RY} D. Revuz, M. Yor, \emph{Continuous Martingales and Brownian Motion}, 3rd ed., Springer, 1999.
+\end{thebibliography}
+\end{document}

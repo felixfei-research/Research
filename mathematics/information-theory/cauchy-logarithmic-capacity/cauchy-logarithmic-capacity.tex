@@ -1,0 +1,586 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cau}{\mathrm C}
+\newcommand{\KL}{\mathrm D}
+\newcommand{\I}{\mathrm I}
+\title{Capacity under logarithmic input constraints and the Cauchy strength problem}
+\author{Dongting Fei}
+\date{January 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the nature of the capacity-achieving input of a scalar Cauchy
+channel under Verd\'u's input-strength constraint. When the allowed strength
+is at least twice the noise scale, capacity has an explicit digamma formula
+and the unique optimal input is a continuous Cauchy scale mixture. Below this
+threshold the unique optimum has countably infinite discrete support with no
+finite accumulation point. For arbitrary additive noise in dimension $d$ with
+finite differential entropy and finite logarithmic moment, the capacity subject
+to $\E\log(1+|X|^2/\gamma^2)\le b$ is attained, uses the full budget, and tends
+to $db/2$ as $\gamma\downarrow0$. For regular shift divergence and a positive noise moment the sharp first correction depends only on $d$,
+$b$, and the noise entropy; for scalar Cauchy noise it is $\sqrt{b\gamma/(\pi\lambda)}$.
+Capacity per unit input strength is infinite. We also refute the proposed Cauchy entropy-strength
+concavity and addition inequality, and show that Cauchy noise is not least
+favorable at any positive Cauchy input scale under a fixed strength constraint.
+\end{abstract}
+
+\section{Introduction}
+Let $\cau_s$ denote a centered Cauchy law of scale $s>0$, with density
+$q_s(x)=s/[\pi(s^2+x^2)]$, and write $V\sim\cau_1$. Verd\'u \cite{verdu}
+defines the strength $\zeta(X)$ as the infimum of $\gamma>0$ for which
+$\E\log(1+X^2/\gamma^2)\le\log4$. The entropy strength is
+$N_c(X)=e^{h(X)}/(4\pi)$, where entropies and mutual informations are in nats.
+A Cauchy law of scale $s$ has strength and entropy strength $s$.
+
+Unlike an average power constraint, strength imposed on a Cauchy channel
+input and strength imposed on its output lead to different optimization
+problems. Fahs and Abou-Faycal \cite{fahs2014} solved the Cauchy channel
+under the output-adapted constraint
+\[
+ \E\log\big((A+\lambda)^2/A^2+X^2/A^2\big)\le\log4,
+\]
+for $A\ge\lambda$, where $\lambda$ is the noise scale. Their optimal input is
+$\cau_{A-\lambda}$. This is not the input-strength constraint
+$\E\log(1+X^2/\gamma^2)\le\log4$. Verd\'u \cite[Items 101--105]{verdu}
+gave numerical evidence that Cauchy inputs can be suboptimal under the latter
+constraint and left its capacity per unit input strength unknown.
+General support and existence results for additive channels under
+super-logarithmic costs were developed by Fahs and Abou-Faycal
+\cite{fahsfinite,fahssupport}; the logarithmic cost in the problem here is
+at the limiting order. Recent results for Cauchy channels under average power
+constraints \cite{pang} and output logarithmic constraints \cite{lee} address
+different cost models.
+
+We first establish an existence and non-escape theorem and the discontinuity
+of capacity at vanishing strength for all additive noise with finite entropy
+and logarithmic moment. This provides the compactness needed for a sharp
+support transition of the Cauchy optimizer. We then derive the explicit
+capacity on the continuous side using the output entropy maximum and a
+positive Cauchy scale decomposition. On the discrete side, an analytic
+continuation of the optimality condition and a bound on its multiplier
+force infinite, locally finite support.
+
+The entropy-strength concavity and the addition inequality in
+\cite[Item 119(a), Eq.~(354)]{verdu} are false. Moreover, the least-favorable
+noise property considered in \cite[Item 106]{verdu} fails, even among smooth
+even perturbations of the Cauchy noise with exactly the same strength.
+The earlier scalar formula for the entropy maximum under logarithmic moments
+\cite[Theorem 4]{verdu} is used explicitly below.
+
+\section{Logarithmic cost: attainment and vanishing-strength limit}
+For $d\ge1$, take independent noise $W$ in $\R^d$ with an absolutely
+continuous law satisfying $h(W)\in\R$ and $\E\log(1+|W|)<\infty$.
+Put $c_\gamma(x)=\log(1+|x|^2/\gamma^2)$ and
+\[
+ C_\gamma(b)=\sup_{\E c_\gamma(X)\le b}\I(X;X+W),\qquad \gamma,b>0.
+\]
+The supremum is over arbitrary input probability laws.
+
+\begin{theorem}\label{thm:general}
+For every $b,\gamma>0$, $C_\gamma(b)$ is finite and attained; every optimizer
+has cost $b$. Furthermore,
+\[
+ C_\gamma(b)>\frac{db}{2},\qquad
+ C_\gamma(b')>C_\gamma(b)+\frac d2(b'-b)\quad(b'>b),
+ \qquad
+ \lim_{\gamma\downarrow0} C_\gamma(b)=\frac{db}{2}.
+\]
+\end{theorem}
+
+We give preliminary entropy details. For $\delta>0$ let $Q_\delta$ be the
+probability law with density $k_\delta(1+|y|)^{-d-\delta}$.
+If $X$ has finite logarithmic moment, so does $Y=X+W$, because
+$1+|x+w|\le(1+|x|)(1+|w|)$. The relative entropy chain rule gives
+\begin{equation}\label{eq:chain}
+ \I(X;Y)+\KL(P_Y\Vert Q_\delta)
+ = -h(W)-\E\log q_\delta(Y)<\infty .
+\end{equation}
+Indeed the right side is the mean conditional divergence of the shifted noise
+laws relative to $Q_\delta$. Thus all entropies in this identity are finite
+and $\I(X;Y)=h(Y)-h(W)$. Since
+$\log(1+|x|)-c_\gamma(x)/2$ is bounded for fixed $\gamma$, this also bounds
+$C_\gamma(b)$.
+
+\begin{lemma}[Escaping-cost bound]\label{lem:escape}
+If $P_{X_j}\Rightarrow P_X$, $\E c_\gamma(X_j)\le b$, and
+$c=\E c_\gamma(X)$, then $c\le b$ and
+\[
+ \limsup_j \I(X_j;X_j+W)
+ \le \I(X;X+W)+\frac d2(b-c).
+\]
+\end{lemma}
+\begin{proof}
+The cost inequality follows by lower semicontinuity. The function
+\[
+ F(x)=\E\log(1+|x+W|)
+\]
+is continuous and $F(x)-\tfrac12c_\gamma(x)$ is bounded and continuous:
+the difference between $\log(1+|x+w|)$ and $\log(1+|x|)$ is in absolute
+value at most $\log(1+|w|)$. Therefore
+\[
+ \limsup_j\E F(X_j)\le\E F(X)+(b-c)/2.
+\]
+The outputs converge weakly. Lower semicontinuity of relative entropy
+in \eqref{eq:chain} bounds the limsup of the mutual informations by
+$\I(X;X+W)+(d+\delta)(b-c)/2$. Send $\delta$ to zero.
+\end{proof}
+
+\begin{lemma}[Rare broad signals]\label{lem:rare}
+Given any input $X$ of cost $c<b$ and finite logarithmic moment,
+there exists an input $\widetilde X$ of cost $b$ such that
+\[
+ \I(\widetilde X;\widetilde X+W)>
+ \I(X;X+W)+\frac d2(b-c).
+\]
+\end{lemma}
+\begin{proof}
+Let $U_A$ be uniform on the radius $A$ ball and write $J(X)=\I(X;X+W)$.
+For $p\in(0,1)$ choose $A=A_p>0$ so that the mixture of $X$ with
+probability $1-p$ and $U_A$ with probability $p$ has cost $b$.
+This is possible since $\E c_\gamma(U_A)$ increases continuously from
+zero to infinity. If $U_1$ is uniform on the unit ball, then
+\[
+ \E c_\gamma(U_A)=2\log(A/\gamma)
+    +\E\log\big(|U_1|^2+(\gamma/A)^2\big)
+    =2\log A+O(1).
+\]
+The last expectation has a finite limit by the integrability of
+$\log|U_1|$. Hence $\log A=(b-c)/(2p)+O(1)$.
+The entropy of $U_A+W$ is at least $h(U_A)$ by conditioning on $W$;
+all needed entropies are finite by \eqref{eq:chain}. Thus
+$J(U_A)\ge d\log A+O(1)$.
+
+Write $B$ for the mixture label. With the decision rule
+$|\widetilde X+W|>\sqrt A$, the probability of error under the first branch
+is at most $\mathbb P(|X+W|>\sqrt A)=o(1/\log A)=o(p)$,
+because the first-branch output has finite logarithmic moment. Under
+the second branch the error is at most $A^{-d/2}$, by conditioning on
+$W$ and using the uniform-ball density bound. Hence the total error
+is $o(p)$, and the binary entropy bound yields
+$\I(B;\widetilde X+W)\ge (1+o(1))p\log(1/p)$.
+The chain rule and conditional independence of the label and the output
+given the input give
+\[
+ J(\widetilde X)=(1-p)J(X)+pJ(U_A)+\I(B;\widetilde X+W)
+ \ge J(X)+\frac d2(b-c)+p\log(1/p)(1+o(1))-O(p).
+\]
+For sufficiently small positive $p$ this is the strict inequality.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:general}]
+A maximizing sequence is tight because $c_\gamma(x)\to\infty$ as
+$|x|\to\infty$. Along a subsequence let its laws converge to $P_X$, of
+cost $c\le b$. Lemma~\ref{lem:escape} and Lemma~\ref{lem:rare} show that
+$c<b$ would contradict optimality of the supremum. Hence $c=b$ and the
+limsup bound proves attainment. The same rare-signal argument excludes
+slack for any optimizer, gives $C_\gamma(b)>db/2$ by taking $X=0$, and
+gives the claimed strict increase at rate $d/2$ by using an optimizer for
+the smaller budget.
+
+It remains to bound the capacity as $\gamma\downarrow0$. Fix $r>0$ and
+split the input by the event $B=\mathbf1_{\{|X|>r\}}$, whose probability
+$p$ is bounded by $b/c_\gamma(r)\to0$. For the small branch, uniformly over
+laws supported in the radius $r$ ball, the output laws tend to $P_W$ in
+total variation as $r\downarrow0$ (translation continuity in $L^1$ of
+the noise density). Their expectations of $\log(1+|Y|)$ tend to its
+noise expectation, since a shift by at most $r$ changes that logarithm
+by at most $\log(1+r)$. Lower semicontinuity of the relative entropy in
+\eqref{eq:chain} consequently gives
+$\sup_{|X|\le r} J(X)\to0$ as $r\downarrow0$.
+
+Apply the entropy upper bound from \eqref{eq:chain} to the large branch:
+\[
+ p\,J(X\mid B=1)\le p K_\delta+
+    (d+\delta)\E[\log(1+|X|)\mathbf1_{\{|X|>r\}}],
+\]
+where $K_\delta$ is independent of the input and $\gamma$. For
+$0<\gamma\le r/(1+r)$ and $|x|>r$ one has
+$\log(1+|x|)\le\log(|x|/\gamma)\le c_\gamma(x)/2$.
+The label mutual information is at most its binary entropy, which
+tends uniformly to zero as $\gamma\downarrow0$. Hence
+\[
+ \limsup_{\gamma\downarrow0}C_\gamma(b)
+ \le \sup_{|X|\le r} J(X)+(d+\delta)b/2 .
+\]
+Sending $r,\delta$ to zero and using the lower bound completes the proof.
+\end{proof}
+
+\section{Exact transition for the scalar Cauchy channel}
+The following elementary Poisson kernel identity will be useful:
+\begin{equation}\label{eq:poisson}
+ \int_{\R}q_s(w)\log(a^2+(x+w)^2)\,dw
+   =\log((a+s)^2+x^2),\qquad a,s>0 .
+\end{equation}
+For example this is the Poisson extension of $2\log|x+ia|$ in the
+upper half-plane, or follows by differentiating in $a$ and applying
+$q_s*q_a=q_{s+a}$, then comparing the limits as $a\to\infty$.
+For real $x$, the shifted-noise divergence is therefore
+\begin{equation}\label{eq:shift}
+ \KL(q_s(\cdot-x)\Vert q_s)=\log(1+x^2/(4s^2)).
+\end{equation}
+
+\begin{theorem}\label{thm:cauchy}
+Let $W\sim\cau_\lambda$, $b=\log4$ and $\gamma>0$. There is a unique
+capacity-achieving input for $C_\gamma(b)$. If $\gamma\ge2\lambda$,
+put $a=\gamma-\lambda$ and let $\mu\in(1/2,1)$ solve
+\[
+ \psi(\mu)-\psi(\mu-1/2)=b+2\log(\gamma/a),
+\]
+where $\psi$ is the digamma function. Then
+\begin{equation}\label{eq:capacity}
+ C_\gamma(b)=
+ \log\frac{a\,\mathrm B(1/2,\mu-1/2)}{4\pi\lambda}
+   +\mu\big(\psi(\mu)-\psi(\mu-1/2)\big).
+\end{equation}
+The optimal output density is proportional to $(a^2+y^2)^{-\mu}$;
+the optimal input is the continuous mixture described in the proof below.
+If $0<\gamma<2\lambda$, the unique optimal input is discrete with
+countably infinite support and no finite accumulation point. For every
+$\gamma>0$ it is symmetric. Moreover
+\[
+ \lim_{\gamma\downarrow0}C_\gamma(\log4)=\log2,
+ \qquad
+ \sup_{\gamma>0}\frac{C_\gamma(\log4)}{\gamma}=\infty .
+\]
+\end{theorem}
+
+\begin{proof}[Continuous regime and uniqueness]
+Existence, full cost and the last conclusions about vanishing strength
+follow from Theorem~\ref{thm:general}. The output entropy is strictly
+concave in its density; convolution by $q_\lambda$ is injective on
+probability laws because its characteristic function is everywhere
+nonzero. This proves uniqueness, and invariance under reflection
+gives symmetry.
+
+When $a=\gamma-\lambda>0$, \eqref{eq:poisson} gives exactly
+\begin{equation}\label{eq:cost-transfer}
+ \E\log(1+Y^2/a^2)
+ =\E c_\gamma(X)+2\log(\gamma/a),\qquad Y=X+W.
+\end{equation}
+Under the output constraint on the right, the unique maximum-entropy
+density is
+\[
+ p_{a,\mu}(y)=\frac{(1+y^2/a^2)^{-\mu}}
+                    {a\,\mathrm B(1/2,\mu-1/2)},
+ \quad \mu>\tfrac12,
+\]
+as follows either from the relative entropy inequality or from
+\cite[Theorem 4]{verdu}. Its log moment is
+$L(\mu)=\psi(\mu)-\psi(\mu-1/2)$, obtained by differentiating the beta
+normalization. This is strictly decreasing from infinity to zero
+(its derivative is minus the variance of the log cost);
+$L(1)=2\log2=b$. Thus the specified constraint uniquely selects
+$\mu\in(1/2,1)$.
+
+It is essential that this output entropy maximum actually be realizable
+by the channel. The Stieltjes identity
+\[
+ (a^2+y^2)^{-\mu}
+ =\frac{\sin(\pi\mu)}{\pi}
+   \int_0^\infty\frac{u^{-\mu}}{a^2+y^2+u}\,du
+\]
+represents $p_{a,\mu}$ as a positive mixture of $q_{\sqrt{a^2+u}}$.
+The mixing density in $u>0$ is proportional to
+$u^{-\mu}/\sqrt{a^2+u}$; it is integrable because $1/2<\mu<1$.
+If $a\ge\lambda$, take the input to be the mixture of the centered
+Cauchy laws of scales $\sqrt{a^2+u}-\lambda$ with identical weights,
+independently of $W$. The scales are positive almost surely even at
+$a=\lambda$. By stability of Cauchy laws its output is exactly
+$p_{a,\mu}$. Equation \eqref{eq:cost-transfer} gives input cost $b$.
+Subtracting $h(W)=\log(4\pi\lambda)$ from the output entropy proves
+\eqref{eq:capacity}. This input is absolutely continuous and has full
+support.
+\end{proof}
+
+\begin{proof}[Discrete regime]
+Fix $0<\gamma<2\lambda$, and abbreviate $C=C_\gamma(b)$.
+Let $P$ be the optimizer and $p_Y=q_\lambda*P$ its output density.
+As the capacity is finite and concave in the log-cost budget, let
+$\kappa$ be a supergradient at $b>0$. Theorem~\ref{thm:general}
+implies $\kappa>1/2$. The usual one-input variation yields the
+optimality condition
+\begin{equation}\label{eq:kkt}
+ D(x):=\KL(q_\lambda(\cdot-x)\Vert p_Y)
+ \le C+\kappa(c_\gamma(x)-b),
+\end{equation}
+with equality on the support of $P$.
+For completeness, the one-point mixture $(1-\varepsilon)P+\varepsilon\delta_x$
+changes mutual information by
+$\varepsilon(D(x)-C)-\KL((1-\varepsilon)p_Y+\varepsilon q_\lambda(\cdot-x)\Vert p_Y)$.
+The last term is $O(\varepsilon^2)$ for fixed $x$, because
+$p_Y(y)\ge k/(1+y^2)$ by any fixed positive mass of $P$ on a bounded interval,
+while $q_\lambda(y-x)\le K_x/(1+y^2)$.
+The supergradient inequality thus gives \eqref{eq:kkt}. Its integral
+against $P$ is equality by full cost, and continuity of both sides
+gives equality on the support.
+
+We next show that $D(x)$ admits a holomorphic extension to the strip
+$|\operatorname{Im}x|<2\lambda$. The output $p_Y(z)=\int q_\lambda(z-u)\,dP(u)$
+is holomorphic and has positive real part when $|\operatorname{Im}z|<\lambda$:
+the real part of $\lambda^2+(z-u)^2$ is strictly positive.
+On any closed substrip $|\operatorname{Im}z|\le\eta_0<\lambda$,
+the modulus of $p_Y(z)$ is bounded above, and its real part is bounded
+below by $k_{\eta_0}/(1+|\operatorname{Re}z|^2)$, again by the mass in a
+fixed interval (use the real part of the reciprocal denominator).
+Its principal logarithm is holomorphic there and has growth at most
+$K_{\eta_0}+2\log(1+|\operatorname{Re}z|)$.
+For each $|\eta|<\lambda$ the function
+\[
+ G_\eta(z)=\int_{\R}q_\lambda(y+i\eta-z)\log p_Y(y+i\eta)\,dy
+\]
+is holomorphic on $|\operatorname{Im}z-\eta|<\lambda$.
+For real $z$ it agrees with $G_0(z)$ by contour translation, since the
+kernel poles are outside the region traversed and the vertical
+integrals vanish with bound $O(R^{-2}\log R)$.
+The identity theorem patches these functions on their overlaps
+(each contains the real line) to the indicated strip. Since
+$D(x)=-h(W)-G_0(x)$, this proves the claim.
+
+If the support of $P$ had a finite accumulation point, equality in
+\eqref{eq:kkt} and the identity theorem would give
+$D(z)=C+\kappa(\log(1+z^2/\gamma^2)-b)$ on
+$|\operatorname{Im}z|<\gamma$. The right-hand side diverges along
+$z=is$, $s\uparrow\gamma$, with $\kappa>0$; the left-hand side is holomorphic
+at $i\gamma$ because $\gamma<2\lambda$. This is impossible.
+The support is therefore a closed locally finite subset of $\R$,
+and the law is discrete.
+
+Finally, \eqref{eq:shift} and $\gamma\le2\lambda$ give
+\[
+ C=\E\KL(q_\lambda(\cdot-X)\Vert q_\lambda)
+       -\KL(p_Y\Vert q_\lambda)
+ \le b-\KL(p_Y\Vert q_\lambda)<b.
+\]
+The last divergence is strictly positive: if $p_Y=q_\lambda$,
+injectivity forces $X=0$, contradicting the positive optimal value.
+Setting $x=0$ in \eqref{eq:kkt} now yields $\kappa\le C/b<1$.
+If the support were bounded, $p_Y(y)$ would be bounded both above
+and below by positive multiples of $(1+y^2)^{-1}$, and
+\eqref{eq:poisson} would give
+$D(x)=2\log|x|+O(1)$ as $|x|\to\infty$. Since
+$c_\gamma(x)=2\log|x|+O(1)$, this contradicts \eqref{eq:kkt}
+with $\kappa<1$. The support is unbounded, hence countably infinite.
+\end{proof}
+
+\section{Sharp low-strength asymptotics}
+The logarithmic-budget discontinuity has a quantitative refinement
+under mild additional regularity of the noise. Write
+$\omega_{d-1}=|\mathbb S^{d-1}|$ for the surface area of the unit
+sphere (with $\omega_0=2$).
+
+\begin{theorem}\label{thm:low}
+Under the hypotheses of Theorem~\ref{thm:general}, assume in addition
+that $\E|W|^q<\infty$ for some $q>0$ and that the shift divergence
+$D_W(x)=\KL(P_{W+x}\Vert P_W)$ is locally bounded on $\R^d$ and
+$D_W(x)=O(|x|^2)$ near zero. Then, for every fixed $b>0$,
+\[
+ C_\gamma(b)=\frac{db}{2}+
+  2\sqrt{\frac{b\,e^{-h(W)}\,\omega_{d-1}}{2}}\,\gamma^{d/2}
+  +o(\gamma^{d/2})
+ \qquad (\gamma\downarrow0).
+\]
+In particular, for scalar Cauchy noise of scale $\lambda$,
+\[
+ C_\gamma(b)=\frac b2+\sqrt{\frac{b\gamma}{\pi\lambda}}
+                 +o(\sqrt\gamma).
+\]
+\end{theorem}
+\begin{proof}
+Write $h_0=h(W)$ and $K_0=e^{-h_0}$. Put
+$m_0=K_0\omega_{d-1}/2$, $\delta=\sqrt{m_0\gamma^d/b}$,
+and $\kappa=d/2+\delta$.
+By local boundedness of $D_W$ choose $R=R_\gamma\to\infty$
+so slowly that for $1\le|x|\le R$ one has
+$D_W(x)\le(d/2)\log(1+\gamma^{-2})$.
+For $|x|\le1$, after increasing the constant in the local quadratic
+bound, $D_W(x)\le A|x|^2$; by concavity of $u\mapsto\log(1+u)$
+and the diverging logarithmic factor, this is at most
+$(d/2)c_\gamma(x)$ for small $\gamma$.
+Consequently $D_W(x)\le\kappa c_\gamma(x)$ for $|x|\le R$.
+
+For the upper bound define the reference output density
+\[
+ \begin{gathered}
+ Q(y)=\frac{p_W(y)+K(1+|y|^2/\gamma^2)^{-\kappa}}{Z},\\
+ K=K_0\exp\big(2\kappa\E\log(1+|W|/R)\big),\qquad
+ Z=1+\frac{K\gamma^d\omega_{d-1}}2\mathrm B(d/2,\delta).
+ \end{gathered}
+\]
+For $|x|\le R$, retaining the noise term in the numerator
+bounds $\KL(P_{W+x}\Vert Q)$ by
+$\log Z+D_W(x)\le\log Z+\kappa c_\gamma(x)$.
+For $|x|>R$, the triangle inequality yields
+\[
+ \log(\gamma^2+|x+W|^2)-\log(\gamma^2+|x|^2)
+ \le 2\log(1+|W|/R).
+\]
+Retaining the other term in the numerator of $Q$ therefore bounds
+the divergence by
+\[
+ \log Z-h_0-\log K+
+     \kappa c_\gamma(x)+2\kappa\E\log(1+|W|/R)
+ =\log Z+\kappa c_\gamma(x).
+\]
+Thus the output-reference entropy identity bounds
+$C_\gamma(b)\le\log Z+\kappa b$.
+By dominated convergence $K\to K_0$; also
+$\delta\mathrm B(d/2,\delta)\to1$. This gives
+\[
+ C_\gamma(b)\le db/2+2\sqrt{bm_0\gamma^d}+o(\gamma^{d/2}).
+\]
+
+For the lower bound take $p=\sqrt{bm_0\gamma^d}$ and
+$T=\gamma^{-M}$ for a fixed $M>0$ with $Mq>d/2$. With probability
+$1-p$ transmit zero, and with probability $p$ transmit $X_*=e^L\Theta$,
+where $\Theta$ is uniform on $\mathbb S^{d-1}$, independent of
+$L=\log T+E_m$ and $E_m$ is exponential of mean $m>0$.
+Choose $m$ so that $p\E c_\gamma(X_*)=b$. The cost is continuous and
+strictly increasing in $m$, from $p\log(1+T^2/\gamma^2)<b$ for
+small $\gamma$ to infinity, so such $m$ exists.
+On this support,
+$c_\gamma(X_*)=2(L-\log\gamma)+O(\gamma^2/T^2)$ uniformly, hence
+\[
+ \E L=\frac b{2p}+\log\gamma+o(1),\qquad
+ m\sim\frac b{2p}.
+\]
+The polar change of variables gives
+$h(X_*)=\log\omega_{d-1}+1+\log m+d\E L$
+(the exponent $d$ includes the exponential change of the radius).
+The rare-branch mutual information is at least $h(X_*)-h_0$.
+The mixture label is detectable by the threshold $|Y|>T/2$:
+under either branch a wrong decision requires $|W|\ge T/2$.
+Its probability is $O(T^{-q})=O(\gamma^{Mq})$ by the moment assumption;
+the binary entropy of this error is $o(p)$. Hence
+$\I(B;Y)\ge p\log(1/p)+p+o(p)$.
+The chain rule gives
+\[
+ \begin{split}
+ C_\gamma(b)
+ &\ge db/2+p\left[d\log\gamma-2\log p+
+          \log(b\omega_{d-1}/2)+2-h_0\right]+o(p)\\
+ &=db/2+2\sqrt{bm_0\gamma^d}+o(\gamma^{d/2}).
+ \end{split}
+\]
+For scalar Cauchy noise the assumptions follow from \eqref{eq:shift}
+and finite moments of all orders $0<q<1$.
+Together with $h(W)=\log(4\pi\lambda)$ and $\omega_0=2$,
+this gives the stated specialization. The same hypotheses also apply
+to nondegenerate Gaussian noise.
+\end{proof}
+
+\section{Failure of Cauchy input optimality and least favorability}
+\begin{proposition}\label{prop:perturb}
+For every $\gamma,\lambda>0$, a Cauchy input $\cau_\gamma$ is not optimal
+for the Cauchy noise channel of scale $\lambda$ at input strength $\gamma$.
+In fact
+$C_\gamma(\log4)>\log(1+\gamma/\lambda)$.
+For every Cauchy input scale $t>0$, a Cauchy noise law of scale $1$
+is not least favorable among independent noises of strength $1$:
+there exists an even, strictly positive smooth noise density of that
+strength with smaller mutual information.
+\end{proposition}
+\begin{proof}
+Here is a common variation. For any scale $s>0$ write
+$l(x)=\log(1+x^2/s^2)$. Let $g$ be a smooth even function not in the
+span of $1,l$ on any interval. Choose a smooth compactly supported
+nonnegative even weight $\chi$, positive on a nonempty interval, and
+project $g$ onto the span of $1,l$ in $L^2(\chi q_s\,dx)$. If $r$ is the
+residual of this projection, put $\phi=\chi r$. Then $\phi$ is bounded,
+even, and smooth,
+\[
+ \int q_s\phi=\int q_s l\phi=0,\qquad
+ \int q_sg\phi=\int\chi q_s r^2>0.
+\]
+For sufficiently small signed $\varepsilon$ the density
+$q_s(1+\varepsilon\phi)$ is positive, smooth, even and has strength
+exactly $s$. The differentiated entropy expressions below are valid
+by dominated convergence: the density and its convolution perturbation
+are bounded above and below by constant multiples of the respective
+unperturbed Cauchy densities, and their log moments are finite.
+
+For the input variation take $s=\gamma$ and fix the noise $\cau_\lambda$.
+By \eqref{eq:poisson}, the derivative of the output entropy minus noise
+entropy at $\varepsilon=0$ is $\int q_s\phi g$ for
+$g(x)=\log(x^2+(\gamma+2\lambda)^2)$.
+This is not affine in $l$, as the scale $\gamma+2\lambda$ differs
+from $\gamma$. The positive derivative strictly improves on the input
+value $\log(1+\gamma/\lambda)$.
+
+For the noise variation take $s=1$, holding the input $\cau_t$ fixed.
+The derivative of $h(\cau_t+W)-h(W)$ is $\int q_1\phi g$ with
+\[
+ g(x)=\log\frac{x^2+(1+2t)^2}{1+x^2}.
+\]
+This bounded nonconstant function is not affine in $l$.
+Choosing negative $\varepsilon$ gives strictly smaller mutual information
+while preserving the strength of the noise. Scale invariance gives
+the analogous counterexample for any noise strength.
+\end{proof}
+
+\section{Failure of entropy-strength concavity}
+\begin{proposition}\label{prop:concavity}
+For every nondegenerate centered Gaussian $G$ independent of $V\sim\cau_1$,
+the function $t\mapsto N_c(G+tV)$ is not concave on $(0,\infty)$.
+Moreover, for all sufficiently large $t$,
+\[
+ N_c(G+tV)<N_c(G)+N_c(tV).
+\]
+\end{proposition}
+\begin{proof}
+The relative entropy chain rule relative to $q_1$ and \eqref{eq:shift}
+give, with $\sigma^2=\E G^2$,
+\[
+ 0< h(V+G/t)-h(V)=\I(G/t;V+G/t)
+ \le \E\log(1+G^2/(4t^2))\le\sigma^2/(4t^2).
+\]
+The strict inequality follows because independence of the input and
+the output would imply identical shifted Cauchy conditional laws for
+almost every input, impossible for a nondegenerate Gaussian.
+Consequently
+\[
+ 0<N_c(G+tV)-t
+ \le t\big(e^{\sigma^2/(4t^2)}-1\big)\longrightarrow0 .
+\]
+A positive concave function on $(0,\infty)$ cannot converge to zero
+at infinity: a strictly negative secant slope would force it below
+zero. Subtracting a linear function preserves concavity, so the
+first inequality disproves concavity of the entropy strength.
+The limit and $N_c(G)>0$ disprove the addition inequality for large $t$.
+\end{proof}
+
+The logarithmic-budget result concerns input-constrained capacity.
+It does not change the output-constrained formula in
+\cite{fahs2014,verdu}. The exact capacity value on the discrete side
+of Theorem~\ref{thm:cauchy} remains an optimization over its unique
+discrete maximizing law.
+
+\paragraph{AI assistance.} OpenAI models assisted the research and manuscript preparation.
+
+\begin{thebibliography}{9}
+\bibitem{verdu} S. Verd\'u, The Cauchy distribution in information theory,
+\emph{Entropy} \textbf{25} (2023), 346. \href{https://doi.org/10.3390/e25020346}{doi:10.3390/e25020346}.
+\bibitem{fahs2014} J. Fahs and I. Abou-Faycal, A Cauchy input achieves the
+capacity of a Cauchy channel under a logarithmic constraint,
+\emph{2014 IEEE International Symposium on Information Theory}, 3077--3081. \href{https://doi.org/10.1109/isit.2014.6875400}{doi:10.1109/isit.2014.6875400}.
+\bibitem{fahsfinite} J. Fahs and I. Abou-Faycal, On the finiteness of the
+capacity of continuous channels, \emph{IEEE Trans. Commun.} \textbf{64} (2016), 166--173; \href{https://arxiv.org/abs/1504.03814}{arXiv:1504.03814}.
+\bibitem{fahssupport} J. Fahs and I. Abou-Faycal, On properties of the support
+of capacity-achieving distributions for additive noise channel models with
+input cost constraints, \emph{IEEE Trans. Inf. Theory} \textbf{64} (2018), 1825--1844;
+\href{https://arxiv.org/abs/1602.00878}{arXiv:1602.00878}.
+\bibitem{pang} S. Pang and W. Zhang, Information rates of channels with additive white
+Cauchy noise, \emph{IEEE Commun. Lett.} (2025);
+\href{https://doi.org/10.1109/lcomm.2024.3502753}{doi:10.1109/lcomm.2024.3502753}.
+\bibitem{lee} Y.-C. Lee and M.-H. Hsieh, On the capacity of zero-drift first arrival
+position channels in diffusive molecular communication,
+\href{https://arxiv.org/abs/2201.11383}{arXiv:2201.11383v3} (2023).
+\end{thebibliography}
+\end{document}

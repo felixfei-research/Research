@@ -1,0 +1,153 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry}
+\usepackage[hidelinks]{hyperref}
+\geometry{margin=1.08in}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\M}{\mathbf M}
+\newcommand{\spt}{\operatorname{spt}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\VC}{V_C}
+\title{The sharp relative isoperimetric inequality in Cartan--Hadamard manifolds}
+\author{Felix Dongting Fei}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+The Euclidean half-ball isoperimetric inequality holds outside every closed convex set in a Cartan--Hadamard manifold, in all dimensions, with equality precisely for isometrically embedded half-balls whose flat face lies in the obstacle. This resolves the higher-dimensional question of Choe and Ritor\'{e}. We prove a sharp relative filling theorem for integral currents in arbitrary complete CAT$(0)$ spaces, using convex gluing of two entire copies of the ambient space along the obstacle and the sharp absolute filling inequality of OpenAI and Lytchak. Retraction onto the two copies bounds the relative filling mass. Lytchak's rigidity theorem and the involution exchanging the copies characterize equality through an isometrically embedded Euclidean half-ball. Top-dimensional constancy yields the domain inequality and its equality case.
+\end{abstract}
+
+\section{Introduction}
+Write $\omega_d$ for the volume of the Euclidean unit $d$-ball. A Cartan--Hadamard manifold is a complete simply connected Riemannian manifold of nonpositive sectional curvature. Given a closed convex subset $C$ of such a manifold $M^d$, the relative perimeter of a region $D\subset M\setminus C$ is its perimeter counted only in the open exterior $M\setminus C$. Reflection in a Euclidean hyperplane shows that a half-ball of volume $V$ has hemispherical boundary area $d(\omega_d/2)^{1/d}V^{(d-1)/d}$. Choe and Ritor\'{e} \cite[Introduction, (1.1)]{CR} asked whether this bound remains valid outside a convex set in a Cartan--Hadamard manifold. Choe \cite[p.~376]{Choe} also asked for the equality characterization by Euclidean half-balls. The comparison in dimension two is due to Choe; Choe--Ritor\'{e} \cite{CR} proved the dimension-three comparison, including the negatively curved model, and Choe \cite{Choe} proved the Euclidean bound in dimension four by a relative double-cover argument. Kloeckner and Kuperberg \cite[Theorem 1.8]{KK} subsequently gave a broader treatment of reflecting regions in dimensions two and four.
+
+For Euclidean ambient space the general-dimensional relative inequality and its smooth-obstacle rigidity were proved by Choe, Ghomi and Ritor\'{e} \cite{CGR}; Fusco and Morini \cite[Theorem 1.2]{FM} settled rigidity for arbitrary convex obstacles with nonempty interior. Krummel \cite{Krummel} proved the sharp Euclidean relative inequality for area-minimizing integral currents of arbitrary codimension outside smooth convex obstacles.
+
+\begin{theorem}\label{thm:main}
+Let $M^d$ be a Cartan--Hadamard manifold, $d\geq2$, and $C\subset M$ a nonempty proper closed convex set. Every finite-volume set $D\subset M\setminus C$ of finite perimeter in $M$ satisfies
+\[
+ P(D;M\setminus C)^d\ \geq\ \frac{d^d\omega_d}{2}\,\vol(D)^{d-1}.
+\]
+If $D$ has positive volume, equality holds if and only if $D$ agrees up to null sets with the open part of a Euclidean half-ball isometrically embedded in $M$, with its closed flat face contained in $C$ and all other points outside $C$. The embedding of the closed half-ball preserves ambient Riemannian distances.
+\end{theorem}
+
+In particular, the theorem proves the comparison and half-ball rigidity in the previously open dimensions $d>4$ for the bounded piecewise smooth domains in the original questions, as well as for finite-perimeter sets without a boundedness or smoothness condition on the obstacle. The constant is attained in Euclidean space with a half-space obstacle.
+
+For the absolute problem Agnoletto, da Silva, Nardulli and Resende \cite[Theorem 1.1]{ADNR} established the generalized Cartan--Hadamard comparison and rigidity in all dimensions, with an extension to spaces with two-sided Alexandrov curvature bounds. The relative problem has a different boundary measure. OpenAI \cite[Theorem 1.1]{OAI} proved the sharp Euclidean filling inequality for compactly supported integral cycles in proper CAT$(0)$ spaces of cycle dimension at least two. Lytchak \cite[Theorems 1.1 and 1.2]{Lytchak} extended the inequality to cycles of all positive dimensions in complete CAT$(0)$ spaces, without the compactness assumptions, and proved equality rigidity by an isometrically embedded Euclidean ball. We use these absolute theorems.
+
+In Choe's earlier double-cover method the two domains are attached only along their wet boundary \cite[Section 2]{Choe}, and the argument is based on Croke's geodesic comparison in dimension four. The construction here instead glues two entire ambient spaces along the whole convex obstacle, allowing paths through the obstacle. The relative current is the antisymmetric difference of its copies. The convex gluing theorem and metric projection allow both halves of an absolute filling to be used separately. Moreover, an absolute equality ball is invariant under the involution interchanging the ambient copies. Its fixed set must be a hyperplane section, yielding precisely a relative equality half-ball.
+
+We formulate the argument for integral metric currents \cite{AK}. Write $\mathbf I_j(X)$ for the integral $j$-currents in a complete metric space $X$. Given a closed set $C\subset X$, define the exterior mass
+\[
+ \M_C(T)=\|T\|(X\setminus C)
+\]
+of a current $T$. For a relative integral cycle $B\in\mathbf I_{d-1}(X)$, meaning $\spt\partial B\subset C$, a relative filling is a current $T\in\mathbf I_d(X)$ satisfying $\spt(\partial T-B)\subset C$. Put
+\[
+ \VC(B)=\inf\{\M_C(T): T\in\mathbf I_d(X),\ 
+                           \spt(\partial T-B)\subset C\}.
+\]
+
+\begin{theorem}\label{thm:relative}
+Let $X$ be a complete CAT$(0)$ space, $C$ a nonempty closed convex subset, and $d\geq2$. Every relative integral $(d-1)$-cycle $B$ has a relative integral filling $T$ with
+\[
+ \M_C(T)\leq\frac{2^{1/(d-1)}}{d^{d/(d-1)}\omega_d^{1/(d-1)}}\,
+                 \M_C(B)^{d/(d-1)}.
+\]
+If $X$ is proper and $B$ is compactly supported, $T$ may be chosen compactly supported. The coefficient is sharp.
+
+Suppose $\M_C(B)>0$ and $\VC(B)$ equals this upper bound. Then there is an isometric embedding of a closed Euclidean $d$-dimensional half-ball into $X$ whose flat face lies in $C$ and whose remaining points lie in $X\setminus C$. The exterior boundary current of this half-ball equals $B\llcorner(X\setminus C)$, with a suitable orientation, and its integration current is a relative filling attaining $\VC(B)$.
+\end{theorem}
+
+\section{Convex gluing and the relative filling bound}
+We use Lytchak's absolute filling theorem \cite[Theorem 1.1]{Lytchak} in the form
+\begin{equation}\label{eq:absolute}
+ \M(S)\leq c_k\M(Z)^{(k+1)/k},\qquad
+ c_k=\frac{1}{(k+1)^{(k+1)/k}\omega_{k+1}^{1/k}},\qquad \partial S=Z ,
+\end{equation}
+for integral $k$-cycles $Z$ in complete CAT$(0)$ spaces, $k\geq1$.
+
+Take two copies $X_+,X_-$ of $X$, identified on their copies of $C$, with the induced length metric on
+\[
+ Y=X_+\cup_C X_- .
+\]
+Reshetnyak's convex gluing theorem \cite[Theorem II.11.1]{BH} gives a complete CAT$(0)$ space, and both inclusions $i_\pm:X\to Y$ are isometric. Furthermore $Y$ is proper when $X$ is proper: for a fixed $c_0\in C$, any closed ball about the common point is the union of two compact balls. For $x$ and $y$ on different sheets their distance is
+\[
+ d_Y(i_+x,i_-y)=\inf_{c\in C}\{d_X(x,c)+d_X(c,y)\}.
+\]
+Let $\pi_C:X\to C$ be nearest-point projection, which is nonexpansive. Define $r_\pm:Y\to X$ to be the identity on the respective sheet and $\pi_C$ on the other sheet. These maps agree on the glued set. Each is nonexpansive: within each copy this follows from the identity or projection property, and on different copies the triangle inequality through any $c\in C$ and the contraction of projection prove the assertion by taking the infimum. In particular,
+\begin{equation}\label{eq:inverse}
+ r_\pm^{-1}(X\setminus C)=i_\pm(X\setminus C),
+\end{equation}
+and the two sets on the right are disjoint.
+
+For the cycle $B$ in Theorem \ref{thm:relative} form
+\[
+ Z=i_{+\#}B-i_{-\#}B\in\mathbf I_{d-1}(Y).
+\]
+Its boundary vanishes because the inclusions agree on $C$, which supports $\partial B$. Restrict the finite-mass currents to $C$ and its complement before applying the inclusions. The parts supported on $C$ cancel, whereas the two exterior parts occupy disjoint Borel sets and their masses are preserved by the isometric inclusions. Thus
+\begin{equation}\label{eq:Z}
+ \M(Z)=2\M_C(B).
+\end{equation}
+The restrictions are finite-mass currents even when they are not normal; this argument does not require a slicing assumption on $\partial C$.
+
+By \eqref{eq:absolute} there is an integral $d$-current $S$ on $Y$ with $\partial S=Z$. If $X$ is proper and $B$ compactly supported, project $S$ onto a closed ball about a common point of $C$ containing $\spt Z$. Projection is nonexpansive, preserves the boundary $Z$, and yields a compactly supported $S$ satisfying the same mass estimate. The currents
+\[
+ T_+=r_{+\#}S,\qquad T_-=-r_{-\#}S
+\]
+are relative fillings of $B$, since in either case the boundary equals $B-\pi_{C\#}B$. Their summed exterior masses, by \eqref{eq:inverse} and the nonexpansive mass estimate, satisfy
+\begin{equation}\label{eq:split}
+ \M_C(T_+)+\M_C(T_-)
+ \leq\|S\|(i_+(X\setminus C))+\|S\|(i_-(X\setminus C))
+ \leq\M(S).
+\end{equation}
+In particular the smaller relative mass is at most
+\[
+ c_{d-1}(2\M_C(B))^{d/(d-1)}/2,
+\]
+the desired bound. Sharpness follows from the Euclidean half-ball and the top-dimensional constancy argument given in Section 4.
+
+\section{Rigidity of the relative filling bound}
+Suppose $\M_C(B)>0$ and equality holds in the estimate for $\VC(B)$ in Theorem \ref{thm:relative}. For every integral filling $S$ of $Z$ (not necessarily a minimizing one), the two retractions above are relative fillings of $B$. It follows from \eqref{eq:split} that
+\[
+ \M(S)\geq 2\VC(B)=c_{d-1}\M(Z)^{d/(d-1)}.
+\]
+Hence $Z$ is an equality cycle of the absolute filling theorem. Lytchak's rigidity theorem \cite[Theorem 1.2]{Lytchak} gives an isometric embedding $\iota$ of a closed Euclidean $d$-ball $K$ into $Y$ such that $Z=\iota_\#\partial[[K]]$ with the ball oriented accordingly.
+
+Let $J:Y\to Y$ be the isometry interchanging the sheets. Its fixed-point set is exactly their common subset $C$, and $J_\#Z=-Z$. Thus the sphere $\iota(\partial K)=\spt Z$ is invariant. The image $\iota(K)$ consists exactly of the geodesic segments joining points of that sphere: every point of a ball lies on a chord, and each Euclidean chord maps to the unique geodesic between its endpoints in $Y$. Consequently $J$ leaves $\iota(K)$ invariant. Conjugation by $\iota$ defines a Euclidean isometry of the closed ball onto itself. It fixes the center (the unique point minimizing the largest distance to points of the ball) and, in centered Euclidean coordinates, is the restriction of an orthogonal involution $Q$. The latter follows from preservation of distances to the center and to an orthogonal basis of radius-length vectors.
+
+The fixed-point set of $Q$ is a linear subspace $L$, with
+\[
+ \iota(K\cap L)=\iota(K)\cap C.
+\]
+Each of the two exterior sheets contains a sphere point: their parts of $Z$ have equal positive mass by \eqref{eq:Z}. As the exterior sheets are disjoint open subsets of $Y\setminus C$, the set $K\setminus L$ is disconnected. A proper linear subspace of codimension at least two does not disconnect a closed ball: directions avoiding it can be joined in the unit sphere minus the subspace, and radial paths away from the subspace join any such point to its direction on the sphere. Thus $L$ has codimension one. The involution $Q$ is precisely reflection across $L$, and its two open half-balls occupy the two different sheets, since each of them is connected and each sheet meets the ball outside $L$. The two closed half-balls have the common flat face $K\cap L$ mapping into $C$. Their remaining points lie in the respective exterior sheets.
+
+Consider the one in $X_+$, with its closure included in the closed sheet. Composing its isometric parametrization with the inverse of $i_+$ gives an isometric embedding $f$ into $X$. Orient it by the restriction of the orientation of $K$. Since on the open exterior of this sheet the sphere current $Z$ is $i_{+\#}(B\llcorner (X\setminus C))$, the exterior boundary of this half-ball equals $B\llcorner(X\setminus C)$ under $f$. More explicitly, the boundary of its pushforward integration current agrees with $B$ when restricted to $X\setminus C$; the remaining flat-face terms are supported in $C$. Thus it is a relative integral filling. It has exterior mass exactly one half of the mass of the equality ball, namely $\VC(B)$. This proves the rigidity statement of Theorem \ref{thm:relative}.
+
+\section{The domain inequality and equality case}
+Fix a Cartan--Hadamard $M^d$ and a nonempty proper closed convex $C\subset M$. Each connected component of the open exterior $U=M\setminus C$ has infinite Riemannian volume. To see this, for $x\in U$ take $p=\pi_C(x)$. By the first variation of distance at the nearest point, the angle between the geodesic $[p,x]$ and the geodesic $[p,z]$ is at least $\pi/2$ for each $z\in C$ distinct from $p$. Extend the first geodesic to its unit-speed ray $\gamma:[0,\infty)\to M$, $\gamma(0)=p$. For every $t>0$ the angle condition and convexity of squared distance along geodesics show that $p$ also minimizes distance to $\gamma(t)$ on $C$. Indeed the derivative at $p$ of the squared distance to $\gamma(t)$ in the direction of $z$ is nonnegative and thus the value at $z$ is at least that at $p$. Hence $d_M(\gamma(t),C)=t$. The ball $B(\gamma(t),t/2)$ lies in $U$ and is connected to $x$ within $U$ by the ray. By the nonpositive sectional-curvature comparison for geodesic-ball volume, it has volume at least $\omega_d(t/2)^d$. The component containing $x$ therefore has infinite volume.
+
+Orient $M$, which is diffeomorphic to $\R^d$. If $D$ has finite volume and finite perimeter in $M$, the integration current $T=[[D]]$ belongs to $\mathbf I_d(M)$, with mass $\vol D$ and $\M_C(\partial T)=P(D;U)$. Put $B=\partial T$. For every relative integral filling $F$ of $B$, the two currents agree on $U$. Indeed the boundary of $F-T$ vanishes there, and the top-dimensional constancy theorem on connected open submanifolds makes its restriction a constant integral multiple of the orientation current on each component. Since each has infinite volume and $F-T$ has finite mass, every multiple must vanish. Thus $\VC(B)=\vol D$. Theorem \ref{thm:relative} gives
+\[
+ \vol D\leq\frac{2^{1/(d-1)}}{d^{d/(d-1)}\omega_d^{1/(d-1)}}P(D;U)^{d/(d-1)}.
+\]
+Raising to the power $d-1$ proves the claimed inequality. A Euclidean half-ball cut by a half-space obstacle attains the coefficient, and the same example proves sharpness of the relative filling theorem by constancy.
+
+If $D$ has positive volume and equality holds, its boundary current satisfies the equality hypothesis of Theorem \ref{thm:relative}. The resulting embedded half-ball in $M$ is a relative filling of $B$, with suitable orientation. Constancy again shows that its integration current agrees with $T$ on $U$; the half-ball except for its flat face is contained in $U$. Hence the orientation agrees with that of $T$ wherever it has positive density, and $D$ is this half-ball up to null sets. Conversely an isometric half-ball with the stated boundary locations has volume and relative perimeter equal to those of the Euclidean half-ball: the integration-current representation and its exterior boundary coincide with the pushforward under the isometric embedding. This gives equality and completes the proof of Theorem \ref{thm:main}.
+
+\paragraph{Acknowledgments.}
+AI assistance was used in the research and preparation of this manuscript.
+
+\begin{thebibliography}{12}
+\bibitem{ADNR} M. Agnoletto, M. F. da Silva, S. Nardulli and R. Resende, The generalized Cartan--Hadamard conjecture, arXiv:2610.37817, 2026.
+\bibitem{AK} L. Ambrosio and B. Kirchheim, Currents in metric spaces, \emph{Acta Math.} \textbf{185} (2000), 1--80.
+\bibitem{BH} M. R. Bridson and A. Haefliger, \emph{Metric Spaces of Non-Positive Curvature}, Grundlehren der mathematischen Wissenschaften 319, Springer, 1999.
+\bibitem{Choe} J. Choe, The double cover relative to a convex domain and the relative isoperimetric inequality, \emph{J. Aust. Math. Soc.} \textbf{80} (2006), 375--382. DOI \href{https://doi.org/10.1017/S1446788700014087}{10.1017/S1446788700014087}.
+\bibitem{CGR} J. Choe, M. Ghomi and M. Ritor\'{e}, The relative isoperimetric inequality outside convex domains in $\R^n$, \emph{Calc. Var. Partial Differential Equations} \textbf{29} (2007), 421--429.
+\bibitem{CR} J. Choe and M. Ritor\'{e}, The relative isoperimetric inequality in Cartan--Hadamard 3-manifolds, \emph{J. Reine Angew. Math.} \textbf{605} (2007), 179--191.
+\bibitem{FM} N. Fusco and M. Morini, Total positive curvature and the equality case in the relative isoperimetric inequality outside convex domains, \emph{Calc. Var. Partial Differential Equations} \textbf{62} (2023), 102.
+\bibitem{KK} B. R. Kloeckner and G. Kuperberg, The Cartan--Hadamard conjecture and the Little Prince, \emph{Rev. Mat. Iberoam.} \textbf{35} (2019), 1195--1258. arXiv:1303.3115.
+\bibitem{Krummel} B. Krummel, Higher codimension relative isoperimetric inequality outside a convex set, arXiv:1710.04821.
+\bibitem{Lytchak} A. Lytchak, Euclidean filling inequalities in CAT$(0)$ spaces, arXiv:2611.13159, 2026.
+\bibitem{OAI} OpenAI, Sharp integral fillings in CAT$(0)$ spaces, manuscript, September 23, 2026. \href{https://github.com/openai/math/tree/main/preprints/Sharp-integral-fillings-in-CAT(0)-spaces-September-23-2026}{openai/math}, result 337.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,401 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.02in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\A}{\mathcal A}
+\newcommand{\E}{\mathcal E}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\ip}[2]{\left\langle #1,#2\right\rangle}
+\title{The sharp support threshold for one-dimensional fractional bistable diffusion}
+\author{Felix Dongting Fei}
+\date{2 January 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every fractional order $0<\alpha<1$ and every cubic bistable
+reaction favoring the state one, we prove that the extinction and
+propagation thresholds for interval initial data coincide. All
+initial amplitudes above the unstable equilibrium are covered.
+The argument combines finite energy dissipation along nonpropagating
+solutions, comparison of translated intervals, and an exclusion of
+nearby ordered decaying steady states based on the fractional
+Dirichlet form. It does not require uniqueness of a stationary pulse
+or convergence of a threshold trajectory to a single pulse.
+\end{abstract}
+\section{Introduction and statement}
+We consider
+\begin{equation}\label{pde}
+  u_t+(-\Delta)^\alpha u=f(u),\qquad x\in\R,\quad t>0,
+  \qquad 0<\alpha<1,
+\end{equation}
+with the cubic bistable reaction
+\begin{equation}\label{cubic}
+ f(s)=r s(s-\theta)(1-s)\quad(0\le s\le1),
+ \qquad r>0,\quad 0<\theta<\tfrac12 .
+\end{equation}
+Let $0<\varepsilon\le1-\theta$, and for $L>0$ let $u_L$ denote
+the solution issued from
+\[
+ u_L(0,x)=(\theta+\varepsilon)\mathbf 1_{(-L,L)}(x).
+\]
+The solution remains in $[0,1]$ by comparison, so the choice of a
+Lipschitz extension of $f$ outside that interval does not affect it.
+Extinction means uniform convergence to zero, and propagation means
+local uniform convergence to one. The corresponding length thresholds are
+\begin{align*}
+ L_\varepsilon^{\rm ext}
+ &=\sup\{L>0:\norm{u_L(t)}_\infty\longrightarrow0\},\\
+ L_\varepsilon^{\rm prop}
+ &=\inf\{L>0:u_L(t)\longrightarrow1
+                   \text{ locally uniformly as }t\to\infty\}.
+\end{align*}
+Faye and Zhao \cite{FZ} prove that both thresholds are positive and
+finite, and ask whether they are equal. For the cubic reaction,
+their numerical experiments suggest equality. We establish it
+for the entire parameter range in \eqref{cubic}.
+\begin{theorem}\label{main}
+ For every $0<\alpha<1$, $r>0$, $0<\theta<1/2$ and
+ $0<\varepsilon\le1-\theta$,
+ \[
+ L_\varepsilon^{\rm ext}=L_\varepsilon^{\rm prop}
+ =:L_\varepsilon.
+ \]
+ Extinction occurs for $0<L<L_\varepsilon$, propagation for
+ $L>L_\varepsilon$, and neither occurs for $L=L_\varepsilon$.
+\end{theorem}
+For the ordinary Laplacian, sharp-threshold results were established by
+Zlato\v{s} \cite{Zlatos}, Du and Matano \cite{DM}, and Muratov and
+Zhong \cite{MZ}. Sharp thresholds have also been established for
+bounded convolution dispersal under suitable assumptions; see
+Zhang, Li and Yang \cite{ZLY} and Hu \cite{Hu}. In particular,
+Hu's ordered-equilibrium argument uses spectral instability and
+convergence to a single stationary state. The fractional generator
+in \eqref{pde} is unbounded on $L^2(\R)$, unlike a probability-kernel
+convolution generator. Here energy dissipation provides simultaneous
+stationary subsequential limits for a countable family of trajectories.
+Comparison with translates distinguishes those limits; local
+isolation in the ordered class then suffices to contradict the
+existence of a nontrivial interval of intermediate lengths.
+
+\section{Comparison and compactness}
+Write $\A=(-\Delta)^\alpha$, the nonnegative self-adjoint Fourier
+multiplier with symbol $|\xi|^{2\alpha}$ on $L^2(\R)$, and let
+$S(t)=e^{-t\A}$. Its kernel $p_t$ is strictly positive, has integral
+one, and is even and nonincreasing on $[0,\infty)$. These properties
+follow by subordinating the Gaussian heat semigroup
+with an $\alpha$-stable subordinator. In particular positivity and
+contraction hold on $L^2$ and $L^\infty$. Fix $k$ greater than a
+Lipschitz constant for $f$ on $[0,1]$. The mild formula written with
+$e^{-kt}S(t)$ and the increasing nonnegative reaction $f(s)+ks$ gives
+comparison by iteration, including comparison with spatial translates.
+Since convolution preserves the class of nonnegative even nonincreasing
+functions (by the layer-cake representation using centered intervals),
+the solution $u_L(t,\cdot)$ lies in this class for all $t>0$.
+Also, since $f(0)=0$,
+\begin{equation}\label{finl2}
+ \norm{u_L(t)}_2\le e^{kt}\norm{u_L(0)}_2
+ \qquad (t\ge0).
+\end{equation}
+We will use a uniform spatial modulus of continuity after time one.
+The scaling of $p_t$ gives
+$\norm{p_t'}_1=C_\alpha t^{-1/(2\alpha)}$ with $C_\alpha<\infty$.
+Indeed, the $L^1$ norm of the derivative of the Gaussian kernel at
+time $s$ is a constant times $s^{-1/2}$, and the negative half-moment
+of the stable subordinator time is finite. This last assertion follows
+directly from its Laplace transform $e^{-t\lambda^\alpha}$ and the
+integral formula for negative powers. For
+$0<\gamma<\min(1,2\alpha)$ and any bounded $v$, it follows that
+\[
+ \norm{S(s)v(\cdot+h)-S(s)v}_\infty
+ \le C |h|^\gamma s^{-\gamma/(2\alpha)}\norm{v}_\infty .
+\]
+Apply the mild formula from $t-1$ to $t$, using the boundedness of
+$f(u_L)$ and the integrability of $s^{-\gamma/(2\alpha)}$ on $(0,1)$.
+There is a constant independent of $L$ and $t\ge1$ such that
+\begin{equation}\label{modulus}
+ |u_L(t,x+h)-u_L(t,x)|\le C|h|^\gamma .
+\end{equation}
+The same argument on any compact positive-time interval gives continuous
+representatives of all time slices.
+
+A nonextinguishing solution necessarily obeys
+\begin{equation}\label{threshold-max}
+ u_L(t,0)>\theta \qquad(t>0).
+\end{equation}
+In fact, if its maximum were at most $\theta$ at some time $t_0>0$,
+comparison with the constant $\theta$ and $f\le0$ on $[0,\theta]$
+would give $u_L(t_0+1)\le S(1)u_L(t_0)$. The value of the right
+side at zero is strictly less than $\theta$: the kernel is strictly
+positive, and \eqref{finl2} excludes $u_L(t_0)\equiv\theta$.
+Hence the new maximum is less than $\theta$. The scalar ordinary
+differential equation $y'=f(y)$, started at that maximum, converges to
+zero and bounds the solution from above, giving extinction.
+
+Let $F(s)=\int_0^s f(\sigma)\,d\sigma$. Since $F(\theta)<0$,
+we can fix $b\in(\theta,1)$ with $F(b)<0$. Moreover $f'(0)<0$,
+so that
+\begin{equation}\label{coercive}
+ -F(s)\ge c s^2\qquad (0\le s\le b)
+\end{equation}
+for some $c>0$. By the large-support propagation result of
+Faye and Zhao \cite[Section 2]{FZ}, there is $R>0$ such that the
+initial value $b\mathbf 1_{(-R,R)}$ produces propagation.
+A nonpropagating solution can never satisfy $u_L(t,R)\ge b$,
+since even monotonicity and comparison would then give propagation
+starting from that time. Thus every such solution satisfies
+\begin{equation}\label{core}
+ u_L(t,x)<b\qquad (|x|\ge R,\ t>0).
+\end{equation}
+\begin{lemma}\label{compactness}
+ For any bounded set of lengths $L$ producing nonpropagating solutions,
+ the functions $u_L(t,\cdot)$, $t\ge1$, are uniformly bounded in
+ $L^2(\R)$ and relatively compact in $C_0(\R)$ with the uniform norm.
+ For each such length,
+ \[
+ \int_1^\infty\norm{\partial_tu_L(t)}_2^2\,dt<\infty .
+ \]
+\end{lemma}
+\begin{proof}
+ The energy is
+ \[
+  \E(v)=\tfrac12\norm{\A^{1/2}v}_2^2-\int_\R F(v(x))\,dx .
+ \]
+ It is finite for $v=u_L(t)$ at every positive time. In fact
+ $\norm{\A^{1/2}S(t)}_{2\to2}\le C t^{-1/2}$, so
+ the mild formula and \eqref{finl2} give bounded $H^\alpha$ norms
+ on compact positive-time subintervals. The potential integral is
+ finite since $|F(s)|\le Cs^2$ on $[0,1]$.
+
+ On $[s,T]$ with $s>0$ the equation has
+ $u_t,\A u\in L^2((s,T);L^2)$: apply the
+ Fourier cutoff $\mathbf 1_{\{|\xi|\le K\}}$ to the linear
+ equation $u_t+\A u=f(u)$, expand the square of its right-hand
+ side and integrate in time. The cross term is the change of
+ $\norm{\A^{1/2}u}_2^2$ for the cutoff. The initial form norm
+ and the time integral of $\norm{f(u)}_2^2$ bound both squared
+ terms independently of $K$; passage to the limit proves the assertion.
+ The kinetic-energy chain rule follows by the same cutoffs, since
+ the product of the two $L^2$ time norms is integrable. In detail,
+ the cutoff kinetic energies converge pointwise to the form energy
+ and their derivatives converge in $L^1(s,T)$, hence the form
+ energy is absolutely continuous.
+ The potential-energy chain rule is valid on $L^2$: extend $f$
+ to a globally Lipschitz function vanishing at zero, so the
+ integral of its primitive is continuously Fr\'echet
+ differentiable, with gradient $f(v)$.
+ Testing the equation against $u_t$ gives
+ \begin{equation}\label{dissipation}
+  \E(u_L(T))+\int_s^T\norm{\partial_t u_L(t)}_2^2\,dt
+  =\E(u_L(s)).
+ \end{equation}
+ For bounded lengths, the preceding finite-time estimates
+ give a uniform upper bound for $\E(u_L(1))$: use
+ \eqref{finl2}, the $\A^{1/2}S(t)$ estimate in the mild formula
+ at $t=1$, and $|F(s)|\le Cs^2$. By \eqref{coercive}
+ and \eqref{core}, nonpropagating solutions satisfy
+ \[
+  \E(u_L(t))\ge
+     c\int_{|x|\ge R}u_L(t,x)^2\,dx
+       -2R\max_{0\le s\le1}|F(s)|.
+ \]
+ Equation \eqref{dissipation} bounds the full $L^2$ norm uniformly
+ for $t\ge1$, and proves the finite dissipation integral.
+ Even monotonicity gives
+ \[
+  2|x|u_L(t,x)^2\le\norm{u_L(t)}_2^2\qquad (x\ne0).
+ \]
+ This uniform tail bound, together with the uniform modulus
+ \eqref{modulus}, gives the asserted compactness by the
+ Arzelà--Ascoli theorem. Each limit lies in $L^2$ with the same
+ bound by Fatou's lemma.
+\end{proof}
+
+\section{Isolation of ordered stationary states}
+\begin{lemma}\label{isolation}
+ Let $V\in C_0(\R)\cap L^2(\R)$ be a nonzero, even stationary
+ solution of $\A V=f(V)$ in distributions, with $0\le V\le1$.
+ There is $\eta>0$ such that if $U\in C_0(\R)\cap L^2(\R)$ is
+ another stationary solution taking values in $[0,1]$, satisfying
+ either $U\le V$ everywhere or $U\ge V$ everywhere, and
+ $\norm{U-V}_\infty<\eta$, then $U=V$.
+\end{lemma}
+\begin{proof}
+ Since $f(V)\in L^2$, the equation gives $V\in H^{2\alpha}$.
+ Polynomial composition maps $H^s\cap L^\infty$ to the same
+ space for $s>0$ when the polynomial vanishes at zero; this is the
+ usual Sobolev product estimate. Iterating the equation therefore
+ gives $V\in H^m$ for every $m$, and likewise $U\in H^m$.
+ The equations now hold pointwise in the fractional
+ singular-integral representation for these smooth functions.
+
+ On $L^2(\R)$ set $H=\A-f'(V)$ with domain $H^{2\alpha}$.
+ The derivative $w=V'$ is a nonzero odd function (a nonzero
+ decaying function cannot be constant) and satisfies $Hw=0$.
+ Thus $w$ takes both positive and negative values. If
+ $q_H(v)=\norm{\A^{1/2}v}_2^2-\int f'(V)|v|^2$ denotes the
+ quadratic form, the fractional seminorm identity gives
+ \begin{align*}
+ &q_H(w)-q_H(|w|)\\
+ &\quad=\frac{c_\alpha}{2}\iint_{\R^2}
+     \frac{(w(x)-w(y))^2-(|w(x)|-|w(y)|)^2}
+          {|x-y|^{1+2\alpha}}\,dx\,dy>0 .
+ \end{align*}
+ Here the numerator is nonnegative and is strictly positive on the
+ product of sets where $w$ has opposite signs, which have positive
+ measure. The potential contributions cancel. The infimum
+ $\lambda=\inf\sigma(H)$ is therefore strictly negative.
+ Since $f'(V)-f'(0)$ is bounded and tends to zero at infinity,
+ its multiplication operator is relatively compact with respect
+ to $\A-f'(0)$. To see this, the latter resolvent maps into
+ $H^{2\alpha}$; use local Rellich compactness on bounded intervals
+ and the small uniform norm of the multiplier off those intervals.
+ Thus the essential spectrum of $H$ is bounded below by
+ $-f'(0)>0$. In particular $\lambda$ is an eigenvalue.
+ Its real eigenfunction $\varphi$ can be chosen nonnegative:
+ taking its absolute value does not increase the form, and
+ preserves the $L^2$ norm, so the variational characterization
+ at the bottom of the spectrum gives the desired eigenfunction.
+
+ Suppose first $U\le V$ and $U\ne V$. Then $z=V-U\ge0$ is
+ strictly positive everywhere. Indeed, at a zero of $z$, the
+ fractional Laplacian is strictly negative by its integral formula:
+ the integrand is nonpositive and strictly negative on an open
+ set. Local integrability at a minimum follows from the quadratic
+ bound on the smooth difference and $\alpha<1$. But at such
+ a zero the difference equation would give $\A z=f(V)-f(U)=0$.
+ This contradiction proves positivity. In particular
+ $\ip{\varphi}{z}>0$, the inner product being finite in $L^2$.
+ The difference equation satisfies
+ \[
+  H z=f(V)-f(U)-f'(V)z,\qquad
+  |H z(x)|\le\omega(\norm{V-U}_\infty)z(x),
+ \]
+ where $\omega$ is a modulus of continuity of $f'$ on $[0,1]$.
+ Testing by $\varphi$ and using self-adjointness (both functions
+ belong to the operator domain) yields
+ \[
+  |\lambda|\ip{\varphi}{z}
+    \le\omega(\norm{V-U}_\infty)\ip{\varphi}{z}.
+ \]
+ If $\norm{V-U}_\infty$ is sufficiently small, this contradicts
+ $\lambda<0$. When $U\ge V$, the same argument uses $z=U-V$
+ and the remainder $f(U)-f(V)-f'(V)z$. This proves the lemma.
+\end{proof}
+
+\section{The threshold argument}
+Comparison in the initial length and the known endpoint bounds imply
+$0<L_\varepsilon^{\rm ext}\le L_\varepsilon^{\rm prop}<\infty$.
+Suppose the two values are distinct. Choose a bounded strictly
+increasing sequence $L_1<L_2<\cdots$ in the open interval
+between them. By definition, none of their solutions propagates
+or becomes extinct.
+
+For each $j$, the sum of the first $j$ squared time-derivative
+norms is integrable on $[1,\infty)$ by Lemma~\ref{compactness}.
+Hence one can choose $t_j\ge j$ in the common full-measure set
+where the equations hold in $L^2$, with
+\[
+ \sum_{n=1}^j\norm{\partial_t u_{L_n}(t_j)}_2^2<1/j .
+\]
+Compactness and diagonal extraction give a subsequence (still indexed
+by $j$) for which
+\begin{equation}\label{limits}
+ u_{L_n}(t_j,\cdot)\longrightarrow U_n
+ \quad\text{uniformly on }\R
+ \quad\text{for every fixed }n .
+\end{equation}
+Each $U_n$ belongs to $C_0\cap L^2$, is even, and takes values in
+$[0,1]$. It is nonzero by \eqref{threshold-max}.
+For any $\zeta\in C_c^\infty(\R)$,
+\[
+ \int_\R \bigl(u_{L_n}(t_j)\A\zeta-
+                  f(u_{L_n}(t_j))\zeta\bigr)\,dx
+  =-\ip{\partial_tu_{L_n}(t_j)}{\zeta}\longrightarrow0 .
+\]
+We have $\A\zeta\in L^1$ (the tail of the fractional Laplacian
+of a compactly supported smooth function is $O(|x|^{-1-2\alpha})$),
+so uniform convergence suffices to pass to the limit.
+Thus $\A U_n=f(U_n)$ in distributions. This step requires only
+simultaneous subsequential convergence of the countable family,
+not convergence of each entire trajectory.
+
+Pointwise comparison gives $U_n\le U_{n+1}$. The
+limits cannot coincide. For $0<|h|<L_{n+1}-L_n$, the initial
+interval of length $2L_{n+1}$ contains the translates by both
+$h$ and $-h$ of the smaller interval. Thus
+\[
+ U_{n+1}(x)\ge U_n(x+h),\qquad
+ U_{n+1}(x)\ge U_n(x-h)
+\]
+by comparison for the translated solutions and \eqref{limits}.
+If $U_{n+1}=U_n=U$, these inequalities force
+$U(x+h)=U(x)$ for every $x$; a periodic function tending to zero
+at infinity must be zero. This contradicts $U_n(0)\ge\theta$.
+By Lemma~\ref{compactness}, the functions $U_n$ lie in a common
+compact subset of $C_0$ and have uniformly bounded $L^2$ norm.
+Take a subsequence $U_{n_j}\to V$ uniformly. Fatou's lemma,
+evenness, and the weak stationary equation show that
+$V\in C_0\cap L^2$ is an even stationary solution satisfying
+$V(0)\ge\theta$. The ordering gives $V\ge U_n$ for every $n$,
+and $V\ne U_n$ since $V\ge U_{n+1}\ge U_n$ with
+$U_{n+1}\ne U_n$. We have found distinct comparable stationary
+solutions arbitrarily close to $V$ uniformly, contradicting
+Lemma~\ref{isolation}. This establishes equality of the thresholds.
+
+To identify their common endpoint, the comparison estimate
+\[
+ |u_L(t)-u_{L'}(t)|\le e^{kt}S(t)|u_L(0)-u_{L'}(0)|
+\]
+follows by applying positive mild iteration to the difference
+equation with coefficient bounded in absolute value by $k$.
+Since $\norm{u_L(0)-u_{L'}(0)}_1=2(\theta+\varepsilon)|L-L'|$,
+solutions depend continuously on $L$ in the uniform norm
+at every fixed $t>0$. The extinction set is open because
+extinction is equivalent to having maximum strictly below $\theta$
+at some positive time. The propagation set is open because
+propagation is equivalent to dominating
+$b\mathbf 1_{(-R,R)}$ at some time; a propagating solution eventually
+satisfies strict domination on $[-R,R]$.
+The extinction and propagation sets are respectively downward and
+upward closed by comparison. Their equal positive finite threshold
+therefore belongs to neither set, completing the proof of
+Theorem~\ref{main}.
+
+\medskip
+The proof uses $f'(0)<0$ in the energy bound and smoothness
+on $[0,1]$ in the stationary regularity argument, as well as the
+large-support propagation result for each amplitude above $\theta$.
+We make no assertion here for degenerate reactions
+with $f'(0)=0$ or for ignition reactions.
+
+\paragraph{AI assistance.}
+OpenAI AI assistance was used in the research and preparation of the proof.
+
+\begin{thebibliography}{9}
+\bibitem{FZ} G. Faye and M. Zhao,
+The threshold phenomena for propagation in fractional Laplacian
+diffusion equations, \emph{Discrete Contin. Dyn. Syst. Ser. S}
+\textbf{31} (2027), 407--430, early access 20 March 2026.
+\href{https://doi.org/10.3934/dcdss.2026099}{doi:10.3934/dcdss.2026099}.
+\bibitem{Zlatos} A. Zlato\v{s},
+Sharp transition between extinction and propagation of reaction,
+\emph{J. Amer. Math. Soc.} \textbf{19} (2006), 251--263.
+\bibitem{DM} Y. Du and H. Matano,
+Convergence and sharp thresholds for propagation in nonlinear
+diffusion problems, \emph{J. Eur. Math. Soc.} \textbf{12} (2010),
+279--312.
+\bibitem{MZ} C. B. Muratov and X. Zhong,
+Threshold phenomena for symmetric decreasing solutions of
+reaction-diffusion equations, \emph{NoDEA Nonlinear Differential
+Equations Appl.} \textbf{20} (2013), 1519--1552.
+\bibitem{ZLY} H. Zhang, Y. Li, and X. Yang,
+Threshold solutions for nonlocal reaction diffusion equations,
+\emph{Commun. Math. Res.} \textbf{38} (2022), 389--421.
+\bibitem{Hu} Y. Hu,
+Sharp thresholds and convergence for a nonlocal bistable equation,
+preprint (2026), \href{https://arxiv.org/abs/2610.26039}{arXiv:2610.26039}.
+\end{thebibliography}
+\end{document}

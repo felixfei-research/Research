@@ -1,0 +1,235 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,geometry}
+\geometry{margin=1.25in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\title[Sharp solvability for odd random stable roommates]{Sharp asymptotics for odd random stable roommates with varying acceptability density}
+\author{Felix Dongting Fei}
+\date{January 2027}
+\begin{document}
+\begin{abstract}
+In the stable roommates problem on an Erd\H{o}s--R\'enyi mutual acceptability graph, allow participants to remain unmatched and assign independent uniform strict preference orders on their acceptable neighbours. For odd population sizes $n$ and edge probabilities $p_n$ such that $np_n/\log^2 n\to\infty$, we prove that the probability of existence of a stable matching is asymptotic to $C(p_n)n^{3/4}e^{-\sqrt{np_n}}$, where $C$ is an explicit positive continuous function. In particular the complete-graph probability has stretched-exponential rather than polynomial decay, giving the sharp replacement for the odd-population conjecture of Glitzner and Manlove. The proof preserves the signed-permutation cancellation under the additional radial weight imposed by the unmatched participant, with uniform error bounds in the density parameter.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Let $n$ participants have a graph of mutually acceptable partners and strict preference orders on their respective neighbours. A matching consists of disjoint acceptable pairs. A pair of distinct acceptable participants blocks a matching if both participants either have no assigned partner or strictly prefer the other to their assigned partner. A matching with no blocking pair is stable. In a complete acceptability graph, at most one participant of a stable matching is unmatched. For odd $n$, solvability in that graph therefore means existence of a stable matching with exactly one unmatched participant.
+
+Let $Q_n(p)$ denote the probability that a stable matching exists when the acceptability graph is $G(n,p)$ and, conditional on this graph, the preference orders of the neighbours are independent and uniform. This is the random matching model of Mertens \cite{Mertens}. The complete-graph solvability probability on even population sizes has recently been determined by Young and Studebaker \cite{YS}. On odd population sizes, Glitzner and Manlove \cite[Conjecture 1]{GM} proposed an asymptotic proportional to $n^{-1}$ in the complete model, with constant $e\sqrt{3/\pi}$. A much smaller probability is suggested by the fact that a fixed point of a stable permutation on a complete acceptability graph is rare \cite{Pittel}. We determine the exact asymptotic in this odd-population problem, for both fixed and vanishing acceptability densities in the range below.
+
+\begin{theorem}\label{thm:main}
+Suppose $n\to\infty$ through odd integers and $0<p_n\le1$ with $\sqrt{np_n}/\log n\to\infty$. Then
+\begin{equation}\label{eq:main}
+ Q_n(p_n)\sim n^{3/4}e^{-\sqrt{np_n}} C(p_n),
+\end{equation}
+where
+\begin{equation}\label{eq:C}
+ C(p)=\frac{e^{1-3p/4}}{2\sqrt\pi}\int_0^\infty t^{-3/2}\big(1-e^{-2t^2-\sqrt p\,t}\big)\,dt,\quad 0\le p\le1.
+\end{equation}
+The function $C$ is finite, positive and continuous on $[0,1]$. In particular
+\[
+ Q_n(1)\sim C(1)n^{3/4}e^{-\sqrt n}.
+\]
+\end{theorem}
+The endpoint $C(0)$ is a limit of coefficient values, not an asymptotic assertion for the empty acceptability graph. It equals $e2^{1/4}\Gamma(3/4)/\sqrt\pi$, the complete-even coefficient of \cite{YS}. The complete-odd asymptotic in Theorem \ref{thm:main}, in contrast, gives the sharp replacement for the proposed polynomial law of \cite{GM}.
+
+The exact signed enumeration of Mertens \cite[Eq. (19)]{Mertens2015} covers the complete odd-population case. We use a version of this enumeration for incomplete lists and exploit the common-probability-profile method of Young and Studebaker \cite{YS}. A single unmatched participant multiplies the probability integral by a factor exponentially small in $\sqrt{np}$. We preserve the signed cancellation with errors controlled at this smaller scale.
+
+\section{One unmatched participant and a signed integral}
+We first note that any two stable matchings of a strict symmetric-acceptability instance have the same unmatched set. Otherwise their symmetric difference contains an alternating path. Start at an endpoint unmatched in the first matching. Its incident edge of the second matching cannot block the first only if the other endpoint has a preferred partner in the first; that partner in turn must have a preferred partner in the second. Continuing along the alternating path until its terminal endpoint gives a contradiction. Thus the events of existence of a stable matching with different singleton sets are disjoint.
+
+Fix a designated unmatched participant $u$. On the others retain each mutually acceptable pair precisely when each endpoint ranks the other ahead of $u$ whenever $u$ is acceptable to that endpoint. A stable matching of the original instance with exactly $u$ unmatched is equivalent to a stable perfect matching of this truncated instance. Indeed pairs to $u$ cannot block by construction, and a deleted acceptable pair between other participants has an endpoint whose assigned partner outranks $u$, which in turn outranks the deleted partner. Similarly a stable all-even permutation of the truncated instance corresponds to a stable permutation of the original instance with fixed point $u$ and all other cycles even. We use the preference orientation of \cite[Definition 2.1]{YS}: the predecessor is weakly preferred to the successor and no acceptable pair mutually prefers the other to its successor. The same retention rule applies to the successor, and hence also to the predecessor.
+
+For the truncated instance, complete each list by ranking unacceptable partners after all acceptable partners. Perfect matchings consisting of acceptable pairs are stable before completion exactly when stable after completion, and the same holds for allowed all-even permutations. The stable perfect matching graph of the completed instance is median, with the Hamming realization of \cite[Appendix A]{YS}. Its induced subgraph of acceptable matchings is interval-convex, since \cite[Lemma A.2]{YS} places every intermediate partner in the closed preference interval between its two acceptable endpoint partners. If nonempty, this subgraph is isometric and median; its coordinate cubes are those of the ambient graph all of whose vertices are acceptable. By the correspondence in \cite[Proposition A.7]{YS}, a cube is associated with a stable all-even permutation, its dimension is the number of cycles of length at least four, and its vertices are the alternating resolutions of these cycles. Every cyclic edge occurs in some resolution. Thus the cubes in the induced subgraph are exactly those of allowed stable all-even permutations. The signed Euler sum is one if nonempty and zero otherwise, by \cite[Lemma A.8]{YS}; the empty case has no allowed stable all-even permutation because any such permutation would resolve into an allowed stable perfect matching. If the completed instance itself has no stable perfect matching its signed sum is also zero. Hence the signed allowed-permutation sum is the indicator of the event that a stable perfect matching exists in the truncated instance.
+
+Write $Q_n^{(1)}(p)$ for the probability of a stable matching with exactly one unmatched participant. Put $N=n-1$, an even integer. The preceding identity gives
+\begin{equation}\label{eq:signed}
+ Q_n^{(1)}(p)=n\sum_{\pi\,\text{all-even on }[N]}(-1)^{\ell(\pi)}I_\pi(p),
+\end{equation}
+where $\ell(\pi)$ denotes the number of cycles of length at least four, and $I_\pi(p)$ is the probability that the designated singleton together with $\pi$ is an allowed stable permutation. To compute it, sample independent uniform scores $U_{ij}$ on $[0,1]$ for every ordered distinct pair, independently of the Bernoulli graph edges. Let $A$ be the set of long-cycle vertices of $\pi$, $m=|A|$, and $D$ its distinct unordered cyclic edges. Their number is $(N+m)/2$. Conditional on all these edges being retained and on the successor scores $x_i$, each long vertex requires an independent predecessor score below its successor score, giving a factor $x_i$. Other pairs among the $N$ nonsingle vertices fail to block with probability $1-px_ix_j$. A pair involving the singleton and a vertex $i$ fails to block with probability $1-px_i$. These remaining pair events use disjoint independent edge and score variables. Thus
+\[
+ I_\pi(p)=p^{(N+m)/2}\int_{[0,1]^N}\prod_{i\in A}x_i\prod_{\substack{i<j\\ij\notin D}}(1-px_ix_j)\prod_i(1-px_i)\,dx.
+\]
+Set $a=\sqrt p$ and $y_i=ax_i$. The prefactor cancels exactly, and we obtain
+\begin{equation}\label{eq:integral}
+ I_\pi(p)=\int_{[0,a]^N}\prod_{i\in A}y_i\prod_{\substack{i<j\\ij\notin D}}(1-y_iy_j)\prod_i(1-ay_i)\,dy .
+\end{equation}
+The only additional factor beyond the complete-even kernel restricted to a smaller cube is the last product.
+
+\section{Weighted radial estimates and a uniform cutoff}
+Use the Gaussian simplex law $\nu_{N,m}$ from \cite[Lemma 3.1]{YS}: on $\R_+^N$ its density is
+\[J_{N,m}^{-1}e^{-S^2/2}\prod_{i\in A}y_i,\]
+where $S=\sum_i y_i$ and $J_{N,m}=1/(N+m-1)!!$. Under this law $S^2\sim\chi^2_M$ for $M=N+m$, independent of the proportions $u_i=y_i/S$, which have Dirichlet parameters $2$ on $A$ and $1$ elsewhere. The same lemma gives the domination
+\begin{equation}\label{eq:dom}
+ \prod_{\substack{i<j\\ij\notin D}}(1-y_iy_j)\le e^{81/16}e^{-S^2/2}
+\end{equation}
+on $[0,1]^N$ for every $D$ of maximum degree at most two. The singleton product on this cube is bounded by $e^{-aS}$.
+
+\begin{lemma}\label{lem:radial}
+If $S^2\sim\chi^2_M$ and $0\le a\le1$, then, uniformly in $a$ and $M\ge1$,
+\begin{equation}\label{eq:radial}
+ \E e^{-aS}=e^{-a\sqrt M}\big(e^{a^2/4}+O(M^{-1/2})\big),\qquad \E e^{-2a(S-\sqrt M)}\le C.
+\end{equation}
+Consequently for any event $F$ under the reference law (possibly involving the proportions),
+\begin{equation}\label{eq:weighted-tail}
+ \E[e^{-aS}\mathbf1_F]\le C e^{-a\sqrt M}\Prb(F)^{1/2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The chi-square exponential moment gives $\Prb(|S-\sqrt M|>t)\le2e^{-t^2/2}$ for $t\ge0$. For example, optimizing the moment bound for $S^2$ above or below $M(1\pm v)^2$ gives the logarithmic rate $M((1\pm v)^2-1-2\log(1\pm v))/2\ge Mv^2/2$; the lower event is empty for $v\ge1$. Thus $\Delta=S-\sqrt M$ satisfies uniform bounds on $\E[e^{b|\Delta|}(1+|\Delta|^d)]$ for every fixed $b,d\ge0$. On the other hand,
+\[
+ \E\exp\!\left(-\frac{a(S^2-M)}{2\sqrt M}\right)=e^{a\sqrt M/2}(1+a/\sqrt M)^{-M/2}=e^{a^2/4}+O(M^{-1/2}),
+\]
+uniformly for $0\le a\le1$. Since $(S^2-M)/(2\sqrt M)=\Delta+\Delta^2/(2\sqrt M)$, the difference between the expectation on the left and $\E e^{-a\Delta}$ is bounded by $\E[e^{|\Delta|}\Delta^2]/(2\sqrt M)=O(M^{-1/2})$. This proves \eqref{eq:radial}. The Cauchy--Schwarz inequality gives \eqref{eq:weighted-tail}.
+\end{proof}
+
+For the density sequence in the theorem, $a\sqrt N/\log N\to\infty$. In the remainder of the proof we suppress the sequence subscript. Let
+\[
+ G=\{S\le2\sqrt N,\ \max_i u_i\le \log^2N/N\},\qquad \tau=2\log^2N/\sqrt N.
+\]
+Then on $G$ all scores are at most $\tau$. By \cite[Lemma 3.2]{YS}, $\nu_{N,m}(G^c)\le e^{-c\log^2N}$ uniformly in $m$. We also need the cube restriction $[0,a]^N$ in \eqref{eq:integral}. Since $N\le M\le2N$, the exponential moment at $1/4$ gives $\Prb(S>2\sqrt N)\le e^{-cN}$. On the complement, $\max_i y_i>a$ implies $\max_i u_i>a/(2\sqrt N)$. Each marginal $u_i$ has $\operatorname{Beta}(1,M-1)$ or $\operatorname{Beta}(2,M-2)$ law. Its upper tail at $t$ is $(1-t)^{M-1}$ or $(1-t)^{M-2}(1+(M-2)t)$. Applying the union bound at $t=a/(2\sqrt N)$ yields
+\begin{equation}\label{eq:cube-tail}
+ \nu_{N,m}(\max_i y_i>a)\le e^{-cN}+N(1+a\sqrt N)e^{-a\sqrt N/4}.
+\end{equation}
+The right side is smaller than every fixed inverse power of $N$ along the assumed density sequence. By \eqref{eq:weighted-tail}, omission of either cutoff from the integral \eqref{eq:integral} costs at most $J_{N,m}e^{-a\sqrt M}$ times a quantity smaller than every inverse power of $N$, uniformly over $m$. More precisely, we may use the integral over $G$ instead of over $[0,a]^N$: the symmetric difference lies in the union of the two tail events, and $G$ is in the unit cube for large $N$. In addition the unrestricted bound $I_\pi(p)\le C J_{N,m}e^{-a\sqrt N}$ follows from \eqref{eq:dom} and \eqref{eq:radial} for every $\pi$.
+
+\section{Common profile at the weighted scale}
+Let $D_0$ be the matching on the complementary set $A^c$, and $H$ the long-cycle graph on $A$. Define
+\[
+ W(y)=\prod_{i\in A}y_i\prod_{\substack{i<j\\ij\notin D_0}}(1-y_iy_j).
+\]
+Both $W$ and $G$ are symmetric under arbitrary relabelling within $A$, as is $\prod_i(1-ay_i)$. For $m\le\sqrt N\log N$, the reciprocal factors for the $m$ edges of $H$ have the uniform expansion on $G$
+\[
+ \prod_{ij\in H}(1-y_i y_j)^{-1}=1+\sum_{ij\in H}y_i y_j+O(m^2\tau^4),
+\]
+proved by expanding the logarithm and exponentiating, since $m\tau^2=o(1)$. The integrated linear term is the same for all $H$. For any distinct $v,w\in A$ define, when $m\ge4$,
+\[
+ b_{N,m}(a)=\int_G W(y)(1+m y_vy_w)\prod_i(1-ay_i)\,dy.
+\]
+For $m=0$ omit the added term; no type with $m=2$ is needed. By the weighted domination and cutoff estimates above there is an error $\epsilon_N$ smaller than every fixed inverse power of $N$ along the density sequence such that, uniformly in this range,
+\begin{equation}\label{eq:replacement}
+ I_\pi(p)=b_{N,m}(a)+O\!\left(J_{N,m}e^{-a\sqrt M}\left[\frac{m^2\log^8N}{N^2}+\epsilon_N\right]\right).
+\end{equation}
+Indeed, the absolute error on $G$ is controlled by $m^2\tau^4$ times the weighted integral of $W$, at most $C J_{N,m}e^{-a\sqrt M}$ by \eqref{eq:dom} and \eqref{eq:radial}. The off-cutoff errors were paid in \eqref{eq:weighted-tail} and \eqref{eq:cube-tail}. This is the common-linear-term argument of \cite[Section 4]{YS}, now with the singleton weight retained at every step.
+
+\begin{lemma}\label{lem:weighted-profile}
+Uniformly for $m=2k\le\sqrt N\log N$ and $a\in[0,1]$,
+\begin{equation}\label{eq:weighted-profile}
+ \frac{b_{N,2k}(a)}{J_{N,2k}}=e^{-a\sqrt N}\left[e^{1/2-3a^2/4}e^{-ak/\sqrt N}+O\!\left(\frac{\log^5N}{\sqrt N}+\frac{\log^8N}{N}\right)\right].
+\end{equation}
+\end{lemma}
+\begin{proof}
+On the cube put
+\[
+ T=e^{S^2/2}\prod_{\substack{i<j\\ij\notin D_0}}(1-y_i y_j),\qquad F=e^{aS}\prod_i(1-ay_i),
+\]
+so $0\le T\le e^{81/16}$ and $0\le F\le1$. Write $q=\sum y_i^2$ and $h=\sum_{ij\in D_0}y_i y_j$. The logarithmic expansion on $G$ gives, uniformly for the indicated $a$,
+\begin{equation}\label{eq:log-profile}
+ \log(TF)=f_a+O\!\left(\frac{\log^8N}{N}+\tau q\right),\qquad
+ f_a=\frac q2+h-\frac{q^2}{4}-\frac{a^2q}{2}.
+\end{equation}
+For the $T$ factor this is the second-order expansion in \cite[Eq. (4.5)]{YS}: the matching and diagonal square errors are $O(N\tau^4)$ and the cubic remainder is $O(\tau^2q^2)$, with $q\le \tau S\le4\log^2 N$. For $F$, the linear term cancels, and the cubic remainder is $O(\sum_i (a y_i)^3)=O(\tau q)$. In particular the total error in \eqref{eq:log-profile} is $O(\log^8N/N+\log^4N/\sqrt N)$.
+
+Under $\nu_{N,m}$, the moment estimates in \cite[Lemma 3.3]{YS} give
+\[
+ \E q=2+O(m/N+N^{-1}),\quad \E h=1/2+O(m/N+N^{-1}),\quad \operatorname{Var}(q),\operatorname{Var}(h)=O(N^{-1}).
+\]
+These follow from the independent radial and Dirichlet moment formula; in particular $\E q=(2N+4m)/(M+1)$, $\E h=(N-m)/(2(M+1))$. Since $h\le q/2$, we have $f_a\le q-q^2/4\le1$. On $G$,
+\[
+ |f_a-(1/2-a^2)|\le C\big(|h-1/2|+(1+q)|q-2|\big).
+\]
+Let $\Delta=S-\sqrt M$ as in Lemma \ref{lem:radial}. The Cauchy--Schwarz inequality, the uniform bound $\E e^{-2a\Delta}\le C$, and $q\le4\log^2N$ on $G$ imply
+\[
+ \E[\mathbf1_G e^{-a\Delta}|f_a-(1/2-a^2)|]
+ \le C\log^2N(N^{-1/2}+m/N).
+\]
+As both $f_a$ and its target value are bounded above by one, this also bounds the expectation of the difference of their exponentials, up to an absolute factor. By \eqref{eq:log-profile}, replacing $TF$ by $e^{f_a}$ on $G$ incurs error $O(\log^8N/N+\log^4N/\sqrt N)$ times a uniformly bounded expectation of $e^{-a\Delta}$. Extending the expectation of the constant target from $G$ to the whole reference space has negligible error by \eqref{eq:weighted-tail}. Finally the extra linear term $m y_v y_w$ in the common approximant is at most $m\tau^2=O(\log^5N/\sqrt N)$ on $G$, and $TF$ is uniformly bounded. These estimates and \eqref{eq:radial} give
+\begin{align*}
+ b_{N,m}(a)/J_{N,m}&=e^{-a\sqrt M}\E[\mathbf1_G e^{-a\Delta}TF(1+m y_vy_w)]\\
+ &=e^{-a\sqrt M}\left[e^{1/2-a^2}e^{a^2/4}+O\!\left(\frac{\log^5N}{\sqrt N}+\frac{\log^8N}{N}\right)\right],
+\end{align*}
+with the linear term absent when $m=0$. Since $\sqrt M=\sqrt N+m/(2\sqrt N)+O(m^2/N^{3/2})$ in the stated range, the error in replacing the corresponding radial exponential by $e^{-a\sqrt N-ak/\sqrt N}$ is absorbed in the displayed bound. This proves \eqref{eq:weighted-profile}.
+\end{proof}
+
+\section{Signed summation and the leading coefficient}
+Let $d_k$ and $v_k$ be respectively the signed and unsigned long-cycle enumeration coefficients on $2k$ vertices, divided by $(2k)!$:
+\[
+ d_k=[z^k]e^{z/2}\sqrt{1-z},\qquad v_k=[z^k]\exp\!\left(\sum_{j\ge2}\frac{z^j}{2j}\right).
+\]
+The accompanying choice of long vertex set, label count, number of complementary matchings and factor $J_{N,2k}$ combine to give
+\[
+ A_{N,k}=\prod_{j=0}^{k-1}\frac{N-2j}{N+2j+1},\qquad 0\le k\le N/2.
+\]
+Set $A_{N,k}=0$ for $k>N/2$. The scalar estimates of \cite[Lemmas 5.1 and 6.1]{YS} give
+\begin{gather*}
+ v_k\le C(k+1)^{-1/2},\qquad A_{N,k}\le e^{-k^2/(4N)},\qquad 1-A_{N,k}\le\min(1,2k^2/N),\\
+ d_0=1,\quad d_1=0,\quad d_k<0\ (k\ge2),\quad \sum_{k\ge0}d_k=0,\\
+ |d_k|\sim\frac{e^{1/2}}{2\sqrt\pi}k^{-3/2},\quad |d_k|\le Ck^{-3/2}\ (k\ge2).
+\end{gather*}
+For completeness, the coefficient sign and asymptotic follow by differentiating the signed generating function, obtaining $-ze^{z/2}(1-z)^{-1/2}/2$, and convolving the asymptotic central binomial coefficients of $(1-z)^{-1/2}$ with the summable exponential coefficients. In particular $\sum|d_k|=2$. The bounds on $A_{N,k}$ follow by writing its factors as $1-(4j+1)/(N+2j+1)$. Its compact scaling limit $A_{N,\lfloor t\sqrt N\rfloor}\to e^{-2t^2}$ is obtained by summing logarithmic expansions, uniformly for $t$ in bounded intervals.
+
+We now sum the errors before using signed cancellation. The unsigned weight $\sum v_k A_{N,k}$ is $O(N^{1/4})$, and $\sum k^2v_k A_{N,k}=O(N^{5/4})$, by integral comparison with the Gaussian bound. Hence the total replacement error in \eqref{eq:replacement}, after extracting $e^{-a\sqrt N}$, is at most
+\[O(N^{-3/4}\log^8N)+O(N^{1/4}\epsilon_N)=o(N^{-1/4}).\]
+For $2k>\sqrt N\log N$, the elementary bound $I_\pi(p)\le CJ_{N,2k}e^{-a\sqrt N}$ and the Gaussian bound give a superpolynomially small tail after the same extraction. We can therefore group the remaining common terms with their signs and use Lemma \ref{lem:weighted-profile}. Its uniform error, multiplied by $\sum|d_k|A_{N,k}\le2$, is again $o(N^{-1/4})$. Restoring the scalar tail for $2k>\sqrt N\log N$ costs less than every inverse power of $N$. By \eqref{eq:signed} we obtain
+\begin{equation}\label{eq:scalar}
+ Q_n^{(1)}(p)=n e^{-a\sqrt N}\left[e^{1/2-3p/4}\sum_{k\ge0}d_k A_{N,k}e^{-ak/\sqrt N}+o(N^{-1/4})\right].
+\end{equation}
+The error here is at the relative exponential scale, not merely absolute error in the probability.
+
+Since $\sum d_k=0$ with the stated sign pattern, the scalar sum in \eqref{eq:scalar} is
+\[
+ \sum_{k\ge2}|d_k|\big(1-A_{N,k}e^{-ak/\sqrt N}\big).
+\]
+We claim that uniformly for $a\in[0,1]$,
+\begin{equation}\label{eq:riemann}
+ N^{1/4}\sum_{k\ge2}|d_k|\big(1-A_{N,k}e^{-ak/\sqrt N}\big)
+ =\frac{e^{1/2}}{2\sqrt\pi}\int_0^\infty t^{-3/2}\big(1-e^{-2t^2-at}\big)\,dt+o(1).
+\end{equation}
+On any fixed compact interval away from zero this is a uniformly convergent Riemann sum using $k=t\sqrt N$, the coefficient asymptotic and the compact limit of $A_{N,k}$. Near zero, the simple bound
+\[
+ 1-A_{N,k}e^{-ak/\sqrt N}\le (1-A_{N,k})+k/\sqrt N\le 2k^2/N+k/\sqrt N
+\]
+shows that the scaled sum over $2\le k\le\varepsilon\sqrt N$ is $O(\varepsilon^{3/2}+\varepsilon^{1/2})$, uniformly in $a$. At infinity it is bounded by the scaled sum of $Ck^{-3/2}$ over $k>T\sqrt N$, giving $O(T^{-1/2})$. The corresponding integral tails satisfy the same bounds. Letting $\varepsilon\downarrow0$ and $T\uparrow\infty$ proves \eqref{eq:riemann}.
+
+Combining \eqref{eq:scalar} and \eqref{eq:riemann}, and using $N=n-1$, proves
+\begin{equation}\label{eq:one}
+ Q_n^{(1)}(p)\sim n^{3/4}e^{-\sqrt{np}} C(p).
+\end{equation}
+The integral defining $C$ is finite and continuous for all $a\in[0,1]$ by the same uniform tail estimates; it is bounded below by its positive value at $a=0$ before the positive exponential prefactor. Thus the relative asymptotic in \eqref{eq:one} holds along every permitted density sequence. At $p=0$ the integral can be evaluated by integration by parts or the substitution $u=2t^2$, yielding $2^{5/4}\Gamma(3/4)$ and the asserted value of $C(0)$.
+
+\section{Excluding three or more unmatched participants}
+Since $n$ is odd, the number of unmatched participants must be odd. We complete the argument by showing that the probability of a stable matching leaving at least three participants unmatched is negligible even compared with the exponentially small expression \eqref{eq:one}.
+
+Let $Z_k$ count stable matchings with exactly $k$ unmatched participants, where $L=n-k$ is nonnegative and even. For a fixed such matching, the unmatched set must have no internal retained edges, and the $L/2$ matching pairs must be retained. Conditional on the partner scores $x_i$ at matched vertices, the pairs to the unmatched set contribute $\prod_i(1-px_i)^k$, and other matched pairs contribute the ordinary factors $1-px_ix_j$. After substituting $y_i=\sqrt p\,x_i$, all matching-edge density factors cancel, and using \eqref{eq:dom} with degree at most one and $(1-ay_i)^k\le e^{-ka y_i}$ gives
+\begin{equation}\label{eq:many}
+ \E Z_k\le C\binom nk(1-p)^{\binom k2}\E e^{-ka S_L},\qquad S_L^2\sim\chi^2_L.
+\end{equation}
+Here the number $(L-1)!!$ of pairings on a given matched set cancels its Gaussian simplex factor $J_{L,0}$. When $L=0$ the same inequality holds with $S_0=0$, since the empty matching is stable exactly if there are no graph edges. We interpret powers with exponent zero as one.
+
+Take $\delta=10^{-4}$. For $3\le k\le\delta n$, the lower chi-square tail gives $\Prb(S_L<0.9\sqrt L)\le e^{-c_0 L}$, with $c_0=(0.81-1-\log 0.81)/2>0.01$. Write $h(s)=-s\log s-(1-s)\log(1-s)$. The sum of the contributions to \eqref{eq:many} from this tail is at most
+\[
+ C(n+1)e^{nh(\delta)-c_0(1-\delta)n},
+\]
+which decays exponentially in $n$ since $h(\delta)<0.002$. Off that tail, $a S_L\ge0.9\sqrt{(1-\delta)np}\ge0.89\sqrt{np}$. Thus the remaining contributions for $3\le k\le\delta n$ sum to at most
+\[
+ C\sum_{k\ge3}\binom nk e^{-0.89k\sqrt{np}}
+ \le C n^3 e^{-2.67\sqrt{np}}\exp\!\left(n e^{-0.89\sqrt{np}}\right),
+\]
+by $\binom nk\le n^k/k!$. This is $o(n^{3/4}e^{-\sqrt{np}})$ under the assumed density condition. For $k>\delta n$ and all sufficiently large $n$, the absent-edge factor alone gives the sum bound $C2^n e^{-p\delta^2n^2/4}$, again negligible at that scale. Consequently the probability of a stable matching with any odd number $k\ge3$ of unmatched participants is at most $\sum_{k\ge3}\E Z_k=o(n^{3/4}e^{-\sqrt{np}})$.
+
+Since $Q_n^{(1)}(p)\le Q_n(p)\le Q_n^{(1)}(p)+\sum_{k\ge3}\E Z_k$, equation \eqref{eq:one} now proves Theorem \ref{thm:main}.
+
+\section*{Acknowledgment}
+GPT-6.3 Astra assisted the mathematical research and preparation of this manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{GM} F. Glitzner and D. Manlove, \emph{Perspectives on unsolvability in the roommates problem: Instances are nearly solvable and stable solutions are nearly unique}, arXiv:2505.06717v3 (2025).
+\bibitem{Mertens} S. Mertens, \emph{Random stable matchings}, J. Stat. Mech. Theory Exp. (2005), P10008, doi:10.1088/1742-5468/2005/10/P10008.
+\bibitem{Mertens2015} S. Mertens, \emph{Small random instances of the stable roommates problem}, J. Stat. Mech. Theory Exp. (2015), P06034, doi:10.1088/1742-5468/2015/06/P06034.
+\bibitem{Pittel} B. Pittel, \emph{On random stable partitions}, Int. J. Game Theory \textbf{48} (2019), 433--480, doi:10.1007/s00182-018-0635-9.
+\bibitem{YS} C. Young and I. Studebaker, \emph{Sharp asymptotics for the solvability probability of random stable roommates}, arXiv:2610.07741v1, 6 October 2026.
+\end{thebibliography}
+\end{document}

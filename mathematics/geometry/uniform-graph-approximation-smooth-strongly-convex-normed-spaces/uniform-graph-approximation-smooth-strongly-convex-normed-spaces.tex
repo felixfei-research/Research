@@ -1,0 +1,122 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\title{Uniform graph approximation of smooth strongly convex normed spaces}
+\author{Felix Dongting Fei}
+\date{2 January 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every finite-dimensional reversible smooth strongly convex normed space is at finite Gromov--Hausdorff distance from a uniform weighted graph. We construct such a graph on the full integer lattice, with bounded degree, uniformly positive bounded edge weights and a globally bounded additive distance error. The argument extends layered Euclidean approximation to general dual caps by a local positive polyhedral representation and a global convex minorant.
+\end{abstract}
+\section{Introduction}
+Burago and Ivanov~\cite{BI} proved uniform graph approximation of the Euclidean plane and of Gromov-hyperbolic geodesic spaces of bounded geometry, and asked which complete Riemannian or Finsler manifolds admit such approximations. The Euclidean three-dimensional question was posed again in~\cite{BCLQ}, and Wang~\cite{Wang} proved the three-dimensional result, also announced by Henriksson~\cite{Henriksson}. The accompanying higher-dimensional Euclidean construction~\cite{Euclidean} establishes an all-dimensional positive kernel sampling mechanism. We use it to treat general translation-invariant reversible smooth strongly convex Finsler metrics.
+\begin{theorem}\label{thm:main}
+Let $F$ be a norm on $\R^d$, smooth away from zero, with the Hessian of $F^2/2$ positive definite away from zero. There exists a connected undirected weighted graph $G$ on $\Z^d$, with uniformly bounded degree and edge lengths bounded above and away from zero, such that
+\[
+ |d_G(p,q)-F(p-q)|\le C\qquad(p,q\in\Z^d)
+\]
+for one constant $C<\infty$. In particular the normed space $(\R^d,F)$ is approximable by a uniform graph.
+\end{theorem}
+All smoothness here is $C^\infty$. Constants may depend on the fixed norm and dimension. The new ingredient is a global minorant of the dual cap that agrees with the cap near a prescribed supporting point and retains the positive kernel structure of~\cite{Euclidean}. We first establish this in coordinates adapted to one direction, and then combine finitely many cones.
+
+\section{A positive dual-cap representation}
+Fix a vector $v$ of norm one and let $p_0=DF(v)$, so $p_0(v)=1$. Use a primal basis with last vector $v$ and horizontal vectors in $\ker p_0$. Write $m=d-1\ge1$. The dual unit ball $B^*$ is compact, strictly convex, smooth and strongly convex. Indeed, the Legendre map of $F^2/2$ is invertible away from zero, with positive-definite derivative, and its inverse is the gradient of the dual squared norm divided by two. The unique point of $B^*$ maximizing the last coordinate is $(0,1)$. On the compact horizontal projection $P$ of $B^*$ define
+\[
+ h(x)=\max\{t:(x,t)\in B^*\},\qquad C(x)=1-h(x).
+\]
+The function $h$ is concave, upper semicontinuous and smooth near zero, with $h(0)=1$, $Dh(0)=0$ and negative-definite Hessian there. Change the horizontal basis so $D^2C(0)=I$. Since $C>0$ on $P\setminus\{0\}$, compactness and the quadratic jet give $\mu>0$ such that $C(x)\ge\mu|x|^2$ on $P$. Fix $A\ge1$ such that $P\subset Q=[-A,A]^m$.
+
+\begin{lemma}\label{lem:cap}
+There exists a smooth convex function $f$ with $f(0)=Df(0)=0$, $f\le C$ on $P$, and $f=C$ near zero. On $Q$, it has the same positive normalized integer-slope polyhedral kernel representation and arbitrarily small nonzero mass as in the Euclidean positive-cap construction~\cite[Section 2]{Euclidean}. For $m=1$ only absolute-value ridges and signed linear functions are needed.
+\end{lemma}
+\begin{proof}
+Choose $K>8\sqrt m/\mu+4$. Fix a sufficiently small $\rho>0$, put $\tau=A_m\rho<\min(1,\mu)$, and then choose $a>0$ small. The fixed constant $A_m$ is taken large enough below. Let $b$ be even and smooth with $b(0)=b'(0)=0$, $\tau\le b''\le1$, $b''=1$ on $[-a,a]$ and $b''=\tau$ outside $[-2a,2a]$. In particular,
+\[
+ b(t)\le t^2/2,\qquad b(t)\le2a|t|+\tau t^2/2.
+\]
+Write $q(x)=|x|^2/2$. Choose a rescaled smooth radial cutoff $\chi_a$, between zero and one, equal to one for $|x|\le Ka$ and zero for $|x|\ge2Ka$. Its support lies inside the smooth cap chart. Extend $e=\chi_a(C-q)$ by zero and set
+\[
+ f(x)=\sum_i b(x_i)+e(x).
+\]
+The bracket vanishes to order three, so $\|D^r e\|_\infty=O_{r,m,K}(a^{3-r})$ for each fixed $r$. Thus $f$ is convex for $a$ sufficiently small relative to $\tau$. It agrees with $C$ for $|x|\le a$. On $P$ with $|x|\le Ka$, the inequality $\sum b\le q$ gives $f\le C$. For $|x|>Ka$,
+\[
+ \sum_i b(x_i)\le 2a\sqrt m|x|+\tfrac12\tau|x|^2\le\tfrac34\mu|x|^2\le C(x) \quad(x\in P).
+\]
+Within the cutoff transition, $f=(1-\chi_a)\sum b+\chi_a(\sum b+C-q)$ is also at most $C$. Outside the support the preceding bound applies.
+
+For $m\ge2$, put $x_0=0$, $T=\max_{0\le i\le m}x_i$, $S=\sum_{i<j}|x_i-x_j|$, and $U=S-T$. These are convex polyhedral functions (for $U$ this follows from the increasing coefficients of the ordered scores). The exact distributional identities from~\cite[Section 2]{Euclidean} are
+\[
+ LT=s\delta_0,\qquad LS=0,\qquad
+ L=\partial_1\cdots\partial_m\Big(\sum_i\partial_i\Big),\quad s=(-1)^{m-1}.
+\]
+Set $g=Le$, a smooth compactly supported function with integral zero. Let $\ell=3Ka$ and take the base measure $\mu_0$ of mass $\rho a$ on $[-\ell,\ell]^m$ with distinct fixed positive exponential probability marginals in the scaled coordinates. Its density is comparable to $\rho a^{1-m}$, with fixed constants depending on $K,m$. The rescaled $C^r$ bounds for $g(\ell u)$ are $O_{r,m,K}(a^{2-m})$. Consequently the relative perturbations of
+\[
+ d\mu_\pm=d\mu_0\pm(s/2)g(x)\,dx
+\]
+in the scaled coordinates are $O_{r,m,K}(a/\rho)$ in every fixed $C^r$ norm and supported in the cube interior. The measures have unchanged mass and are positive when $a$ is sufficiently small. This yields the exact identity
+\[
+ T*\mu_++U*\mu_-=S*\mu_0+e.
+\]
+Writing $S*\mu_0=\sum_iR_i(x_i)+\sum_{i<j}R_{ij}(x_i-x_j)$, the second derivative densities of these ridges have bounded variation and supremum $O(\rho)$, as they are twice the finite-mass marginals and difference densities. Choose $c=B_m\rho$ larger than those bounds, and $A_m$ sufficiently large relative to $B_m$. Put
+\[
+ A_i(t)=b(t)-R_i(t)-(m-1)ct^2,\quad
+ J^-_{ij}(t)=-R_{ij}(t)+ct^2/2,\quad J^+_{ij}(t)=ct^2/2.
+\]
+They have second derivative densities positively bounded below, bounded above and of bounded variation on their projection intervals. Expanding the quadratics gives
+\[
+ f=T*\mu_++U*\mu_-+\sum_iA_i(x_i)+
+ \sum_{i<j}[J^-_{ij}(x_i-x_j)+J^+_{ij}(x_i+x_j)].
+\]
+Represent each one-variable ridge on its compact interval by the integral of $|t-u|$ against half its second derivative density, plus an affine term. The ridge masses are $O_{m,A}(a+\rho)$ using $\int_{-A}^A b''\le4a+2A\tau$. Both translated kernel masses are $\rho a$. On normalizing each kernel at zero the remaining linear coefficients are $O_{m,A}(a+\rho)$, by the preceding Lipschitz bounds and $Df(0)=0$. Represent them by signed coordinate linear forms with positive weights. Assign the remaining mass to the zero kernel. Thus the nonzero mass is arbitrarily small by first choosing $\rho$ and then $a$.
+
+For $m=1$ represent $f$ directly by the integral of $|t-u|$ against half the positive smooth second derivative on $[-A,A]$, plus the affine term. Its mass is $O_A(a+\rho)$ since the compactly supported $e$ contributes zero integral of its second derivative. The normalization and mass argument are unchanged. This proves the lemma.
+\end{proof}
+
+\section{Layered approximation on a cone}
+The kernel discrepancy theorem of~\cite[Section 3]{Euclidean} applies to Lemma~\ref{lem:cap}: the product laws have fixed distinct exponential marginals and smooth compact interior relative perturbations, and the ridges have positive bounded densities of bounded variation. The proof works on the fixed cube $Q$, since only the bounded score interval in the layer-cake formula changes. In dimension $m=1$ the ridge discrepancy and finite-type merging argument suffice. We obtain a two-sided sequence of normalized kernels $K_j$ with
+\[
+ \left|\sum_{j=l}^{l+N-1}K_j(x)-Nf(x)\right|\le E
+ \quad(x\in Q,l\in\Z,N\ge1).
+\]
+The nonzero-type count in that interval is $pN+O(1)$, where $p$ is the prescribed nonzero mass. Their integer slopes have uniformly bounded $\ell^1$ norms $M_0$.
+
+Use a layered graph in the adapted lattice. Horizontal unit edges cost $A$; upward edges have the form $(u,j)\to(u+w,j+1)$ for a slope $w$ of $K_j$, of cost $c_j-b_{j,w}$ where $K_j(x)=\max_w(w\cdot x+b_{j,w})$ and $\max_w b_{j,w}=0$. Put $c_*=2AM_0+2$, choose $p<1/(4c_*)$, set $c_j=c_*$ on nonzero types and $c_j=(1-c_*p)/(1-p)>1/2$ otherwise. All edges are undirected, with bounded positive lengths and bounded degree. The discrepancy gives
+\[
+ \left|\sum_{j=l}^{l+N-1}(c_j-K_j(x))-N(1-f(x))\right|\le E'
+ \quad(x\in Q).
+\]
+For every fixed $x\in Q$, define $H_0=0$, $H_{j+1}-H_j=c_j-K_j(x)$. The potential $x\cdot u+H_j$ is 1-Lipschitz: horizontal variations are at most $A$; upward increments are nonnegative by the choice of $c_*$ and at most the corresponding edge cost. It follows that for upward displacement $(w,N)$, $N>0$,
+\[
+ d_G\ge M(w,N)-E',\qquad
+ M(w,N)=\max_{x\in Q}\{x\cdot w+N(1-f(x))\}.
+\]
+For all such displacements, restriction to $P$ and $f\le C$ shows
+\[
+ M(w,N)\ge\max_{x\in P}(x\cdot w+Nh(x))=F(w,N).
+\]
+At zero vertical displacement use any $x\in P$ in the same potential and maximize; negative vertical displacement follows by exchanging endpoints and reversibility.
+
+The finite linear program of~\cite[Section 4]{Euclidean}, using horizontal cost $A$ and hence dual domain $Q$, gives the matching upper bound $d_G\le M(w,N)+E''$. In detail, place one convex combination of slope choices in each upward layer, with nonnegative horizontal corrections along signed coordinates, requiring total displacement $w$. Its dual is $\max_{x\in Q}\{x\cdot w+\sum_j(c_j-K_j(x))\}$, within $E'$ of $M$. An optimum with minimal support has at most $N+m$ positive variables by linear dependence of the equality columns, so at most $m$ fractional layers. Rounding and replacing the bounded displacement error by horizontal unit steps costs one fixed constant, giving the upper bound. For all sufficiently small $w/N$, the positive-definite Hessian and $Df(0)=0$ give $x_*$ near zero with $Df(x_*)=w/N$. It lies in $P$, where $f=C$. Convexity makes $x_*$ a maximizer for $M$; concavity of $h=1-C$ makes it a maximizer of the dual norm expression on $P$. Hence $M(w,N)=F(w,N)$ on a fixed open cone about the chosen vertical direction. The graph realizes a global lower bound and a matching additive upper bound on that cone and its reverse.
+
+\section{Combining cones and recovering the lattice}
+The vertical direction was arbitrary. Choose finitely many of the cones, shrunk so their closures lie inside the corresponding approximation cones, covering the unit sphere. In the original coordinates take disjoint labeled copies of their transformed lattice graphs. These are separated nets for $F$. Join every vertex to a nearest vertex in each other copy at cost equal to their $F$-distance plus $L+1$, with $L$ the common lower-error constant of the individual graphs. The switches have bounded degree and lengths by packing. Splitting any path at switches charges one lower error per switch and gives the global lower bound with one residual error $L$. For any sufficiently large displacement choose a common copy whose shrunken cone contains its direction. At most two bounded switches access that copy at the endpoints, and the bounded shifts retain the displacement in its larger cone. For bounded displacements, bounded lattice steps in a single copy after bounded access suffice. This gives a global bounded additive error.
+
+Finally choose an integer $D$ so each lattice scaled by $D$ has minimum $\ell^\infty$ separation greater than two. Nearest-integer rounding is injective on each scaled lattice. Choose an integer $K_1$ with distinct residue labels $s_i$ modulo $K_1$ for the finitely many copies. Send position $p$ of copy $i$ to $K_1\operatorname{round}(Dp)+s_i$, and scale edge lengths by $K_1D$. The map is injective; its bounded rounding and label errors preserve the additive estimate by norm equivalence and the triangle inequality. Its image is a net in $\Z^d$. Attach each remaining lattice point to its nearest image point as a leaf with edge length equal to their $F$-gap plus one; gap and number of leaves per point are bounded. The resulting graph on the full lattice is uniform and has the asserted bounded additive error. For $d=1$ the result is the straight lattice with edges of length $F(1)$. This proves Theorem~\ref{thm:main}.
+\qed
+
+\bigskip
+\noindent\textbf{AI disclosure.} OpenAI AI assistance was used in the research and preparation of the manuscript.
+\begin{thebibliography}{9}
+\bibitem{BI} D. Burago and S. Ivanov, Uniform approximation of metrics by graphs, \emph{Proc. Amer. Math. Soc.} \textbf{143} (2015), 1241--1256. \href{https://doi.org/10.1090/S0002-9939-2014-12299-4}{doi:10.1090/S0002-9939-2014-12299-4}; arXiv:1210.2435v2.
+\bibitem{BCLQ} D. Burago, D. Chen, J. Lu and H. Qiu, Some open problems of geometric origin, \emph{Groups Geom. Dyn.} \textbf{20} (2026), 1245--1270. \href{https://doi.org/10.4171/GGD/1020}{doi:10.4171/GGD/1020}.
+\bibitem{Henriksson} A. Henriksson, A uniform graph at bounded additive distance from Euclidean three-space, preprint, 6 December 2026. \href{https://doi.org/10.5281/zenodo.24900071}{doi:10.5281/zenodo.24900071}.
+\bibitem{Wang} Z. Wang, A uniform metric graph at finite Gromov--Hausdorff distance from Euclidean three-space, preprint, 30 December 2026. \href{https://doi.org/10.5281/zenodo.25795110}{doi:10.5281/zenodo.25795110}.
+\bibitem{Euclidean} F. D. Fei, Uniform graph approximation of Euclidean spaces in every finite dimension, accompanying preprint, 2 January 2027.
+\end{thebibliography}
+\end{document}

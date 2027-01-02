@@ -1,0 +1,456 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\D}{\mathrm D}
+\newcommand{\Var}{\operatorname{Var}}
+\title{Sharp divergence amplification under heavy-tailed convolution and nonmonotone stable central limit theorems}
+\author{Dongting Fei}
+\date{January 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every reference law $Q$ on $\R^d$ with a regularly varying norm tail,
+we prove that the factor $n$ in the data-processing bound for the R\'enyi
+divergence between $P^{*n}$ and $Q^{*n}$ is sharp. This holds for every
+finite positive R\'enyi order, including relative entropy, arbitrarily
+close to $Q$, and even for compactly supported smooth density-ratio
+perturbations preserving any prescribed finite collection of integrable
+observables. As a consequence, for every non-Gaussian stable target,
+there are inputs in its own domain of attraction for which the divergence
+under normalized convolution increases strictly throughout any fixed
+finite prefix. Moreover, for every symmetric scalar non-Gaussian stable
+target we construct a single smooth positive input in its normal domain
+of attraction whose relative entropy converges to zero but increases
+infinitely often. This answers negatively the eventual-monotonicity
+question for stable central limit theorems raised by Toscani.
+\end{abstract}
+
+\section{Introduction}
+The Gaussian entropic central limit theorem concerns relative entropy
+from the Gaussian limit under variance-preserving normalized convolution
+\cite{barron}. Monotonicity was established by Artstein, Ball, Barthe and
+Naor \cite{abbn}. For real non-extremal stable targets, Bobkov,
+Chistyakov and G\"otze \cite{bcg} proved convergence in relative entropy
+under the hypothesis that it is finite for some normalized sum.
+Toscani \cite{toscani1,toscani2} developed a fractional Fisher information
+with monotonic behavior in the stable central limit theorem and
+explicit convergence bounds. In particular, \cite[p.~3, Eq.~(7)]{toscani2}
+identifies eventual monotonicity of the ordinary relative Shannon entropy
+as an open question. Verd\'u \cite[Item 119(b)]{verdu} likewise raises
+the problem of decrease in relative entropy towards the Cauchy law.
+Chen, Chen, Wang and Xu \cite{chen2026} recently obtained multivariate
+relative-entropy convergence rates under additional fractional-Fisher and
+Wasserstein conditions; the question here concerns monotonicity of the
+ordinary relative entropy in the stable domain of attraction.
+
+We show that the situation differs sharply from the Gaussian entropy
+monotonicity theorem. In fact, the general convolution operation can
+exhibit the largest possible amplification of relative entropy, and
+of every finite positive R\'enyi divergence, for heavy-tailed reference
+laws. The mechanism is that a sufficiently distant observation of
+the sum detects essentially the sole summand whose tail score is nonzero.
+The corresponding conditional projection captures nearly all the
+variance of the full product score. Regular variation of the norm
+tail makes this observation uniform for distant annular perturbations.
+The result is local at the reference law and works under finitely many
+exact linear constraints.
+
+The stable-law consequence rules out any uniform onset of monotonicity.
+For a stronger negative statement, we use infinitely many disjoint
+annular perturbations at successively larger scales. The stable
+triangular-array characteristic function then detects a new finite
+perturbation of the limiting L\'evy measure at selected late indices,
+whereas the earlier perturbed law already has arbitrarily small
+relative entropy. This gives infinitely many genuine late increases
+for a single input, including the symmetric stable laws of index
+$1<\alpha<2$ in the setting of \cite{toscani2}, and the Cauchy law.
+
+\section{A sharp convolution bound for regularly varying tails}
+Write $\D_r(P\Vert Q)$ for the R\'enyi divergence of finite order $r>0$:
+if $P\ll Q$ with density ratio $f$,
+\[
+ \D_r(P\Vert Q)=\frac1{r-1}\log\!\int f^r\,dQ\quad(r\ne1),
+ \qquad \D_1(P\Vert Q)=\int f\log f\,dQ.
+\]
+Suppose the norm tail $T(R)=Q\{|x|>R\}$ satisfies
+\[
+ T(R)>0\text{ for large }R,\qquad
+ \lim_{R\to\infty}\frac{T(cR)}{T(R)}=c^{-\alpha}\quad(c>0)
+\]
+for some $\alpha>0$. Let $g_1,\dots,g_k$ be any finite collection
+of real functions integrable under $Q$ on bounded sets. We impose
+$\int g_j(f-1)\,dQ=0$ for density-ratio perturbations $f-1$ of
+compact support. When $g_j\in L^1(Q)$, this means that their
+expectations are unchanged.
+
+\begin{theorem}\label{thm:amp}
+For every integer $n\ge2$, $0<r<\infty$, and $\varepsilon>0$,
+\[
+ \sup_P \frac{\D_r(P^{*n}\Vert Q^{*n})}{\D_r(P\Vert Q)}=n.
+\]
+The supremum may be restricted to laws with
+$dP/dQ=1+u$, where $u$ is smooth, radial, of compact support, not
+zero $Q$-almost everywhere, $\|u\|_\infty<\varepsilon$, $1+u>0$,
+$\int u\,dQ=0$, and $\int g_j u\,dQ=0$ for every $j$.
+Moreover, for any finite $N\ge2$ and any finite collection of
+orders $r>0$, a single such $P$ can be chosen so that simultaneously
+for each of those orders
+\[
+ \D_r(P\Vert Q)<\D_r(P^{*2}\Vert Q^{*2})<
+  \cdots<\D_r(P^{*N}\Vert Q^{*N}).
+\]
+The ratios to $\D_r(P\Vert Q)$ for all these finitely many pairs
+$(n,r)$ can be made arbitrarily close to $n$.
+\end{theorem}
+
+The upper bound in the theorem follows from tensorization of
+R\'enyi divergence and the data-processing inequality for the
+sum map. We prove its sharpness.
+
+Choose $k+2$ nonzero smooth radial bumps $\phi_j$ on $\R^d$
+supported on disjoint concentric annuli contained in
+$\{1<|x|<M\}$ for a fixed $M<\infty$. Take the bumps
+nonnegative and positive on subannuli. Regular variation gives
+\begin{equation}\label{eq:tail-mass}
+  \int \phi_j(x/R)^2\,dQ(x)\asymp T(R)
+\end{equation}
+for every $j$. Indeed the scaled radial measure divided by $T(R)$
+converges on compact subintervals of $(0,\infty)$ to the measure
+$\alpha s^{-1-\alpha}\,ds$; interval masses follow directly from
+the tail ratios, and integration of the continuous radial bumps
+follows by step-function approximation.
+
+For each large $R$ choose a coefficient vector $a_R$ of Euclidean
+norm one in the kernel of the $k+1$ linear constraints
+\[
+ \int f_R\,dQ=0,\quad \int g_j f_R\,dQ=0\quad(1\le j\le k),
+ \qquad f_R(x)=\sum_{\ell=1}^{k+2}a_{R,\ell}\phi_\ell(x/R).
+\]
+Such a vector exists by dimension counting. Uniformly in $R$,
+$\|f_R\|_\infty\le C$, $\operatorname{Lip}(f_R)\le C/R$,
+and $f_R$ vanishes for $|x|\le R$.
+By disjoint supports and \eqref{eq:tail-mass},
+\begin{equation}\label{eq:var}
+ v_R=\int f_R^2\,dQ\asymp T(R)>0.
+\end{equation}
+
+\begin{lemma}[Recovery of distant scores]\label{lem:recovery}
+If $Z_1,\dots,Z_n$ are independent with law $Q$,
+$S=\sum_i Z_i$ and $F_R=\sum_i f_R(Z_i)$, then
+\[
+ \E\left(F_R-\E[F_R\mid S]\right)^2=o(v_R),\qquad
+ \E\left(\E[F_R\mid S]\right)^2=(n+o(1))v_R .
+\]
+\end{lemma}
+\begin{proof}
+We approximate $F_R$ by the observable $f_R(S)$.
+Fix $0<\rho<1/(2n)$. If every $|Z_i|\le\rho R$, both quantities
+vanish. If exactly one $|Z_i|>\rho R$, the other scores are zero.
+Then $|f_R(Z_i)-f_R(S)|\le C(n-1)\rho$. This difference can
+be nonzero only when $|Z_i|>R/2$, because if either argument is
+in the bump support its norm is greater than $R$ and the arguments
+are within $(n-1)\rho R$. Thus the contribution to the mean square
+from this case is $O(\rho^2T(R))$, with constant independent of
+$\rho$. The event of at least two $|Z_i|>\rho R$ has probability
+$O(T(\rho R)^2)=O_\rho(T(R)^2)$, and there the difference is
+uniformly bounded. Consequently
+\[
+ \limsup_{R\to\infty}
+ \frac{\E(F_R-f_R(S))^2}{T(R)}\le C\rho^2 .
+\]
+Send $\rho$ to zero. Conditional expectation is the orthogonal
+projection onto the measurable functions of $S$, so its error is
+no larger. Finally $\E F_R=0$ and $\E F_R^2=nv_R$ by independence.
+The projection identity proves both conclusions.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:amp}]
+For fixed $R$ and sufficiently small $\eta>0$ let
+$dP_\eta=(1+\eta f_R)dQ$. The density ratio of the sum is
+\begin{equation}\label{eq:ratio}
+ \frac{dP_\eta^{*n}}{dQ^{*n}}(S)
+ =\E\left[\prod_{i=1}^n(1+\eta f_R(Z_i))\,\middle|\,S\right]
+ =1+\eta\E[F_R\mid S]+O(\eta^2).
+\end{equation}
+The remainder is bounded uniformly almost surely, by the bounded
+scores and finite product expansion, and the ratio integrates to
+one. A Taylor expansion of the R\'enyi divergence, using its
+second derivative at density ratio one, gives
+\[
+ \D_r(P_\eta\Vert Q)=\tfrac r2\eta^2 v_R+O(\eta^3),\qquad
+ \D_r(P_\eta^{*n}\Vert Q^{*n})
+   =\tfrac r2\eta^2\E\big(\E[F_R\mid S]\big)^2+O(\eta^3).
+\]
+These expansions also follow directly for $r=1$ by expanding
+$(1+z)\log(1+z)$, and the linear terms vanish in both expansions.
+For each fixed $R$ the denominator is strictly positive for
+nonzero sufficiently small $\eta$, by \eqref{eq:var}. Sending
+$\eta\downarrow0$ and then $R\to\infty$ gives the factor $n$
+by Lemma~\ref{lem:recovery}. It is enough to choose $R$ large
+and then choose a common small $\eta$ for the finitely many
+indices and orders to obtain the simultaneous strict inequalities.
+All the prescribed moments and the ratio bound follow from the
+construction.
+\end{proof}
+
+The same second variation shows local amplification arbitrarily
+close to $n$ for any $f$-divergence with generator twice continuously
+differentiable near one and strictly positive second derivative there.
+For such generators we make no assertion of a global upper bound $n$.
+
+\section{Stable limit theorems}
+Let $Q$ be a nondegenerate stable law on $\R^d$ of index
+$0<\alpha<2$, with deterministic centering vectors $b_n$ satisfying
+\[
+ n^{-1/\alpha}(Z_1+\cdots+Z_n-b_n)\sim Q
+ \quad\text{when }Z_i\text{ are i.i.d. }Q.
+\]
+Its L\'evy measure is homogeneous of degree $-\alpha$ and nonzero.
+The tail equivalence of infinitely divisible laws and their
+regularly varying L\'evy measures \cite[Proposition 3.1]{hult}
+implies that $Q$ has regularly varying norm tail of index $-\alpha$.
+This also covers skew and extremal stable laws.
+For an input law $P$ denote its normalized $n$-fold sum by
+$\mathcal T_n P$. Divergences are invariant under the invertible
+affine normalization, so Theorem~\ref{thm:amp} applies with
+$Q^{*n}$ transformed to $Q$.
+
+\begin{corollary}\label{cor:stable}
+For each nondegenerate stable $Q$ of index $0<\alpha<2$,
+each finite order $r>0$, and each $n\ge2$,
+\[
+ \sup_P\frac{\D_r(\mathcal T_nP\Vert Q)}{\D_r(P\Vert Q)}=n,
+\]
+even among the compact perturbations of Theorem~\ref{thm:amp}
+satisfying $\mathcal T_mP\Rightarrow Q$ as $m\to\infty$ with
+the same centering as for $Q$.
+Any prescribed finite prefix of these divergences can be made
+strictly increasing, simultaneously for finitely many orders.
+Any finite collection of existing moments of the input may
+also be kept unchanged.
+\end{corollary}
+\begin{proof}
+In Theorem~\ref{thm:amp}, include the coordinate functions
+among the $g_j$. The compact signed perturbation between $P$
+and $Q$ then has total mass zero and all first moments zero.
+Its characteristic function is $O(|t|^2)$ at the origin.
+Writing $\widehat P,\widehat Q$ for the characteristic
+functions, this gives
+\[
+ \left|\widehat P(t/m^{1/\alpha})^m-
+         \widehat Q(t/m^{1/\alpha})^m\right|
+ \le m\left|\widehat P(t/m^{1/\alpha})-
+               \widehat Q(t/m^{1/\alpha})\right|
+ =O(m^{1-2/\alpha})\longrightarrow0 .
+\]
+Multiplying by the same centering phase proves the stated weak
+convergence. The divergence claims then follow from the theorem.
+\end{proof}
+
+In particular, the stable domain of attraction, even supplemented
+by finitely many exact moment constraints, does not give any uniform
+index from which relative entropy must be decreasing.
+We next rule out eventual monotonicity itself for a single input.
+
+\begin{theorem}\label{thm:eventual}
+Let $Q$ be any centered symmetric nondegenerate scalar stable
+law of index $0<\alpha<2$, with density $q$.
+There exists an even, smooth, strictly positive density $p$ on
+$\R$ such that $p/q$ is bounded above and below by positive constants,
+$p(x)/q(x)\to1$ as $|x|\to\infty$, and
+\[
+ \mathcal T_n P\Rightarrow Q,\qquad
+ \D_1(\mathcal T_nP\Vert Q)\longrightarrow0,
+ \qquad
+ \D_1(\mathcal T_{n+1}P\Vert Q)>
+  \D_1(\mathcal T_nP\Vert Q)
+ \quad\text{for infinitely many }n .
+\]
+Here the normalization is $n^{-1/\alpha}$ without centering.
+The ratio $p/q$ can be required to be arbitrarily close to one
+in $L^\infty$. For the standard Cauchy law the input may
+additionally have strength exactly one in the sense of \cite{verdu}.
+\end{theorem}
+\begin{proof}
+Fix two nonnegative smooth even bumps $\phi_1,\phi_2$
+in disjoint compact annuli $1<|x|<M$ and use
+\[
+ f_R(x)=a_{1,R}\phi_1(x/R)+a_{2,R}\phi_2(x/R),\quad
+ \int q f_R=0,qquad |a_R|=1.
+\]
+By stable tail regular variation in its measure form
+\cite[Proposition 3.1]{hult}, the vectors $a_R$ can be chosen
+to converge as $R\to\infty$ to a nonzero vector $a$:
+the scaled constraint coefficients converge to the strictly
+positive integrals of the two bumps against the stable L\'evy
+measure $\nu$. Let $Q_R(B)=Q(RB)$. Then the signed measures
+\begin{equation}\label{eq:sigma}
+ R^\alpha f_R(Ru)\,Q_R(du)\;\Rightarrow\;
+ \sigma(du):=(a_1\phi_1(u)+a_2\phi_2(u))\nu(du)
+\end{equation}
+on the fixed compact annuli. The limiting measure is finite,
+symmetric, nonzero and has mass zero.
+
+For the optional Cauchy strength constraint use three such
+bumps and also impose the constraint
+\[
+ \int q(x)f_R(x)\log(1+x^2)\,dx=0.
+\]
+Subtract $2\log R$ times the first constraint from this row.
+The scaled two-row matrices converge to the rows of the
+integrals of the bumps and of $2\log|u|$ times the bumps
+against $\nu$. These limiting rows are independent, since
+the log-radius averages on disjoint ordered annuli differ.
+The normalized cross product gives convergent coefficient
+vectors; the limiting signed measure in \eqref{eq:sigma}
+is again nonzero and symmetric. Both perturbation constructions
+have uniformly bounded scores.
+
+We first show how to introduce an increase at late indices.
+Suppose $p_0=q(1+g_0)$ is the density after finitely many
+compactly supported symmetric perturbations, with mass
+one and density ratio bounded above and below by positive
+constants. Choose a small fixed $\eta>0$, and for $R$
+beyond its perturbation support put $p_R=p_0+\eta q f_R$.
+It is a probability density with the same bounds if $\eta$
+is small enough. Its single-input law tends to $P_0$ in total
+variation, because $Q(|x|>R)\to0$.
+
+Let $m_R=\lfloor R^\alpha\rfloor$. For fixed real $t$,
+the characteristic function of $P_0$ differs from that of $Q$
+by $O(t^2)$ at zero (compact symmetric signed perturbation
+of mass zero), and \eqref{eq:sigma} gives
+\[
+ m_R\left(\widehat P_R(t/m_R^{1/\alpha})-1\right)
+ \longrightarrow -c|t|^\alpha+\eta\widehat\sigma(t),
+\]
+where $\widehat Q(t)=e^{-c|t|^\alpha}$. Therefore
+\begin{equation}\label{eq:triangular}
+ \widehat{\mathcal T_{m_R}P_R}(t)
+ \longrightarrow e^{-c|t|^\alpha}\exp(\eta\widehat\sigma(t)).
+\end{equation}
+Since $\sigma$ is symmetric and nonzero, some fixed $t$
+has $\widehat\sigma(t)\ne0$ real. At this $t$ the limit in
+\eqref{eq:triangular} differs from $\widehat Q(t)$ by a strictly
+positive amount. By Pinsker's inequality, there is a number
+$c_\eta>0$, independent of $R$, such that
+\begin{equation}\label{eq:lower}
+ \D_1(\mathcal T_{m_R}P_R\Vert Q)>c_\eta
+ \quad\text{for all sufficiently large }R.
+\end{equation}
+Indeed a characteristic-function difference bounds the
+$L^1$ distance from below.
+
+The unperturbed $P_0$ has the same stable limit as $Q$ by the
+compact perturbation argument, and $\D_1(P_0\Vert Q)<\infty$.
+Since symmetric scalar stable laws are non-extremal,
+\cite[Theorem 1.1]{bcg} now applies:
+$\D_1(\mathcal T_nP_0\Vert Q)\to0$.
+Choose $n$ arbitrarily late so that this divergence is
+less than $c_\eta/4$. For this fixed $n$, divergence is
+continuous under the perturbation $P_R\to P_0$.
+To see this, all input ratios can be taken in a common
+interval $[a,b]\subset(0,\infty)$, so the normalized
+sum ratios lie in $[a^n,b^n]$ by conditional averaging of
+the product ratios. On that interval $x\log x$ is Lipschitz,
+and convolution preserves convergence in $L^1$ of the laws
+(at fixed $n$ the product-law distance is at most $n$ times
+the input-law distance). It follows that for large $R$,
+\[
+ \D_1(\mathcal T_nP_R\Vert Q)<c_\eta/2,
+ \qquad m_R>n,
+\]
+whereas \eqref{eq:lower} gives the larger value at $m_R$.
+
+Iterate this step. Start with $p_0=q$, choose positive
+$\eta_j\downarrow0$ so small that every score product
+$\eta_j f_R$ is bounded in modulus by an arbitrarily
+prescribed number $\varepsilon\in(0,1/2)$, and at step $j$
+choose $n_j$ larger than the previous $m_{j-1}$.
+Take $R_j$ large enough that the support of $f_{R_j}$ lies
+strictly beyond all previous supports, $m_j=\lfloor R_j^\alpha\rfloor>n_j$,
+and the strict entropy increase just proved holds.
+In addition take $R_j$ so large that the $L^1$ increment
+is at most
+$2^{-j}$ times a fixed positive tolerance for each of
+the finitely many earlier index-pair inequalities.
+Such tolerances exist by the fixed-index continuity
+just proved, with the common input ratio bounds
+$[1-\varepsilon,1+\varepsilon]$; they can be chosen after
+each step so that total later $L^1$ change less than
+the corresponding tolerance preserves its strict inequality.
+This is possible because the increment is supported
+beyond $R_j$, where the $Q$ mass tends to zero.
+
+Let
+\[
+ p(x)=q(x)\left(1+\sum_{j\ge1}\eta_j f_{R_j}(x)\right).
+\]
+The disjoint supports escaping to infinity make the sum
+locally finite; $p$ is smooth, positive, symmetric and has
+mass one. Its ratio to $q$ tends to one at infinity, and
+its relative entropy is finite by the common ratio bounds.
+In the optional Cauchy case the log-strength constraint
+holds by integration of the bounded perturbation against
+the integrable Cauchy log moment.
+For the stable domain of attraction, write the difference
+of characteristic functions as
+$\int(\cos(tx)-1)q(x)g(x)\,dx$ with $g=p/q-1$.
+On any fixed bounded interval it is $O(t^2)$; outside
+a sufficiently large interval $|g|\le\delta$, which bounds
+the remaining difference by
+$\delta(1-\widehat Q(t))=O(\delta |t|^\alpha)$.
+Letting $\delta\downarrow0$ proves the difference is
+$o(|t|^\alpha)$, giving $\mathcal T_nP\Rightarrow Q$.
+Theorem 1.1 of \cite{bcg} therefore gives relative entropy
+convergence to zero.
+
+All the strict increases from $n_j$ to $m_j$ survive in
+this single density by choice of the summable tolerances.
+The index intervals are disjoint and escape to infinity;
+each contains an adjacent strict increase of the relative
+entropy. This proves the theorem.
+\end{proof}
+
+\paragraph{AI assistance.}
+OpenAI models assisted the research and manuscript preparation.
+
+\begin{thebibliography}{9}
+\bibitem{barron}
+A. R. Barron, Entropy and the central limit theorem,
+\emph{Ann. Probab.} \textbf{14} (1986), 336--342.
+\bibitem{abbn}
+S. Artstein, K. M. Ball, F. Barthe and A. Naor,
+Solution of Shannon's problem on the monotonicity of entropy,
+\emph{J. Amer. Math. Soc.} \textbf{17} (2004), 975--982.
+\bibitem{bcg}
+S. G. Bobkov, G. P. Chistyakov and F. G\"otze,
+Convergence to stable laws in relative entropy,
+\emph{J. Theoret. Probab.} \textbf{26} (2013), 803--818.
+\href{https://doi.org/10.1007/s10959-011-0377-0}{doi:10.1007/s10959-011-0377-0}.
+\bibitem{toscani1}
+G. Toscani, The fractional Fisher information and the central limit theorem for stable laws,
+\emph{Ricerche Mat.} \textbf{65} (2016), 71--91.
+\href{https://arxiv.org/abs/1504.07057}{arXiv:1504.07057}.
+\bibitem{toscani2}
+G. Toscani, Entropy inequalities for stable densities and strengthened central limit theorems,
+\emph{J. Stat. Phys.} \textbf{165} (2016), 371--389.
+\href{https://arxiv.org/abs/1512.05874}{arXiv:1512.05874}.
+\bibitem{verdu}
+S. Verd\'u, The Cauchy distribution in information theory,
+\emph{Entropy} \textbf{25} (2023), 346.
+\href{https://doi.org/10.3390/e25020346}{doi:10.3390/e25020346}.
+\bibitem{chen2026}
+P. Chen, Z.-Q. Chen, L. Wang and L. Xu, Entropy bounds for the multivariate stable central limit theorem,
+\href{https://arxiv.org/abs/2612.26019}{arXiv:2612.26019v1} (2026).
+\bibitem{hult}
+H. Hult and F. Lindskog, On regular variation for infinitely divisible random vectors and additive processes,
+\emph{Adv. Appl. Probab.} \textbf{38} (2006), 134--148.
+\end{thebibliography}
+\end{document}

@@ -28,6 +28,8 @@ For [accelerating Brownian walkers](xu-schwarz-vicious-accelerating-walkers/READ
 
 **[Scaling Laws for the First-Passage Exponents of Brownian Ranks](brownian-rank-scaling/README.md).** Brownian central-rank persistence has a Gaussian-process exponent with a strict circular-cone gap; initially leading tagged bulk rank has the exact cone curve. Ben-Naim–Krapivsky predictions.
 
+**[The Scaling Limit of Brownian Inversion Persistence](brownian-inversion-persistence/README.md).** Brownian inversion-count central-window exponents converge to a Gaussian persistence exponent strictly above the circular-cone prediction.
+
 ## Random paths
 
 ### [Exact measure of critical fractional Brownian ranges](critical-fbm-exact-hausdorff-gauge/README.md)
@@ -58,6 +60,10 @@ A maximal estimate for occupation densities yields positivity at the gauge for w
 </details>
 
 **[Chronological reconstruction of Brownian paths from occupation measures: a dimension dichotomy](brownian-chronological-reconstruction/README.md).** Conditional path laws at fixed times and for bridges are nonatomic in dimensions 1–3; fixed nonzero Lévy-area functionals are also nonatomic in dimensions 2–3. High-dimensional recovery is due to Pemantle–Peres–Pitman–Yor.
+
+**[Failure of Stability of ρ-Irregularity under Smooth Additive Perturbations](failure-of-rho-irregularity-under-smooth-additive-perturbations/README.md).** A continuous Hölder path can be (γ,ρ)-irregular yet lose that same spatial irregularity exponent under addition of the function t. Galeati–Gubinelli’s smooth-perturbation question.
+
+**[Explicit spectral laws for Brownian occupation times of orthants and planar sectors](brownian-orthant-sector-law/README.md).** Explicit convergent finite-matrix laws and quantitative approximation for Brownian occupation times of all orthants and planar sectors.
 
 ## Interacting particles
 
@@ -121,6 +127,8 @@ For [asymmetric maximal-entropy exclusion](asymmetric-metasep-hydrodynamics/READ
 
 **[Problem 2. Infinite variance](zwart-problem-2-fixed-annular-counterexample/README.md).** For each Pareto index between one and two in the strictly subcritical regime, a fixed symmetric policy has no full process limit, despite discipline-independent fixed-time laws.
 
+**[Joint logarithmic dilation inequalities for symmetric stable and tempered stable sums](logarithmic-brunn-minkowski-stable-random-sums-companion/README.md).** Joint logarithmic dilation inequalities for sums of independent symmetric stable and tempered stable random vectors.
+
 ## Conditioned Brownian motion
 
 **[Boundary maxima](conditioned-brownian-lifetime/README.md).** In a smooth bounded simply connected planar domain, the expected lifetime strictly increases as either interior endpoint moves away from the other along their hyperbolic geodesic.
@@ -132,6 +140,20 @@ For [asymmetric maximal-entropy exclusion](asymmetric-metasep-hydrodynamics/READ
 **[Fixed mean degree](stable-roommates-sparse/README.md).** For every fixed c > 0, the solvability probability on G(n,c/n) has an explicit limit through both parities.
 
 **[Odd-cycle mass](stable-roommates-odd-cycle-mass/README.md).** The number of vertices on nontrivial odd cycles of a random stable partition, divided by √n, converges in law and in every positive moment to a product of independent arcsine and Rayleigh variables.
+
+**[Sharp asymptotics for odd random stable roommates with varying acceptability density](stable-roommates-odd-solvability/README.md).** For odd n and npₙ/log² n→∞, the stable matching probability is asymptotic to an explicit positive factor times n³⁄⁴ exp(−√(npₙ)). Replaces Glitzner–Manlove’s odd-population prediction.
+
+## Random colorings
+
+**[A bijection between the Holroyd–Liggett coloring laws and nonuniqueness of the four-coloring](holroyd-liggett-four-color-nonuniqueness/README.md).** Stationary one-dependent proper four-color laws on the integers correspond bijectively to stationary two-dependent proper three-color laws. Four-color nonuniqueness uses Li’s three-color nonuniqueness.
+
+## Stochastic equations
+
+**[Pathwise uniqueness for strictly inward square-root diffusions without ellipticity](strict-inward-square-root-diffusions/README.md).** Strictly inward square-root diffusions on smooth bounded domains have pathwise uniqueness even with singular or vanishing normal noise. Extends He’s varying-normal and nonzero-normal comparisons.
+
+**[The sharp drift regularity threshold for tangential square-root diffusions](tangential-square-root-threshold/README.md).** For tangential square-root boundary noise and weak inwardness, C¹,¹ drift regularity suffices; C¹,α counterexamples exist for every α<1.
+
+**[Pathwise uniqueness for catalytic branching diffusions with coupled square-root rates](catalytic-branching-coupled-square-root-rates/README.md).** Pathwise uniqueness for finite catalytic branching networks with root-Lipschitz rates, strict inwardness on interacting faces and shared or degenerate noise. Extends the prior cyclic ratio-based comparisons.
 
 ---
 

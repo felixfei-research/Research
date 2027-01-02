@@ -1,0 +1,338 @@
+\documentclass[11pt]{article}
+\usepackage[margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\N}{\mathcal N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\pd}{\preceq}
+\title{Sharp coefficient regions for vector Costa entropy-power inequalities}
+\author{Dongting Fei}
+\date{January 2027}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We characterize all nonnegative coefficients in a two-term vector entropy-power inequality with arbitrary positive semidefinite Gaussian noise covariances. Gaussian inputs suffice to test the inequality; the exact coefficient region is given by a finite calculation on generalized eigenvalues, even for incomparable and singular noise covariances. In particular, for positive definite noise and a matrix parameter strictly between zero and the identity, the 2010 vector Costa inequality holds universally if and only if the parameter commutes with the noise covariance. We also obtain the sharp replacement coefficient when the other coefficient is kept fixed. A matrix Fisher-information comparison gives simultaneous Gaussian domination for any finite family of Gaussian noises individually comparable to the reference covariance, with no mutual commutation requirement.
+\end{abstract}
+
+\section{Introduction}
+For a random vector $X$ with density in $\R^n$, put
+\[
+\N(X)=\exp(2h(X)/n),
+\qquad h(X)=-\int f_X\log f_X.
+\]
+Throughout, Gaussian noises are centered and independent of $X$.
+Costa's entropy-power inequality states that $\N(X+\sqrt t\,G)$ is concave in $t\ge0$ for a Gaussian $G$ \cite{costa}. Liu, Liu, Poor and Shamai proposed a matrix generalization \cite{llps}:
+\begin{equation}\label{old}
+\N(X+A^{1/2}Z)\ge
+\det(I-A)^{1/n}\N(X)+\det(A)^{1/n}\N(X+Z),
+\quad 0\pd A\pd I.
+\end{equation}
+Courtade, Han and Wu \cite{chw} found a Gaussian counterexample and proved that \eqref{old} holds when $A$ commutes with the covariance of $Z$. Their published appendix gives a coordinatewise proof of the latter assertion using scalar Costa inequalities and an entropy chain identity.
+
+The results below give a necessary and sufficient condition for \emph{all} coefficients in the two-noise comparison, without a covariance ordering assumption. This yields an exact answer for \eqref{old}, including boundary cases, and a sharp coefficient repair. The mechanism is to retain the full coordinatewise entropy ratios in the chain argument of \cite{chw}, rather than combine them immediately using determinant coefficients. A constrained product optimization then gives a finite spectral calculation. A second proof mechanism uses the matrix Fisher-information inequality to give simultaneous Gaussian domination for every noise covariance comparable to a common reference, without any simultaneous diagonalization hypothesis.
+
+\section{The coefficient region}
+For symmetric positive semidefinite $B,C$, let $G_B,G_C$ denote Gaussian vectors with these covariances. We seek all $r,q\ge0$ such that
+\begin{equation}\label{target}
+\N(X+G_B)\ge r\N(X)+q\N(X+G_C)
+\end{equation}
+for every density with finite displayed entropies. The convention for zero coefficients is to omit the corresponding term. The result also applies whenever the displayed entropies exist in the extended sense, by approximation.
+
+There is an invertible real linear map under which $B,C$ become diagonal with entries $b_i,c_i\ge0$. Indeed, on $(\ker(B+C))^\perp$ first whiten $B+C$, and diagonalize the transformed $B$; the common null space contributes zero entries. All entropy powers acquire the same positive factor under this change of coordinates.
+If $\ker B\subseteq\ker C$, set
+\[
+d_i=\begin{cases}
+\max(1,c_i/b_i),&b_i>0,\\
+1,& b_i=c_i=0.
+\end{cases}
+\]
+These numbers are independent of the choice of simultaneous diagonalization, up to permutation: before taking maxima they are the generalized eigenvalues on the support of $B$, with the indicated additional common-zero convention.
+
+For $0\le t\le1$ define
+\[
+u_i(t)=
+\begin{cases}
+1,&d_i=1,\\
+\min\{1,t d_i/(d_i-1)\},&d_i>1,
+\end{cases}
+\]
+and
+\begin{equation}\label{UV}
+U(t)=\left(\prod_{i=1}^n u_i(t)\right)^{1/n},\qquad
+V(t)=\left(\prod_{i=1}^n[d_i-(d_i-1)u_i(t)]\right)^{1/n}.
+\end{equation}
+
+\begin{theorem}\label{main}
+For any positive semidefinite $B,C$, inequality \eqref{target} holds universally if and only if it holds for centered nondegenerate Gaussian inputs. More precisely:
+\begin{itemize}
+\item If $\ker B\not\subseteq\ker C$, its coefficient region is exactly $q=0$, $0\le r\le1$.
+\item If $\ker B\subseteq\ker C$, its coefficient region is
+\begin{equation}\label{region}
+rU(t)+qV(t)\le1\qquad(0\le t\le1).
+\end{equation}
+It is sufficient to test independent Gaussian coordinates after the simultaneous diagonalization above. Condition \eqref{region} can be checked by finitely many explicit scalar evaluations.
+\end{itemize}
+\end{theorem}
+
+Here is the finite calculation. The breakpoints are $t_i=(d_i-1)/d_i$ for $d_i>1$, together with $0,1$. On an interval where the active set $J=\{i:t<t_i\}$ is constant, put $k=|J|$. Then
+\begin{equation}\label{interval}
+rU(t)+qV(t)=a t^{k/n}+b(1-t)^{k/n},
+\quad
+a=r\left(\prod_{i\in J}t_i^{-1}\right)^{1/n},
+\quad b=q\left(\prod_{i\in J}d_i\right)^{1/n}.
+\end{equation}
+If $k=0$ the expression is $r+q$; if $k=n$ it is affine. Otherwise it is concave, so its maximum on that interval occurs at an endpoint or at
+\[
+t_*=\frac{a^{1/(1-k/n)}}{a^{1/(1-k/n)}+b^{1/(1-k/n)}}.
+\]
+This formula is used when $a+b>0$ and $t_*$ belongs to the interval. For $a=b=0$ the expression is zero. Hence the theorem is also an exact finite criterion with at most $n$ interior breakpoints.
+
+\subsection{A coordinatewise entropy comparison}
+We first prove the needed chain comparison in diagonal coordinates. For clarity, assume initially that $X$ has bounded density and compact support. Every hybrid vector of the coordinates below has bounded density and finite second moment (integrate out unneeded coordinates of the compactly supported density and convolve with coordinate noises). Thus all marginal and joint entropies used in the chain rule are finite. Conditional scalar entropies are integrable.
+
+Suppose $C\ge B$ are diagonal, and write $Y=X+G_B$, $Z=Y+G_{C-B}$ with independent coordinate noises. Define
+\[
+S_i=(X_1,\ldots,X_{i-1},Y_{i+1},\ldots,Y_n).
+\]
+The first entropy difference telescopes exactly:
+\begin{equation}\label{tel1}
+h(X)-h(Y)=\sum_i[h(X_i\mid S_i)-h(Y_i\mid S_i)].
+\end{equation}
+For the second difference, use the hybrid conditioning
+$T_i=(Y_1,\ldots,Y_{i-1},Z_{i+1},\ldots,Z_n)$.
+Then $T_i$ is formed from $S_i$ by adding independent noises. Both the conditioning-channel noises and the increment $Z_i-Y_i$ are independent of the pair $(S_i,Y_i)$, and independent of each other. Consequently,
+\[
+I(S_i;Z_i\mid T_i)\le I(S_i;Y_i\mid T_i).
+\]
+The conditional independence of $T_i$ from $(Y_i,Z_i)$ given $S_i$ implies
+\[
+h(Z_i\mid T_i)-h(Y_i\mid T_i)
+\le h(Z_i\mid S_i)-h(Y_i\mid S_i).
+\]
+Telescoping the left side proves
+\begin{equation}\label{tel2}
+h(Z)-h(Y)\le\sum_i[h(Z_i\mid S_i)-h(Y_i\mid S_i)].
+\end{equation}
+This is the entropy comparison behind the scalarization in \cite[Appendix]{chw}.
+
+For $b_i>0$, set $e_i=c_i/b_i\ge1$ and
+\[
+u_i=\exp(2[h(X_i\mid S_i)-h(Y_i\mid S_i)]),\quad
+v_i=\exp(2[h(Z_i\mid S_i)-h(Y_i\mid S_i)]).
+\]
+Entropy is nondecreasing under independent addition, also conditionally here, so $0<u_i\le1$. Scalar Costa, applied to the conditional input $X_i\mid S_i=s$, gives
+\[
+(1-e_i^{-1})\exp(2[h(X_i\mid S_i=s)-h(Y_i\mid S_i=s)])
++e_i^{-1}\exp(2[h(Z_i\mid S_i=s)-h(Y_i\mid S_i=s)])
+\le1.
+\]
+For $e_i=1$ the second factor is exactly one. Integrating and applying Jensen separately to the two exponentials yields
+\begin{equation}\label{scalar}
+v_i\le e_i-(e_i-1)u_i.
+\end{equation}
+If $b_i=c_i=0$, take $u_i=v_i=e_i=1$.
+Equations \eqref{tel1}--\eqref{scalar} imply
+\begin{equation}\label{dom}
+\frac{\N(X)}{\N(Y)}=\left(\prod_i u_i\right)^{1/n},
+\qquad
+\frac{\N(Z)}{\N(Y)}
+\le\left(\prod_i[e_i-(e_i-1)u_i]\right)^{1/n}.
+\end{equation}
+Each pair of coordinates on the right is attained in the closure by independent Gaussian inputs: for $b_i>0$, variance $s_i=b_i u_i/(1-u_i)$ gives the ratio $u_i$ and exactly $e_i-(e_i-1)u_i$. Values $u_i=0,1$ are limiting variances; common zero coordinates contribute ratios one.
+
+The compact and bounded assumption is harmless for \eqref{target} and the domination conclusions for finite entropies. For an arbitrary input density $f$, normalize the increasing subdensities
+$f_R=f\,1_{\{|x|\le R,\ f(x)\le R\}}$.
+Their mass tends to one. Each noisy subdensity $f_R*\mu$ increases to $g=f*\mu$, where $\mu$ is the given Gaussian measure (also if singular). For the positive part of $g_R\log g_R$, use monotone convergence. On $\{g\le e^{-1}\}$ the negative part increases monotonically, while on the finite-measure set $\{g>e^{-1}\}$ it is bounded by $e^{-1}$. Thus each entropy converges whenever the limiting entropy exists, with extended values as appropriate. Normalizing changes entropy by the corresponding mass factor and logarithm. Passing to the limit proves the comparison inequalities (including zero coefficients, interpreted by omission).
+
+\subsection{Proof of Theorem \ref{main}}
+If some diagonal coordinate satisfies $b_i=0<c_i$, take a centered independent Gaussian input with variance tending to zero in that coordinate and fixed positive variances in all others. Then $\N(X+G_C)/\N(X+G_B)\to\infty$, so $q>0$ is impossible. For $q=0$, independent addition gives sufficiency of $r\le1$, and Gaussian variances tending to infinity give necessity.
+
+Otherwise replace each $c_i$ by $c_i'=\max(c_i,b_i)$ to form $C'\ge B,C$. Entropy is nondecreasing from $X+G_C$ to $X+G_{C'}$ by independent Gaussian addition. For the enlarged comparison, \eqref{dom} shows that it suffices to have
+\begin{equation}\label{cube}
+r\left(\prod_i u_i\right)^{1/n}
++q\left(\prod_i[d_i-(d_i-1)u_i]\right)^{1/n}\le1
+\qquad(0\le u_i\le1).
+\end{equation}
+In testing \eqref{cube} one may set $u_i=1$ whenever $d_i=1$: this only increases the first term, leaving the second unchanged. For $d_i>1$ the enlarged covariance equals the original $C$ on that coordinate. For $d_i=1$ and $b_i>0$, take the Gaussian input variance tending to infinity, so that the two actual ratios tend to one whether or not $c_i'=c_i$. Common-zero coordinates already have both ratios one. Thus every left-hand side of \eqref{cube} with the stated $u_i=1$ convention is a limit of actual independent Gaussian input ratios for $B,C$. This proves necessity of \eqref{cube} for the original comparison and the Gaussian test equivalence.
+
+It remains to reduce the cube to \eqref{region}. If all $d_i=1$, the maximum is $r+q$. Otherwise, fix the product of the $u_i$ for $d_i>1$ at a value in $(0,1)$. Writing $x_i=\log u_i\le0$, maximize
+\[
+\sum_{i:d_i>1}\log(d_i-(d_i-1)e^{x_i})
+\]
+subject to the fixed sum of the $x_i$. This strictly concave function on the constrained compact simplex attains its unique maximum. Its derivatives are
+\[
+-\frac{(d_i-1)e^{x_i}}{d_i-(d_i-1)e^{x_i}};
+\]
+the common derivative at uncapped coordinates and the one-sided cap condition give
+$u_i=\min(1,t d_i/(d_i-1))$ for a common $t\in(0,1)$.
+Conversely these choices run through all product values by continuity and monotonicity until the product reaches one. At product zero the largest possible second term has all $u_i=0$ for $d_i>1$, and at product one all are one. These are covered by the endpoints in \eqref{UV}. This proves the theorem, and \eqref{interval} follows by substitution.
+
+\section{The original matrix parameter inequality}
+The general theorem applies directly to \eqref{old} with
+$B=A^{1/2}\Sigma A^{1/2}$, $C=\Sigma$, where $\Sigma$ is the covariance of $Z$.
+For positive definite $\Sigma$ the following simpler characterization results.
+
+\begin{corollary}\label{orig}
+Let $\Sigma\succ0$, $0\pd A\pd I$.
+If $A$ is singular, \eqref{old} always holds.
+If $A\succ0$, put
+\[
+H=\Sigma^{-1/2}A^{1/2}\Sigma A^{1/2}\Sigma^{-1/2},
+\qquad q=\det(A)^{1/n}.
+\]
+At this fixed coefficient $q$ of $\N(X+Z)$, there exists a nonnegative coefficient $r$ of $\N(X)$ giving a universal inequality if and only if $H\pd I$. In that case its optimal value is
+\begin{equation}\label{rstar}
+r_*=\det(I-H)^{1/n}.
+\end{equation}
+In particular:
+\begin{itemize}
+\item for $0\prec A\prec I$, \eqref{old} holds universally if and only if $A\Sigma=\Sigma A$;
+\item for $A\succ0$ and $\det(I-A)=0$, \eqref{old} holds universally if and only if $H\pd I$.
+\end{itemize}
+\end{corollary}
+
+\begin{proof}
+For singular $A$, $q=0$ and $\det(I-A)^{1/n}\le1$, so independent addition suffices. Otherwise whiten $\Sigma$. Then $H\succ0$ has $\det(H)=\det(A)=q^n$. If any eigenvalue of $H$ exceeds one, the coefficient bound at $t=0$ in Theorem \ref{main} gives
+\[
+q\le\left(\prod_i\min(1,\lambda_i(H))\right)^{1/n}<\det(H)^{1/n},
+\]
+a contradiction, even when $r=0$. If $H=I$, the claimed sharp coefficient is zero and the inequality is immediate.
+
+For $0\prec H\pd I$, the commuting vector Costa inequality with standard Gaussian noise gives sufficiency of \eqref{rstar}. Necessity follows directly by testing a Gaussian input with covariance $\varepsilon D$, $D\succ0$:
+\[
+\det(H+\varepsilon D)^{1/n}\ge
+r\varepsilon\det(D)^{1/n}
++q\det(I+\varepsilon D)^{1/n}.
+\]
+Differentiate at $\varepsilon=0$ to get
+\[
+r\det(D)^{1/n}\le(q/n)\operatorname{tr}[(H^{-1}-I)D].
+\]
+The infimum of the right-hand trace divided by $n\det(D)^{1/n}$ is
+$\det(H^{-1}-I)^{1/n}$, by arithmetic-geometric mean and the choice of $D$ proportional to its inverse if positive definite. For singular $H^{-1}-I$, use $D=(H^{-1}-I+\eta I)^{-1}$ and let $\eta\downarrow0$: each eigenvalue ratio in the trace is at most one and $\det(D)\to\infty$. This proves \eqref{rstar}.
+
+Finally suppose $0\prec A\prec I$ and the original coefficient $r=\det(I-A)^{1/n}$ is admissible. Then $0\prec H\prec I$ (an eigenvalue one would force $r_*=0$).
+Writing $M=\Sigma^{-1/2}A^{1/2}\Sigma^{1/2}$ gives $H=MM^\top$. The eigenvalues of $M$ are the positive square roots of those of $A$. The products of its $k$ largest singular values dominate the products of its $k$ largest eigenvalues, because the spectral radius of the $k$th exterior power is bounded by its operator norm; equality holds for $k=n$. Hence the logarithms of the eigenvalues of $H$ majorize those of $A$.
+The function $x\mapsto\log(1-e^x)$ is strictly concave on $(-\infty,0)$, giving
+\[
+\det(I-H)\le\det(I-A).
+\]
+Admissibility and \eqref{rstar} force equality. Strict concavity implies equality of the two eigenvalue multisets, and hence equality of the singular-value and eigenvalue multisets of $M$. Triangular Schur form now gives a vanishing strict upper-triangular part: its squared entries contribute exactly the difference between $\|M\|_F^2$ and the sum of squared moduli of eigenvalues. Thus $M$ is normal. Its positive real eigenvalues imply it is real symmetric. Symmetry of $M$ is equivalent to $A^{1/2}\Sigma=\Sigma A^{1/2}$, and hence to the desired commutation. The converse is \cite{chw}, or the equality of $H$ with $A$ in this case. When $\det(I-A)=0$, the requested $r$ is zero, and the earlier sharp coefficient result gives exactly the stated condition.
+\end{proof}
+
+For singular $\Sigma$, Theorem \ref{main} is the general coefficient criterion; the last commutation equivalence was asserted only for positive definite $\Sigma$. In particular, it is necessary when $A\succ0$ and $\Sigma$ is singular that
+$\ker(A^{1/2}\Sigma A^{1/2})=\ker\Sigma$ (the ranks agree).
+The coefficient test on the remaining support still includes the common-zero dimensions in the full exponent $1/n$.
+
+
+\section{Simultaneous Gaussian domination without commutation}
+
+We now refine the coordinatewise result. Write
+\[
+J(U)=\mathbb E[\rho_U(U)\rho_U(U)^\top],\qquad
+\rho_U=\nabla\log f_U
+\]
+for the matrix Fisher information. The following comparison uses the matrix Fisher-information inequality (see \cite{zamir}), in a form allowing degenerate Gaussian increments. We give the score proof explicitly.
+
+\begin{lemma}\label{fii}
+For a smooth density $U$ with finite positive definite Fisher information and sufficient decay for integration by parts, and any independent Gaussian $W$ of covariance $D\ge0$,
+\[
+J(U+W)^{-1}\succeq J(U)^{-1}+D.
+\]
+\end{lemma}
+\begin{proof}
+Writing $Y=U+W$, differentiation of convolution gives
+$\mathbb E[\rho_U(U)\mid Y]=\rho_Y(Y)$.
+Gaussian integration by parts, valid also for singular $D$ by writing $W=D^{1/2}G$ with $G$ standard, gives
+$\mathbb E[W\mid Y]=-D\rho_Y(Y)$.
+Since the scores are centered and $U,W$ are independent, the vector
+$J(U)^{-1}\rho_U(U)-W$ has covariance $K=J(U)^{-1}+D$.
+Its conditional expectation given $Y$ is $K\rho_Y(Y)$. Conditional Jensen in quadratic forms yields $K J(Y)K\preceq K$, which is the claim.
+\end{proof}
+
+\begin{theorem}\label{multi}
+Let $B,C_1,\ldots,C_m$ be arbitrary positive semidefinite matrices, with each $C_j\pd B$ or $B\pd C_j$. No simultaneous diagonalization or support compatibility is assumed. For any continuous coordinatewise nondecreasing function $\Phi$ on $[0,\infty)^{m+1}$, 
+\begin{align*}
+&\sup_X\Phi\left(\frac{\N(X)}{\N(X+G_B)},
+\frac{\N(X+G_{C_1})}{\N(X+G_B)},\ldots,
+\frac{\N(X+G_{C_m})}{\N(X+G_B)}\right)\\
+&=\sup_{S\succ0}\Phi\left(
+\left(\frac{\det S}{\det(S+B)}\right)^{1/n},
+\left(\frac{\det(S+C_1)}{\det(S+B)}\right)^{1/n},\ldots,
+\left(\frac{\det(S+C_m)}{\det(S+B)}\right)^{1/n}
+\right).
+\end{align*}
+The left supremum is over densities with the displayed entropies finite. More precisely, for an input obtained by nondegenerate Gaussian smoothing of a compactly supported density, one common Gaussian covariance
+\[
+S=J(X+G_B)^{-1}-B\succ0
+\]
+dominates all the displayed entropy-power ratios.
+\end{theorem}
+
+\begin{proof}
+First take $X$ to be a nondegenerate Gaussian smoothing of a compactly supported density. All its further Gaussian smoothings have Gaussian tails and score bounded by a linear function of position, uniformly when the covariance ranges in a compact subset of the positive definite cone after including the initial smoothing. This follows directly by differentiating the Gaussian kernel with bounded input support. Their Fisher matrices are finite and positive definite: a vanishing score-direction variance would make the smooth density constant along a line direction, contrary to integrability. The de Bruijn derivative along a positive semidefinite covariance increment $D$ is
+\begin{equation}\label{db}
+\frac{d}{dt}h(U+G_{tD})=\frac12\operatorname{tr}[D J(U+G_{tD})].
+\end{equation}
+Indeed the density solves the heat equation with generator
+$\frac12\sum_{a,b}D_{ab}\partial_a\partial_b$; differentiating entropy and integrating by parts gives \eqref{db}, including singular $D$. The stated Gaussian decay and score bounds justify these operations on the smoothed inputs.
+
+Let $F=J(X+G_B)$. Lemma \ref{fii} gives $F^{-1}\succeq J(X)^{-1}+B$, so $S=F^{-1}-B$ is positive definite. For $C=B+D\ge B$, Lemma \ref{fii} gives
+\[
+J(X+G_{B+tD})\preceq(F^{-1}+tD)^{-1},
+\qquad 0\le t\le1.
+\]
+Integrating \eqref{db} yields
+\[
+h(X+G_C)-h(X+G_B)
+\le \tfrac12\log \frac{\det(F^{-1}+D)}{\det F^{-1}}
+=\tfrac12\log\frac{\det(S+C)}{\det(S+B)}.
+\]
+For $C=B-D\le B$, apply Lemma \ref{fii} in the reverse direction from covariance $B-tD$ to $B$:
+\[
+J(X+G_{B-tD})^{-1}\preceq F^{-1}-tD=S+B-tD\succ0 .
+\]
+After inversion and integrating the entropy derivative along the decreasing path, the same upper bound follows, now with $C=B-D$:
+\[
+h(X+G_C)-h(X+G_B)
+=-\tfrac12\int_0^1\operatorname{tr}[D J(X+G_{B-tD})]\,dt
+\le\tfrac12\log\frac{\det(S+C)}{\det(S+B)}.
+\]
+In particular this holds for $C=0$. Exponentiating each inequality gives simultaneous domination by a Gaussian with covariance $S$.
+
+For a compactly supported bounded input, first add a Gaussian of covariance $\epsilon I$ to the input and let $\epsilon\downarrow0$. Every displayed entropy converges. To see this, the random vectors converge weakly with convergence of second moments. Lower semicontinuity of relative entropy with respect to a fixed nondegenerate standard Gaussian gives upper semicontinuity of differential entropy under these hypotheses. Conversely the entropy after independent Gaussian addition is at least the original entropy. All original displayed entropies are finite (bounded density and finite second moment), which proves convergence. Then the normalized increasing compact bounded subdensities used in Section~2.1 approximate any finite-entropy input, with convergence also for every noisy output. Continuity and monotonicity of $\Phi$ pass the common Gaussian upper bound to the supremum. The opposite inequality is immediate because all nondegenerate Gaussian inputs are allowed.
+\end{proof}
+
+When the comparable covariances happen to be simultaneously diagonalizable by congruence, independent Gaussian coordinates suffice in Theorem \ref{multi}. Indeed, for any Gaussian covariance $S\succ0$, put $F=(S+B)^{-1}$ in diagonal coordinates. The determinant ratios are
+\[
+\det(I+B^{1/2}(-F)B^{1/2}),\qquad
+\det(I+D_j^{1/2}F D_j^{1/2})\quad(C_j=B+D_j),
+\]
+and $\det(I-D_j^{1/2}F D_j^{1/2})$ when $C_j=B-D_j$.
+All matrices inside determinants are positive definite. Hadamard's determinant inequality shows that replacing $F$ by its diagonal increases every ratio. This replacement corresponds to a positive definite diagonal Gaussian covariance, because $F^{-1}-B\succ0$ implies $b_i F_{ii}<1$ for each $b_i>0$ (equivalently $I-B^{1/2}F B^{1/2}\succ0$). Common-zero entries pose no restriction. For a single arbitrary pair $B,C$, apply this argument to the enlarged comparable $C'$ in Section~2.2. It provides a second proof of sufficiency of the diagonal Gaussian test, with necessity and the finite spectral calculation as before. Theorem \ref{multi} is not restricted to such jointly diagonalizable families.
+
+\section*{Acknowledgment}
+OpenAI models assisted the research and manuscript preparation.
+
+\begin{thebibliography}{9}
+\bibitem{costa} M.~H.~M. Costa, A new entropy power inequality,
+\emph{IEEE Trans. Inform. Theory} \textbf{31} (1985), 751--760.
+\bibitem{llps} R.~Liu, T.~Liu, H.~V. Poor, and S.~Shamai,
+A vector generalization of Costa's entropy-power inequality with applications,
+\emph{IEEE Trans. Inform. Theory} \textbf{56} (2010), 1865--1879.
+\href{https://doi.org/10.1109/TIT.2010.2040879}{doi:10.1109/TIT.2010.2040879}.
+\bibitem{chw} T.~A. Courtade, G.~Han, and Y.~Wu,
+Counterexample to the vector generalization of Costa's entropy power inequality, and partial resolution,
+\emph{IEEE Trans. Inform. Theory} \textbf{64} (2018), 5453--5454.
+\href{https://doi.org/10.1109/TIT.2018.2833421}{doi:10.1109/TIT.2018.2833421}.
+\bibitem{zamir} R.~Zamir, A proof of the Fisher information inequality via a data processing argument,
+\emph{IEEE Trans. Inform. Theory} \textbf{44} (1998), 1246--1250.
+\href{https://doi.org/10.1109/18.669301}{doi:10.1109/18.669301}.
+\end{thebibliography}
+\end{document}

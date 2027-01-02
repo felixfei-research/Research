@@ -1,0 +1,295 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\E}{\mathbb E}
+\newcommand{\tr}{\operatorname{tr}}
+\title{Pathwise uniqueness for strictly inward square-root diffusions without ellipticity}
+\author{Felix Dongting Fei}
+\date{January 2027}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove pathwise uniqueness for diffusions whose noise vanishes as the square root of the depth in a smooth bounded domain, with Lipschitz coefficients and strictly positive inward depth drift at the boundary. Neither ellipticity of the spatial noise nor a positive lower bound for its normal component is required. Independent Lipschitz tangential noise can also be present, with strict inwardness measured by the It\^o drift of the depth. The comparison uses a joint power of the depth difference and depth-weighted spatial displacement, multiplied by a small negative power of the mean depth. The inward drift controls the singular part of this comparison even where the normal variance vanishes. As an application, the polynomial ball equations of Larsson and Pulido have unique strong solutions under strict inwardness also for singular positive semidefinite radial covariance matrices.
+\end{abstract}
+
+\section{Introduction}
+Swart \cite{Swart} asked for pathwise uniqueness for
+\[
+ \dd X_t=-cX_t\dd t+\sqrt{2(1-|X_t|^2)}\dd B_t
+\]
+on the closed unit ball when \(0<c<1\). DeBlassie \cite[Theorem~1.1 and Remark~1.1]{DeB} established uniqueness for \(c>2(\sqrt2-1)\). His Theorem~1.3 treats square-root noise on more general smooth domains under a strict bound on the ratio of inward drift to normal variance, and requires these quantities to be functions of the depth near the boundary. He \cite[Theorem~1]{HeBall} has given an all-positive-\(c\) comparison for Swart's scalar model, and \cite[Theorem~1]{HeNormal} removes the depth-only restrictions in the general-domain theorem while retaining the strict ratio condition. A comparison on the ball for anisotropic noise without a strict drift-to-variance bound is given in \cite[Theorem~3]{HeOrth}, assuming a uniformly nonzero normal noise row. In its discussion of the polynomial ball equations, \cite[Section~4.3]{HeOrth} explicitly leaves singular radial covariance matrices outside that comparison.
+
+We establish a comparison under strict inwardness that allows the normal noise row, as well as the entire square-root noise matrix, to vanish. The new feature is a negative power of the mean depth multiplying a joint discrepancy. Its drift contribution can be used when the normal variance is zero, while concavity in the principal depth-difference direction supplies compensation when that variance is nonzero. It also allows independent tangential noise.
+
+Let \(D\subset\R^n\) be a bounded open set. Let \(h\) be nonnegative on \(\overline D\), positive in \(D\), zero on \(\partial D\), and the restriction of a \(C^2\) function with locally Lipschitz second derivatives in a neighborhood of \(\overline D\). The coefficients \(b,S,T\) are Lipschitz on \(\overline D\), with values in \(\R^n,\R^{n\times k},\R^{n\times l}\), respectively. Let \(W\) and \(B\) be independent Brownian motions of dimensions \(k\) and \(l\). Suppose that
+\begin{equation}\label{tang}
+ \nabla h(x)^{\mathsf T}T(x)=0\quad(x\in\overline D)
+\end{equation}
+and
+\begin{equation}\label{inward}
+ b(x)\cdot\nabla h(x)+\tfrac12\tr(T(x)T(x)^{\mathsf T}D^2h(x))>0
+ \quad(x\in\partial D).
+\end{equation}
+The independent tangential term can be omitted by taking \(T=0\).
+
+\begin{theorem}\label{main}
+Under \eqref{tang}--\eqref{inward}, the equation
+\begin{equation}\label{sde}
+ \dd X_t=b(X_t)\dd t+\sqrt{h(X_t)}S(X_t)\dd W_t
+                   +T(X_t)\dd B_t
+\end{equation}
+has pathwise uniqueness among continuous \(\overline D\)-valued solutions, from every common initial point in \(\overline D\). No nondegeneracy of \(S\) is imposed.
+\end{theorem}
+
+When \(T=0\), the smoothness of \(h\) is needed only in a neighborhood of the boundary, provided \(h\) is Lipschitz on \(\overline D\) and positive in \(D\). Indeed, a smooth cutoff produces a positive \(C^{2,1}\) depth equal to \(h\) near \(\partial D\). The ratio of the old and new depths is Lipschitz and bounded away from zero outside that collar, so its square root can be incorporated into \(S\).
+
+\section{Integrability of a negative depth power}
+Define the depth drift and normal row
+\[
+ d(x)=b(x)\cdot\nabla h(x)+\tfrac12
+       \tr\big((h(x)S(x)S(x)^{\mathsf T}+T(x)T(x)^{\mathsf T})D^2h(x)\big),
+ \qquad
+ R(x)=S(x)^{\mathsf T}\nabla h(x).
+\]
+They are bounded Lipschitz functions on the compact state space. By \eqref{inward}, for some \(d_*>0\) and some \(h_*>0\),
+\[
+ d(x)\ge d_*\quad\text{whenever } h(x)\le h_* .
+\]
+Write \(A_*=\max(1,\sup_{\overline D}|R|^2)\). If \(U=h(X)\), It\^o's formula and \eqref{tang} give
+\begin{equation}\label{depth}
+ \dd U=d(X)\dd t+\sqrt U R(X)\cdot\dd W.
+\end{equation}
+
+\begin{lemma}\label{integrability}
+If \(1/2<p<1\) and \((1-p)A_*/2<d_*\), then for every finite \(t\),
+\[
+ \E\int_0^t U_s^{p-1}\dd s<\infty .
+\]
+In particular \(U=0\) for a set of times of Lebesgue measure zero almost surely.
+\end{lemma}
+
+\begin{proof}
+For \(\eta>0\), the drift of \((U+\eta)^p\) is
+\[
+ p(U+\eta)^{p-1}
+ \left[d(X)-\frac{1-p}{2}\frac{U}{U+\eta}|R(X)|^2\right].
+\]
+On \(U\le h_*\) the bracketed term is bounded below by
+\(d_*-(1-p)A_*/2>0\); on \(U>h_*\) the entire drift is bounded in absolute value uniformly for \(0<\eta\le1\). Thus the drift is bounded below by \(c_p(U+\eta)^{p-1}-C_p\) for positive constants independent of \(\eta\). The regularized martingale has mean zero on finite intervals because the coefficients are bounded. Taking expectations and using boundedness of \(U\) yields a uniform estimate on the integral. Fatou's lemma proves the assertion, with \(0^{p-1}=+\infty\).
+\end{proof}
+
+\section{A joint comparison function}
+For two solutions \(X,Y\) with the same drivers, use the notation
+\[
+ U=h(X),\quad V=h(Y),\quad m=\tfrac12(U+V),\quad
+ w=\tfrac12(U-V),\quad Q=|X-Y|^2,\quad k_0=\sqrt{UV}.
+\]
+Then \(|w|\le m\), \(0\le k_0\le m\), and \(w^2=(m-k_0)(m+k_0)\). The Lipschitz bound for \(h\) gives \(w^2\le C Q\).
+
+The constants denoted by \(C\) in the sequel may depend on the coefficient bounds, domain, and the fixed exponents, but not on the regularization parameter \(\varepsilon\) below. Choose \(r\in(1/4,1/2)\) sufficiently close to \(1/2\), and then \(\alpha>0\) sufficiently small, so that
+\begin{equation}\label{params}
+ p=(2-\alpha)r>\tfrac12,\quad
+ (1-p)A_*/2<d_*,\qquad
+ \alpha(1+\alpha r)\le\tfrac14(1-2r).
+\end{equation}
+In particular \(p<1\). For \(0<\varepsilon\le1\), let
+\[
+ P=Q+\varepsilon,\qquad H=w^2+m^2P,\qquad F=m^{-\alpha r}H^r
+ \quad(m>0),
+\]
+and extend \(F\) by zero at \(m=0\). This extension is continuous since \(H\le C m^2\) and \(p>0\). We will prove an upper bound on the generator of
+\(L=P^r+K F\), with a constant \(K>0\) independent of \(\varepsilon\).
+
+\subsection{Pair characteristics}
+Write \(R_1=R(X)\), \(R_2=R(Y)\), \(R_b=(R_1+R_2)/2\),
+\(R_e=(R_1-R_2)/2\), and \(A=|R_b|^2\). Thus
+\(|R_e|\le C\sqrt Q\). The drift rates of \(m,w\) are
+\(d_m=(d(X)+d(Y))/2\) and \(d_w=(d(X)-d(Y))/2\), respectively. We have
+\[
+ |d_m|\le C,\qquad |d_w|\le C\sqrt Q .
+\]
+By \eqref{depth}, their noise rows on \(W\) are
+\[
+ \tfrac12(\sqrt U R_1+\sqrt V R_2),\qquad
+ \tfrac12(\sqrt U R_1-\sqrt V R_2).
+\]
+Denoting instantaneous bracket rates by \(G_{ij}\) for \(i,j\in\{m,w,Q\}\), expansion gives
+\begin{align}
+ G_{mm}&=\tfrac A2(m+k_0)+\tfrac{|R_e|^2}{2}(m-k_0)
+                      +w R_b\cdot R_e,\label{Gmm}\\
+ G_{ww}&=\tfrac A2(m-k_0)+\tfrac{|R_e|^2}{2}(m+k_0)
+                      +w R_b\cdot R_e,\label{Gww}\\
+ G_{mw}&=\tfrac w2(A+|R_e|^2)+m R_b\cdot R_e.\label{Gmw}
+\end{align}
+Set \(\ell=(\sqrt U-\sqrt V)^2=2w^2/(m+k_0)\) for \(m>0\), and zero if \(m=0\). The spatial noise difference on \(W\) is
+\(\sqrt U S(X)-\sqrt V S(Y)\), with squared norm at most \(C(\ell+m Q)\). The independent \(B\)-noise difference is \(T(X)-T(Y)\), with squared norm at most \(C Q\). Consequently the drift \(d_Q\) of \(Q\) satisfies
+\begin{equation}\label{dQ}
+ d_Q\le C(Q+\ell+mQ).
+\end{equation}
+The \(W\)-noise row of \(Q\) has norm at most
+\(C\sqrt Q(|w|/\sqrt m+\sqrt{mQ})\).
+Independence of \(W,B\) and the absence of \(B\)-noise in the two depth variables give
+\begin{equation}\label{cross}
+ |G_{mQ}|\le C(|w|\sqrt Q+mQ),\qquad
+ |G_{wQ}|\le C\sqrt Q(w^2/m+mQ).
+\end{equation}
+All bracket rates and drifts are bounded, and \(G_{mm},G_{ww},|G_{mw}|\le C m\).
+
+\subsection{Derivative bounds}
+For \(m>0\), put \(\theta=w^2/H\) and \(\kappa=k_0/m\), so both belong to \([0,1]\) and
+\[
+ m^2P/H=1-\theta,\qquad
+ m^2(1-\kappa)/H=\theta/(1+\kappa).
+\]
+In the following derivatives \(m,w,Q\) are independent coordinates. Write \(a=2(1-\theta)-\alpha\). Direct differentiation gives
+\begin{align*}
+ F_m&=rFa/m,&
+ F_w&=2rFw/H,\\
+ F_{mm}&=\frac{rF}{m^2}
+       \big(r a^2+\alpha+2(1-\theta)-4(1-\theta)^2\big),\\
+ F_{ww}&=\frac{2rF}{H}\big(1-2(1-r)\theta\big),&
+ F_{mw}&=\frac{2rFw}{mH}\big(r a-2(1-\theta)\big).
+\end{align*}
+Furthermore
+\[
+ 0\le F_Q=r m^2F/H,\quad F_{QQ}\le0,\quad
+ |F_{mQ}|\le C mF/H,\quad
+ |F_{wQ}|\le C m^2|w|F/H^2 .
+\]
+The terms in the generator of \(F\) involving \(Q\) have upper bound \(C F\). For the drift this follows from \eqref{dQ}, \(m^2Q/H\le1\), and \(m^2\ell/H\le C m\). The diagonal bracket term is nonpositive. For the two mixed terms use \eqref{cross} and
+\[
+ m|w|\sqrt Q/H\le\tfrac12,\qquad m^2Q/H\le1,\qquad
+ w^2/m+mQ\le H/m.
+\]
+These also show explicitly that the bound is uniform in \(\varepsilon\).
+
+\subsection{The compensated depth terms}
+Denote the generator drift of a smooth pair function by \(\mathcal L\). To estimate the depth terms in \(\mathcal L F\), take as principal bracket terms in \eqref{Gmm}--\eqref{Gmw}
+\[
+ G_{mm}^{(0)}=\tfrac A2 m(1+\kappa),\quad
+ G_{ww}^{(0)}=\tfrac A2 m(1-\kappa),\quad
+ G_{mw}^{(0)}=\tfrac A2 w .
+\]
+The normalized sum of these principal terms and the drift \(d_m F_m\), after dividing by \(rF/m\), is
+\begin{align}
+ \mathcal P(\theta,\kappa,d_m,A)
+ &=d_m a
+ +\frac A4(1+\kappa)\big(r a^2+\alpha+2(1-\theta)-4(1-\theta)^2\big)\notag\\
+ &\quad+\frac{A\theta}{2(1+\kappa)}
+           \big(1-2(1-r)\theta\big)
+ + A\theta\big(r a-2(1-\theta)\big).\label{principal}
+\end{align}
+At \(\theta=1\), we have \(a=-\alpha\) and hence
+\begin{align*}
+ \mathcal P(1,\kappa,d_m,A)
+ &=-\alpha d_m+\frac A4(1+\kappa)\alpha(1+\alpha r)
+       -\frac{A(1-2r)}{2(1+\kappa)}-A\alpha r\\
+ &\le -\alpha d_m-\frac{A(1-2r)}{8}.
+\end{align*}
+The inequality uses \eqref{params} and \(0\le\kappa\le1\). In particular it does not require \(A>0\).
+
+Choose \(m_0>0\) with \(2m_0\le h_*\). If \(m\le m_0\), both depths are at most \(h_*\), so \(d_m\ge d_*\). By uniform continuity of \eqref{principal} on the bounded parameter ranges, for \(\theta\) sufficiently close to one the normalized principal contribution is at most \(-\alpha d_*/2\). We estimate the other depth terms on that same range. The drift \(d_wF_w\), normalized by \(rF/m\), has absolute value at most
+\[
+ C m|w|\sqrt Q/H\le C\sqrt{\theta(1-\theta)}.
+\]
+The remainder in \eqref{Gmm} is bounded by \(C(mQ+|w|\sqrt Q)\); its normalized contribution is at most \(C(Q+\sqrt Q)\) because \(|w|\le m\). On taking \(\theta\) close enough to one, \(F_{ww}<0\). Thus the nonnegative square term in \eqref{Gww} can be discarded for an upper bound; the remaining mixed term \(w R_b\cdot R_e\) has normalized absolute contribution at most \(C\sqrt{\theta(1-\theta)}\). Finally, the remainder in \eqref{Gmw} is bounded by \(C(|w|Q+m\sqrt Q)\); its normalized contribution is at most
+\[
+ C\big(Q+\sqrt{\theta(1-\theta)}\big).
+\]
+All these estimates follow from the derivative formulas and \(m^2Q/H\le1-\theta\). First choose a threshold \(\theta_0<1\) sufficiently close to one, and then \(q_0>0\) sufficiently small. With the \(Q\)-terms included, for some \(c_0>0\) we obtain
+\begin{equation}\label{radial}
+ \mathcal L F\le -c_0 F/m+C F
+ \quad\text{if }m\le m_0,\ Q\le q_0,\ \theta\ge\theta_0.
+\end{equation}
+The choices are independent of \(\varepsilon\).
+
+For completeness a nonsigned bound on all the depth contributions is
+\(\mathcal L F\le C F/m+C F\) for \(m>0\). Indeed, the principal term \eqref{principal} is uniformly bounded, and the preceding estimates on the remainders also hold in absolute value except for the square term in \eqref{Gww}. Its absolute normalized contribution is bounded by \(C m^2 Q/H\le C\). In the region \(\theta<\theta_0\),
+\begin{equation}\label{angular}
+ H\le (1-\theta_0)^{-1}m^2P,\qquad
+ F\le C m^pP^r .
+\end{equation}
+
+The unweighted spatial discrepancy satisfies
+\begin{equation}\label{spatial}
+ \mathcal L P^r\le CP^r+C P^{r-1}w^2/m
+\end{equation}
+by \eqref{dQ} and concavity of the power. Since \(w^2\le C Q\le C P\),
+\(P^{r-1}w^2\le C(w^2)^r\le C m^{\alpha r}F\).
+The bounded factor \(m^{\alpha r}\) can be absorbed into the constant. Choosing \(K\) sufficiently large, \eqref{radial} absorbs the last term in \eqref{spatial}. In the region \(\theta<\theta_0\), \eqref{angular} gives
+\(w^2\le C m^2 P\), so \eqref{spatial} has upper bound \(CP^r\), and the nonsigned bound for \(\mathcal L F\) gives an upper bound \(C(1+m^{p-1})P^r\). Finally, when \(m>m_0\), \(F\le C P^r\) and all the same bounds are nonsingular. We conclude that
+\begin{equation}\label{global}
+ \mathcal L L\le C(1+m^{p-1})L,\qquad
+ L=P^r+K F,\qquad m>0,\quad Q\le q_0 .
+\end{equation}
+
+\section{Justification across depth zero and completion}
+Fix \(\varepsilon>0\). At \(m=0\), the test \(F\) can be justified by smooth regularizations
+\[
+ F_\eta=(m+\eta)^{-\alpha r}
+             \big(w^2+(m+\eta)^2P\big)^r,\qquad 0<\eta\le1 .
+\]
+Because \(|w|\le m\) and \(P\in[\varepsilon,C]\), every derivative of order \(j\) in \(m,w\) (with up to \(2-j\) additional \(Q\)-derivatives) is bounded by \(C_\varepsilon(m+\eta)^{p-j}\) for \(j=0,1,2\). This follows by differentiating the displayed expression and using
+\(\varepsilon(m+\eta)^2\le w^2+(m+\eta)^2P\le C(m+\eta)^2\).
+
+The drifts are bounded, the depth bracket rates are \(O(m)\), and the mixed brackets with \(Q\) are \(O(m)\) by \eqref{cross} and boundedness of \(Q\). The bracket of \(Q\) itself is bounded. Thus the regularized drift is bounded by \(C_\varepsilon(1+m^{p-1})\) for \(m>0\), uniformly in \(\eta\). The squared martingale integrand is bounded by \(C_\varepsilon(1+m^{2p-1})\), since the depth noise rows are \(O(\sqrt m)\) and the \(Q\) noise row is bounded.
+
+Lemma~\ref{integrability} for \(U\) and \(m\ge U/2\) implies
+\[
+ \E\int_0^t m_s^{p-1}\dd s<\infty .
+\]
+The zero set of \(m\) has zero time. By dominated convergence in the drift integrals and mean-square convergence in the stochastic integrals, the It\^o formula for \(F_\eta\) passes to \(F\), with its drift given by the computed expression on \(m>0\). There is no additional boundary term. The same formulas apply after stopping.
+
+Let \(\tau=\inf\{t:Q_t\ge q_0\}\), and set
+\[
+ \mathcal A_t=C\int_0^{t\wedge\tau}(1+m_s^{p-1})\dd s ,
+\]
+using zero for the negative power at the null set where \(m_s=0\). By \eqref{global}, the nonnegative process
+\(e^{-\mathcal A_t}L_{t\wedge\tau}\) is a local supermartingale and therefore a supermartingale. At the common initial point, \(Q_0=w_0=0\), and
+\(L_0=(1+K h(X_0)^{p})\varepsilon^r\). In particular \(L_0\le C\varepsilon^r\).
+It follows for every finite \(t\) that
+\[
+ \E[e^{-\mathcal A_t}Q_{t\wedge\tau}^{\,r}]\le C\varepsilon^r .
+\]
+The clock and the stopping time do not depend on \(\varepsilon\). Sending \(\varepsilon\downarrow0\) gives \(Q_{t\wedge\tau}=0\) almost surely. Countably many times and path continuity give indistinguishability of the stopped solutions. They therefore cannot reach \(q_0>0\), and Theorem~\ref{main} follows.
+
+\section{Polynomial diffusions with singular radial covariance}
+In \cite[Theorem~4.2, equation (4.2)]{LP}, Larsson and Pulido describe polynomial diffusions on the closed unit ball with the representation
+\[
+ \dd X=(b_0+\widehat B X)\dd t
+       +\sqrt{1-|X|^2}\,\Gamma^{1/2}\dd W
+       +A_0X\dd t+\sum_{j=1}^l A_j X\circ\dd B^j,
+\]
+where the \(A_j\) are skew-symmetric and \(\Gamma\) is positive semidefinite. Their closed-ball existence condition is \(x\cdot(b_0+\widehat Bx)\le0\) on the sphere. The discussion of pathwise uniqueness in \cite[Section~4.2]{LP} and the positive-definite radial-covariance comparison of \cite[Section~4.3]{HeOrth} motivate the following application.
+
+\begin{corollary}
+If the inward condition is strict, \(x\cdot(b_0+\widehat Bx)<0\) for every unit \(x\), the displayed equation has a unique strong closed-ball solution from every deterministic start, for every positive semidefinite \(\Gamma\), including singular matrices.
+\end{corollary}
+\begin{proof}
+Take \(h=1-|x|^2\), \(S=\Gamma^{1/2}\), \(T(x)=(A_1x,\dots,A_lx)\). In It\^o form,
+\(b(x)=b_0+\widehat Bx+A_0x+\frac12\sum_j A_j^2x\). Tangency follows from skew symmetry. Since \(x\cdot A_j^2x=-|A_jx|^2\), the tangential bracket and the Stratonovich drift correction cancel from the boundary depth drift, giving
+\[
+ b\cdot\nabla h+\tfrac12\tr(TT^{\mathsf T}D^2h)
+       =-2x\cdot(b_0+\widehat Bx)>0 .
+\]
+Theorem~\ref{main} proves pathwise uniqueness regardless of whether the normal row vanishes. Weak existence of the closed-ball equation is given by \cite[Theorem~4.2]{LP}; the Yamada--Watanabe theorem yields strong existence.
+\end{proof}
+
+\paragraph{Acknowledgment.} OpenAI models assisted with the development, checking and writing of the mathematical arguments.
+
+\begin{thebibliography}{9}
+\bibitem{DeB} D.~DeBlassie, Uniqueness for diffusions degenerating at the boundary of a smooth bounded set, \emph{Ann. Probab.} \textbf{32} (2004), 3167--3190. \href{https://arxiv.org/abs/math/0503590}{arXiv:math/0503590}.
+\bibitem{HeBall} Z.~He, \emph{Pathwise uniqueness at and below square-root boundary noise in the unit ball}, 20 December 2026, \href{https://worldresearchstate.com/research/papers/WRS-P011289/v/1/}{WRS-P011289-v1}.
+\bibitem{HeNormal} Z.~He, \emph{Pathwise uniqueness with varying normal coefficients near a degenerate boundary}, 20 December 2026, \href{https://worldresearchstate.com/research/papers/WRS-P011282/v/1/}{WRS-P011282-v1}.
+\bibitem{HeOrth} Z.~He, \emph{Pathwise uniqueness for square-root diffusions on orthants and balls}, 20 December 2026, \href{https://worldresearchstate.com/research/papers/WRS-P011297/v/1/}{WRS-P011297-v1}.
+\bibitem{LP} M.~Larsson and S.~Pulido, Polynomial diffusions on compact quadric sets, \emph{Stochastic Process. Appl.} (2017). \href{https://arxiv.org/abs/1511.03554}{arXiv:1511.03554}.
+\bibitem{Swart} J.~M.~Swart, Pathwise uniqueness for a SDE with non-Lipschitz coefficients, \emph{Stochastic Process. Appl.} \textbf{98} (2002), 131--149.
+\end{thebibliography}
+\end{document}

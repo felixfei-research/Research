@@ -1,0 +1,224 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,geometry,hyperref}
+\geometry{margin=1in}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,d}
+\newcommand{\HC}{\mathrm{HC}}
+\title{Characterization of hereditary convexity for even log-concave measures}
+\author{Dongting Fei}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We characterize the smooth even log-concave densities satisfying hereditary convexity: they are exactly the rotationally invariant ones. The necessity is stronger than the earlier spherical Ball $1$-body condition: it uses thin ellipsoids and localized variations of a normal quadratic equality function to recover the gradient pointwise. Moreover, no positive dimension-only curvature coefficient can hold for unrestricted even test functions, even for smooth strongly log-concave probability weights. We also discuss weighted marginal inequalities independently of hereditary convexity. A logarithmic sublevel argument extends the multiplicative Hessian criterion of Cordero-Erausquin and Eskenazis to arbitrary even log-concave weights. For comparison, we give direct proofs of the positive- and negative-power marginal inequalities that follow from the existing geometric-to-functional transfer and the logarithmic Brunn--Minkowski theorem.
+\end{abstract}
+
+\section{Introduction}
+Cordero-Erausquin and Eskenazis \cite{CE} develop a curvature condition, hereditary convexity, sufficient for a family of weighted versions of the Borell--Brascamp--Lieb inequality. They establish this condition for radial weights and ask in Question~15 whether it holds for every even smooth log-concave weight. Wang \cite{Wang} gives earlier smooth counterexamples; Sonntag \cite{Sonntag} proves a further necessary condition, namely that Ball's $1$-body is spherical, by examining quadratic tests on thin line restrictions. We strengthen the latter argument, using nonquadratic variations, to an exact classification without growth restrictions on the derivatives of the potential. The earlier negative answer and the thin-line mechanism are credited to these works. We further show that even the dimension-only relaxation stated in \cite[(112)]{CE} fails for arbitrary even tests, irrespective of the dimension-dependent coefficient. This distinguishes that unrestricted assertion from the constant-generator argument actually used by Livshyts \cite{Livshyts}.
+
+The second part concerns the weighted concavity principles themselves. The original Theorem~1 of \cite{CE} treats positive powers and radial weights, Section~7.2 gives a geometric transfer for integer powers, and Question~19 asks for the negative-power analogue for all even log-concave weights. Theorem~4 treats a multiplicative differential criterion under radiality. Aishwarya and Li \cite[Theorem 1.7]{AL} prove the positive-power functional inequality for Gaussian weights. Malliaris, Melbourne, Roberto and Roysdon \cite[Theorems 2.4 and 1.1, Corollary 3.1]{MMRR} subsequently established a general geometric-to-functional transfer, in particular answering the negative-power question for radial weights. Their transfer, combined with the logarithmic Brunn--Minkowski theorem \cite{OpenAI,Saroglou} and the established dimensional implication of Livshyts, Marsiglietti, Nayar and Zvavitch \cite{LMNZ}, gives both power inequalities for all even log-concave weights. We include direct proofs by real-dimensional layers and cumulative mass coordinates to exhibit why the geometric properties persist in the absence of hereditary convexity. The power inequalities themselves are consequences of those prior results; the product form also follows by applying the single-power statement to the concave weighted geometric mean of the functions. Our principal result is the exact characterization of hereditary convexity; the multiplicative Hessian extension is obtained by a separate sublevel argument.
+
+\section{Characterization of hereditary convexity}
+Let $W\in C^2(\R^n)$ be finite, even and convex, and $d\mu=e^{-W}\dd x$. It need not be normalized. Set $L_W f=\Delta f-\nabla W\cdot\nabla f$. Following \cite[Definition 8, (59)]{CE}, the condition under consideration is
+\begin{equation}\label{HC}
+ \int \big(\|D^2 f\|_{\mathrm{HS}}^2+\langle D^2W\nabla f,\nabla f\rangle\big)\dd\nu
+ \ \ge\ \frac{(\int L_W f\dd\nu)^2}{\int L_W(|x|^2/2)\dd\nu}
+\end{equation}
+for every even probability $\nu$ log-concave relative to $\mu$ and every admissible even smooth $f$. If the denominator is zero the ratio is interpreted as zero in the proportional case. The other condition in the definition, $x\cdot\nabla W(x)\ge0$, holds automatically. The definition allows smooth convex supports of $\nu$ with arbitrary boundary data of $f$.
+
+\begin{theorem}\label{radial}
+For $n\ge2$, the measure $\mu$ is hereditarily convex if and only if $W$ is radial. Necessity follows already by testing restrictions of $\mu$ to origin-centered ellipsoids. It also follows if the test measures are restricted to smooth positive log-concave relative densities on all of $\R^n$.
+\end{theorem}
+\begin{proof}
+The radial sufficiency is \cite[Proposition 9]{CE}: if $W(x)=w(|x|)$ then $w$ is increasing and $t\mapsto w(e^t)$ is convex.
+
+For necessity, fix a unit vector $e$ such that $U(s)=W(se)$ is nonconstant and write $x=se+y$, $y\in e^\perp$. Set $k=n-1$. The finite even convex function $U$ satisfies $U(s)\ge c|s|-C$ for some $c>0$. Define the one-dimensional probability $\rho$ by its density proportional to $e^{-U(s)}$. For $R,\epsilon>0$ let $\nu_{R,\epsilon}$ be $\mu$ normalized on the smooth ellipsoid
+\[
+ E_{R,\epsilon}=\{s^2/R^2+|y|^2/\epsilon^2<1\}.
+\]
+For fixed $R$, substitution $y=\epsilon z$ and dominated convergence on a compact set show that integrals of continuous functions converge, as $\epsilon\downarrow0$, to integrals on the line with density proportional to
+\[
+ e^{-U(s)}(1-s^2/R^2)_+^{k/2}.
+\]
+As $R\to\infty$ this probability converges to $\rho$. In particular, by monotone convergence for the nonnegative quantity $sU'(s)$ and one-dimensional integration by parts,
+\begin{equation}\label{denom}
+ \lim_{R\to\infty}\lim_{\epsilon\downarrow0}
+ \int L_W(|x|^2/2)\dd\nu_{R,\epsilon}
+ = n-\int sU'(s)\dd\rho(s)=k.
+\end{equation}
+Here the boundary term $s e^{-U(s)}$ vanishes at both infinities. For fixed $R$ the denominator in \eqref{HC} is positive by the divergence theorem on the ellipsoid, since $x\cdot\nu_{\partial E}>0$.
+
+Let $g\in C_c^\infty(\R;e^\perp)$ be odd, and for $a\in\R$ use the even test
+\[
+ f_a(se+y)=\tfrac12 |y|^2+a\langle y,g(s)\rangle.
+\]
+On the limiting line its gradient is $(0,ag)$ and its Hessian in the splitting $\R e\oplus e^\perp$ is
+\[
+ \begin{pmatrix}0&a(g')^T\\ ag'&I_k\end{pmatrix}.
+\]
+Consequently the successive limits in \eqref{HC} are
+\[
+ k+a^2 C_g\ \ge\ (k-aB_g)^2/k,\qquad
+ C_g=\int (2|g'|^2+\langle W_{yy}(se)g,g\rangle)\dd\rho,
+ \quad B_g=\int \langle \nabla_y W(se),g(s)\rangle\dd\rho.
+\]
+Except for the constant terms all integrands on the line have compact support. These limits thus require no bound on the growth of $D^2W$. The inequality for both signs of arbitrarily small $a$ forces $B_g=0$. As $\nabla_y W(se)$ is odd and continuous, arbitrary compactly supported odd $g$ imply that it vanishes identically.
+
+If $W$ is constant on a line through the origin, every point on that line is a global minimizer, so its gradient vanishes there. We have therefore proved that for every $x\ne0$ the gradient $\nabla W(x)$ is parallel to $x$. Since the spheres are connected, $W$ is constant on each sphere.
+
+To justify the same necessity under full-support testing alone, approximate the restriction to each fixed ellipsoid by multiplying $\mu$ by $e^{-j\chi(\rho_E(x))}$ and normalizing, where $\rho_E$ is its ellipsoidal norm and $\chi$ is smooth, convex, nondecreasing, zero on $[0,1]$, positive on $(1,\infty)$. Choose $\chi$ to grow sufficiently rapidly at infinity that all the preceding fixed test integrands, including their squared $L_W$ values, are integrable with multiplier $e^{-\chi(\rho_E)}$. Such a function is obtained by choosing increasing slopes on successive unit intervals to majorize the logarithms of the suprema of the finitely many continuous absolute integrands on the corresponding annuli, plus a linear radial decay term, and smoothing from above away from $1$; a positive smooth convex function flat at $1$ can first be added. The resulting relative densities are smooth, positive, even and log-concave. Dominated convergence as $j\to\infty$ proves the restriction inequality.
+\end{proof}
+
+The line variation in \cite{Sonntag} corresponds to taking $g(s)=s q$ for constant $q\perp e$. Allowing localized odd functions gives a pointwise condition rather than a condition on the integral of the density along rays; the use of bounded ellipsoids also removes polynomial growth assumptions. The implication is strict: take a nonzero smooth function $b(r)$ supported in an annulus, with $\int_0^\infty b(r)e^{-r^2/2}\dd r=0$, and a smooth nonconstant even function $Y$ on the sphere. The density
+\[
+ e^{-|x|^2/2}(1+\eta b(|x|)Y(x/|x|))
+\]
+is positive and uniformly strongly log-concave for sufficiently small $|\eta|>0$, by boundedness of the $C^2$ norm of the compactly supported perturbation. Its integral on every ray is the same, so its Ball $1$-body is a ball; but it is not radial. No invertible linear image of this density is radial: a linear map taking its Ball $1$-body to a ball must be a scalar multiple of an orthogonal map. More generally, Theorem~\ref{radial} characterizes the measures admitting a hereditarily convex linear image as precisely the ellipsoidally radial measures.
+
+
+\begin{proposition}\label{weak}
+For every fixed dimension $n\ge2$ and every $c>0$, there is an even smooth strongly log-concave probability measure $d\mu=e^{-W}\dd x$, an origin-centered ellipsoid $E$, and an even quadratic $f$ such that, writing $\nu$ for $\mu$ normalized on $E$,
+\[
+ \int (\|D^2 f\|_{\rm HS}^2+\langle D^2W\nabla f,\nabla f\rangle)\dd\nu
+ <c\left(\int L_W f\dd\nu\right)^2 .
+\]
+The same assertion holds with $\nu$ a smooth positive even log-concave relative density on the entire space.
+\end{proposition}
+\begin{proof}
+Write the coordinates as $(x,y,z)\in\R^2\times\R^{n-2}$ and take
+\[
+ U_\eta(s)=\sqrt{s^2+\eta^2}+\tfrac\eta2s^2,\quad
+ W=U_\eta(x+ay)+\tfrac\eta2(y^2+|z|^2)+\mathrm{const},
+ \quad f(x,y,z)=xy,
+\]
+where $a>0$ and $\eta>0$. The constant normalizes $\mu$. The Hessian is bounded below by a positive multiple of the identity, because the invertible shear $(x,y,z)\mapsto(x+ay,y,z)$ carries $W$ to a potential with Hessian at least $\eta I$.
+
+First let a centered ellipsoid collapse to the $x$-axis, and then let its axial radius tend to infinity, exactly as in the proof of Theorem~\ref{radial}. The limiting probability $\rho_\eta$ on the axis has density proportional to $e^{-U_\eta(s)}$. There $\nabla f=(0,s,0)$ and $\|D^2 f\|_{\rm HS}^2=2$. Consequently the limiting integral of $L_W f$ is $-a\int sU_\eta'(s)\dd\rho_\eta=-a$ by integration by parts, and the limiting curvature integral is
+\[
+ 2+a^2\int s^2U_\eta''(s)\dd\rho_\eta(s)
+       +\eta\int s^2\dd\rho_\eta(s).
+\]
+The moments $\int s^2\dd\rho_\eta$ are uniformly bounded for $0<\eta\le1$ by exponential domination and a uniform positive lower bound for the normalizing integral. Since
+\[
+ 0\le s^2U_\eta''(s)
+ =\frac{s^2\eta^2}{(s^2+\eta^2)^{3/2}}+\eta s^2
+ \le\eta(1+s^2),
+\]
+the curvature integral tends to $2$ for fixed $a$ as $\eta\downarrow0$. Choosing $a$ such that $ca^2>2$ and then $\eta$ sufficiently small gives a strict inequality, which persists on some finite thin ellipsoid by the successive limits. Approximation by full-support relative densities as above preserves strictness.
+\end{proof}
+
+In particular, the arbitrary-test form of \cite[(112)]{CE} does not hold. The original argument in \cite[proof of Theorem A, (25)]{Livshyts} first puts a restricted measure in isotropic position, estimates the generator average on a smaller set, and then chooses a solution with constant generator. Proposition~\ref{weak} does not concern that restricted argument or the dimensional Brunn--Minkowski inequality itself.
+
+\section{Geometric input and a direct positive-power transfer}
+In what follows let $\mu$ be an even log-concave measure with an even density $f$ on $\R^n$; no smoothness is assumed. For compact symmetric convex bodies $A,B$, define their logarithmic Wulff combination by the inequalities $x\cdot v\le h_A(v)^{1-p}h_B(v)^p$ for all unit $v$. We use the theorem of \cite{OpenAI} and the transfer of \cite{Saroglou}:
+\begin{equation}\label{logBM}
+ \mu(A+_{0,p}B)\ge\mu(A)^{1-p}\mu(B)^p.
+\end{equation}
+This extends to nonempty symmetric convex sets by compact approximation (positive measure sets are full-dimensional relative to the ambient density, and their boundaries have measure zero). For an even log-concave measure supported on a linear subspace of dimension $n_0<n$, the following arguments can be made on that subspace. For positive powers, the stronger exponent $1/(n_0+\sum_j\beta_j)$ implies the stated exponent by composition with an increasing concave power; for negative powers, convexity with exponent $-1/(\beta-n_0)$ implies that with exponent $-1/(\beta-n)$ by an increasing convex power. The Hessian criterion restricts to the subspace. If $n_0=0$, these results follow directly from the concavity of the weighted geometric mean, the convexity of positive powers of a nonnegative convex function, and the Hessian criterion at $x=0$, respectively. The density is radially nonincreasing, so $\mu(aA)\ge a^n\mu(A)$ for $0<a\le1$. The argument of \cite[Proposition 1]{LMNZ}, recalled below with a real effective dimension, then gives
+\begin{equation}\label{dimBM}
+ \mu((1-\lambda)A+\lambda B)^{1/n}\ge (1-\lambda)\mu(A)^{1/n}+\lambda\mu(B)^{1/n}.
+\end{equation}
+
+\begin{theorem}\label{positive}
+Let $\Omega\subset\R^{1+n}$ be convex with symmetric sections $\Omega_t$. Let $\Phi_j\ge0$, $1\le j\le m$, be concave on $\Omega$ and even in $x$ on each section. For arbitrary real $\beta_j>0$, put $D=n+\sum_j\beta_j$. Then
+\[
+ t\longmapsto\left(\int_{\Omega_t}\prod_{j=1}^m\Phi_j(t,x)^{\beta_j}\dd\mu(x)\right)^{1/D}
+\]
+is concave wherever the sections have positive finite integral. The exponent $1/D$ is sharp over this class.
+\end{theorem}
+\begin{proof}
+On $\R^{n+m}$ use the product measure
+\[
+ d\sigma(x,y)=d\mu(x)\prod_{j=1}^m \beta_j |y_j|^{\beta_j-1}\dd y_j/2.
+\]
+For a convex body $A$ symmetric in $x$ and separately in each $y_j$, write $A_r=\{x:(x,r)\in A\}$ for $r\in(0,\infty)^m$. If $C=A+_{0,p}B$ and $r_j=s_j^{1-p}t_j^p$, then
+\[
+ C_r\supset A_s+_{0,p} B_t.
+\]
+Indeed for each $(u,v)$ the support of $A$ is at least $h_{A_s}(u)+\sum_j|v_j|s_j$, and likewise for $B$; the desired inclusion follows by Hölder applied to the sum of these $m+1$ nonnegative terms. Apply \eqref{logBM} on the $x$-sections and the ordinary Prékopa--Leindler inequality to the functions
+\[
+ z\mapsto\mu(A_{e^z})\exp(\textstyle\sum_j\beta_j z_j)
+\]
+and their analogues for $B,C$. Change of variables gives $\sigma(C)\ge\sigma(A)^{1-p}\sigma(B)^p$; the constant factors $\prod_j\beta_j$ cancel.
+
+Moreover $\sigma(aA)\ge a^D\sigma(A)$ for $0<a\le1$. For completeness, with $0<\lambda,p<1$ the support-function arithmetic--geometric mean inequality gives
+\[
+ (1-\lambda)A+\lambda B \supset a\,(A+_{0,p}B),\qquad
+ a=\left(\frac{1-\lambda}{1-p}\right)^{1-p}\left(\frac\lambda p\right)^p\le1.
+\]
+Thus the $\sigma$-measure of the Minkowski combination is at least $a^D\sigma(A)^{1-p}\sigma(B)^p$. Choose $p=\lambda\sigma(B)^{1/D}/[(1-\lambda)\sigma(A)^{1/D}+\lambda\sigma(B)^{1/D}]$ to get $D$-dimensional Brunn--Minkowski concavity, exactly the optimization of \cite{LMNZ}. Zero measures follow by scaling and inclusion of the origin. Compact approximation extends it to the separately symmetric convex sets in question: intersect with large symmetric cubes, and take closures; positive integrals permit full-dimensional approximation and boundaries are $\sigma$-null.
+
+Apply this inequality to $A_t=\{(x,y):x\in\Omega_t,\ |y_j|\le\Phi_j(t,x)\}$. Joint concavity implies $A_{(1-\lambda)t_0+\lambda t_1}\supset(1-\lambda)A_{t_0}+\lambda A_{t_1}$, and $\sigma(A_t)$ is the displayed integral. Taking Lebesgue measure and homothetic $A_t=t A_1$ gives $\sigma(A_t)=t^D\sigma(A_1)$ and proves sharpness.
+\end{proof}
+
+\section{An alternative negative-power transfer in mass coordinates}
+\begin{theorem}\label{negative}
+Let $\Omega$ have symmetric convex sections as above, and let $\Phi:\Omega\to[0,\infty)$ be convex and even in $x$ on sections. For every real $\beta>n$,
+\[
+ t\longmapsto\left(\int_{\Omega_t}\Phi(t,x)^{-\beta}\dd\mu(x)\right)^{-1/(\beta-n)}
+\]
+is convex on the positive finite range (with the usual value zero for an infinite integral). The exponent is sharp over the class. This is the assertion of \cite[Question 19]{CE}, a consequence of \cite{MMRR,OpenAI,LMNZ}.
+\end{theorem}
+\begin{proof}
+Fix two sections and write $\alpha_0=1-\lambda$, $\alpha_1=\lambda$. Define $F_i(s)=\mu(\{x\in\Omega_{t_i}:\Phi(t_i,x)\le s\})$, and similarly $F_\lambda$ for the intermediate section. By convexity and \eqref{dimBM},
+\begin{equation}\label{sub}
+ F_\lambda(\alpha_0s_0+\alpha_1s_1)^{1/n}
+ \ge\alpha_0 F_0(s_0)^{1/n}+\alpha_1F_1(s_1)^{1/n}.
+\end{equation}
+The layer representation is $I_i=\int \Phi^{-\beta}\dd\mu=\beta J_i$, where $J_i=\int_0^\infty F_i(s)s^{-\beta-1}\dd s$. Assume first $0<J_0,J_1<\infty$. Couple the quantiles $s_i(u)$, $0<u<1$, of the probability densities $F_i(s)s^{-\beta-1}/J_i$. These quantiles are locally absolutely continuous: each $F_i$ is nondecreasing and finite at finite $s$ by integrability, and its positive range is an interval on which the density is locally bounded away from zero. Almost everywhere,
+\[
+ s_i'=J_i s_i^{\beta+1} F_i(s_i)^{-1}.
+\]
+Put $S=\sum_i\alpha_i s_i$, $w_i=\alpha_i s_i/S$, $r_i=F_i(s_i)^{1/n}/s_i$, and $d=\beta-n>0$. Substitute $S(u)$ into the intermediate integral; it covers an interval of positive radii, and the integrand is nonnegative. By \eqref{sub}, its integrand in mass coordinates is bounded below by
+\begin{align*}
+ F_\lambda(S)S^{-\beta-1}S'
+ &\ge (\textstyle\sum_i w_i r_i)^n
+ \sum_i w_i J_i (w_i/\alpha_i)^d r_i^{-n}\\
+ &\ge \left(\textstyle\sum_i J_i^{1/(n+1)}\alpha_i^{-d/(n+1)}
+ w_i^{1+d/(n+1)}\right)^{n+1}\\
+ &\ge (\textstyle\sum_i\alpha_i J_i^{-1/d})^{-d}.
+\end{align*}
+The first lower bound in the second line is Hölder with exponents $(n+1)/n$ and $n+1$; the last is Hölder (equivalently minimize the positive weighted power sum over $\sum_i w_i=1$). Integration over $(0,1)$ gives the asserted negative mean inequality for $J_\lambda$, hence for $I_\lambda$ by homogeneity. Infinite endpoint integrals are treated by replacing $\Phi$ by $\Phi+\epsilon$ and restricting all sections to $|x|\le R$, then increasing $R$ and decreasing $\epsilon$; monotone convergence gives the extended inequality for endpoints of positive integral. A Lebesgue example $\Omega_t=tB$, $\Phi(t,x)=t$, $t>0$, has $I(t)=|B|t^{-d}$, so any exponent $-q$ with $0<q<1/d$ would fail convexity.
+\end{proof}
+
+\section{Multiplicative Hessian criterion}
+\begin{theorem}\label{hessian}
+Let $0\le\kappa\le1$ and $V\in C^2(\R^{1+n})$ be even in $x$ on every section. Suppose
+\[
+ D^2 V(t,x)\succeq\kappa
+ \begin{pmatrix}x\cdot\nabla_x V& (\nabla_x V)^T\\\nabla_x V&0\end{pmatrix}.
+\]
+Then $t\mapsto\int e^{-V(t,x)}\dd\mu(x)$ is log-concave. This extends \cite[Theorem 4]{CE} in the log-concave weight class.
+\end{theorem}
+\begin{proof}
+Let $U(t,z)=V(t,e^{-\kappa t}z)$, and write $x=e^{-\kappa t}z$. In direction $(a,b)$ the second derivative is the quadratic form of $D^2V$ on $(a,e^{-\kappa t}b-\kappa a x)$, plus $\nabla_x V\cdot(\kappa^2a^2x-2\kappa a e^{-\kappa t}b)$. The hypothesis gives the lower bound $\kappa(1-\kappa)a^2 x\cdot\nabla_xV\ge0$, since each section is even and convex. Hence $U$ is jointly convex. Let $K_{t,s}=\{z:U(t,z)\le s\}$. Convexity implies the usual Minkowski inclusion into $K_{t_\lambda,s_\lambda}$. Because the logarithmic Wulff combination of $e^{-\kappa t_i}K_{t_i,s_i}$ scales by $e^{-\kappa t_\lambda}$, it is contained in $e^{-\kappa t_\lambda}K_{t_\lambda,s_\lambda}$. Apply \eqref{logBM} to obtain joint log-concavity of $\mu(e^{-\kappa t}K_{t,s})$. Integration against $e^{-s}\dd s$ preserves log-concavity by Prékopa--Leindler and equals the desired integral by layer cake.
+\end{proof}
+
+The contrast between Theorem~\ref{radial} and the functional concavity statements shows that the hereditary curvature condition is not necessary for them. For smooth positive densities and strictly convex symmetric bodies, the logarithmic Brunn--Minkowski theorem also yields the strong local dimensional condition of Armeniakos and Ulivelli \cite{AU}: writing $G(h)=\log\mu(K_h)$ near a positive-curvature support function, log-Wulff concavity in the variation $h e^{t\varphi/h}$ gives $D^2G[\varphi,\varphi]\le-DG[\varphi^2/h]$. Cauchy--Schwarz for the positive first variation measure gives
+\[
+ D^2G[\varphi,\varphi]\le -(DG[\varphi])^2/DG[h].
+\]
+The local concavity power is therefore at least $1/DG[h]=\mu(K)/\int_{\partial K} h_K(\nu_K)\dd\mu$. This is their strong condition, without the hereditary hypothesis.
+
+\paragraph{AI assistance.} OpenAI models assisted the research and manuscript preparation.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{AL} G. Aishwarya and D. Li, Entropic and functional forms of the dimensional Brunn--Minkowski inequality in Gauss space, Math. Ann. 393 (2025), doi:10.1007/s00208-025-03294-4, arXiv:2504.03114v2.
+\bibitem{AU} S. Armeniakos and J. Ulivelli, A strengthening of the dimensional Brunn--Minkowski conjecture implies the (B)-conjecture, arXiv:2602.23350v2, 2026.
+\bibitem{CE} D. Cordero-Erausquin and A. Eskenazis, Concavity principles for weighted marginals, arXiv:2506.16941v1, 2025.
+\bibitem{Livshyts} G. V. Livshyts, A universal bound in the dimensional Brunn--Minkowski inequality for log-concave measures, Trans. Amer. Math. Soc. 376 (2023), 6663--6680, arXiv:2107.00095.
+\bibitem{LMNZ} G. Livshyts, A. Marsiglietti, P. Nayar and A. Zvavitch, On the Brunn--Minkowski inequality for general measures with applications to new isoperimetric-type inequalities, Trans. Amer. Math. Soc., arXiv:1504.04878.
+\bibitem{MMRR} A. Malliaris, J. Melbourne, C. Roberto and M. Roysdon, Functional liftings of restricted geometric inequalities, arXiv:2508.15247v3, 2025.
+\bibitem{OpenAI} OpenAI, The logarithmic Brunn--Minkowski conjecture, September 23, 2026, \href{https://github.com/openai/math/tree/main/preprints/The-logarithmic-Brunn-Minkowski-conjecture-September-23-2026}{openai/math, preprint repository}.
+\bibitem{Saroglou} C. Saroglou, More on logarithmic sums of convex bodies, Mathematika 62 (2016), 818--841.
+\bibitem{Sonntag} S. Sonntag, A necessary condition for hereditary convexity, with further counterexamples for Question 15 / Question 16, v1.1.0, December 30, 2026, \href{https://doi.org/10.5281/zenodo.25800873}{doi:10.5281/zenodo.25800873}; public source commit \texttt{88b42c4fcb4d9cfcaa7d9ad3e0d892dda34d2ea0}.
+\bibitem{Wang} Z. Wang, A smooth counterexample to hereditary convexity of even log-concave measures, December 29, 2026, \href{https://doi.org/10.5281/zenodo.25739671}{doi:10.5281/zenodo.25739671}.
+\end{thebibliography}
+\endgroup
+\end{document}

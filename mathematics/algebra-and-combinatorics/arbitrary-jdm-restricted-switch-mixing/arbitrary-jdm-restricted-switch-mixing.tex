@@ -1,0 +1,260 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=29mm,vmargin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Om}{\Omega}
+\newcommand{\Aa}{\mathcal A}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\title{Rapid mixing of the restricted switch chain for arbitrary joint degree matrices}
+\author{Felix Dongting Fei}
+\date{January 2, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+The lazy restricted switch chain on the simple labeled realizations of every graphical joint degree matrix mixes in time $O(n^6+n^4\log(1/\varepsilon))$ to total variation distance $\varepsilon$. The result holds for any number of degree classes, including a specified partition into classes of constant but not necessarily distinct degrees. It resolves the general sampling problem left open by Amanatidis and Kleer after their two-class theorem. The proof uses pair resampling inside a degree class. These conditional spaces are balanced subset slices, a property which controls the disjoint-pair projection errors even when the available pairs are restricted by the classes.
+\end{abstract}
+
+\section{Introduction and statement}
+Let $V$ be a set of $n$ labeled vertices, partitioned into nonempty sets $V_1,\ldots,V_k$. Prescribe a nonnegative degree $d_i$ for every vertex in $V_i$, and prescribe integers $c_{ij}=c_{ji}\geq0$ giving the number of edges joining $V_i$ to $V_j$, with $c_{ii}$ counting each internal edge once. Let $\Om$ be the set of all simple undirected graphs meeting these specifications. We consider graphical data, i.e., $\Om\ne\varnothing$. Taking $V_i$ to be the actual degree classes gives the usual joint degree matrix (JDM) model. Allowing two classes with the same prescribed degree gives the convention of Amanatidis and Kleer \cite{AK}.
+
+A restricted switch deletes two disjoint present edges $ac,bd$ and inserts the absent edges $ad,bc$, where $a,b$ belong to the same class. Such a switch preserves all specifications. Its inverse is another restricted switch. More generally, a switch preserving the joint matrix can be written in this way: equality of the multisets of unordered class-label pairs of its removed and inserted edges implies that at least one of the two pairs of opposite vertices in the alternating four-cycle belongs to a common class.
+
+The lazy restricted switch chain of \cite[Section 2.1]{AK} stays put with probability $1/2$; otherwise it selects two edges uniformly at random and a perfect matching on their four endpoints uniformly at random, carrying out the change only if the resulting graph is in $\Om$ and no inserted edge is present. A choice without four distinct endpoints is rejected. Either sampling the two edges with or without replacement is harmless for the estimates below. We also consider the variant selecting an ordered quadruple of distinct vertices uniformly and proposing the corresponding restricted switch, with the same laziness.
+
+Joint degree matrices were introduced to capture degree correlations that are absent from ordinary degree specifications. Restricted-switch connectivity was proved by Czabarka, Dutle, Erd\H{o}s and Mikl\'os \cite{CDKM}. Erd\H{o}s, Mikl\'os and Toroczkai \cite{balanced} proved rapid mixing on the subset of balanced realizations for arbitrary JDMs. Amanatidis and Kleer \cite{AK} established rapid mixing on the entire realization space for two classes. Their conclusion explicitly leaves polynomial-time sampling for an arbitrary number of classes open. Zhou \cite{Zhou} gives exact uniform generation under additional sparsity and bounded-class-number hypotheses by a rejection method. Zhu \cite{Zhu} studies exact counting of connected unlabeled realizations with bounded maximum degree, a different problem from the labeled restricted switch chain. These results do not cover the unrestricted sampling problem treated here.
+
+\begin{theorem}\label{thm:main}
+For every nonempty realization space $\Om$ above, the lazy restricted switch chain has the uniform distribution $\pi$ on $\Om$ as its unique stationary distribution. If $|\Om|>1$, its spectral gap is at least $1/(36n^4)$. For $0<\varepsilon<1/2$, its total variation mixing time satisfies
+\[
+ t_{\mathrm{mix}}(\varepsilon)\leq
+ \left\lceil36n^4\left(\tfrac12\binom n2\log2+\log(1/\varepsilon)\right)\right\rceil .
+\]
+The same bound holds for the ordered-quadruple proposal convention.
+\end{theorem}
+
+This yields an almost-uniform sampler from arbitrary graphical JDM data. The proof is based on a squared-generator method for graph pair resampling, following the unrestricted degree-sequence analysis of OpenAI \cite{OAI}. Its treatment of disjoint pairs cannot be transferred just by dropping the pairs between different classes: the corresponding individual quadratic forms need not be nonnegative, and the unrestricted sum has more terms. The constant-degree condition within each class gives a different estimate. Each permitted pair has a balanced subset fiber, so the equality-indicator projections are confined to a quadratic subspace. A sharper interaction coefficient and a small-fiber analysis then bound the total negative contribution by a fixed fraction of the generator.
+
+\section{Pair resampling and the local overlap inequality}
+All inner products and norms below are in $L^2(\pi)$, unless a conditional uniform measure is specified. Let $\Aa$ be the set of unordered pairs of distinct vertices in a common class. Fix $a=\{i,j\}\in\Aa$. A fiber records the graph away from $a$, the edge $ij$, and the number of neighbors in $a$ of each other vertex. Vertices with exactly one neighbor in $a$ will be called singleton neighbors. If their number is $N$, an assignment is encoded by a subset of them adjacent to $i$. Equal degrees of $i,j$ imply that this subset has size $N/2$. All assignments of this size are feasible: moving a neighbor from $i$ to $j$ preserves its number of neighbors in each class, and preserves the joint matrix. Thus $N$ is even and the fiber has the uniform law on
+\[
+ \mathcal S_N=\{x\in\{0,1\}^{N}:\ \textstyle\sum_u x_u=N/2\}.
+\]
+Write $E_a$ for the conditional averaging operator on these fibers, and set
+\[
+ h_a=I-E_a,\qquad H=\sum_{a\in\Aa}h_a.
+\]
+Both $E_a$ and $h_a$ are orthogonal projections. In particular $H$ is positive semidefinite.
+
+For three vertices $T$ in a common class, let $H_T=\sum_{a\in\binom T2}h_a$. We use the overlap inequality
+\begin{equation}\label{eq:overlap}
+ H_T^2\succeq H_T.
+\end{equation}
+This is the three-vertex projection inequality of \cite[Proposition 4.1]{OAI}, based on the three-row variance inequality of Fu--Qin--Wang \cite{FQW}. Its hypotheses are unchanged here. One may extend a function on $\Om$ by zero to the larger prescribed-degree realization space; the three operators preserve its support because the three vertices belong to a common class. The inequality therefore restricts to $\Om$. For completeness, Appendix~\ref{app:overlap} gives a proof of the local inequality in this setting.
+
+\section{Disjoint-pair interactions}\label{sec:disjoint}
+For $a,b\in\Aa$ disjoint, write $T_{a,b}$ for the involution toggling the four cross-edges between $a$ and $b$ if their $2\times2$ matrix has all row and column sums one, and doing nothing otherwise. Define
+\[
+ g_{a,b}=\tfrac12(I-T_{a,b})=g_{b,a}.
+\]
+It is an orthogonal projection. In an $a$-fiber, if both vertices of $b=\{u,v\}$ are singleton neighbors, $R_{a,b}$ denotes the orthogonal projection onto the centered function
+\[
+ z_{uv}(x)=\mathbf 1\{x_u=x_v\}-\E\mathbf 1\{x_u=x_v\}.
+\]
+It is zero when this function vanishes or when the two vertices are not both singleton neighbors. We use the same symbols for the direct sums of these fiber operators. On the fiber where both coordinates exist, $g_{a,b}$ is $(I-\tau_{uv})/2$, where $\tau_{uv}$ exchanges the two coordinates; otherwise $g_{a,b}$ and $R_{a,b}$ vanish.
+
+The following refinement of the disjoint-pair calculation retains its actual scalar correlation instead of replacing that number by one.
+
+\begin{lemma}\label{lem:cross}
+For disjoint $a,b\in\Aa$, there is a decomposition into cells preserved by the pair fibers, and on each cell a number $0\leq\rho\leq1/2$, such that for every function $f$,
+\begin{equation}\label{eq:cross}
+ 2\ip{h_a f}{h_b f}\ \geq\ 2\|g_{a,b}f\|^2
+        -\rho\bigl(\|R_{a,b}f\|^2+\|R_{b,a}f\|^2\bigr)
+\end{equation}
+in its conditional Hilbert space. On any $a$-fiber within that cell on which $R_{a,b}$ is nonzero and $N=4$, one has $\rho\leq1/\sqrt6$. The analogous assertion holds for $b$-fibers.
+\end{lemma}
+
+\begin{proof}
+Write $a=\{i,j\}$, $b=\{u,v\}$, and $O=V\setminus(a\cup b)$. Fix the graph on $O$, the edges $ij,uv$, and, for each $w\in O$, its numbers of neighbors in $a$ and in $b$. The remaining edges are specified by a cross matrix $M$ and by two subsets $U\subset A_0$ and $W\subset B_0$, where $A_0$ (respectively $B_0$) consists of outside vertices with precisely one neighbor in $a$ (respectively $b$). The subsets give the singletons assigned to $i$ and $u$. Denote the sum of the four entries of $M$ by $s$, its first row sum by $r$ and its first column sum by $c$. The recorded data and degree constraints give fixed integers $q_0,q_1$ with
+\begin{equation}\label{eq:counts}
+ |U|=q_0-r,\qquad |W|=q_1-c.
+\end{equation}
+Every binary matrix of sum $s$ and every pair of subsets satisfying these identities is feasible. Indeed, the constraints on all outside degrees hold by the recorded counts, those on the four endpoints follow from \eqref{eq:counts}, and any change of the assignments or the arrangement of the $s$ cross-edges preserves the joint matrix since the endpoints of each pair lie in a common class. All these encodings have equal conditional probability. The sets $A_0,B_0$ can overlap, with their two assignment variables independent once the sizes are fixed. In the cell, $E_a$ conditions on $X=(c,W)$ and $E_b$ on $Y=(r,U)$.
+
+Let $\mathcal X,\mathcal Y$ denote the spaces of functions of these random objects. The cross toggle preserves both objects, so $g_{a,b}$ projects into $\mathcal J=(\mathcal X+\mathcal Y)^\perp$. If $s=0,4$, both cross counts are fixed; if $s=1,3$, the position of the unique one or zero is determined by the two counts and all feasible combinations occur. In each case $X,Y$ are independent. Their centered conditional projections are orthogonal; hence the left side of \eqref{eq:cross} equals $2\|\operatorname{proj}_{\mathcal J} f\|^2\geq2\|g_{a,b}f\|^2$, and we take $\rho=0$.
+
+For $s=2$, the cross-count multiplicities, in order $0,1,2$ for $r,c$, are
+\[
+ (m_{rc})=\begin{pmatrix}0&1&0\\1&2&1\\0&1&0\end{pmatrix}.
+\]
+In particular the events $D_r=\{r\ne1\}$ and $D_c=\{c\ne1\}$ are disjoint. If either has probability zero, the counts vary along a single row or column of this matrix and $X,Y$ are again independent. If both have positive probability, the center is feasible by \eqref{eq:counts}: occurrence of $D_r$ certifies feasibility at $c=1$, and occurrence of $D_c$ certifies it at $r=1$. Write $p_r=\mathbb P(D_r)$, $p_c=\mathbb P(D_c)$. Let $v_0,u_0$ be the centered normalized indicators of $D_r,D_c$ respectively. They have inner product
+\[
+ \ip{u_0}{v_0}=-\rho,\qquad
+ \rho=\sqrt{\frac{p_rp_c}{(1-p_r)(1-p_c)}}<1.
+\]
+The conditional law of $Y$ given $X=(c,W)$ has the probability of each $(r,U)$ proportional to $m_{rc}$ among the feasible $U$'s; its normalizing denominator is $\sum_t m_{tc}\binom{|A_0|}{q_0-t}$. It depends only on whether $c=1$, since when $c\ne1$ one has $r=1$. The symmetric assertion holds for $X$ given $Y$. It follows that the centered functions in $\mathcal X$ orthogonal to $u_0$ are orthogonal to $\mathcal Y$, and those in $\mathcal Y$ orthogonal to $v_0$ are orthogonal to $\mathcal X$. Apart from constants and these orthogonal subspaces, the two remaining summands are $\mathcal J$ and the plane spanned by $u_0,v_0$.
+
+On this plane write the component of $f$ as $xu_0+yv_0$. Because $E_a v_0=-\rho u_0$ and $E_b u_0=-\rho v_0$, the two images are $y(v_0+\rho u_0)$ and $x(u_0+\rho v_0)$. Each parenthesized vector has squared norm $1-\rho^2$ and their mutual inner product is $\rho(1-\rho^2)$. Thus their contribution satisfies
+\[
+ 2xy\rho(1-\rho^2)\geq-\rho\bigl(x^2+y^2\bigr)(1-\rho^2).
+\]
+The projection of $f$ onto the line of $v_0+\rho u_0$ equals $y(v_0+\rho u_0)$. That line is contained in the range of $R_{a,b}$: on $c\ne1$ fibers its value is zero, and on $c=1$ fibers $D_r$ is precisely equality of the assignments of the two cross singleton neighbors. The difference $v_0-E_av_0$ is therefore a scalar multiple of the centered equality indicator in each such fiber. The symmetric statement holds for $u_0+\rho v_0$ and $R_{b,a}$. These inclusions bound the two squared norms by the corresponding projection energies. On $\mathcal J$ the contribution is $2\|\operatorname{proj}_{\mathcal J} f\|^2$, which covers the positive term in \eqref{eq:cross}; the other summands give zero. This proves the stated inequality with the actual $\rho$.
+
+It remains to estimate it. At the feasible center $r=c=1$, the two pairs have two cross singleton neighbors each. The equal endpoint degrees imply $q_0-1=|A_0|/2$ and $q_1-1=|B_0|/2$. If $|A_0|=2h$ and $|B_0|=2l$, put
+\[
+ \alpha=\frac{\binom{2h}{h-1}+\binom{2h}{h+1}}{\binom{2h}{h}}
+        =\frac{2h}{h+1},\qquad
+ \beta=\frac{2l}{l+1}.
+\]
+The three possible types of cross counts have weights proportional to $2,\alpha,\beta$ (center, $D_r$, $D_c$). Consequently
+\[
+ \rho^2=\frac{\alpha\beta}{(2+\alpha)(2+\beta)}\leq\frac14 .
+\]
+On a nonzero $R_{a,b}$ fiber, $c=1$ and $N=|A_0|+2$. In particular $N=4$ gives $h=1$, so $\alpha=1$ and $\rho^2\leq1/6$. This proves all assertions.
+\end{proof}
+
+\section{Equality-indicator projections on balanced fibers}\label{sec:slice}
+Let $N\geq4$ be even and $x$ uniform on $\mathcal S_N$. Write $Q_{uv}$ for the rank-one orthogonal projection onto $z_{uv}$ defined above. These functions are nonzero for $N\geq4$. Let
+\[
+ S_N=\sum_{u<v}Q_{uv},\qquad
+ G_N=\tfrac12\sum_{u<v}(I-\tau_{uv}).
+\]
+For $N=0,2$ all the centered equality indicators vanish.
+
+\begin{lemma}\label{lem:slice}
+For $N\geq4$ even, $S_N$ has operator norm $(N-1)/(N-3)$, and $S_N\preceq G_N$. If $N=4$ and the four coordinates partition into at least two nonempty classes, the sum of $Q_{uv}$ over pairs within a class has operator norm at most $2$.
+\end{lemma}
+\begin{proof}
+Normalize the $z_{uv}$ to unit vectors, denoted $w_{uv}$. Their common normalization is permutation invariant. The balanced condition gives
+\[
+ \sum_{v\ne u}\mathbf 1\{x_u=x_v\}=N/2-1,
+ \qquad \sum_{v\ne u}w_{uv}=0.
+\]
+Let $B$ send a vector of coefficients $b=(b_{uv})_{u<v}$ to $\sum_{u<v}b_{uv}w_{uv}$, so $S_N=BB^*$. Let $\mathcal C$ be the subspace of coefficient vectors having all row sums $\sum_{v\ne u}b_{uv}=0$. Its orthogonal complement consists of vectors of the form $b_{uv}=t_u+t_v$; the latter map is injective for $N\geq3$. Hence $\dim\mathcal C=\binom N2-N=N(N-3)/2$ and $B$ vanishes on $\mathcal C^\perp$. The Gram entries of $B^*B$ depend only on the intersection size of the indexing pairs. For $b\in\mathcal C$, the sum of its coefficients over pairs meeting $uv$ in exactly one element is $-2b_{uv}$, and that over pairs disjoint from $uv$ is $b_{uv}$. Thus $B^*B$ is scalar on $\mathcal C$. Its trace is $\binom N2$ since the normalized generators have unit norm. The scalar is $(N-1)/(N-3)$, positive, and this is the nonzero spectrum of $S_N$.
+
+For completeness, the range of $B$ consists of quadratic functions proportional to sums $\sum_{u<v}b_{uv}x_ux_v$ with row-zero coefficients: the row sums cancel the constant and linear terms in $z_{uv}$. Directly, on the slice with total $q=N/2$,
+\[
+ G_N(x_ux_v)=(N-1)x_ux_v-\tfrac{q-1}{2}(x_u+x_v).
+\]
+Indeed only transpositions involving one of $u,v$ contribute, and summation over the other coordinate uses $\sum_j x_j=q$. On the above range the linear terms cancel, so $G_N$ acts there as $N-1$. Thus $S_N\preceq G_N$ on this invariant range (since $N\geq4$), and also on its orthogonal complement where $S_N=0$.
+
+For the last assertion, when $N=4$ the two coordinates selected by $x$ form one of six pairs. The equal-assignment events for complementary pairs are identical; the three complement-pair types form a partition of the six outcomes into three equally likely events. Their centered normalized indicators have pairwise inner product $-1/2$, so the sum of their three rank-one projections has norm $3/2$ (its Gram matrix has diagonal $1$ and off-diagonal $-1/2$). A coordinate partition of type $3+1$ uses those three different projections, type $2+2$ uses two identical projections, type $2+1+1$ uses one, and type $1+1+1+1$ uses none. The claimed bound follows.
+\end{proof}
+
+\section{The global spectral estimate}\label{sec:global}
+Set
+\[
+ D=\sum_{\substack{a,b\in\Aa\\a\cap b=\varnothing}}h_a h_b ,
+\]
+where the sum is ordered. Expanding $H^2$, its diagonal terms give $H$. Every two distinct intersecting allowed pairs belong to a triple contained in a common class. For that triple the sum of ordered cross terms is $H_T^2-H_T$, nonnegative by \eqref{eq:overlap}. Thus
+\begin{equation}\label{eq:globalreduce}
+ H^2\succeq H+D.
+\end{equation}
+
+Group the disjoint sum by unordered pairs and apply Lemma~\ref{lem:cross}, then rewrite it as a sum over ordered pairs. This gives
+\begin{equation}\label{eq:Dsum}
+ \ip{f}{Df}\geq
+ \sum_{a\in\Aa}\sum_{\substack{b\in\Aa\\b\cap a=\varnothing}}
+ \left(\|g_{a,b}f\|^2-\E_{F_a}\bigl[\rho_{a,b}(F_a)
+           \|R_{a,b}f\|_{F_a}^{2}\bigr]\right).
+\end{equation}
+Here $F_a$ is the random $a$-fiber, and $\rho_{a,b}(F_a)$ is the number of the cell in Lemma~\ref{lem:cross} containing the fiber. The cell is constant on the entire fiber, so the conditioning in this formula is legitimate.
+
+Fix $a$ and an $a$-fiber; the only nonzero terms have both vertices of $b$ among the $N$ singleton neighbors. Restricting $b$ to $\Aa$ means taking pairs within the partition of these singleton neighbors by their prescribed classes. Use the following estimates on the fiber.
+\begin{itemize}
+\item When $N=0,2$, the projections $R_{a,b}$ vanish.
+\item When $N\geq6$, Lemmas~\ref{lem:cross} and \ref{lem:slice} show that the sum of weighted equality-projection energies, even summing all singleton pairs before restricting them, is at most
+\[
+ \tfrac12\frac{N-1}{N-3}\|h_af\|_{F_a}^2\leq\tfrac56\|h_af\|_{F_a}^2.
+\]
+All equality indicators are centered, so the norm applies to $h_af$, not the constant part on the fiber.
+\item When $N=4$ and at least two singleton classes occur, their restricted sum has norm at most $2$, and the interaction coefficient is at most $1/\sqrt6$. Their weighted energy is therefore at most $(2/\sqrt6)\|h_af\|_{F_a}^2\leq(5/6)\|h_af\|_{F_a}^2$.
+\item When $N=4$ and all singleton neighbors are in the same class, every pair of them is allowed. Their equality energy is bounded by the sum of their transposition energies by $S_N\preceq G_N$. The weights $\rho\leq1$ only decrease it. In this case the positive terms $\|g_{a,b}f\|_{F_a}^2$ in \eqref{eq:Dsum} pay for the errors entirely.
+\end{itemize}
+In the first three cases we may discard the nonnegative transposition energy. Averaging over all $a$-fibers and then summing over $a$ in \eqref{eq:Dsum} proves
+\[
+ \ip{f}{Df}\geq-\tfrac56\sum_{a\in\Aa}\|h_af\|^2
+              =-\tfrac56\ip{f}{Hf}.
+\]
+Combining with \eqref{eq:globalreduce} gives the desired operator bound
+\begin{equation}\label{eq:H}
+ H^2\succeq\tfrac16 H.
+\end{equation}
+
+\section{Connectivity and comparison with restricted switches}\label{sec:compare}
+For the usual distinct degree classes, connectivity follows directly from \cite[Definition 3, Theorem 8]{CDKM}. The same argument works with specified classes having possibly repeated degrees. We record it to make the convention explicit.
+
+For a vertex $v$ let $s_i(v)$ be its number of neighbors in class $V_i$. If for some class $V_j$ two vertices $a,b$ have $s_i(a)\geq s_i(b)+2$, equality of their degrees supplies another class $V_l$ with $s_l(b)>s_l(a)$. There are singleton neighbors $c\in V_i$ adjacent to $a$ but not $b$, and $e\in V_l$ adjacent to $b$ but not $a$, distinct from $a,b$ and each other. If one of the classes is $V_j$, excluding the possible mutual edge $ab$ subtracts the same number from the two counts in that class. Thus the singleton choices still exist. The restricted switch exchanging these two neighbors strictly decreases $\sum_{v,i}s_i(v)^2$: the first count difference is at least two and the second at least one. It leaves the profiles of all other vertices unchanged. Repeating yields a realization in which every column of each class profile is balanced, meaning the integer counts differ by at most one.
+
+Two balanced realizations have, for each fixed class, the same rounded-down column baselines. Their indicators of being one above the baseline form binary matrices with equal row and column sums, after omitting integral columns. Such matrices are connected by the usual bipartite swaps (Ryser's theorem). Each swap of indicators between two rows of the class and two profile columns is realized by the same singleton-neighbor switch just described; the profiles outside that class are unchanged. Repeating for each class produces identical labeled profiles for the two graphs. Every bipartite block between classes, and every internal class block, now has matching individual degrees in the two realizations; ordinary bipartite or undirected degree-preserving swaps within each such block connect them, and all of these are restricted switches for the full graph. This is the balancing and profile argument of \cite{CDKM} and requires only equality of degrees within a class. Consequently the graph of restricted-switch transitions is connected under either convention.
+
+If $Hf=0$, then every $h_af=0$ by positivity, so $f$ is constant on all allowed pair fibers. Every restricted switch is a coordinate transposition in at least one such fiber. Connectivity therefore implies that $f$ is constant on $\Om$. Conversely constants lie in the kernel. By \eqref{eq:H} and the finite-dimensional spectral theorem, every nonzero eigenvalue of $H$ is at least $1/6$, and hence
+\begin{equation}\label{eq:poincareH}
+ \Var_\pi(f)\leq6\ip{f}{Hf}.
+\end{equation}
+
+We now compare $H$ to the unnormalized Laplacian $L$ of the restricted-switch graph, with each distinct neighbor counted once. For a fixed $a$ let $G_a$ be the direct sum of $G_N$ over its fibers. All singleton-coordinate transpositions are available, even if their two singleton vertices belong to different classes: the pair $a$ itself is within one class. The elementary subset Poincar\'e inequality in a balanced slice is
+\begin{equation}\label{eq:johnson}
+ \Var_{\mathcal S_N}(f)\leq\ip{f}{G_Nf}.
+\end{equation}
+Here is one proof that suffices for our constants. For independent uniform $q$-subsets $S,T$, $q=N/2$, choose a uniformly random pairing of $S\setminus T$ with $T\setminus S$ and a random order, exchanging these pairs to form a path of length $\ell\leq q$. By symmetry every oriented edge of the subset exchange graph has equal expected usage. There are $|\mathcal S_N|q(N-q)$ oriented edges and $\E\ell=q(N-q)/N$. Cauchy--Schwarz along the path gives
+\begin{align*}
+ \Var(f)&=\tfrac12\E(f(S)-f(T))^2\\
+ &\leq\frac{q\E\ell}{2|\mathcal S_N|q(N-q)}
+       \sum_{(X,Y)\ {\rm oriented\ exchange}}(f(X)-f(Y))^2\\
+ &=\frac{2q}{N}\ip{f}{G_Nf}=\ip{f}{G_Nf}.
+\end{align*}
+The zero-coordinate slice is trivial. This proves $h_a\preceq G_a$ fiberwise.
+
+A graph transition obtained by a restricted switch is an alternating four-cycle toggle, with two possible choices of the opposite pair indexing the fiber. At most two of them belong to $\Aa$. For each such choice the other opposite pair gives exactly one coordinate transposition, with weight $1/2$ in $G_a$. Every nontrivial transposition contributes a restricted switch. The Dirichlet form summed over all $a$ therefore counts each distinct restricted-switch neighbor with weight at most one, so
+\[
+ H\preceq\sum_{a\in\Aa}G_a\preceq L.
+\]
+For the lazy edge-proposal chain every restricted-switch neighbor has transition probability at least $1/(6n^4)$: the two specific present edges and the specified inserted perfect matching must be proposed, and the chain must not take its lazy step. For ordered-quadruple proposals the probability is at least $1/(2n^4)$; we use the weaker common bound. Since transitions are symmetric (the inverse proposal has the same probability and preserves the number of edges), $\pi$ is reversible and
+\[
+ \ip{f}{(I-P)f}\geq\tfrac{1}{6n^4}\ip{f}{Lf}
+                  \geq\tfrac{1}{36n^4}\Var_\pi(f).
+\]
+Together with connectivity this proves the spectral gap in Theorem~\ref{thm:main}. Both chains are lazy, so the standard $L^2$ bound on total variation gives $\tfrac12\sqrt{|\Om|-1}\exp(-t/(36n^4))$ from any starting state. Since $|\Om|\leq 2^{\binom n2}$, the stated mixing time follows. A singleton realization space needs no steps.
+
+One can initialize the sampler in polynomial time from the graphical data. Choose any required number $c_{ij}$ of edges in each block, independently of individual degrees; feasibility ensures the block capacities and the total degree in each class. Within a class, whenever one vertex has degree above the prescribed one and another below it, replace an edge from the higher-degree vertex to a singleton neighbor by an edge from the lower-degree vertex to that neighbor. The higher degree strictly exceeds the lower one, and their possible mutual adjacency cancels in the comparison, so this neighbor exists. The operation preserves all block edge counts and reduces the degree imbalance. Iteration produces a realization in polynomially many such moves. Running the restricted switch chain for the stated time then gives the almost-uniform sampler.
+
+\appendix
+\section{The local three-row inequality}\label{app:overlap}
+We include the argument behind \eqref{eq:overlap}, adapted from the fixed-margin analysis in \cite{FQW,OAI}. Let a uniformly chosen binary matrix with three rows have fixed row and column sums, and let $S_i$ denote its $i$th row. The variance inequality needed is
+\begin{equation}\label{eq:three}
+ \Var\!\left(\sum_{i=1}^3f_i(S_i)\right)
+       \leq2\sum_{i=1}^3\Var(f_i(S_i)).
+\end{equation}
+Columns of sum zero or three can be deleted. Columns of sum one have a label set $U$, partitioned according to the row of their unique one; columns of sum two have a label set $W$, partitioned according to the row of their unique zero. Denote the three labeled blocks by $U_i,W_i$. For prescribed block sizes the ordered partitions of $U$ and $W$ are independent and uniform. On this conditional space let $J$ be the sum of $I-\tau$ for all label transpositions within $U$ or within $W$. Its kernel consists of constants by transitivity, and it preserves each space of functions of $(U_i,W_i)$. Indeed, when a transposition affects such a block its new value is determined by that block and the two labels. The spectral projections of $J$ preserve these spaces. Decompose centered row-functions into positive eigenspaces of $J$. For a fixed transposition at most two row-functions change, so the square of the sum of their changes is at most twice the sum of their squares. Applying the Dirichlet form of $J$ on each positive eigenspace and dividing by its eigenvalue proves \eqref{eq:three} conditionally on block sizes.
+
+The sizes $k_i=|W_i|$ determine $|U_i|=k_i+\delta_i$ for fixed integers $\delta_i$. By counting partitions, after writing $x_i=k_i-\max(0,-\delta_i)$ and $\alpha_i=|\delta_i|$, their law has weight proportional to
+\[
+ \prod_{i=1}^3 \frac1{x_i!(x_i+\alpha_i)!}
+ \quad\text{on }x_i\geq0,\ x_1+x_2+x_3=m
+\]
+for a fixed nonnegative integer $m$. For this law the same variance inequality holds for arbitrary functions of the individual counts. To see it, write $w_i(t)=1/[t!(t+\alpha_i)!]$. Conditional on one count, the other two have law proportional to $w_j(y)w_l(z)$ with fixed total $y+z=s$. Comparing the $y$-marginals for totals $s-1$ and $s$, the ratio on the common support is proportional to $w_l(s-y)/w_l(s-1-y)$, nondecreasing in $y$. A monotone likelihood ratio gives stochastic domination, also accounting for the possible new mass at the upper endpoint. Interchanging $y,z$ gives the upper domination by the old $y$ plus one. The common-quantile coupling thus increases exactly one of the two counts by one as the total increases by one.
+
+Let $A$ map the direct sum of centered count-function spaces to their sum on the joint space. For $m=0$ the assertion is trivial. Otherwise let $b=(b_i)$ be a nonzero eigenvector of $A^*A$ with largest eigenvalue $\lambda$. Every integer count from zero to $m$ has positive marginal probability. Its equations read $\lambda b_i(t)=\E[\sum_jb_j(x_j)\mid x_i=t]$. Set $M=\max_{i,t<m}|b_i(t+1)-b_i(t)|>0$. Subtracting the equations at adjacent $t$'s, the coupling just proved changes one of the other counts by one, so $|\lambda-1|\cdot|b_i(t+1)-b_i(t)|\leq M$. At a maximizer this gives $\lambda\leq2$. That is precisely the variance inequality on the count-functions. The conditional mean of each row-function depends only on its own count, because its two blocks given the sizes are uniform. The conditional variance identity now combines the fixed-sizes and count inequalities to give \eqref{eq:three}.
+
+For a graph triple $T$ in the same class, record the graph outside $T$ and the number of neighbors in $T$ of each outside vertex. The number $e$ of internal edges in $T$ is fixed by degrees. Use the matrix of its three external neighbor indicators. If $e=0$ or $3$, the internal graph is fixed. If $e=1$, append the column indicating the two endpoints of the internal edge. If $e=2$, append the column indicating the central vertex of the internal path. In the first two cases ($e=0,1$) the augmented row sum at $i$ is its degree; for $e=2,3$ it is its degree minus one or two, respectively. The appended column, when present, has sum two or one. The matrix space is exactly the indicated fixed-margin space: the column specifies the internal graph and the row and other column sums encode all degrees. Joint matrix entries are fixed throughout the cell because the three vertices are in the same class. Averaging over a pair in $T$ is the projection onto the augmented row of the remaining vertex; fixing that row determines its external neighbors and the internal edge between the resampled endpoints, hence the complete pair-fiber data. Write the three projections as $P_i$. For centered $f$ in the cell, $b=\sum_i\|P_if\|^2=\ip{f}{\sum_iP_if}$; by \eqref{eq:three} the norm of the sum is at most $\sqrt{2b}$. Thus $b\leq2\|f\|^2$. It follows that $\ip{f}{H_T f}=3\|f\|^2-b\geq\|f\|^2$, while $H_T$ kills constants. Squaring its nonzero eigenvalues gives $H_T^2\succeq H_T$ on the cell, and hence upon averaging. This establishes \eqref{eq:overlap} without invoking a global switch-chain theorem.
+
+\paragraph{AI disclosure.} OpenAI AI tools assisted the research and preparation of this manuscript. The contributions of the earlier projection arguments and connectivity results are identified in the text.
+
+\begin{thebibliography}{9}
+\setlength{\itemsep}{0pt}
+\bibitem{AK} G. Amanatidis and P. Kleer, Rapid mixing of the switch Markov chain for 2-class joint degree matrices, \emph{SIAM J. Discrete Math.} \textbf{36} (2022), 118--146. \href{https://doi.org/10.1137/20M1352697}{doi:10.1137/20M1352697}.
+\bibitem{CDKM} \'E. Czabarka, A. Dutle, P. L. Erd\H{o}s and I. Mikl\'os, On realizations of a joint degree matrix, \emph{Discrete Appl. Math.} \textbf{181} (2015), 283--288. \href{https://arxiv.org/abs/1302.3548}{arXiv:1302.3548}.
+\bibitem{balanced} P. L. Erd\H{o}s, I. Mikl\'os and Z. Toroczkai, A decomposition based proof for fast mixing of a Markov chain over balanced realizations of a joint degree matrix, \emph{SIAM J. Discrete Math.} \textbf{29} (2015), 481--499. \href{https://doi.org/10.1137/130929874}{doi:10.1137/130929874}.
+\bibitem{FQW} W. Fu, Q. Qin and G. Wang, Spectral gap for the binary fixed-margin swap chain, 2026. \href{https://arxiv.org/abs/2606.22636}{arXiv:2606.22636v2}.
+\bibitem{Zhou} Q. Zhou, \emph{Uniform Generation of Graphical Realizations of Joint Degree Matrices}, M.Math. thesis, University of Waterloo, 2023. \href{https://uwspace.uwaterloo.ca/bitstreams/267a09a7-a059-44f8-acb2-ef0ca31c597f/download}{Thesis}.
+\bibitem{Zhu} J. Zhu, Quasipolynomial-time counting of connected unlabeled graphs: joint-degree matrices and beyond, December 2026. \href{https://arxiv.org/abs/2612.23890}{arXiv:2612.23890v1}.
+\bibitem{OAI} OpenAI, Polynomial mixing of the switch chain for every graphical degree sequence, September 25, 2026, OpenAI Math Release, family 131. \href{https://github.com/openai/math/tree/main/preprints/Polynomial-Mixing-of-the-Switch-Chain-for-Every-Graphical-Degree-Sequence-September-25-2026}{Official preprint}.
+\end{thebibliography}
+\end{document}

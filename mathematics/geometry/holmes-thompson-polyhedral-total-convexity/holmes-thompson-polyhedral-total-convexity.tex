@@ -1,0 +1,180 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.84in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\title{Holmes--Thompson total convexity fails for every polyhedral norm in intermediate dimensions}
+\author{Felix Fei}
+\date{January 2, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every polyhedral norm on an $n$-dimensional real vector space and every $2\leq k\leq n-2$, the Holmes--Thompson $k$-volume density is not totally convex. Thus some $k$-plane admits no linear projection onto it that decreases this density. In each intermediate dimension failure of total convexity is open and dense among all norms in the topology of uniform convergence on the sphere, and also among hypermetric norms. In contrast, sufficiently small smooth perturbations of an inner-product norm have totally convex densities in every dimension. The obstruction for polytopes comes from a nonzero first-derivative jump in the volume of their linear images at a generic flattened face.
+\end{abstract}
+
+\section{The problem and results}
+Let $X$ be a finite-dimensional real normed space with origin-symmetric unit ball $B$. Denote its polar body in $X^*$ by $K=B^\circ$. We use an auxiliary Euclidean structure to identify $X$ with $X^*$. For a nonzero simple $k$-vector $a$ spanning the subspace $P\subset X$, the Holmes--Thompson density is
+\begin{equation}
+ \phi_K(a)=\frac{|a|}{\omega_k}\vol_k(\operatorname{pr}_P K),
+ \label{eq:HT}
+\end{equation}
+where $\omega_k$ is the Euclidean $k$-ball volume and $|a|$ is Euclidean $k$-volume. Set $\phi_K(0)=0$. This formula follows from the definition of Holmes--Thompson volume on $P$, since the polar ball of the restricted norm is the projection of $K$ to $P$.
+
+A density is totally convex if, for every nonzero simple $k$-vector $a$, there is a simple $k$-covector $\xi$ such that
+\begin{equation}
+ \xi(a)=\phi_K(a),\qquad |\xi(b)|\leq\phi_K(b)
+ \quad\text{for every simple }b.
+ \label{eq:cal}
+\end{equation}
+Busemann's characterization identifies this condition with existence, onto every $k$-plane, of a linear projection decreasing the density (\cite[Theorem 4.27]{AT}). Indeed a nonzero decomposable calibration at $a$ has kernel complementary to the plane of $a$, and projecting along that kernel preserves its evaluation. Conversely a decreasing projection pulls a volume form on the target back to such a calibration.
+
+\'{A}lvarez Paiva and Thompson posed the problem of determining for which (hypermetric) norms Holmes--Thompson densities are totally convex \cite[p.~30]{AT}. Hypermetric norms have zonoids as polar balls. Their densities are known to be extendibly convex \cite[Theorem 4.24]{AT}, a weaker condition that does not require a simple calibration. Vasilyev proved non-total-convexity of the Holmes--Thompson area of $\ell_1^4$ \cite{Vas}. We give a complete negative classification for all polyhedral norms, without a hypermetric assumption, and describe the contrasting behavior near Euclidean norms.
+
+\begin{theorem}\label{thm:poly}
+For an arbitrary polyhedral norm in dimension $n\geq4$, its Holmes--Thompson $k$-density is not totally convex whenever $2\leq k\leq n-2$. In fact these are exactly the dimensions in which total convexity fails for a polyhedral norm.
+\end{theorem}
+\begin{theorem}\label{thm:generic}
+Fix $n\geq4$. In the space of norms on $\R^n$ with uniform convergence on the auxiliary Euclidean unit sphere, the norms for which none of the intermediate Holmes--Thompson densities are totally convex form an open dense subset. The same statement holds within the class of hypermetric norms.
+\end{theorem}
+\begin{theorem}\label{thm:positive}
+For fixed $n$, every norm whose restriction to the auxiliary unit sphere is sufficiently $C^4$-close to the constant one has totally convex Holmes--Thompson densities in all dimensions.
+\end{theorem}
+
+The proofs use the local geometry of the Grassmannian twice: linearity of the projection-volume function in a chamber of the oriented matroid of projected vertices, and a curvature estimate for a smooth density near the Euclidean one.
+
+\section{Elementary lemmas on simple vectors}
+We will use the following two facts in a real Euclidean space $V$ of dimension at least four. A linear functional on $\Lambda^2 V$ is an alternating two-form.
+
+\begin{lemma}\label{lem:local}
+If a linear functional $d$ on $\Lambda^2 V$ is nonnegative on a neighborhood of a nonzero simple vector $b_0$ in the cone of simple vectors and $d(b_0)=0$, then $d=0$.
+\end{lemma}
+\begin{proof}
+Choose a basis $e_1,e_2$ with $b_0=e_1\wedge e_2$ and a complementary subspace $E$. For $x,y$ in a small ball in $E$, the polynomial
+\[
+ d((e_1+x)\wedge(e_2+y))
+  =d(x\wedge e_2)+d(e_1\wedge y)+d(x\wedge y)
+\]
+is nonnegative. Setting each variable separately to zero and reversing its sign kills both linear terms; reversing $x$ kills the remaining bilinear term. All components of $d$ vanish.
+\end{proof}
+
+\begin{lemma}\label{lem:wall}
+Let $\zeta$ be a nonzero simple two-form and let $b_0=u_0\wedge v_0$ span a plane whose image under the two defining covectors of $\zeta$ has dimension one. A two-form $d$ vanishing on a neighborhood of $b_0$ in the simple-vector hypersurface $\zeta(b)=0$ is a multiple of $\zeta$.
+\end{lemma}
+\begin{proof}
+Choose $u_0\in\ker\zeta$ and $v_0\notin\ker\zeta$, using the common kernel of its two independent covectors. Vary $u$ near $u_0$ in that kernel and $v$ near $v_0$ in $V$. Their wedges are still in the hypersurface and in the stated neighborhood. The bilinear polynomial $d(u,v)$ vanishes on a relatively open product set, so vanishes for all $u\in\ker\zeta$ and $v\in V$. Therefore $d$ descends to an alternating form on the two-dimensional quotient $V/\ker\zeta$ and is proportional to $\zeta$.
+\end{proof}
+
+\section{A flattened face of a dual polytope}
+We prove Theorem \ref{thm:poly} in dimension $m=k+2$. This suffices: total convexity is inherited by restriction to a linear subspace of dimension at least $k$, since restriction of a simple supporting covector in \eqref{eq:cal} remains simple and nonzero at its contact. A subspace of a polyhedral normed space is again polyhedral.
+
+Identify $V=\R^{k+2}$ with its dual using the auxiliary inner product. Let $K$ be any full-dimensional centrally symmetric polytope in $V$. If $L:V\to\R^k$ is a surjective linear map with rows $\ell_1,\ldots,\ell_k$ (identified with vectors), put $a_L=\ell_1\wedge\cdots\wedge\ell_k$. Then
+\begin{equation}
+ \vol_k(LK)=\omega_k\phi_K(a_L).
+ \label{eq:image}
+\end{equation}
+This is because $L$ factors through the orthogonal projection onto its row space and has absolute determinant $|a_L|$ there.
+
+For each affinely independent $(k+1)$-tuple of vertices $p_0,\ldots,p_k$ of $K$, let
+\[
+ \eta=(p_1-p_0)\wedge\cdots\wedge(p_k-p_0).
+\]
+This is a finite collection of nonzero simple $k$-vectors, and determinants of all projected vertex simplices equal $\langle a_L,\eta\rangle$. On each open set of simple $k$-vectors where the signs of all these determinants are fixed and nonzero, the function $\phi_K$ is linear in $a_L$. To see this, the sign data, together with identically zero determinants from dependent tuples, determine the faces of $LK$: a supporting hyperplane through a projected affinely independent set of $k$ vertices has all remaining vertices on one side, decided by the determinants with one further vertex. Affine independence of such a set can itself be read from its extensions by another vertex, since $LK$ is full-dimensional. The resulting face lattice and vertex labels give a fixed pulling triangulation, obtained by successively coning nonincident faces from chosen labeled vertices. The volume of each projected $k$-simplex in that triangulation is the absolute value of one of these determinants divided by $k!$, with fixed sign. This proves linearity and also shows that only finitely many linear functionals can arise. The same argument includes non-extreme projected labels by discarding them via the determined face lattice.
+
+Choose a $k$-dimensional face $F$ of $K$ and let $T$ be its parallel linear subspace. Fix a nonzero $k$-vector $\eta_F$ spanning $T$. We next construct a boundary point between two of the linearity regions where the linear functional changes nontrivially by a multiple of the covector corresponding to $\eta_F$.
+
+Choose a two-dimensional subspace $W_*$ of $T$. Let $L_*:V\to\R^k$ have row space $W_*^\perp$, with its last row $v_*$ in the relative interior of the normal cone of $F$. Such a $v_*$ exists because the normal cone spans $T^\perp\subset W_*^\perp$ and has dimension two. Thus $v_*$ is maximized on $K$ exactly on $F$. Its other rows may be chosen to include another vector in $T^\perp$ and $k-2$ independent vectors of $T\cap W_*^\perp$. The restriction of $L_*$ to $T$ has rank $k-2$.
+
+Choose a row $v$, arbitrarily close to $v_*$ in the relative interior of that normal cone, which does not annihilate any of the finitely many $k$-dimensional spans of the vertex difference tuples other than $T$. This is possible because the annihilator in $T^\perp$ of every distinct $k$-span is a proper subspace. Choose the other $k-1$ rows $R:V\to\R^{k-1}$ arbitrarily close to those of $L_*$ so that $R|_T$ has rank $k-1$ and the combined map
+\[
+ L_0=(R,v)
+\]
+is invertible on each of those distinct $k$-spans. These are finitely many nonvanishing polynomial conditions on the rows of $R$. Each is attainable individually, since on such a span the nonzero restriction of $v$ can be completed to a basis; the rank condition on $T$ is attainable as well. Hence they are simultaneously attainable in any open row neighborhood. The map $L_0$ is surjective, and its restriction to $T$ has rank $k-1$. At $a_{L_0}$ the only zero determinants among our nonzero tuples are those proportional to $\langle a,\eta_F\rangle$.
+
+Let $v'$ be nonzero on the one-dimensional kernel of $R|_T$, and vary just the last row:
+\[
+ L_t=(R,v+tv').
+\]
+The determinant of its restriction to $T$ has a nonzero derivative at zero, so the two signs of $t$ enter the two neighboring linearity regions; all other determinant signs are unchanged. We show that the two linear functionals for $\phi_K$ must be different.
+
+For $x\in RK$, let $K_x=\{y\in K:Ry=x\}$. The projected volume is
+\[
+ \vol_k(L_tK)=\int_{RK}\left(\max_{y\in K_x}(v+tv')(y)
+                         -\min_{y\in K_x}(v+tv')(y)\right)dx.
+\]
+The integrand is convex in $t$, as a sum of maxima of affine functions. Its one-sided derivatives are uniformly bounded by $2\max_K |v'|$. The difference of the right and left derivatives of the first maximum at $0$ equals the oscillation of $v'$ over its maximizing set there: this follows by testing the maximizing set for the lower estimates and taking limits of maximizers for the upper estimates, using compactness of each fiber. All points of $F\cap K_x$ are among these maximizers. For $x\in\operatorname{int}(RF)$ the intersection contains a nontrivial segment in the kernel of $R|_T$, since the image of the relative interior of a convex face under a linear map is the relative interior of its image. In particular the oscillation of $v'$ is strictly positive. The set $\operatorname{int}(RF)$ has positive $(k-1)$-volume because $R|_T$ has rank $k-1$. The second maximum in the integrand has nonnegative derivative jump. Dominated convergence therefore proves a strictly positive derivative jump in $\vol_k(L_tK)$ at zero.
+
+As $a_{L_t}$ is an affine function of $t$, \eqref{eq:image} implies that the linear functionals on the two neighboring regions are distinct.
+
+\section{The obstruction to simple support}
+Apply the Euclidean Hodge star, which identifies simple $k$-vectors in dimension $k+2$ with simple two-vectors and preserves decomposability of the corresponding covectors. Write
+\[
+ \psi(b)=\phi_K(*^{-1}b).
+\]
+In the transformed neighboring regions let $g_+,g_-$ be the distinct linear two-forms representing $\psi$. The wall between the regions is determined by a nonzero simple two-form $\zeta$ corresponding to $*\eta_F$; its common kernel is exactly $T$. The wall point $b_0=*a_{L_0}$ spans the kernel of $L_0$, whose intersection with $T$ has dimension one since $L_0|_T$ has rank $k-1$. Thus the rank-one hypothesis of Lemma \ref{lem:wall} holds.
+
+By continuity of projection volume, $g_+$ and $g_-$ agree on the relatively open wall neighborhood of $b_0$. In this neighborhood no other determinant hyperplanes occur except multiples of the defining wall, so both linearity regions approach it: rank one makes the wall a smooth local hypersurface, as seen by varying one of the two spanning vectors out of its rank-one position. Lemma \ref{lem:wall} gives
+\begin{equation}
+ g_+-g_-=\lambda\zeta,\qquad \lambda\ne0.
+ \label{eq:jump}
+\end{equation}
+
+By the definition of total convexity, if $\psi$ were totally convex, each of $g_+$ and $g_-$ would be simple. Indeed at any simple vector in its open linearity region a supporting form must equal the linear functional there by Lemma \ref{lem:local}. We now show that this is impossible.
+
+Put $b_*=*a_{L_*}$, with its orientation induced in this manner. This is a nonzero simple two-vector spanning $W_*\subset T$. The finitely many possible linear functional values at $b_0$ equal $\psi(b_0)$ for the adjacent regions. As $L_0$ can be chosen arbitrarily close to $L_*$, continuity and the uniform boundedness of this finite set of forms ensure $g_-(b_*)>0$: choose the row neighborhood so that $\psi(b_0)$ and each functional's evaluations at $b_*,b_0$ differ by less than one quarter of $\psi(b_*)>0$. The same holds for $g_+$. Choose two vectors $n_1,n_2$ in $T^\perp$ with $\zeta(n_1,n_2)\ne0$. Since $\zeta$ annihilates $T$,
+\[
+ (g_-\wedge\zeta)(b_*\wedge n_1\wedge n_2)
+     =g_-(b_*)\zeta(n_1,n_2)\ne0 .
+\]
+But if both $g_+$ and $g_-$ were simple, then their respective exterior squares, as well as the square of $\zeta$, would vanish. Equation \eqref{eq:jump} would give
+\[
+ 0=g_+\wedge g_+-g_-\wedge g_-=2\lambda g_-\wedge\zeta,
+\]
+a contradiction. This proves failure of total convexity in dimension $k+2$ and hence in all the intermediate dimensions of Theorem \ref{thm:poly}. For completeness, for $k=1$ the density is the norm and Hahn--Banach gives the desired support. For $k=n-1$, the classical Cauchy projection formula makes \eqref{eq:HT} a norm on $\Lambda^{n-1}X$, and every nonzero $(n-1)$-covector is simple. These endpoint dimensions always have total convexity.
+
+\section{Generic failure and stability near the Euclidean density}
+We first prove Theorem \ref{thm:generic}. For any fixed $k$ the set of totally convex positive continuous densities is closed under uniform convergence on the unit simple vectors, as long as the limit is positive. Namely for a fixed nonzero simple $a$, choose the simple calibrations $\xi_j$ in \eqref{eq:cal}. Their coefficients, evaluated on the coordinate simple $k$-vectors, are bounded by the corresponding density values, hence they have a convergent subsequence. Decomposability is closed, and the limit is nonzero since its value at $a$ is $\phi(a)>0$. All the calibration inequalities and equality pass to that limit.
+
+The polar balls of uniformly convergent norms converge in the Hausdorff metric; projections are uniformly continuous in this metric and their volumes converge uniformly over all $k$-planes. For instance all these projected bodies lie between concentric balls of fixed positive inner and finite outer radius along a convergent sequence, so the Hausdorff estimate implies a common dilational estimate for their volumes. Thus \eqref{eq:HT} gives uniform convergence of the densities. Polyhedral norms are dense by approximation of centrally symmetric convex bodies by symmetric polytopes. Within hypermetric norms, those with polyhedral polar balls that are zonotopes are dense by the definition of a zonoid. Closedness and Theorem \ref{thm:poly} imply open dense failure for each intermediate $k$, and the finite intersection gives the stated simultaneous conclusion.
+
+To prove Theorem \ref{thm:positive}, it is useful to work first with a general even positive density $\phi$ whose restriction to oriented unit simple $k$-vectors is $C^2$-close to one. For any fixed contact plane with an orthonormal basis $e_1,\ldots,e_k$, use the local graph coordinates
+\[
+ a(X)=\bigwedge_{i=1}^k(e_i+Xe_i),\qquad
+ X:\operatorname{span}(e_i)\to\operatorname{span}(e_i)^\perp .
+\]
+Put $a_0=a(0)$ and $c=\phi(a_0)$. There exists a simple covector
+\[
+ \xi=c\bigwedge_{i=1}^k\left(e_i^*+\sum_{j=1}^{n-k} L_{ij}e_{k+j}^*\right)
+\]
+whose evaluation on $a(X)$ agrees with $\phi(a(X))$ in value and first derivative at zero. Indeed its value is $c\det(I+LX)$, and its derivative at zero is $c\operatorname{tr}(LX)$; choose $L$ accordingly. The matrix $L$ is small when $\phi$ is $C^2$-close to the Euclidean density, since the Euclidean density $\sqrt{\det(I+X^TX)}$ has zero first derivative at zero.
+
+At the Euclidean density the difference $\phi(a(X))-\xi(a(X))=\sqrt{\det(I+X^TX)}-1$ has positive definite Hessian at zero. On a sufficiently small graph neighborhood its Hessian is uniformly positive definite. The $C^2$ closeness of $\phi$ and smallness of $L$ preserve this uniform Hessian inequality, so the difference, with zero value and first derivative at zero, is nonnegative there. The evaluation of $\xi$ remains positive on this neighborhood, and evenness gives the absolute-value inequality on both oriented neighborhoods of $\pm a_0$.
+
+On the remaining compact set of unit simple vectors, the Euclidean inequality $|\langle a_0,b\rangle|<1$ holds with a uniform gap. Closeness to the Euclidean density and to its Euclidean calibrating form preserves the gap. These estimates can be chosen uniformly in the contact plane by orthogonal invariance of the Euclidean estimates and compactness of the Grassmannian. We obtain \eqref{eq:cal} everywhere, proving total convexity for such densities.
+
+It remains to check the $C^2$ closeness for Holmes--Thompson densities. The support function $h_K$ of the polar unit ball is the norm itself on the auxiliary unit sphere. The support function of the projection onto $P$ is its restriction to the unit sphere of $P$. For $k\geq2$, the volume of each such projection is given by
+\[
+ \vol_k(\operatorname{pr}_P K)
+  =\frac1k\int_{S(P)} h_K\,
+            \det(\nabla^2_{S(P)} h_K+h_K I)\,d\sigma .
+\]
+This formula holds for support functions sufficiently $C^2$-close to one, since their curvature matrices are positive definite; it follows by the parametrization of the boundary by its outer normals. In smooth moving orthonormal frames for $P$, differentiating up to twice uses derivatives of $h_K$ up to order four. Uniform $C^4$ closeness therefore gives uniform $C^2$ closeness of the normalized density on the Grassmannian. Applying the argument above for every intermediate $k$ proves Theorem \ref{thm:positive} (the endpoints were already established).
+
+In particular the positive class includes non-Euclidean smooth hypermetric examples, such as small positive sums of the Euclidean norm and a nonproportional ellipsoidal norm. Their polar balls are sums of ellipsoids and hence zonoids. This smooth stability is compatible with generic failure in the much weaker uniform topology.
+
+\paragraph{AI assistance.}
+OpenAI language models were used in the development and verification of the proof.
+
+\begin{thebibliography}{9}
+\bibitem{AT} J.~C. \'{A}lvarez Paiva and A.~C. Thompson,
+\emph{Volumes on normed and Finsler spaces}, in D. Bao, R. L. Bryant, S.-S. Chern, Z. Shen (eds.), A Sampler of Riemann--Finsler Geometry,
+MSRI Publications 50, Cambridge University Press, 2004, 1--48.
+\bibitem{Vas} I.~M. Vasilyev,
+\emph{The Holmes--Thompson area of $\ell_1^4$ is not totally convex},
+Proceedings of the Steklov Institute of Mathematics 331 (2025), 70--80.
+\end{thebibliography}
+\end{document}

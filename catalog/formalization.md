@@ -156,6 +156,10 @@ For projects with several packages, the title identifies the paper. Each package
 
 - [Quantum Pascal and the original character order](../mathematics/quantum-pascal-conjecture/README.md#lean)
 
+### Information theory
+
+### Theoretical computer science
+
 ## Physics and quantum information
 
 ### Statistical mechanics

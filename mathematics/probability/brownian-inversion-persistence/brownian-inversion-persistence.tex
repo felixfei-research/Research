@@ -1,0 +1,166 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\title[Persistence of Brownian inversions]{The Scaling Limit of Brownian Inversion Persistence}
+\author{Felix Dongting Fei}
+\date{January 2, 2027}
+\subjclass[2020]{60J65,60F17,60G15,60E15}
+\keywords{inversion number, persistence exponent, U-statistics, Brownian particles}
+\begin{document}
+\begin{abstract}
+We prove the large-population scaling law for first-passage exponents of the inversion number of independent Brownian particles, proposed by Ben-Naim in 2010. In the central window the exponent is one half of the persistence exponent of a stationary Gaussian process with covariance $(6/\pi)\arcsin(e^{-|t|}/2)$. This exponent is strictly larger than the parabolic-cylinder curve predicted to be exact by the circular-cone approximation. The proof combines a uniform Hoeffding projection of the evolving inversion statistic with dimension-independent Ornstein--Uhlenbeck hypercontractivity, which allows the large-population and long-time limits to be interchanged. The comparison also provides an explicit quantitative gap at the median inversion threshold.
+\end{abstract}
+\maketitle
+
+\section{Introduction and result}
+Let $B_1,\ldots,B_N$ be independent standard one-dimensional Brownian motions, started from strictly increasing positions $b_1<\cdots<b_N$. Their inversion number at time $t$ is
+\[
+I_N(t)=\sum_{1\leq i<j\leq N}\boldsymbol 1_{\{B_i(t)>B_j(t)\}}.
+\]
+For integers $1\leq m\leq N(N-1)/2$ let $\beta_m(N)$ be the exponent governing the probability that $I_N(t)$ stays strictly below $m$ up to time $t$; thus this survival probability is $t^{-\beta_m(N)+o(1)}$. This is the model of Ben-Naim \cite{ben}, who introduced the inversion statistic to quantify mixing of diffusing particles. Write
+\[
+\mu_N=\frac{N(N-1)}4,\qquad \sigma_N^2=\frac{N(N-1)(2N+5)}{72},
+\]
+its stationary Mahonian mean and variance for uniformly ordered independent continuous observations \cite[Eqs.~(4),(8)]{ben}.
+In \cite[Section VI, Eqs.~(27)--(28)]{ben}, Ben-Naim proposed a universal central scaling for $\beta_m(N)$ when $(m-\mu_N)/\sigma_N$ has a finite limit. The circular-cone approximation gives a candidate curve $D_{2\beta}(-z)=0$, and the numerical evidence was reported to indicate exactness of this approximation, also in the later review \cite[Eq.~(51)]{review}. Here we prove existence and identify the actual limiting curve, and rigorously separate it from the proposed cone curve.
+
+Let $H$ be the centered unit-variance stationary continuous Gaussian process whose covariance is
+\begin{equation}\label{eq:cov}
+K(t)=\frac6\pi\arcsin\left(\frac{e^{-|t|}}2\right).
+\end{equation}
+Its existence with continuous paths follows from the functional limit below; it also follows immediately from the positive power series of the arcsine and the Gaussian continuity criterion. Define its persistence exponent as
+\[
+\theta_H(c)=-\lim_{T\to\infty}T^{-1}\log \Pp\{H(s)>c\text{ for all }0\leq s\leq T\}.
+\]
+Let $\Lambda(c)$ denote the principal eigenvalue of $-\partial_x^2+x\partial_x$ on $(c,\infty)$ in standard Gaussian measure with Dirichlet boundary condition. Equivalently $\Lambda(c)$ is the lowest positive root in $\nu$ of $D_\nu(c)=0$, where $D_\nu$ is the parabolic cylinder function.
+
+\begin{theorem}\label{thm:main}
+If $(m_N-\mu_N)/\sigma_N\to z\in\R$, then
+\begin{equation}\label{eq:main}
+\lim_{N\to\infty}\beta_{m_N}(N)=\tfrac12\theta_H(-z)>\tfrac12\Lambda(-z).
+\end{equation}
+In particular, at the central threshold $z=0$ the limit is at least
+\[
+\frac{5-\sqrt{1+24/\pi}}4>\frac12.
+\]
+\end{theorem}
+
+The reversal of sign in $\theta_H(-z)$ reflects the fact that survival requires the inversion number to remain below its threshold. The proof uses a new functional limit for the evolving inversion number, followed by the uniform killed-semigroup method developed for rank persistence in \cite{companion}. The degenerate remainder of the algebraic Hoeffding projection is small uniformly over compact time intervals, despite arbitrarily frequent pair crossings. This provides the information needed for persistence, rather than only the one-time limiting Mahonian distribution.
+
+\section{A uniform limit of the inversion process}
+Let $X_1,\ldots,X_N$ be independent stationary Ornstein--Uhlenbeck processes, with standard Gaussian marginals and covariance $e^{-|t-s|}$. Define $J_N(t)=\sum_{i<j}\boldsymbol1_{\{X_i(t)>X_j(t)\}}$. At any fixed time the common continuous distribution implies that all orderings are uniformly likely. Put $U(x)=\Phi(x)-1/2$, with $\Phi$ the standard Gaussian distribution function, and set
+\[
+g(x,y)=\boldsymbol1_{\{x>y\}}-\tfrac12-U(x)+U(y).
+\]
+For independent standard normals $Y,Y'$ one has $\E[g(x,Y)]=\E[g(Y',y)]=0$ for every fixed $x,y$. Thus the exact decomposition is
+\begin{equation}\label{eq:projection}
+J_N(t)-\mu_N=L_N(t)+R_N(t),\quad
+L_N(t)=\sum_{i=1}^N(N+1-2i)U(X_i(t)),\quad
+R_N(t)=\sum_{i<j}g(X_i(t),X_j(t)).
+\end{equation}
+This is the projection of the ordered-pair statistic onto single coordinates, with an explicitly degenerate remainder.
+
+\begin{lemma}\label{lem:fclt}
+For every fixed $T>0$, $L_N/\sigma_N$ converges in law in $C[0,T]$ to $H$, and
+\[
+\sup_{0\leq t\leq T}|R_N(t)|/\sigma_N\longrightarrow0
+\]
+in the sense that, for each positive threshold, measurable events of probability tending to one bound this supremum by that threshold. Consequently the centered inversion process is uniformly approximated in probability by continuous processes with the limiting law $H$.
+\end{lemma}
+\begin{proof}
+Let $w_i=N+1-2i$. For any times $t,s$, introduce independent standard normals $Z,Z'$ independent of $X$. Then
+\begin{align*}
+\E[U(X(t))U(X(s))]
+&=\Pp(Z<X(t),Z'<X(s))-\tfrac14\\
+&=\frac1{2\pi}\arcsin\left(\frac{e^{-|t-s|}}2\right),
+\end{align*}
+by the elementary bivariate Gaussian quadrant formula applied to $X(t)-Z,X(s)-Z'$. Furthermore $\sum_iw_i^2=N(N^2-1)/3$, and $\sum_iw_i^2/\sigma_N^2\to12$. Since $|U|\leq1/2$ and $\max_i|w_i|/\sigma_N=O(N^{-1/2})$, the triangular-array Lindeberg theorem at any finite set of times gives a centered Gaussian limit with covariance \eqref{eq:cov}.
+
+The function $U$ is Lipschitz. For $|t-s|\leq1$ its increments along one stationary Ornstein--Uhlenbeck process have second moment at most $C|t-s|$ and fourth moment at most $C|t-s|^2$, by the Gaussian increment bounds. They are centered by stationarity and independent between coordinates. Expanding the fourth power of the weighted sum and using $\sum_iw_i^2/\sigma_N^2=O(1)$ yields
+\[
+\E\left|\frac{L_N(t)-L_N(s)}{\sigma_N}\right|^4\leq C|t-s|^2 .
+\]
+Tightness in $C[0,T]$ follows from the standard Kolmogorov tightness criterion (the values at zero are tight by their bounded variances). This proves convergence of the projection.
+
+For the remainder, at any fixed $t$ and any positive integer $p$, expansion into products of $2p$ factors $g(X_i,X_j)$ gives
+\begin{equation}\label{eq:moment}
+\E|R_N(t)|^{2p}\leq C_p N^{2p}.
+\end{equation}
+Indeed associate to each product a multigraph with vertices the distinct indices and edges the $2p$ ordered-pair factors (edges may repeat). Any vertex of degree one makes the expectation vanish, upon conditioning on all other coordinates, by the degeneracy of $g$ in both arguments. A product with nonzero expectation therefore has at most $2p$ distinct vertices, since their total degree is $4p$. The number of such products is at most $C_pN^{2p}$; each has bounded absolute expectation because $g$ is bounded.
+
+To obtain a uniform estimate, partition $[0,T]$ by a deterministic grid of spacing at most $N^{-6}$ and cardinality $O_T(N^6)$, with comparable spacing except possibly the final interval. Equation \eqref{eq:moment} and a union bound show, for every fixed $b>0$, that the probability that $\max_j |R_N(t_j)|>bN^{3/2}$ is $O_{p,T,b}(N^{6-p})$. Choose $p>6$.
+
+Set $\epsilon_N=N^{-3}\log N$. With probability tending to one, every one of the $N$ coordinates on every grid interval stays within $\epsilon_N$ of its value at the left endpoint. For a direct bound, the maximum of the absolute grid values is at most $C\log N$ with probability tending to one by Gaussian tails and a union bound over $O_T(N^7)$ values. On an interval of length $d\leq N^{-6}$ starting from $t_j$, the Ornstein--Uhlenbeck increment is the sum of $(e^{-u}-1)X_i(t_j)$ and a centered Gaussian martingale multiplied by $e^{-u}$, with martingale clock $e^{2u}-1\leq C d$ for $0\leq u\leq d$. The drift term is $o(\epsilon_N)$ on the indicated grid-value event, and the Brownian reflection bound for the martingale supremum larger than $\epsilon_N/2$ is at most $4\exp(-C'\log^2 N)$ on each interval. A second union bound proves the assertion; no independence of the intervals is needed.
+
+On that event an inversion can change on $[t_j,t_{j+1}]$ only for a pair with $|X_i(t_j)-X_j(t_j)|\leq2\epsilon_N$. Denote the count of these pairs by $A_j$. For each fixed positive integer $p$ there is a dimension-independent bound $\E A_j^p\leq C_p$ for all sufficiently large $N$, uniformly in the grid point. To see this, expand the power and form the graph of distinct edges. A graph with $v$ vertices and $c$ nontrivial connected components has at most $C_p N^v$ realizations. Keeping only a spanning tree in each component gives an upper bound on the intersection of the close-pair events. Integrating independent standard normals successively along tree leaves, their bounded marginal density gives at most $(C\epsilon_N)^{v-c}$ for this intersection (each leaf constraint restricts an interval of length $4\epsilon_N$). Every component has at least two vertices, so $v-c\geq v/2$. Since $\epsilon_N=N^{-3}\log N$ and $v\leq2p$, all the resulting terms $N^v(C\epsilon_N)^{v-c}$ are bounded by constants depending only on $p$. Summing over the finitely many graph patterns proves the bound. Another union bound now shows $\max_j A_j=o_{\Pp}(N^{3/2})$, because its tail above $bN^{3/2}$ is at most $C_{p,T,b}N^{6-3p/2}$ for $p>4$.
+
+Consequently the oscillation of $J_N$ on each interval relative to its left endpoint is $o_{\Pp}(N^{3/2})$ uniformly. The projection's oscillation on the coordinate-increment event is at most $C\sum_i|w_i|\epsilon_N\leq CN^2\epsilon_N=o(N^{3/2})$. By \eqref{eq:projection}, the difference of the remainder from its left endpoint is therefore $o_{\Pp}(N^{3/2})$ uniformly. Together with the grid estimate and $\sigma_N\asymp N^{3/2}$, this proves the lemma. All probability bounds were expressed using measurable finite-grid counts and continuous coordinate suprema, and they control the supremum over every time, including collision instants.
+\end{proof}
+
+\section{The killed inversion domain and the dimension-free estimate}
+For fixed $N,m$ define an open domain $D_{N,m}$ as the interior of the union of the closed permutation chambers whose permutations have inversion count less than $m$. Equivalently it consists of the configurations for which every ordering compatible with the strict inequalities of the coordinates has inversion count less than $m$ (ties are resolved in every compatible way). The equivalence holds because chambers are finitely many closed polyhedral sets: sufficiently small neighborhoods of a point meet precisely the chambers that contain the point. The set is connected. Given an allowed chamber, adjacent swaps reducing the number of inversions lead to the increasing chamber. Along each such swap the common face with exactly one simple tie is in the interior of the union, since both neighboring chambers are allowed. Each interior point can be joined locally to an allowed chamber point. This connects all of the domain.
+
+The Brownian survival event agrees almost surely with remaining in $D_{N,m}$ up to any fixed time, for strictly ordered initial positions. Simultaneous distinct pair equalities at a positive time have probability zero: the two corresponding linear differences form a nonsingular two-dimensional Brownian motion, and a fixed point is polar in two dimensions. The same assertion holds for stationary Ornstein--Uhlenbeck, by its Brownian time-change representation and absolutely continuous starting law. At a boundary hit there is thus only a single simple pair collision and at least one side of that face has disallowed inversion count. The Brownian difference crosses zero immediately after the hit, by the strong Markov property, so a convention counting zero as no inversion does not alter the infimum failure time. A collision at the deterministic final time has probability zero. The same reasoning shows that in the stationary model the count obtained by maximizing over compatible orderings at all tie times differs from $J_N(t)$ by at most one almost surely, simultaneously on each finite interval.
+
+Let $\rho_{N,m}$ be the bottom Dirichlet eigenvalue of $-\Delta+x\cdot\nabla$ on $D_{N,m}$ in the standard Gaussian measure $\gamma_N$, and let $p_{N,m}(T)$ be stationary Ornstein--Uhlenbeck survival in that domain. The Gaussian unitary conjugation to the confining harmonic oscillator and the positivity of the killed diffusion kernel on this connected open domain give a positive ground state and compact resolvent, as in \cite[Section 2]{companion}. In particular its symmetric killed semigroup $Q_t$ has norm $e^{-t\rho_{N,m}}$, and $p_{N,m}(T)=\langle1_D,Q_T1_D\rangle$ has decay exponent $\rho_{N,m}$. For any fixed interior initial point the killed transition at any positive time has a Gaussian $L^2$ density (dominated by the free transition kernel), with positive scalar product against the first eigenfunction. Hence spectral expansion gives the same exponent at that starting point. The domain is invariant under dilation by positive constants; the time change $e^{-s}(b+B(e^{2s}-1))$ relating standard Brownian motion to the rate-one Ornstein--Uhlenbeck process then proves the identity $\beta_m(N)=\rho_{N,m}/2$.
+
+We recall the uniform estimate from \cite{companion}, with a proof to specify its independence of the geometry of $D$. For any $T>0,q>2$, $g_0=\log(q-1)$,
+\begin{equation}\label{eq:sandwich}
+\frac{1-2/q}{T+g_0}(-\log p_{N,m}(T))\leq\rho_{N,m}\leq\frac{-\log p_{N,m}(T)}T .
+\end{equation}
+The upper bound follows from $p_{N,m}(T)\leq\|Q_T\|_{2\to2}\gamma_N(D)\leq e^{-T\rho_{N,m}}$. For the other direction, let $P_t$ denote the free Ornstein--Uhlenbeck semigroup, which dominates $Q_t$ on nonnegative functions. For any $f,h\in L^2(\gamma_N)$ positivity and the killed semigroup property give
+\[
+|\langle f,Q_{T+g_0}h\rangle|\leq\langle P_{g_0/2}|f|,Q_TP_{g_0/2}|h|\rangle.
+\]
+The latter pairing is an expectation of the two endpoint functions times the indicator of survival on $[0,T]$ under stationarity. H\"older's inequality with exponents $q,q,(1-2/q)^{-1}$ bounds it by $\|P_{g_0/2}|f|\|_q\|P_{g_0/2}|h|\|_q p_{N,m}(T)^{1-2/q}$. By Gaussian hypercontractivity \cite{gross}, $\|P_{g_0/2}u\|_q\leq\|u\|_2$ because $q-1=e^{g_0}$. Taking the supremum over unit vectors gives the lower bound in \eqref{eq:sandwich}. This argument uses neither association nor convexity of the inversion domain.
+
+\section{The limiting persistence exponent}
+Let $(m_N-\mu_N)/\sigma_N\to z$. By Lemma~\ref{lem:fclt}, the supremum of $(J_N(t)-\mu_N)/\sigma_N$ over a finite interval is within a term tending to zero in probability of the supremum of $L_N/\sigma_N$. The same holds if the maximal compatible inversion number at ties is used, since the tie correction is at most one almost surely. Membership in $D_{N,m_N}$ is precisely the strict threshold condition for that maximal count. The supremum of $H$ on $[0,T]$ has no atom: write $H(t)=K(t)H(0)+Y(t)$ with a continuous Gaussian residual independent of $H(0)$. Since $\min_{[0,T]}K>0$, for fixed $Y$ the supremum is a strictly increasing function of $H(0)$ with increments bounded below by this positive minimum times the input increment. Its conditional distribution is therefore atomless, and its distribution has positive probability to be below every finite level by taking $H(0)$ sufficiently negative. It follows from the uniform approximation and the continuous mapping theorem applied to $L_N/\sigma_N$ that
+\begin{equation}\label{eq:finite}
+p_{N,m_N}(T)\longrightarrow \Pp\{H(s)<z\text{ for all }s\in[0,T]\}=p_H(T,-z),
+\end{equation}
+where $p_H(T,c)$ denotes the persistence probability above level $c$. The equality uses the symmetry of the centered Gaussian process. This argument can also be formulated as a squeeze on the event of the uniform approximation, so it does not require the discontinuous processes $J_N$ to be random elements of the continuous-path space.
+
+The covariance \eqref{eq:cov} is nonnegative, hence Gaussian association \cite{pitt}, approximating increasing path events by finite dense grids and positive margins using continuity, gives $p_H(T+S,c)\geq p_H(T,c)p_H(S,c)$. Positivity on finite intervals and monotonicity in the horizon imply existence and finiteness of the subadditive logarithmic limit defining $\theta_H(c)$. Applying \eqref{eq:sandwich} and \eqref{eq:finite} at fixed $T,q$, with $c=-z$, gives
+\begin{align*}
+\limsup_{N\to\infty}\rho_{N,m_N}&\leq-T^{-1}\log p_H(T,c),\\
+\liminf_{N\to\infty}\rho_{N,m_N}&\geq(1-2/q)(T+g_0)^{-1}(-\log p_H(T,c)).
+\end{align*}
+Let $T\to\infty$ and then $q\to\infty$. This yields $\rho_{N,m_N}\to\theta_H(c)$, and therefore the desired inversion scaling limit in \eqref{eq:main}.
+
+\section{Strict separation from the circular-cone prediction}
+Set $a=3/\pi\in(0,1)$. The function $(6/\pi)\arcsin(u/2)$ has a power series in odd powers of $u$ with positive coefficients, of which the linear one is $a$ and whose sum at $u=1$ is one. Consequently
+\[
+K(t)\leq a e^{-|t|}+(1-a)e^{-3|t|} .
+\]
+The right hand side is the covariance of $\sqrt a\,X(t)+\sqrt{1-a}\,Y(t)$ for two independent stationary standard Gaussian Ornstein--Uhlenbeck processes with rates one and three. Slepian's lemma \cite{slepian}, followed by passage from finite grids to continuous-path persistence, implies that its exponent at level $c$ is a lower bound for $\theta_H(c)$. This exponent is the lowest Dirichlet eigenvalue $\Lambda_{1,3}(c)$ of the form $\int(|\partial_x f|^2+3|\partial_y f|^2)d\gamma_2$ on the half-plane $D_c=\{\sqrt a\,x+\sqrt{1-a}\,y>c\}$, by the same positive-ground-state and compactness argument as above.
+
+By rotation and tensor decomposition, the isotropic energy on this half-plane has lowest eigenvalue $\Lambda(c)$ with unique positive normalized ground state $\varphi_c(\sqrt a\,x+\sqrt{1-a}\,y)$, where $\varphi_c$ is the one-dimensional Dirichlet ground state. The anisotropic energy dominates it. If the lowest eigenvalues were equal, the anisotropic minimizing vector (which exists by compactness) would also be the isotropic ground state; yet its additional energy is $2(1-a)\int_c^\infty|\varphi_c'|^2 d\gamma_1>0$. Thus $\theta_H(c)\geq\Lambda_{1,3}(c)>\Lambda(c)$. The one-dimensional parabolic-cylinder equation for $\Lambda(c)$ follows by Gaussian conjugation, so the strict inequality is precisely the separation from Eq.~(28) of \cite{ben} at $c=-z$.
+
+At $c=0$ a quantitative bound follows by the same tilted half-plane spectral calculation as in \cite{companion}. To make its dependence on $a$ explicit, let $w=\sqrt a\,x+\sqrt{1-a}\,y$, $f_0=\sqrt2\,w_+$, and write a real normalized trial function in the anisotropic Dirichlet form domain as $f=c_0f_0+h$, $h\perp f_0$, $c_0\geq0$, $r=\|h\|_2$. The isotropic half-plane ground eigenvalue is one and its next eigenvalue at least two (odd Hermite spectrum normally, full Hermite spectrum tangentially), so its energy is at least $1+r^2$. Gaussian integration by parts gives $\int\partial_y f\,d\gamma_2=\int yf\,d\gamma_2$ for the zero extension. Since $\partial_y f$ vanishes off $D_0$, Cauchy--Schwarz and the decomposition of $y1_{D_0}$ into its projection on $f_0$ (coefficient $\sqrt{1-a}/\sqrt2$) and orthogonal remainder (norm $\sqrt a/\sqrt2$) imply
+\[
+\|\partial_y f\|_2\geq\left(\sqrt{1-a}\sqrt{1-r^2}-\sqrt a\,r\right)_+ .
+\]
+For $r^2\geq 1-a$ the total energy is at least $2-a$; for $r^2\leq1-a$ its excess over one is at least the quadratic form of the unit vector $(\sqrt{1-r^2},r)$ with matrix
+\[
+\begin{pmatrix}2(1-a)&-2\sqrt{a(1-a)}\\-2\sqrt{a(1-a)}&1+2a\end{pmatrix}.
+\]
+The smaller eigenvalue is $(3-\sqrt{1+8a})/2\leq1-a$, so both estimates give $\Lambda_{1,3}(0)\geq(5-\sqrt{1+8a})/2$. Substituting $a=3/\pi$ and dividing by two proves the quantitative claim of Theorem~\ref{thm:main}.
+
+\section*{Acknowledgment}
+OpenAI language models assisted the mathematical research and preparation of the manuscript.
+\begin{thebibliography}{99}
+\bibitem{ben} E. Ben-Naim, \emph{Mixing of diffusing particles}, Phys. Rev. E \textbf{82} (2010), 061103, arXiv:1010.2563.
+\bibitem{review} E. Ben-Naim and P. L. Krapivsky, \emph{First passage in conical geometry and ordering of Brownian particles}, in First-Passage Phenomena and Their Applications, World Scientific (2014), arXiv:1306.2990.
+\bibitem{companion} F. D. Fei, \emph{Scaling laws for the first-passage exponents of Brownian ranks}, preprint (2027).
+\bibitem{gross} L. Gross, \emph{Logarithmic Sobolev inequalities}, Amer. J. Math. \textbf{97} (1975), 1061--1083.
+\bibitem{pitt} L. D. Pitt, \emph{Positively correlated normal variables are associated}, Ann. Probab. \textbf{10} (1982), 496--499.
+\bibitem{slepian} D. Slepian, \emph{The one-sided barrier problem for Gaussian noise}, Bell System Tech. J. \textbf{41} (1962), 463--501.
+\end{thebibliography}
+\end{document}

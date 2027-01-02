@@ -1,0 +1,107 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\title{Discontinuity of the soul map for complete flat metrics}
+\author{Felix Dongting Fei}
+\date{January 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+The soul map on the moduli space of complete nonnegatively curved metrics is not continuous, even on the subspace of flat metrics on $S^1\times\R^2$. For any $0<L<\ell$ we construct a smooth one-parameter family of complete flat metrics having soul circumference $L$ at every nonzero parameter and circumference $\ell$ at the limiting parameter. This answers a question of Belegradek and Gonz\'alez-\'Alvaro. The change arises from a family of Euclidean screw motions whose axes escape to infinity as the rotations tend to the identity.
+\end{abstract}
+
+\section{The soul map}
+Let $V$ be an open connected smooth manifold admitting a complete metric of nonnegative sectional curvature. For such a metric, the Cheeger--Gromoll soul theorem \cite{CG} gives a compact totally convex submanifold without boundary whose normal bundle is diffeomorphic to $V$. Its isometry class is independent of the choice of soul \cite{Sharaf}. Let $\mathcal M_{\sec\ge0}(V)$ be the space of complete metrics of nonnegative sectional curvature modulo diffeomorphisms, with the quotient of the topology of smooth convergence uniformly on compact subsets. In this notation, the soul map is
+\[
+ \operatorname{soul}:\mathcal M_{\sec\ge0}(V)
+ \longrightarrow\coprod_{S\in\mathcal V}\mathcal M_{\sec\ge0}(S),
+\]
+where $\mathcal V$ contains one representative of each diffeomorphism type of soul occurring on $V$, and the codomain has the disjoint-union topology.
+
+For the stronger uniform topology on metrics, Belegradek, Kwasik and Schultz \cite[Lemma~2.1]{BKS} proved convergence of the soul metrics and left the compact-open analogue open in Remark~2.2; their Proposition~2.8 gives continuity in codimension one. Belegradek and Gonz\'alez-\'Alvaro \cite[p.~110]{BGA} explicitly asked whether the soul map is continuous in the smooth compact-open topology for every $V$. They established continuity for indecomposable open manifolds, using the earlier result of Belegradek, Farrell and Kapovitch \cite[Theorem~2.1]{BFK}. We give a counterexample in codimension two, even when every metric under consideration is flat and every soul is a circle.
+
+\begin{theorem}\label{thm}
+Let $V=(\R/\mathbb Z)\times\R^2$. Given any $0<L<\ell$, there is a family $(g_\varepsilon)_{\varepsilon\in\R}$ of smooth complete flat metrics on $V$ which converges to $g_0$ as $\varepsilon\to0$ in the smooth compact-open topology and satisfies
+\[
+ \operatorname{soul}([g_\varepsilon])=
+ \begin{cases}
+ [\R/L\mathbb Z,\dd t^2],&\varepsilon\ne0,\\
+ [\R/\ell\mathbb Z,\dd t^2],&\varepsilon=0.
+ \end{cases}
+\]
+Consequently the soul map is not continuous.
+\end{theorem}
+
+\section{Flat metrics with escaping screw axes}
+Write $s$ for the coordinate modulo $1$ on $\R/\mathbb Z$, with its globally defined one-form $\dd s$, and $z=(x,y)$ for the coordinates on $\R^2$. Put $J(x,y)=(-y,x)$ and $R_\varphi=\exp(\varphi J)$. Choose $b\in\R^2$ with $|b|^2=\ell^2-L^2$. Consider the metrics
+\begin{equation}\label{metric}
+ g_\varepsilon=L^2\dd s^2+
+ \big|\dd z+(\varepsilon Jz+b)\dd s\big|^2.
+\end{equation}
+Here the squared norm is the Euclidean sum of squares of the two component one-forms. This is positive definite everywhere since $L>0$. Its coefficients depend polynomially on $\varepsilon$ and $z$, so that the convergence $g_\varepsilon\to g_0$ is smooth on every compact subset.
+
+For $\varepsilon\ne0$, set $c_\varepsilon=Jb/\varepsilon$, so $\varepsilon Jc_\varepsilon=-b$. On the universal cover $\R\times\R^2$ define the global diffeomorphism
+\[
+ F_\varepsilon(s,z)=(Ls,\ c_\varepsilon+R_{\varepsilon s}(z-c_\varepsilon)).
+\]
+Differentiating its second component gives
+\[
+ R_{\varepsilon s}\big(\dd z+\varepsilon J(z-c_\varepsilon)\dd s\big)
+ =R_{\varepsilon s}\big(\dd z+(\varepsilon Jz+b)\dd s\big).
+\]
+Thus $F_\varepsilon$ pulls the Euclidean metric back to \eqref{metric}. Under this diffeomorphism the generator of the deck group, $(s,z)\mapsto(s+1,z)$, becomes the Euclidean isometry
+\[
+ (t,w)\longmapsto
+ \big(t+L,\ c_\varepsilon+R_\varepsilon(w-c_\varepsilon)\big).
+\]
+Its cyclic group acts freely and properly discontinuously, since its $k$th power translates the first coordinate by $kL$. Hence $(V,g_\varepsilon)$ is a complete flat quotient. Flat bundles over a circle with such screw holonomy are classical; see, for example, Minerbe \cite[Section~1.1]{Minerbe}. Here the translational component perpendicular to the screw axis is retained in the limit by allowing the centers $c_\varepsilon$ to escape.
+
+The line $\mathcal L_\varepsilon=\{(t,c_\varepsilon):t\in\R\}$ is invariant under the deck group. Its image is a compact embedded circle of length $L$. It is totally convex: any geodesic segment with endpoints on the image lifts to a straight segment in Euclidean space whose endpoints are on $\mathcal L_\varepsilon$, because the full inverse image of the circle is this invariant line. Furthermore, the Euclidean normal exponential map of this line is a global diffeomorphism from its normal bundle to $\R^3$. It is equivariant for the cyclic group, which acts by translation on the line and rotation on the normal planes. It therefore descends to a diffeomorphism of the normal bundle of the quotient circle onto $V$. The circle is a soul. In the original coordinates it is the section $z=c_\varepsilon$.
+
+At $\varepsilon=0$ the global diffeomorphism
+\[
+ F_0(s,z)=(Ls,z+sb)
+\]
+likewise pulls the Euclidean metric back to $g_0$. The deck generator becomes translation by $v=(L,b)$, whose Euclidean length is $\ell$. The quotient is the Riemannian product
+\[
+ (\R/\ell\mathbb Z)\times v^\perp,
+\]
+where $v^\perp$ is the Euclidean two-plane orthogonal to $v$. The image of the invariant line $\R v$ is a soul of circumference $\ell$, either directly by the same convexity and normal exponential argument or by the product description.
+
+This proves the metric and soul assertions of Theorem~\ref{thm}. To verify discontinuity in the stated moduli topology, note first that the quotient projection sends the convergence of metric representatives in \eqref{metric} to convergence of their isometry classes. All the souls here have the same underlying diffeomorphism type $S^1$. Circumference is a continuous function on the space of smooth circle metrics, invariant under every circle diffeomorphism, and therefore descends to a continuous function on $\mathcal M_{\sec\ge0}(S^1)$ with its quotient topology. If the soul map were continuous at $[g_0]$, the circumferences of the souls along any sequence $\varepsilon\ne0$ tending to zero would converge to $\ell$. They are all equal to $L$. Since $L<\ell$, this is impossible.
+\qed
+
+\paragraph{Acknowledgments.} AI tools assisted the research and manuscript preparation.
+\begin{thebibliography}{6}
+\bibitem{BGA}
+I. Belegradek and D. Gonz\'alez-\'Alvaro,
+Diffeomorphic souls and disconnected moduli spaces of nonnegatively curved metrics,
+\emph{Ann. Inst. Fourier} \textbf{72} (2022), 109--122.
+\url{https://doi.org/10.5802/aif.3471}.
+\bibitem{BFK}
+I. Belegradek, F. T. Farrell and V. Kapovitch,
+Space of nonnegatively curved metrics and pseudoisotopies,
+\emph{J. Differential Geom.} \textbf{105} (2017), 345--374.
+\bibitem{BKS}
+I. Belegradek, S. Kwasik and R. Schultz,
+Moduli spaces of nonnegative sectional curvature and non-unique souls,
+\emph{J. Differential Geom.} \textbf{89} (2011), 49--85;
+corrected version \url{https://arxiv.org/abs/0912.4869v3} (2018).
+\bibitem{CG}
+J. Cheeger and D. Gromoll,
+On the structure of complete manifolds of nonnegative curvature,
+\emph{Ann. of Math.} \textbf{96} (1972), 413--443.
+\bibitem{Minerbe}
+V. Minerbe,
+On the asymptotic geometry of gravitational instantons,
+\emph{Ann. Sci. Ecole Norm. Super.} \textbf{43} (2010), 883--924.
+\bibitem{Sharaf}
+V. A. \v{S}arafutdinov,
+Convex sets in a manifold of nonnegative curvature,
+\emph{Mat. Zametki} \textbf{26} (1979), 129--136, 159.
+\end{thebibliography}
+\end{document}

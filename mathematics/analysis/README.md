@@ -28,6 +28,12 @@ For the [largest-Hessian operator](truncated-laplacian-circumradius-dirichlet/RE
 
 **[Weyl's law for the variational Steklov spectrum of the $p$-Laplacian](nonlinear-steklov-weyl-law/README.md).** Weyl asymptotic law for genus-indexed variational p-Steklov eigenvalues on every bounded Lipschitz Euclidean domain and p>1. Provenzano’s conjecture; p=2 previously known.
 
+**[Asymptotic domain monotonicity of planar Neumann eigenvalues](planar-neumann-asymptotic-monotonicity/README.md).** Nested planar convex Neumann eigenvalues satisfy a uniform asymptotic monotonicity estimate even for collapsing domains; no positive bound with only the inner domain convex. He previously treated dimensions at least three.
+
+**[The weighted Robin Faber–Krahn profile for radial log-convex densities](weighted-robin-faber-krahn-profile/README.md).** Weighted Robin p-Faber–Krahn profiles for radial log-convex Euclidean and hyperbolic densities are running minima of centered-ball values over smaller volumes.
+
+**[Uniqueness of an elastic plate cavity from one bending measurement](elastic-plate-cavity-single-bending-measurement/README.md).** One nontrivial bending measurement determines a smooth simply connected cavity in an isotropic Kirchhoff–Love plate, including overlapping cavities. Earlier one-measurement disjoint case by Sun; extends to overlapping cavities.
+
 ## Sharp inequalities and stability
 
 **[Iwaniec–Martin and sharp Hodge reflection norms](iwaniec-martin-all-form-sharp-norm/README.md).** [Agazzi et al.](https://arxiv.org/html/2609.28311v2#S1) established the planar theorem and announced its extension to higher-dimensional forms. A contact argument in a coclosed gauge gives the norm formula conjectured by Iwaniec and Martin in 1993.
@@ -47,6 +53,12 @@ For the [largest-Hessian operator](truncated-laplacian-circumradius-dirichlet/RE
 
 **[The sharp local stability threshold for fractional energies of finite Blaschke products](blaschke-sharp-local-stability/README.md).** Every finite Blaschke product has a quadratic local gap for 4<p<8, quartic gap at p=8, and smooth instability above p=8. Completes the all-degree local threshold; earlier global and degree-one results cited.
 
+**[Large-volume rigidity for general nonlocal kernels on compact products](general-nonlocal-kernel-compact-products/README.md).** Large-volume cylinder uniqueness for transverse-radially monotone nonlocal kernels on compact balanced metric-measure products. Extends Seo’s fractional product theorem.
+
+**[The curvature coefficient in the regional fractional Sobolev inequality is positive](regional-fractional-sobolev-curvature/README.md).** The half-space curvature coefficient in the boundary concentration expansion is strictly positive; strict domain comparison follows whenever the half-space optimum is attained. Frank–Jin–Wang curvature coefficient.
+
+**[Logarithmic Brunn–Minkowski inequalities for symmetric stable Dirichlet operators](logarithmic-brunn-minkowski-symmetric-stable-dirichlet/README.md).** Logarithmic Brunn–Minkowski for symmetric stable Dirichlet heat content and trace with arbitrary angular spectral measure; consequences for eigenvalues, torsion and zeta functions. Uses logarithmic volume inequality; extends Brownian operator results.
+
 ## Delay equations
 
 **[Complex balance and fixed delays](delayed-complex-balance/README.md).** For strictly positive continuous histories, every solution converges to the unique positive equilibrium in its delayed compatibility class. Each reaction may have a different finite delay on production.
@@ -54,6 +66,12 @@ For the [largest-Hessian operator](truncated-laplacian-circumradius-dirichlet/RE
 ## Optimal transport
 
 **[Discontinuous Euclidean transport density for continuous data](euclidean-transport-density-continuity-counterexample/README.md).** Continuous compactly supported densities in ℝ³ can have discontinuous distance-cost transport density, including identical convex supports after adding a common density. Santambrogio’s continuity question.
+
+## Variational analysis and approximation
+
+**[No excess energy for collapsing elastic phase boundaries](collapsing-elastic-phase-boundaries/README.md).** In the anisotropic two-well model of Davoli–Friedrich, both collapsing double-profile energies equal twice the single-interface energy.
+
+**[Smooth monotone Sobolev approximation in every dimension](smooth-monotone-sobolev-approximation/README.md).** Smooth monotone strong Sobolev and uniform approximation on arbitrary bounded open subsets in every dimension, preserving the original Sobolev boundary class. Extends Zhong’s higher-dimensional C¹,α and planar smooth approximation.
 
 ---
 

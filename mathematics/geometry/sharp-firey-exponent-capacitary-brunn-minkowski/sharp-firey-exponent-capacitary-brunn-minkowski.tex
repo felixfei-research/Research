@@ -1,0 +1,166 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\capq}{\operatorname{Cap}_q}
+\title{The sharp Firey exponent for capacitary Brunn--Minkowski inequalities}
+\author{Felix Dongting Fei}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every dimension $n\ge2$, every $1<q<n$ and every $0<p<1$, the $L_p$ Brunn--Minkowski inequality for $q$-capacity fails even for origin-symmetric smooth convex bodies of positive Gauss curvature. Combined with the known logarithmic counterexamples and the positive inequalities for $p\ge1$, this determines the exact global exponent range. The main estimate concerns the thickening of a flat disk: its capacity increases by $O(t^\eta)$ for every $\eta<1$ when the thickness increases from zero to $t$. We prove this estimate by lifting a planar $q$-harmonic angular profile to a supersolution at the disk edge and extending a truncated equilibrium potential across the thickened screen.
+\end{abstract}
+
+\section{Introduction}
+For origin-symmetric convex bodies $K,L\subset\R^n$ with support functions $h_K,h_L$, the $L_p$ combination of weight $\lambda\in(0,1)$ is the Wulff body
+\[
+ W_p(K,L;\lambda)=\{x:x\cdot u\le[(1-\lambda)h_K(u)^p+
+ \lambda h_L(u)^p]^{1/p}\ \text{for all }u\in S^{n-1}\}.
+\]
+At $p=0$ the bound is $h_K^{1-\lambda}h_L^\lambda$. For $1<q<n$, the $q$-capacity $\capq$ is homogeneous of degree $n-q$. Its $L_p$ Brunn--Minkowski inequality is
+\begin{equation}\label{eq:bm}
+ \capq(W_p(K,L;\lambda))^{p/(n-q)}
+ \ge (1-\lambda)\capq(K)^{p/(n-q)}
+ +\lambda\capq(L)^{p/(n-q)} .
+\end{equation}
+It is known for $p\ge1$; see Hu~\cite[Eq.~(1.17)]{Hu} and the references therein. Hu~\cite[p.~8]{Hu} asks about the range $0\le p<1$. Crasta and Fragal\`{a}~\cite[Theorem~3 and Remark~41]{CF} proved that the logarithmic endpoint $p=0$ fails for every $1<q<n$. We determine the remaining open positive-exponent range. A related sharp obstruction for intrinsic volumes, also exploiting flattened bodies, was established by Patsalos and Saroglou~\cite{PS}. For capacity, the essential additional input is a quantitative bound for the thickening of a screen.
+
+\begin{theorem}\label{thm:main}
+Let $n\ge2$, $1<q<n$, $0<p<1$ and $0<\lambda<1$. There exist origin-symmetric convex bodies $K,L\subset\R^n$ with $C^\infty$ boundary and everywhere positive Gauss curvature for which \eqref{eq:bm} fails strictly.
+\end{theorem}
+
+\section{A capacitary screen estimate}
+Write $x=(y,z)\in\R^{n-1}\times\R$, $D=\{(y,0):|y|\le1\}$ and $C_t=\{(y,z):|y|\le1,\ |z|\le t\}$. We use the normalization
+\[
+ \capq(K)=\inf\left\{\int_{\R^n}|\nabla u|^q\,dx:
+ u\in C_c^\infty(\R^n),\ u\ge1\text{ near }K\right\}.
+\]
+Equivalently one minimizes in the homogeneous Sobolev space $\mathcal D^{1,q}(\R^n)$ with the constraint $u\ge1$ quasi-everywhere on $K$. We use standard equilibrium potentials, comparison principles and interior gradient estimates for the $q$-Laplacian~\cite{HKM,DB,T}. The Sobolev trace inequality gives $\capq(D)>0$ since $n-1>n-q$.
+
+\begin{lemma}\label{lem:screen}
+For every $0<\eta<1$ there exist $M,t_0>0$ such that
+\[
+ 0<\capq(C_t)-\capq(D)\le Mt^\eta\qquad(0<t<t_0).
+\]
+\end{lemma}
+Let $u$ be the equilibrium potential of $D$. It is unique, takes values in $[0,1]$, equals one quasi-everywhere on $D$, is $q$-harmonic outside $D$, and tends to zero at infinity. Hence $u<1$ off $D$ by the strong maximum principle. Equality of the two capacities for $t>0$ would force their equilibrium potentials to agree by strict convexity of the energy, which is impossible since the potential of $C_t$ is one on its interior. This proves the lower bound.
+
+\subsection{A slit-plane supersolution}
+Put $\beta_*=(q-1)/q$. Choose $\beta<\beta_*$ close enough that $A=(q-1)\beta>0$ and $B=A-q+2>0$. Define $\tau(\theta)\ge0$ for $\theta\ge0$ by
+\[
+ \theta=\int_0^{\tau(\theta)}
+ \frac{1+(q-1)s^2}{(1+s^2)(As^2+B)}\,ds.
+\]
+The limiting angle $\Theta(\beta)$ exceeds $\pi$. Indeed, at $\beta=\beta_*$ the integrand equals
+\[
+ \frac1{1+s^2}+\frac{1-B}{As^2+B},\qquad
+ A=\frac{(q-1)^2}{q},\quad B=\frac1q .
+\]
+Both integrals over $[0,\infty)$ equal $\pi/2$, and decreasing $\beta$ increases the integrand strictly. Thus
+\[
+ f(\theta)=\exp\left(-\beta\int_0^{|\theta|}\tau(s)\,ds\right)
+ \qquad(-\pi\le\theta\le\pi)
+\]
+is even, smooth and strictly positive. Smoothness at zero follows by extending $\tau$ oddly via its differential equation. In the slit plane $\rho>0$, $-\pi<\theta<\pi$, set $v=\rho^\beta f(\theta)$. With $Q=\beta^2f^2+(f')^2$, polar differentiation gives
+\[
+ \Delta_q v=\rho^{(\beta-1)(q-1)-1}
+ \left[(Q^{(q-2)/2}f')'+\beta B Q^{(q-2)/2}f\right].
+\]
+For nonnegative $\theta$, substitution of $f'/f=-\beta\tau$ shows that the bracket vanishes if and only if
+\[
+ \tau'=\frac{(1+\tau^2)(A\tau^2+B)}{1+(q-1)\tau^2},
+\]
+the defining equation. Evenness handles negative angles. In particular $v$ is $q$-harmonic, and $v\asymp\rho^\beta$, $|\nabla v|\asymp\rho^{\beta-1}$ uniformly in the closed angular interval.
+
+Choose $0<\kappa<1$ close to one, write $w=v^\kappa$ and $\gamma=\kappa\beta$. We can take $\gamma$ arbitrarily close to $\beta_*$ from below and require $\gamma>\max(0,1-2/q)$. The composition rule gives
+\[
+ \Delta_q w=(q-1)(\kappa v^{\kappa-1})^{q-2}
+ \kappa(\kappa-1)v^{\kappa-2}|\nabla v|^q
+ \le-c\rho^{(\gamma-1)(q-1)-1}.
+\]
+Moreover $w\asymp\rho^\gamma$ and $|\nabla w|\asymp\rho^{\gamma-1}$ uniformly.
+
+\subsection{The disk edge}
+Set $s=|y|-1$, $\rho=\sqrt{s^2+z^2}$ and $W(y,z)=w(s,z)$ in $U_R=\{\rho<R\}$, where $R<1/2$. Off the disk,
+\[
+ \Delta_q W=\Delta_q w+\frac{n-2}{|y|}|\nabla w|^{q-2}\partial_s w .
+\]
+The added term is $O(\rho^{(\gamma-1)(q-1)})$, so for small enough $R$ we have $\Delta_qW\le0$ in $U_R\setminus D$. The equality of the angular values at $\pm\pi$ extends $W$ continuously across the slit, and $W\in W^{1,q}(U_R)$ since $q(\gamma-1)+1>-1$. For $n=2$ the tube consists of the two endpoint neighborhoods and the radial term is zero.
+
+On the outer tube boundary $W\ge cR^\gamma$. Choose $L$ so $LW\ge1$ there. On the disk $1-u=0$ quasi-everywhere and $W\ge0$. The positive part $(1-u-LW)_+$ lies in $W^{1,q}_0(U_R\setminus D)$ by its outer zero trace and its zero values quasi-everywhere on the slit. Applying weak comparison to the subsolution $1-u$ and the supersolution $LW$, using monotonicity of $a\mapsto |a|^{q-2}a$, yields
+\begin{equation}\label{eq:edge}
+ 1-u(y,z)\le C\rho^\gamma\quad\text{in }U_R\setminus D.
+\end{equation}
+At a point $(y,0)$ with $|y|=1+s>1$ and $s$ small, the ball of radius $s/2$ is disjoint from $D$. Applying the interior gradient estimate to $1-u$ and using \eqref{eq:edge} gives
+\begin{equation}\label{eq:grad}
+ |\nabla u(y,0)|\le C s^{\gamma-1}.
+\end{equation}
+The Sobolev trace on the interior of $D$ is one almost everywhere. At infinity comparison with the equilibrium potential of a containing ball gives $u(x)\le C|x|^{(q-n)/(q-1)}$. Interior estimates thus imply $|\nabla u(y,0)|\le C|y|^{(1-n)/(q-1)}$ for large $|y|$. Its $q$-power is integrable on the far portion of the plane, as the radial exponent equals $-1-(n-1)/(q-1)<-1$.
+
+\subsection{A variational thickening}
+For $0<\delta<1/2$ set $u_\delta=\min(1,u/(1-\delta))$ and take its trace $g_\delta(y)=u_\delta(y,0)$. The energy of $u_\delta$ is at most $(1-\delta)^{-q}\capq(D)$. By \eqref{eq:edge}, $g_\delta=1$ on $|y|\le1+c\delta^{1/\gamma}$ for small fixed $c>0$. It is thus locally $W^{1,q}$ in the plane. By \eqref{eq:grad}, bounded gradients on exterior compact annuli and the far-field bound,
+\[
+ \int_{\R^{n-1}}|\nabla_y g_\delta|^q\,dy
+ \le C\left(1+\int_{c\delta^{1/\gamma}}^{R/2}s^{q(\gamma-1)}\,ds\right)
+ \le C'\delta^{-b},\qquad
+ b=\frac{q-1-q\gamma}{\gamma}>0.
+\]
+Define
+\[
+ U_{t,\delta}(y,z)=
+ \begin{cases}
+ u_\delta(y,z-t),&z>t,\\
+ g_\delta(y),&|z|\le t,\\
+ u_\delta(y,z+t),&z<-t .
+ \end{cases}
+\]
+The traces match, hence gluing the weak gradients gives energy at most
+\[
+ (1-\delta)^{-q}\capq(D)+2tC'\delta^{-b}.
+\]
+The trial function lies in $\mathcal D^{1,q}$: the gradient has finite $q$-energy and the function belongs to $L^{nq/(n-q)}$ by translation outside the slab and the trace decay inside it.
+
+To justify admissibility on the cylinder boundary, perform the same construction for a plate of radius $r>1$ and slab half-width $t'>t$ by scaling the disk potential. It equals one almost everywhere on an open neighborhood of $C_t$, and its energy is at most
+\[
+ r^{n-q}(1-\delta)^{-q}\capq(D)+2t'r^{n-1-q} C'\delta^{-b}.
+\]
+Letting $r\downarrow1$, $t'\downarrow t$ proves the claimed upper bound for $\capq(C_t)$. Choose $\delta=t^{1/(1+b)}$ to obtain
+\[
+ \capq(C_t)-\capq(D)\le C t^{1/(1+b)},\qquad
+ \frac1{1+b}=\frac{\gamma}{(q-1)(1-\gamma)}\longrightarrow 1
+ \quad\text{as }\gamma\uparrow\beta_*.
+\]
+This completes the proof of Lemma~\ref{lem:screen}.
+
+\section{Counterexamples for every exponent below one}
+Fix $T>0$ and compare $C_s,C_T$ for $s>0$. Their support values in every horizontal unit direction are one, and in the two vertical directions they are $s,T$. Directly from the Wulff constraints,
+\[
+ W_p(C_s,C_T;\lambda)\subset C_c,\qquad
+ c=((1-\lambda)s^p+\lambda T^p)^{1/p}.
+\]
+Capacity is monotone. Its continuity on this family at zero follows from Lemma~\ref{lem:screen}, and at positive thickness by monotonicity and comparison with homothetic cylinders. For fixed $p\in(0,1)$, choose $p<\eta<1$. If \eqref{eq:bm} held for all $s>0$ and every $\lambda$, the inclusion and the limit $s\downarrow0$ would give
+\[
+ \capq(C_{\lambda^{1/p}T})^{p/(n-q)}-\capq(D)^{p/(n-q)}
+ \ge \lambda\left[\capq(C_T)^{p/(n-q)}-\capq(D)^{p/(n-q)}\right].
+\]
+The bracket is strictly positive; the left side is $O(\lambda^{\eta/p})=o(\lambda)$ by the screen estimate. Thus a sufficiently small $\lambda$ and then a sufficiently small positive $s$ give a strict counterexample. The same support constraints yield the known logarithmic counterexample when $p=0$, since then $c=s^{1-\lambda}T^\lambda\to0$ as $s\downarrow0$.
+
+To prescribe any weight $\lambda_0\in(0,1)$ for the positive-exponent counterexample, scale its first and second bodies by $((1-\lambda)/(1-\lambda_0))^{1/p}$ and $(\lambda/\lambda_0)^{1/p}$, respectively. Their new $L_p$ Wulff body and the right-hand side of \eqref{eq:bm} coincide exactly with the old ones, by homogeneity. Finally, take smooth origin-symmetric positively curved outer approximations $K\subset K_\varepsilon\subset(1+\varepsilon)K$, $L\subset L_\varepsilon\subset(1+\varepsilon)L$. Such approximations are obtained by smooth rotation averages of support functions and addition of a small ball, followed by scaling. Monotonicity and homogeneity of Wulff combinations and capacity show that the strict gap persists for sufficiently small $\varepsilon$. This proves Theorem~\ref{thm:main}.
+
+\section*{AI disclosure}
+OpenAI models assisted the mathematical research and preparation of the manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{CF} G. Crasta and I. Fragal\`{a}, Flows and fates of variational worn stones, arXiv:2612.31525v1 (2026).
+\bibitem{DB} E. DiBenedetto, $C^{1+\alpha}$ local regularity of weak solutions of degenerate elliptic equations, \emph{Nonlinear Anal.} 7 (1983), 827--850.
+\bibitem{HKM} J. Heinonen, T. Kilpel\"ainen and O. Martio, \emph{Nonlinear Potential Theory of Degenerate Elliptic Equations}, Oxford University Press, 1993.
+\bibitem{Hu} J. Hu, The $L_p$-Brunn--Minkowski inequalities for variational functionals with $0\le p<1$, \emph{Calc. Var. Partial Differential Equations} 64 (2025), 241. \href{https://doi.org/10.1007/s00526-025-03090-7}{doi:10.1007/s00526-025-03090-7}.
+\bibitem{PS} K. Patsalos and C. Saroglou, A note on the $L_p$-Brunn--Minkowski inequality for intrinsic volumes and the $L_p$-Christoffel--Minkowski problem, arXiv:2411.17896v4 (2026).
+\bibitem{T} P. Tolksdorf, Regularity for a more general class of quasilinear elliptic equations, \emph{J. Differential Equations} 51 (1984), 126--150.
+\end{thebibliography}
+\end{document}

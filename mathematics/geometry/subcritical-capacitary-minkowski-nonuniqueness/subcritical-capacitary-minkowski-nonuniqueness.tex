@@ -1,0 +1,318 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1.07in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\operatorname{Cap}_q}
+\newcommand{\muq}{\mu_q}
+\newcommand{\dd}{\,d}
+\title{Existence and nonuniqueness for subcritical capacitary Minkowski problems}
+\author{Felix Dongting Fei}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+The logarithmic $q$-capacitary Minkowski problem in dimension $n\ge3$ admits an origin-symmetric solution for every nonzero even bounded nonnegative density on the sphere and every $1<q<n$. For smooth positive data there can be at least three distinct origin-symmetric solutions, extending the nonuniqueness theorem of Crasta and Fragalà to the open range $2<q<n$. We also prove nonuniqueness for the normalized $L_p$ $q$-capacitary Minkowski problem for every $0<p<1$ and $1<q<n$, including dimension two; away from the scale-invariant case $n-q=p$ the solutions have exactly the same prescribed measure. The central estimate prevents a capacitary entropy minimizer from collapsing to a lower-dimensional set. It gives a power-law lower bound for the capacity gain on thickening a set of codimension at least two, and a logarithmically enhanced linear bound for flat hypersurfaces.
+\end{abstract}
+
+\section{Introduction}
+Let $B$ be the Euclidean unit ball in $\R^n$, and write $\sigma=\mathcal H^{n-1}|_{S^{n-1}}$. The variational $q$-capacity of a compact set $K$, for $1<q<n$, is
+\[
+ \C(K)=\inf\left\{\int_{\R^n}|\nabla v|^q\dd x:
+ v\in C_c^\infty(\R^n),\ v\ge1\text{ near }K\right\}.
+\]
+For a convex body $K$ with equilibrium potential $u_K$ and Gauss map $\nu_K$, its capacitary measure on the unit sphere is
+\[
+ \muq(K,\cdot)=(\nu_K)_\#\big(|\nabla u_K|^q\mathcal H^{n-1}|_{\partial K}\big),
+\]
+using the almost-everywhere boundary trace of the gradient. Let $h_K$ denote its support function. The $L_p$ capacitary Minkowski problem prescribes the measure
+\[
+ \mu_{p,q}(K,\cdot)=h_K^{1-p}\muq(K,\cdot).
+\]
+At $p=0$ this is the logarithmic capacitary Minkowski problem. The foundational Hadamard formula and capacitary Minkowski theory are due to Colesanti, Nystr\"om, Salani, Xiao, Yang and Zhang~\cite{CNSXYZ}. For positive $p<1$, existence for general measures was established by Feng, Zhou and He~\cite{FZH}; for the logarithmic case, discrete data were treated by Wang and He~\cite{WH} and related work. 
+
+Crasta and Fragalà~\cite[Theorem~4 and Remark~41]{CF} established nonuniqueness of the logarithmic problem for $1<q\le2$ in dimensions $n\ge3$, by a discrete flow with a symmetry-breaking argument. The case $2<q<n$ remains open in their work: the capacity constraint no longer excludes collapse into codimension two or higher. They also identify potential collapse as the obstruction to the direct entropy-minimization approach~\cite[Remark~40]{CF}. We prove that the actual entropy minimizers cannot collapse, even when lower-dimensional sets have positive capacity. This gives the following results.
+
+\begin{theorem}\label{thm:log}
+Let $n\ge3$ and $1<q<n$. For every even $f\in L^\infty(S^{n-1})$ with $f\ge0$ and $\int f\dd\sigma>0$, there exists an origin-symmetric convex body with
+\[
+ h_K\muq(K,\cdot)=f\sigma.
+\]
+For some smooth strictly positive even $f$, there are at least three distinct such bodies. They have the same capacity and are not homothetic.
+\end{theorem}
+
+\begin{theorem}\label{thm:positive}
+Let $n\ge2$, $1<q<n$ and $0<p<1$. There exists a smooth strictly positive even density $f$ and two nonhomothetic origin-symmetric convex bodies $K,M$ for which
+\[
+ \mu_{p,q}(M,\cdot)=f\sigma,\qquad
+ \mu_{p,q}(K,\cdot)=c f\sigma
+\]
+with $c>0$. If $n-q-p\ne0$, the bodies can be chosen so that $c=1$. In the scale-invariant case $n-q=p$, the assertion concerns the normalized problem, in which proportional data are identified.
+\end{theorem}
+
+Theorem~\ref{thm:positive} uses the sharp subcritical failure of the capacitary Brunn--Minkowski inequality established in the companion work~\cite{Fei}. We give the screen estimate and the relevant counterexamples below as part of a self-contained argument. Both nonuniqueness examples have smooth prescribed data; the existence assertion allows bounded nonnegative densities. No boundary regularity of the unknown bodies is claimed.
+
+\section{Capacity gained by thickening a flat set}
+We use the homogeneous Sobolev formulation of capacity, in which admissibility is $v\ge1$ quasi-everywhere on $K$. For a compact set of positive capacity the equilibrium potential is the unique minimizer; it takes values in $[0,1]$, is one quasi-everywhere on $K$, is $q$-harmonic off $K$ and tends to zero at infinity. We use standard weak comparison and interior regularity for the $q$-Laplacian~\cite{HKM,DB,T}. In particular $u_K<1$ outside $K$.
+
+Write $K_t=K+tB$, $u=u_K$ and $u_t=u_{K_t}$. Convexity of $v\mapsto\int|\nabla v|^q$ and admissibility of $u_t$ for $K$ give
+\[
+ q\int |\nabla u|^{q-2}\nabla u\cdot(\nabla u_t-\nabla u)\dd x\ge0.
+\]
+The pointwise convexity remainder is nonnegative and equals $(q-1)|\nabla u|^q$ where $\nabla u_t=0$, in particular almost everywhere in $\operatorname{int}K_t$. Hence
+\begin{equation}\label{eq:gain}
+ \C(K_t)-\C(K)\ge(q-1)\int_{\operatorname{int}K_t}|\nabla u|^q\dd x.
+\end{equation}
+
+\begin{lemma}\label{lem:flat}
+Let $K=-K$ be a compact convex set of positive $q$-capacity, of dimension $m<n$ and codimension $k=n-m$. If $k\ge2$, there exist $c>0$ and $0<\zeta<1$ such that
+\[
+ \C(K_t)-\C(K)\ge c t^\zeta
+\]
+for all sufficiently small $t>0$. If $k=1$, there exist $c,r>0$ such that
+\[
+ \C(K_t)-\C(K)\ge c t\log(r/t)
+\]
+for $0<t<r$ sufficiently small.
+\end{lemma}
+
+\subsection{Codimension at least two}
+In coordinates $(y,z)\in E\oplus E^\perp$ for the relative span $E$ of $K$, positive capacity implies $q>k$. Indeed, take a fixed tangential cutoff equal to one near $K$ multiplied by a normal cutoff. If $q<k$, normal cutoffs supported on balls of radius $O(\varepsilon)$ have energy $O(\varepsilon^{k-q})$. If $q=k>1$, use a normal radial cutoff equal to one for $|z|\le\varepsilon$, equal to $\log(1/|z|)/\log(1/\varepsilon)$ for $\varepsilon<|z|<1$, and zero otherwise. Its $q$-energy is $O(\log(1/\varepsilon)^{1-q})$ and its $L^q$ norm tends to zero. In both cases the product cutoffs have energy tending to zero. They may be smoothed while retaining a plateau. In particular $m\ge1$.
+
+We will use normal slices whose trace at $z=0$ is one for almost every $y$ in the relative interior of $K$. To see this directly when $q>k$, approximate $u$ by a minimizing sequence of admissible smooth functions. The gradients converge strongly to $\nabla u$ by uniform convexity; the functions converge in $L^{nq/(n-q)}$ by the Sobolev inequality. On bounded product neighborhoods this gives local $W^{1,q}$ convergence. Fubini and a subsequence yield $W^{1,q}$ convergence on almost all normal $k$-dimensional slices. Since $q>k$, Morrey's embedding gives convergence at zero. The approximants equal or exceed one there for $y\in K$, whereas the equilibrium potential is at most one, so the normal slice has value one at zero. This argument also applies for $k=1$.
+
+Let $k\ge2$, hence $q>2$. Put $\beta=(q-k)/(q-1)\in(0,1)$. Choose $\beta<b<1$ close enough that
+\[
+ 0<\zeta=qb-q+k<1 .
+\]
+Fix a relative disk $B_E(y_*,3L)\subset \operatorname{relint}K$, and let $y_0\in B_E(y_*,L)$. For $R>0$ sufficiently small relative to $L$, put $a=R^b/L^2$, $s=|z|$, and define
+\[
+ V_0(y,z)=s^b-a|y-y_0|^2\qquad
+ (|y-y_0|<L,\ 0<s<R).
+\]
+The eigenvalues of the Hessian of $V_0$ are $b(b-1)s^{b-2}$ in the normal radial direction, $bs^{b-2}$ in the other normal directions, and $-2a$ in the tangential directions. Choosing $R/L$ small makes the radial value the smallest on the tube. Since $q>2$ and $\nabla V_0\ne0$ there, the normalized $q$-Laplacian is bounded below by
+\[
+ \Delta V_0+(q-2)D^2 V_0
+ \left[\frac{\nabla V_0}{|\nabla V_0|},\frac{\nabla V_0}{|\nabla V_0|}\right]
+ \ge b((q-1)b+k-q)s^{b-2}-2am>0 .
+\]
+Thus $V=(V_0)_+$ is a weak subsolution. It vanishes on the tangential side and on the base $s=0$, belongs to $W^{1,q}$ there because $qb-q+k>0$, and is at most $R^b$ on $s=R$.
+
+The function $1-u$ is $q$-harmonic in the punctured tube and zero quasi-everywhere on the base, which lies in $K$. On the normal outer boundary it has a positive minimum uniform over $y_0\in B_E(y_*,L)$. Weak comparison (the positive part of the difference has zero boundary trace and vanishes quasi-everywhere on the base) gives $1-u\ge cV$ with $c>0$ independent of $y_0$. In particular
+\[
+ 1-u(y_0,z)\ge c|z|^b\qquad(0<|z|<R).
+\]
+For almost all $y_0$ and almost every normal direction $\theta\in S^{k-1}$, the slice trace and radial H\"older inequality imply
+\[
+ ct^b\le
+ \left(\int_0^t |\partial_s u(y_0,s\theta)|^q s^{k-1}\dd s\right)^{1/q}
+ \left(\int_0^t s^{-(k-1)/(q-1)}\dd s\right)^{(q-1)/q}.
+\]
+The second factor is a constant times $t^{(q-k)/q}$. Integrating the resulting lower bound on the radial energy over $\theta,y_0$ and using \eqref{eq:gain} proves the first assertion of Lemma~\ref{lem:flat}.
+
+\subsection{The critical planar slit profile}
+For later use define a planar $q$-harmonic function of degree $\beta_*=(q-1)/q$ on a slit plane. Put $A=(q-1)\beta_*$ and $B=1/q$ and define
+\[
+ \theta=\int_0^{\tau(\theta)}
+ \frac{1+(q-1)s^2}{(1+s^2)(As^2+B)}\dd s,
+ \qquad
+ f(\theta)=\exp\left(-\beta_*\int_0^{|\theta|}\tau(s)\dd s\right).
+\]
+The limiting angle of the integral is $\pi$: the integrand is
+$1/(1+s^2)+(1-B)/(As^2+B)$, and the integrals of these two terms are both $\pi/2$.
+For $v(\rho,\theta)=\rho^{\beta_*} f(\theta)$, write $Q=\beta_*^2 f^2+(f')^2$. Direct polar differentiation gives
+\[
+ \Delta_q v=\rho^{(\beta_*-1)(q-1)-1}
+ \big[(Q^{(q-2)/2} f')'+\beta_*B Q^{(q-2)/2}f\big]=0.
+\]
+For the last equality substitute $f'/f=-\beta_*\tau$ on the upper angular half; the bracket vanishes precisely when
+\[
+ \tau'=\frac{(1+\tau^2)(A\tau^2+B)}{1+(q-1)\tau^2},
+\]
+and the other half follows by evenness. Finally, as $\tau\to\infty$,
+\[
+ \frac{d\theta}{d\tau}=\frac1{\beta_*\tau^2}+O(\tau^{-4}),
+ \qquad
+ \tau=\frac1{\beta_*(\pi-\theta)}+O(\pi-\theta).
+\]
+Integrating the logarithmic derivative shows that $f$ vanishes linearly at $\theta=\pm\pi$, with nonzero one-sided derivatives. In particular
+\begin{equation}\label{eq:profile}
+ v\asymp\rho^{\beta_*} (\pi-|\theta|),\qquad
+ |\nabla v|\asymp\rho^{\beta_*-1}.
+\end{equation}
+Here the first equivalence is uniform on $[-\pi,\pi]$, and the second follows from positivity of $f$ away from the slit and the nonzero endpoint derivatives. The function extends by zero on the removed half-line, and belongs to $W^{1,q}$ on bounded disks since $q(\beta_*-1)+1=0$.
+
+\subsection{Codimension one}
+Now $E=\R^{n-1}$ and $K\subset\{z=0\}$. Write $w=1-u$. Fix $R>0$. For $|z|=R$ the function $w$ is uniformly positive for all $y$, by positivity off $K$ and its limit at infinity. Comparing in the slabs $0<\pm z<R$ with a sufficiently small positive multiple of $\pm z$ gives
+\begin{equation}\label{eq:slab}
+ w(y,z)\ge c|z|\quad (|z|\le R).
+\end{equation}
+For this comparison one may first work in large tangential boxes, where the side boundary has $w\ge1/2$, and let their size tend to infinity. On the plane the trace is nonnegative.
+
+Let $e$ be a unit supporting direction in $E$ and $y_0\in K$ a point on its supporting plane. Set $s=(y-y_0)\cdot e$, so $K$ is contained in the half-plane $s\le0,z=0$. Lift the slit profile $v(s,z)$ from \eqref{eq:profile}, independently of the other $n-2$ tangential coordinates. It is $q$-harmonic on the cut tube $s^2+z^2<R^2$ with that half-plane removed. Truncate the tube at a large radius in the independent tangential coordinates, chosen uniformly over all support pairs. On the tangential boundary $w\ge1/2$. On the outer circle with $s\ge R/2$, $w$ is uniformly bounded below since the distance to $K$ is at least $R/2$. On the remainder of the outer circle, $v\le C|z|$ by its linear vanishing at the slit and the fixed radius, and \eqref{eq:slab} applies. On the slit $v=0$. Weak comparison therefore gives
+\begin{equation}\label{eq:cracklower}
+ w(y,z)\ge c v(s,z)
+\end{equation}
+in the cut tube, with $c>0$ independent of the support pair. The weak comparison is legitimate because the profile has finite $q$-energy locally and the positive part of the difference vanishes quasi-everywhere on the slit and has zero trace on the other boundary surfaces. The case $n=2$ needs no tangential truncation.
+
+For $y\in\operatorname{relint}K$ let $s_0$ be its distance in $E$ to the relative boundary. The minimum support gap $h_K(e)-y\cdot e$ equals $s_0$; at a minimizing direction the ball $B_E(y,s_0)$ touches the supporting plane at $y_0=y+s_0 e$. For $t\le s_0\le R/2$, use \eqref{eq:cracklower} at $(y,t)$, where $s=-s_0$. The angle to the slit is comparable to $t/s_0$, so
+\[
+ 1-u(y,t)\ge c t s_0^{\beta_*-1}=c t s_0^{-1/q}.
+\]
+By the slice trace at zero and one-dimensional H\"older inequality,
+\[
+ \int_0^t |\partial_z u(y,z)|^q\dd z\ge c t/s_0
+\]
+for almost all such $y$. Fix $r>0$ less than $R/2$ and half the relative inradius. The coarea formula for the relative distance function, whose gradient has norm one almost everywhere, gives
+\[
+ \int_{\{t\le s_0\le r\}}\frac{\dd y}{s_0}
+ =\int_t^r \frac{\mathcal H^{m-1}(\partial_E K_{-s})}{s}\dd s
+ \ge c\log(r/t).
+\]
+Here $K_{-s}$ is the relative inner parallel body. Each contains a fixed relative ball, and the boundary surface measure is bounded below by the relative isoperimetric inequality (for $m=1$ there are two endpoints). The vertical strip lies within $\operatorname{int}K_t$. Equation~\eqref{eq:gain} proves the second assertion of Lemma~\ref{lem:flat}.
+
+\subsection{The sharp estimate for a disk}
+For the unit flat disk $D=\{(y,0):|y|\le1\}$ and cylinder $C_t=D+[-te_n,te_n]$, one also has the upper bound
+\begin{equation}\label{eq:upper}
+ \C(C_t)-\C(D)\le C t\log(1/t)
+ \qquad(0<t<t_0).
+\end{equation}
+We supply a critical-profile argument, refining the subpower estimate in~\cite{Fei}. In the slit plane above, compose $v$ with $F(v)=v-v^{1+\varepsilon}$, where $0<\varepsilon<1$. At small $\rho$, $F'>1/2$ and $F\ge v/2$. Since $F''<0$ and $\varepsilon-1<0$, the composition formula and \eqref{eq:profile} give
+\[
+ \Delta_q F(v)\le -c \rho^{(\beta_*-1)(q-1)-1+\beta_*\varepsilon}.
+\]
+Lift this profile with $s=|y|-1$ and $z$ normal to the disk. The radial lift adds the term
+$(n-2)|y|^{-1}|\nabla F(v)|^{q-2}\partial_s F(v)$,
+of order $O(\rho^{(\beta_*-1)(q-1)})$. Since $\beta_*\varepsilon<1$, the lift is a supersolution in a sufficiently small slit tube. It vanishes on the slit. On the outer tube near the slit face the actual deficit $w=1-u_D$ is $O(|z|)$: the point lies over the interior of the disk away from its edge. Odd reflection of $w$ across the plane is weakly $q$-harmonic in local balls there, because the reflected weak formulation reduces to the difference of reflected tests on the upper half-ball, of zero trace on the plane. Interior gradient bounds for the reflection give the estimate uniformly in the compact face region. Thus $w$ is bounded above on the outer circle by a multiple of $F(v)$, using its linear vanishing there near the slit and strict positivity elsewhere. Comparison yields $w\le C\rho^{\beta_*}$ in the slit tube. Interior gradient estimates on the exterior planar side imply
+\[
+ |\nabla u_D(y,0)|\le C(|y|-1)^{-1/q}\quad (|y|>1\text{ near }1).
+\]
+Let $u_\delta=\min(1,u_D/(1-\delta))$. Its energy is at most $(1-\delta)^{-q}\C(D)$, and its trace $g_\delta$ equals one until $|y|-1\le c\delta^{1/\beta_*}$. Integrating the gradient bound yields $\int|\nabla_y g_\delta|^q\le C(1+\log(1/\delta))$; compact exterior annuli have bounded contributions. At infinity comparison with a ball gives $u_D(x)\le C|x|^{(q-n)/(q-1)}$ and the interior gradient estimate gives $|\nabla u_D(y,0)|\le C|y|^{(1-n)/(q-1)}$, whose $q$-power is integrable on the plane. Extend this potential by using $u_\delta(y,z-t)$ for $z>t$, $u_\delta(y,z+t)$ for $z<-t$, and $g_\delta(y)$ in the slab. The matching traces give a weak gradient by gluing. The extended potential lies in $\mathcal D^{1,q}$ by the same far decay in the slab, Sobolev integrability of the translated potential elsewhere and the energy bound
+\[
+ (1-\delta)^{-q}\C(D)+2tC(1+\log(1/\delta)).
+\]
+Admissibility on the cylinder can be justified by first taking disk radius $r>1$ and slab half-width $t'>t$. The rescaled potential equals one on an open neighborhood of $C_t$, and the energy is bounded by $r^{n-q}(1-\delta)^{-q}\C(D)+2t'r^{n-1-q}C(1+\log(1/\delta))$. Let $r\downarrow1$, $t'\downarrow t$, and take $\delta=t$ to obtain \eqref{eq:upper}.
+
+The corresponding lower bound of order $t\log(1/t)$ holds for $C_t$ as well: the proof of \eqref{eq:gain} and the vertical-strip energy estimate use only the slab over the disk, which is contained in $C_t$. Thus the disk thickening has precisely this order.
+
+\section{Direct entropy minimization}
+For an even nonnegative $f\in L^\infty(S^{n-1})$ not identically zero and $\gamma>0$, write $F=\int f\dd\sigma$ and
+\[
+ E_0(K)=\int f\log h_K\dd\sigma,\qquad
+ E_p(K)=\int f h_K^p\dd\sigma\quad (0<p<1).
+\]
+Minimize each over symmetric compact convex sets satisfying $\C(K)\ge\gamma$. We may optionally restrict to sets invariant under a finite group $G$ of orthogonal transformations preserving $f$.
+
+\begin{lemma}\label{lem:min}
+Every such minimization has a minimizer, with $\C(K)=\gamma$. Every minimizer is full-dimensional for $p=0$ when $n\ge3$, and for $0<p<1$ when $n\ge2$.
+\end{lemma}
+\begin{proof}
+The circumradius $R_K$ is bounded below away from zero by the capacity constraint. Symmetry gives $h_K(u)\ge R_K|u\cdot e|$ for some unit $e$. Hence
+\[
+ E_0(K)\ge F\log R_K-\|f\|_\infty\int_{S^{n-1}}|\log|u\cdot e||\dd\sigma(u),
+\]
+where the last integral is finite and independent of $e$. For $p>0$, $E_p(K)\ge R_K^p \min_e\int f|u\cdot e|^p\dd\sigma$, a positive multiple of $R_K^p$ by compactness of the sphere and the positive-measure support of $f$. Consequently all minimizing sequences are bounded in radius.
+
+Blaschke selection gives a Hausdorff limit $K$ along a subsequence. The constraint is closed: $K_j\subset K+\epsilon B$ eventually and capacity is continuous along decreasing compact sets. Thus $\C(K)\ge\gamma>0$. Support functions converge uniformly. The limit support is strictly positive almost everywhere, since $K$ has positive dimension. The logarithmic integrals converge by uniform integrability, using the lower bounds $\log R_{K_j}+\log|u\cdot e_j|$ and a uniform upper bound; all the rotated logarithmic terms have the same integrable distribution and $f$ is bounded. Positive-power integrals converge directly. Group invariance is preserved. Scaling down if necessary shows that at the minimum $\C(K)=\gamma$.
+
+Suppose the minimizer is flat with relative span $E$ of dimension $m\ge1$. It contains a relative ball and hence $h_K(u)\ge r|P_Eu|$ for some $r>0$. For the log objective,
+\[
+ E_0(K+tB)-E_0(K)\le \|f\|_\infty\int_{S^{n-1}}
+ \log\left(1+\frac{t}{r|P_Eu|}\right)\dd\sigma(u)
+ =\begin{cases}O(t),&m\ge2,\\O(t\log(1/t)),&m=1.\end{cases}
+\]
+Indeed the distribution of $s=|P_Eu|$ has density bounded by a constant times $s^{m-1}$ near zero, and splitting the integral at $s=t$ gives the estimate. For $p>0$, concavity gives $(h+t)^p-h^p\le pt h^{p-1}$ and the integral is finite since $m+p-1>0$. Thus $E_p(K+tB)-E_p(K)=O(t)$.
+
+Normalize the thickened body by $a_t=(\gamma/\C(K+tB))^{1/(n-q)}<1$. Capacity continuity implies $\log a_t\le-c(\C(K+tB)-\gamma)$ and, for $p>0$, $1-a_t^p\ge c_p(\C(K+tB)-\gamma)$ for small $t$. By Lemma~\ref{lem:flat}, this gain dominates the increase of either objective under thickening: in codimension at least two it is bounded below by a power with exponent strictly less than one; in codimension one it grows as $t\log(1/t)$, while the logarithmic objective has $O(t)$ growth there when $n\ge3$. Since $E_0(a_t(K+tB))=E_0(K+tB)+F\log a_t$ and $E_p(a_t(K+tB))=a_t^p E_p(K+tB)$, the normalized body has strictly smaller objective. It retains all required symmetries. This contradicts minimality and proves the lemma.
+\end{proof}
+
+\subsection{The Euler equations}
+For a full-dimensional minimizer $K$, put $h=h_K$. For any continuous even function $\psi$ (group invariant in the restricted minimization), let $M_t$ be the Wulff body with support bound $h+t\psi$ for both signs of sufficiently small $t$. Its actual support is at most $h+t\psi$. Set $a(t)=(\gamma/\C(M_t))^{1/(n-q)}$. The two-sided Hadamard variation~\cite[Theorem~1.1]{CNSXYZ} gives
+\begin{equation}\label{eq:had}
+ \left.\frac{d}{dt}\C(M_t)\right|_{t=0}=(q-1)\int\psi\dd\muq(K).
+\end{equation}
+For $p=0$, minimality implies $E_0(K)\le E_0(a(t)M_t)\le\int f\log(h+t\psi)\dd\sigma+F\log a(t)$, with equality at zero. Differentiating the upper expression at zero by \eqref{eq:had} gives
+\[
+ \int\frac{f\psi}{h}\dd\sigma
+ =\frac{(q-1)F}{(n-q)\gamma}\int\psi\dd\muq(K).
+\]
+For $p>0$, use instead $E_p(K)\le E_p(a(t)M_t)\le a(t)^p\int f(h+t\psi)^p\dd\sigma$. The same differentiation gives
+\[
+ \int f h^{p-1}\psi\dd\sigma
+ =\frac{(q-1)E_p(K)}{(n-q)\gamma}\int\psi\dd\muq(K).
+\]
+Since the measures are even and group invariant in the restricted case, averaging tests over the symmetries gives these identities for every continuous test. Thus
+\begin{align}
+ h\muq(K)&=\frac{(n-q)\gamma}{(q-1)F}f\sigma,\label{eq:logEL}\\
+ h^{1-p}\muq(K)&=\frac{(n-q)\gamma}{(q-1)E_p(K)}f\sigma\quad(0<p<1).\label{eq:pEL}
+\end{align}
+Choosing $\gamma=(q-1)F/(n-q)$ in the first equation proves the existence assertion of Theorem~\ref{thm:log}.
+
+\section{Logarithmic nonuniqueness}
+Let $G$ be the signed permutation group in $\R^n$. For a $G$-invariant body of capacity $\gamma$, the support values $h_K(e_i)=a$ coincide, and $K\subset[-a,a]^n$. Thus $a\ge a_0=(\gamma/\C([-1,1]^n))^{1/(n-q)}>0$. Averaging a support point by reflections of the other coordinates shows that $\pm a e_i\in K$. It follows that $h_K\ge a_0/\sqrt n$ throughout the sphere, and for a probability density $f$,
+\[
+ E_0(K)\ge \log(a_0/\sqrt n).
+\]
+On the other hand, rescale the thin boxes $[-1,1]^{n-1}\times[-s,s]$ to capacity $\gamma$, obtaining $L_s$. Their scaling factors stay bounded above and below as $s\downarrow0$ because the limiting flat plate has positive capacity (the Sobolev trace inequality applies as $q>1$). Their supports at $\pm e_n$ tend to zero and the remaining coordinate supports are bounded. Fix $s>0$ so small that the mean of $\log h_{L_s}$ over the $2n$ signed coordinate poles lies strictly below $\log(a_0/\sqrt n)$.
+
+Choose $f$ to be a smooth positive $G$-invariant probability density concentrated sufficiently near those poles, for instance a sum of equal smooth rotationally symmetric bumps at the poles plus a small positive constant. Since $h_{L_s}$ is strictly positive, continuity gives $E_0(L_s)<\log(a_0/\sqrt n)$. Thus an unrestricted symmetric minimizer $K$ has lower energy than every $G$-invariant set of capacity $\gamma$ and cannot be $G$-invariant. For some $g\in G$, $gK\ne K$, both are minimizers, and both solve \eqref{eq:logEL}. A minimizer of the problem restricted to $G$-invariant sets also exists and solves the same equation by the group-averaged variation. This gives a third distinct body. The three all have identical capacity and cannot be homothetic. With $\gamma=(q-1)/(n-q)$ they have the same exact measure $f\sigma$. Theorem~\ref{thm:log} is proved.
+
+\section{Nonuniqueness for positive subcritical exponents}
+For convex bodies $A,B'$ and $\lambda\in(0,1)$ let $W_p(A,B';\lambda)$ be the Wulff body with bound $[(1-\lambda)h_A^p+\lambda h_{B'}^p]^{1/p}$. Take the cylinders $C_s,C_T$ of Section~2 with $s,T>0$ and $T$ fixed, and put
+\[
+ A=C_s,\quad B'=C_T,\quad W=W_p(A,B';\lambda).
+\]
+The horizontal and vertical support constraints give $W\subset C_c$, where
+$c=((1-\lambda)s^p+\lambda T^p)^{1/p}$. In fact equality holds: the quasi-mean
+$((1-\lambda)a^p+\lambda b^p)^{1/p}$ is superadditive on the nonnegative quadrant for $0<p<1$. Applying this to the horizontal and vertical summands of the cylinder support yields the reverse inclusion (cf.~\cite[Lemma~3.1]{PS}). Therefore we can use $W=C_c$.
+
+As $s\downarrow0$, $c\to\lambda^{1/p}T$. By \eqref{eq:upper}, for $\lambda\downarrow0$ the difference
+\[
+ \C(C_{\lambda^{1/p}T})^{p/(n-q)}-\C(D)^{p/(n-q)}
+ =O(\lambda^{1/p}\log(1/\lambda))=o(\lambda).
+\]
+Strict capacity monotonicity $\C(C_T)>\C(D)$ follows from uniqueness of the equilibrium potential and the strong maximum principle. Thus for small $\lambda$ and then small positive $s$,
+\begin{equation}\label{eq:fail}
+ \C(W)^{p/(n-q)}<(1-\lambda)\C(A)^{p/(n-q)}+
+ \lambda\C(B')^{p/(n-q)} .
+\end{equation}
+
+Put $\gamma=\C(W)$ and $\omega=h_W^{1-p}\muq(W)$. The capacitary measure is the Gauss pushforward of a boundary density with respect to surface measure, so for the cylinder the rim carries no mass and the normal directions are horizontal or vertical $\omega$-almost everywhere. In these directions $h_W^p=(1-\lambda)h_A^p+\lambda h_{B'}^p$ exactly. Writing $E_p^\omega(H)=\int h_H^p\dd\omega$ therefore gives
+\[
+ E_p^\omega(W)=(1-\lambda)E_p^\omega(A)+\lambda E_p^\omega(B').
+\]
+Let $A',B''$ be the two input bodies rescaled to capacity $\gamma$. If both $E_p^\omega(A')$ and $E_p^\omega(B'')$ were at least $E_p^\omega(W)>0$, then homogeneity would give
+\[
+ 1\ge (1-\lambda)\left(\frac{\C(A)}{\gamma}\right)^{p/(n-q)}
+ +\lambda\left(\frac{\C(B')}{\gamma}\right)^{p/(n-q)}>1
+\]
+by \eqref{eq:fail}. Hence some body $H$ of capacity $\gamma$ has strictly smaller $E_p^\omega$ than $W$.
+
+Approximate $W$ by smooth origin-symmetric bodies $M_j$ of everywhere positive Gauss curvature. By weak continuity of the capacitary measure on nondegenerate Hausdorff limits~\cite[Lemma~4.1]{CNSXYZ}, their measures $h_{M_j}^{1-p}\muq(M_j)$ converge to $\omega$. Rescale $H$ to $H_j$ of capacity $\C(M_j)$. Continuity and uniform convergence of support functions preserve the strict gap for large $j$. Fix one such $M=M_j$ and its competitor $H_j$. Its measure $h_M^{1-p}\muq(M)=f\sigma$ has a smooth strictly positive even density: the smooth boundary and the Hopf lemma give a nonvanishing equilibrium gradient there, so the $q$-harmonic equation is uniformly elliptic locally and boundary regularity gives smoothness; the Gauss map is a smooth diffeomorphism.
+
+Minimize $E_p$ with this density at capacity $\gamma_M=\C(M)$. Lemma~\ref{lem:min} gives a full-dimensional minimizer $K$ and
+\[
+ E_p(K)\le E_p(H_j)<E_p(M).
+\]
+The two bodies have the same capacity and are not homothetic. By the Poincar\'e capacity formula
+$E_p(M)=\int h_M\dd\muq(M)=(n-q)\gamma_M/(q-1)$.
+Equation~\eqref{eq:pEL} gives $h_K^{1-p}\muq(K)=c f\sigma$ with $c>1$. Finally, the measure $h_K^{1-p}\muq(K)$ is homogeneous of degree $n-q-p$. If this degree is nonzero, scaling $K$ by $c^{-1/(n-q-p)}$ gives exactly the measure of $M$, retaining nonhomothety. In the degree-zero case the normalized, proportional-data conclusion holds as stated. This completes the proof of Theorem~\ref{thm:positive}.
+
+\section*{AI disclosure}
+OpenAI models assisted the mathematical research and preparation of the manuscript.
+
+\begin{thebibliography}{99}
+\bibitem{CF} G. Crasta and I. Fragalà, Flows and fates of variational worn stones, arXiv:2612.31525v1 (2026).
+\bibitem{CNSXYZ} A. Colesanti, K. Nystr\"om, P. Salani, J. Xiao, D. Yang and G. Zhang, The Hadamard variational formula and the Minkowski problem for $p$-capacity, \emph{Adv. Math.} 285 (2015), 1511--1588. \href{https://doi.org/10.1016/j.aim.2015.06.022}{doi:10.1016/j.aim.2015.06.022}.
+\bibitem{DB} E. DiBenedetto, $C^{1+\alpha}$ local regularity of weak solutions of degenerate elliptic equations, \emph{Nonlinear Anal.} 7 (1983), 827--850.
+\bibitem{Fei} F. D. Fei, The sharp Firey exponent for capacitary Brunn--Minkowski inequalities, companion preprint (2027).
+\bibitem{FZH} Y. Feng, Y. Zhou and B. He, The $L_p$ electrostatic $q$-capacitary Minkowski problem for general measures, \emph{J. Math. Anal. Appl.} 487 (2020), 123959. \href{https://doi.org/10.1016/j.jmaa.2020.123959}{doi:10.1016/j.jmaa.2020.123959}.
+\bibitem{HKM} J. Heinonen, T. Kilpel\"ainen and O. Martio, \emph{Nonlinear Potential Theory of Degenerate Elliptic Equations}, Oxford University Press, 1993.
+\bibitem{PS} K. Patsalos and C. Saroglou, A note on the $L_p$-Brunn--Minkowski inequality for intrinsic volumes and the $L_p$-Christoffel--Minkowski problem, arXiv:2411.17896v4 (2026).
+\bibitem{T} P. Tolksdorf, Regularity for a more general class of quasilinear elliptic equations, \emph{J. Differential Equations} 51 (1984), 126--150.
+\bibitem{WH} W. Wang and R. He, The discrete logarithmic Minkowski problem for $q$-capacity, \emph{J. Math. Anal. Appl.} 511 (2022), 126101. \href{https://doi.org/10.1016/j.jmaa.2022.126101}{doi:10.1016/j.jmaa.2022.126101}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,177 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Par}{\operatorname{Par}}
+\newcommand{\occ}{\operatorname{occ}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\title{Uniform Factor-Two Approximation for Shortest Superstrings with Binary Multiplicities}
+\author{Dongting Fei}
+\date{January 2, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a deterministic polynomial-bit-time algorithm for the shortest linear superstring problem with binary-encoded occurrence multiplicities. Its output is a straight-line program for a feasible superstring containing, simultaneously for every alphabet symbol, at most twice as many copies as in any feasible superstring. This yields a factor-two approximation for every nonnegative letter-weighted length, including ordinary length, using the same output. The proof extends the hierarchical-graph construction of OpenAI to multiplicities, implements the layered circulation in compressed form, and replaces one cycle-opening step by a construction that preserves symbol-by-symbol budgets.
+\end{abstract}
+
+\section{Introduction}
+Given nonempty strings \(s_1,\dots,s_m\) over a finite alphabet and integers \(d_i\ge1\), the shortest linear superstring with multiplicities (Multi-SLS) asks for a shortest word having at least \(d_i\) occurrences of each \(s_i\), with overlapping occurrences counted separately. Crochemore et al.~\cite{crochemore} introduced multiple-occurrence variants with multiplicities given in binary and compressed output, solving factor-free instances exactly when all words have length two or their number is fixed. Cazaux and Rivals~\cite{cazaux} proved a factor-four approximation in general (Theorem 15), using their shortest cyclic cover algorithm. The ordinary problem has all demands equal to one. For this case OpenAI~\cite{openai} obtained a factor-two approximation via a hierarchical graph, and Yamano and Shibuya~\cite{yamano} subsequently gave a linear-time factor-two algorithm. A different strengthening, studied for greedy superstring algorithms by Nikolaev~\cite{nikolaev}, compares the number of copies of every letter rather than total length. Nikolaev subsequently proved a uniform factor-three bound for the locally greedy algorithm~\cite{nikolaev3}.
+
+We combine these directions. Let \(\Par(T)=(\occ_c(T))_{c\in\Sigma}\), where \(\occ_s(T)\) is the number of starting positions for occurrences of \(s\) in \(T\). An SLP (straight-line program) is an acyclic list of rules whose outputs are letters, the empty word or concatenations of earlier outputs, with a specified final output.
+\begin{theorem}\label{main}
+There is a deterministic algorithm, polynomial in the total bit length of the explicit input strings and binary demands, producing an SLP for a feasible word \(T_*\) such that
+\[
+                 \Par(T_*)\le 2\Par(T)
+                 \qquad\text{for every feasible word }T
+\]
+coordinatewise. In particular the same output is a factor-two approximation for every nonnegative letter-weighted length. If the explicit output is required, it can be expanded in time polynomial in the input and output lengths. No substring-free assumption on the inputs is needed.
+\end{theorem}
+
+Our starting point is the occurrence lower bounds and periodic layer connection scheme of~\cite{openai}. We extend them to arbitrary demands, implement the layers independently of the numerical magnitude of the demands, and construct a modified collective cycle opening that permits the simultaneous comparisons in Theorem~\ref{main}. Compressed circulation traversal in the final step is in the tradition of~\cite{crochemore}.
+
+\section{Occurrence counts and compressed circulations}
+Delete zero demands, if any, and combine duplicate demands by a maximum. The empty instance has empty output. Put \(V\) equal to the set of distinct substrings of the remaining inputs, including \(\eps\), and \(L=\max_i |s_i|\). All words in \(V\) are explicit; \(|V|\) is quadratic in the total input length. Set \(d(s)=0\) for the words with no demand.
+
+We recall the occurrence recurrence from~\cite[Sec.~2]{openai} and modify its initial conditions. A periodic text \(A:\Z\to\Sigma\) is aligned with a nonempty \(s\) by \(A[0:|s|)=s\). For each \(r\in V\), let \(b_{A,s}(r)\) count internal placements \([j,j+|s|)\) of \(s\) in \(r\) for which every other interior letter of \(r\) agrees with the aligned text, but both endpoint letters disagree. Here \(1\le j\), \(j+|s|\le |r|-1\); the alignment sends position \(j\) to zero. Define
+\[
+ B_A(s;m)=\sum_{r\in V}b_{A,s}(r)m(r),
+\]
+where only strictly longer words contribute. In decreasing order of length, choose each \(m(s)\) to be the least nonnegative integer satisfying
+\begin{align}
+ m(s)&\ge d(s),\quad m(s)\ge\sum_c m(cs),\quad m(s)\ge\sum_c m(sc),\label{extension}\\
+ m(v)>B_A(v;m)&\;\Longrightarrow\;m(s)\ge B_A(s;m)+k+1.\label{periodrule}
+\end{align}
+In \eqref{periodrule}, \(A\) has period \(p\), not necessarily least, \(v=A[0:|s|+kp)\in V\), \(s=A[0:|s|)\) and \(k\ge1\). Missing words have count zero. Every quantity on the right of a constraint for \(s\) is already known. All period rules are enumerated by \(v\), a positive \(p<|v|\) for which repetition of its first \(p\) letters agrees with \(v\), and \(k\) with \(|v|-kp>0\).
+
+\begin{lemma}\label{lower}
+For every feasible word \(T\), \(m(s)\le\occ_s(T)\) for all nonempty \(s\in V\). In particular \(W=\sum_c m(c)\) is a lower bound on optimum length, and all computed counts have polynomial bit length.
+\end{lemma}
+\begin{proof}
+Write \(N(s)=\occ_s(T)\). The demand and extension inequalities hold for \(N\). A placement of \(s\) in \(T\) has unique nearest mismatches on either side, if both exist. Call it blocked if their bracketing word belongs to \(V\). Counting placements inside each occurrence of the bracket gives exactly \(B_A(s;N)\) blocked occurrences; in particular it is at most \(N(s)\).
+
+Induct downwards on the length. If a rule \eqref{periodrule} is triggered in \(m\), and \(N(v)>B_A(v;N)\), choose an unblocked occurrence of \(v\). Its \(k+1\) period-spaced shorter occurrences of \(s\) are all unblocked: a bracket for one would also bracket the larger occurrence because its whole interval matches the same text. Hence \(N(s)\ge B_A(s;N)+k+1\ge B_A(s;m)+k+1\). Otherwise \(N(v)=B_A(v;N)\ge m(v)>B_A(v;m)\). By induction the difference of the latter two blocking sums has nonnegative summands; some bracket \(r\) with \(b_{A,v}(r)>0\) has \(N(r)-m(r)\ge1\). Inside that bracket the \(k+1\) placements of \(s\) are bracketed by the same endpoints, so \(b_{A,s}(r)\ge k+1\). Therefore \(N(s)\ge B_A(s;N)\ge B_A(s;m)+k+1\). This checks all candidate lower bounds. Concatenating each demanded word the requisite number of times gives a feasible word of length \(M=\sum_i d_i|s_i|\). Thus every \(m(s)\le M\), whose bit length is polynomial. The recurrence is evaluated by polynomially many exact integer operations.
+\end{proof}
+
+The hierarchical graph has an up-edge \(\operatorname{pref}(s)\to s\), appending the last letter, and a down-edge \(s\to\operatorname{suf}(s)\), deleting the first, for every nonempty \(s\in V\). Give these edges respectively the multiplicities
+\[
+       u(s)=m(s)-\sum_c m(cs),\qquad
+       d_0(s)=m(s)-\sum_c m(sc).
+\]
+They are nonnegative by \eqref{extension}. At \(s\ne\eps\), indegree and outdegree both equal \(m(s)-\sum_{a,b}m(asb)\); balance at \(\eps\) follows by summing the other balances. Telescoping over left extensions gives
+\begin{equation}\label{tele}
+        \sum_{r\in V:\ r\text{ ends in }s}u(r)=m(s).
+\end{equation}
+In particular, the Parikh vector of all up-edges in the base graph is \((m(c))_c\).
+
+If we connect this circulation to \(\eps\) by additional balanced edges, its Euler tour reads a word by outputting the appended letters. Every current vertex is a suffix of the word read so far. Each up-edge whose destination ends in \(s\) gives an occurrence of \(s\) at a distinct ending position. Thus \eqref{tele} implies every demand, even when its word is a proper substring of another input. It remains to add a circulation with up-edge Parikh vector at most \((m(c))_c\).
+
+\section{Periodic layers and their budgets}
+The following facts restate the layered construction of~\cite[Sec.~3]{openai}, with the compressed implementation made explicit. A closed walk of the hierarchical graph has an equal positive number \(P\) of up- and down-steps. Its up-letters repeated periodically define a bi-infinite text; in an infinite lift of the walk, every vertex is an interval of that text. Up-steps increase the right endpoint, down-steps the left. Each turn increases both endpoints by \(P\).
+
+A recorded occurrence of \(s\) is an interval contained in a visited window, counted modulo a turn. It is recorded precisely when the up-step at its ending position has a destination ending in \(s\). A later containing window cannot restore a lost left endpoint. Consequently the total number of recorded occurrences across any decomposition of the base graph is \(m(s)\), by \eqref{tele}.
+
+Decompose the binary-capacity circulation into simple directed cycle types with binary multiplicities, subtracting the minimum remaining capacity on each discovered cycle. Each subtraction removes at least one edge from the remaining support; hence there are at most \(2|V|\) types, each with at most \(|V|\) edges. Group the cycles by their primitive cyclic up-text, up to rotation. Fix one alignment of the common text \(A\) of least period \(p\) for each group. A cycle of turn length \(P=rp\) contributes \(r\) passages per copy at each residue modulo \(p\). At start \(x\), record the exit end of each passage, translated back by its multiple of \(p\) to this start. Sort all these ends increasingly, with multiplicities, and denote their order statistics by \(z_i(x)\). Entries at start \(x\) are the preceding exits. Since entry--exit pairs are ordered before sorting, the sorted lists satisfy
+\[
+ z_i(x-1)\le z_i(x),\qquad z_i(x-1)\ge x,\qquad z_i(x+p)=z_i(x)+p.
+\]
+For rank \(i\), the path visits the windows \([x,e)\) for \(f_i(x):=z_i(x-1)\le e\le l_i(x):=z_i(x)\), and then increments \(x\). This is a one-period closed walk, called a layer. The sorted ranks preserve every down-edge; the number of vertical unit edges crossing end \(e\) is the number of entries at most \(e\) minus the number of exits at most \(e\), so they also preserve every up-edge. The layers are pointwise ordered. Each receives its text's one-period Parikh vector as its additional budget.
+
+This sorting has a compressed representation. For each of the \(p\) residues the possible exit-end values are listed with binary multiplicities by the original cycle types and their passages. The number of distinct values is polynomial; indeed every normalized exit is between \(x\) and \(x+L\). The sorted weighted list changes its value only at cumulative multiplicity breakpoints. Taking the union of these breakpoints over all residues gives contiguous intervals of rank on each of which the whole profile \((z_i(0),\dots,z_i(p-1))\) is identical. Thus polynomially many types with binary numbers of copies represent the entire decomposition exactly. A particular rank can be designated without expanding its type. The period is no greater than the length of an original simple cycle, hence at most \(|V|\). Copies with identical profile have identical graph support.
+
+We also use the matching-window property of~\cite[Lemma~3.3]{openai}. Relative to an aligned periodic template \(A\), a recorded occurrence is blocked when the interval between its nearest mismatches, including both endpoints, is recorded on its layer. The bijection between bracket occurrences and blocked placements, now modulo each turn, gives \(B_A(s;m)\) blocked occurrences in all layers. An unblocked occurrence lies in a visited window agreeing throughout with \(A\): start at its first containing window, before any right mismatch. If a left mismatch remains, advance until that mismatch is deleted. A right mismatch cannot have entered while the left one was present, since this would record a bracket. The resulting visited window has neither mismatch. In particular \(m(s)-B_A(s;m)\) counts unblocked occurrences, and a layer aligned with its own text never blocks one.
+
+Two aligned periodic texts of periods \(p,q\) agreeing for \(p+q\) consecutive positions coincide, by checking the shift by \(p\) over all \(q\) residues. Two with the same period agreeing for a full period coincide. Choose the distinguished start \(t\) of each primitive text to maximize its infinite forward rotation lexicographically. If all rotations of a distinct aligned \(q\)-periodic text are at most this rotation, agreement on \([t,t+q)\) is impossible. Indeed put \(t=0\); if the maximum word equals its shift by \(q\), agreement gives identical texts. Otherwise at the first position \(j\) where they differ the unshifted letter is larger. Repeating the first \(q\) letters gives a word coinciding up to index \(j+q\), where its letter is larger than that of the maximum word. This would be a larger rotation of the second text.
+
+\section{Connection operations and Parikh charges}
+We spell out the budget accounting for the connection operations of~\cite[Secs.~4--5]{openai}. A list of windows in a common text with nondecreasing left and right endpoints is followed by deleting from the left and appending to the right. If two consecutive windows have a gap, that gap is read by single-letter excursions from \(\eps\). All vertices used belong to \(V\), as suffixes or prefixes of prescribed windows or single letters. The up-letters are exactly the intervening interval of text between the two right endpoints. A list ending in a translate by \(rp\) of its first window thus appends exactly \(r\) complete periods. A round trip through \(\eps\) appends its given word; if that word is a substring of a text in at most \(r\) periods' length, its Parikh charge is bounded by \(r\) period vectors.
+
+For ordered layers of common period \(p\), if at start \(x\) the highest first end \(H\) and lowest last end \(E\) satisfy \(H-E\le rp\), they can be joined with at most \(r\) periods: they already meet if \(E\ge H\); otherwise grow at \(x\) from \(E\) to \(H\), and follow to the window \([x+rp,E+rp)\). This is the band join.
+
+For \(k\) ordered layers of period \(p\), let \(K=kp\) and suppose a record \(R=[a,b)\) spells a vertex of a target layer and agrees with their source text. If
+\begin{equation}\label{collective}
+ f_H(a)\le b+K,\quad f_H(a)-l_L(a)\le K,\quad l_L(a)+K\ge b,
+\end{equation}
+there is a collective link of cost \(k\) period vectors. Put \(Y=\max(b,f_H(a))\). For each layer take its first start in \([a,a+K]\) whose last end reaches \(Y\). The chosen window at height \(Y\) is actual, since the preceding last end is its first end. The top-to-bottom starts are nondecreasing; the inequalities give \(Y\le l_L(a+K)\) and \(Y\le b+K\). Follow from \(R\) through these windows to \(R+K\).
+
+We need the host operation of~\cite[Lemma~4.4]{openai}. Here a host layer of period \(q\) receives requests from distinct child groups of periods \(p_i<q\), using records \(R_i=[a_i,b_i)\) on the host which agree with the corresponding child texts. All requesting layers of child group \(i\) specify a vertex \([a_i,e)\) with
+\begin{equation}\label{host}
+     a_i+p_i<e\le b_i-p_i.
+\end{equation}
+The host and these layers can be connected to \(\eps\) using at most their individual period Parikh vectors. For completeness the charge is checked as follows. Start with a child group \(j\) of smallest period and order the records on one host turn, ending before its next copy at start \(T=a_j+q\). Translate alignments with the records. The ordered starts and ends of the records satisfy \(a_j\le a_i\le T\), \(b_j\le b_i\le b_j+q\). Distinct child texts give \(b_i-a_l<p_i+p_l\) for an earlier record \(i\) and a later \(l\) (also valid for disjoint records), and \(b_i-a_i<p_i+q\). Visit the requester windows at \(j\) in increasing end order and then \(R_j\). For the other requesters visit
+\[
+    Q_{i,e}=[\min(a_i+p_i,T),\ \max(e,b_j))
+\]
+in record order and increasing end order. The overlap inequalities and \eqref{host} give ordered raw targets \([a_i+p_i,e)\); the displayed truncations preserve order and stay within \(R_i\). End at the translate by \(q\) of the first requester window. This path appends exactly one host period. For every \(i\ne j\), the target has start between \(a_i\) and \(a_i+p_i\) and end between \(e\) and \(e+p_i\): the latter follows also for end \(b_j\) from \(b_j<a_i+p_j+p_i<a_i+2p_i<e+p_i\). Attach its requester by the ordered list \(Q_{i,e},[a_i+p_i,e+p_i),Q_{i,e}+p_i\), using one child period. Finally the last overlap of the host excursion with the translated first requester window has length less than \(p_j\): the last end before start \(T\) is less than \(T+p_j\), by the overlap bound with the next record of \(j\) and \(e\le b_i-p_i\), or \(b_j-a_j<p_j+q\). The contact, possibly empty, is a prefix of that translated requester window. Root it with one period budget of group \(j\), whose requesting layers were already touched at the beginning. This is a charge to the child text, not merely a length estimate.
+
+\section{Processing the groups in compressed form}
+We give the planning procedure of~\cite[Sec.~5]{openai} to specify the information required by our modified algorithm. Process groups in increasing period (arbitrary fixed tie order). A layer may be marked rooted, committed as a requester, or eventually placed in an outgoing block. Ordinary links only spend the budget of the sending block; outstanding requests must be fulfilled at their specified host before processing the remaining layers of its group.
+
+At entry, apply the host operation to each receiving layer. Its record has length less than \(p+r<2p\) with incoming period \(r<p\). Choose the highest receiving layer as a baseline, if any. Each lower remaining layer can be attached with at most its own period: if it already has a word of length at most \(p\), root that word. Otherwise at a baseline word \([a,h)\) of length less than \(2p\) the lower layer has an actual end \(e\le h\) with \(e-a>p\). Follow \([a,h),[a+p,e+p),[a+p,h+p)\). This closes in the common text.
+
+Let \(n\) layers remain above the baseline, or all layers if none. Let \(t\) be the distinguished start and \(H=f_H(t)\) for the top remaining layer. If \(H-t\le np\), root via the word \([t,H)\), touching all these layers on its up-path. If the last end of the baseline is at least \(H-np\), use the band join. In the remaining case,
+\begin{equation}\label{hard}
+ H>t+np,\qquad l_{\rm base}(t)<H-np\quad\text{if a baseline exists}.
+\end{equation}
+Increase \(k=1,2,\dots\) until at most \(k\) layers of this group satisfy \(l_i(t)\ge H-kp\). This stops at \(k\le n\), since the baseline and lower layers cannot qualify. For the lowest of the top \(k\), denoted by \(L_0\),
+\begin{equation}\label{bandgap}
+ l_{L_0}(t)\ge H-(k-1)p,\qquad f_H(x)-l_{L_0}(x)\le kp\quad(x\in\Z).
+\end{equation}
+The first follows from the preceding unsuccessful test (or \(k=1\)); the second by translating \(x\) into \((t-p,t]\) and using monotonicity and periodicity.
+
+Put \(K=kp\) and \(w=A[t:H-K)\), a nonempty word. Its longer extension \(A[t:H)\) has a recorded occurrence on the top layer unblocked in its own text. Rule \eqref{periodrule} therefore guarantees \(k+1\) unblocked occurrences of \(w\), whereas only \(k\) can be in identical full-text alignment. The matching-window property supplies a record \(R=[a,b)\) on another alignment, of period \(q\), with
+\begin{equation}\label{record}
+ a\le t<H-K\le b,\qquad b-a<p+q.
+\end{equation}
+If the target belongs to the same group, \(b-a<p\). Here all alignments are in the source coordinates, so the displayed word agrees with both texts. Use this same record for every outgoing connection from this processed group.
+
+For the top \(k\) layers, \eqref{bandgap} and \eqref{record} imply the first two inequalities of \eqref{collective}. If the third also holds, reserve their collective link. Otherwise \(f_H(a)\le l_{L_0}(a)+K<b\). Every remaining layer has \(f_i(a)\le b\) (for layers below the top \(k\) this follows from the stopping rule). Handle each individually: root a short word if one has length at most \(p\). Otherwise if \(l_i(a)+p\ge b\), reserve the ordered link \([a,b),[a+p,e'),[a+p,b+p)\), with an actual end \(e'\in[b,b+p]\) at start \(a+p\). Its first transition contains a suffix of \(R\) of length at most \(\max(0,b-a-p)\le q\). In the remaining case, send a request with actual end \(e=f_i(a)\), satisfying \eqref{host}; since every word on this layer is longer than \(p\), this forces \(b-a>2p\) and hence \(q>p\). Incoming requests are therefore always processed later, and one group sends requests at just one record on a designated target layer. All other layers are rooted directly or belong to a disjoint block with a reserved link.
+
+The procedure is polynomial in the compressed representation, not in the number of layers. Each record can be found by enumerating the polynomially many profiles and up to \(p\) phases for each group, testing containment of the specified word and agreement on an actual window; an actual copy is selected by rank. Split a compressed rank interval at designated recipient or record ranks when necessary. The number of receiving copies from any one processed group is at most one. A repeated lower-layer type needs only one attachment, since its copies have the same graph support; mark the entire included rank interval rooted, leaving the other budgets unused. The easy upper cases use only a count \(n\) and the extreme layers. Crucially, \eqref{hard} implies \(np<H-t\le L\). Thus in the only branch that enumerates upper layers, their number is less than \(L/p\). All requests and blocks from a group are consequently polynomial in number, and their links and joins have polynomial length. Orders, ranks and comparisons use binary integers. No iteration runs through all copies of an exponentially large layer type.
+
+\section{Cycle opening with symbol-by-symbol budgets}
+The outgoing blocks form a functional digraph: each targets a rooted layer or another block. Its directed cycles are disjoint. As in~\cite[Lemma~6.1]{openai}, a block of \(k\) layers can be joined internally instead of executing its link by spending at most \(k-1\) periods, using \eqref{bandgap} and the band join; for an individual block this costs zero. One full period is thereby saved.
+
+On a one-block cycle its record is in a different alignment of the same text, so its length is less than \(p\). The saved period pays for a round trip through this record. For a cycle of at least two blocks, choose a source whose distinguished rotation is greatest among those on the cycle, and let its target have period \(q\). For an individual link the contact described in the preceding section lies within the target word \(R\) and has length at most \(q\). The following replaces the collective short-contact construction of~\cite[Lemma~6.2]{openai}. This replacement is needed because a short vertex in a source layer need not have its letters bounded by a period of the target.
+
+\begin{lemma}\label{newcontact}
+For the selected collective block of period \(p\), there is a cost-\(k\)-period link touching all its layers and its target, and containing a suffix of the target record \(R\) of length less than \(q\).
+\end{lemma}
+\begin{proof}
+Use the source coordinates and \eqref{bandgap}, \eqref{record}, \eqref{collective}. The maximal rotation property gives \(b-t<q\), since agreement for \(q\) positions starting at \(t\) would contradict it. Set
+\[
+     x=\min(t,a+K),\quad
+     y=\min\{z\in\Z:\ z\ge x,\ l_{L_0}(z)\ge b\}.
+\]
+The collective conditions and \(l_{L_0}(b)\ge b\) imply \(x\le y\le\min(a+K,b)\). Also \(b-x<q\): if \(x=t\) this is the rotation bound, and otherwise \(b-x=b-a-K<p+q-K\le q\).
+We claim \(f_H(y)\le b+K\). For \(y\le t\), use \(f_H(y)\le H\le b+K\). Otherwise \(l_{L_0}(t)<b\), and with \(j=\lceil(b-l_{L_0}(t))/p\rceil\) periodicity gives \(y\le t+jp\). Hence
+\[
+ f_H(y)\le H+jp\le b+H-l_{L_0}(t)+p\le b+K
+\]
+by \eqref{bandgap}.
+
+From \(R\), descend horizontally (fixed end \(b\)) through starts \(x,\ldots,y\); then grow vertically to \(Y=\max(b,f_H(y))\). A layer containing height \(b\) at \(x\) is touched there. If its last end at \(x\) is below \(b\), its first crossing of height \(b\) occurs by \(y\), with first end below \(b\), so it is touched during the horizontal path. If its first end at \(x\) is above \(b\), its first end at \(y\) lies between \(b\) and \(Y\), so it is touched during vertical growth. These three cases cover all layers. Every horizontal window is a suffix of \(R\), and the growth uses prefixes of an actual top window when growth is nonempty. Finish by following the ordered transition to \([a+K,b+K)\), possible by the bounds on \(y,Y\). The resulting closed walk appends exactly \(k\) periods of the source text and contains \([x,b)\), the required suffix of \(R\).
+\end{proof}
+
+Retain the chosen link. Omit the outgoing link of its target block, replacing that link by an internal band join. The saved full target period pays for a trip through the short contact, since it is a substring of the target text of length at most \(q\). The other cycle links connect all the blocks in the cycle to the resulting rooted piece. Finally execute links leading into rooted pieces in increasing distance from them. Every new up-edge is thus charged coordinatewise to specified period Parikh budgets, with no budget used twice. Summing over all base layers bounds the new up-edge vector by \((m(c))_c\). Combined with the base graph this gives at most \((2m(c))_c\).
+
+\section{Compressed Euler tour and conclusion}
+The final connected balanced multigraph uses polynomially many edge types with binary multiplicities. In particular the construction never needs the numerical magnitude of \(M\) from Lemma~\ref{lower} as a running-time bound. A compressed Euler tour can be computed directly: decompose the entire circulation again into polynomially many simple cycle types with multiplicities. Their graph of common vertices is connected on the used cycles, since their union is the connected support. Root a spanning tree of this intersection graph at a cycle containing \(\eps\); each child cycle is rotated to a vertex shared with its parent. Traverse the root once, inserting each child's entire anchored expansion at its attachment vertex on this first traversal; repeat its own bare cycle the prescribed remaining number of times. Perform the same construction recursively at each child. This traverses precisely the prescribed multiset of edges, with matching endpoints, and starts and ends at \(\eps\). Replace down-edges by the empty word and up-edges by their appended letters. A binary repetition of a word is represented by successive doublings and concatenations, using a number of SLP rules linear in the bit length of the repetition count. Inserting the child expansions once along each first cycle uses polynomially many further rules. The procedure produces the stated SLP in polynomial bit time.
+
+The Euler argument after \eqref{tele} establishes every occurrence demand. For each feasible \(T\), Lemma~\ref{lower} gives
+\[\occ_c(T_*)\le2m(c)\le2\occ_c(T)\quad(c\in\Sigma).\] Multiplication by arbitrary nonnegative letter weights and summation gives the weighted conclusion, without supplying those weights to the algorithm. This proves Theorem~\ref{main}.
+
+\paragraph{Acknowledgments.} OpenAI's hierarchical occurrence-count and layer-connection framework is central to this proof. OpenAI models were used in developing and checking the present extension.
+
+\begin{thebibliography}{9}
+\bibitem{crochemore} M. Crochemore, M. Cygan, C. S. Iliopoulos, M. Kubica, J. Radoszewski, W. Rytter, T. Wale\'n, Algorithms for three versions of the shortest common superstring problem, \emph{CPM 2010}, LNCS 6129, 299--309. \href{https://doi.org/10.1007/978-3-642-13509-5_27}{doi:10.1007/978-3-642-13509-5\_27}.
+\bibitem{cazaux} B. Cazaux and E. Rivals, Superstrings with multiplicities, \emph{CPM 2018}, LIPIcs 105, 21:1--21:16. \href{https://doi.org/10.4230/LIPIcs.CPM.2018.21}{doi:10.4230/LIPIcs.CPM.2018.21}.
+\bibitem{openai} OpenAI, A polynomial-time 2-approximation for shortest common superstring, preprint, September 24, 2026. \href{https://github.com/openai/math/tree/main/preprints/A-Polynomial-Time-2-Approximation-for-Shortest-Common-Superstring-September-24-2026}{Official source}.
+\bibitem{yamano} R. Yamano and T. Shibuya, A linear-time 2-approximation for shortest common superstring, \href{https://arxiv.org/abs/2612.48551}{arXiv:2612.48551v1}, December 30, 2026.
+\bibitem{nikolaev} M. S. Nikolaev, Greedy conjecture for the shortest common superstring problem and its strengthenings, \href{https://arxiv.org/abs/2407.20422}{arXiv:2407.20422}, 2024.
+\bibitem{nikolaev3} M. Nikolaev, A uniform 3-approximation for locally greedy superstrings, \href{https://arxiv.org/abs/2612.46250}{arXiv:2612.46250v1}, December 29, 2026.
+\end{thebibliography}
+\end{document}

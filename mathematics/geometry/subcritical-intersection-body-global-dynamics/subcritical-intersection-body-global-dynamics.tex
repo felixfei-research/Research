@@ -1,0 +1,367 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{remark}\newtheorem{remark}{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Ss}{\mathbb S}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\Tt}{\mathcal T}
+\newcommand{\Ff}{\mathcal F}
+\newcommand{\E}{\mathcal E}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\av}[1]{\left\langle#1\right\rangle}
+\DeclareMathOperator{\sgn}{sgn}
+\title{Global attraction and sharp convergence rates for subcritical intersection-body operators}
+\author{Felix Dongting Fei}
+\date{January 2027}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Every orbit of each lower-order intersection-body operator and each subcritical indexed bi-dual intersection operator converges to the Euclidean ball after normalization. No convexity or symmetry of the initial star body is required. We establish a uniform entrance time and a sharp geometric convergence bound on every positive initial energy class. The sharp rates are $i/(n-1)$ for the lower-order operator of index $i$ and $(q-1)/(n-1)$ for the bi-dual operator of moment index $q$. In the smoothing cases we also identify the uniform leading asymptotic as a spherical harmonic of degree two, with alternating sign for the lower-order operators. The proof combines the strict energy principle with subcritical integrability improvement, eventual uniform compactness, and the spherical harmonic gap. The argument applies to nonzero nonnegative initial data in the natural Lebesgue spaces, including unbounded data, for all the smoothing cases.
+\end{abstract}
+
+\section{Introduction and statements}
+
+For a star body $K$ in $\R^n$, write $\rho_K$ for its positive continuous radial function on $\Ss^{n-1}$. The ordinary intersection body has radial function equal to the volume of the central hyperplane section. The lower-order intersection bodies of Zhang are defined, up to a fixed dimensional factor, by
+\[
+ \rho_{I_iK}=R(\rho_K^i),\qquad 1\le i\le n-1,
+\]
+where $R$ averages over the great sphere perpendicular to its argument. The endpoint $i=n-1$ is the ordinary intersection body. Fish, Nazarov, Ryabogin and Zvavitch \cite{Fish} established local attraction to the ellipsoid class in Banach--Mazur distance at that endpoint. Milman, Shabelman and Yehudayoff \cite{MSY} classified the homothetic one- and two-cycles of the ordinary operator; Lin and Xiong \cite[Theorem~1.1]{LX} established the corresponding rigidity for all lower orders. The lower-order one- and two-cycles are only balls.
+
+The more general bi-dual intersection operators arise from the centro-section measures of Cai, Leng, Wu and Xi \cite{Cai,Cai2}. For $1\le m\le n-1$, let $A_m$ denote the section average over $m$-dimensional linear subspaces, and $A_m^*$ its adjoint relative to the invariant probability measures on the sphere and Grassmannian. For $q\ge1$, the indexed operator has radial function proportional to
+\begin{equation}\label{eq:bidual-geo}
+ \rho_{\mathbb I_{m,q}K}
+ =\left[A_m^*\big((A_m\rho_K^m)^{q-1}\big)\right]^{1/(n-m)}.
+\end{equation}
+The fixed factor omitted here has no effect after normalization. Lin \cite[v1, Proposition~8.1]{LT} proved local Sobolev contraction for the subfamily $q=m+1<n$, explicitly leaving global convergence of arbitrary normalized orbits open. Lin and Tang \cite[v2, Theorem~1.1]{LT} subsequently classified the fixed and periodic shapes of the full family with integer indices $1\le q\le n$; the subcritical fixed shapes ($q<n$) are precisely the balls.
+
+Wang \cite{Wang1,Wang2} established an alternating H\"older energy principle for ordinary and lower-order intersection-body iteration and proved global attraction for origin-symmetric convex bodies at the ordinary endpoint, including exponential convergence and polar limiting ellipsoids in the original coordinates. These endpoint results and the fixed-point classifications are used with their original attribution. Our results address the different, subcritical regime without convexity or initial regularity. In particular, they apply to the complete subcritical integer-index family in \eqref{eq:bidual-geo}, and strengthen the local result of \cite[v1, Proposition~8.1]{LT} to global attraction and sharp uniform asymptotics.
+
+All $L^p$ spaces on the sphere or Grassmannian below use probability measure. We take $n\ge3$. For the lower-order operators put
+\begin{equation}\label{eq:F}
+ \Ff_i(f)=\frac{R(f^i)}{\norm{R(f^i)}_{i+1}},\qquad
+ \E_i(f)=\norm{R(f^i)}_{i+1},\qquad \norm f_{i+1}=1,\quad f\ge0 .
+\end{equation}
+For the bi-dual operators use the variable $u=\rho^m$, put
+\begin{equation}\label{eq:T}
+\begin{gathered}
+ p=\frac nm,\quad \gamma=\frac m{n-m},\quad k=q-1,\quad
+ H(u)=A_m^*\big((A_m u)^k\big),\\
+ \Tt_{m,q}(u)=\frac{H(u)^\gamma}{\norm{H(u)^\gamma}_p},
+ \quad \E_{m,q}(u)=\norm{A_m u}_q,\quad \norm u_p=1,\quad u\ge0 .
+\end{gathered}
+\end{equation}
+Thus \eqref{eq:F} normalizes the dual volume of order $i+1$ and \eqref{eq:T} normalizes the ordinary volume. These are the normalizations in which the ball has radial function $1$. In \eqref{eq:T} the matching radial function is $u^{1/m}$. For $q=1$ we define $H(u)=A_m^*1=1$, including at zeros.
+
+\begin{theorem}\label{thm:main}
+Let $1\le i\le n-2$ and let $f_0$ be a nonzero nonnegative element of $L^{i+1}(\Ss^{n-1})$, normalized to unit norm. Then the iterates $f_j=\Ff_i^j(f_0)$ have positive continuous representatives for every sufficiently large $j$. With $a=i/(n-1)$, there is $Y\in\Hh_2(\Ss^{n-1})$ such that
+\[
+ (-a)^{-j}(f_j-1)\longrightarrow Y\qquad \text{uniformly on }\Ss^{n-1}.
+\]
+In particular, $\norm{f_j-1}_\infty=O(a^j)$ as $j\to\infty$.
+
+Let $2\le m\le n-1$ and $2\le q\le n-1$ be integers. Let $u_0$ be a nonzero nonnegative element of $L^{n/m}(\Ss^{n-1})$, normalized to unit norm. Then $u_j=\Tt_{m,q}^j(u_0)$ has a positive continuous representative for all sufficiently large $j$. With $a=(q-1)/(n-1)$, there is $Y\in\Hh_2(\Ss^{n-1})$ such that
+\[
+ a^{-j}(u_j-1)\longrightarrow Y\qquad \text{uniformly on }\Ss^{n-1}.
+\]
+Consequently the normalized radial functions $u_j^{1/m}$ converge uniformly to $1$ at rate $O(a^j)$, and their leading term is $Y/m$.
+
+For either family and every $e>0$, there exist finite $J,C$, depending only on $e$ and the indices and dimension, such that every normalized initial datum with respective initial energy at least $e$ satisfies
+\[
+ \norm{f_j-1}_\infty\ \text{or}\ \norm{u_j-1}_\infty\le C a^{j-J}\qquad(j\ge J),
+\]
+with the applicable value of $a$. The base $a$ is sharp in each case: even for smooth positive initial radial functions arbitrarily close to $1$, the leading harmonic $Y$ need not vanish.
+\end{theorem}
+
+For the remaining subcritical bi-dual indices the formulas are explicit:
+\begin{proposition}\label{prop:edge}
+For $q=1$, the first normalized iterate is the ball. For $m=1$ and $2\le q\le n-1$, every positive continuous initial radial function converges uniformly at the sharp geometric rate $(q-1)/(n-1)$. In this case we do not assert uniform attraction on an energy class containing data arbitrarily close to zero at some directions.
+\end{proposition}
+
+In particular Theorem~\ref{thm:main} and Proposition~\ref{prop:edge} give global convergence for every subcritical integer index and every star body, in the original coordinates after scalar normalization. The critical indices are not part of the theorem.
+
+\section{Section averages and integrability}
+
+Let $A=A_m$ with $m\ge2$. Its adjoint on the invariant probability spaces is given by averaging over the $m$-planes containing the prescribed unit vector. In particular $A,A^*$ are positive, preserve constants and mass, and are contractions on every $L^s$, $1\le s\le\infty$. For $m=n-1$, identifying a hyperplane with its normal up to sign gives $A=R$ and $R$ is self-adjoint.
+
+The sharp Busemann--Straus--Grinberg section inequality for bounded Borel sets (see Gardner \cite[Corollary~7.5 and Theorem~7.4]{Gardner}) gives
+\begin{equation}\label{eq:section}
+ \norm{Ag}_n\le\norm g_{n/m},\qquad
+ \norm{A^*b}_{n/(n-m)}\le\norm b_{n/(n-1)}.
+\end{equation}
+Indeed, for bounded nonnegative $g$ apply the section inequality to the measurable radial set with radius $g^{1/m}$: its volume is $\omega_n\int g^{n/m}$ and its $m$-section volume is $\omega_m Ag$. The factors $\omega_n,\omega_m$ cancel in the probability normalization. Monotone approximation extends the first bound to arbitrary nonnegative $g\in L^{n/m}$; positivity extends it to signed functions and duality gives the second. Here and below sectional integrations of measurable functions are understood almost everywhere; the invariant disintegration also shows that these maps are independent of changes on null sets. Interpolation with the $L^\infty$ contractions yields
+\begin{align}
+ \norm{Ag}_{ms}&\le\norm g_s && (n/m\le s\le\infty),\label{eq:Ag}\\
+ \norm{A^*b}_{s(n-1)/(n-m)}&\le\norm b_s && (n/(n-1)\le s\le\infty).\label{eq:Aadj}
+\end{align}
+
+We record a kernel fact used both for uniform compactness and for regularization.
+\begin{lemma}\label{lem:kernel}
+If $2\le m\le n-1$, the normal operator $N=A_m^*A_m$ has integral kernel
+\[
+ N g(x)=c_{n,m}\int_{\Ss^{n-1}}g(y)
+       \bigl(1-(x\cdot y)^2\bigr)^{(m-n)/2}\,d\sigma(y),
+\]
+where $c_{n,m}>0$ makes $N1=1$. Consequently $Ng\ge c_{n,m}\int g$ for $g\ge0$. For each $s>(n-1)/(m-1)$, $N$ maps $L^s$ boundedly into $C(\Ss^{n-1})$. It is compact on $L^2$, and $A_m:L^2(\Ss^{n-1})\to L^2(G(n,m))$ is compact.
+\end{lemma}
+\begin{proof}
+For fixed $x$ choose an invariant random $m$-plane containing $x$, followed by a uniform unit vector $y$ in that plane. The law of $y$ is invariant under rotations fixing $x$, and $t=x\cdot y$ has density proportional to $(1-t^2)^{(m-3)/2}$. The spherical marginal density of $t$ is proportional to $(1-t^2)^{(n-3)/2}$. Their ratio gives the kernel by disintegration.
+
+Since $m-n<0$, its density is bounded below by $c_{n,m}$. The kernel belongs, uniformly in $x$, to $L^b$ in $y$ for every $b<(n-1)/(n-m)$, by integration near either pole; hence H\"older yields the asserted bound for $s>(n-1)/(m-1)$. Its translations under rotations are continuous in $L^{s'}$ (by density of continuous functions in that space), proving continuity in $x$. Truncating the kernel at a bounded level gives Hilbert--Schmidt operators. The row and column integrals of the positive discarded kernels converge uniformly to zero by rotational invariance and integrability, so the Schur test gives operator-norm approximation of $N$ by compact operators. Finally, for a bounded weakly null sequence $g_l$ in $L^2$, compactness of $N$ gives $\norm{Ag_l}_2^2=\langle g_l,Ng_l\rangle\to0$. This proves compactness of $A$.
+\end{proof}
+
+We also use the spectral formula (with the same probability normalization) of Lin and Tang \cite[v2, Lemma~3.1]{LT}. The operator $N=A_m^*A_m$ annihilates all odd harmonics and on the degree $2l$ harmonics acts by the scalar
+\begin{equation}\label{eq:eig}
+ \lambda_{2l}=\frac{(1/2)_l((n-m)/2)_l}{(m/2)_l((n-1)/2)_l},\qquad
+ \lambda_0=1,\quad
+ \lambda_2=\frac{n-m}{m(n-1)}.
+\end{equation}
+For $m\ge2$ these eigenvalues are strictly decreasing with $l$ and are $O((1+l)^{-(m-1)})$. Hence some fixed power of $N$ maps $L^2$ boundedly into $L^\infty$ (also \cite[v2, Eq.~(3.6)]{LT}). To see this directly, the dimension of the degree-$l$ spherical harmonics is $O((1+l)^{n-2})$; the squared $L^\infty$ norm bound for evaluation on that harmonic space is its dimension by the addition formula. Cauchy--Schwarz therefore bounds point evaluation after multiplying the coefficients by $\lambda_l^b$ when $2b(m-1)>n-1$.
+
+For the Funk operator $R$, the even eigenvalues are
+\[
+ \mu_{2l}=(-1)^l\frac{(1/2)_l}{((n-1)/2)_l}.
+\]
+This follows by evaluating the normalized zonal harmonic at an equatorial point (see also \cite{Fish,Spektor}); the odd eigenvalues vanish. In particular $\mu_2=-1/(n-1)$, the remaining nonconstant eigenvalues have strictly smaller modulus, and $R$ is compact on $L^2$. A power of $R$ maps $L^2$ boundedly into $L^\infty$ by the preceding argument for $R^2=N_{n-1}$.
+
+\section{The bi-dual orbits}
+\label{sec:bi}
+
+Assume $2\le m\le n-1$, $2\le q\le n-1$. We use the notation in \eqref{eq:T}; in particular, $\gamma=p'-1$ and $\gamma p=p'$. For every normalized input, \eqref{eq:section} implies $0<\E_{m,q}(u)\le1$, and
+\begin{equation}\label{eq:den}
+ \E_{m,q}(u)^{q\gamma}\le \norm{H(u)^\gamma}_p\le1.
+\end{equation}
+The lower bound follows from $\langle H(u),u\rangle=\E_{m,q}(u)^q$ and H\"older. For the upper bound use $\norm{H^\gamma}_p=\norm H_{p'}^\gamma$, \eqref{eq:section} on $A^*$, and
+$\norm{Au}_{k n/(n-1)}\le\norm{Au}_n\le1$. These estimates justify each iterate on the whole nonnegative unit sphere of $L^p$.
+
+We recall the strict energy step of \cite{LT} in this normalization, a nonlinear power-method argument of the type studied by Boyd \cite{Boyd}. The vector $\Tt_{m,q}(u)$ is the unique nonnegative norming vector of the nonzero function $H(u)$ on the unit sphere of $L^p$. Therefore
+\begin{align}
+ \E_{m,q}(u)^q
+ &=\langle H(u),u\rangle
+ \le\langle H(u),\Tt_{m,q}(u)\rangle\notag\\
+ &=\langle (Au)^k,A\Tt_{m,q}(u)\rangle
+ \le\E_{m,q}(u)^k\E_{m,q}(\Tt_{m,q}(u)).\label{eq:bilyp}
+\end{align}
+Dividing proves monotonicity; equality holds only when $\Tt_{m,q}(u)=u$, by the strict equality condition in H\"older. Write $u_j=\Tt_{m,q}^j(u_0)$ and assume $\E_{m,q}(u_0)\ge e>0$. By \eqref{eq:den}, all normalization denominators lie in $[e^{q\gamma},1]$.
+
+\subsection{Uniform compactness of the orbit tail}
+
+Using \eqref{eq:Ag} first and \eqref{eq:Aadj} second, when $s\ge p$ we obtain
+\begin{equation}\label{eq:birise}
+ \norm{\Tt_{m,q}(u)}_{s(n-1)/k}
+ \le e^{-q\gamma}\norm u_s^{k\gamma}.
+\end{equation}
+In fact $Au$ is in $L^{ms}$, its $k$th power is in $L^{ms/k}$, and $ms/k\ge n/k\ge n/(n-1)$. The second interpolation estimate gives the exponent $ms(n-1)/(k(n-m))$ for $H$. Raising to $\gamma$ divides that exponent by $\gamma$, giving \eqref{eq:birise}.
+
+The factor $(n-1)/k$ is strictly larger than one. Starting from $\norm{u_j}_p=1$ for all $j$, repeated use of \eqref{eq:birise} therefore yields, for every finite $s\ge p$, a uniform $L^s$ bound on $u_j$ for all $j$ beyond a finite index. The bound and index depend only on $s,e,n,m,q$. Choose such an $s$ with $s/k>(n-1)/(m-1)$ and $s>p$. Jensen's inequality for the two averages gives the pointwise bounds
+\begin{equation}\label{eq:biN}
+ (Nu)^k\le H(u)\le N(u^k).
+\end{equation}
+The upper bound uses $(Au)^k\le A(u^k)$; the lower uses $A^*((Au)^k)\ge (A^*Au)^k$. Lemma~\ref{lem:kernel} bounds the upper term uniformly in $L^\infty$. It bounds the lower term uniformly away from zero, because $Nu\ge c_{n,m}\norm u_1$ and
+\[
+ 1=\norm u_p\le \norm u_1^{\theta}\norm u_s^{1-\theta},\qquad
+ \frac1p=\theta+\frac{1-\theta}s
+\]
+with $\theta>0$. The bounds on the normalization denominator show that there exist $0<c<C<\infty$ and $J_0$ depending only on $e,n,m,q$ such that
+\begin{equation}\label{eq:bibounds}
+ c\le u_j\le C\qquad(j\ge J_0)
+\end{equation}
+almost everywhere, uniformly over the initial energy class.
+
+On inputs bounded above by $C$, the integer power is Lipschitz on the applicable bounded interval, and positivity gives
+\begin{equation}\label{eq:bidiff}
+ |H(u)-H(v)|\le C_1 N|u-v|.
+\end{equation}
+In particular on inputs satisfying \eqref{eq:bibounds} with unit norm, the positive lower bound for $H$ makes its $\gamma$th power Lipschitz on its range, and norm normalization is Lipschitz with denominators bounded away from zero. For any fixed $s>(n-1)/(m-1)$, Lemma~\ref{lem:kernel} and \eqref{eq:bidiff} thus imply
+\begin{equation}\label{eq:bicos}
+ \norm{\Tt_{m,q}(u)-\Tt_{m,q}(v)}_\infty\le C_2\norm{u-v}_s
+\end{equation}
+on that bounded class. (The space on the left is initially the essential-supremum space.) Applying the same estimate to an input and its small rotation, using equivariance, proves that the output has a continuous representative: rotations of a bounded measurable function are continuous in $L^s$, and a bounded function whose rotations are continuous in essential supremum has a continuous representative, as is seen by averaging over an approximate identity on the rotation group. Positivity in \eqref{eq:bibounds} then holds everywhere.
+
+There is also uniform compactness across all the orbits under consideration. Bounded sequences of inputs in \eqref{eq:bibounds} have subsequences whose $A$ images converge in $L^2$, by Lemma~\ref{lem:kernel}. The power $k$, $A^*$, the positive root power and normalization then show that their images under $\Tt_{m,q}$ converge in $L^2$. In detail the inputs and all intermediate functions stay bounded, so the first power is Lipschitz; $A^*$ is an $L^2$ contraction; the lower bound for $H$ gives Lipschitz continuity of the root power; and norm normalizers converge by boundedness and interpolation. On uniformly bounded functions, $L^2$ convergence implies convergence in every finite $L^s$. Applying \eqref{eq:bicos} one more time shows precompactness in $C(\Ss^{n-1})$ of all the states with indices $j\ge J_0+2$. The closure of their union over initial data of energy at least $e$ is compact, has the positive upper and lower bounds, consists of normalized functions, and is forward invariant by continuity of $\Tt_{m,q}$.
+
+\subsection{The global limit}
+
+For any single initial orbit, choose a uniformly convergent subsequence from that compact tail with limit $u_*$. By continuity the next iterates converge to $\Tt_{m,q}(u_*)$. Since the energy sequence is nondecreasing and bounded by one, these two limits have the same energy. Equality in \eqref{eq:bilyp} yields $\Tt_{m,q}(u_*)=u_*$. Its positive continuous $m$th root is the radial function of a star body whose bi-dual image is homothetic to it. Lin--Tang's fixed-point theorem \cite[v2, Theorem~1.1]{LT} applies to precisely these integer subcritical indices and forces a ball. The normalization implies $u_*=1$. All accumulation points being the same, $u_j\to1$ uniformly.
+
+\section{The lower-order orbits}
+\label{sec:lower}
+
+Let $1\le i\le n-2$. For unit $L^{i+1}$ nonnegative $f$, the interpolation estimate \eqref{eq:Ag} with $A=R$ shows
+\[
+ 0<\E_i(f)=\norm{R(f^i)}_{i+1}\le\norm{f^i}_{(i+1)/i}=1.
+\]
+Indeed $m=n-1$ and $((i+1)/i)(n-1)>i+1$. Thus the orbit is defined almost everywhere. Put $g_j=f_j^i$ and $p=(i+1)/i$. The normalized power update $g_{j+1}= (Rg_j)^i/\norm{Rg_j}_{i+1}^i$ is precisely the norming vector of $Rg_j$ in the unit sphere of $L^p$. Wang's alternating H\"older energy principle \cite{Wang2} gives
+\begin{equation}\label{eq:lowerlyp}
+ \E_i(f_{j+1})=\langle Rg_{j+1},g_{j+2}\rangle
+ \ge\langle Rg_{j+1},g_j\rangle
+ =\langle Rg_j,g_{j+1}\rangle=\E_i(f_j),
+\end{equation}
+where the middle equality uses self-adjointness. Equality holds exactly when $f_{j+2}=f_j$ almost everywhere. For initial energy at least $e>0$, every denominator in \eqref{eq:F} is in $[e,1]$.
+
+If $s\ge i+1$, \eqref{eq:Ag} gives
+\[
+ \norm{\Ff_i(f)}_{s(n-1)/i}\le e^{-1}\norm f_s^i .
+\]
+The factor $(n-1)/i>1$ gives uniform eventual bounds in every finite $L^s$ exactly as in Section~\ref{sec:bi}. Jensen over the two successive averages yields
+\begin{equation}\label{eq:lowerN}
+ (R^2(f_j^i))^i\le f_{j+2}\le e^{-(i+1)}R^2(f_j^{i^2}).
+\end{equation}
+For the lower bound use the denominators at most one and $R((R(f_j^i))^i)\ge(R^2(f_j^i))^i$; the upper bound is the other Jensen inequality using $(R(f_j^i))^i\le R(f_j^{i^2})$. Take $s>i+1$ so large that $s/i^2>(n-1)/(n-2)$. With $N=R^2$, Lemma~\ref{lem:kernel} bounds the right side uniformly above and the left uniformly away from zero: a uniform $L^s$ bound and $\norm{f_j}_{i+1}=1$ imply a uniform positive lower bound for $\int f_j^i$. Consequently all orbit tails obey bounds of the form \eqref{eq:bibounds}, with constants depending only on $e,n,i$.
+
+We supply the two-step continuity and compactness details because the single Funk average need not regularize bounded functions in the uniform norm. On uniformly bounded normalized inputs with energy at least $e$, write $F=\Ff_i$, $a_f=\norm{R(f^i)}_{i+1}$. Then
+\begin{gather*}
+ |a_f-a_h|\le\norm{R(f^i-h^i)}_{i+1}
+ \le C\norm{f-h}_{i+1},\\
+ |F(f)-F(h)|\le C R|f-h|+C\norm{f-h}_{i+1}.
+\end{gather*}
+Here both input powers and denominators are on bounded ranges. The outputs $F(f),F(h)$ are also uniformly bounded by positivity and $e>0$. Applying these bounds a second time, when both second-step energies are at least $e$, gives
+\begin{equation}\label{eq:lowerdiff}
+ |F^2(f)-F^2(h)|\le C R^2|f-h|+C\norm{f-h}_{i+1}.
+\end{equation}
+For the second scalar denominator estimate use $\norm{F(f)-F(h)}_{i+1}\le C\norm{f-h}_{i+1}$. Thus for any sufficiently large finite $s\ge i+1$, $F^2$ is Lipschitz from $L^s$ to $L^\infty$ on this class by Lemma~\ref{lem:kernel}. Comparing $f$ to its rotations shows that the two-step output has a continuous representative as before; all sufficiently late states are such outputs and their positive lower bound holds pointwise.
+
+Compactness of $R$ on $L^2$ and boundedness of the powers and normalizers show that the first-step images of the bounded tails are precompact in $L^2$. Boundedness promotes this to precompactness in all finite $L^s$. Applying \eqref{eq:lowerdiff} to those images shows uniform precompactness of the tails three steps later. The compact closure is forward invariant, since $F$ is continuous in the uniform norm on the positive bounded class. All statements here hold uniformly for data with initial energy at least $e$, as their tail bounds are uniform.
+
+The limit argument now uses \eqref{eq:lowerlyp}. A uniformly convergent subsequence with limit $f_*$ and its successor have the same energy. The equality condition implies $F^2(f_*)=f_*$. The positive continuous function $f_*$ is the normalized radial function of a star body whose lower-order double intersection body is homothetic to itself. Lin--Xiong's theorem \cite[Theorem~1.1]{LX} forces a ball for every index under consideration. Thus $f_*=1$ and the full sequence converges uniformly to $1$.
+
+\section{Sharp rates and uniform leading asymptotics}
+\label{sec:rate}
+
+We give a common argument for the two maps. Let $T$ be either $F=\Ff_i$ in the variable $f$ or $\Tt_{m,q}$ in the variable $u$, let $p_0$ denote its normalization exponent, and write
+\[
+ T(w)=\frac{G(w)}{\norm{G(w)}_{p_0}},\qquad
+ (D,b)=
+ \begin{cases}
+ (R,i),& T=\Ff_i,\\
+ (A_m^*A_m,\gamma k),& T=\Tt_{m,q}.
+ \end{cases}
+\]
+The derivative before normalization at $1$ is $L=bD$. The operator $D$ is positive, constant- and mass-preserving and is a contraction on every $L^p$. Let $a=i/(n-1)$ in the lower-order case and $a=k/(n-1)$ in the bi-dual case. By the spectral formulas above, $L$ acts on $\Hh_2$ by $\tau a$, where $\tau=-1$ in the lower-order case and $\tau=1$ in the bi-dual case. On the orthogonal complement of constants and $\Hh_2$ it has $L^2$ norm strictly less than $a$. In particular its norm on the mean-zero subspace is $a<1$.
+
+\subsection{Local estimates from uniform rather than Sobolev data}
+
+Write $w=1+h$, $\norm w_{p_0}=1$, and suppose $\norm h_\infty\le\eta_0$ for sufficiently small fixed $\eta_0>0$. Taylor expansion under the norm constraint gives
+\begin{equation}\label{eq:mean}
+ |\av h|\le C_3\norm h_2^2,
+\end{equation}
+where brackets denote averaging on the sphere. For the lower-order map the pointwise Taylor formula gives
+\[
+ G(1+h)=1+iRh+r,\qquad |r|\le C R(|h|^2).
+\]
+For the bi-dual map, first expand $(1+A_mh)^k$ and then the outer positive power. Using Jensen for $A_m$ and $N=A_m^*A_m$ yields
+\[
+ G(1+h)=1+\gamma k N h+r,\qquad |r|\le C N(|h|^2).
+\]
+For instance the error in the first expansion is bounded by $C|A_mh|^2\le C A_m(|h|^2)$; after applying $A_m^*$ the error is bounded by $C N(|h|^2)$, and the outer-power error is bounded by the same expression by Jensen. These pointwise estimates are valid uniformly on a fixed small interval about $1$ even when $\gamma<1$. In both cases, $\norm{G(1+h)-1}_2\le C\norm h_2$ and its mean is $O(\norm h_2^2)$ by mass preservation and \eqref{eq:mean}. Taylor expansion of its $L^{p_0}$ norm therefore gives
+\[
+ \left|\norm{G(1+h)}_{p_0}-1\right|\le C\norm h_2^2.
+\]
+Consequently, with $h'=T(1+h)-1$, there is a common remainder estimate
+\begin{equation}\label{eq:localres}
+ h'=Lh+r',\qquad |r'|\le C\big(D(|h|^2)+\norm h_2^2\big).
+\end{equation}
+It follows from \eqref{eq:mean}, the $L^2$ spectral bound on the mean-zero subspace, and contraction of $D$ that
+\begin{align}
+ \norm{h'}_2&\le (a+C\norm h_\infty)\norm h_2,\label{eq:local2}\\
+ |h'|&\le C D|h|+C\norm h_2^2,\label{eq:localsup}\\
+ \norm{h'}_\infty&\le C_4\norm h_\infty .
+\end{align}
+All constants in these estimates depend only on the dimension and indices.
+
+Choose $\theta\in(a,1)$ and reduce $\eta_0$ so that the factor in \eqref{eq:local2} is at most $\theta$. Choose an integer $d$ such that $D^d:L^2\to L^\infty$ is bounded, using the harmonic estimates in Section~2. Iterating \eqref{eq:localsup} for $d$ successive states within the small neighborhood and using \eqref{eq:local2} at those states gives
+\begin{equation}\label{eq:smoothlocal}
+ \norm{h_{j+d}}_\infty\le C_d\norm{h_j}_2 .
+\end{equation}
+The constant terms at each step are bounded by a multiple of $\norm{h_j}_2^2$, and $D1=1$, which justifies this estimate without sup-norm smoothing at a single step.
+
+There exists $\eta>0$ such that $\norm h_\infty\le\eta$ implies the entire ensuing orbit stays in the neighborhood $\norm{h_j}_\infty\le\eta_0$. Indeed, choose $\eta$ so that the first $d$ iterates meet the bound by repeated application of the one-step sup estimate, and $C_d\eta<\eta_0/2$. If a later iterate were the first to leave, \eqref{eq:smoothlocal} applied to the preceding $d$ states and the $L^2$ contractions to all earlier states would put that iterate strictly inside. For such local data we thus have
+\begin{equation}\label{eq:localtheta}
+ \norm{h_j}_2\le\theta^j\norm{h_0}_2,\qquad
+ \norm{h_j}_\infty\le C_5\theta^j\norm{h_0}_\infty
+ \qquad (j\ge0),
+\end{equation}
+enlarging $C_5$ for the first $d$ iterates. In particular $\sum_j\norm{h_j}_\infty\le C\norm{h_0}_\infty$. Now keep the exact factor in \eqref{eq:local2}; it gives
+\[
+ \norm{h_j}_2\le a^j\norm{h_0}_2
+       \prod_{l<j}\left(1+\frac Ca\norm{h_l}_\infty\right)
+ \le C_6 a^j \norm{h_0}_2.
+\]
+A final use of \eqref{eq:smoothlocal} and the first $d$ sup estimates yields
+\begin{equation}\label{eq:exactlocal}
+ \norm{h_j}_2+\norm{h_j}_\infty\le C_7 a^j\norm{h_0}_\infty\qquad (j\ge0)
+\end{equation}
+with a constant uniform on this local neighborhood.
+
+\subsection{Uniform time to enter the local basin}
+
+For either map, fix an initial energy threshold $e>0$ and the uniformly compact forward-invariant closure of the tails proved in Sections~\ref{sec:bi} and~\ref{sec:lower}. On this compactum the energy increment in \eqref{eq:bilyp} or \eqref{eq:lowerlyp} is continuous and strictly positive except at $1$: the equality conditions and the appropriate rigidity theorem establish this for both maps. It follows that the increment has a positive minimum on the closed portion $\norm{w-1}_\infty\ge\eta$ if that portion is nonempty. Since the energy is bounded above by one, the number of consecutive iterations spent outside the local neighborhood is bounded uniformly. Thus every orbit enters that neighborhood by a common finite time $J(e)$. Its subsequent estimates follow from \eqref{eq:exactlocal}. Enlarging $J$ if needed proves the uniform exponential bound in Theorem~\ref{thm:main}.
+
+\subsection{Uniform leading term and optimality}
+
+Consider an orbit starting in the local neighborhood; the global result permits starting at a later index of any orbit. Let $P$ denote the orthogonal projection onto $\Hh_2$, and $Q$ the projection onto the orthogonal complement of constants and $\Hh_2$. By \eqref{eq:localres} and \eqref{eq:exactlocal}, the error $r'_j=h_{j+1}-Lh_j$ satisfies
+\[
+ \norm{r'_j}_2+\norm{r'_j}_\infty
+ \le C a^{2j}\norm{h_0}_\infty^2 .
+\]
+Projection onto $\Hh_2$ then gives
+\begin{equation}\label{eq:Pseries}
+ (\tau a)^{-j}P h_j
+ =P h_0+\sum_{l=0}^{j-1}(\tau a)^{-l-1}P r'_l.
+\end{equation}
+The series converges in the finite-dimensional harmonic space to some $Y$. Its difference from $Ph_0$ is bounded in $L^2$ by $C\norm{h_0}_\infty^2$. On the range of $Q$, the spectral norm of $L$ is some $a_4<a$. Hence
+\[
+ \norm{Q h_j}_2\le a_4^j\norm{Q h_0}_2
+             +C\norm{h_0}_\infty^2\sum_{l=0}^{j-1}a_4^{j-1-l} a^{2l}
+             =o(a^j).
+\]
+The scalar component is also $o(a^j)$ by \eqref{eq:mean}. This proves $(\tau a)^{-j}h_j\to Y$ in $L^2$.
+
+For the uniform conclusion, use the same fixed power $d$ as in \eqref{eq:smoothlocal}; $L^d$ is bounded from $L^2$ to $L^\infty$. From the exact recursion,
+\[
+ h_{j+d}=L^dh_j+\sum_{l=0}^{d-1}L^{d-1-l}r'_{j+l}.
+\]
+The finite error sum is $O(a^{2j}\norm{h_0}_\infty^2)$ in $L^\infty$, and $L^dY=(\tau a)^dY$. Applying $L^d$ to the $L^2$ limit proves the desired uniform limit. Reinstating the starting index of an arbitrary orbit merely rescales $Y$ by a power of $\tau a$. In the bi-dual case Taylor expansion of $u_j^{1/m}$ gives leading limit $Y/m$.
+
+Choose now a nonzero real $Y_2\in\Hh_2$ and local initial data
+\[
+ w_0=\frac{1+\epsilon Y_2}{\norm{1+\epsilon Y_2}_{p_0}}
+ \qquad (\epsilon>0\text{ sufficiently small}).
+\]
+They are smooth and positive. By \eqref{eq:Pseries} and $\av{Y_2}=0$, the leading harmonic equals $\epsilon Y_2+O_{L^2}(\epsilon^2)$ and is nonzero for sufficiently small $\epsilon$. Thus no strictly smaller geometric base can replace $a$ even locally for every smooth positive initial datum. This completes the proof of Theorem~\ref{thm:main}.
+
+\section{The endpoint subfamilies in Proposition~\ref{prop:edge}}
+For $q=1$, $H=1$ and normalization gives the result immediately. For $m=1$, $A_1$ is the average over $\{v,-v\}$ and $A_1^*$ reads the result on the corresponding unoriented line. The first iterate is therefore even and positive. Thereafter the normalized map is just $u\mapsto u^a/\norm{u^a}_n$, $a=(q-1)/(n-1)<1$. Thus
+\[
+ u_j=\frac{u_1^{a^{j-1}}}{\norm{u_1^{a^{j-1}}}_n}\qquad(j\ge1).
+\]
+For positive continuous $u_1$, the logarithm is uniformly bounded and Taylor expansion gives
+\[
+ a^{-(j-1)}(u_j-1)\longrightarrow \log u_1-\av{\log u_1}
+\]
+uniformly. The rate is sharp whenever the first even iterate is nonconstant. The radial function equals $u$ for $m=1$. This proves Proposition~\ref{prop:edge}.
+
+\paragraph{Acknowledgment.}
+Generative AI tools assisted with mathematical exploration, proof development, and preparation of the manuscript. The author takes responsibility for the mathematical statements and their verification.
+
+\begin{thebibliography}{99}
+\bibitem{Boyd} D.~W.~Boyd, The power method for $\ell^p$ norms, \emph{Linear Algebra Appl.} \textbf{9} (1974), 95--101.
+\bibitem{Cai} X.~Cai, G.~Leng, Y.~Wu and D.~Xi, Affine dual Minkowski problems, \emph{Adv. Math.} \textbf{467} (2025), 110184, \href{https://doi.org/10.1016/j.aim.2025.110184}{doi:10.1016/j.aim.2025.110184}.
+\bibitem{Cai2} X.~Cai, G.~Leng, Y.~Wu and D.~Xi, Minkowski problems of centro-section measures, \emph{Adv. Math.} \textbf{486} (2026), 110743, \href{https://doi.org/10.1016/j.aim.2025.110743}{doi:10.1016/j.aim.2025.110743}.
+\bibitem{Fish} A.~Fish, F.~Nazarov, D.~Ryabogin and A.~Zvavitch, The unit ball is an attractor of the intersection body operator, \emph{Adv. Math.} \textbf{226} (2011), 2629--2642.
+\bibitem{Gardner} R.~J.~Gardner, The dual Brunn--Minkowski theory for bounded Borel sets: dual affine quermassintegrals and inequalities, \emph{Adv. Math.} \textbf{216} (2007), 358--386.
+\bibitem{LT} Y.~Lin and Z.~Tang, Fixed and periodic shapes of bi-dual intersection operators with integer indices, \href{https://arxiv.org/abs/2611.23812v2}{arXiv:2611.23812v2}, 15 December 2026; Y.~Lin, Fixed and periodic points of bi-dual intersection operators, version 1, 18 November 2026.
+\bibitem{LX} C.~Lin and G.~Xiong, Fixed and periodic points of the intersection body operators of lower orders, \href{https://arxiv.org/abs/2510.26381v3}{arXiv:2510.26381v3}, 9 December 2025.
+\bibitem{MSY} E.~Milman, S.~Shabelman and A.~Yehudayoff, Fixed and periodic points of the intersection body operator, \emph{Invent. Math.} \textbf{241} (2025), 509--558.
+\bibitem{Spektor} S.~Spektor, Quantitative stability of the intersection body operator near the ball, and the dynamical origin of the two-dimensional degeneracy, \href{https://arxiv.org/abs/2607.09412}{arXiv:2607.09412}, July 2026.
+\bibitem{Wang1} Z.~Wang, Global convex intersection-body dynamics and fixed-frame polar limits, 29 December 2026, \href{https://doi.org/10.5281/zenodo.25741552}{doi:10.5281/zenodo.25741552}.
+\bibitem{Wang2} Z.~Wang, Periodic intersection bodies and global attraction modulo linear maps, 1 January 2027, \href{https://doi.org/10.5281/zenodo.25861286}{doi:10.5281/zenodo.25861286}.
+\end{thebibliography}
+\end{document}

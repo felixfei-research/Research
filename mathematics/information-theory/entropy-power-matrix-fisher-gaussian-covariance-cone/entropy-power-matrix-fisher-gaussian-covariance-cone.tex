@@ -1,0 +1,224 @@
+\documentclass[11pt]{article}
+\usepackage[margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\N}{\mathcal N}
+\title{Entropy power and matrix Fisher information on the Gaussian covariance cone}
+\author{Dongting Fei}
+\date{January 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We disprove the proposed concavity of entropy power as a function of the full additive Gaussian noise covariance, raised by Payaró and Palomar in 2009. A two-dimensional smooth positive Gaussian-decaying input already suffices, and even differential entropy has positive curvature in the same covariance direction. More precisely, the directions of universal concavity are exactly the positive or negative semidefinite directions. For log-concave inputs, by contrast, we prove that the Fisher-information matrix is Loewner convex and its inverse Loewner concave on the whole open covariance cone, including indefinite directions. An exact weighted divergence identity gives the curvature deficit and all its equality directions.
+\end{abstract}
+
+\section{Introduction}
+Let $X$ be a random vector in $\R^n$ and $G_C$ an independent centered Gaussian vector of positive definite covariance $C$. Write
+\[
+h(C)=h(X+G_C),\qquad
+\N(C)=(2\pi e)^{-1}\exp(2h(C)/n).
+\]
+Costa's inequality \cite{costa} gives concavity on every increasing scalar Gaussian-noise ray. Payaró and Palomar \cite[Section V, after Remark 10]{pp} asked whether $\N(C)$ is concave in the entire noise covariance, and reported numerical evidence for it. They identified the possible indefiniteness of the pointwise negative log-density Hessian as the obstacle to their proof. Their question is different from the matrix-coefficient inequality of Liu, Liu, Poor and Shamai \cite{llps}, whose universal statement was disproved by Courtade, Han and Wu \cite{chw}: in their formulation the intermediate covariance involves a matrix square root, rather than the affine interpolation of covariances considered here.
+
+We give a counterexample to the full covariance concavity, and classify the directions along which concavity is universal. A small periodic perturbation of a broad Gaussian produces the negative weighted Hessian contraction responsible for the failure.
+
+The second part concerns log-concave inputs. For them entropy power is concave on the full covariance cone by the entropy Hessian identities. We prove a stronger and genuinely matrix-valued statement for the Fisher-information matrix and its inverse. In particular, the inverse is Loewner concave with respect to arbitrary covariance interpolation, extending the scalar isotropic reciprocal Fisher-information concavity of Toscani \cite{toscani}. A calculation in an indefinite covariance direction has a weighted trace that need not be positive pointwise. Our key observation is that a weighted divergence identity converts it to a sum of two nonnegative quadratic expressions, without a commutation or covariance-order assumption.
+
+\section{Covariance derivatives and universal directions}
+For the density $p=p_C$ of $X+G_C$ put $V=-\log p$, $H=\nabla^2 V$, and
+\[
+F=J(C)=\int p\,(\nabla\log p)(\nabla\log p)^\top=\E H .
+\]
+Here and below expectations are with respect to $p$. For a symmetric matrix $D$ consider the path $C+tD$ on any interval within the positive definite cone; $D$ need not be semidefinite. Write $\Delta_D=\sum_{i,j}D_{ij}\partial_i\partial_j$. The Gaussian kernel satisfies $\partial_t p=\frac12\Delta_Dp$. Differentiating $V$ and integrating by parts gives
+\begin{align}
+\partial_t V&=\tfrac12\Delta_D V-\tfrac12 \nabla V^\top D\nabla V,\\
+\partial_t H&=\tfrac12\Delta_DH-HDH-(D\nabla V)\cdot\nabla H. \label{evol}
+\end{align}
+The operator $\Delta_D-(D\nabla V)\cdot\nabla$ integrates to zero against $p$, whether or not $D$ is positive. Integration by parts gives the classical density and Fisher covariance derivative identities, expressed in our notation as
+\begin{align}
+h'&=\tfrac12\tr(DF),&
+F'&=-\E(HDH)=-Q,&
+h''&=-\tfrac12\E\tr(HDHD), \label{entropyhessian}\\
+\frac{\N''}{\N}&=\frac{(\tr(DF))^2}{n^2}-\frac1n\E\tr(HDHD). \label{powerhessian}
+\end{align}
+These agree with the covariance Hessian formulas in \cite{pp}.
+
+The formulas apply directly to compactly supported input measures after positive definite Gaussian smoothing. Indeed, on compact covariance neighborhoods, differentiating their Gaussian kernels shows polynomial bounds on all fixed-order derivative ratios, and Gaussian tail bounds on the densities. We will also justify their use for the specific unbounded inputs needed below.
+
+\begin{theorem}\label{directions}
+For a fixed symmetric matrix $D$, the entropy and entropy power are concave along every path $C+tD\succ0$ for all inputs with finite displayed entropies if and only if $D$ is positive or negative semidefinite. For each indefinite $D$, in its given dimension and at every prescribed positive definite covariance $C_0$, there is a smooth strictly positive Gaussian-decaying input for which both $h''$ and $\N''$ in direction $D$ are strictly positive.
+\end{theorem}
+
+The sufficient direction follows from \eqref{entropyhessian}--\eqref{powerhessian}. For semidefinite $D$, write $D=\pm A$, $A\ge0$. The matrix $A^{1/2}HA^{1/2}$ is symmetric, so
+\[
+\E\tr(HDHD)=\E\|A^{1/2}HA^{1/2}\|_F^2
+\ge \frac{(\tr(DF))^2}{n}.
+\]
+For a general input law approximate it by normalized restrictions to increasing balls. After convolution, the corresponding unnormalized densities $g_R$ increase pointwise to $g=p_C$. The positive part of $g_R\log g_R$ increases; its negative part increases on $\{g\le e^{-1}\}$ and is bounded by $e^{-1}$ on the finite-measure complement. Both entropy integrals converge when the limiting entropy exists. Normalization factors tend to one. The three-point concavity inequalities for the approximants therefore pass to the limit at all finite entropy values. It remains to prove necessity.
+
+\subsection{A two-dimensional periodic counterexample}
+Use the normalized Lebesgue measure on $[0,2\pi]^2$, and set
+\[
+D_0=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
+u(x,y)=\epsilon(\cos x+\cos y)+a\epsilon^2\cos x\cos y.
+\]
+Let $q=e^u$ and $K=-\nabla^2u$. The relevant contraction is
+\[
+\tr(KD_0KD_0)=2(K_{11}K_{22}+K_{12}^2).
+\]
+We show that its mean against $q$ is negative for $a=-3/4$ and all sufficiently small nonzero $\epsilon$. Write $c_x=\cos x$, $s_x=\sin x$ and similarly for $y$. Thus
+\[
+K_{11}=\epsilon c_x+a\epsilon^2c_xc_y,\quad
+K_{22}=\epsilon c_y+a\epsilon^2c_xc_y,\quad
+K_{12}=-a\epsilon^2s_xs_y.
+\]
+The product $qK_{11}K_{22}$ has vanishing mean through order three. At order four use
+\[
+q=1+\epsilon(c_x+c_y)+\epsilon^2
+\bigl[a c_xc_y+\tfrac12(c_x+c_y)^2\bigr]+O(\epsilon^3).
+\]
+The terms surviving integration give $(a^2+3a+1)\epsilon^4/4$. The contribution of $qK_{12}^2$ is $a^2\epsilon^4/4+O(\epsilon^5)$. All error terms are uniform on the torus. Therefore, with $\langle\cdot\rangle$ denoting the normalized torus integral,
+\[
+\langle q\,\tr(KD_0KD_0)\rangle
+=\frac{\epsilon^4}{2}(2a^2+3a+1)+O(\epsilon^5).
+\]
+At $a=-3/4$ the leading coefficient equals $-1/16$. Choosing a fixed sufficiently small positive $\epsilon$ gives a strict negative sign. The sign is unchanged by normalizing $q$.
+
+We transfer the calculation to a genuine density on $\R^2$ by putting
+\[
+p_R(x,y)=Z_R^{-1}\gamma_{R^2 I_2}(x,y)q(x,y),\qquad
+Z_R=\int_{\R^2}\gamma_{R^2 I_2}q ,
+\]
+where $\gamma_C$ is the centered Gaussian density of covariance $C$. Its negative log-density Hessian is $R^{-2}I_2+K$. For every continuous periodic function $b$,
+$\int\gamma_{R^2I_2}b$ tends to $\langle b\rangle$ as $R\to\infty$: first prove this for trigonometric polynomials by the Gaussian characteristic function and then approximate uniformly. Since $q,K$ are bounded, we conclude
+\[
+\lim_{R\to\infty}\int p_R\,
+\tr\big[(R^{-2}I_2+K)D_0(R^{-2}I_2+K)D_0\big]
+=\frac{\langle q\,\tr(KD_0KD_0)\rangle}{\langle q\rangle}<0.
+\]
+Fix a finite sufficiently large $R$; the input $X$ is now chosen with this density $p_R$.
+
+The same strict sign holds after a small positive definite smoothing $\delta I_2$. To check continuity, the convolved density is exactly
+\[
+p_R*\gamma_{\delta I_2}(z)
+=Z_R^{-1}\gamma_{(R^2+\delta)I_2}(z)
+\,\E q\left(\frac{R^2 z}{R^2+\delta}
++G_{\frac{R^2\delta}{R^2+\delta}I_2}\right).
+\]
+The last factor is bounded above and below by positive constants independent of $\delta\ge0$, and its fixed-order derivatives are bounded on compact $\delta$ intervals. Thus the Hessians converge pointwise as $\delta\downarrow0$ and are uniformly bounded; the densities have uniform Gaussian tails. Dominated convergence proves the strict sign at all sufficiently small $\delta>0$. The same derivative bounds justify \eqref{entropyhessian}--\eqref{powerhessian} for this input at positive covariance points. In particular at $C=\delta I_2$, they give both $h''(C;D_0)>0$ and $\N''(C;D_0)>0$.
+
+For any indefinite $D$ in dimension $n$, there is an invertible linear congruence taking $D$ into block diagonal form with the first block $D_0$ and remaining symmetric block $D_1$. To see this, take one positive and one negative eigenvector, rescale their absolute eigenvalues to one, and rotate that plane by $\pi/4$. In these coordinates use the input just constructed in the first two dimensions, tensoring with an independent Gaussian of covariance $L I_{n-2}$ in the others. At block diagonal covariance $C$ with first block $\delta I_2$ and second block $I_{n-2}$, the contribution to $h''$ from the latter Gaussian is
+$-\tr(D_1^2)/(2(L+1)^2)$, which tends to zero. Taking $L$ sufficiently large leaves $h''>0$, and hence $\N''>0$, both at the specified block covariance and in the limit at covariance zero (the latter Gaussian contribution is $-\tr(D_1^2)/(2L^2)$). Undo the congruence; entropy changes by an additive constant and entropy power by a positive multiplicative constant. The constructed input in each dimension also has the strict sign at covariance zero, understood as the limit of the Hessian expression. This expression is continuous as a small positive definite covariance tends to zero, not only along isotropic covariances: completing the square in the Gaussian-envelope convolution gives the same expression as above, with $R^2I_2+\delta I_2$ replaced by $R^2I_2+C$, conditional mean $R^2(R^2I_2+C)^{-1}z$, and conditional covariance $R^2I_2-R^4(R^2I_2+C)^{-1}$. The same bounded periodic factors and derivatives give dominated convergence. The tensor-product Gaussian and any fixed linear change of coordinates preserve this continuity (the total Gaussian envelope may be anisotropic, for which the same Gaussian conditioning argument applies). Given a prescribed $C_0\succ0$, dilate the resulting input by $L$: the entropy of $LX+G_{C_0+tD}$ is $n\log L+h(X+G_{(C_0+tD)/L^2})$, and its entropy power is multiplied by $L^2$. For sufficiently large $L$, the strict sign survives at $C_0/L^2$, and the direction scaling by $L^{-2}$ does not change the sign. This proves Theorem \ref{directions}.
+
+\section{Operator curvature for log-concave inputs}
+
+\begin{theorem}\label{operator}
+Let $X$ have a log-concave probability law on $\R^n$ (possibly supported on a proper affine subspace). On the whole open positive definite covariance cone:
+\begin{enumerate}
+\item The Fisher-information matrix $J(C)$ is Loewner convex and $J(C)^{-1}$ is Loewner concave.
+\item The effective covariance $J(C)^{-1}-C$ is Loewner concave and nondecreasing in the positive semidefinite order. Also $\det[J(C)^{-1}]^{1/n}$ is concave.
+\item At any $C$ and in any symmetric direction $D$, let $H,F,Q$ be as in \eqref{entropyhessian}. For $v\in\R^n$ define
+\[
+c=F^{-1}Qv,\qquad w_v(x)=D H(x)v-c .
+\]
+Then the exact curvature identity is
+\begin{equation}\label{identity}
+v^\top(F''-2QF^{-1}Q)v
+=\E[(\operatorname{div}w_v-\nabla V\cdot w_v)^2]
++\E[w_v^\top H w_v].
+\end{equation}
+The right side vanishes precisely when $D H(x)v$ is constant in $x$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Regularity}
+For such inputs and any positive definite covariance, $p$ is positive, log-concave by Prékopa's theorem, and real analytic by Gaussian convolution. We record bounds ensuring the calculations for all covariance directions are legitimate.
+
+A log-concave probability on its affine span has exponentially decaying tails (the point-mass case is immediate); hence convolution with Gaussians in a compact subset of positive definite covariances has a uniform density bound $p_C(x)\le A e^{-a|x|}$. Indeed split the convolution into input points of norm at most $|x|/2$ and the complementary exponentially small probability. For a lower bound, take a fixed ball with positive input mass and use the minimum Gaussian kernel on that ball, giving $p_C(x)\ge A^{-1}e^{-A(1+|x|^2)}$. Differentiations of Gaussian kernels in space and covariance produce the kernel times polynomials in the displacement, with coefficients uniformly bounded on compact covariance neighborhoods. Dividing the integral of the absolute value by $p_C(x)$ amounts to taking a conditional displacement moment. On $|x-X|\le R(1+|x|)$ this is polynomially bounded; on the complement, for sufficiently large fixed $R$, the Gaussian decay of the kernel absorbs the lower-bound exponent of $p_C(x)$ and leaves an integrable uniform bound. Thus every fixed-order density derivative ratio used here grows at most polynomially; the same holds for logarithmic derivatives and for derivatives in covariance directions.
+
+These estimates justify all differentiations of finite expectations and all integrations by parts via cutoff, using exponential tails. In particular $F=\E H$ is positive definite: if a directional score vanished identically, the positive integrable density would be invariant along a line.
+
+\subsection{Matrix evolution and the divergence identity}
+In addition to $F'=-Q$, differentiating $Q=\E(HDH)$ using \eqref{evol} and the product rule gives
+\[
+F''=2\E(HDHDH)
++\E\left[\sum_{a,b=1}^n D_{ab}(\partial_a H)D(\partial_b H)\right].
+\]
+Indeed the terms $\E[(\Delta_D-(D\nabla V)\cdot\nabla)(HDH)]$ vanish and the remaining product derivative gives the second term displayed. The third derivative tensor of $V$ is symmetric. For fixed $v$ the matrix $T_v=\nabla(Hv)$ is therefore symmetric, and the contraction of the second term with $v$ is
+\[
+\E\tr(DT_v DT_v)=\E\tr[(\nabla w_v)^2].
+\]
+This trace need not be pointwise nonnegative when $D$ is indefinite.
+
+We use the following integration identity for a vector field $w$, not assumed to be a gradient:
+\begin{equation}\label{divergence}
+\E[(\operatorname{div}w-\nabla V\cdot w)^2]
+=\E\tr[(\nabla w)^2]+\E(w^\top H w).
+\end{equation}
+For completeness, integrate its left side once by parts as
+$-\E w_i\partial_i(\partial_jw_j-V_jw_j)$, with summation over repeated indices. Integrating the term $-\E w_i\partial_j\partial_i w_j$ by parts in $j$ gives
+$\E(\partial_jw_i-V_jw_i)\partial_iw_j$.
+The terms containing $V_j\partial_i w_j$ cancel, leaving the two terms on the right. Our vector fields and their derivatives have polynomial growth by the preceding bounds, so the calculation is valid.
+
+With $c=F^{-1}Qv$, completing the weighted square gives
+\[
+v^\top(\E HDHDH-QF^{-1}Q)v
+=\E[w_v^\top H w_v].
+\]
+Substituting this identity and \eqref{divergence} into the formula for $F''$ proves \eqref{identity}. Since $H\ge0$, it yields
+\begin{equation}\label{ineqmatrix}
+F''\succeq2QF^{-1}Q\succeq0,\qquad
+(F^{-1})''=-F^{-1}(F''-2QF^{-1}Q)F^{-1}\preceq0.
+\end{equation}
+These hold at every covariance and for every symmetric $D$, and therefore prove the full-cone convexity and concavity.
+
+For $D\ge0$ we also have
+\[
+(F^{-1}-C)'=F^{-1}(Q-FDF)F^{-1}
+=F^{-1}\E[(H-F)D(H-F)]F^{-1}\succeq0.
+\]
+This proves order monotonicity of the effective covariance. Its concavity follows by subtracting the affine map $C$. The scalar determinant root is nondecreasing and concave on positive definite matrices; applying it to the Loewner concavity of $F^{-1}$ proves the remaining assertion.
+
+\subsection{Equality}
+Since $p$ is positive and real analytic, so is $V$. Its exponential tail implies $V(x)\ge a|x|-b$ with $a>0$. Thus each $V(x)-\xi\cdot x$ for $|\xi|<a$ attains a minimum, so the image of $\nabla V$ contains an open ball. If $\det H$ vanished identically, Sard's theorem would force the image to have measure zero. Hence $\det H$ is a nonzero analytic function, and $H\succ0$ almost everywhere. From \eqref{identity}, equality forces $w_v=0$ almost everywhere, and therefore everywhere by continuity. Conversely, if $D H(x)v$ is constant then its $H$-weighted average yields exactly $c$, and both terms in \eqref{identity} vanish.
+
+In particular, the entire inverse Fisher curvature matrix vanishes at $(C,D)$ precisely when $DH(x)$ is constant in $x$. When $D$ is invertible, this means $H$ is constant, equivalently the output is Gaussian (and by Gaussian deconvolution the input is Gaussian, with possibly singular covariance). For a nonzero singular $D$, use orthogonal coordinates $(x,y)$ in $\operatorname{ran}D\oplus\ker D$. Constancy of $DH$ and symmetry of the Hessian imply
+\[
+V(x,y)=\tfrac12 x^\top A x+x^\top B y+\ell^\top x+V_0(y)
+\]
+with constant $A\succ0$, $B,\ell$. Positivity of $A$ follows from the existence of a point where $H\succ0$. Completing the square shows that the output, after the indicated affine shear, has an independent Gaussian factor of dimension $\operatorname{rank}D$. Conversely this structure makes the entire curvature vanish. This is a characterization at the output density, without assuming a corresponding shear for the unsmoothed input.
+
+\section{Entropy power for log-concave input}
+For log-concave input the positive semidefiniteness of $H$ implies for every symmetric $D$
+\[
+\E\tr(HDHD)=\E\|H^{1/2}DH^{1/2}\|_F^2
+\ge \frac{(\tr(DF))^2}{n}.
+\]
+As observed in the Hessian formulation of Payaró and Palomar \cite{pp}, this is sufficient for entropy-power concavity. Thus \eqref{entropyhessian}--\eqref{powerhessian} give concavity of entropy and entropy power on the entire covariance cone for this class, with no ordering restriction.
+
+Because $H$ is positive definite almost everywhere as above, $h$ is strictly concave in every nonzero covariance direction. For entropy power, equality in \eqref{powerhessian} requires simultaneous equality in the trace Cauchy--Schwarz and expectation Jensen inequalities. Hence $H^{1/2}DH^{1/2}=c I_n$ almost everywhere for a single constant $c$. If $D\ne0$, then $c\ne0$, $D$ is invertible, and $H=cD^{-1}$ is constant, so the output is Gaussian. Conversely, for a Gaussian output with covariance $\Sigma$, entropy-power curvature in direction $D$ vanishes exactly when $D$ is proportional to $\Sigma$. These conclusions distinguish the positive log-concave theory from the explicit unrestricted counterexamples of Theorem \ref{directions}.
+
+\section*{Acknowledgment}
+OpenAI models assisted the research and manuscript preparation.
+
+\begin{thebibliography}{9}
+\bibitem{costa} M.~H.~M. Costa, A new entropy power inequality,
+\emph{IEEE Trans. Inform. Theory} \textbf{31} (1985), 751--760.
+\bibitem{pp} M.~Payaró and D.~P. Palomar, Hessian and concavity of mutual information, differential entropy, and entropy power in linear vector Gaussian channels,
+\emph{IEEE Trans. Inform. Theory} \textbf{55} (2009), 3613--3628.
+\href{https://doi.org/10.1109/TIT.2009.2023749}{doi:10.1109/TIT.2009.2023749}.
+\bibitem{llps} R.~Liu, T.~Liu, H.~V. Poor, and S.~Shamai, A vector generalization of Costa's entropy-power inequality with applications,
+\emph{IEEE Trans. Inform. Theory} \textbf{56} (2010), 1865--1879.
+\bibitem{chw} T.~A. Courtade, G.~Han, and Y.~Wu, Counterexample to the vector generalization of Costa's entropy power inequality, and partial resolution,
+\emph{IEEE Trans. Inform. Theory} \textbf{64} (2018), 5453--5454.
+\bibitem{toscani} G.~Toscani, A concavity property for the reciprocal of Fisher information and its consequences on Costa's EPI,
+\emph{Physica A} \textbf{432} (2015), 35--42.
+\href{https://doi.org/10.1016/j.physa.2015.03.018}{doi:10.1016/j.physa.2015.03.018}.
+\end{thebibliography}
+\end{document}

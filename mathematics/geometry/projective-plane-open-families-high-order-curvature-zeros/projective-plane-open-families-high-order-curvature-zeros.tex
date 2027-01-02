@@ -1,0 +1,127 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Pcal}{\mathcal P}
+\title{Open families of high-order curvature zeros in isometric embeddings of projective planes}
+\author{Felix Fei}
+\date{January 2, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every even integer $n\ge8$ there is a nonempty open set of positive definite binary forms of degree $2n-4$ such that every smooth nonnegatively curved metric on the real projective plane whose unique curvature zero has a leading form in this set admits a smooth isometric embedding in Euclidean four-space. Higher metric jets are unrestricted. A finite-type Euler-operator argument and generic homogeneous rank make every successive formal Gauss equation surjective on an open set of leading normal graph polynomials, while keeping its mean-curvature index equal to two. Exact local and relative isometric correction then give the global embedding.
+\end{abstract}
+
+\section{The assertion}
+The positive-curvature obstruction for a real projective plane in $\R^4$ follows from the normal Euler class \cite{goel}. In \cite{arbitrary} we showed that every smooth nonnegative curvature metric with at least two distinct zeros embeds, and that a unique zero with nonzero curvature Hessian or positive definite quartic leading curvature is impossible. On the other hand that work constructed two particular embeddable singleton-zero metrics, one with order-twelve curvature and another with infinitely flat curvature. We extend the finite-order existence result from individual examples to families with unrestricted higher Taylor coefficients. The general classification of singleton zeros asked for in \cite[Question 7.1]{goel} remains open.
+
+Let $\Pcal_j$ denote the real vector space of homogeneous binary forms of degree $j$, with its usual finite-dimensional topology. A positive definite form has strictly positive restriction to the unit circle in $\R^2$.
+\begin{theorem}\label{thm:main}
+For each even integer $n\ge8$ there is a nonempty open subset $\mathcal V_n$ of the positive definite cone in $\Pcal_{2n-4}$ with the following property. Let $g$ be any smooth metric on $\mathbb{RP}^2$ with $K_g\ge0$ and exactly one zero $p$. If in an orthonormal geodesic coordinate system at $p$ its first nonzero curvature polynomial has degree $2n-4$ and belongs to $\mathcal V_n$, then $(\mathbb{RP}^2,g)$ admits a smooth isometric embedding into $\R^4$, with either normal Euler number $2$ or $-2$.
+\end{theorem}
+The condition is on the leading polynomial in some orthonormal geodesic coordinate system. No conditions are imposed on higher Taylor coefficients or on the metric away from the zero beyond the stated positivity. The theorem asserts a nonempty open subset, not the entire positive definite cone.
+
+\section{Surjectivity in every homogeneous order}
+For $h=(h_1,h_2)\in\Pcal_n^2$ put
+\[
+ \mathcal K(h)=\det D^2h_1+\det D^2h_2\in\Pcal_{2n-4}.
+\]
+For $m\ge n$ consider the homogeneous linearization
+\[
+ L_{h,m}:\Pcal_m^2\longrightarrow\Pcal_{m+n-4},\qquad
+ (v_1,v_2)\longmapsto \sum_{i=1}^2
+ \operatorname{cof}(D^2h_i):D^2v_i.
+\]
+\begin{lemma}\label{lem:rank}
+For every $m\ge n$, the subset of $h\in\Pcal_n^2$ for which $L_{h,m}$ is onto is Zariski open dense, and hence also Euclidean open dense.
+\end{lemma}
+\begin{proof}
+The matrix entries of $L_{h,m}$ in monomial bases are polynomial (in fact linear) in the coefficients of $h$. It is sufficient to exhibit one $h$ attaining full row rank. At $h=(x^n,y^n)$ the map is
+\[
+ n(n-1)(x^{n-2}\partial_{yy}v_1+y^{n-2}\partial_{xx}v_2).
+\]
+The first component realizes every monomial of degree $m+n-4$ whose exponent of $x$ lies in $[n-2,m+n-4]$; the second realizes every one whose exponent of $x$ lies in $[0,m-2]$. These integer intervals cover the full range when $m\ge n$. The maximal-rank conditions therefore define the nonvanishing of at least one among finitely many polynomial minors, not all identically zero. Their union is open dense.
+\end{proof}
+
+We strengthen simultaneous surjectivity from a countable generic condition to an open condition. All adjoints below are Fischer adjoints: distinct monomials are orthogonal and the squared norm of $x^a y^b$ is $a!b!$. Multiplication by a variable is adjoint to its derivative. Write $r=n-2$, and let $C_i^{jk}(x)$ be the entries of $\operatorname{cof}D^2h_i(x)$ ($j,k=1,2$). These are homogeneous polynomials of degree $r$. The two components of the adjoint of $L_{h,m}$, acting on a homogeneous polynomial $P$ of degree $d=m+n-4$, are exactly
+\[
+ A_{i,h}P=\sum_{j,k=1}^2 x_jx_k C_i^{jk}(D)P,\qquad i=1,2.
+\]
+In particular there is no differentiation of the factors $x_jx_k$ in this formula. The operators have differential order $r$ and principal symbols
+\[
+ q_{i,h}(x,\xi)=x^T\operatorname{cof}D^2h_i(\xi)x.
+\]
+
+\begin{lemma}\label{lem:uniform}
+There is a Euclidean open dense subset $\mathcal U_c\subset\Pcal_n^2$ such that for every $h_0\in\mathcal U_c$ some neighborhood of $h_0$ has the following uniform property: $L_{h,m}$ is onto for all sufficiently large $m$ and for every $h$ in the neighborhood.
+\end{lemma}
+\begin{proof}
+Fix $x_0=(1,1)$ and consider the homogeneous binary forms $q_{i,h}(x_0,\xi)$, $i=1,2$, of degree $r$. Their resultant is polynomial in $h$. At the witness $h=(x^n,y^n)$ the forms are nonzero constant multiples of $\xi_1^r,\xi_2^r$, so the resultant is nonzero. Let $\mathcal U_c$ be the complement of its zero set. For $h\in\mathcal U_c$ the two forms are coprime over $\mathbb C$.
+
+For such a pair $q_1,q_2$, multiplication
+\[
+ \Pcal_{r-1}\oplus\Pcal_{r-1}\longrightarrow\Pcal_{2r-1},
+ \qquad (a,b)\longmapsto a q_1+b q_2
+\]
+is an isomorphism over $\R$ (injectivity follows from coprimeness and degree, and both dimensions are $2r$). It follows by multiplying monomials that the degree-$\ell$ products of the two forms span $\Pcal_\ell$ for every $\ell\ge2r-1$.
+
+Let $P$ be a polynomial satisfying both equations $A_{i,h}P=0$. Differentiate these equations in all monomials of order $r-1$ and evaluate at $x_0$. The principal coefficients of the resulting linear system on derivatives of $P$ of total order $2r-1$ are precisely the coefficients of the displayed degree-$2r-1$ products. The isomorphism therefore expresses all derivatives of order $2r-1$ as linear functions of the jet $J(P)$ of derivatives of order at most $2r-2$ at $x_0$. The lower-order coefficients arise only when derivatives hit the polynomial factors $x_jx_k$. All these expressions depend continuously on $h$ where the isomorphism is invertible. At each larger derivative order $\ell$, differentiate the original equations in all monomials of order $\ell-r$. The principal products now span $\Pcal_\ell$, so the same argument determines the derivatives of order $\ell$ uniquely from the lower jets. Consequently $J(P)=0$ implies that every higher derivative of $P$ at $x_0$ vanishes, and hence $P=0$.
+
+Set $\mathcal E=x\cdot D$, the Euler operator. For $|\alpha|\le2r-2$,
+\[
+ D^\alpha(\mathcal E P)(x_0)
+   = x_0\cdot (D D^\alpha P)(x_0) +|\alpha|D^\alpha P(x_0).
+\]
+Except for the top order, all derivatives on the right belong to $J(P)$; at the top order insert the already solved order-$2r-1$ derivatives. Thus there is a finite matrix $E_h$, continuous locally in $h\in\mathcal U_c$, such that
+\[
+ J(\mathcal E P)=E_h J(P)
+\]
+for every polynomial solution of the two adjoint equations. If moreover $P$ is homogeneous of degree $d$, then $E_hJ(P)=dJ(P)$, and $P\ne0$ implies $J(P)\ne0$. It follows that $d\le\|E_h\|$ in any fixed induced Euclidean matrix norm. On a small coefficient neighborhood with compact closure in $\mathcal U_c$ the matrix norms are uniformly bounded. Hence there are no nonzero homogeneous adjoint solutions of degrees above a common finite bound. This is exactly surjectivity of $L_{h,m}$ for all sufficiently large $m$, uniformly on that neighborhood.
+\end{proof}
+
+Identify the normal plane and the tangent plane with $\mathbb C$. The homogeneous graph
+\[
+ h^0(z)=|z|^{n-2}z^2= r_0^n e^{2i\theta}
+\]
+is polynomial for even $n$, with $r_0=|z|$. Its leading curvature and mean curvature follow from the polar Hessian in \cite[Proposition 4]{arbitrary}: for $h=r_0^n u(\theta)$ the three entries of the Hessian in the orthonormal polar frame, after division by $r_0^{n-2}$, are
+\[
+ n(n-1)u,\qquad (n-1)u',\qquad nu+u''.
+\]
+Here $u=e^{2i\theta}$ gives
+\[
+ \mathcal K(h^0)=(n-1)(n^2-4(2n-1))r_0^{2n-4}>0\quad(r_0>0),
+ \qquad H^{(n-2)}=(n^2-4)r_0^{n-2}e^{2i\theta}/2.
+\]
+The displayed strict sign holds for all integers $n\ge8$. The leading half-trace is nowhere zero on the circle and has index two. Both properties persist on a small nonempty open coefficient neighborhood $U\subset\Pcal_n^2$ of $h^0$ (positivity and nonvanishing are uniform on the circle; winding is invariant under small perturbation).
+
+Choose a point of $U\cap\mathcal U_c$, and apply Lemma~\ref{lem:uniform} to obtain a nonempty open subneighborhood $U_1\subset U$ on which all $m$ above a common threshold are surjective. For the remaining finitely many $m\ge n$, Lemma~\ref{lem:rank} gives open dense sets; their intersection with $U_1$ is nonempty open. We obtain a nonempty open set $U_2\subset U$ on which \emph{every} $L_{h,m}$ for $m\ge n$ is surjective. At any $h\in U_2$, $D\mathcal K(h)=L_{h,n}$ is onto. By the finite-dimensional submersion theorem, $\mathcal V_n=\mathcal K(U_2)$ is a nonempty open set of positive definite forms, and every $k\in\mathcal V_n$ has a preimage in $U_2$ satisfying simultaneous surjectivity. This is the property needed for arbitrary higher metric jets.
+
+\section{Formal solution and exact indexed embedding}
+Suppose $g$ satisfies the hypotheses of Theorem~\ref{thm:main} in geodesic coordinates at $p=0$. Fix its leading curvature form $k\in\mathcal V_n$ and a simultaneous preimage $h$ just obtained. Seek a formal normal function
+\[
+ \widetilde h=h+\sum_{m>n}h_m,\qquad h_m\in\Pcal_m^2.
+\]
+As in Goel's formal metric equation \cite[Lemma 4.3 and Proposition 6.3]{goel}, the requirement that $g-d\widetilde h\cdot d\widetilde h$ have flat curvature is
+\[
+ \langle Q U_{11},U_{22}\rangle-\langle Q U_{12},U_{12}\rangle
+ = K_g\det g,\qquad U_{ij}=(\nabla_g^2\widetilde h)_{ij},\quad
+ Q=(I-d\widetilde h\,g^{-1}d\widetilde h^T)^{-1}.
+\]
+The first nonzero equation is precisely $\mathcal K(h)=k$ in degree $2n-4$. At degree $m+n-4$ for each $m>n$, the new coefficient $h_m$ enters only via $L_{h,m}h_m$. Indeed the Christoffel symbols are $O(r)$ in geodesic normal coordinates, so their term in $\nabla_g^2h_m$ has degree at least $m$, not $m-2$; and $Q-I$ starts in degree $2n-2$. Products of two new or later terms have degree greater than $m+n-4$. All other terms of the equation are already specified by earlier terms and the metric jets. Surjectivity of $L_{h,m}$ solves the degree equation, with no bound or compatibility condition on the right-hand side. This gives formal vanishing of the residual curvature to all orders.
+
+Borel's theorem realizes these normal jets smoothly. The positive residual metric $g-d\widetilde h\cdot d\widetilde h$ near zero has curvature flat at zero. Its geodesic normal coordinates $X$ make its Taylor series Euclidean (every nonconstant normal-coordinate metric jet is a universal expression in curvature jets). Therefore $f=(X,\widetilde h)$ has induced metric agreeing to infinite order with $g$; its normal Taylor coefficients begin with $h$. The coordinate derivative of $X$ at zero is orthogonal, and the leading second form and half trace in that orthonormal frame are those of $h$. In particular, because $h\in U$, the first nonzero mean-curvature term has index two and $|B_f(x)|\ge c|x|^{n-2}$ for small $x\ne0$. A normal reflection reverses the index.
+
+Use the exact local correction of \cite[Lemmas 2--4]{proj} as generalized in \cite{arbitrary}. Its metric discrepancy is flat, and its needed second form lower bound can be $c|x|^q$ for any fixed finite $q$, not only $q=1$: in the slow flat envelope proof $|x|^{-q}$ has a subpower bound in the reserve, and rescaling by radius $R$ changes the lower bound here to $cR^{n-1}|x|^{n-2}$, only a fixed polynomial loss in $R^{-1}$. The relative oscillatory correction absorbs every fixed such loss by the initial scale choice and all-order waiting construction. Its hypotheses are thus satisfied. It yields an exact smooth local isometric embedding with the same full Taylor jet as $f$, and preserves the index-two leading mean curvature term. Embeddedness on a sufficiently small convex coordinate disk follows from the invertible tangential projection. The scalar shape form in the direction of the unit mean curvature is positive definite on the punctured disk, since the prescribed curvature is strictly positive there. As reviewed in \cite{arbitrary}, this guarantees the transverse, crossing and preferred-normal tests on the protection annuli.
+
+Finally apply the single-disk protected preparation of \cite[Section 4]{klein} in the form of \cite[Section 5]{arbitrary}. Here its geometric input is precisely an exact local index-two patch, strictly positive scalar shape off the center, finite-power second-form lower bound at the center, and local monotonicity of the radial metric coefficient in sufficiently small geodesic polar coordinates. All hold for the patch just constructed. The radial flat tangential core compression, compact annular positive normal shortening, and the supported relative correction preserve the central jet and supply the metric on the entire surface. The normal index of the patch carries the whole Euler obstruction of the scaled topological projective-plane embedding, so the exterior normal extends as in the cited preparation. Compact separation and the local projection preserve embedding isotopy, and the resulting global map is exactly isometric. The normal reflection gives either sign. This proves Theorem~\ref{thm:main}.
+
+\paragraph{Acknowledgment.} GPT-6.3 Astra assisted the mathematical exploration and manuscript preparation. The author is responsible for the result. The formal metric equation and relative oscillatory correction are credited to their respective sources.
+\begin{thebibliography}{9}
+\bibitem{goel} D. Goel, \emph{Every Surface Except the Projective Plane Embeds Smoothly in Four Dimensions Without Stretching or Shrinking}, version 4, December 24, 2026, \href{https://doi.org/10.5281/zenodo.25607909}{doi:10.5281/zenodo.25607909}.
+\bibitem{klein} F. Fei, \emph{Flat Klein bottles with nonzero normal Euler number}, manuscript, January 2, 2027.
+\bibitem{proj} F. Fei, \emph{Isometric embeddings of projective planes with nondegenerate flat points}, manuscript, January 2, 2027.
+\bibitem{arbitrary} F. Fei, \emph{Isometric embeddings of nonnegatively curved projective planes: arbitrary zero-curvature points}, manuscript, January 2, 2027.
+\end{thebibliography}
+\end{document}

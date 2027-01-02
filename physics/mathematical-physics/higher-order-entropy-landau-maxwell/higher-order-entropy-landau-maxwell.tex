@@ -1,0 +1,263 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ga}{\gamma}
+\newcommand{\dd}{\mathrm d}
+\title{Higher-order entropy sign failures for Landau--Maxwell dynamics}
+\author{Dongting Fei}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+The alternating-sign hierarchy for entropy derivatives of the spatially homogeneous Landau equation with Maxwellian molecules fails even for smooth, strictly positive initial data of isotropic covariance arbitrarily close to the Maxwellian in relative entropy. We establish a mechanism transferring heat-flow entropy sign failures to Landau--Maxwell dynamics in the same dimension. A radial version transfers the one-dimensional fifth-order heat-flow counterexample to radial Landau--Maxwell solutions in every dimension at least two. In dimensions at least forty-one, the third-order sign fails. We also construct an explicit fixed radial Gaussian-polynomial perturbation of the Maxwellian whose signed entropy derivatives fail at arbitrarily large orders and arbitrarily late times.
+\end{abstract}
+
+\section{Introduction}
+Let $d\geq2$. For a probability density $f=f_t$ on $\R^d$ we consider
+\begin{equation}\label{landau}
+ \partial_t f=\nabla_v\cdot\int_{\R^d}a(v-w)
+ \big(f(w)\nabla_vf(v)-f(v)\nabla_wf(w)\big)\,\dd w,\qquad
+ a(v)=\frac{|v|^2 I-v\otimes v}{d-1}.
+\end{equation}
+Write $H(f)=\int f\log f$ and let $\ga$ be the standard Gaussian density. The signs in McKean's super-$H$ hierarchy \cite{McKean,Tabary} are
+\begin{equation}\label{sign}
+ (-1)^m\frac{\dd^m}{\dd t^m}H(f_t)\geq0,\qquad m\geq1.
+\end{equation}
+The first sign holds by the $H$-theorem. Complete monotonicity fails for the Boltzmann equation \cite{Lieb,Olaussen}, and counterexamples even to the second sign are known for several kinetic models \cite{Silvestre,Coulomb}. For the Landau--Maxwell equation, Tabary \cite{Tabary} proved the second sign for sufficiently balanced directional temperatures. Jiang, Qiu, Hao and Liu \cite{JQHL} established the second sign for all initial data of finite mass and energy, in every dimension. Here we study the higher signs.
+
+For a probability measure $\mu$ on $\R^k$, put $H_\mu(s)=H(\mu*\ga_{2s})$, where $\ga_{2s}$ denotes the Gaussian density of covariance $2sI$. Let $\Delta_h F(s)=F(s+h)-F(s)$.
+\begin{theorem}[Same-dimensional transfer]\label{thm:transfer}
+Suppose $\mu$ is a probability measure on $\R^d$ with finite second moment and for some integer $m\geq1$, $s>0$ and $h>0$,
+\begin{equation}\label{heatneg}
+ (-1)^m\Delta_h^m H_\mu(s)<0.
+\end{equation}
+For every $\eta>0$ there exists a smooth, strictly positive, centered initial probability density $f_0$ with covariance $I$ and
+\[
+ H(f_0\mid\ga)<\eta,\qquad \|f_0-\ga\|_{L^1}<\eta,
+\]
+whose solution of \eqref{landau} satisfies $(-1)^m\frac{\dd^m}{\dd t^m}H(f_t)<0$ at some positive time.
+\end{theorem}
+\begin{theorem}[Radial transfer]\label{thm:radial}
+If \eqref{heatneg} holds for a compactly supported probability measure on $\R$, then the conclusions of Theorem~\ref{thm:transfer} hold in every dimension $d\geq2$ with $f_0$ radial.
+\end{theorem}
+Gu and Sellke \cite[Theorem~1]{GuSellke} proved the fifth-order heat-flow sign failure for a finitely supported scalar law. In dimension $41$, Kitamura \cite{Kitamura} answered the Fisher-information convexity problem of Zou, Fan, Gao and Wang \cite[Problem~(iii), Section~7.3]{ZFGW} negatively using a positive Schwartz density. By de Bruijn's identity, the latter gives a failure of the third signed derivative of entropy. These results give the following consequences of the transfer principles.
+\begin{corollary}\label{cor:orders}
+In every dimension $d\geq2$ the fifth sign in \eqref{sign} fails for a smooth, strictly positive radial Landau--Maxwell solution arbitrarily close initially to the Maxwellian in relative entropy and $L^1$. The same trajectory violates every higher-order sign at some positive time. In every dimension $d\geq41$ one can replace order five by order three, with isotropic covariance in place of radial symmetry.
+\end{corollary}
+There is also a simple explicit family giving failures arbitrarily far along thermal relaxation.
+\begin{theorem}[Explicit perturbations]\label{thm:poly}
+Let $P_d(S)=S^2-2(d+2)S+d(d+2)$. For every $0<\varepsilon<1/[4(d+2)]$ the radial density
+\[
+ f_0(v)=\ga(v)\big(1+\varepsilon P_d(|v|^2)\big)
+\]
+has mean zero and covariance $I$. For every integer $M\geq1$ and every $T>0$, its solution has an order $m\geq M$ and a time $t>T$ at which \eqref{sign} fails. Moreover, for fixed $h>0$ put $A_r=1-e^{-4rh}$ and
+\[
+ \varepsilon_m=C(A_2/A_3)^m,\qquad
+ C>\frac{3\E_\ga P_d^2}{\E_\ga P_d^3}.
+\]
+For every sufficiently large $m$ the corresponding initial density has a failure at order $m$. As $m\to\infty$, the relative-density perturbations $f_0/\ga-1$ tend to zero in all Gaussian-weighted polynomial Sobolev norms.
+\end{theorem}
+The transfer theorems localize near small clusters or thin spheres on the time scale of the square of their spatial width. On that scale, angular and Ornstein--Uhlenbeck diffusion yield Gaussian limits. Entropy differences pass to these limits even when the small structures are mixed with the Maxwellian. The explicit perturbations of Theorem~\ref{thm:poly} exploit a negative exponential coefficient in the entropy of a radial Ornstein--Uhlenbeck eigenfunction.
+
+\section{Isotropic dynamics and entropy limits}
+For a centered probability density of covariance $I$, $(a*f)(v)=a(v)+I$ and $\nabla_w\cdot a(v-w)=v-w$. Integrating by parts in \eqref{landau} yields
+\begin{equation}\label{isotropic}
+ \partial_t f=\Delta f+\nabla_v\cdot(vf)
+ +\frac{1}{d-1}\sum_{i<j}(v_i\partial_j-v_j\partial_i)^2 f.
+\end{equation}
+The angular and Ornstein--Uhlenbeck generators commute (see also \cite{DMN,Tabary}). Let $E_{ij}$ be the skew matrix sending $e_i$ to $e_j$ and $e_j$ to $-e_i$, and $R_t$ the diffusion on $SO(d)$ starting at the identity, given by the Stratonovich equation
+\[
+ \dd R_t=\sqrt{\frac{2}{d-1}}\sum_{i<j}E_{ij}R_t\circ\dd B_{ij}(t)
+\]
+for independent standard Brownian motions $B_{ij}$. If $X_0$ is centered with covariance $I$, then the law
+\begin{equation}\label{rep}
+ X_t=e^{-t}R_tX_0+\sqrt{1-e^{-2t}}Z
+\end{equation}
+with standard Gaussian $Z$ independent of $R_t,X_0$, solves \eqref{isotropic} and preserves these moments. Hence it solves the nonlinear equation \eqref{landau}. For radial $X_0$, the rotation leaves its law invariant, so the evolution is precisely the Ornstein--Uhlenbeck flow.
+
+If $X_0$ is compactly supported, the laws at positive time have strictly positive Schwartz densities, with entropy smooth in positive time and
+\begin{equation}\label{decay}
+ \lim_{t\to\infty}\frac{\dd^r}{\dd t^r}H(f_t)=0,\qquad r\geq1.
+\end{equation}
+These properties also hold for their mixtures with the invariant Gaussian. Indeed, express \eqref{rep} using the rotation heat kernel on the connected compact group $SO(d)$ and the Gaussian kernel. On compact positive time intervals the rotation kernel has positive minimum and bounded time derivatives. Derivatives of the conditional Gaussian kernel are bounded by a polynomial in $|v|$ times that kernel, uniformly in the bounded centers and allowed variances. Thus $|\partial_t^r f_t|\leq C_r(1+|v|)^{2r}f_t$, and $f_t$ has Gaussian upper and lower bounds. This justifies repeated differentiation of $f_t\log f_t$ under the integral. For $t\geq1$ the bounds can be taken uniform; the rotation heat kernel converges smoothly to Haar measure, and the Gaussian means and variances converge to zero and one. The differentiated integrands tend pointwise to zero, and dominated convergence gives \eqref{decay}.
+
+For such a trajectory, failure of the sign at order $k$ implies failure at every order $m>k$ somewhere on the same trajectory. Otherwise integration of the sign of order $m$ from $t$ to $L$, followed by $L\to\infty$ in \eqref{decay}, gives the sign of order $m-1$ at every positive time. Iterate to obtain a contradiction at order $k$.
+
+\begin{lemma}[Entropy under Gaussian convolution]\label{lem:entropy}
+Let $V_j\Rightarrow V$ in $\R^k$ and suppose $|V_j|^2$ are uniformly integrable. If $\sigma_j\to\sigma>0$ and $Z$ is an independent standard Gaussian, then
+\[
+ H(V_j+\sigma_j Z)\longrightarrow H(V+\sigma Z).
+\]
+\end{lemma}
+\begin{proof}
+The associated densities $p_j$ converge pointwise and are uniformly bounded, by weak convergence and uniform convergence of the Gaussian kernels. The squares of $|V_j+\sigma_j Z|$ are uniformly integrable. On compact sets $p_j\log p_j$ is bounded; on tails its positive part is bounded by $Cp_j$. For $u\geq0$, $b\geq0$,
+\[
+ -u\log u\leq bu+e^{-b-1}.
+\]
+Taking $b=|v|^2$ proves uniform smallness of the negative part on tails. This proves the lemma.
+\end{proof}
+Normalized truncations of any finite-second-moment input can therefore be substituted for it at the finitely many positive test times in \eqref{heatneg}; translation does not alter the heat entropy. Strict sign failure permits a compactly supported centered choice of $\mu$ in Theorem~\ref{thm:transfer}. Also, the fundamental theorem of calculus gives
+\begin{equation}\label{diff}
+ \Delta_h^m F(s)=\int_{[0,h]^m}F^{(m)}(s+u_1+\cdots+u_m)\,\dd u_1\cdots\dd u_m.
+\end{equation}
+A strict derivative sign failure for a smooth function thus yields a strict forward-difference failure on a sufficiently short mesh, and a strict forward-difference failure implies derivative failure somewhere on the mesh interval.
+
+\section{Transfer by small clusters}
+We prove Theorem~\ref{thm:transfer}. By Lemma~\ref{lem:entropy}, take $U\sim\mu$ centered and compactly supported. Choose $c\in\R^d$ with $|c|^2=d$ and nonzero coordinates of distinct absolute values. Let $G$ be the signed permutation group; the points $gc$ are distinct. Put
+\[
+ A(c)=I+a(c),\quad
+ \kappa_\epsilon=\left(\frac{d}{d+\epsilon^2\E|A(c)^{1/2}U|^2}\right)^{1/2},
+ \quad X_\epsilon=\kappa_\epsilon g(c+\epsilon A(c)^{1/2}U),
+\]
+with $g$ uniform on $G$, independent of $U$. Signed-permutation invariance makes the mean zero and covariance scalar. Its total second moment equals $d$, so the covariance is $I$ and \eqref{rep} defines an isotropic Landau--Maxwell trajectory.
+
+Fix $s>0$, condition on $g$, and rescale
+\[
+ Y_{\epsilon,g,s}=\frac{X_{\epsilon^2s}-\kappa_\epsilon gc}{\epsilon}.
+\]
+The pre-Gaussian part converges in law to $gA(c)^{1/2}U$ plus an independent centered Gaussian vector of covariance $2s a(gc)$. Indeed $\kappa_\epsilon=1+O(\epsilon^2)$, $e^{-\epsilon^2s}-1=O(\epsilon^2)$, and the rotation equation gives
+\[
+ \epsilon^{-1}(R_{\epsilon^2s}-I)gc
+ \ \Rightarrow\ \sqrt{\frac{2}{d-1}}\sum_{i<j}E_{ij}gc\,B_{ij}(s).
+\]
+In It\^o form the rotation has bounded drift and the stochastic remainder obtained by replacing $R_u$ by $I$ in the integrand is $o(\epsilon)$ in $L^2$: the It\^o isometry and bounded coefficients give $\E\|R_u-I\|^2=O(u)$. The same equation and moment inequalities for stochastic integrals give bounded moments of every fixed order of the rescaled increments. The limiting covariance is
+\[
+ \frac{2s}{d-1}\sum_{i<j}(E_{ij}gc)\otimes(E_{ij}gc)=2s a(gc).
+\]
+The independent Gaussian term of \eqref{rep} after rescaling has variance $(1-e^{-2\epsilon^2s})/\epsilon^2\to2s$. Since $A(gc)=gA(c)g^T$, the full limit has law $gA(c)^{1/2}(U+\sqrt{2s}Z)$. Lemma~\ref{lem:entropy} applies, using the uniform fourth moments of the pre-Gaussian part. Hence the Shannon entropy $h_d=-H$ of the component at time $\epsilon^2s$ is
+\begin{equation}\label{comp}
+ d\log\epsilon+h_d(U+\sqrt{2s}Z)+\tfrac12\log\det A(c)+o(1).
+\end{equation}
+
+For a random variable $X$ carrying a finite mixture label $L$ the entropy identity is
+\begin{equation}\label{label}
+ h_d(X)=H_{\rm disc}(L)+\E[h_d(X\mid L)]-H_{\rm disc}(L\mid X).
+\end{equation}
+The cluster labels can be recovered with probability tending to one by classifying according to the nearest center $\kappa_\epsilon gc$, because the centers are uniformly separated and the rescaled variables have bounded moments. The last term in \eqref{label} tends to zero by Fano's inequality. Writing $q_{\epsilon,t}$ for the full cluster law gives
+\begin{equation}\label{cluster}
+ h_d(q_{\epsilon,\epsilon^2s})=
+ d\log\epsilon+h_d(U+\sqrt{2s}Z)+\tfrac12\log\det A(c)+\log|G|+o(1).
+\end{equation}
+All limits here are needed at only finitely many fixed positive values of $s$.
+
+Fix an earlier scaled time $s_*>0$ smaller than the first test time in \eqref{heatneg}, and put $\delta_\epsilon=\epsilon^{1/4}$. The smooth initial density
+\[
+ f_0=(1-\delta_\epsilon)\ga+\delta_\epsilon q_{\epsilon,\epsilon^2s_*}
+\]
+has covariance $I$. Its subsequent solution is the same mixture with $q_{\epsilon,\epsilon^2s_*+t}$, because \eqref{isotropic} is linear and $\ga$ invariant. At each tested scaled time classify the binary mixture as cluster if the observation is within distance $\epsilon^{1/2}$ of some center. The Gaussian component's error is $O(\epsilon^{d/2})$, whereas the cluster component's error is $O(\epsilon^K)$ for any fixed $K$ by the rescaled moments. Hence the unconditional error $p_e=O(\epsilon^{d/2}+\delta_\epsilon\epsilon^K)$, and the conditional entropy of the binary label is bounded by the binary entropy of $p_e$, which is $o(\delta_\epsilon)$. Equations \eqref{label} and \eqref{cluster} therefore give the signed forward difference at time $\epsilon^2(s-s_*)$ and step $\epsilon^2h$ as
+\[
+ \delta_\epsilon(-1)^m\Delta_h^m H_\mu(s)+o(\delta_\epsilon).
+\]
+Constants in the mesh index cancel. For small $\epsilon$ this is negative, giving derivative failure at positive time by \eqref{diff}.
+
+Finally $\|f_0-\ga\|_1\leq2\delta_\epsilon$. Since the cluster at $\epsilon^2s_*$ has covariance $I$, \eqref{cluster} gives its relative entropy $d\log(1/\epsilon)+O(1)$. Convexity of relative entropy yields $H(f_0\mid\ga)\leq\delta_\epsilon H(q_{\epsilon,\epsilon^2s_*}\mid\ga)\to0$. Theorem~\ref{thm:transfer} follows.
+
+\section{Transfer by thin spheres}
+For Theorem~\ref{thm:radial}, let $U\sim\mu$ be compactly supported and centered. Put
+\[
+ r_\epsilon=\sqrt{d-\epsilon^2\E U^2},\qquad X_\epsilon=(r_\epsilon+\epsilon U)\Omega,
+\]
+with $\Omega$ independent and uniform on $S^{d-1}$. For small $\epsilon$ the radius is positive. The law is radial, centered and has covariance $I$. Its evolution is the Ornstein--Uhlenbeck flow. At time $\epsilon^2s$, conditional on $U=u$, the radius is distributed as $|\kappa e_1+\sigma Z|$, where
+\[
+ \kappa=e^{-\epsilon^2s}(r_\epsilon+\epsilon u),\qquad
+ \sigma=\sqrt{1-e^{-2\epsilon^2s}}.
+\]
+Its conditional density at $r>0$ is
+\begin{equation}\label{radker}
+ p_\epsilon(r\mid u)=(2\pi\sigma^2)^{-d/2}r^{d-1}
+ e^{-(r-\kappa)^2/(2\sigma^2)}J_d(r\kappa/\sigma^2),
+ \quad J_d(z)=\int_{S^{d-1}}e^{-z(1-\omega_1)}\,\dd\mathcal H^{d-1}(\omega).
+\end{equation}
+Elementary angular estimates give
+\begin{equation}\label{angular}
+ J_d(z)\sim (2\pi/z)^{(d-1)/2},\qquad
+ J_d(z)\leq C_d(1+z)^{-(d-1)/2}\quad(z\geq0).
+\end{equation}
+To see this, express the integral as $|S^{d-2}|\int_0^\pi e^{-z(1-\cos\theta)}\sin^{d-2}\theta\,\dd\theta$. On $[0,\pi/2]$ substitute $w=\sqrt z\,\theta$ and use Gaussian domination and dominated convergence; the interval $[\pi/2,\pi]$ contributes exponentially little. Bounded $z$ is handled directly.
+
+The density $\epsilon p_\epsilon(r_\epsilon+\epsilon y\mid u)$ of the scaled radius converges pointwise to the Gaussian density of mean $u$ and variance $2s$, by \eqref{radker}--\eqref{angular}. Extend this density by zero for $r_\epsilon+\epsilon y\leq0$. Uniformly for bounded $u$ it is dominated by
+\[
+ C(r/\kappa)^{(d-1)/2}e^{-c(y-u+O(\epsilon))^2}
+ \leq C'(1+|y|)^{(d-1)/2}e^{-c'y^2},
+\]
+using $J_d(z)\leq C_d z^{-(d-1)/2}$ for $z>0$, $\kappa=r_\epsilon+\epsilon u+O(\epsilon^2)$ and $\sigma/\epsilon\to\sqrt{2s}$. Entropy convergence for the scaled radius follows by domination, as do uniform moments of all fixed orders. For the unscaled radius $R$, $\E\log R\to\log\sqrt d$. This follows on $r\geq r_\epsilon/2$ from convergence in probability and uniform moments, and on $0<r<r_\epsilon/2$ from \eqref{radker}, which gives $p_\epsilon(r\mid u)\leq C\epsilon^{-d}r^{d-1}e^{-c/\epsilon^2}$. Its integral against $|\log r|$ tends to zero.
+
+A rotation-invariant density has Shannon entropy
+$h_d(X)=h_1(R)+(d-1)\E\log R+\log|S^{d-1}|$.
+With $q^{\rm rad}_{\epsilon,t}$ denoting this trajectory, it follows that
+\begin{equation}\label{shell}
+ h_d(q^{\rm rad}_{\epsilon,\epsilon^2s})
+ =\log\epsilon+h_1(U+\sqrt{2s}Z)+(d-1)\log\sqrt d+\log|S^{d-1}|+o(1).
+\end{equation}
+As before, choose an earlier positive scaled time $s_*$ and mix this smooth radial density with $\ga$ at weight $\delta_\epsilon=\epsilon^{1/4}$. Classify the observation as thin-sphere if its radius lies within $\epsilon^{1/2}$ of $r_\epsilon$. The Gaussian error is $O(\epsilon^{1/2})$, and the thin-sphere error is $O(\epsilon^K)$ for every fixed $K$, by the uniform scaled moments. Thus the conditional binary entropy is $o(\delta_\epsilon)$. By \eqref{shell} and \eqref{label} the signed forward difference equals $\delta_\epsilon(-1)^m\Delta_h^m H_\mu(s)+o(\delta_\epsilon)$, hence is negative. The initial mixture has relative entropy at most $\delta_\epsilon[\log(1/\epsilon)+O(1)]\to0$ and $L^1$ distance at most $2\delta_\epsilon$. Equation \eqref{diff} proves Theorem~\ref{thm:radial}.
+
+\begin{proof}[Proof of Corollary~\ref{cor:orders}]
+Gu--Sellke's fifth-order sign failure gives a strict finite-difference failure for a scalar heat-flow entropy; apply Theorem~\ref{thm:radial}. Kitamura's example gives nonconvexity of Fisher information in dimension $41$, hence a third entropy-derivative sign failure at positive time. Tensoring with independent broad Gaussians gives heat-flow examples in any higher dimension: the additional signed third entropy derivative tends to zero as the variances of those coordinates tend to infinity. Apply Theorem~\ref{thm:transfer}. The conclusion for higher orders follows from \eqref{decay}.
+\end{proof}
+
+\section{Explicit late-time sign failures}
+For $S=|v|^2$ under $\ga$, the chi-square moments are
+$\E_\ga S^j=\prod_{r=0}^{j-1}(d+2r)$. Thus
+\begin{equation}\label{moments}
+ \E_\ga P_d=\E_\ga SP_d=0,\quad
+ \E_\ga P_d^2=8d(d+2),\quad
+ \E_\ga P_d^3=64d(d+2)(d+8).
+\end{equation}
+The polynomial is bounded below by $-2(d+2)$, so the density of Theorem~\ref{thm:poly} is strictly positive and has mass one and covariance $I$. Also, $\Delta-v\cdot\nabla$ sends $P_d$ to $-4P_d$ as $\Delta S^2=4(d+2)S$ and $\Delta S=2d$. Gaussian reversibility yields relative density $1+\varepsilon e^{-4t}P_d$ at time $t$. Put $\phi(z)=(1+z)\log(1+z)-z$. Since the mass and covariance are fixed,
+\[
+ F(t):=H(f_t)-H(\ga)=\E_\ga\phi(\varepsilon e^{-4t}P_d).
+\]
+For every fixed $N\geq3$, Taylor's formula gives, uniformly on $z\geq-1/2$,
+\[
+ \phi(z)=\sum_{r=2}^N\frac{(-1)^r z^r}{r(r-1)}+O_N(|z|^{N+1});
+\]
+the rational derivatives of $\phi$ are bounded on this interval at orders at least two. In particular,
+\begin{equation}\label{expand}
+ F(t)=c_2\varepsilon^2e^{-8t}-c_3\varepsilon^3e^{-12t}+O(\varepsilon^4e^{-16t}),
+ \qquad c_2=\tfrac12\E_\ga P_d^2,\quad c_3=\tfrac16\E_\ga P_d^3>0.
+\end{equation}
+For each fixed $M$, this expansion can be differentiated $M$ times, with remainder $O_M(e^{-16t})$. Indeed, the $j$th derivative of the Taylor remainder, multiplied by $z^j$, is $O_{N,j}(|z|^{N+1})$ for $j\leq N+1$. Take $N\geq\max(M,3)$ and apply $(-4z\partial_z)^M$ under the Gaussian expectation, using the finite polynomial moments. This proves smoothness at zero as well.
+
+Suppose that all signs of orders $m\geq M$ hold for $t>T$. Then $G(s)=(-1)^M F^{(M)}(T+s)$ is completely monotone on $(0,\infty)$. The Bernstein representation theorem \cite{SSV} represents it as the Laplace transform of a positive measure $\nu$ on $[0,\infty)$. But \eqref{expand} gives
+\[
+ G(s)=A e^{-8s}-B e^{-12s}+O(e^{-16s}),\qquad A,B>0.
+\]
+There is no mass of $\nu$ below $8$, since positive mass on any interval $[0,r]$, $r<8$, contradicts boundedness of $e^{8s}G(s)$. With the integral anchored at a fixed $s_0>0$, dominated convergence gives $\lim_{s\to\infty}e^{8s}G(s)=\nu(\{8\})=A$. Positivity of the rest of $\nu$ implies $G(s)-Ae^{-8s}\geq0$, contrary to the displayed expansion. This establishes the fixed-density assertion.
+
+For the explicit sequence of amplitudes fix $h>0$, $A_r=1-e^{-4rh}$ and $\lambda=A_2/A_3\in(0,1)$. Put $\varepsilon_m=C\lambda^m$ with $C>c_2/c_3$. The $r$th Taylor term has multiplier $(-1)^m\Delta_h^m(e^{-4rt})|_{t=0}=A_r^m$. Upon division by $\varepsilon_m^2 A_2^m$, the first two terms in the signed difference sum to $c_2-Cc_3<0$. For every fixed $r\geq4$ the factor
+\[
+ \left[(A_r/A_2)\lambda^{r-2}\right]^m
+\]
+tends to zero by strict concavity of $r\mapsto\log(1-e^{-4rh})$. Truncate the Taylor expansion at a fixed $N$ large enough that $(2/A_2)\lambda^{N-1}<1$. The normalized absolute remainder in the forward difference is at most
+\[
+ C_{N,d}\frac{2^m\varepsilon_m^{N+1}}{\varepsilon_m^2 A_2^m}
+ = C'_{N,d}\left[(2/A_2)\lambda^{N-1}\right]^m\to0.
+\]
+The signed difference is negative for sufficiently large $m$, yielding derivative failure at some positive time by \eqref{diff}. Finally $f_0/\ga-1=\varepsilon_mP_d$ converges to zero in all Gaussian-weighted polynomial Sobolev norms, and its relative entropy tends to zero by \eqref{expand}. Theorem~\ref{thm:poly} follows.
+
+\paragraph{AI disclosure.}
+OpenAI models assisted the mathematical research and manuscript preparation.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}
+\setlength{\parskip}{0pt}
+\bibitem{McKean} H. P. McKean, Jr., Speed of approach to equilibrium for Kac's caricature of a Maxwellian gas, \emph{Arch. Ration. Mech. Anal.} \textbf{21} (1966), 343--367.
+\bibitem{Lieb} E. H. Lieb, Comment on Approach to equilibrium of a Boltzmann-equation solution, \emph{Phys. Rev. Lett.} \textbf{48} (1982), 1057.
+\bibitem{Olaussen} K. Olaussen, Extension of the Boltzmann H theorem, \emph{Phys. Rev. A} \textbf{25} (1982), 3393--3395.
+\bibitem{Silvestre} L. Silvestre, The entropy production is not always monotone for hard spheres or for Maxwell molecules, \href{https://arxiv.org/abs/2609.01753}{arXiv:2609.01753} (2026).
+\bibitem{Coulomb} J. Junn\'e, R. Winter and H. Yolda\c{s}, A counterexample to McKean's conjecture for the Landau--Coulomb equation, \href{https://arxiv.org/abs/2609.03847}{arXiv:2609.03847} (2026).
+\bibitem{Tabary} C. Tabary, On the monotonicity of the entropy production in the Landau--Maxwell equation, \href{https://arxiv.org/abs/2601.03107}{arXiv:2601.03107} (2026).
+\bibitem{JQHL} Y. Jiang, Z. Qiu, H. Hao and J. Liu, Monotonicity of the entropy production for the spatially homogeneous Landau equation with Maxwellian molecules in every dimension, \href{https://arxiv.org/abs/2611.40863}{arXiv:2611.40863} (2026).
+\bibitem{DMN} F. Delarue, S. Menozzi and E. Nualart, The Landau equation for Maxwellian molecules and the Brownian motion on $SO_N(\mathbb R)$, \emph{Electron. J. Probab.} \textbf{20} (2015), no.~92, 1--39.
+\bibitem{ZFGW} J. Zou, L. Fan, J. Gao and J. Wang, A hexagonal counterexample to log-convexity of Fisher information along the heat flow, \href{https://arxiv.org/abs/2605.18081v3}{arXiv:2605.18081v3} (2026).
+\bibitem{GuSellke} Y. Gu and M. Sellke, A counterexample to the Gaussian completely monotone conjecture, \href{https://arxiv.org/abs/2605.11656}{arXiv:2605.11656} (2026).
+\bibitem{Kitamura} K. Kitamura, Lean proof that Fisher information along the heat flow is not convex, \href{https://github.com/KitaKen1/fisher-information-nonconvexity/tree/a6ff274a04e5b6d813b6f06dc62d3d68a21ae31a}{formal proof repository}, 2026, revision a6ff274.
+\bibitem{SSV} R. L. Schilling, R. Song and Z. Vondra\v{c}ek, \emph{Bernstein Functions: Theory and Applications}, 2nd ed., De Gruyter, 2012.
+\end{thebibliography}
+\end{document}

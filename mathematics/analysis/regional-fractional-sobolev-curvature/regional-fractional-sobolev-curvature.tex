@@ -1,0 +1,273 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\HH}{\mathbb H}
+\title{The curvature coefficient in the regional fractional Sobolev inequality is positive}
+\author{Felix Dongting Fei}
+\date{January 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that the curvature coefficient in the boundary concentration expansion of Frank, Jin and Wang for the sharp regional fractional Sobolev inequality is strictly positive. An exact identity expresses this coefficient as a positive weighted square norm of the half-space optimizer, answering their open question without requiring an explicit optimizer. The proof combines a boundary-preserving conformal stress variation with the Euler--Lagrange equation. Consequently, whenever the half-space optimum is attained, every bounded $C^3$ domain has sharp regional fractional Sobolev constant strictly below the half-space constant, and all normalized minimizing sequences are relatively compact. This includes the full range $n\ge4s$, $1/2<s<1$.
+\end{abstract}
+
+\section{Sharp constants and the curvature question}
+Let $n\ge2$, $1/2<s<1$, $p=2n/(n-2s)$, $q=n+2s$, and write $\HH=\R^n_+=\{x_n>0\}$. For an open set $\Omega\subset\R^n$ set
+\[
+ I_\Omega[u]=\iint_{\Omega\times\Omega}
+                 \frac{(u(x)-u(y))^2}{|x-y|^{q}}\dd x\dd y,
+ \qquad
+ S(\Omega)=\inf_{0\ne u\in C_c^\infty(\Omega)}
+                  \frac{I_\Omega[u]}{\|u\|_{L^p(\Omega)}^2}.
+\]
+We use the same normalization of the regional energy as Frank--Jin--Wang \cite{FJW}.
+Frank, Jin and Xiong \cite{FJX} proved the existence of optimizers on $\HH$ when $n\ge4s$ and established a compactness criterion for bounded domains. Their strict comparison with the half-space constant assumed a flat boundary portion. Fall and Temgoua \cite{FT} removed the flatness assumption on bounded domains for $s$ sufficiently close to $1/2$, with a threshold depending on the domain. Frank, Jin and Wang \cite[Theorem 1.1]{FJW} obtained the estimate
+\begin{equation}\label{expansion}
+ S(\Omega)\le S(\HH)-\frac{c\Gamma_0 H(a)}{\lambda}
+                             +C\lambda^{-2s}
+\end{equation}
+for large $\lambda$, whenever $\partial\Omega$ is $C^3$ near $a$. Here $c,C>0$, and $H(a)$ is the mean curvature in their convention. In their equation (5) they defined
+\begin{equation}\label{Gamma}
+ \Gamma_0=
+ \iint_{\HH\times\HH}
+ \frac{(x_n-y_n)(|x'|^2-|y'|^2)(u(x)-u(y))^2}{|x-y|^{q+2}}
+ \dd x\dd y,
+\end{equation}
+where $u$ is a half-space optimizer radial in $x'$. They left the sign of $\Gamma_0$ as an explicit open question. We establish the following identity, which also holds without assuming the horizontal radial symmetry.
+
+\begin{theorem}\label{main}
+For any nonnegative optimizer $u\not\equiv0$ of $S(\HH)$,
+\begin{equation}\label{identity}
+ \Gamma_0=
+ \frac{2(n-2s)c_{n,s}}{(n+2s)(2s-1)}
+ \int_\HH x_n^{1-2s}u(x)^2\dd x>0,
+\end{equation}
+where
+\[
+ c_{n,s}=\int_{\R^{n-1}}\frac{\dd z}{(1+|z|^2)^{(n+2s)/2}}
+        =\frac{\pi^{(n-1)/2}\Gamma(s+1/2)}{\Gamma(n/2+s)}.
+\]
+\end{theorem}
+
+\begin{corollary}\label{domains}
+Assume that $S(\HH)$ is attained. If $\Omega$ has a $C^3$ boundary point with $H(a)>0$, then $S(\Omega)<S(\HH)$. In particular this holds for every nonempty bounded open set with $C^3$ boundary, and in this case $S(\Omega)$ is attained in the homogeneous regional Sobolev space $\dot H^s(\Omega)$. Every minimizing sequence normalized in that space is relatively compact. In particular these conclusions hold for $n\ge4s$.
+\end{corollary}
+
+\section{Integrability of the stress and weighted test}
+By homogeneity normalize $\int_\HH u^p=1$ and write $E=I_\HH[u]=S(\HH)$. The Euler--Lagrange relation in the regional homogeneous Sobolev space is
+\begin{equation}\label{EL}
+ \iint_{\HH\times\HH}\frac{(u(x)-u(y))(\phi(x)-\phi(y))}
+                                  {|x-y|^q}\dd x\dd y
+   =E\int_\HH u^{p-1}\phi\dd x .
+\end{equation}
+The normalization is without loss since \eqref{identity} is quadratic in $u$. We use the half-space estimates of \cite[Proposition 2.2]{FJW}, following the bounds in \cite{FJX} and the boundary regularity of Fall--Ros-Oton. These estimates apply after rescaling the optimizer by a positive constant to put its equation in the normalization of \cite[eq.~(7)]{FJW}. Write $\beta=2s-1\in(0,1)$ and $a=n+\beta-1$. They give
+\begin{equation}\label{decay}
+ |u(x)|\le Cx_n^\beta(1+|x|)^{-a},\qquad
+ |\nabla u(x)|\le Cx_n^{\beta-1}(1+|x|)^{-a}
+                 +Cx_n^\beta(1+|x|)^{-a-1}.
+\end{equation}
+In particular, $u$ is smooth in the half-space.
+
+The following weighted integrals are finite:
+\begin{align}
+ &\int_\HH(1+|x|)u(x)^p\dd x,\label{mass}\\
+ &\iint_{\HH^2}(1+|x|+|y|)\frac{|u(x)-u(y)|^2}{|x-y|^q}\dd x\dd y,\label{stress}\\
+ &\iint_{\HH^2}\frac{|x-y|\,|u(x)^2-u(y)^2|}{|x-y|^q}\dd x\dd y,\label{cross}\\
+ &\int_\HH x_n^{1-2s}u(x)^2\dd x.\label{norm}
+\end{align}
+We give details to justify the unbounded first variations below. The mass and last integrals follow directly from \eqref{decay}; for the last, the boundary power is $2\beta+1-2s=\beta>0$. For the pair integrals split into $|x-y|\le x_n/2$ and its complement. In the first region, along the segment joining $x$ and $y$, the depth and $1+|\cdot|$ are comparable to those at $x$. The mean value bound for $u$ is $C|x-y|x_n^{\beta-1}(1+|x|)^{-a}$, using $x_n\le1+|x|$. For $u^2$ it is $C|x-y|x_n^{2\beta-1}(1+|x|)^{-2a}$. Integrating $|x-y|^{2-q}$ on the ball of radius $x_n/2$ gives a constant times $x_n^{2-2s}$. For \eqref{stress} this produces the integrable majorant $C(1+|x|)^{1-2a}x_n^{2s-2}$; for \eqref{cross} it produces $C(1+|x|)^{-2a}x_n^{\beta}$.
+
+On the complementary region $|x-y|>x_n/2$ one also has $y_n<3|x-y|$. Bound the squared difference by $2(u(x)^2+u(y)^2)$ and the absolute squared-value difference by $u(x)^2+u(y)^2$. For each of these two terms the distance restriction is $|x-y|>x_n/3$ or $|x-y|>y_n/3$, respectively. By symmetry it is sufficient to bound the $x$ term. The factor $1+|x|+|y|$ is at most $2(1+|x|)+|x-y|$. Integrating the two resulting kernels over $|x-y|>x_n/3$ gives a bound
+\[
+ C u(x)^2\big((1+|x|)x_n^{-2s}+x_n^{1-2s}\big).
+\]
+The kernel with the additional factor $|x-y|$ is integrable at infinity because $2s>1$. The same estimate with only $x_n^{1-2s}$ suffices for \eqref{cross}. These bounds are integrable by \eqref{decay}: the boundary powers are $2s-2>-1$ and $\beta>0$, and polar coordinates give convergence at infinity for $n\ge2$. More explicitly, $\int_{S^{n-1}\cap\HH}\omega_n^{2s-2}\dd\omega<\infty$, and the radial large-$r$ exponent of $r^{n-1}(1+r)^{1-2a}r^{2s-2}$ is $1-n-\beta<-1$. The bound for the other weighted integrals follows in the same way (the large-$r$ mass exponent is $n-p(n-1)<-1$). This proves \eqref{mass}--\eqref{norm}. It also implies absolute convergence of \eqref{Gamma}.
+
+\section{A conformal stress identity}
+For a smooth vector field $W$ on the closed half-space, compactly supported and tangent to its boundary, its flow $F_t$ preserves $\HH$. The function $u_t=u\circ F_t^{-1}$ is admissible in the regional homogeneous Sobolev space: the flow is bi-Lipschitz and preserves compact support away from the boundary for approximating smooth functions. Thus $u$ minimizes the quotient $I_\HH[u_t]/\|u_t\|_p^2$ along the flow. Changing variables and differentiating the energy and the norm at zero gives
+\begin{align}
+ 0={}&\iint_{\HH^2}\frac{(u(x)-u(y))^2}{|x-y|^q}
+ \left[\operatorname{div}W(x)+\operatorname{div}W(y)
+       -q\frac{(x-y)\cdot(W(x)-W(y))}{|x-y|^2}\right]\dd x\dd y
+ \notag\\
+ &\quad-\frac{2E}{p}\int_\HH u(x)^p\operatorname{div}W(x)\dd x .
+ \label{stationary}
+\end{align}
+For each compactly supported smooth $W$ differentiation under the integrals follows from bounded first derivatives and uniform bi-Lipschitz bounds of the flow for small $t$.
+
+The crucial vector field is
+\[
+ V(x)=(2x_nx',x_n^2).
+\]
+It is tangent to the boundary and has the decomposition
+\[
+ V(x)=(0,|x'|^2)+K(x),\qquad
+ K(x)=2x_n x-|x|^2e_n .
+\]
+Here $K$ is the special conformal infinitesimal generator. Take $W=\chi_R V$ in \eqref{stationary}, where $\chi_R(x)=\chi(x/R)$ is a smooth radial cutoff in $B_{2R}$, identically one on $B_R$ and between zero and one. Since $|DW(x)|\le C(1+|x|)$ uniformly in $R\ge1$, the line-segment bound for $W(x)-W(y)$ and \eqref{stress} dominate the first integral. The mass integral is dominated by \eqref{mass}. Letting $R\to\infty$ proves \eqref{stationary} with $V$ in place of $W$.
+
+The identities
+\[
+ \operatorname{div}V(x)=2nx_n,\qquad
+ (x-y)\cdot(K(x)-K(y))=(x_n+y_n)|x-y|^2
+\]
+follow by expansion. Put
+\[
+ A=\iint_{\HH^2}x_n\frac{(u(x)-u(y))^2}{|x-y|^q}\dd x\dd y,
+ \qquad B=\int_\HH x_n u^p\dd x .
+\]
+By symmetry, the combined divergence and conformal contributions to \eqref{stationary} equal $2(n-2s)A$. The remainder of the vector field contributes $-q\Gamma_0$. Since $(2E/p)2nB=2(n-2s)EB$, we obtain
+\begin{equation}\label{stressid}
+ q\Gamma_0=2(n-2s)(A-EB).
+\end{equation}
+It remains to determine the sign of this difference, not of the integrand of \eqref{Gamma}.
+
+\section{The weighted Euler--Lagrange identity}
+Use $\phi=x_n\chi_Ru$ in \eqref{EL}. This is an admissible test: multiplication by a fixed bounded compactly supported smooth Lipschitz function $h$ preserves the completion of $C_c^\infty(\HH)$ in the regional seminorm. Indeed the difference of products is bounded in energy by the energy of the difference of the original functions times a constant and by its squared $L^p$ norm times
+\[
+ \left\|\int_\HH \frac{|h(x)-h(y)|^2}{|x-y|^q}\dd x
+       \right\|_{L^{n/(2s)}(\dd y)} .
+\]
+The last norm is finite, since its integrand as a function of $y$ is bounded and decays as $|y|^{-q}$ outside a ball. The Sobolev inequality on the half-space controls the $L^p$ norm by the energy. Apply this to smooth approximants of $u$.
+
+Write $h_R(x)=x_n\chi_R(x)$. Then $0\le h_R\le x_n$ and $h_R$ has Lipschitz constant bounded independently of $R$. Use the exact identity
+\[
+ \begin{aligned}
+ &(u(x)-u(y))(h_R(x)u(x)-h_R(y)u(y))\\
+ &\quad=\tfrac12(h_R(x)+h_R(y))(u(x)-u(y))^2\\
+ &\qquad+\tfrac12(h_R(x)-h_R(y))(u(x)^2-u(y)^2).
+ \end{aligned}
+\]
+The first term is dominated by \eqref{stress}, the second by \eqref{cross}, and the right side of \eqref{EL} by \eqref{mass}. Letting $R\to\infty$ therefore gives
+\begin{equation}\label{weighted}
+ A-EB=-\frac12\iint_{\HH^2}
+                 \frac{(x_n-y_n)(u(x)^2-u(y)^2)}{|x-y|^q}\dd x\dd y.
+\end{equation}
+
+To evaluate the right side, truncate the integral by $|x-y|>\varepsilon$ and use symmetry. The half of the truncated integral equals
+\[
+ \int_\HH u(x)^2 J_\varepsilon(x)\dd x,\qquad
+ J_\varepsilon(x)=\int_{\substack{y\in\HH\\|x-y|>\varepsilon}}
+                         \frac{x_n-y_n}{|x-y|^q}\dd y .
+\]
+Absolute convergence at infinity holds because $2s>1$, and the cutoff permits Fubini. In the variable $z=y-x$, the full-space truncated integral of $-z_n|z|^{-q}$ is zero by oddness. Subtracting the missing region $z_n<-x_n$ shows
+\[
+ J_\varepsilon(x)=-\int_{\substack{z_n>x_n\\|z|>\varepsilon}}
+                                  \frac{z_n}{|z|^q}\dd z .
+\]
+Consequently $|J_\varepsilon(x)|\le c_{n,s}x_n^{1-2s}/(2s-1)$, and for $\varepsilon<x_n$ there is the exact equality
+\[
+ J_\varepsilon(x)=-c_{n,s}\int_{x_n}^{\infty} t^{-2s}\dd t
+                 =-\frac{c_{n,s}}{2s-1}x_n^{1-2s}.
+\]
+By \eqref{norm} we may pass to the limit under the last single integral; by \eqref{cross} we may remove the truncation in the double integral. Equation \eqref{weighted} becomes
+\[
+ A-EB=\frac{c_{n,s}}{2s-1}\int_\HH x_n^{1-2s}u(x)^2\dd x.
+\]
+Combining with \eqref{stressid} proves Theorem~\ref{main}.
+
+\section{Strict comparison at positive curvature in every attained range}
+For $n\ge4$, strict comparison follows at once from Theorem~\ref{main} and \eqref{expansion}. We provide a direct first-order comparison in all dimensions $n\ge2$ in which $S(\HH)$ is attained, using only the first weighted moment of the regional energy.
+
+Choose a horizontally radial optimizer $u$ centered at $x'=0$, as permitted by \cite[Theorem 1.3]{FJW}, with $\int u^p=1$. Let $\chi_R$ be the previous cutoff and $u_R=\chi_Ru$. The bounds \eqref{decay} imply $u(x)\le C(1+|x|)^{1-n}$ and
+\[
+ \int_{B_{4R}\cap\HH}u(x)^2\dd x\le C(1+\log R)
+ \qquad(R\ge2).
+\]
+Define the cutoff error
+\[
+ L_\gamma(R)=\iint_{\HH^2}
+ \frac{(1+|x|+|y|)^\gamma u(y)^2
+       |\chi_R(x)-\chi_R(y)|^2}{|x-y|^q}\dd x\dd y
+ \quad(\gamma=0,1).
+\]
+For $|y|\le4R$, the numerator weight is bounded by $C(R+|x-y|)^\gamma$ and the squared cutoff difference by $C\min\{1,|x-y|/R\}^2$. Integrating in $x$ bounds this part by $CR^{\gamma-2s}(1+\log R)$, because $2s>1$ and $s<1$. For $|y|>4R$ the cutoff difference is nonzero only if $|x|<2R$; there $|x-y|>|y|/2$. Using the decay of $u$ and integrating in polar coordinates bounds the remaining part by $CR^{2+\gamma-n-2s}$. This gives
+\begin{equation}\label{cutoff}
+ L_0(R)=o(R^{-1}),\qquad L_1(R)=o(1).
+\end{equation}
+Moreover $u_R\to u$ strongly in the weighted difference seminorm in \eqref{stress}: expand the difference of $(\chi_R-1)u$ at $x,y$ as
+\[
+  (\chi_R(x)-1)(u(x)-u(y))+u(y)(\chi_R(x)-\chi_R(y)).
+\]
+The first summand tends to zero in that seminorm by dominated convergence from \eqref{stress}, and the second by \eqref{cutoff}.
+
+Equation \eqref{EL} with test $\phi=\chi_R^2u$, admissible by the multiplier argument above, gives the exact identity
+\[
+ I_\HH[u_R]=E\int_\HH\chi_R^2u^p\dd x
+       +\iint_{\HH^2}\frac{u(x)u(y)(\chi_R(x)-\chi_R(y))^2}{|x-y|^q}\dd x\dd y.
+\]
+Jensen's inequality for the probability measure $u^p\dd x$ bounds the first term by $E\|u_R\|_p^2$. The second is at most $L_0(R)$ by symmetry and $2u(x)u(y)\le u(x)^2+u(y)^2$. Therefore
+\begin{equation}\label{cutquot}
+ I_\HH[u_R]\le E\|u_R\|_p^2+o(R^{-1}),\qquad \|u_R\|_p\to1.
+\end{equation}
+
+Suppose $\Omega$ is locally given near $0\in\partial\Omega$ by $x_n>h(x')$, with $h(0)=0$, $\nabla h(0)=0$ and
+\[
+ h(x')=\tfrac12\sum_{j=1}^{n-1}\alpha_jx_j^2+O(|x'|^3).
+\]
+Extend $h$ as a $C^3$ function to all $\R^{n-1}$ by multiplying with a cutoff supported in the local coordinate neighborhood, retaining these properties. In the notation of \cite{FJW}, $H(0)=\sum_j\alpha_j/(n-1)$. Dilate the domain by $\lambda>0$ and use the global shear
+\[
+ F_\lambda(x)=(x',x_n+\lambda h(x'/\lambda)),\qquad
+ \widetilde\Omega_\lambda=F_\lambda^{-1}(\lambda\Omega).
+\]
+The shear is uniformly bi-Lipschitz with Jacobian one. There exists a fixed $b>0$ such that $\widetilde\Omega_\lambda\cap B_{b\lambda}=\HH\cap B_{b\lambda}$ for all $\lambda$. Indeed $F_\lambda(0)=0$ and its Lipschitz bound is uniform, so sufficiently small scaled balls remain within the coordinate neighborhood where the graph describes the domain.
+
+Choose $R=b\lambda/8$, so $u_R$ is supported in $\overline B_{b\lambda/4}\cap\overline\HH$. We regard $u_R\circ F_\lambda^{-1}$ as a function $v_\lambda$ on $\lambda\Omega$, extending it by zero off the image of the half-space. It belongs to the regional homogeneous Sobolev space: approximate $u$ in the half-space space by compactly supported smooth functions, multiply by $\chi_R$, then transport by $F_\lambda$. The approximants have compact support in $\lambda\Omega$ (and can be smoothed there). Continuity of this transport in the regional energy follows from the uniform bi-Lipschitz bound on the common local portion and from the $L^2$ control on bounded support for pairs with one point outside that portion. The latter control follows from the half-space Sobolev inequality. In particular $\|v_\lambda\|_p=\|u_R\|_p$.
+
+Put $k_\lambda(x,y)=|F_\lambda(x)-F_\lambda(y)|^{-q}$ and $k_0(x,y)=|x-y|^{-q}$. The energy on $\widetilde\Omega_\lambda$ differs from the transported energy on $\HH$ only in pairs with one point in the support of $u_R$ and the other outside $B_{b\lambda}$. Since their distance is at least $3b\lambda/4$, the difference is bounded by
+\[
+ C\lambda^{-2s}\int_{B_{2R}\cap\HH}u_R^2
+       =O(\lambda^{-2s}(1+\log\lambda))=o(\lambda^{-1}).
+\]
+Here we used the upper kernel bound from the uniform bi-Lipschitz property; zero extension defines the same support in the two domains. Thus
+\begin{equation}\label{transport}
+ I_{\lambda\Omega}[v_\lambda]
+ =\iint_{\HH^2}(u_R(x)-u_R(y))^2k_\lambda(x,y)\dd x\dd y
+      +o(\lambda^{-1}).
+\end{equation}
+
+For distinct fixed $x,y$, Taylor's formula gives
+\[
+ \lambda(k_\lambda(x,y)-k_0(x,y))\longrightarrow
+ -\frac q2\,
+ \frac{(x_n-y_n)\sum_{j=1}^{n-1}\alpha_j(x_j^2-y_j^2)}{|x-y|^{q+2}}.
+\]
+To pass to the integral, bounded second derivatives of $h$ and $\nabla h(0)=0$ give
+\[
+ \lambda\left|\lambda h(x'/\lambda)-\lambda h(y'/\lambda)\right|
+       \le C(|x|+|y|)|x-y|.
+\]
+Interpolate the shear by multiplying $h$ by a parameter in $[0,1]$; all such shears are uniformly bi-Lipschitz. Differentiating the kernel along this interpolation therefore yields
+\[
+ \lambda|k_\lambda-k_0|\le C(|x|+|y|)k_0.
+\]
+Weighted seminorm convergence of $u_R$ to $u$ and Cauchy--Schwarz show that replacing the squared difference of $u_R$ by that of $u$ in the integral with kernel $\lambda(k_\lambda-k_0)$ changes it by $o(1)$. Then dominated convergence with \eqref{stress} gives the asserted integral limit. Horizontal radial symmetry implies
+\[
+ \iint_{\HH^2}\frac{(x_n-y_n)\sum_j\alpha_j(x_j^2-y_j^2)(u(x)-u(y))^2}
+ {|x-y|^{q+2}}\dd x\dd y=H(0)\Gamma_0.
+\]
+By \eqref{cutquot}, \eqref{transport}, and the dilation invariance of $S$, we conclude
+\[
+ S(\Omega)\le S(\HH)-\frac{qH(0)\Gamma_0}{2\lambda}
+                           +o(\lambda^{-1}).
+\]
+Strict positivity of $\Gamma_0$ proves the comparison.
+
+To see that every nonempty bounded domain with $C^3$ boundary has a point of positive curvature, choose an interior point $b_0$ and an outermost point $a_0\in\overline\Omega$ maximizing $|a_0-b_0|=r>0$. This point lies on the boundary. The enclosing ball of radius $r$ centered at $b_0$ is tangent there. In coordinates with inward vertical normal, the boundary graph of $\Omega$ lies above the graph of the ball near $a_0$, because $\Omega$ is contained in the ball. Both graphs have zero gradient there, and the ball has Hessian $r^{-1}I$ in these coordinates. Thus the mean curvature in the convention of \cite{FJW} is at least $1/r>0$.
+
+Finally, the regional Sobolev constant is positive for $s>1/2$ by the fractional Hardy--Sobolev--Maz'ya inequality of Dyda and Frank \cite{DF}. The compactness and attainment criterion of Frank, Jin and Xiong \cite[Theorem 4 in the preprint numbering]{FJX} applies to bounded $C^1$ domains whenever $0<S(\Omega)<S(\HH)$. This proves Corollary~\ref{domains}.
+
+\section*{Acknowledgment}
+OpenAI models assisted with formulation, proof development and manuscript preparation.
+\begin{thebibliography}{9}
+\bibitem{DF} B. Dyda and R. L. Frank, Fractional Hardy--Sobolev--Maz'ya inequality for domains, \emph{Studia Math.} 208 (2012), 151--166.
+\bibitem{FT} M. M. Fall and R. Y. Temgoua, Existence results for nonlocal problems governed by the regional fractional Laplacian, \emph{NoDEA Nonlinear Differential Equations Appl.} 30 (2023), Article 18. arXiv:2112.06272.
+\bibitem{FJX} R. L. Frank, T. Jin and J. Xiong, Minimizers for the fractional Sobolev inequality on domains, \emph{Calc. Var. Partial Differential Equations} 57 (2018), Article 43. arXiv:1707.00131.
+\bibitem{FJW} R. L. Frank, T. Jin and W. Wang, On the sharp constants in the regional fractional Sobolev inequalities, \emph{Partial Differ. Equ. Appl.} 6 (2025), Article 15. doi:10.1007/s42985-025-00317-2.
+\end{thebibliography}
+\end{document}

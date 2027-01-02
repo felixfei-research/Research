@@ -14,9 +14,15 @@ The result settles the case of initial data unbounded in both directions left op
 
 For [periodic Vlasov–Poisson](critical-regularity-bgk-waves/README.md), periodic BGK waves are dense at critical regularity $s=1+1/p$ for finite Besov summability $q>1$. At $q=1$, accumulation is characterized by real neutral dielectric zeros at spatial harmonics. Near strictly Penrose-stable Schwartz backgrounds the approximating waves admit same-period linear stability up to modulation under the stated velocity-decay hypotheses.
 
+**[The sharp support threshold for one-dimensional fractional bistable diffusion](fractional-bistable-sharp-support-threshold/README.md).** Determines the sharp support threshold separating extinction and propagation for one-dimensional fractional cubic bistable diffusion.
+
 ## [Born–Infeld nonexistence with a bounded background and two charges](born-infeld-bounded-background/README.md)
 
 Two opposite point charges and a bounded compactly supported density give a negative answer to [Byeon, Ikoma, Malchiodi and Mari’s Question 3](https://arxiv.org/abs/2112.11283v4) in every spatial dimension at least three. Above a critical charge the minimizer ceases to solve the equation, both on a ball with zero boundary data and in the whole-space energy class.
+
+## Reaction and diffusion
+
+**[Failure of generalized solvability from integrable data in the Lankeit–Winkler reaction–diffusion class](lankeit-winkler-integrable-data-counterexample/README.md).** A mass-conserving four-component subquadratic reaction–diffusion system in dimension at least three has integrable data with no generalized solution in the Lankeit–Winkler sense.
 
 ---
 

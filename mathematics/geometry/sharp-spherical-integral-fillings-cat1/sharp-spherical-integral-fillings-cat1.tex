@@ -1,0 +1,321 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry}
+\usepackage[hidelinks]{hyperref}
+\geometry{margin=1.08in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\M}{\mathbf M}
+\newcommand{\I}{\mathbf I}
+\newcommand{\spt}{\operatorname{spt}}
+\newcommand{\Fill}{\operatorname{Fill}}
+\title{Sharp spherical integral fillings in CAT(1) spaces}
+\author{Felix Dongting Fei}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Every integral $n$-cycle in a complete CAT$(\kappa)$ space of positive upper curvature bound $\kappa$, with mass strictly smaller than the area of the model equatorial $n$-sphere, admits an integral filling of mass at most that of the small spherical model ball with the same boundary area. The mass threshold and the comparison are sharp. Equality holds precisely for the unit-multiplicity oriented boundaries of ambient-isometrically embedded model balls. This answers the positive-curvature part of Lytchak's question about extension of the sharp integral filling and rigidity theorems to nonzero upper curvature bounds. We pass to the Euclidean cone, apply the sharp CAT$(0)$ filling theorem, and derive a one-dimensional radial mass inequality for a minimizing cone current. An exact change of variable converts the angular-projection estimate into the spherical volume profile.
+\end{abstract}
+
+\section{Introduction}
+Let $\omega_d$ denote the volume of the Euclidean unit $d$-ball, and put $d=n+1\ge2$. For $0\le R<\pi/2$, write
+\[
+ A_d(R)=d\omega_d\sin^{d-1}R,
+ \qquad V_d(R)=d\omega_d\int_0^R\sin^{d-1}\theta\,\dd\theta.
+\]
+These are the boundary area and volume of the radius-$R$ ball in the unit round sphere $\mathbb S^d$. Since $A_d$ is strictly increasing on this interval, $F_d(A_d(R))=V_d(R)$ defines a continuous strictly increasing function on $[0,d\omega_d)$.
+
+For integral cycles in proper CAT$(0)$ spaces, OpenAI \cite[Theorem 1.1]{OAI} established the optimal Euclidean filling inequality in cycle dimensions at least two. Lytchak \cite[Theorems 1.1 and 1.2]{Lytchak} proved the inequality in every complete CAT$(0)$ space and in all positive cycle dimensions, and characterized its equality cycles as the oriented boundaries of isometrically embedded Euclidean balls of unit multiplicity. He explicitly asked whether both the comparison and rigidity generalize to CAT$(\kappa)$ spaces when $\kappa\ne0$ \cite[Section 1.2, p.~2]{Lytchak}. For one-cycles in positive curvature, the sharp comparison follows from Reshetnyak majorization (applied to a mass-additive loop decomposition) and the spherical planar isoperimetric inequality; see Bowditch \cite[Section 4]{Bowditch} for related spherical disc comparisons. Our argument treats all cycle dimensions together. For nonpositive curvature, the generalized Cartan--Hadamard comparison in smooth ambient manifolds was proved by Agnoletto, da Silva, Nardulli and Resende \cite{ADNR}; Chen \cite[Theorem 1.1]{Chen} proved the model integral filling comparison in complete CAT$(-b^2)$ spaces, including rigidity. The argument below treats the positive-curvature case.
+
+For a finite-mass integral cycle $T$ in a complete metric space $X$, let
+\[
+ \Fill_X(T)=\inf\{\M(U):U\in\I_{n+1}(X),\ \partial U=T\}.
+\]
+The usual convention is that the infimum of an empty family is infinite.
+
+\begin{theorem}\label{thm:main}
+Let $X$ be a complete CAT$(1)$ space. If $T\in\I_{d-1}(X)$ is a cycle and $\M(T)<d\omega_d$, then there is an integral filling $U$ of $T$ with
+\[
+ \M(U)\le F_d(\M(T)).
+\]
+For nonzero $T$, equality $\Fill_X(T)=F_d(\M(T))$ holds if and only if $T$ is, up to overall sign, the oriented boundary current of an ambient-isometric embedding into $X$ of a closed radius-$R$ ball in $\mathbb S^d$, with $R<\pi/2$ and $A_d(R)=\M(T)$.
+\end{theorem}
+
+The theorem requires neither properness nor a bound on the diameter of the ambient space, and no compactness hypothesis on the cycle. The threshold $d\omega_d$ cannot be admitted: the fundamental current of the unit sphere $\mathbb S^{d-1}$, which is CAT$(1)$, has this mass and cannot be filled by an integral $d$-current in that sphere. The equality statement also shows sharpness of the function $F_d$.
+
+Rescaling gives the result for every $\kappa>0$:
+\begin{corollary}\label{cor:scale}
+For a complete CAT$(\kappa)$ space, $\kappa>0$, every integral $(d-1)$-cycle of mass $m<\kappa^{-(d-1)/2}d\omega_d$ has a filling of mass at most
+\[
+ \kappa^{-d/2} V_d(R),\qquad A_d(R)=\kappa^{(d-1)/2}m,
+ \quad 0\le R<\pi/2.
+\]
+The nonzero equality cycles are precisely the oriented boundaries of ambient-isometrically embedded balls of radius $R/\sqrt\kappa$ in the $d$-dimensional model of curvature $\kappa$.
+\end{corollary}
+
+Our proof does not extend the variational argument for nonpositive curvature by changing the curvature sign. Instead, it uses the exact Euclidean cone metric and the Euclidean sharp filling result as a separate input. The small-mass restriction is what makes angular projection of a minimizing cone current possible.
+
+\section{The Euclidean cone and rectifiable currents}
+Let $Y=C(X)$ be the Euclidean metric cone over $X$. Its vertex is denoted by $o$, a nonvertex point by $(r,x)$, $r>0$, and
+\[
+ d_Y((r,x),(s,y))^2=r^2+s^2-2rs\cos(\min\{\pi,d_X(x,y)\}).
+\]
+By the cone theorem \cite[Theorem II.3.14]{BH}, $Y$ is complete CAT$(0)$. Set $\rho=d_Y(o,\cdot)$. We will apply Lytchak's Euclidean filling theorem in $Y$, using existence of mass-minimizing integral fillings in complete CAT$(0)$ spaces \cite[Theorem 1.1 and Proposition 2.1]{Lytchak}. Before this, we record the precise metric and slicing facts used in the cone.
+
+\subsection{Truncation of the angular metric}
+Put $d_\pi(x,y)=\min\{\pi,d_X(x,y)\}$ and $X_\pi=(X,d_\pi)$. The two metrics have identical Borel sets and agree on every subset of diameter less than $\pi$. There is a natural mass-preserving identification of the integral currents for these metrics, commuting with boundary. To verify it, let $V\in\I_k(X_\pi)$ and take its countable bi-Lipschitz rectifiable chart representation. Partition each chart into Borel pieces whose images have diameter less than $\pi$, which is possible because the chart images are separable. The map in each resulting piece is a Lipschitz chart in $X$ with exactly the same metric differential and integer multiplicity. The sum of these chart currents in $X$ converges absolutely in mass and defines an integer rectifiable $\widetilde V$ of mass at most $\M(V)$. The nonexpansive identity $X\to X_\pi$ pushes $\widetilde V$ to $V$, so these masses are equal.
+
+Construct $\widetilde{\partial V}$ by the same procedure. For an original bounded Lipschitz scalar function on $X$ the Lipschitz property also holds for $d_\pi$, using its original Lipschitz constant for distances below $\pi$ and its oscillation divided by $\pi$ for larger distances. Therefore the boundary formula for $\widetilde V$ and the evaluations of $\widetilde{\partial V}$ agree for bounded Lipschitz differentiated functions. For arbitrary Lipschitz differentiated functions, truncate them at heights tending to infinity, preserving their original Lipschitz constants, and apply the current continuity axiom in $X$. The boundary equality then holds for all tests, so $\widetilde V$ is integral. The inverse identification is the nonexpansive identity pushforward; its mass is also preserved by local chart differentiation. This verifies all the asserted properties.
+
+For $a>0$, angular projection $\sigma:(r,x)\mapsto x$ from $\{\rho\ge a\}$ to $X_\pi$ is Lipschitz, since for these points
+\[
+ d_Y((r,x),(s,y))^2=(r-s)^2+4rs\sin^2(d_\pi(x,y)/2)
+ \ge 4a^2d_\pi(x,y)^2/\pi^2.
+\]
+In particular we may project an integral current supported away from the vertex and regard its image as a current in $X$. The map $x\mapsto (1,x)$ is injective and nonexpansive from $X$ to $Y$. It preserves all tangential metric differentials, since $2\sin(t/2)/t\to1$ at zero, and thus preserves the mass of every integer rectifiable current. Denote this map by $i$.
+
+\subsection{Tangential differentials and radial slices}
+On any integer rectifiable $k$-current in a CAT$(0)$ space, the rectifiable chart metric differentials are Euclidean norms at almost every point. We use the tangent spaces and mass formula of \cite[Proposition 2.3, Theorem 2.4, Remark 2.5]{Lytchak}; they hold without properness. We denote the norm of the tangential differential of $\rho$ by $|D\rho|$, with $0\le |D\rho|\le1$.
+
+In a bi-Lipschitz chart $\varphi:E\subset\R^d\to Y$ avoiding the vertex, write $G$ for the positive definite chart metric matrix, $D_e\rho$ for the Euclidean derivative of $\rho\circ\varphi$, and $r=\rho(\varphi(z))$. The cone distance formula, using metric differentiation of both $\varphi$ and its angular part, gives at almost every chart point
+\begin{equation}\label{eq:chart}
+ |v|_G^2=(D_e\rho\,v)^2+r^2|v|_{\sigma\circ\varphi}^2.
+\end{equation}
+Here the last norm may be degenerate. In particular the angular $d$-Jacobian divided by the original $d$-Jacobian is
+\begin{equation}\label{eq:proj-jac}
+ r^{-d}\sqrt{1-|D\rho|^2}.
+\end{equation}
+This follows from the determinant of $G-D_e\rho\otimes D_e\rho$. It also holds where the angular differential is rank deficient because then both sides vanish.
+
+We use the intrinsic slicing estimate in the following form. Let $S\in\I_d(Y)$ with mass measure $\mu$, and put $\lambda=\rho_\#\mu$, $\gamma=\rho_\#(|D\rho|\mu)$ and $\eta=\rho_\#(|D\rho|^2\mu)$. The latter two measures are absolutely continuous with respect to Lebesgue measure on the real line. Writing their densities as $\gamma(r),\eta(r)$ and that of the absolutely continuous part of $\lambda$ as $\lambda_{\rm ac}(r)$, one has
+\begin{equation}\label{eq:coarea}
+ \M(\langle S,\rho,r\rangle)\le \gamma(r),
+ \qquad \gamma(r)^2\le \lambda_{\rm ac}(r)\eta(r)
+ \quad\text{for a.e. }r.
+\end{equation}
+For completeness, in an integer rectifiable chart with multiplicity $|\theta|$ and mass density $|\theta|\sqrt{\det G}$, put $A=|\nabla_e(\rho\circ\varphi)|$ and $B=|D\rho|$. On $\{A>0\}$ the Euclidean coarea formula gives the densities of the pushes of $B\mu$ and $B^2\mu$ by integration over chart level sets with factors
+\[
+ |\theta|\sqrt{\det G}\,B/A,\qquad
+ |\theta|\sqrt{\det G}\,B^2/A.
+\]
+They vanish on $\{A=0\}$. The first factor is the metric $(d-1)$-Jacobian on the level tangent, multiplied by $|\theta|$, since $B^2=D_e\rho\,G^{-1}(D_e\rho)^t$. Thus the standard rectifiable slicing formula \cite[Section 5]{AK}, followed by the triangle inequality for the chart contributions, gives the first inequality in \eqref{eq:coarea}. Equivalently, the integrated slice evaluations and the chart determinant formula give this estimate by Euclidean coarea and a countable family of mass tests, as in \cite[Lemma 4.3]{OAI}. Applying Cauchy--Schwarz on the inverse images of intervals yields $\gamma(I)^2\le\lambda(I)\eta(I)$; the Lebesgue differentiation theorem gives the second inequality. This proof permits singular radial mass $\lambda$.
+
+\section{A minimizing filling in the cone}
+We may assume $\M(T)>0$ and choose $R\in(0,\pi/2)$ with $A_d(R)=\M(T)$. Set
+\[
+ L=\sin R,\qquad c=\cos R,\qquad Z=i_\#T.
+\]
+Thus $\M(Z)=d\omega_d L^{d-1}$ and $\partial Z=0$. By the sharp Euclidean filling inequality in complete CAT$(0)$ spaces \cite[Theorem 1.1]{Lytchak}, a mass-minimizing integral $d$-current $S$ with boundary $Z$ satisfies
+\begin{equation}\label{eq:mass}
+ \M(S)\le \frac{\M(Z)^{d/(d-1)}}{d^{d/(d-1)}\omega_d^{1/(d-1)}}
+ =\omega_d L^d.
+\end{equation}
+We may assume $S$ is supported in the closed unit ball about the vertex, by using the nonexpansive projection onto that convex ball, which fixes $Z$ and does not increase mass. The new filling is still minimizing.
+
+Write
+\[
+ \mu=\|S\|,\qquad m(r)=\mu\{\rho\le r\},\quad 0\le r\le1.
+\]
+This is a right-continuous nondecreasing function, with $m(0)=0$, since a positive-dimensional rectifiable current has no mass at a point. We will use $\lambda=\dd m$ for its finite distribution measure, including any atom at $r=1$.
+
+\subsection{Radial stationarity}
+For $\psi\in C_c^1((0,1))$ and small real $t$, deform $Y$ by
+\[
+ F_t(r,x)=(r(1+t\psi(r)),x).
+\]
+This is a bi-Lipschitz radial change, equal to the identity near the vertex and the boundary radius. Its $d$-Jacobian relative to the tangent of $S$ is, by the cone distance formula and \eqref{eq:chart},
+\[
+ k^{d-1}\sqrt{k^2+[(k+r t\psi')^2-k^2]|D\rho|^2},
+ \qquad k=1+t\psi(r).
+\]
+Because the maps are injective, the area's chart formula computes the mass of $(F_t)_\#S$ exactly. Differentiation at zero is justified by the uniform boundedness of $\psi,r\psi'$ and $|D\rho|\le1$, giving $d\psi+r\psi'|D\rho|^2$. The boundary is fixed and $S$ minimizes for both signs of $t$, so
+\[
+ 0=\int[d\psi(\rho)+\rho\psi'(\rho)|D\rho|^2]\dd\mu
+   =d\int\psi\,\dd m+\int_0^1 r\psi'(r)\eta(r)\dd r .
+\]
+As distributions on $(0,1)$, $(r\eta)'=d\,\dd m$. Hence $r\eta(r)-d\,m(r)$ is a constant a.e. The constant is zero: $m(r)\to0$ at zero, and a negative constant would contradict $\eta\ge0$ near zero, while a positive one would contradict $\eta\in L^1$. We have proved
+\begin{equation}\label{eq:stationary}
+ r\eta(r)=d\,m(r)\quad\text{for a.e. }0<r<1 .
+\end{equation}
+
+\subsection{The radial distribution bound}
+For almost every $r\in(0,1)$, the restricted current $S\llcorner\{\rho\le r\}$ is integral with boundary the slice $\langle S,\rho,r\rangle$ (up to orientation convention), because $\partial S=Z$ lives at radius one. It minimizes mass for its boundary: replacing it by a smaller filling would, by adding the exterior restriction, decrease the mass of $S$. The Euclidean sharp filling inequality applied to the slice gives
+\[
+ m(r)\le \frac{\M(\langle S,\rho,r\rangle)^{d/(d-1)}}
+ {d^{d/(d-1)}\omega_d^{1/(d-1)}} .
+\]
+Combine this with \eqref{eq:coarea} and \eqref{eq:stationary}. At a.e. $r$ where $m(r)>0$ we obtain
+\begin{equation}\label{eq:mdiff}
+ m'_{\rm ac}(r)\ge d\omega_d^{2/d}r\,m(r)^{1-2/d}.
+\end{equation}
+Indeed the squared mass of the slice is at least $d^2\omega_d^{2/d}m(r)^{2-2/d}$ and at most $m'_{\rm ac}(r)d m(r)/r$.
+
+It follows that the nondecreasing function $(m/\omega_d)^{2/d}$ has absolutely continuous derivative at least $2r$ where $m>0$. Its singular increments are nonnegative. For any $r$ with $m(r)>0$, integrate on $(r,1]$ (monotone BV chain rule, or first restrict to the range $m\ge m(r)>0$). By \eqref{eq:mass},
+\[
+ L^2\ge (m(1)/\omega_d)^{2/d}
+ \ge (m(r)/\omega_d)^{2/d}+1-r^2 .
+\]
+Consequently
+\begin{equation}\label{eq:mprofile}
+ m(r)\le\omega_d(r^2-c^2)_+^{d/2}\quad(0\le r\le1).
+\end{equation}
+This proves, in particular, that the support of $S$ avoids the open ball of radius $c>0$ at the vertex.
+
+\section{The spherical profile from angular projection}
+The angular map is now Lipschitz on the support of $S$ with target $X_\pi$. Let $U=\sigma_\# S$, regarded by the truncation identification as an integral current in $X$. Its boundary is $T$, since angular projection is inverse to $i$ on the sphere of radius one.
+
+Define the measure $\tau=\rho_\#(\sqrt{1-|D\rho|^2}\,\mu)$. Both $\eta$ and $\tau$ are dominated by $\lambda$. Cauchy--Schwarz on inverse images of Borel sets $B$ gives
+\[
+ \tau(B)^2\le \lambda(B)[\lambda(B)-\eta(B)].
+\]
+Thus
+\[
+ \frac{\dd\tau}{\dd\lambda}\le
+ \sqrt{1-\frac{\dd\eta}{\dd\lambda}}
+ \quad\text{for }\lambda\text{-a.e. }r.
+\]
+This follows by differentiating the displayed inequality with respect to $\lambda$ (including its atoms). By the angular Jacobian \eqref{eq:proj-jac} and the rectifiable area formula,
+\begin{equation}\label{eq:projmass}
+ \M(U)\le
+ \int_c^1 r^{-d}\sqrt{m'_{\rm ac}(r)
+       [m'_{\rm ac}(r)-d m(r)/r]}\,\dd r
+ +\int_{[c,1]}r^{-d}\dd m_{\rm s}(r).
+\end{equation}
+Here we used \eqref{eq:stationary} for the absolutely continuous part; $\eta$ is absolutely continuous, so the factor multiplying the singular part of $\dd m$ is at most one. The integrand is interpreted as zero where both terms vanish.
+
+We introduce the angular volume parameter
+\[
+ s(r)=\frac{(m(r)/\omega_d)^{2/d}}{r^2}\quad(c\le r\le1).
+\]
+By \eqref{eq:mprofile} it takes values in $[0,L^2]$, and $s(c)=0$. On the positive-mass part of the interval its absolutely continuous derivative satisfies
+\begin{equation}\label{eq:sdiff}
+ s'_{\rm ac}(r)\ge \frac{2(1-s(r))}{r}
+\end{equation}
+by \eqref{eq:mdiff}. Its singular continuous increments and jumps are nonnegative, since multiplying the nondecreasing function $(m/\omega_d)^{2/d}$ by the smooth factor $r^{-2}$ creates only an absolutely continuous derivative term of either sign. Thus $s$ is globally nondecreasing: on the zero-mass initial interval it is zero, and on the remaining interval its distribution derivative has nonnegative absolutely continuous and singular parts. For applying the BV chain rule to the fractional power of $m$, one can first restrict to the intervals $m\ge\varepsilon>0$ and then let $\varepsilon\downarrow0$; the initial jump is treated directly. We have $s(1)=(m(1)/\omega_d)^{2/d}\le L^2<1$.
+
+On the absolutely continuous part of the positive-mass interval, write
+\[
+ m'_{\rm ac}=K(s'_{\rm ac}+2s/r),\qquad
+ m'_{\rm ac}-dm/r=K s'_{\rm ac},\qquad
+ K=\tfrac d2\omega_d r^d s^{d/2-1}.
+\]
+The first integrand of \eqref{eq:projmass} is therefore at most
+\begin{align*}
+ \tfrac d2\omega_d s^{d/2-1}
+ \sqrt{s'_{\rm ac}(s'_{\rm ac}+2s/r)}
+ &\le\tfrac d2\omega_d
+      \frac{s^{d/2-1}}{\sqrt{1-s}}s'_{\rm ac},
+\end{align*}
+where the last step uses \eqref{eq:sdiff}. Define
+\[
+ \Phi(s)=\tfrac d2\omega_d\int_0^s
+                  \frac{t^{d/2-1}}{\sqrt{1-t}}\,\dd t .
+\]
+The last bound is the density of the absolutely continuous part of $\dd\Phi(s)$.
+
+On the singular continuous part of $\dd m$, the BV chain rule gives
+\[
+ r^{-d}\dd m_{\rm sc}=\tfrac d2\omega_d
+               s^{d/2-1}\dd s_{\rm sc}
+ \le \dd(\Phi(s))_{\rm sc}.
+\]
+This uses the identity $m=\omega_d r^d s^{d/2}$, whose power in $s$ is continuously differentiable on $[0,L^2]$. At an atom of $\dd m$, with left and right values $s_-,s_+$, the contribution satisfies
+\[
+ r^{-d}\Delta m=\omega_d(s_+^{d/2}-s_-^{d/2})
+ \le \Phi(s_+)-\Phi(s_-).
+\]
+In particular an atom at radius one requires no exception. Summing all three parts of \eqref{eq:projmass} and changing variable $s=\sin^2\theta$ yields
+\begin{equation}\label{eq:cap}
+ \M(U)\le \Phi(s(1))\le\Phi(L^2)
+ =d\omega_d\int_0^R\sin^{d-1}\theta\,\dd\theta=V_d(R).
+\end{equation}
+This proves the claimed filling comparison.
+
+\section{Equality and sharpness}
+Suppose that $\Fill_X(T)=V_d(R)$ with $T\ne0$. The strict monotonicity of $\Phi$ and \eqref{eq:cap} force $m(1)=\omega_dL^d$, so the cone cycle $Z$ is an equality cycle for the Euclidean sharp filling theorem. By Lytchak's rigidity theorem \cite[Theorem 1.2]{Lytchak}, there is an isometrically embedded closed Euclidean $d$-ball of radius $L$ in the cone whose oriented boundary current is $Z$. Its integration current is a minimizing filling of $Z$. We may use this filling in place of $S$; it lies in the closed unit ball by convexity, since its entire boundary lies at radius one. The radial bound \eqref{eq:mprofile} remains valid for it, so the ball avoids the open radius-$c$ ball about the vertex.
+
+Parametrize this Euclidean ball by $j:\overline B_L(0)\subset\R^d\to Y$ and put $p=j(0)$. The CAT$(0)$ squared-distance midpoint inequality at antipodal boundary points gives $\rho(p)^2\le1-L^2=c^2$. The lower radius bound gives equality. On any diameter, apply the same CAT$(0)$ distance convexity to the geodesic from $p$ to an endpoint of the diameter: this yields
+\[
+ \rho(j(v))^2\le c^2+|v|^2.
+\]
+Conversely apply squared-distance convexity at $p$ on the segment joining $j(v)$ to the opposite boundary endpoint $j(-Lv/|v|)$ (for $v\ne0$). The already known center and endpoint radii give $\rho(j(v))^2\ge c^2+|v|^2$. Hence the exact formula is
+\[
+ \rho(j(v))^2=c^2+|v|^2\qquad(|v|\le L).
+\]
+The cone cosine law now implies for $v,w\in\overline B_L(0)$
+\[
+ \cos d_\pi(\sigma j(v),\sigma j(w))
+ =\frac{c^2+v\cdot w}{\sqrt{c^2+|v|^2}\sqrt{c^2+|w|^2}} .
+\]
+These are the pairwise inner products of the unit directions
+\[
+ v\longmapsto \frac{(c,v)}{\sqrt{c^2+|v|^2}}.
+\]
+They form the closed radius-$R$ model cap in $\mathbb S^d$, of diameter $2R<\pi$. Thus the angular projection of the Euclidean ball is ambient-isometric to that spherical cap in the original metric of $X$. Its oriented boundary is $T$, by the current boundary formula.
+
+We now prove the converse. We use the following geometric retraction property, which also establishes sharpness of the comparison in arbitrary ambient dimension.
+
+\begin{lemma}\label{lem:retract}
+Every ambient-isometrically embedded closed ball $K$ of radius $R<\pi/2$ in the unit sphere $\mathbb S^d$, inside a CAT$(1)$ space $X$, is a nonexpansive retract of $X$.
+\end{lemma}
+
+\begin{proof}
+The ball $K$ is convex with respect to geodesics of length less than $\pi$ in $X$, by uniqueness of those geodesics. Its cone $C(K)$ is a closed convex subset of $C(X)$, identified isometrically with the Euclidean convex sector
+\[
+ Q=\{(p_0,p')\in\R^{d+1}:p_0\ge c|(p_0,p')|\},\qquad c=\cos R.
+\]
+Let $P$ be the nearest-point projection onto this sector in $Y=C(X)$. For a unit-radius cone point $i(x)$ put $P_x=P(i(x))$ and $\delta_x=d_Y(i(x),Q)$. Minimizing distance on the radial ray through $P_x$ (if $P_x\ne0$) in the exact cone distance formula gives
+\[
+ |P_x|^2+\delta_x^2=1;
+\]
+this also holds if $P_x=0$.
+
+We use the strengthened nonexpansive estimate for projections onto convex subsets in CAT$(0)$ spaces:
+\begin{equation}\label{eq:firm}
+ d_Y(P_x,P_y)^2+|\delta_x-\delta_y|^2
+ \le d_Y(i(x),i(y))^2.
+\end{equation}
+Indeed, the CAT$(0)$ four-point inequality in its Cauchy--Schwarz form
+\[
+ d(a,d)^2+d(b,c)^2-d(a,c)^2-d(b,d)^2
+ \le2d(a,b)d(c,d)
+\]
+follows from the squared quadrilateral inequality by subdividing the segments $[a,b]$ and $[c,d]$, telescoping and optimizing the ratio of subdivisions (see also \cite[Section 9, (25)]{Chen}). Apply it to $(a,b,c,d)=(i(x),P_x,i(y),P_y)$ and use the two projection Pythagorean inequalities. They yield
+\[
+ d_Y(i(x),i(y))^2+d_Y(P_x,P_y)^2
+ \ge\delta_x^2+\delta_y^2+2d_Y(P_x,P_y)^2-2\delta_x\delta_y,
+\]
+which is \eqref{eq:firm}.
+
+Write $P_x=(p_{0,x},p'_x)$. The vector
+\[
+ H(x)=\bigl(\sqrt{p_{0,x}^2+\delta_x^2},p'_x\bigr)
+\]
+is a unit vector in the spherical cap of angle $R$, since
+$p_{0,x}^2+\delta_x^2\ge c^2|P_x|^2+\delta_x^2\ge c^2$. It agrees with $x$ under the model identification when $x\in K$. The Euclidean norm contraction in the first two coordinates and \eqref{eq:firm} give
+\[
+ |H(x)-H(y)|^2\le |P_x-P_y|^2+|\delta_x-\delta_y|^2
+ \le 4\sin^2(d_\pi(x,y)/2).
+\]
+Chord length on a unit sphere is an increasing function of distance up to $\pi$. It follows that the spherical distance between the images is at most $d_\pi(x,y)\le d_X(x,y)$. Composing $H$ with the isometry onto $K$ proves the claim.
+\end{proof}
+
+Suppose $T$ is the oriented boundary of such a model cap $K$. The cap's integration current is a filling of mass $V_d(R)$. By Lemma \ref{lem:retract}, every integral filling of $T$ in $X$ has a pushforward filling in $K$ of no larger mass. The latter must be the oriented cap current: their difference, regarded in the oriented connected manifold $\mathbb S^d$, is a top-dimensional cycle supported in the proper cap and hence vanishes by the constancy theorem. Thus $\Fill_X(T)=V_d(R)$. This proves the converse and completes Theorem \ref{thm:main}. Finally, scaling all distances by $\sqrt\kappa$ multiplies $k$-current masses by $\kappa^{k/2}$, proving Corollary \ref{cor:scale}.
+
+\paragraph{Acknowledgments.}
+AI assistance was used in the research and preparation of this manuscript.
+
+\begin{thebibliography}{8}
+\bibitem{ADNR} M. Agnoletto, M. F. da Silva, S. Nardulli and R. Resende, The generalized Cartan--Hadamard conjecture, arXiv:2610.37817, 2026.
+\bibitem{AK} L. Ambrosio and B. Kirchheim, Currents in metric spaces, \emph{Acta Math.} \textbf{185} (2000), 1--80.
+\bibitem{Bowditch} B. H. Bowditch, Notes on locally CAT(1) spaces, in \emph{Geometric Group Theory} (R. Charney, M. Davis and M. Shapiro, eds.), de Gruyter, 1995, 1--48.
+\bibitem{BH} M. R. Bridson and A. Haefliger, \emph{Metric Spaces of Non-Positive Curvature}, Grundlehren der mathematischen Wissenschaften 319, Springer, 1999.
+\bibitem{Chen} J. Chen, Sharp model filling bounds and equality for integral cycles in spaces of nonpositive curvature, preprint, 2026. DOI \href{https://doi.org/10.5281/zenodo.25617576}{10.5281/zenodo.25617576}.
+\bibitem{Lytchak} A. Lytchak, Euclidean filling inequalities in CAT$(0)$ spaces, arXiv:2611.13159, 2026.
+\bibitem{OAI} OpenAI, Sharp integral fillings in CAT$(0)$ spaces, September 23, 2026, \href{https://github.com/openai/math/tree/main/preprints/Sharp-integral-fillings-in-CAT(0)-spaces-September-23-2026}{openai/math}, result 337.
+\end{thebibliography}
+\end{document}

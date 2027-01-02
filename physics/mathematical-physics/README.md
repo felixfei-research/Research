@@ -38,6 +38,8 @@ For the [Hairer–Mattingly chain](hairer-mattingly-equilibrium-relaxation/READM
 
 </details>
 
+**[Higher-order entropy sign failures for Landau–Maxwell dynamics](higher-order-entropy-landau-maxwell/README.md).** Transfers heat-flow entropy sign failures to Landau–Maxwell dynamics, including radial fifth-order failures, third-order failures in dimension at least 41, and arbitrarily high late failures. Uses Gu–Sellke and Kitamura heat-flow counterexamples.
+
 ## Polarons
 
 ### [Stability at the neutral Fröhlich coupling](fermionic-frohlich-critical-neutral-stability/README.md)

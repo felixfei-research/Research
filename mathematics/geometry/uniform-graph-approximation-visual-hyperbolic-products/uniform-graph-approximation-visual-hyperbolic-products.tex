@@ -1,0 +1,189 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\title{Uniform graph approximation of products of visual hyperbolic spaces}
+\author{Felix Dongting Fei}
+\date{2 January 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We reduce uniform weighted-graph approximation of an $\ell^2$-product of $n$ proper visual Gromov-hyperbolic spaces with uniformly bounded packing to uniform graph approximation of $\R^n$. In particular, the Burago--Ivanov theorem for the Euclidean plane gives the result for products of two such spaces, and the accompanying all-dimensional Euclidean construction gives the result for every finite product. The proof uses a boundary-net parent forest in each factor and a finite-label folding of the Euclidean graph. A cut at one minimum-height vertex per coordinate gives the global lower bound, while synchronized vertical paths and a bounded number of horizontal transitions give the upper bound.
+\end{abstract}
+
+\section{Introduction}
+A weighted graph is \emph{uniform} if its vertex degrees and positive edge lengths are uniformly bounded above, and its edge lengths are bounded away from zero. Burago and Ivanov~\cite{BI} proved that $\R^2$ and Gromov-hyperbolic geodesic spaces of bounded geometry are approximable by uniform graphs, that is, at finite Gromov--Hausdorff distance from them. The general bounded-geometry problem was posed again in~\cite[Section~3]{BCLQ}. We study the case of finite products of visual hyperbolic spaces; general bounded geometry remains open. The ordinary Cartesian graph product has the $\ell^1$ metric, whereas we seek the $\ell^2$ metric with a uniform additive, rather than a multiplicative, error.
+
+A proper geodesic Gromov-hyperbolic space is called \emph{visual} here if, for some basepoint $o$, every point lies within a uniformly bounded distance of a geodesic ray from $o$. We say that it has \emph{uniformly bounded packing} if for all $R,r>0$ the number of $r$-separated points in any ball of radius $R$ is bounded independently of the ball's center.
+\begin{theorem}\label{thm:transfer}
+Suppose that there exists a uniform weighted graph $G$ on $\Z^n$ with
+\[
+ |d_G(u,v)-\norm{u-v}_2|\le C_G\qquad(u,v\in\Z^n).
+\]
+Then the $\ell^2$-product of any $n$ proper geodesic visual Gromov-hyperbolic spaces with uniformly bounded packing is approximable by a uniform graph.
+\end{theorem}
+\begin{corollary}\label{cor:all}
+The conclusion of Theorem~\ref{thm:transfer} holds for every fixed finite number of such factors. In particular it holds for finite Riemannian products of simply connected complete pinched negatively curved manifolds and Euclidean factors.
+\end{corollary}
+\begin{proof}
+For $n=1$ the Euclidean graph is immediate, and for $n=2$ it is the theorem of Burago--Ivanov~\cite{BI}. For $n\ge3$, the dimension-independent construction in~\cite{Euclidean} supplies the Euclidean graph; its proof applies in every such dimension, with the new range $d\ge4$. A simply connected complete pinched negatively curved manifold is proper, geodesic, Gromov hyperbolic by curvature comparison, visual by extension of geodesics, and has uniformly bounded packing by the sectional curvature bounds and Cartan--Hadamard theorem. A Euclidean factor is a finite product of lines, which satisfy the same metric hypotheses.
+\end{proof}
+A bounded factor can be omitted at the cost of its diameter in the additive error; thus such factors need not be considered below. All constants may depend on the fixed spaces and on their number. We use the visual-boundary metric and stratification familiar from hyperbolic approximation~\cite{BS,BuyaloSchroeder}. The crucial product step is to retain finite sign labels when folding the Euclidean scheduler onto nonnegative layer indices, and to charge all horizontal repairs in the factor forests.
+
+\section{A parent forest from visual boundary nets}
+
+We give a discrete construction for one factor $X$ with basepoint $o$. Write $\delta$ for a Gromov product hyperbolicity constant, so $(x|y)_o\ge\min\{(x|w)_o,(w|y)_o\}-\delta$. Fix a visual metric $\rho$ on the boundary, normalized to have diameter at most one, with parameter $\lambda>0$. For rays $\gamma_z,\gamma_w$ from $o$ to boundary points $z,w$ put
+\[
+ g(z,w)=\lim_{T,S\to\infty}(\gamma_z(T)|\gamma_w(S))_o .
+\]
+The limit exists by monotonicity of the product along each geodesic ray; for equal boundary points it is infinite. The standard visual metric existence theorem~\cite[Lemma 3.1]{BS} and the equivalence of boundary product definitions up to $O(\delta)$ give, for some $A\ge1$,
+\begin{equation}\label{eq:visual}
+ A^{-1}e^{-\lambda g(z,w)}\le \rho(z,w)\le A e^{-\lambda g(z,w)}.
+\end{equation}
+For completeness, the comparison of the product of selected rays with the boundary product defined by an infimum over representative sequences follows by the hyperbolicity inequality: the selected rays themselves are representatives; for any other representatives, apply the inequality along the two ray points at large fixed depths and their representative sequences, whose same-boundary products with the ray points are at least those depths minus $O(\delta)$. Letting the depths increase gives the reverse bound up to $O(\delta)$. We fix one ray for every boundary point used.
+
+We will use the following explicit elementary distance estimate:
+\begin{equation}\label{eq:ray}
+ d(\gamma_z(t),\gamma_w(s))=t+s-2\min\{t,s,g(z,w)\}+e,
+ \qquad 0\le e\le4\delta .
+\end{equation}
+Indeed the finite Gromov product is at most $\min(t,s,g)$ by triangle inequality and monotonicity. For large $T\ge t$ and $S\ge s$, apply the hyperbolicity inequality twice to the successive points $\gamma_z(t),\gamma_z(T),\gamma_w(S),\gamma_w(s)$. This bounds the finite product below by
+\[
+\min\{t,s,(\gamma_z(T)|\gamma_w(S))_o\}-2\delta.
+\]
+Pass to the limit and use the defining formula for distance in terms of products.
+
+Fix $L>0$, chosen the same for all factors, and set $r=e^{-\lambda L}\in(0,1)$. For each $k\in\Z_{\ge0}$ choose nested maximal $r^k$-separated nets $Z_k$ in the compact visual boundary. Such nets can be chosen by extension from the preceding, more separated net; their covering radius is at most $r^k$. We use the labeled vertices $(k,z)$, $z\in Z_k$, with position map
+\[
+ \pi(k,z)=\gamma_z(kL).
+\]
+Distinct labels need not have distinct positions; they will have bounded additive metric distortion in the final graph. If $z\in Z_k$ for several levels, use the same ray at all those levels. A vertex $(k,z)$, $k\ge1$, is assigned one parent $(k-1,z')$ with $\rho(z,z')\le r^{k-1}$. When $z\in Z_{k-1}$ choose $z'=z$. The parent edges thus form a rooted forest: a cycle would have a largest-level vertex with two different parents. Every vertex $(k,z)$ has a designated child $(k+1,z)$, by nesting. Consequently any monotone segment of a parent chain extends to a full chain of depths $0,1,2,\ldots$.
+
+If $z_m$ denotes the center of the level-$m$ ancestor of $(k,z)$, then
+\begin{equation}\label{eq:drift}
+ \rho(z,z_m)\le\sum_{j=m}^{k-1}r^j\le\frac{r^m}{1-r}.
+\end{equation}
+By~\eqref{eq:visual}, $g(z,z_m)\ge mL-K_0$ where $K_0=\lambda^{-1}\log(A/(1-r))\ge0$. Thus~\eqref{eq:ray} gives
+\begin{equation}\label{eq:vertical}
+ L(k-m)\le d(\pi(k,z),\pi(m,z_m))\le L(k-m)+C_v,
+ \qquad C_v=2K_0+4\delta .
+\end{equation}
+The lower bound also follows from distances to $o$. In particular a long parent-chain route admits the single additive error $C_v$, not a sum of edge errors.
+
+Include a \emph{horizontal connector} between distinct same-level centers $z,w\in Z_k$ if
+\[
+ \rho(z,w)\le B r^k,\qquad B=A+\frac{2}{1-r}.
+\]
+By~\eqref{eq:visual}--\eqref{eq:ray} its physical endpoints are within $C_h=2\lambda^{-1}\log(AB)+4\delta$. Its level-$m$ ancestors, for any $m\le k$, satisfy
+\[
+ \rho(z_m,w_m)\le\left(B+\frac{2}{1-r}\right)r^m,
+\]
+by~\eqref{eq:drift}. Thus their physical separation is at most
+\begin{equation}\label{eq:projection}
+ C_p=2\lambda^{-1}\log\left(A\left(B+\frac{2}{1-r}\right)\right)+4\delta.
+\end{equation}
+This bound is independent of the depth to which the pair is projected.
+
+Both the parent and horizontal relations have bounded degree. To verify this despite possible coincident positions, note that distinct level-$k$ centers have $\rho(z,w)\ge r^k$, so $g(z,w)\le kL+\lambda^{-1}\log A$. At the later ray parameter $kL+R_0$ with $R_0=\lambda^{-1}\log A+1$, their positions are at least two apart by~\eqref{eq:ray}. Therefore the number of level-$k$ labeled vertices whose positions lie in any fixed-radius ball is bounded uniformly in the center and $k$: move their positions farther along their rays by $R_0$ and apply uniform packing in the enlarged ball. The possible children of a vertex lie within $L+C_v$ by~\eqref{eq:vertical}, and horizontal neighbors within $C_h$; there is at most one parent.
+
+Finally, the position map is uniformly dense in $X$. Indeed a given point is within the visual constant of some ray point, and its ray parameter can be rounded to a level $kL$ at distance at most $L/2$. Approximate its boundary point by a center at $\rho$-distance at most $r^k$; equations~\eqref{eq:visual}--\eqref{eq:ray} bound the physical distance at that level uniformly. The same equations permit arbitrary fixed representatives of the rays.
+
+\begin{lemma}\label{lem:route}
+For any two vertices $(k,z),(l,w)$ of this forest there is a route consisting of a monotone parent chain, at most one horizontal connector, and a monotone child chain. If $N$ is its total number of vertical steps, then
+\[
+ |LN-d(\pi(k,z),\pi(l,w))|\le C_0:=2L+4\delta.
+\]
+\end{lemma}
+\begin{proof}
+Let $\mu=\min(kL,lL,g(z,w))$ and $m=\lfloor\mu/L\rfloor\ge0$. The vertical length from depth $k$ to the ancestor at $m$ and back up to depth $l$ is $L(k+l-2m)$, which differs from the physical distance by at most $C_0$ by~\eqref{eq:ray} and rounding. The two ancestors satisfy
+\[
+ \rho(z_m,w_m)\le \left(A+\frac2{1-r}\right)r^m
+\]
+by~\eqref{eq:visual}--\eqref{eq:drift}. Therefore they coincide or have a horizontal connector. This gives the route.
+\end{proof}
+
+\section{A finite-label scheduler for nonnegative heights}
+Use the Euclidean graph $G$ on $\Z^n$ from Theorem~\ref{thm:transfer}. Keep all its vertices as signed labels $z$, and assign the nonnegative depth tuple $h(z)=(|z_1|,\ldots,|z_n|)$. Add a switch edge of length $C_G+1$ between any two distinct labels with the same depth tuple. Denote the resulting graph by $S$; there are at most $2^n$ labels of any depth tuple, so it remains uniform. 
+\begin{lemma}\label{lem:fold}
+For all signed labels $z,z'$,
+\[
+ |d_S(z,z')-\norm{h(z)-h(z')}_2|\le C_S:=3C_G+2.
+\]
+\end{lemma}
+\begin{proof}
+For a path with $s$ switch edges, its $s+1$ ordinary subwalks in $G$ each have cost at least their Euclidean endpoint separation minus $C_G$; folding coordinates in absolute value cannot increase separation. The switch costs compensate all but one additive error, and the triangle inequality gives the required folded lower bound. Conversely access the nonnegative labels $h(z),h(z')$ by at most one switch each, use the $G$ upper bound between them, then switch to the target label. This proves the upper estimate.
+\end{proof}
+The labels are kept rather than identified, to ensure that switches do not accumulate uncompensated lower-bound errors. Every ordinary $G$ edge has endpoint displacement at most $D_G+C_G$, where $D_G$ bounds its edge lengths; its folded height displacement is at most this as well. Switch edges have folded displacement zero.
+
+\section{The product graph}
+Apply Section~2 to each factor, with the same parameter $L$ and with its own visual constants. Use maxima of the finitely many constants when no factor index is indicated. A vertex of the new graph is a pair $(p,z)$: here $p=(x_1,\ldots,x_n)$ is a tuple of factor vertices, and $z$ is a signed label whose depth tuple $h(z)$ is the tuple of their levels. Its physical position is the tuple of their positions in the factors. Denote the product distance of positions by $D(p,q)=(\sum_i d_i(\pi_i(x_i),\pi_i(y_i))^2)^{1/2}$.
+
+There are two edge types:
+\begin{enumerate}
+\item If $z,z'$ are joined by an edge of $S$ of length $w$, and each factor pair from $p$ to $q$ lies on a single monotone parent chain, join $(p,z)$ to $(q,z')$ with an edge of length $Lw$. At equal heights the two factor vertices must be the same. Thus a sign switch lifts only to the same physical product vertex with its new label.
+\item If $p,q$ differ only by one horizontal connector in one factor, join $(p,z)$ to $(q,z)$ with an edge of fixed length $\beta\ge\max_i C_{p,i}$, chosen strictly positive.
+\end{enumerate}
+All edges are undirected. The bounded depth jump of an $S$ edge and the bounded forest degrees imply boundedly many lifts incident to any product vertex over that edge. Since $S$ has bounded degree and every factor's horizontal degree is bounded, the product graph has bounded degree. Its weights lie in a fixed positive compact interval. The physical positions cover a uniformly dense set in the product. We now compare its metric to $D$, proving connectivity in the process.
+
+\subsection{Lower bound}
+Consider any path from $(p,z)$ to $(q,z')$. In coordinate $i$, let $k_i^0,k_i^M$ be the endpoint levels, and let $m_i$ be the minimum level among this path's vertices. Define $l_i=k_i^0+k_i^M-2m_i$. Let $s_i$ be the number of edges of type 2 in coordinate $i$ and $s=\sum_i s_i$.
+
+Map each coordinate vertex of the path to its ancestor at level $m_i$. Edges of type 1 preserve this ancestor because the coordinate endpoints lie on one monotone parent chain. Edges of type 2 in this factor project to pairs at physical distance at most $C_{p,i}$ by~\eqref{eq:projection}. Triangle inequality through the endpoint ancestors and~\eqref{eq:vertical} give
+\[
+ d_i(\pi_i(x_i),\pi_i(y_i))\le Ll_i+2C_{v,i}+C_{p,i}s_i.
+\]
+Using the Euclidean norm of this nonnegative vector, Minkowski's inequality and the choice of $\beta$, we obtain
+\begin{equation}\label{eq:actual-lower}
+ D(p,q)\le L\norm{l}_2+2\sqrt n\max_i C_{v,i}+\beta s.
+\end{equation}
+For each coordinate select a path-vertex time when the level attains its minimum $m_i$. Partition the path at these at most $n$ times, discarding duplicate and endpoint cuts. On each segment, omitting type 2 edges (their sign labels do not change), the label sequence is a walk in $S$. Its total type 1 cost is at least $L\norm{\Delta h}_2-LC_S$ by Lemma~\ref{lem:fold}. Summing over at most $n+1$ segments, and taking coordinatewise absolute changes, gives
+\[
+ \sum_{\rm segments}\norm{\Delta h}_2
+ \ge \norm{\big(\sum_{\rm segments}|\Delta h_i|\big)_{i=1}^n}_2
+ \ge \norm{l}_2.
+\]
+The last inequality holds because the partition includes a point of minimum level in each coordinate. Adding the type 2 cost $\beta s$ and using~\eqref{eq:actual-lower}, every path has length at least
+\[
+ D(p,q)-2\sqrt n\max_i C_{v,i}-(n+1)LC_S .
+\]
+The number of path turns or connector edges is unrestricted.
+
+\subsection{Upper bound}
+Choose for each factor the route of Lemma~\ref{lem:route}. Let $A_i,B_i$ be the respective counts on the two monotone chains and $N_i=A_i+B_i$. A possible horizontal connector is performed between them. For $N_i>0$ synchronize the vertical-route parameter over $[0,1]$ at speed $N_i$, and include the break time $A_i/N_i$ as well as $0,1$. When $N_i=0$, perform its possible connector initially. At any break time $t$, use the integer route index $\lfloor tN_i\rfloor$ in coordinate $i$, recording the separate before and after vertices of a connector at its own break time. At that time the index is exactly $A_i$, so no interval between successive break times straddles a coordinate's turn. There are at most $n+1$ intervals and at most $n$ actual connectors, performed consecutively if they occur at the same time.
+
+On each such interval, the two endpoints in every factor lie on a monotone chain (possibly of length zero). Extend that chain to all levels $0,1,\ldots$, using parents and children. The product of the selected chains yields a section of the height map onto $\Z_{\ge0}^n$. Every signed label has one vertex in this section, and every $S$-edge lifts to a type 1 edge, at its scaled cost. In particular an edge between opposite signs is lifted using the absolute heights of its two endpoints; if they are equal in one coordinate the corresponding factor vertex does not move. Thus no assumption about the intermediate path staying inside an endpoint box is needed.
+
+Let $t<t'$ be consecutive break times. The vector of absolute depth displacements has components $\lfloor t'N_i\rfloor-\lfloor tN_i\rfloor$, each differing from $(t'-t)N_i$ by less than one. Lift a shortest walk of $S$ in the chosen section between the sign labels of the desired segment endpoints; the label choices at consecutive endpoints can be made consistently and are unchanged at a horizontal transition. By Lemma~\ref{lem:fold}, this segment costs at most
+\[
+ L\big((t'-t)\norm{N}_2+\sqrt n+C_S\big).
+\]
+Summing and using Lemma~\ref{lem:route} in each coordinate, $|L\norm{N}_2-D(p,q)|\le\sqrt n\max_iC_{0,i}$. The connectors add at most $n\beta$. The resulting path therefore has cost at most
+\[
+ D(p,q)+\sqrt n\max_iC_{0,i}+(n+1)L(\sqrt n+C_S)+n\beta.
+\]
+If all $N_i$ are zero, the finitely many connectors suffice directly. This proves connectivity and a uniform upper bound. Together with the lower bound, the position map has bounded additive distortion and uniformly dense image; extending the induced relation to all physical points by choosing nearby vertices proves finite Gromov--Hausdorff distance. This completes the proof of Theorem~\ref{thm:transfer}.
+\qed
+
+\section{Relation to other product constructions}
+Visual boundary nets and hyperbolic fillings are classical. Buyalo and Schroeder~\cite{BS} establish quasi-isometric embeddings of visual hyperbolic spaces with doubling boundary into finite tree products; those embeddings allow multiplicative distortion and are not the assertion of Theorem~\ref{thm:transfer}. The hyperbolic product constructed by Foertsch and Schroeder~\cite{FS} is a height-matched subspace of an ordinary metric product, rather than the full $\ell^2$-product. Bounds for the Gromov--Hausdorff distance between metric products in~\cite[Theorem 2.8]{Abdullaev} do not give a single uniform graph approximating the full product. The present argument concerns precisely that graph with its intrinsic weighted shortest-path distance.
+
+\bigskip
+\noindent\textbf{AI disclosure.} OpenAI AI assistance was used in the research and preparation of the manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{BI} D. Burago and S. Ivanov, Uniform approximation of metrics by graphs, \emph{Proc. Amer. Math. Soc.} \textbf{143} (2015), 1241--1256. \href{https://doi.org/10.1090/S0002-9939-2014-12299-4}{doi:10.1090/S0002-9939-2014-12299-4}; arXiv:1210.2435v2.
+\bibitem{BCLQ} D. Burago, D. Chen, J. Lu and H. Qiu, Some open problems of geometric origin, \emph{Groups Geom. Dyn.} \textbf{20} (2026), 1245--1270. \href{https://doi.org/10.4171/GGD/1020}{doi:10.4171/GGD/1020}.
+\bibitem{Euclidean} F. D. Fei, Uniform graph approximation of Euclidean spaces in every finite dimension, accompanying preprint, 2 January 2027.
+\bibitem{BS} S. Buyalo and V. Schroeder, A product of trees as universal space for hyperbolic groups, arXiv:math/0509355v1 (2005).
+\bibitem{BuyaloSchroeder} S. Buyalo and V. Schroeder, \emph{Elements of Asymptotic Geometry}, EMS Monographs in Mathematics, European Mathematical Society, 2007.
+\bibitem{FS} T. Foertsch and V. Schroeder, Products of hyperbolic metric spaces, arXiv:math/0207296v1 (2002).
+\bibitem{Abdullaev} E. Abdullaev, The Gromov--Hausdorff distance between $\ell^p$-products of metric spaces, arXiv:2603.00796v1 (2026).
+\end{thebibliography}
+\end{document}

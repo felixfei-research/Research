@@ -1,0 +1,177 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Pcal}{\mathcal P}
+\newcommand{\divg}{\operatorname{div}}
+\title{Uniqueness of an elastic plate cavity from one bending measurement}
+\author{Felix Dongting Fei}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A single nontrivial boundary couple and the corresponding displacement and normal derivative on an accessible boundary arc determine a smooth simply connected interior cavity in an isotropic Kirchhoff--Love plate. This answers the question of Morassi and Rosset, in the regularity class of the two-measurement theorem of Morassi, Rosset and Vessella. The proof uses a visible arc of one cavity to enclose a region with homogeneous free-edge conditions on both boundary arcs. Subtracting an affine function at the at most two corner points permits a logarithmic cutoff argument in the weak plate equation, eliminating the need for a second loading.
+\end{abstract}
+
+\section{Introduction and result}
+
+Morassi, Rosset and Vessella \cite{MRV} proved that two independent boundary couples, together with the two corresponding displacement and slope measurements, uniquely determine a simply connected cavity in a thin plate. Their Remark~2 identifies the disjoint and nested cases in which one loading suffices. Subsequently, Morassi and Rosset \cite[p.~451]{MR} asked whether one measurement is sufficient in general. The question concerns a free interior cavity rather than a rigid inclusion or an unknown part of the exterior boundary. A recent account by Sun \cite[Sections~4--5]{Sun} proves disjoint-cavity uniqueness for a uniformly bent homogeneous circular plate and retains overlapping cavities as the difficulty.
+
+In the general overlapping case, the proof of \cite{MRV} isolates a region bounded by two arcs, with common endpoints $P,Q$. Its integration-by-parts formula (118) contains a corner contribution proportional to the difference of displacement values at these endpoints. The second loading is used to cancel that difference. Here we instead use the affine freedom in the test function, which does not alter its Hessian. A logarithmic cutoff at the endpoints gives a weak-form proof independent of the angles of intersection. We give the geometric construction for completeness, including a single point of contact.
+
+Let $\Omega\subset\R^2$ be a bounded simply connected domain with $C^{1,1}$ boundary. Let $D\Subset\Omega$ be a simply connected cavity with $C^{4,1}$ boundary. We write $U_D=\Omega\setminus\overline D$. The isotropic plate tensor acts on a symmetric matrix $A$ by
+\[
+ \Pcal A=B\bigl((1-\nu)A+\nu(\operatorname{tr}A)I_2\bigr),
+\]
+where, for thickness $h>0$ and Lam\'e moduli $\lambda,\mu$,
+\[
+ B=\frac{h^3 E}{12(1-\nu^2)},\qquad
+ E=\frac{\mu(2\mu+3\lambda)}{\mu+\lambda},\qquad
+ \nu=\frac{\lambda}{2(\mu+\lambda)}.
+\]
+We assume $\lambda,\mu\in C^{2,1}(\overline\Omega)$ and uniform positive lower bounds for $\mu$ and $2\mu+3\lambda$. In particular, $\Pcal$ is bounded and
+\begin{equation}
+ \Pcal A:A\geq c|A|^2\qquad (A=A^{\mathsf T}),
+ \label{eq:convexity}
+\end{equation}
+with $c>0$.
+
+The outer loading is a compatible couple field $\widehat M\in H^{-1/2}(\partial\Omega;\R^2)$, with nonzero effective load $(\widehat M_n,\partial_s\widehat M_\tau)$. We use the natural Neumann weak formulation of \cite[(35)]{MRV}: a solution $w_D\in H^2(U_D)$ satisfies
+\begin{equation}
+ \int_{U_D}\Pcal\nabla^2 w_D:\nabla^2\varphi\,dx
+ =\mathcal L_{\widehat M}(\varphi)
+ :=-\langle\widehat M_n,\partial_n\varphi\rangle
+   -\langle\partial_s\widehat M_\tau,\varphi\rangle,
+ \qquad \varphi\in H^2(U_D).
+ \label{eq:weak}
+\end{equation}
+The boundary pairings on the right are on $\partial\Omega$ alone, with the sign convention of \cite{MRV}. Compatibility means that this functional vanishes on affine functions. It is nonzero by the effective load assumption. The solution is unique up to an affine function, and \eqref{eq:weak} expresses the zero bending moment and zero effective shear on $\partial D$.
+
+\begin{theorem}\label{thm:uniqueness}
+Let $D_1,D_2$ satisfy the hypotheses above, and let $w_i=w_{D_i}$ be solutions with the same nonzero compatible outer loading. Suppose that on a nonempty relatively open smooth arc $\Gamma\subset\partial\Omega$ the displacement and normal derivative agree:
+\[
+ w_1=w_2,\qquad \partial_n w_1=\partial_n w_2.
+\]
+Then $D_1=D_2$.
+\end{theorem}
+
+In particular, the theorem holds when the traces are measured on the entire outer boundary. The coefficient and cavity regularity are those of \cite[Theorem~1]{MRV}; an accessible arc of class $C^{3,1}$ suffices. The equalities in the theorem refer to a consistent choice of affine representatives.
+
+Two analytical facts from \cite{MRV} will be used. First, Proposition~1 gives $H^5$ regularity locally in the plate and up to the free cavity boundary away from the outer boundary. Thus $w_i$ has a local $C^1$ extension across its cavity boundary. Second, Proposition~2 and Remark~1 give weak unique continuation for the homogeneous isotropic plate equation with $C^{1,1}$ Lam\'e moduli. The regularity and ellipticity assumptions above imply those hypotheses.
+
+\section{A region with two free arcs}
+
+For a smooth bounded Jordan domain $D$, its exterior $\R^2\setminus\overline D$, together with the point at infinity, is a topological open disk on the sphere.
+
+\begin{lemma}\label{lem:geometry}
+Let $D_1,D_2$ be distinct bounded Jordan domains with smooth boundaries, compactly contained in a bounded simply connected domain $\Omega$. Let $G$ be the unbounded component of $\R^2\setminus(\overline D_1\cup\overline D_2)$. After interchanging the indices if necessary, there are a bounded nonempty connected open set $F\subset\Omega\setminus\overline D_1$ and a finite set $S\subset\partial F$ with $|S|\leq2$, such that $\overline F\subset\Omega$, and each point of $\partial F\setminus S$ has a neighborhood in which either:
+\begin{enumerate}
+ \item $F$ coincides with the exterior side of $\partial D_1$; or
+ \item the neighborhood is disjoint from $\overline D_1$, the boundary is an arc of $\partial D_2$, $F$ occupies its interior side and $G$ its exterior side.
+\end{enumerate}
+Every point of $S$ belongs to $\partial D_1\cap\partial D_2$.
+\end{lemma}
+\begin{proof}
+If $\partial G$ were contained in $\partial D_1\cap\partial D_2$, it would have to equal each of these Jordan curves. Indeed, a proper closed subset of a Jordan curve cannot separate its interior from infinity: by a homeomorphism taking the curve to the unit circle, one can join an interior point to infinity through a missing point of the curve. Such separation is required of $\partial G$, since $G$ contains a neighborhood of infinity and is disjoint from the cavity interior. Hence $\partial D_1=\partial D_2$, which would give $D_1=D_2$.
+
+There is therefore, after relabeling, a point of $\partial G\cap\partial D_2$ outside $\overline D_1$. Let $\gamma$ be the connected component of $\partial D_2\setminus\overline D_1$ containing that point. At each point of $\gamma$, a sufficiently small neighborhood avoids $\overline D_1$ and is divided by the smooth boundary of $D_2$ into its interior and exterior sides. The exterior side belongs to the same component of the common exterior throughout $\gamma$. To see this, such neighborhoods give a relatively open decomposition of the connected arc into the exterior components incident on it. Since $G$ is incident on the selected point, the exterior side of the entire arc belongs to $G$.
+
+If $\gamma$ has two distinct endpoints $P,Q$, both are on $\partial D_1$, and its interior is in the exterior of $D_1$. Thus it is a crosscut of the disk given by the exterior of $D_1$ on the sphere. The crosscut theorem, equivalently the Jordan curve theorem applied to the arc and either complementary boundary arc, divides this disk into two connected components. Choose the one not containing infinity. It is a bounded open set $F$, with boundary $\overline\gamma$ and a closed arc of $\partial D_1$ between $P,Q$. Because $G$ is connected, contains infinity and is disjoint from the crosscut, it lies on the other side. The local description of the two boundary arcs is exactly that in the statement, with $S=\{P,Q\}$. Both arcs lie in $\Omega$; their Jordan interior lies in $\Omega$ by simple connectivity of $\Omega$.
+
+The remaining possibilities are that $\gamma$ is all of $\partial D_2$, or all but one point $P$. In the first case the boundaries are disjoint, and in the second they meet only at $P$. Since $\gamma$ is exterior to $D_1$, the Jordan curve theorem gives either disjoint interiors or $D_1\subset D_2$. Take $F=D_2$ in the disjoint case, and $F=D_2\setminus\overline D_1$ in the nested case. The latter region is connected, including for a single internal point of tangency: in the closed disk bounded by $\partial D_2$, removal of a Jordan disk meeting the boundary at at most one point leaves a connected interior exterior to that disk. For a direct argument, join each point of this region to infinity in the exterior of $D_1$; before its first exit from $D_2$, the path reaches an inner collar of $\partial D_2$ at a point distinct from the contact point, if there is one. Any two such collar points can be connected in the region through neighborhoods of a compact subarc of $\partial D_2$ avoiding that point, which has positive distance from $\overline D_1$. The region $F$ is nonempty, and has the stated local boundary descriptions away from $S=\varnothing$ or $S=\{P\}$, respectively. In each case its closure is contained in $\Omega$.
+\end{proof}
+
+\section{The weak corner test}
+
+\begin{lemma}\label{lem:corner}
+Assume that $F,S$ are as in Lemma~\ref{lem:geometry}, and that $w_1,w_2$ solve \eqref{eq:weak} with $w_1=w_2$ on $G\cap\Omega$. Then $\nabla^2w_1=0$ almost everywhere in $F$.
+\end{lemma}
+\begin{proof}
+Write $M=\Pcal\nabla^2w_1$. At any boundary point of type 1, a localized test on $F$ is a test on the original free cavity boundary of $w_1$. Consequently its integral against $M$ as in \eqref{eq:weak} is zero.
+
+Consider a ball $V\Subset\Omega$ about a boundary point of type 2, small enough that $\overline V$ is disjoint from $\overline D_1$ and $F\cap V=D_2\cap V$. For every $\varphi\in H^2_0(V)$, the interior equation of $w_1$ gives
+\[
+ \int_V M:\nabla^2\varphi=0.
+\]
+On the exterior side $V\setminus\overline D_2$ we have $w_1=w_2$. The weak free-edge formulation for $w_2$, using the restriction of $\varphi$ as a test supported away from the outer boundary, gives
+\[
+ \int_{V\setminus\overline D_2}M:\nabla^2\varphi=0.
+\]
+Subtracting proves $\int_{F\cap V}M:\nabla^2\varphi=0$. This transfers the free condition to the interior side of the exposed arc directly in the variational formulation.
+
+Choose an affine function $\ell$ that takes the values of $w_1$ at all points of $S$. Such an affine function exists because there are at most two points. If $S$ is empty, take $\ell=0$. Set $v=w_1-\ell$ on $F$. By the regularity near the cavity, $v\in H^2(F)$, and for each endpoint $p\in S$,
+\begin{equation}
+ |v(x)|\leq C|x-p|,qquad |\nabla v(x)|\leq C
+ \quad(x\in F\text{ near }p).
+ \label{eq:linear}
+\end{equation}
+Here one may use the local Sobolev extension across the smooth boundary of $D_1$.
+
+For $0<\delta<1$ small, choose a smooth radial cutoff around each $p\in S$ which is zero for $|x-p|\leq\delta^2$ and one for $|x-p|\geq\delta$. In the intervening annulus it can be chosen with
+\[
+ \begin{aligned}
+ |\nabla\chi_{\delta,p}(x)|&\leq
+ \frac{C}{|x-p|\log(1/\delta)},\\
+ |\nabla^2\chi_{\delta,p}(x)|&\leq
+ \frac{C}{|x-p|^2\log(1/\delta)}.
+ \end{aligned}
+\]
+For instance, compose a fixed smooth transition on $[0,1]$ with
+$\log(|x-p|/\delta^2)/\log(1/\delta)$ there. Let $\chi_\delta$ be the product of these cutoffs (equal to one when $S$ is empty).
+
+A partition of unity on the portion of $\overline F$ away from the endpoint neighborhoods gives
+\begin{equation}
+ \int_F M:\nabla^2(\chi_\delta v)=0 .
+ \label{eq:test}
+\end{equation}
+In detail, interior patches use the homogeneous plate equation. Patches of type 1 use the restriction of the localized function $\chi_\delta(w_1-\ell)$ on $U_{D_1}$ as a test. Patches of type 2 use the same expression on the full ball $V$, where $w_1$ is defined on both sides, and the preceding subtraction identity. The cutoff is zero in a neighborhood of every point of $S$, so a finite collection of these patches suffices, and the sum of the localized tests gives \eqref{eq:test}.
+
+Now $\chi_\delta v\to v$ in $H^2(F)$. In the Hessian of $(1-\chi_\delta)v$, the term containing $(1-\chi_\delta)\nabla^2v$ tends to zero by dominated convergence. For each of the other terms, containing respectively $\nabla\chi_\delta\otimes\nabla v$ or $v\nabla^2\chi_\delta$, the squared $L^2$ norm on the associated annulus is, by \eqref{eq:linear}, at most
+\[
+ \frac{C}{\log^2(1/\delta)}
+ \int_{\delta^2}^{\delta}\frac{dr}{r}
+ =\frac{C}{\log(1/\delta)}.
+\]
+The estimates for the zeroth and first derivatives follow likewise. The annuli of distinct endpoints are disjoint for small $\delta$, so the conclusion holds for the product cutoff.
+
+Passing to the limit in \eqref{eq:test} and using $\nabla^2v=\nabla^2w_1$ gives
+\[
+ 0=\int_F \Pcal\nabla^2w_1:\nabla^2w_1
+ \geq c\int_F|\nabla^2w_1|^2.
+\]
+This proves the lemma. The argument does not require a positive corner angle or a Lipschitz domain at the endpoints.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:uniqueness}}
+
+The common exterior $G\cap\Omega$ is connected and contains an inner collar of $\partial\Omega$. Indeed, both cavities are separated from the outer boundary, and every point of $G\cap\Omega$ can be connected in $G$ to infinity. The portion of such a path before it first leaves $\Omega$ connects the point to that collar.
+
+We first prove equality of the two deflections in this exterior by zero extension, as in \cite[Section~4]{Sun} for the homogeneous plate. On a small ball centered at a point of $\Gamma$ and disjoint from both cavities, the difference $w_1-w_2$ has zero displacement and zero normal derivative on the boundary arc. Extend it by zero through the arc. The zero traces give a local $H^2$ extension. The two versions of \eqref{eq:weak} have the same outer load, so subtracting shows that the extension solves the homogeneous plate equation weakly throughout the ball. The isotropic moduli can be extended to this ball with their regularity and positive lower bounds, shrinking the ball as necessary. Interior regularity and weak unique continuation apply to the extension, which vanishes on the exterior of $\Omega$. Hence $w_1-w_2$ is zero in an interior neighborhood of $\Gamma$. By unique continuation in the connected common exterior, $w_1=w_2$ there.
+
+If $D_1\ne D_2$, apply Lemma~\ref{lem:geometry}, followed by Lemma~\ref{lem:corner}. After relabeling, $w_1$ is affine on a nonempty open set $F\subset U_{D_1}$. Subtract that affine function from $w_1$. It remains a solution of the homogeneous plate equation and vanishes on $F$. By weak unique continuation in the connected domain $U_{D_1}$, $w_1$ is affine throughout $U_{D_1}$. Its Hessian vanishes, so \eqref{eq:weak} implies that the outer loading functional is zero. This contradicts its assumed nontriviality. Thus the cavities must coincide.
+
+\paragraph{Acknowledgment.} AI assisted the development, checking, and preparation of this manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{MRV}
+A. Morassi, E. Rosset and S. Vessella,
+\emph{Unique determination of a cavity in an elastic plate by two boundary measurements},
+Inverse Probl. Imaging \textbf{1} (2007), 481--506.
+\href{https://doi.org/10.3934/ipi.2007.1.481}{doi:10.3934/ipi.2007.1.481}.
+
+\bibitem{MR}
+A. Morassi and E. Rosset,
+\emph{Unique determination of unknown boundaries in an elastic plate by one measurement},
+C. R. Mecanique \textbf{338} (2010), 450--460.
+\href{https://doi.org/10.1016/j.crme.2010.07.011}{doi:10.1016/j.crme.2010.07.011}.
+
+\bibitem{Sun}
+Q. Sun,
+\emph{What the rim remembers --- How much can one bending test tell us about a hidden hole?},
+Zenodo (2026).
+\href{https://doi.org/10.5281/zenodo.25750659}{doi:10.5281/zenodo.25750659}.
+\end{thebibliography}
+\end{document}

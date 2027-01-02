@@ -1,0 +1,225 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\abs}[1]{\left|#1\right|}
+\title{Uniform graph approximation of Euclidean spaces in every finite dimension}
+\author{Felix Dongting Fei}
+\date{2 January 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every finite dimension $d$ we construct a connected weighted graph on $\Z^d$ with bounded degree and edge lengths bounded above and away from zero, whose shortest-path metric differs from Euclidean distance by a uniformly bounded additive error. This gives a dimension-independent construction in the Euclidean-space case of the uniform graph approximation problem of Burago and Ivanov, with particular emphasis on dimensions $d\ge4$. The layered dual-profile construction uses an exact positive representation of a spherical cap by translated polyhedral kernels and a bounded-discrepancy sampling theorem for those kernels. An anisotropic Fourier estimate, together with a dyadic decomposition of smooth perturbations of product measures, works in every finite dimension.
+\end{abstract}
+\section{Introduction}
+A metric graph is uniform if its degree is bounded and its positive edge lengths are bounded above and away from zero. Burago and Ivanov~\cite{BI} proved that the Euclidean plane is within finite Gromov--Hausdorff distance of such a graph and asked which complete Riemannian or Finsler manifolds have this property. Burago, Chen, Lu and Qiu~\cite[Section~3, p.~1248, problem~(1)]{BCLQ} posed the three-dimensional case again. Wang~\cite{Wang} proved the three-dimensional result in December 2026, and Henriksson~\cite{Henriksson} announced a solution independently. We address the all-dimensional Euclidean problem, in particular the range $d\ge4$. The vertex set in our construction is the full integer lattice, but edges are not required to be nearest-neighbor edges; the fixed square-grid topology considered in~\cite{CCDFPS} is a different problem. We prove the following.
+\begin{theorem}\label{thm:main}
+For every integer $d\ge1$ there are constants $M,C,D<\infty$ and $\delta>0$ and a connected undirected weighted graph $G$ with vertex set $\Z^d$, degree at most $M$ and edge lengths in $[\delta,D]$, such that
+\[
+\abs{d_G(p,q)-\norm{p-q}_2}\le C \qquad(p,q\in\Z^d).
+\]
+In particular, $\R^d$ is approximable by a uniform graph.
+\end{theorem}
+We write $|\cdot|$ for the Euclidean norm. The case $d=1$ is immediate and $d=2$ is due to~\cite{BI}. In higher dimensions we follow the layered scheme of~\cite{BI}: a graph gives a Euclidean lower bound globally and both bounds in a small cone; finitely many rotated copies provide all directions. The principal extension is to arbitrary finite dimensions, especially $d\ge4$. Two constructions handle every horizontal dimension: a convex companion to the maximum of coordinate functions gives an exact positive cap representation, and product distributions with distinct exponential marginals give an anisotropic Fourier bound. Smooth correlations are incorporated by a summable family of positive perturbations of these product laws.
+
+\section{A positive representation of a spherical cap}
+Write $m=d-1\ge2$, $Q=[-1,1]^m$ and $C(x)=1-\sqrt{1-\norm{x}_2^2}$ on the unit ball. Normalization of a polyhedral kernel means subtracting its value at zero.
+\begin{lemma}\label{lem:cap}
+There are $a>0$, a smooth convex function $f$ on $\R^m$, and a probability distribution of normalized convex polyhedral kernels on $Q$ with mean $f$, such that $f(0)=0$, $\nabla f(0)=0$, and $f\le C$ on the unit ball, with equality for $\norm{x}_2\le a$. All slopes belong to a fixed finite set of integer vectors, the intercepts are bounded, and the total weight of the nonzero kernel types can be chosen arbitrarily small.
+
+The kernel types are translates of $T=\max(0,x_1,\ldots,x_m)$ and $K=S-T$, where $S=\sum_{0\le i<j\le m}|x_i-x_j|$ with $x_0=0$, absolute-value ridges in the directions $x_i$ and $x_i\pm x_j$, signed coordinate linear forms, and the zero function. The normalized translate laws of $T,K$ on a cube are smooth compactly supported perturbations of the base product law specified below; the ridge laws on compact intervals have bounded positive densities of bounded variation.
+\end{lemma}
+\begin{proof}
+Choose $\rho>0$ small and then $a>0$ sufficiently small relative to $\rho$, with $3a<1/2$. Let $\tau=A_m\rho<1$ for a sufficiently large fixed $A_m$. Choose a smooth even $b$ with $b(0)=b'(0)=0$, $\tau\le b''\le1$, $b''=1$ on $[-2a,2a]$, and $b''=\tau$ outside $[-3a,3a]$. Let $\chi_a$ be a smooth radial rescaled cutoff, equal to one on $\norm{x}_2\le a$, zero on $\norm{x}_2\ge2a$, and between zero and one. Put
+\[
+e(x)=\chi_a(x)\big(C(x)-\norm{x}_2^2/2\big),\qquad
+f(x)=\sum_i b(x_i)+e(x),
+\]
+where $e$ is extended by zero. The bracket vanishes to order four at zero, so $\norm{D^k e}_\infty\le C_{m,k}a^{4-k}$ for every fixed $k$. Choose $a^2$ sufficiently small compared with $\tau$ to ensure convexity. Since $b(t)\le t^2/2$, with equality for $|t|\le2a$, the cap comparison and vanishing first jet follow.
+
+Let $N=m+1$, and sort the scores $x_0=0,x_1,\ldots,x_m$ as $x_{(1)}\le\cdots\le x_{(N)}$. Then $S=\sum_{r=1}^N(2r-N-1)x_{(r)}$. Subtracting $T=x_{(N)}$ changes only the last coefficient to $N-2$, preserving their increasing order. The rearrangement inequality expresses $K=S-T$ as the maximum over permutations of the corresponding linear forms. Thus $K$ is convex, including at all simultaneous ties. Its slopes, like those of $T$, are integer vectors in a fixed finite set.
+
+With $s=(-1)^{m-1}$ and $L=\partial_1\cdots\partial_m(\sum_i\partial_i)$, one has distributionally
+\[
+ LT=s\delta_0,\qquad LS=0.
+\]
+Indeed $\partial_1 T=\mathbf1_{x_1>0}\prod_{i>1}\mathbf1_{x_i<x_1}$ a.e. The other coordinate derivatives give $sR$, where $\langle R,\varphi\rangle=\int_0^\infty\varphi(t,\ldots,t)\,dt$. Its derivative along the all-ones direction is $\delta_0$, by the fundamental theorem of calculus. For $S$, each $|x_i|$ is annihilated by another coordinate derivative ($m\ge2$), and $|x_i-x_j|$ by the all-ones derivative. Set $g=Le$. It is smooth, compactly supported, of integral zero. Convolution with $g$ transfers the whole differential operator to the polyhedral function, giving $T*g=se$ and $S*g=0$.
+
+Let $\ell=3a$ and $p_i^0(u)=c_i e^{\lambda_i u}$ on $[-1,1]$, with distinct fixed positive $\lambda_i$ and normalizers $c_i$. Define the measure $\mu_0$ of mass $\rho a$ on $[-\ell,\ell]^m$ with product probability marginals of densities $\ell^{-1}p_i^0(t/\ell)$. Define
+\[
+d\mu_\pm=d\mu_0\pm(s/2)g(x)\,dx.
+\]
+The base density is comparable to $\rho a^{1-m}$, and the rescaled derivatives of $g(\ell u)$ through any fixed order are $O_{m,r}(a^{3-m})$. Thus the normalized relative perturbations, supported strictly inside the rescaled cube, have $C^r$ norms $O_{m,r}(a^2/\rho)$ for every fixed $r$. In particular the measures are positive with mass $\rho a$. The identities above give the exact formula
+\[
+ W=T*\mu_++K*\mu_-=S*\mu_0+e.
+\]
+
+Write $S*\mu_0=\sum_i R_i(x_i)+\sum_{i<j}R_{ij}(x_i-x_j)$, where $R_i(t)=\int|t-y_i|\,d\mu_0(y)$ and $R_{ij}(t)=\int|t-y_i+y_j|\,d\mu_0(y)$. Their second derivative densities are twice the corresponding finite-mass marginal and difference densities, with upper bound $C_m\rho$. They have finite variation: the one-variable marginals are exponential densities on compact intervals, and convolution with an integrable density preserves bounded variation by integrating translates. Choose $c=B_m\rho>C_m\rho$, and $\tau$ sufficiently large relative to $c$ and $C_m\rho$. Put
+\[
+A_i(t)=b(t)-R_i(t)-(m-1)ct^2,\quad
+J^-_{ij}(t)=-R_{ij}(t)+ct^2/2,\quad J^+_{ij}(t)=ct^2/2.
+\]
+Their second derivative densities are positively bounded below, bounded above and of finite variation on their projection intervals. Expanding the quadratics gives
+\[
+ f=W+\sum_i A_i(x_i)+\sum_{i<j}\big[J^-_{ij}(x_i-x_j)+J^+_{ij}(x_i+x_j)\big].
+\]
+For any one-variable $J$ in this formula on its corresponding compact interval $[l,r]$, the function $\int_l^r |t-u|J''(u)\,du/2$ differs from $J$ by an affine function, since their distributional second derivatives agree in the interior and both extend continuously to the endpoints. The ridge masses are $O_m(\rho+a)$: for the coordinate ridges use $\int_{-1}^1 b''\le6a+2\tau$. The two translated kernels have masses $\rho a$ apiece.
+
+Normalize all kernels at zero. The remaining affine contribution is linear, with coefficient of size $O_m(a+\rho)$: the preceding combined normalized kernels have that Lipschitz bound, whereas $\nabla f(0)=0$. Taking directional difference quotients at zero proves the assertion. Represent the linear term by positive weights on signed coordinate functions. The remaining mass is assigned to the zero function. First choose $\rho$ small, then $a$ small enough; the total nonzero mass is as small as desired. The asserted fixed finite slope and bounded intercept sets follow from the compact translate and ridge intervals and the fixed slope sets.
+\end{proof}
+
+\section{Bounded interval discrepancy}
+
+\begin{lemma}\label{lem:rotation}
+For countably many families of continuous functions $F_{\nu,x}$ on $\T^m$, parametrized by $x\in Q$, suppose there are Fourier envelopes $b_{\nu,k}\ge0$ for $k\in\Z^m\setminus\{0\}$, independent of $x$, with
+\[
+\sum_{\nu,k\ne0}b_{\nu,k}(1+|\log b_{\nu,k}|)<\infty,
+\]
+where zero terms are omitted. For any integer strides $q_\nu\ge1$ there is a common $\alpha\in\T^m$ such that sampling the $\nu$th family along any finite orbit of increment $q_\nu\alpha$ differs from its mean times the number of samples by at most $E_\nu$, uniformly in $x$ and the initial phase, and $\sum_\nu E_\nu<\infty$.
+\end{lemma}
+\begin{proof}
+For uniform $\alpha$, the distance $\|q_\nu k\cdot\alpha\|_{\R/\Z}$ has density two on $[0,1/2]$. Consequently
+\[
+\mathbb E\min\{1,b/\|q_\nu k\cdot\alpha\|_{\R/\Z}\}
+ \le Cb(1+|\log b|)
+\]
+for small positive $b$; larger terms form a finite set. Tonelli's theorem shows that the sum of these truncated ratios is finite almost surely; hence only finitely many ratios are at least one, and every ratio is finite almost surely. The sum of the full ratios is finite for a suitable $\alpha$. Absolute Fourier convergence and uniqueness (for example by Fej\'er means) identify each Fourier series with its continuous function. The geometric-series bound for nonzero Fourier mode $k$ is at most $1/\|q_\nu k\cdot\alpha\|_{\R/\Z}$, independent of length and initial phase. Summing gives the result.
+\end{proof}
+
+\subsection{Product translations}
+Let $p_i$ be probability densities on $[-1,1]$ uniformly sufficiently close to $p_i^0$ in $C^{m+1}$. Write $P_i$ for their distribution functions, extended as zero or one outside the interval. Let $r(u)=2u$ on $[0,1/2]$, $r(u)=2-2u$ on $[1/2,1]$, continuously on $\T$. The folded quantile $B_i(u)=\ell P_i^{-1}(r(u))$ is continuous and sends Haar probability measure to the scaled marginal. We will prove a common Fourier envelope for both normalized translated kernels of Lemma~\ref{lem:cap}:
+\begin{equation}\label{eq:envelope}
+ A_k=C_m'(1+\norm{k}_\infty)^{-1/m}\prod_{i=1}^m(1+|k_i|)^{-1}\qquad(k\ne0).
+\end{equation}
+Constants may depend on $\ell$ and the fixed marginals.
+
+For a subset $I$ and bounded scores $z_i$, set $F_z(u)=\max(0,z_i-B_i(u_i):i\in I)$. Frequencies with a nonzero coordinate outside $I$ have coefficient zero. For the others set $J=\{i:k_i\ne0\}$, $s_0=|J|\ge1$, $R=\norm{k}_\infty$. Choose $H$ above all possible positive scores. The layer-cake identity writes
+\[
+ F_z(u)=\int_0^H\left(1-\prod_{i\in I}\mathbf1_{B_i(u_i)\ge z_i-t}\right)dt.
+\]
+When $P=P_i((z_i-t)/\ell)$, the Fourier coefficient of the indicator at $k_i=0$ equals $1-P$, and at $k_i\ne0$ equals
+\[
+\int_{P/2}^{1-P/2}e^{-2\pi i k_i u}\,du=-\frac{\sin(\pi k_i P)}{\pi k_i}.
+\]
+This is also valid for $P=0,1$. Fubini and expanding the sines gives the factor $\prod_{i\in J}|k_i|^{-1}$ and at most $2^{s_0}$ oscillatory integrals, restricted to the single interval where all active thresholds are interior to their support and $0\le t\le H$. Outside it the product of sines vanishes. Its length is at most $2\ell$. The remaining amplitude is, up to constants of bounded modulus, the product of the inactive factors $1-P_i$; it is bounded by one and has variation at most one as it is nondecreasing.
+
+Rescale $t=\ell v$. Each phase is
+\[
+\Phi(v)=\pi\sum_{i\in J}\sigma_i k_i P_i(z_i/\ell-v),\qquad \sigma_i\in\{-1,1\}.
+\]
+For the base exponential marginals the matrix of derivatives of orders $j=1,\ldots,s_0$ of the active $P_i(z_i/\ell-v)$ has entries
+\[
+ (-1)^j\lambda_i^{j-1}p_i^0(z_i/\ell-v).
+\]
+This is a signed Vandermonde matrix times a diagonal matrix with entries bounded above and away from zero. Its least singular value has a uniform positive lower bound over all active subsets and thresholds in the closed support. The same bound, possibly reduced, holds for sufficiently small $C^{m+1}$ perturbations. Thus $\max_{1\le j\le s_0}|\Phi^{(j)}|\ge c_mR$, while the derivatives through order $s_0+1$ are at most $C_mR$. Partition the rescaled interval of length at most two into a bounded number of intervals of length at most $c_m/(2C_m)$. On each, one derivative selected at its midpoint remains at least $c_mR/2$ in modulus. If its order is $j\ge2$, the one-dimensional van der Corput estimate~\cite[Chapter VIII, Proposition 2]{Stein} gives a bound $O_m(R^{-1/j})$ for each primitive of the exponential on a subinterval. If its order is one, integration by parts gives $O_m(R^{-1})$: the endpoint terms are $O(1/R)$ and the integral of $|\Phi''|/|\Phi'|^2$ is $O(1/R)$. Partial integration against the amplitude of bounded variation gives the same respective bounds. This argument includes one-sided support endpoints, and inactive threshold crossings do not change the amplitude bound. In every case the integral is $O_m(R^{-1/m})$, giving~\eqref{eq:envelope} for $F_z$.
+
+It applies directly to $T(x-B(u))$. For every pair of bounded scores $A=x_i-B_i$, $B=x_j-B_j$, use $|A-B|=2\max(A,B)-A-B$. A fixed large constant $c$ gives $\max(A,B)=\max(0,A+c,B+c)-c$ and analogous formulas for each single score. Pairs involving $x_0=0$ use $|A|=2\max(0,A)-A$. The finite linear combinations controlling $S$ and then $K=S-T$ thus obey the same envelope up to a fixed factor, absorbed in~\eqref{eq:envelope}. Normalizing at $x=0$ also at most doubles the bound.
+
+For any $p$ with $m^2/(m^2+1)<p<1$, these envelopes satisfy
+\begin{equation}\label{eq:lp}
+ \sum_{k\ne0}A_k^p<\infty.
+\end{equation}
+Indeed on the shell $2^h\le R<2^{h+1}$ the sum is at most
+\[
+ C_p 2^{-hp/m}\left(\sum_{|j|\le2^{h+1}}(1+|j|)^{-p}\right)^m
+ \le C_p'2^{h[m(1-p)-p/m]}.
+\]
+The exponent is negative. In particular the logarithmic criterion of Lemma~\ref{lem:rotation} holds for the product law.
+
+\subsection{Smooth correlations}
+We extend the discrepancy result to any normalized translate law required in Lemma~\ref{lem:cap}, a density $(1+h)\prod_i p_i^0$ on the rescaled cube. Here $h$ has mean zero against the base product, compact support in the interior, and $\norm{h}_{C^r}\le C_r\varepsilon$ for every fixed $r$, with $\varepsilon=a^2/\rho$ sufficiently small. After switching to probability coordinates $P_i^0$, the function $h$ is smooth with compact support inside the unit cube, and its periodic extension has mean zero. Its real tensor Fourier series, expressed back in spatial coordinates, takes the form
+\[
+ h(u)=\sum_n c_n\prod_{i\in I_n}f_{n,i}(u_i).
+\]
+Each $I_n$ is nonempty, each $f_{n,i}$ is a sine or cosine in probability coordinates with absolute value at most one and base mean zero. If $R_n$ is the maximal frequency, then
+\[
+ |c_n|\le C_r\varepsilon(1+R_n)^{-r},\qquad
+ \norm{f_{n,i}}_{C^r}\le C_r'(1+R_n)^r
+\]
+for every fixed $r$. The number of terms in dyadic shell $R_n\asymp 2^h$ is $O_m(2^{hm})$. These familiar Fourier estimates follow from repeated integration by parts on the probability torus and the smooth base coordinate maps. All needed Fourier expansions are absolutely convergent.
+
+For every nonzero $c_n$ choose a power of two $w_n$ in $[\sqrt{|c_n|},2\sqrt{|c_n|})$ and set $s_n=|I_n|$, $\eta_n=(|c_n|/w_n)^{1/s_n}$. Then $\sum_nw_n<1$ for small enough $\varepsilon$, and $\eta_n\le |c_n|^{1/(2m)}$. The latter numbers decay faster than any fixed inverse power of $R_n$, and $\eta_n\norm{f_{n,i}}_{C^{m+1}}$ is uniformly small.
+
+Consider the product probability law with marginals $p_i^0(1+\eta_n\sigma_i f_{n,i})$ for active $i\in I_n$, unchanged for other indices. Average over the $2^{s_n-1}$ sign choices whose product is $\operatorname{sgn}c_n$. Every nonempty proper subset of signs has mean product zero, by flipping one sign inside and one outside that subset. The full product is fixed, so the resulting density relative to the base equals $1+\operatorname{sgn}(c_n)\eta_n^{s_n}\prod_{i\in I_n}f_{n,i}$. This also holds when $s_n=1$. Giving this averaged law weight $w_n$ and the base law weight $1-\sum_n w_n$ reproduces exactly the desired correlated law. All product marginals are positive and uniformly in the class of the previous subsection. Each individual nonbase type, indexed by $\nu$, has dyadic weight $p_\nu=2^{-l_\nu}=w_n/2^{s_n-1}$ and perturbation size $\eta_\nu=\eta_n$, with bounded multiplicity for each $n$.
+
+Allocate to each such type a disjoint residue class $C_\nu$ of modulus $q_\nu=2^{l_\nu}$ in $\Z$. This is possible by the usual elementary binary allocation: in nondecreasing order of length $l_\nu$, choose prefix words avoiding previous prefixes; the total assigned weights plus the current one do not exceed one, so there is an available word at every step. There are finitely many words at any fixed length. Interpret prefix words as low-order bits of residues. The resulting classes are disjoint and each contains $N_\nu=Np_\nu+O(1)$ integers in any consecutive interval of $N$ integers, with error at most one.
+
+For the chosen normalized $T$ or $K$ family, let $F_{\nu,x}$ be composed with the folded quantiles of product type $\nu$, and $F_{0,x}$ with the base quantiles. The CDF deviation of any perturbed marginal is at most $\eta_\nu$, so its inverse differs from the base inverse by at most $C\eta_\nu$ including endpoints, by the base positive lower density bound. The normalized kernels are uniformly Lipschitz in translation. Therefore, writing $D_{\nu,x}=F_{\nu,x}-F_{0,x}$,
+\[
+\norm{D_{\nu,x}}_\infty\le C\eta_\nu,\qquad
+ |\widehat D_{\nu,x}(k)|\le b_{\nu,k}=\min(C\eta_\nu,2A_k).
+\]
+These bounds satisfy the double-series criterion in Lemma~\ref{lem:rotation}: fix $p$ as in~\eqref{eq:lp}, $q=(1+p)/2$; small $b$ satisfies $b(1+|\log b|)\le C_p b^q$, so the sum is bounded by a constant times
+\[
+ \left(\sum_\nu\eta_\nu^{q-p}\right)\left(\sum_{k\ne0}A_k^p\right)<\infty.
+\]
+Also $\sum_\nu\norm{D_{\nu,x}}_\infty$ is uniformly bounded. Apply Lemma~\ref{lem:rotation} once to $F_{0,x}$ at stride one and all $D_{\nu,x}$ at strides $q_\nu$. With its common rotation $\alpha$, take the kernel $F_{\nu,x}(j\alpha)$ at integer $j\in C_\nu$, and the base kernel $F_{0,x}(j\alpha)$ otherwise. All are actual single translated kernels. In an interval of $N$ integers the base error is at most $E_0$, and the total correction sampling errors are at most $\sum_\nu E_\nu$, because each class samples consecutive points of its stride orbit. Replacing $N_\nu$ by $Np_\nu$ loses at most $\sum_\nu\norm{D_{\nu,x}}_\infty$. All these series converge uniformly, and the desired mean is exactly
+\[
+ \int F_{0,x}+\sum_\nu p_\nu\int D_{\nu,x}.
+\]
+This proves bounded discrepancy for each correlated translate type.
+
+\subsection{Ridges and merging}
+For a ridge law, its positive bounded BV density on a compact interval gives a bi-Lipschitz CDF. The derivative of its inverse is the reciprocal density composed with the inverse, almost everywhere. Choose a BV representative of the density taking values in its essential positive upper and lower bounds; clipping a BV representative to these bounds does not increase variation. The derivative has a BV representative because reciprocal on that range is Lipschitz and the inverse is increasing. Its folded inverse $B$ is continuous, Lipschitz, and has derivative of bounded variation on the circle, including the finite joins. For all ridge scores $z$, the derivative of $|z-B|$ on each monotonicity interval is the signed derivative of $B$, with at most one sign transition. Hence its second distributional derivative is a finite signed measure with uniformly bounded variation. Normalizing at zero preserves the bound. The Fourier coefficients at $k\ne0$ are $O(|k|^{-2})$ by two distributional derivatives; Lemma~\ref{lem:rotation} supplies bounded discrepancy. Linear and zero types use constant sequences.
+
+There are finitely many top-level kernel types with positive masses $p_i$; the countable internal correlation types are already included in the two translated sequences. Given a two-sided sequence for each type, merge the sequences in the order of the clocks $n/p_i$ for $n\in\Z$, with fixed tie ordering. For any $N$ consecutive merged occurrences, between its endpoint clock times $t_-,t_+$ the type-$i$ count is $p_i(t_+-t_-)+O(1)$ including endpoint ties. Summing proves $N_i=p_iN+O(1)$, and the included subsequence of any type is consecutive. Summing the finitely many discrepancy and count bounds yields a two-sided sequence of kernels $K_j$ such that
+\begin{equation}\label{eq:merged}
+ \abs{\sum_{j=l}^{l+N-1}K_j(x)-Nf(x)}\le E
+ \quad (x\in Q,\ l\in\Z,\ N\ge1).
+\end{equation}
+It also has total nonzero-type count $pN+O(1)$, where $p$ is its prescribed nonzero mass.
+
+\section{Layered graphs}
+Choose $M_0\ge1$ to bound the $\ell^1$ norms of all possible slope vectors of Lemma~\ref{lem:cap}; by normalization this also bounds $|K_j(x)|$ on $Q$. Set $c_*=2M_0+2$ and choose the nonzero mass $p<1/(4c_*)$ in that lemma. Define $c_j=c_*$ on nonzero types and $c_j=c_0=(1-c_*p)/(1-p)>1/2$ on zero types. Let
+\[
+ h_j(x)=c_j-K_j(x),\qquad h_*(x)=1-f(x).
+\]
+Equation~\eqref{eq:merged} and the nonzero count give
+\begin{equation}\label{eq:hsum}
+ \abs{\sum_{j=l}^{l+N-1}h_j(x)-Nh_*(x)}\le E'
+\end{equation}
+uniformly in $x,l,N$. Write $K_j(x)=\max_{v\in V_j}(v\cdot x+b_{j,v})$, with $V_j$ a subset of the fixed integer slope set, and $\max_v b_{j,v}=0$. Keep only the largest intercept when slopes coincide. All intercepts are uniformly bounded. For the zero type use $V_j=\{0\}$ and $b=0$.
+
+On $\Z^m\times\Z$ draw undirected horizontal unit edges of length one, and upward edges from $(u,j)$ to $(u+v,j+1)$ of length $c_j-b_{j,v}$ for each $v\in V_j$. The graph is connected, of bounded degree, and edge weights are bounded above and away from zero. To see the global lower bound, fix $x\in Q$ and a height potential $H_j$ with $H_0=0$, $H_{j+1}-H_j=h_j(x)$ for all integers $j$. The potential $x\cdot u+H_j$ has horizontal variation at most one. On an upward edge its increment $x\cdot v+h_j$ is no larger than $c_j-b_{j,v}$, and is nonnegative: for nonzero types it is at least $c_*-2M_0=2$, and for zero types it is $c_0$. Thus the potential is 1-Lipschitz for the undirected graph metric. If the upward displacement of the endpoints is $(w,N)$, $N>0$, equation~\eqref{eq:hsum} gives the lower bound $N_*(w,N)-E'$ where
+\[
+ N_*(w,N)=\max_{x\in Q}\{x\cdot w+N(1-f(x))\}.
+\]
+Evaluate at $x=w/\sqrt{|w|^2+N^2}$ and apply the cap comparison to obtain $N_*\ge\sqrt{|w|^2+N^2}$. For endpoints at the same height the potential with coordinate signs of $w$ gives the $\ell^1$ lower bound; exchange endpoints for negative height displacement.
+
+For the upper bound when $N>0$, consider the finite linear program with one convex combination of slope choices in each upward layer (using the corresponding edge costs), plus nonnegative horizontal corrections along both signs of the coordinate axes at unit cost, requiring total vector displacement $w$. It is feasible because of horizontal corrections, and all positive costs ensure attainment on a bounded sublevel set. Linear-programming duality yields its minimum
+\[
+\max_{x\in Q}\left\{x\cdot w+\sum_{j=l}^{l+N-1}\min_{v\in V_j}(c_j-b_{j,v}-x\cdot v)\right\}
+=\max_{x\in Q}\left\{x\cdot w+\sum_{j=l}^{l+N-1}h_j(x)\right\}\le N_*+E'.
+\]
+Here $|x_i|\le1$ is the dual constraint from horizontal corrections; each layer-sum equality gives an unconstrained multiplier maximized at the displayed minimum.
+
+An optimum may be chosen with at most $N+m$ positive variables. In fact the equality constraints have rank at most $N+m$, so in a minimum-support optimum any larger positive support has linearly dependent columns. A null direction on this support must have zero objective derivative by optimality, and moving along it to the first nonnegativity boundary reduces support. Every layer has at least one positive variable, hence at most $m$ layers have multiple slope choices. Round each such layer to any one of its slopes, changing total upward cost by at most $m$ times the uniform edge-cost range. The change in total displacement has $\ell^1$ norm at most $2mM_0$, so an integer horizontal correction completing the displacement costs at most the original horizontal objective plus $2mM_0$. The rounded slopes may be followed in order, then the correction traversed by horizontal unit edges. Thus graph distance is at most $N_*+E'+E_{\rm round}$, with fixed $E_{\rm round}$.
+
+When $\norm{w}_2/\sqrt{|w|^2+N^2}\le a$, the interior point $x_*=w/\sqrt{|w|^2+N^2}$ has $\nabla f(x_*)=w/N$ by cap equality and smoothness. Concavity of the objective implies it is a global maximizer on $Q$, giving $N_*=\sqrt{|w|^2+N^2}$. We have therefore obtained a graph whose metric is bounded below by Euclidean distance minus a constant, and approximates Euclidean distance within an additive constant on a fixed narrow double cone about its vertical direction, uniformly over all starting vertices.
+
+\section{Combining cones and filling the lattice}
+Choose finitely many rational rotations $O_i\in SO(d)$ whose rotated narrow double cones cover the sphere even when the cones' angular radii are halved. Rational rotations are dense by decomposition into coordinate-plane rotations and rational parametrization of the circle, and the finite cover follows from compactness. Take disjoint labeled copies of the layered graph, with position map $\pi$ onto each $O_i\Z^d$. Each copy is a uniformly separated net of covering radius $\sqrt d/2$. In each copy, join every vertex to a nearest vertex in each other copy, called a switch edge. All these edges are undirected; their lengths are set to $|\pi(v)-\pi(w)|+L+1$ where $L$ is the common additive lower-error constant for the individual graphs. They have bounded length, bounded positive lower length, and contribute bounded degree, since any vertex can be chosen by only boundedly many separated vertices within the fixed covering radius in another copy.
+
+Split any path with $s$ switches into its $s+1$ within-copy segments. Their lengths are at least their Euclidean displacements minus $L$ each; the switch costs compensate all but one of these errors and add $s$. The triangle inequality gives the global lower bound $|\pi(v)-\pi(w)|-L$. For upper bounds, for any sufficiently large displacement between two labeled endpoints choose a copy whose narrower cone contains its direction. Access that copy at both endpoints (at most one bounded-cost switch each). The resulting displacement differs from the original by a uniformly bounded vector, so for large displacements its direction is in the original cone. The within-copy upper bound and the bounded access costs give the desired Euclidean upper bound. For a bounded displacement use any common copy. The accessed endpoints there have bounded lattice difference, and can be joined by boundedly many upward or downward steps and horizontal steps: use any available slope in each traversed vertical layer, then horizontal corrections. This gives the global bounded-error estimate for all labeled endpoints.
+
+Finally choose an integer $D_0$ clearing all rotation denominators, and an integer $K_0$ large enough to choose distinct shifts $s_i$ modulo $K_0$ in $\{0,\ldots,K_0-1\}^d$. Send a vertex in copy $i$ at position $p$ to $K_0D_0p+s_i\in\Z^d$, and multiply all edge lengths by $K_0D_0$. The map is injective because the unshifted coordinates are divisible by $K_0$ and labels have distinct shifts modulo $K_0$. The Euclidean estimate persists by the bounded shifts. The image is a net in the integer lattice (already any single copy is). Attach each remaining integer point as a leaf to a nearest image point, with edge length given by their Euclidean gap plus one. These gaps are uniformly bounded, as is the number of leaves per image point. The triangle inequality and the bounded leaf lengths extend the additive estimate to all pairs, including pairs of leaves at the same core point. This yields exactly the graph of Theorem~\ref{thm:main}. The final Gromov--Hausdorff assertion follows because its vertex positions form a Euclidean net with bounded additive distortion, as in~\cite[Lemma~1.1]{BI}.
+\qed
+
+\bigskip
+\noindent\textbf{AI disclosure.} OpenAI AI assistance was used in the research and preparation of the manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{BI} D. Burago and S. Ivanov, Uniform approximation of metrics by graphs, \emph{Proc. Amer. Math. Soc.} \textbf{143} (2015), 1241--1256. \href{https://doi.org/10.1090/S0002-9939-2014-12299-4}{doi:10.1090/S0002-9939-2014-12299-4}; arXiv:1210.2435v2.
+\bibitem{BCLQ} D. Burago, D. Chen, J. Lu and H. Qiu, Some open problems of geometric origin, \emph{Groups Geom. Dyn.} \textbf{20} (2026), 1245--1270. \href{https://doi.org/10.4171/GGD/1020}{doi:10.4171/GGD/1020}.
+\bibitem{CCDFPS} Z. Cai, K. Chen, S. Du, A. Filtser, S. Pettie and D. Skora, The Squishy Grid Problem, \emph{42nd International Symposium on Computational Geometry} (SoCG 2026), LIPIcs \textbf{367}, 27:1--27:16. \href{https://doi.org/10.4230/LIPIcs.SoCG.2026.27}{doi:10.4230/LIPIcs.SoCG.2026.27}.
+\bibitem{Stein} E. M. Stein, \emph{Harmonic Analysis: Real-Variable Methods, Orthogonality, and Oscillatory Integrals}, Princeton Mathematical Series 43, Princeton University Press, 1993.
+\bibitem{Henriksson} A. Henriksson, A uniform graph at bounded additive distance from Euclidean three-space, preprint, 6 December 2026. \href{https://doi.org/10.5281/zenodo.24900071}{doi:10.5281/zenodo.24900071}.
+\bibitem{Wang} Z. Wang, A uniform metric graph at finite Gromov--Hausdorff distance from Euclidean three-space, preprint, 30 December 2026. \href{https://doi.org/10.5281/zenodo.25795110}{doi:10.5281/zenodo.25795110}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,183 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ext}{\operatorname{ext}}
+\title{Exact Polynomial-Time Priority Mean-Payoff Games with Polyhedral Transition Choices}
+\author{Dongting Fei}
+\date{January 2, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a deterministic polynomial-bit-time algorithm for exact weighted priority mean-payoff games in which transition choices are represented by rational linear systems with auxiliary variables. Both players may choose distributions from polytopes with exponentially many vertices. The algorithm computes the value at every state and optimal pure positional strategies, without enumerating the vertices. In particular it gives a polynomial-time solution to the quantitative parity problem for linearly defined state-action rectangular robust Markov decision processes. The proof combines contraction-oracle optimization with a uniform determinant bound for the Blackwell stabilization interval of the implicit finite vertex game.
+\end{abstract}
+
+\section{Introduction}
+Perfect-information stochastic games with explicit finite action sets admit a polynomial-time solution for discounted and weighted priority mean-payoff objectives by OpenAI~\cite[Theorems 8 and 11]{openai}. An explicit representation is inadequate when available transitions are rational probability polytopes given by inequalities, especially with auxiliary variables: even a single such set can have exponentially many vertices.
+
+This representation is natural for robust Markov decision processes (RMDPs). Asadi et al.~\cite{asadi} studied the quantitative parity problem for state-action rectangular RMDPs with linearly defined uncertainty sets. Their Proposition 8 establishes positional optimality through an exponential-size vertex game; Corollary 9 places the threshold problem in NP $\cap$ coNP and their Theorem 12 gives a policy-iteration algorithm with an exponential worst-case bound. Suilen and P\'erez~\cite{suilenfirst} studied general halfspace descriptions for discounted reward, and subsequently~\cite[Theorem 16]{suilen} obtained polynomial-time exact discounted optimization using contraction oracles and rational reconstruction. Their latter paper distinguishes the case of general reachability, parity and limit-average objectives, where the Bellman map need not be a strict contraction. Related reductions for robust long-run average reward appear in~\cite{robustaverage}; ordinary concurrent stochastic games admit polynomial-time value approximation for parity and other objectives~\cite{concurrent}.
+
+We show that the polynomial-time bound is retained for exact weighted priority mean payoff under succinct polyhedral transition descriptions. The key is a computable small discount parameter at which a discounted saddle pair is Blackwell optimal for the entire finite vertex game. Its bit length depends on the number of states and the bit lengths of vertices, not the number of vertices. The vertices themselves need not be listed, since the only optimizations we perform are linear programs in the given extended descriptions.
+
+\section{Model and main theorem}
+Let \(S\) be a finite nonempty set of states partitioned between Max and Min. Each state \(s\) has a finite nonempty explicitly listed set \(A_s\) of labels. At that state its owner chooses a label \(a\in A_s\) and a probability row
+\[
+ P_{s,a}=\{p\in\Delta(S):\exists y\in\R^{k_{s,a}},\ 
+                 H_{s,a}p+J_{s,a}y\le b_{s,a}\}\ne\varnothing .
+\]
+Here \(\Delta(S)\) is the simplex of probability distributions; all matrix entries and constants are binary rationals. Each \(P_{s,a}\) is a compact rational polytope, although its extended description need not be bounded. The successor is sampled according to \(p\). Choices and states are observed, and history-dependent randomization is allowed. The states carry rational rewards \(r_s\), positive rational weights \(w_s\), and positive integer priorities \(q_s\). For a play \(s_0s_1\cdots\), put \(q_*=\liminf_{j\to\infty} q_{s_j}\). The payoff to Max is
+\[
+       \liminf_{m\to\infty}
+        \frac{\sum_{j<m:\ q_{s_j}=q_*}w_{s_j}r_{s_j}}
+             {\sum_{j<m:\ q_{s_j}=q_*}w_{s_j}} .
+\]
+The denominator is eventually positive. Min minimizes the expected payoff. This includes ordinary mean payoff (unit weights and equal priorities) and parity (the reward is the indicator of an even priority, before relabeling).
+
+\begin{theorem}\label{main}
+There is a deterministic algorithm, polynomial in the combined binary encoding length of this model, that computes the exact rational priority mean-payoff value at every state and a pair of pure positional optimal strategies. Each chosen probability row is a vertex of its specified projected polytope and is returned in binary rational form. The algorithm uses no enumeration of the vertices.
+\end{theorem}
+
+Outcome-dependent rewards, weights and priorities also fit the theorem when each label has an explicitly listed set of outcome types, each with a successor and its own reward, weight and priority, and the choice is a probability row on those types specified by a linear system. Indeed replace each outcome type by an intermediate state with its own data and deterministic edge to the intended successor. Give the original states a new priority larger than all outcome priorities. Every play alternates original and outcome states; only outcome states contribute to the eventual least recurring priority. The transformation is polynomial even when labels have exponentially many probability vertices.
+
+\section{Vertices without enumerating them}
+Replacing each label's probability polytope by its finite set of vertices defines a finite perfect-information stochastic game, called the vertex game. We use it for the correctness argument, not for the computation.
+
+\begin{lemma}\label{vertexbound}
+If the input bit length is \(N\), there is a computable polynomial \(B=B(N)\) such that each coordinate of each projected vertex has, in reduced form, numerator and positive denominator of magnitude at most \(2^B\). For any rational linear objective in the probability coordinates, a vertex of the projected polytope attaining its optimum can be computed in polynomial bit time.
+\end{lemma}
+\begin{proof}
+Include the simplex constraints, split unrestricted variables into differences of nonnegative variables and introduce slacks. This standard-form rational polyhedron has dimensions bounded polynomially in \(N\). After clearing row denominators its integer coefficients have polynomial bit length. Every vertex of the projection is the unique maximizer of a suitable linear functional on that projection (for example a supporting normal in the relative interior of its normal cone). Lift the objective to the standard-form linear program. Its optimum is finite and attained; an optimum basic feasible solution exists even if the extended feasible set is unbounded. Its projection must be the selected vertex. Cramer's rule for a basic solution and Hadamard's determinant bound give the asserted polynomial coordinate bit bound, independent of the objective and of the number of vertices. For definiteness, with padded explicit input length \(N\) large enough to include the dimensions, \(B=100(N+1)^4\) is a coarse bound: the standard form has at most a constant multiple of \(N+1\) rows and columns, and each cleared integer entry has bit length at most a constant multiple of \((N+1)^2\).
+
+For a given objective, solve the linear program and preserve its optimal face. Then minimize the projection coordinates successively in a fixed order, each time preserving the optimal face of the previous problem. There are at most \(|S|\) further linear programs. Every resulting projected face contains an original projected vertex, and the last face consists of a single such vertex. Coordinate optima are therefore rationals of the bounded bit size just proved; the first objective value also has polynomial bit size in its own input length. This gives the polynomial-time selection algorithm.
+\end{proof}
+
+\begin{lemma}\label{vertexgame}
+Every pure positional optimal pair in the vertex game for a payoff depending only on the state path remains optimal in the original model.
+\end{lemma}
+\begin{proof}
+Fix the vertex-optimal positional strategy of one player. Against any randomized strategy of the other player in the original game, condition its choices on the finite history of states and labels, integrating out the previously chosen rows and its private randomization. At a state of the other player, condition further on its next label. The conditional mean of its probability row is in the same compact convex polytope. It is a convex combination of vertices; implement that combination at the corresponding projected history in the vertex game. At histories of conditional probability zero choose arbitrarily. The fixed positional player has identical deterministic choices in the two models. Induction on the lengths of the state-label histories shows that the constructed vertex-game opponent induces exactly the same distributions of these histories, hence the same path-payoff law. The optimal positional strategy therefore has its original guarantee against every original strategy. Apply the argument with the players interchanged.
+\end{proof}
+
+The conclusion also applies after the outcome-state expansion, since payoffs then depend solely on state histories. Preservation of positional optimality does not require reconstructing a nonpositional strategy from an arbitrary sequence of hidden convex decompositions.
+
+\section{Solving the rational discounted problem}
+We use the following contraction-oracle theorem of OpenAI~\cite[Theorem 8]{openai}. A self-map of \([-1,1]^n\) with sup-norm Lipschitz constant at most \(1-2^{-b}\), given an oracle for dyadic evaluations to requested precision \(2^{-m}\), has its fixed point approximable within \(2^{-k}\) in deterministic bit time polynomial in \(n,b,k\), counting the bits exchanged with the oracle. The parameters \(b,k\) are unary. In our applications each oracle call is performed by ordinary rational linear programming in polynomial bit time.
+
+Relabel the priorities by their order ranks in \(\{1,\ldots,Q\}\); \(Q\le |S|\). This preserves the priority mean payoff since equality and order of priorities are unchanged. Any parity reward indicator is determined from the original priority before relabeling. Rescale all rewards by a positive rational power of two \(R\) so that \(|r_s|\le1\), and undo the scaling at the end.
+
+For a positive parameter \(t\) sufficiently small define the stopping and continuation probabilities
+\[
+        \delta_s(t)=w_s t^{q_s},\qquad \beta_s(t)=1-\delta_s(t),
+        \qquad d_s(t)=\delta_s(t)r_s .
+\]
+For \(0<\delta_s(t)<1\), the discounted Bellman operator is
+\begin{equation}\label{bellman}
+ (F_t(x))_s=d_s(t)+\beta_s(t)
+  \ext_{a\in A_s,\ p\in P_{s,a}}\sum_{j\in S}p_jx_j ,
+\end{equation}
+where \(\ext\) is maximum for Max states and minimum for Min states. This expression is the expected payoff of stopping at the current state with probability \(\delta_s(t)\) and receiving \(r_s\) when stopped. It preserves \([-1,1]^n\) and contracts by at most \(1-\min_s\delta_s(t)\).
+
+Fixing a stationary vertex pair \(\rho\) yields a matrix \(P^\rho\) of rational transition rows. Its discounted payoff vector is
+\begin{equation}\label{cramer}
+ v^\rho(t)=A_\rho(t)^{-1}d(t),\qquad
+ A_\rho(t)=I-\operatorname{diag}(\beta_s(t))P^\rho .
+\end{equation}
+The matrix is invertible throughout the stated interval by contraction, so each entry of this vector is a rational function of \(t\).
+
+At a rational \(t\) with polynomial bit length, if a polynomial bound on \(\log_2(1/\min_s\delta_s(t))\) is available, the contraction oracle computes the fixed point of \eqref{bellman} to any polynomial number of bits. Each extremum in the oracle is evaluated by linear programming over the given extended polytope, comparing the finitely many labels, and rounding each coordinate to the requested precision. At the fixed point each extremum has a vertex maximizer or minimizer by Lemma~\ref{vertexbound}. Those choices form a pure positional saddle pair: the fixed-point equation and the matching one-step inequalities, iterated along arbitrary opponent strategies, give the lower or upper promised payoff, since the terminal continuation term tends uniformly to zero. In particular the exact fixed point is one of the vectors \eqref{cramer}, so its coordinates have polynomial rational bit bounds by Cramer's rule. Rational recovery from a sufficiently accurate approximation and subsequent exact vertex selection consequently give a discounted saddle pair in polynomial bit time. This discounted argument extends the equal-discount halfspace calculation of~\cite{suilen} to the extended descriptions used here.
+
+\section{A uniform Blackwell interval for succinct actions}
+The critical issue is to choose a discount parameter with polynomial bit length that works simultaneously for all vertex pairs, though the number of pairs can be exponential. Blackwell stabilization of finite games follows qualitatively from Gimbert and Zielonka~\cite[Theorem 3]{gz}; quantitative threshold bounds for explicitly specified perfect-information games were studied by Gaubert et al.~\cite{blackwellbounds}. We establish the uniform bound needed for our projected polytopes.
+
+\begin{lemma}\label{uniform}
+From the input data one can compute in polynomial bit time a positive integer \(K\), polynomially bounded in \(N\), such that any pure stationary vertex saddle pair for the discounted game at \(t_*=2^{-K}\) is a saddle pair for every \(0<t\le t_*\).
+\end{lemma}
+\begin{proof}
+For an arbitrary stationary vertex pair \(\rho\), and an arbitrary alternative vertex row \(p\) at state \(s\) (from any available label), consider the discounted Bellman deviation
+\[
+      \Delta_{\rho,s,p}(t)
+      =d_s(t)+\beta_s(t)\sum_j p_j v_j^\rho(t)-v_s^\rho(t).
+\]
+At a Max state the necessary saddle inequalities are \(\Delta_{\rho,s,p}\le0\) for every available vertex, and at a Min state they are \(\Delta_{\rho,s,p}\ge0\). If these hold, the chosen pair realizes \eqref{bellman} because its own chosen actions have zero deviations by \eqref{cramer}; hence its value is the fixed point and its strategies are optimal.
+
+Let \(N\) include the rational reward rescaling data and the rank-relabeled priorities; increasing it polynomially if necessary is harmless. Let \(B\) be the uniform coordinate bit bound from Lemma~\ref{vertexbound}. There are at most \(n^2+n\) probability entries in the selected rows and the alternative row together. Their denominators, along with the denominators of the finitely many weights and scaled rewards, admit a positive common multiple \(D_0\) of polynomial bit length, independent of how many other vertices there are. For example their product suffices, including a factor for each denominator of a product's constituent factors. Multiplying \(A_\rho,d\), and the coefficients of the alternative row and its reward by \(D_0\) clears all denominators of their polynomial entries. They have degree at most \(Q\) and integer coefficient magnitudes at most \(2^{L_0}\) for the coarse uniform bound
+\[
+      L_0=20(N+1)^2(B+N+1).
+\]
+This bound also includes the coefficients \(D_0\) from identity terms.
+
+Put \(D_\rho(t)=\det(D_0 A_\rho(t))\) and let \(N_{\rho,j}(t)\) be the corresponding Cramer numerator with column \(j\) replaced by \(D_0d(t)\). These are integer polynomials of degree at most \(nQ\). Every coefficient of each determinant is bounded in absolute value by
+\[
+       n!\,(Q+1)^n 2^{n L_0}.
+\]
+The bound follows by expanding the determinant into products and convolving the coefficients. In particular their magnitudes are bounded by \(2^{L_1}\) with \(L_1=10(N+1)^2(L_0+1)\).
+
+The residual \(\Delta_{\rho,s,p}\) has denominator \(D_0D_\rho(t)\) and integer numerator
+\[
+  (D_0 d_s(t)) D_\rho(t)
+ +\sum_j (D_0\beta_s(t)p_j)N_{\rho,j}(t)-D_0 N_{\rho,s}(t).
+\]
+The numerator has degree at most \((n+1)Q\). Bounds on the coefficients of its products and sums give a uniform bound \(2^C\) on their magnitudes and on the coefficients of \(D_\rho\), where, for example,
+\[
+       C=10(N+1)^2(L_0+L_1+1).
+\]
+These estimates are per pair and per deviation; they do not require a common denominator over the action sets, which might be exponentially large.
+
+For any nonzero integer polynomial with every coefficient of magnitude at most \(2^C\), let \(a_j\) be its first nonzero coefficient. For \(0<t\le 2^{-C-3}\) its sign is that of \(a_j\), because
+\[
+        |a_j|\ge1,\qquad
+        \sum_{i>j}|a_i|t^{i-j}\le \frac{2^Ct}{1-t}<1.
+\]
+Identically zero numerator polynomials have zero deviation everywhere. Take \(K=C+N+10\). This choice ensures \(0<\delta_s(t)<1\) for every state and \(0<t\le t_*\), using the binary size bound on each \(w_s\). The denominator \(D_\rho(t)\) is never zero there by contraction. Its sign and every numerator sign are constant on the interval, uniformly for all possible stationary vertex pairs and alternative vertex rows. Consequently every Bellman deviation inequality holding at \(t_*\) holds throughout the interval. Linearity extends it from vertices to all rows of the relevant polytopes. The chosen pair is therefore optimal throughout the interval. The formula for \(K\) is polynomial in \(N\).
+\end{proof}
+
+We give the exact arithmetic bounds at this chosen parameter to make the running time independent of the number of vertices. Each positive \(w_s\) is at least \(2^{-N}\), so
+\[
+     \min_s\delta_s(t_*)\ge 2^{-(N+KQ)}.
+\]
+Use the contraction oracle with \(b=N+KQ\). The fixed point of \eqref{bellman} is some \(v^\rho(t_*)\). Evaluating the integer determinant polynomials from the preceding proof at \(t_*=2^{-K}\) and multiplying numerator and denominator by \(2^{KnQ}\) gives integers bounded by \((nQ+1)2^{C+KnQ}\) in magnitude. Thus every coordinate of the reduced rational fixed point has denominator at most \(2^J\), where
+\[
+                  J=C+K(N+1)^2+10(N+1).
+\]
+Request approximation within \(2^{-2J-4}\) from the oracle. A rational with denominator at most \(2^J\) satisfying this error bound is unique: two distinct such rationals differ by at least \(2^{-2J}\). It can be found in polynomial time by continued fractions of the dyadic approximation, since the error is below \(1/(2q^2)\) for the true denominator \(q\). Check the candidate convergents exactly against the bound. This recovers the exact vector. For each state, compare the label optima by LP and choose a projected vertex attaining the best one using Lemma~\ref{vertexbound}. This gives the required saddle pair at \(t_*\). The number of labels, oracle queries, rational bit operations and linear programs is bounded by a polynomial in \(N\), and so are their input dimensions and coefficient lengths. In particular the proof of Lemma~\ref{uniform} does not entail computing or checking all of its deviations.
+
+\section{Priority mean-payoff values and policies}
+Apply the finite-game theorem of Gimbert and Zielonka~\cite[Theorem 6]{gz} to the vertex game. It states that for a rational discount parametrization approaching one, the values converge to the associated weighted priority mean-payoff values, and Blackwell optimal pure positional strategies are optimal for that limit game. In the present parametrization \(\lambda=1-t\), the continued play probability is \(1-w_s(1-\lambda)^{q_s}\), so the leading exponent and coefficient of its stopping probability are exactly \(q_s,w_s\). We have state-dependent rewards and priorities as in their theorem. Their priority payoff is written with limsup; applying the theorem to negated rewards and interchanged players (for which our discounted saddle pair is also Blackwell optimal, with the roles interchanged) gives the stated liminf convention. Thus the pair computed above is optimal in the finite vertex game for the desired objective, and by Lemma~\ref{vertexgame} it is also optimal in the original succinct game.
+
+The values in the vertex game, and hence in the original model, are
+\[
+                 v_s=\lim_{t\downarrow0}v_s^\rho(t).
+\]
+Here the now known pair \(\rho\) has polynomial-size rational entries, so all the relevant determinant polynomials in \eqref{cramer} can be computed explicitly: evaluate the scaled polynomial matrices at \(nQ+1\) distinct integer points, compute their determinants by exact arithmetic, and interpolate. Their degree and coefficient bit bounds were established above, and these evaluation and interpolation operations take polynomial bit time. Since the discounted values lie in \([-1,1]\), the rational limits are finite and are obtained from the lowest nonzero coefficients of their numerator and denominator polynomials (zero if the numerator vanishes identically or to strictly higher order). Undoing the reward rescaling completes the polynomial-bit-time exact algorithm. This proves Theorem~\ref{main}.
+
+\section{Robust parity and related objectives}
+\begin{corollary}\label{rmdp}
+The threshold variant of the quantitative parity problem for rational linearly defined state-action rectangular RMDPs, as posed in~\cite{asadi}, belongs to P. Its exact value vector and optimal pure positional agent and environment policies can be computed in polynomial bit time, without assuming that the choice of an uncertainty row preserves the support graph. The same holds for reachability and expected long-run average reward.
+\end{corollary}
+\begin{proof}
+Use the vertex-game semantics of~\cite[Proposition 8 and Appendix F]{asadi}, but retain its compact transition description. A state-action rectangular uncertainty set specifies an independent projected polytope for each original state and action. Make each original state a Max state with deterministic transitions to an auxiliary Min state for each explicit action. At the Min state the transition row is chosen from that action's linearly defined uncertainty polytope. Thus this is a polynomial-size instance of our model; no uncertainty vertices have been enumerated.
+
+For a parity objective with greatest recurring color decisive, reverse the order of the distinct original colors to obtain least-priority ranks, set the original-state reward to its original even-color indicator, and give auxiliary states a strictly nondominant priority. Every path alternates original and auxiliary states, and the resulting priority payoff is exactly the original parity indicator. Theorem~\ref{main} therefore returns the exact robust probabilities and policies. Making the target absorbing and assigning colors that distinguish reachability gives the reachability statement even when some transition probabilities vanish. For ordinary average reward \(r(s,a)\), use equal priorities and unit weights at all states, reward zero on the original states and reward \(2r(s,a)\) at the auxiliary state. Each original transition becomes two steps, and this normalization preserves the long-run average payoff. The policies translate directly to the original model, as do their guarantees against arbitrary history-dependent opponents. In particular the same values hold if the adversary is required to fix the entire transition function at the outset: restricting dynamic uncertainty to a fixed function can only increase the robust value, while our optimal positional environment policy is itself such a fixed function and gives the matching upper bound.
+\end{proof}
+
+Thus the computational dependence on the uncertainty set is through the size of its rational linear description, rather than the number of corner distributions. This is distinct from the explicit finite-action complexity result in~\cite{openai}. The construction treats the weighted priority mean-payoff objective; a conjunction of a mean-payoff constraint with a parity condition is a different objective.
+
+\paragraph{Acknowledgments.} The contraction-oracle method of OpenAI and the classical Blackwell limit theorem of Gimbert and Zielonka are essential ingredients. OpenAI models were used in developing and checking this extension.
+
+\begin{thebibliography}{9}
+\small\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+\bibitem{asadi} A. Asadi, K. Chatterjee, E. K. Goharshady, M. Karrabi, A. Montaseri, A. Shafiee, Quantitative analysis of $\omega$-regular robust MDPs, \href{https://arxiv.org/abs/2608.25968}{arXiv:2608.25968v1}, August 2026.
+\bibitem{openai} OpenAI, Strongly polynomial linear programming, preprint, November 24, 2026, \href{https://github.com/openai/math/tree/main/preprints/Strongly-polynomial-linear-programming-November-24-2026}{official source}.
+\bibitem{suilenfirst} M. Suilen and G. A. P\'erez, On the complexity of robust Markov decision processes and bisimulation metrics, \emph{CONCUR 2026}, LIPIcs 391, 48:1--48:21. \href{https://doi.org/10.4230/LIPIcs.CONCUR.2026.48}{doi:10.4230/LIPIcs.CONCUR.2026.48}.
+\bibitem{suilen} M. Suilen and G. A. P\'erez, The complete computational complexity of discounted robust Markov decision processes, \href{https://arxiv.org/abs/2612.22698}{arXiv:2612.22698}, December 2026.
+\bibitem{robustaverage} K. Chatterjee, E. K. Goharshady, M. Karrabi, P. Novotn\'y, D. \v{Z}ikeli\'c, Solving long-run average reward robust MDPs via stochastic games, \emph{IJCAI 2024}, 6707--6715, \href{https://arxiv.org/abs/2312.13912}{arXiv:2312.13912}.
+\bibitem{concurrent} A. Asadi, K. Chatterjee, R. Ibsen-Jensen, P. Totzke, Approximating the values of concurrent stochastic games in polynomial time, \href{https://arxiv.org/abs/2612.28612}{arXiv:2612.28612v1}, December 17, 2026.
+\bibitem{gz} H. Gimbert and W. Zielonka, Blackwell-optimal strategies in priority mean-payoff games, \emph{EPTCS} 25 (2010), 7--21, \href{https://doi.org/10.4204/EPTCS.25.5}{doi:10.4204/EPTCS.25.5}.
+\bibitem{blackwellbounds} S. Gaubert, J. Grand-Cl\'ement, R. D. Katz, Thresholds for sensitive optimality and Blackwell optimality in stochastic games, \href{https://arxiv.org/abs/2506.18545}{arXiv:2506.18545}, 2025.
+\end{thebibliography}
+\end{document}

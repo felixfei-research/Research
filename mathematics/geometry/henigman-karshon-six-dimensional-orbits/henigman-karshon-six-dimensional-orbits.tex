@@ -1,0 +1,228 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.82in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\title{Contractible and noncontractible symplectic circle orbits in dimension six}
+\author{Felix Fei}
+\date{January 2, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct an effective locally free, non-Hamiltonian symplectic circle action on a closed connected six-manifold for which the principal orbit inclusions are null-homotopic and the exceptional orbit inclusions have order two in the fundamental group. This settles the six-dimensional case of a question of Henigman and Karshon, which is the smallest possible dimension. We also construct free symplectic circle actions with contractible orbits whose reduced spaces are diffeomorphic to a K3 surface blown up at arbitrarily many points, answering their problem concerning reduced spaces other than K3 surfaces. The minimum possible second Betti number of such a reduced space lies between four and twelve. The construction uses a family of resolved Kummer surfaces with linearly varying cohomology class, an explicit involution, and an Euler class pulled back from a common two-sphere.
+\end{abstract}
+
+\section{The two questions}
+An orbit of a circle action is contractible if the inclusion of the geometric orbit into the manifold is null-homotopic. If its stabilizer has order $m$, the map from the acting circle instead traces the geometric orbit $m$ times. This distinction is relevant even when all maps from the acting circle are null-homotopic.
+
+Kotschick \cite[Theorem 2]{kotschick} constructed closed symplectic six-manifolds with free symplectic circle actions and contractible orbits, using a family of symplectic forms on a K3 surface and a circle bundle over its mapping torus. Henigman and Karshon \cite[Question 8.2 and Table 1]{hk} asked whether there are locally free non-Hamiltonian symplectic circle actions with some contractible and some noncontractible geometric orbits. They highlighted dimension six; their Corollary 1.2 excludes dimension four. The diagonal quotient construction of \cite{danny} answers the dimension-unrestricted question in every even dimension at least eight, with exceptional orbit classes of any prescribed cyclic order, but leaves dimension six untreated. We give a six-dimensional construction by realizing the required involution already on the family of K3 reductions.
+
+\begin{theorem}\label{thm:mixed}
+There is a closed connected six-dimensional symplectic manifold with an effective locally free non-Hamiltonian circle action for which every principal geometric orbit is contractible and every exceptional geometric orbit represents an element of order exactly two in the fundamental group. Both types occur.
+\end{theorem}
+
+Dimension six is minimal: the four-dimensional obstruction is \cite[Corollary 1.2]{hk}, and a locally free circle action on a closed symplectic surface has only free orbits if effective (a stabilizer acts trivially on the tangent line to the orbit and, by the orientation and an invariant metric, also on its orthogonal line, hence trivially on the connected surface). The geometric orbit maps of a free action on a connected manifold are homotopic.
+
+We also answer \cite[Problem 8.3]{hk}, which asks for a free symplectic circle action with contractible orbits whose reduced space is not homeomorphic to K3. The following construction allows any finite number of blowups. We also improve both bounds for the minimum second Betti number asked for in their Question 8.4.
+
+\begin{theorem}\label{thm:blowups}
+For each integer $k\geq 0$ there is a closed connected symplectic six-manifold with a free circle action, all of whose orbits are contractible, and a circle-valued momentum map whose fibers are regular and whose reduced spaces are diffeomorphic to
+\[
+ K3\ \#\ k\,\overline{\mathbb{CP}}^{\,2}.
+\]
+In particular, each $k>0$ gives a reduced space not homeomorphic to K3.
+\end{theorem}
+
+The two results follow from the same explicit family. The construction of the circle bundle and its symplectic form is the mapping-torus method of Kotschick; our choice of family retains a particular involution and provides an explicit common representative for its Euler class. Tolman \cite[Theorem 3.6 and Sections 4--5]{tolman} also constructs free circle actions by the K3 mapping-torus method and uses Kummer orbifold reductions for a different construction with isolated fixed points. The final finite quotient in Theorem~\ref{thm:mixed} uses the covering-space mechanism also used in \cite{danny}.
+
+\section{A family of resolved four-tori}
+Use period-one coordinates $(u_1,u_2,v_1,v_2)$ on $\T^4$, with vector notation $(u,v)$. Let
+\[
+ \omega_t=du_1\wedge dv_1+du_2\wedge dv_2+2t\,du_1\wedge du_2,\qquad t\in\R.
+\]
+This is symplectic for every $t$ since its square equals that of $\omega_0$. On $\R^4$ define the linear shear $S_t(u,v)=(u_1,u_2,v_1+2t u_2,v_2)$. Then $S_t^*\omega_0=\omega_t$, and $S_1$ induces the torus automorphism $\phi$, satisfying $\phi^*\omega_t=\omega_{t+1}$. It commutes with inversion $\iota(x)=-x$ and with translation $\tau(u,v)=(u_1,u_2,v_1+1/2,v_2)$. This translation commutes with inversion on the torus. Thus $\phi$ and $\tau$ descend to $Z=\T^4/\langle\iota\rangle$; we use the same notation for the descended maps. The quotient has sixteen singular points, images of the two-torsion points of $\T^4$. The automorphism $\phi$ fixes each of these points and $\tau$ permutes them in pairs.
+
+The involution $\tau$ on $Z$ also has fixed points in the regular locus: their representatives satisfy $x+\frac12e_{v_1}=-x$ modulo $\mathbb Z^4$, so that $u_i$ and $v_2$ are two-torsion and $v_1$ is an odd multiple of $1/4$. These are sixteen torus points giving eight regular quotient points. At each such point its local differential on $Z$ is $-I$. The automorphism $\phi$ fixes them all.
+
+Choose a linear symplectic identification $L:(\R^4,\omega_0)\to(\C^2,\omega_{\rm std})$. Near a singular point represented by $a\in\T^4$, the coordinates
+\[
+ z=L S_t(x-a),\qquad z\sim -z,
+\]
+identify the orbifold form induced by $\omega_t$ with the standard symplectic form. They intertwine $\phi$ from parameter $t+1$ to parameter $t$ by the identity on the local quotient coordinates, because $S_tS_1=S_{t+1}$ and $\phi$ fixes the marked point. Likewise they intertwine $\tau$ between the charts of the paired singularities at a given $t$. Radii for these neighborhoods can be chosen uniformly small, disjoint for $0\leq t\leq1$, and thereafter extended using $\phi$.
+
+Resolve each singularity by the disk neighborhood of the zero section of the complex line bundle $\mathcal O_{\mathbb{CP}^1}(-2)$, identified with the punctured quotient outside its zero section through the usual resolution map. For precision, the symplectic form used on the resolution can be constructed as follows. Write $s=|z|^2$ in the quotient chart. Choose a smooth function $F$ of $s>0$ equal to $c\log s+d s^2$ for small $s$ and to $s/2+\mathrm{const}$ outside a smaller ball, with $c,d>0$ and
+\[
+ F'>0,\qquad F'+sF''>0 .
+\]
+Indeed one first chooses $c$ sufficiently small, and interpolates $sF'(s)$ monotonically with strictly positive derivative between $c+2d s^2$ and $s/2$, and then integrates. The form $i\partial\bar\partial F(s)$ equals $\omega_{\rm std}$ on the outer annulus. In a resolution chart with base coordinate $w$ and fiber coordinate $\zeta$, one has $s=|\zeta|(1+|w|^2)$, and near the zero section the form is
+\[
+ i\partial\bar\partial
+ \big[c\log(1+|w|^2)+d|\zeta|^2(1+|w|^2)^2\big].
+\]
+Here the discarded $c\log|\zeta|$ is pluriharmonic off the zero section. The displayed form extends smoothly and is positive there: its base component is a positive Fubini--Study form and its normal component is positive. Positivity away from the zero section follows from the two inequalities on $F$. Thus the exceptional spheres have a common positive area, independent of $t$, and the same local model at every singular point is compatible with both maps.
+
+The resulting compact symplectic four-manifolds are denoted $(Y_t,\Omega_t)$, with continuous resolution maps $\pi_t:Y_t\to Z$. They form a smooth family. This follows directly by gluing the fixed complex disk-bundle charts along the smoothly varying outer annuli given above. They are smooth Kummer K3 surfaces: the constant linear complex structure on $\T^4$ pulled back by $S_t$ from the one defined by $L$ makes inversion holomorphic, and the underlying smooth resolution is the standard Kummer surface \cite{kummer}. In particular $Y_t$ is simply connected. The maps lift to smooth diffeomorphisms
+\[
+ \phi:Y_{t+1}\longrightarrow Y_t,\qquad \tau:Y_t\longrightarrow Y_t,\qquad
+ \phi^*\Omega_t=\Omega_{t+1},\quad \tau^*\Omega_t=\Omega_t .
+\]
+They commute; this is true on the dense complement of the exceptional spheres and hence everywhere. Our charts intertwine $\phi$ throughout all real $t$, so there is no seam regularity problem in the mapping torus.
+
+We may also perform $k$ ordinary symplectic blowups at regular points of $Z$ having $u=0$. Choose the points to be fixed by $\phi$ and invariant as a set under $\tau$. For even $k$ take $k/2$ distinct two-point $\tau$-orbits avoiding all marked points; for odd $k$ include one of the regular $\tau$-fixed points with $u=0$ and use pairs for the others. Use the same charts $z=L S_t(x-a)$, now without the quotient by local inversion. On the ordinary blowup $\mathcal O(-1)$ one uses $F(s)=c'\log s+d's$ near the zero section and $s/2+\mathrm{const}$ on the outer annulus, with the same positive interpolation. Here $s=|\zeta|^2(1+|w|^2)$ and the form extends positively just as above. Choose the radii and parameters to be common within each $\tau$-pair and independent of $t$; the local differential of $\tau$ at a fixed regular point is $-I$, which preserves these radial models and lifts to the blowup. All neighborhoods can be made disjoint and small. We retain the notation $(Y_t,\Omega_t)$ and $\pi_t$ for the resulting family. It is simply connected, with underlying smooth manifold $K3\# k\overline{\mathbb{CP}}^{\,2}$.
+
+\section{The common Euler class}
+The projection on the $u$ torus descends to a map
+\[
+ p:Z\longrightarrow \T^2/\{\pm1\}\simeq S^2 .
+\]
+Give the target the orientation from the coordinates $u_1,u_2$ and let $e\in H^2(S^2;\mathbb Z)$ be its positive generator. Its pullback to $\T^2$ is $2[du_1\wedge du_2]$ since the branched quotient has degree two. Write
+\[
+ c_t=(p\circ\pi_t)^*e\in H^2(Y_t;\mathbb Z).
+\]
+This is primitive. To see this in the Kummer case, take a reference constant product complex structure with the $u$ torus complex in its given orientation and the $v$ torus in the opposite orientation. Its four-dimensional orientation agrees with that of $\omega_0$. In that resolution the proper transform of the quotient of the subtorus $v=0$ is a sphere projecting with degree one to the $u$ quotient: away from four branch points this is the evident section, and at each branch point the complex line through the singularity meets the exceptional divisor in one point. Hence $c_t$ evaluates as one on a homology class in that model. The space of linear complex structures compatible with a fixed orientation is connected (it is a quotient of the connected group $\mathrm{GL}^+(4,\R)$); along such a path the local resolutions form a smooth family with continuous resolution maps to the same $Z$, by the preceding gluing construction, without requiring a common symplectic form. Thus primitivity is unchanged for our linear complex structure. Ordinary blowups preserve primitivity as well: the blowdown induces the direct-summand inclusion in degree-two cohomology.
+
+Under the natural identification of cohomology along the smooth family one has
+\begin{equation}\label{eq:linear}
+ \frac{d}{dt}[\Omega_t]=c_t\quad\text{in } H^2(Y_t;\R).
+\end{equation}
+Indeed, on the complement of the resolution neighborhoods the form is induced by $\omega_t$. The real cohomology decomposition in degree two follows from Mayer--Vietoris: the boundary of a singularity neighborhood is $\mathbb{RP}^3$ and that of an ordinary blowup neighborhood is $S^3$, both with zero first and second real cohomology. Therefore a real degree-two class is determined by its restriction to the complement and its integrals on the exceptional spheres. The latter areas are constant, and $c_t$ has integral zero there. The derivative on the complement is the class induced by $2du_1\wedge du_2$, which is the restriction of $c_t$: this follows by the degree-two identity above, or by pulling back to the free two-sheeted torus cover and using real transfer. For varying neighborhoods the identifications with the fixed punctured quotient determine the same restriction classes (one may restrict to a common smaller complement locally in $t$). This proves \eqref{eq:linear}.
+
+For use in smooth bundles we replace $p\circ\pi_t$ by a smooth map $q_t$ in the same homotopy class. The map $p$ is smooth on the regular quotient locus, with the standard branched coordinate for $\T^2/\{\pm1\}$ near the branch values. Near each resolution chart the target has a local coordinate in which $p$ is given by $(\Delta u_1+i\Delta u_2)^2$, since all the marked points project to branch points. Multiply this coordinate by a smooth radial cutoff in $s$ which is zero near the exceptional sphere and one on the outer part of the chart. The result is smooth since it is constant near the divisor, and changing the cutoff continuously to one gives the required homotopy. The formulas can be kept in the same target chart by choosing small radii. They give
+\begin{equation}\label{eq:qequiv}
+ q_{t+1}=q_t\circ\phi,\qquad q_t\circ\tau=q_t .
+\end{equation}
+In fact the $u$ coordinates are unchanged by $\phi$ and $\tau$, and the radial cutoffs in the intertwined charts are identical. At a fixed regular point the two choices of local lift differ by inversion, which does not change the squared target coordinate.
+
+\section{The principal circle bundle}
+Form the mapping torus
+\[
+ \mathcal Y=\big(\coprod_{t\in\R}\{t\}\times Y_t\big)/\big((t+1,y)\sim(t,\phi y)\big).
+\]
+It is a closed connected five-manifold fibering smoothly over $\R/\mathbb Z$, with $dt$ denoting the closed one-form pulled back from the base. By \eqref{eq:qequiv} the maps $q_t$ descend to a smooth map $q:\mathcal Y\to S^2$, invariant under the involution of $\mathcal Y$ induced by $\tau$. Let $L_0\to S^2$ be a principal period-one circle bundle whose connection curvature represents $e$ (choose the orientation of the Hopf fiber according to this sign convention), and let
+\[
+ \rho:P=q^* L_0\longrightarrow\mathcal Y
+\]
+be the pullback principal bundle. Its restriction to $Y_t$ has Euler class $c_t$. The involution lifts canonically to $\widetilde\tau(y,\ell)=(\tau y,\ell)$ in the pullback description, commuting with the circle action. At every point of $P$ above a $\tau$-fixed point of $\mathcal Y$ it is the identity.
+
+We give the form construction to ensure compatibility with this lift. Choose a smooth $\tau$-invariant horizontal vector field $Z_0$ on $\mathcal Y$ with $dt(Z_0)=1$ (average any such field over the involution). Extend the family $\Omega_t$ to a two-form $\Omega$ on $\mathcal Y$ by $\iota_{Z_0}\Omega=0$. Its exterior derivative is $dt\wedge\dot\Omega$, where $\dot\Omega$ denotes the vertical two-form obtained from the Lie derivative along $Z_0$, extended to annihilate $Z_0$. Take a connection one-form $\theta$ on $P$ pulled back from $L_0$ with period-one normalization and curvature $\rho^*q^*\kappa$, where $\kappa$ is a smooth representative of $e$. This is invariant under $\widetilde\tau$. On each fiber of $\mathcal Y\to S^1$ the form $\dot\Omega-q^*\kappa$ is exact by \eqref{eq:linear}. Choose a smooth $\tau$-invariant vertical one-form $\eta$ satisfying
+\[
+ d_{Y_t}\eta=\dot\Omega|_{Y_t}-q_t^*\kappa .
+\]
+For example, take a smooth invariant fiberwise Riemannian metric and apply the codifferential to the fiberwise Green operator on these exact two-forms. The smooth dependence follows from constant Betti numbers and elliptic inversion on the orthogonal complement of the harmonic subspace. Alternatively one can apply this construction in local smooth trivializations and use a partition of unity on the base. Extend $\eta$ by requiring $\eta(Z_0)=0$. Set $\theta'=\theta+\rho^*\eta$. Then
+\[
+ \omega_P=\rho^*\Omega+\rho^*dt\wedge\theta'
+\]
+is closed: the vertical component of $d\theta'$ is $\rho^*\dot\Omega$, and its other components are annihilated when wedged with $dt$. Its cube is nonzero because $\Omega_t$ is symplectic on the four-dimensional vertical tangent space, $dt$ is nonzero transverse to that space, and $\theta'$ evaluates to one on the fundamental circle vector. The form is invariant under both the free circle action and $\widetilde\tau$. With the convention $\iota_X\omega_P=-d\mu$ the circle action has circle-valued momentum map $\mu=t$ mod $\mathbb Z$, and its reduced spaces are precisely $(Y_t,\Omega_t)$.
+
+Every upstairs orbit is contractible. Indeed $Y_t$ is simply connected and $c_t$ is primitive, so by the Hurewicz isomorphism and the degree-two evaluation of $c_t$ there is a map $S^2\to Y_t$ on which $c_t$ evaluates to one. In the homotopy sequence of the restricted circle bundle $P|_{Y_t}\to Y_t$, the connecting map $\pi_2(Y_t)\to\pi_1(S^1)=\mathbb Z$ is evaluation of the Euler class up to sign, hence surjective. Exactness makes the circle fiber null-homotopic already in this restricted bundle, and therefore in $P$. This proves Theorem~\ref{thm:blowups}; the second Betti number of its reduced space is $22+k$. The action is non-Hamiltonian as a real-valued Hamiltonian on a compact manifold would have a critical point, hence a fixed point.
+
+\section{The finite quotient}
+For Theorem~\ref{thm:mixed} it suffices to use the unblown-up family ($k=0$). On $P$ consider the involution
+\[
+ g(p)=(-1)\cdot\widetilde\tau(p),
+\]
+where $-1$ denotes the half-turn in the acting circle. It acts freely: over a moved base point this is immediate, and over a fixed base point the lift $\widetilde\tau$ is the identity on the fiber and the half-turn has no fixed points. The quotient $M=P/\langle g\rangle$ is closed, connected and smooth, and $\omega_P$ descends to a symplectic form. The original circle action commutes with $g$ and gives a symplectic circle action on $M$. At any point with moved base point in $\mathcal Y$ the stabilizer downstairs is trivial; above a fixed base point it is exactly the half-turn subgroup. Both cases occur because $\tau$ on the regular Kummer locus has precisely the fixed points described above and is nontrivial away from them. Thus the action is effective and locally free. It is non-Hamiltonian by absence of fixed points.
+
+The covering $P\to M$ has deck group of order two. A principal geometric orbit traced once downstairs lifts to a full upstairs circle, which is contractible by Section 4, so the orbit is contractible. An exceptional geometric orbit traced once downstairs lifts to a half-circle arc from $p$ to $g(p)\ne p$. Such a loop cannot be null-homotopic, because a null-homotopic loop has a closed lift. Its second iterate, however, lifts to a full upstairs circle and is contractible. Its order is therefore exactly two, proving Theorem~\ref{thm:mixed}.
+
+\section{A restriction on the second Betti number}
+The examples above increase the second Betti number of the reduction. We now improve the range $2\leq b_2\leq22$ given in \cite[Question 8.4]{hk}, by a topological obstruction and a different fiber-sum construction.
+\begin{theorem}
+If a four-manifold $N$ is the reduced space of a free symplectic circle action with contractible orbits and with circle-valued Hamiltonian on a closed symplectic six-manifold, then $b_2(N)\geq4$.
+\end{theorem}
+\begin{proof}
+By \cite[Theorem 7.3 and Corollary 7.4]{hk}, the real degree-two intersection space contains classes $w,c$ with
+\[
+ w^2>0,\quad c\ne0,\quad c^2=w\cdot c=0,
+\]
+where $w$ is the symplectic class, and an orientation-preserving monodromy induces an intersection isometry $G$ fixing $c$ and sending $w$ to $w+c$ (replace the monodromy by its inverse if necessary). The nonzero $c$ follows from its nonzero evaluation on a sphere. The three-dimensional subspace spanned by $w,c$ and a dual null vector to $c$ is nondegenerate, of signature $(2,1)$; in particular $b_2\geq3$.
+
+Suppose $b_2=3$. We can choose $e$ so that $c\cdot e=1$, $w\cdot e=e^2=0$. Preservation of these pairings forces
+\[
+ Ge=e-\frac{w}{w^2}-\frac{c}{2w^2}.
+\]
+The fixed space of $G$ is consequently exactly $\R c$. Let $K$ be the symplectic canonical class of $N$. The symplectic family in \cite[Theorem 7.3(2)]{hk} identifies its canonical classes, and the form-preserving endpoint identification makes $K$ invariant under $G$. Thus $K^2=0$. On the other hand the signature of $N$ is $1$ and its Euler characteristic is $5-2b_1(N)$. The almost complex identity $K^2=2\chi(N)+3\sigma(N)$ gives
+\[
+ K^2=13-4b_1(N)\ne0,
+\]
+a contradiction.
+\end{proof}
+
+For the upper bound we use a symplectic sum with a rational elliptic surface.
+\begin{theorem}
+There are free symplectic circle actions with contractible orbits on closed connected six-manifolds, with circle-valued Hamiltonians whose reduced spaces have second Betti numbers $12$ and $14$, respectively.
+\end{theorem}
+\begin{proof}
+Let $E(1)=\mathbb{CP}^2\#9\overline{\mathbb{CP}}^{\,2}$ be a rational elliptic surface with a section, and let $F$ be a regular torus fiber (see \cite[p.~690]{mmt} for the facts about this complement and fiber sum). The complement of an open tubular neighborhood of $F$ is simply connected: gluing $F\times D^2$ back kills only the meridian in its fundamental group by van Kampen. That meridian already bounds the disk obtained by removing a small neighborhood of $F$ from the section sphere. Since $E(1)$ is simply connected, the assertion follows.
+
+Apply Gompf's symplectic sum \cite{gompf} along regular square-zero torus fibers to
+\[
+ Y = E(1)\ \#_F\big(\T^2_{\rm base}\times\T^2_{\rm fib}\big).
+\]
+Normalize the common fiber area to one and choose product form $d\theta_1\wedge d\theta_2+du\wedge dv$ on the four-torus. We take the sum form $\omega$ to agree with this form away from the gluing collar, as in the symplectic sum construction \cite[p.~690]{mmt}. The four-torus side outside the collar is $(\T^2_{\rm base}\setminus D^2)\times\T^2_{\rm fib}$. The boundary gluing identifies the fiber factors and reverses meridians. Consequently van Kampen, using the simply connected elliptic complement, kills the two fiber generators and the boundary commutator of the punctured base torus, giving $\pi_1(Y)\simeq\mathbb Z^2$. Since $\chi(Y)=\chi(E(1))=12$, we obtain $b_2(Y)=14$.
+
+Choose a closed annulus $A$ around a nonseparating simple closed curve of the punctured base torus, away from the collar, and let $(s,\theta)$ be product coordinates on it ($\theta$ of period one). We may choose the annulus to be a straight coordinate strip in the original torus. Choose a smooth function $\rho(s)$ equal to zero near one end of the interval and one near the other. Define a diffeomorphism $\Phi$ of $Y$ by
+\[
+ (s,\theta,u,v)\longmapsto(s,\theta,u,v+\rho(s))
+\]
+on $A\times\T^2_{\rm fib}$ and the identity elsewhere. It is smooth across the boundaries since both constants are integral. Set $\gamma=\rho'(s)\,du\wedge ds$ on the same strip and zero elsewhere. This smooth closed two-form satisfies
+\[
+ \Phi^*\omega=\omega+\gamma,\qquad \Phi^*\gamma=\gamma,\qquad
+ \omega\wedge\gamma=\gamma^2=0.
+\]
+Therefore $\omega_t=\omega+t\gamma$ is symplectic for all real $t$, and $\Phi^*\omega_t=\omega_{t+1}$.
+
+The cohomology class of $\gamma$ is integral. Up to orientation it is the Poincar\'e dual of the torus given by the core circle of $A$ times the $v$ circle of the fiber at fixed $u$. Indeed one may replace $du$ by a normalized smooth bump one-form supported near that value of $u$: the difference is the derivative of a periodic function, and the change in $\gamma$ is exact with a primitive supported in the strip. The resulting product form is a Thom form of this torus. Denote the integral class by $c$ with the sign agreeing with $\gamma$; $\Phi$ fixes $c$ since it preserves this oriented torus.
+
+Finally, $c$ evaluates to one up to sign on a spherical class. In the punctured base torus choose a loop based near the gluing collar crossing $A$ once from one side to the other, with the path from its base point to the collar avoiding $A$. Cross this loop with the fiber $u$ circle at constant $v$, to obtain a cylinder whose two boundary circles are the same actual fiber loop. Each boundary circle can be capped by the very same continuous disk (with opposite orientations) in the complement of the strip: move the fiber loop along the path to the gluing collar and use the simply connected elliptic complement. This gives a map of a two-sphere to $Y$ (not necessarily embedded). Both cap disks pair trivially with $\gamma$, and integration over the cylinder gives $\pm\int \rho'(s)\,ds=\pm1$. Hence the evaluation of $c$ on $\pi_2(Y)$ is surjective onto $\mathbb Z$.
+
+The family $\omega_t$ and the inverse of $\Phi$ now satisfy precisely all the conditions of \cite[Theorem 7.3(2)]{hk}. That theorem supplies the required free symplectic action with contractible orbits and with reduced space $(Y,\omega)$.
+
+A Luttinger surgery reduces the Betti number by two while retaining this construction. In the product part of $Y$, choose a straight essential base circle $C$ parallel to the core of $A$, disjoint from $A$ and the gluing collar, and the Lagrangian torus $L=C\times S^1_u$ at a constant fiber coordinate $v=v_0$. Take a small product tubular neighborhood $\nu L$. The class $[L]$ has a spherical dual of intersection number one: use a base loop crossing $C$ once transversely and form the cylinder of fiber $v$ circles at a fixed $u$. As above the two identical boundary fiber loops can be capped in the elliptic complement after moving them along a path to the gluing collar. Choose this path disjoint from $C$. The resulting sphere map has one transverse intersection with $L$, from the single crossing in the base and the single crossing $v=v_0$ in the fiber. By excision and the Thom isomorphism the map $H_2(Y;\mathbb Z)\to H_2(Y,Y\setminus\operatorname{int}\nu L;\mathbb Z)=\mathbb Z$ is therefore surjective. The same relative group in degree one is zero, so
+\[
+ H_1(Y\setminus\operatorname{int}\nu L;\mathbb Z)\ \simeq\ H_1(Y;\mathbb Z)=\mathbb Z^2.
+\]
+In particular the meridian of $L$ vanishes in the first homology of its complement.
+
+Perform coefficient-one Luttinger surgery along the primitive loop $C$ of $L$ \cite[Section 2.1]{adk}. It replaces the meridian by the meridian plus the Lagrangian push-off of $C$, preserves the symplectic form outside the surgery neighborhood, and preserves Euler characteristic. By van Kampen (or Mayer--Vietoris), first homology of the surgered space $Y'$ is the first homology of the complement modulo the new meridian relation. The old meridian class is zero and the push-off of $C$ is a primitive base generator. Hence $b_1(Y')=1$ and $\chi(Y')=12$, giving $b_2(Y')=12$.
+
+Take the spherical class evaluating $\gamma$ in the preceding construction with its $u$-cylinder at a constant $v=v_1\ne v_0$ and its fiber loop caps using a path avoiding $C$. It avoids a sufficiently small $\nu L$ and thus persists in $Y'$, with the same integral of $\gamma$. The annulus $A$ and its product symplectic form are unchanged, so the same $\Phi$ and $\gamma$ extend over $Y'$ (the diffeomorphism by the identity and the form by zero on the surgery region). The integral class represented by $\gamma$, its preservation by $\Phi$, and the symplectic family $\omega_t=\omega+t\gamma$ are established by exactly the same localized arguments. Thus \cite[Theorem 7.3(2)]{hk} applies to $Y'$. This gives the claimed example with second Betti number twelve.
+
+\end{proof}
+
+The minimum in Question 8.4 thus satisfies
+\[
+ 4\leq b_2\leq12.
+\]
+The upper-bound construction also yields reduced spaces not homeomorphic to K3, without using any K3 reduction.
+
+\paragraph{Acknowledgment.}
+OpenAI language models assisted the research and manuscript preparation.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{adk}
+D. Auroux, S. K. Donaldson, and L. Katzarkov, \emph{Luttinger surgery along Lagrangian tori and non-isotopy for singular symplectic plane curves}, arXiv:math/0206005v1, 2002.
+\bibitem{kummer}
+W. Barth, K. Hulek, C. Peters, and A. Van de Ven, \emph{Compact Complex Surfaces}, second ed., Springer, 2004.
+\bibitem{gompf}
+R. E. Gompf, \emph{A new construction of symplectic manifolds}, Ann. of Math. \textbf{142} (1995), 527--595.
+\bibitem{hk}
+R. Henigman and Y. Karshon, \emph{Symplectic torus actions with non-contractible orbits}, arXiv:2607.21159v1, 2026.
+\bibitem{kotschick}
+D. Kotschick, \emph{Free circle actions with contractible orbits on symplectic manifolds},
+Math. Z. \textbf{252} (2006), 19--25.
+\bibitem{mmt}
+C. T. McMullen and C. H. Taubes, \emph{4-manifolds with inequivalent symplectic forms and 3-manifolds with inequivalent fibrations}, Math. Res. Lett. \textbf{6} (1999), 681--696.
+\bibitem{tolman}
+S. Tolman, \emph{Non-Hamiltonian actions with isolated fixed points},
+arXiv:1510.02829v1, 2015.
+\bibitem{danny}
+DannyExperiments, \emph{A locally free symplectic circle action with contractible and noncontractible orbits},
+28 November 2026, DOI \href{https://doi.org/10.5281/zenodo.24601938}{10.5281/zenodo.24601938} (\href{https://github.com/DannyExperiments/mixed-orbits-symplectic-circle-action}{repository}).
+\end{thebibliography}
+\end{document}

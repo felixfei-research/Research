@@ -1,0 +1,490 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.00in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\poly}{\operatorname{poly}}
+\title{Quasipolynomial-Time Sparse Population Recovery from Synchronization Traces}
+\author{Dongting Fei}
+\date{January 2, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We recover a distribution supported on at most $k$ words of length $n$ over a finite alphabet from independent deletion and substitution traces, with arbitrary population weights and no minimum-mass assumption. For a fixed full-row-rank substitution channel and a fixed positive retention probability, both the number of traces and the bit complexity are bounded by
+\[
+\exp\!\big(O(k^2\log^3(n+2)(1+\log\log(n+4))^6+k\log(k+1))\big)\,
+\poly(1/\varepsilon)
+\]
+for total variation accuracy $\varepsilon$. For binary hidden-block channels with distinct emission laws, common length distribution and exponential tails, the resource bound is $\exp(O(k^2\log^5(n+2)))\poly(1/\varepsilon)$, even if the expected signed counts coincide; the bit-time statement uses efficient access to block moments. In particular, the algorithm remains quasipolynomial for polylogarithmic support. Rank deficiency gives indistinguishable populations of bounded support, so full row rank is also necessary for learning all finite-sparse populations. The construction converts each received trace into conditionally independent, more heavily corrupted views, extracts the individual low-order trace statistics by a stable one-dimensional moment decomposition, and applies the quasipolynomial single-word decoder. For hidden blocks, the mixed-view statistics are obtained by quantitative linear inversion, without actually splitting the block trace.
+\end{abstract}
+
+\section{Introduction}
+In population recovery, every observation is obtained by drawing a fresh word from an unknown distribution and independently corrupting that word. Unlike repeated observations of a single word, the observations are not labeled by their source atoms. Ban, Chen, Freilich, Servedio and Sinha introduced population recovery under deletion in its worst-case form \cite{BCFSS}. For a binary population of at most $k$ words, Narayanan \cite{Narayanan} obtained subexponential bounds with $n^{1/3}$ up to logarithmic factors in the exponent, and asked in Section 1.2 whether the $n^{1/5}$ single-word improvement could be transferred to populations. The quasipolynomial single-word sample theorem of Burudgunte, Valiant and Wang \cite{BVW} and the uniform quasipolynomial-time decoder in \cite{OAI} change the available tools. On December 16, 2026, the TruthMines development \cite{TM} posted a Lean development of a binary deletion population \emph{sample} bound of $\varepsilon^{-2}\exp(244k^2(\log n)^{131})$ for sufficiently large $n$ with fixed deletion probability; it explicitly does not provide an efficient running time, but proves stability even against a dense population fitting its statistics. Our recovery guarantee concerns sparse source populations and supplies a bounded computation.
+
+We obtain a uniform quasipolynomial-time algorithm for sparse populations, with the much smaller logarithmic length exponent of the single-word decoder for ordinary deletion, and extend this to finite alphabets and arbitrary full-row-rank substitution channels. Our result also applies to binary synchronization block channels with arbitrary within-block correlations, a common block-length law and distinct emission laws. Our starting point is a probabilistic factorization: a single ordinary deletion trace can be randomized into several deletion traces of the same source word which are independent conditional on that word, at the cost of a smaller retention probability. The factorization remains valid for substitution noise after a suitable weakening of its informational content. This makes the source population a finite mixture of deterministic vectors of trace expectations, for which all low-order joint products can be estimated. A random one-dimensional projection, a grid linear program, and polynomial interpolation suffice to recover the large atoms, including their statistics, without assuming that the remaining atoms have positive mass bounded below. Individual words are reconstructed by the positive-moment feasibility decoder of \cite{OAI}. In the hidden-block model we instead use a quantitatively controlled linear-functional inverse based on the companion single-word result \cite{blockcompanion} to estimate the same mixed moments. For comparison, \cite{quasiprob} obtains an exponential-in-$n$ sample algorithm for unrestricted populations under compositions of synchronization channels, with no sparsity condition.
+
+\section{Model and statement}
+Let $\mathcal A=[m]$ be the input alphabet, with $m\ge2$, and let the output alphabet of the substitution channel be $[h]$. Its transition matrix $Q\in\mathbb Q^{m\times h}$ has nonnegative entries and row sums one. The known retention probability is $p\in\mathbb Q\cap(0,1]$. Conditional on an input word $x\in\mathcal A^n$, each position is independently retained with probability $p$; each retained letter $a$ is independently replaced by a letter with distribution $Q(a,\cdot)$, and the surviving letters are concatenated. We receive independent observations obtained by applying this channel to independent words drawn from an unknown probability measure $\mu$ on $\mathcal A^n$. Assume $|\supp\mu|\le k$, with $k\ge1$ given. All logarithms below are natural except where a base is displayed.
+
+If $Q$ has full row rank, fix a rational right inverse $R$, so $QR=I_m$, computed by ordinary rational elimination, and put
+\[
+ B=\max_{1\le y\le h}\sum_{a=1}^m |R_{ya}|,\quad
+ U_n=1+\log(n+2),\quad V_n=1+\log\log(n+4).
+\]
+The bit length $b$ denotes the total binary encoding length of the input channel parameters and the rational accuracy $0<\varepsilon<1$ (and of the supplied rational right inverse, if one is supplied). A rational right inverse of polynomial bit length in the channel description is obtained, for example, by selecting $m$ independent columns and inverting the resulting square matrix. The bound below allows any such choice, not necessarily an inverse of smallest norm.
+
+\begin{theorem}\label{thm:main}
+Suppose $n\ge2$ and $\rank Q=m$. There is a randomized algorithm which returns a finitely supported rational probability measure $\widehat\mu$ on $\mathcal A^n$ such that
+\[
+ \Prob\{\TV(\widehat\mu,\mu)\le\varepsilon\}\ge 2/3.
+\]
+The number of input traces, and the bit complexity on every trace stream of words of length at most $n$, are bounded by
+\begin{equation}\label{eq:bound}
+ \poly(n,m,h,k,b,1/\varepsilon)\exp\left(C\left[
+ \frac{k^2}{p}U_n^3V_n^6+kU_n^2\log(2km(1+B))+k\log(2k)
+ \right]\right),
+\end{equation}
+where all polynomial exponents and $C$ are absolute. In the binary ordinary deletion case $Q=I_2$, the second term can be omitted by performing the splitting without substitution. In particular, for fixed $p,Q$ the resources are quasipolynomial in $n$ and polynomial in $1/\varepsilon$ for fixed $k$, and remain quasipolynomial in $n$ if $k$ and $1/p$ are bounded by fixed powers of $\log(n+2)$, $Q$ is fixed, and $\log(1/\varepsilon)$ is polylogarithmic.
+\end{theorem}
+
+\begin{theorem}\label{thm:necessity}
+If $\rank Q<m$, then for every $n\ge1$ and every $p\in(0,1]$ there are two disjointly supported probability measures on $\mathcal A^n$, each supported on at most $m-1$ words, which induce exactly the same distribution of traces. Thus for a given finite channel, full row rank is necessary and sufficient for recovery with the guarantee of Theorem~\ref{thm:main} for all finite sparsity bounds. The necessity is a statement about learning for all $k$, not a rank obstruction for every prescribed smaller $k$.
+\end{theorem}
+
+\section{Conditionally independent views}
+Write $L=2k$ and $p'=p/(2L)$. Let
+\[
+ u=1-(1-p')^L\le Lp'=p/2.
+\]
+First consider a noiseless retained letter. Independently for each received letter, assign a random subset $S\subseteq[L]$: assign each nonempty $S$ probability
+\begin{equation}\label{eq:mask}
+ \frac{(p')^{|S|}(1-p')^{L-|S|}}{p},
+\end{equation}
+and assign the remaining probability $1-u/p$ to the empty set. Append the letter to each of the views indexed by $S$, in received order. For each original position, the probability that its (implicit) view mask is nonempty and equals $S$ is exactly $(p')^{|S|}(1-p')^{L-|S|}$; the original deletion corresponds to an empty mask. Thus the unconditional mask has the product $L$-fold Bernoulli$(p')$ law. Masks at distinct original positions are independent. Although their positions are not revealed to the algorithm, the $L$ resulting strings are exactly independent deletion traces conditional on the original word.
+
+For substitution, let $\lambda$ be a positive dyadic number satisfying
+\begin{equation}\label{eq:lambda}
+ \frac{1}{16Lm(1+B)}<\lambda\le \frac{1}{8Lm(1+B)}.
+\end{equation}
+These inequalities can be achieved by taking the largest dyadic power of two not exceeding the upper bound. Define the weak substitution channel
+\[
+ W_\lambda(a,b)=(1-\lambda)/m+\lambda\,1_{a=b}.
+\]
+The following factorization permits each original received symbol to produce independent weakly informative symbols for all views assigned to it.
+
+\begin{lemma}\label{lem:weak}
+For every $s\in[L]$ there is a rational stochastic kernel $K_s$ from $[h]$ into $[m]^s$ such that, for every input letter $a$, the distribution obtained by applying $Q(a,\cdot)$ and then $K_s$ is $W_\lambda(a,\cdot)^{\otimes s}$. It can be sampled to any specified total variation accuracy with bit complexity polynomial in $m,h,L,b,\log(1/\text{accuracy})$.
+\end{lemma}
+\begin{proof}
+For $v\in[m]^s$, write $D_a(v)=\prod_{j=1}^s W_\lambda(a,v_j)$ and define
+\[
+ K_s(y,v)=m^{-s}+\sum_{a=1}^m R_{ya}\big(D_a(v)-m^{-s}\big).
+\]
+Its sum over $v$ is one, and multiplying by $Q$ gives $D_a$ in row $a$. Since
+\[
+ (1-\lambda)^s\le m^sD_a(v)\le(1+(m-1)\lambda)^s,
+\]
+Bernoulli's inequality and $e^t-1\le2t$ for $0\le t\le1/2$ show that
+$|m^sD_a(v)-1|\le2Lm\lambda$. Consequently
+$K_s(y,v)\ge m^{-s}(1-2BLm\lambda)\ge3m^{-s}/4$.
+The marginal probability of any fixed prefix $v_1,\ldots,v_j$ is given by the same formula with $s$ replaced by $j$, because both $D_a$ and the uniform distribution are products. These strictly positive rational prefix probabilities allow the output to be produced one symbol at a time, by taking ratios of the $m$ extension probabilities. Their bit lengths are polynomial in the stated parameters: products have at most $L$ factors and the summation uses the rational matrix $R$. Rounding each categorical choice to a sufficiently fine dyadic grid and summing the per-choice errors gives the claimed implementation. No enumeration of $[m]^s$ is required.
+\end{proof}
+
+Apply the masks in \eqref{eq:mask} independently of the received symbols. If $S$ is nonempty, apply $K_{|S|}$ to that received symbol and append one output to each of its selected views. At every original position the product Bernoulli mask law holds and, conditional on the mask and original letter $a$, the outputs on its selected views are independent with law $W_\lambda(a,\cdot)$. It follows that the full distribution of the $L$ strings, conditional on the original word, is that of $L$ independent deletion--substitution traces with retention $p'$ and substitution $W_\lambda$. This statement does not assert independence after the latent word is averaged out.
+
+To implement the mask without enumerating $2^L$ subsets, first toss a coin with parameter $u/p$. On success, sample the first selected view $j$ with probabilities $p'(1-p')^{j-1}/u$, and for the subsequent views toss independent Bernoulli$(p')$ coins. All categorical probabilities are rational with polynomial bit length. In the idealized argument these choices are exact; at the end we bound the total error of fixed-bit approximations.
+
+\section{Features with a deterministic decoder}
+We record precisely the single-word input used from \cite{OAI}. If $z\in\{0,1\}^n$ and $T$ is its ordinary deletion trace of retention $p'$, let
+\[
+ T_I(z)=\E\left[1_{\max I\le |T|}\prod_{i\in I} T_i\right],
+ \qquad I\subseteq[n],\quad 1\le|I|\le D.
+\]
+The symbols $T_i$ denote bits, and the expression is zero if a specified rank is absent. For $p'\le1/4$, Theorem 2.2 and Lemma 5.2 of \cite{OAI}, with the decoder in its Section 5, have the following consequence. One can choose absolute constants and integers
+\[
+ D=O(U_n^2),\qquad
+ \zeta=2^{-b_\zeta},\qquad b_\zeta=O((p')^{-1} U_n^3 V_n^6)
+\]
+so that two distinct binary words have some statistic $T_I$ differing by more than $4\zeta$, and every rational table within $\zeta/8$ in all coordinates of the table of a word permits deterministic reconstruction of that word. The deterministic decoder has bit complexity polynomial in
+$n$, the rational parameter and table bit lengths, the number of moments of order at most $2D$, and $\zeta^{-1}$, and bounded running time on all rational tables. Indeed, the separation theorem applies to the point mass at a distinct word fixing a wrong prefix. The reconstruction part uses the rational prefix feasibility subroutine: for a table within $\zeta/8$, a correct prefix admits the strictly feasible extension obtained by mixing $\zeta/8$ of independent fair signs on remaining positions, and a wrong prefix has no feasible extension. The algorithm uses the input table in place of the empirical table. This is exactly the table hypothesis in Lemma 5.1 and the bounded rational implementation of Lemma 5.2. One may take fixed sufficiently large integer multiples of $(1+\lceil\log_2(n+2)\rceil)^2$ for $D$ and of $\lceil1/p'\rceil(1+\lceil\log_2(n+2)\rceil)^3(1+\lceil\log_2(1+\lceil\log_2(n+2)\rceil)\rceil)^6$ for $b_\zeta$. These choices are within the ranges used in that decoder, because its variable $Y$ is comparable to $U_n$ when $p'\le1/4$. We use this deterministic table version, not a procedure requiring trace samples from an already identified atom.
+
+Choose an injective $d$-bit label for the $m$ symbols, $d=\lceil\log_2 m\rceil$, and denote the $j$th label bit by $\chi_j(a)$. Put $v_j=m^{-1}\sum_a\chi_j(a)$ and
+\[
+ g_j(b)=\chi_j(b)-(1-\lambda)v_j.
+\]
+Under $W_\lambda(a,\cdot)$ the expectation of $g_j$ is $\lambda\chi_j(a)$, and $|g_j|\le1$. For a view $t$, use the bounded rational features
+\begin{equation}\label{eq:feat}
+ f_{j,I}(t)=
+ \lambda^{D-|I|}\,1_{\max I\le|t|}\prod_{i\in I}g_j(t_i),
+ \qquad 1\le j\le d,\quad 1\le|I|\le D.
+\end{equation}
+Let $F(x)$ be their conditional expectation vector. There are
+\[
+ N=d\sum_{r=1}^{\min(n,D)}\binom nr
+\]
+features, each bounded by one in absolute value. The independence of substitution at the retained ranks gives
+\begin{equation}\label{eq:meanfeat}
+ F_{j,I}(x)=\lambda^D T_I(\chi_j(x)),
+\end{equation}
+where $\chi_j(x)$ is the binary label track of the word. Distinct words differ in at least one such track. Take a positive dyadic number $\kappa$ with
+\[
+ \lambda^D\zeta/4<\kappa\le\lambda^D\zeta/2.
+\]
+The vectors $F(x)$ have pairwise $\ell^\infty$ distance greater than $8\kappa$. A rational vector within $\kappa/8$ of $F(x)$ permits deterministic reconstruction: divide by $\lambda^D$, decode each label track, and join the tracks to recover $x$. Each track table has error less than $\zeta/8$. Invalid or inconsistent decoder outputs on other tables can be replaced by a prescribed word. For pure deletion, dispense with the weakening kernel and set $\lambda=1$ in this construction.
+
+\section{Stable recovery of a sparse set of feature vectors}
+The following argument is stated for the features above but needs only their boundedness, a separation scale $\kappa$, and $L=2k$ conditionally independent views. Write the actual measure as $\mu=\sum_{a=1}^r w_a\delta_{x_a}$, with distinct words, $w_a>0$, and $1\le r\le k$. Let the random variables $t^{(1)},\ldots,t^{(L)}$ be the views generated from one trace. In the following estimation arguments each group of views comes from a new independent input trace.
+
+Choose a power of two $M\ge128k^2$, $M<256k^2$, and independent uniform integers $u_i\in\{0,\ldots,M-1\}$ for $i\in[N]$. Fix the random vector
+\[
+ c_i=(2u_i/M-1)/N.
+\]
+Then $\sum_i |c_i|\le1$. Define the real random-view feature $Y(t)=\sum_i c_i f_i(t)$, with $|Y(t)|\le1$, and its value at a latent atom by
+$y_a=\sum_i c_i F_i(x_a)\in[-1,1]$.
+Choose a positive dyadic $\sigma$ satisfying
+\[
+ \frac{\kappa}{256Nk^2}<\sigma\le\frac{\kappa}{128Nk^2}.
+\]
+With probability at least $31/32$ over $c$, any two distinct atoms have $|y_a-y_b|\ge\sigma$. To see this, select a feature coordinate with difference at least $8\kappa$ and fix all the other random coefficients. The gap of consecutive possible projections along the chosen coordinate is at least $16\kappa/(NM)$. The conditional probability of an interval of length $2\sigma$ is at most
+\[
+ \frac1M+\frac{2\sigma N}{16\kappa}\le\frac{1}{128k^2}+\frac{1}{1024k^2}.
+\]
+A union bound over fewer than $k^2/2$ pairs proves the stated probability. In the rest of the proof condition on this separation event.
+
+The independent views give bounded unbiased estimators for
+\[
+ m_j=\sum_a w_a y_a^j\quad(1\le j\le2k),
+ \qquad
+ q_{i,j}=\sum_a w_a F_i(x_a)y_a^j\quad
+ (1\le i\le N,\ 0\le j\le k-1).
+\]
+For $m_j$ take the product of $Y$ on the first $j$ views. For $q_{i,j}$ use the product of the first $j$ such projections times feature $i$ on view $j+1$. Set $m_0=1$ exactly. For any dyadic $\eta>0$ to be specified, $O((N k+k)\eta^{-2})$ independent trace groups suffice by Chebyshev's inequality and a union bound to produce rational estimates $\widetilde m_j,\widetilde q_{i,j}$ with simultaneous absolute error at most $\eta$, with probability at least $31/32$. For example, taking the ceiling of $32(2k+Nk)/\eta^2$ groups suffices. The computations are bounded since all the view features lie in $[-1,1]$.
+
+We give the separation-dependent extraction explicitly. The following dyadic choices may be rounded down by a factor less than two; such rounding preserves all the upper bounds used below. Let $H\ge(8/\sigma)^{2k}$ be a positive power of two at most twice this quantity. Put
+\begin{align*}
+ \alpha&=\varepsilon/(32k),\\
+ \tau&\le\alpha\kappa/(1024kH),\
+ \delta&\le\min\{\sigma/32,\tau/(1024H)\},\\
+ \beta&\le\tau/(1024H),\
+ \eta&\le\min\{\beta\delta^2(\sigma/2)^{2k}/(10\cdot4^k),\tau/(1024H)\}.
+\end{align*}
+Choose each of $\tau,\delta,\beta,\eta$ as the largest dyadic power of two not exceeding its indicated upper bound. Use a uniform rational grid $\mathcal G\subset[-1,1]$ including the endpoints, with dyadic spacing no greater than $\eta/(8k)$, and at least half that upper bound. Solve the rational linear program for a probability measure $\nu$ on $\mathcal G$ satisfying
+\begin{equation}\label{eq:LP}
+ \left|\sum_{z\in\mathcal G}\nu(z) z^j-\widetilde m_j\right|\le2\eta
+ \quad(1\le j\le2k).
+\end{equation}
+Here $\nu(z)\ge0$ and $\sum_z\nu(z)=1$. On the estimation event, moving each true $y_a$ to a nearest grid point changes its $j$th moment by at most $j$ times the spacing, at most $\eta/4$. Thus the program is feasible. Any returned feasible measure has all its moments through order $2k$ within $3\eta$ of the true projection measure. Standard rational linear programming gives a rational feasible solution in polynomial bit time in its explicit input length; failure of feasibility terminates the reconstruction with a prescribed output.
+
+Define
+\[
+ P(z)=\prod_{a=1}^r(z-y_a)^2.
+\]
+The sum of the absolute coefficients of $P$ is at most $4^k$. Its true expected value is zero, so $\E_\nu P\le3\eta4^k$. For any $z$ outside all intervals $B_a=[y_a-\delta,y_a+\delta]$, at most one of the distances $|z-y_a|$ is less than $\sigma/2$, and each is at least $\delta$. Hence
+\[
+ P(z)\ge\delta^2(\sigma/2)^{2(k-1)}.
+\]
+This also holds for $r<k$ because $\sigma/2\le1$. The chosen $\eta$ implies that the total $\nu$ mass outside these intervals is at most $\beta$.
+
+The Lagrange polynomials of these true nodes are
+\[
+ L_a(z)=\prod_{b\ne a}\frac{z-y_b}{y_a-y_b}.
+\]
+The coefficient absolute sum, supremum on $[-1,1]$, and derivative supremum on that interval are at most $H$: a coefficient sum bound is $(2/\sigma)^{r-1}$, and the derivative adds a factor at most $r-1$. This same upper bound $H$ will hold for any at most $k$ nodes in $[-1,1]$ separated by at least $\sigma/2$. The case of one node uses the constant polynomial one. At $y_b$ the polynomial equals $1_{a=b}$, and the moment error implies $|\E_\nu L_a-w_a|\le3\eta H$. Integrating over the balls and their complement therefore gives
+\begin{equation}\label{eq:ballmass}
+ |\nu(B_a)-w_a|\le H\delta+H\beta+3H\eta <\tau/64.
+\end{equation}
+
+The centers are obtained without knowing $r$ or the $y_a$. Starting with the grid mass $\nu$, find any grid point whose radius-$2\delta$ neighborhood has remaining mass at least $\tau/2$. Record this point as a center and delete all remaining mass within radius $8\delta$ of it. Repeat until there is no such point. If a center were farther than $3\delta$ from every $y_a$, its radius-$2\delta$ neighborhood would be outside all the $B_a$ and have mass at most $\beta<\tau/2$. Thus each recorded center lies within $3\delta$ of one true node. Its deleted neighborhood contains that node's whole ball and touches no other ball, because $12\delta<\sigma$. A second selection near the same node is then impossible since any remaining mass within its radius-$2\delta$ neighborhood is outside the true balls. Hence there are at most $r$ centers, associated injectively with true nodes, and their pairwise distances are at least $\sigma-6\delta>\sigma/2$. Conversely, every true node of mass at least $\tau$ has its entire ball covered by the radius-$2\delta$ neighborhood of some grid point (the mesh is smaller than $\delta$). By \eqref{eq:ballmass} this ball initially has mass greater than $\tau/2$, and it cannot be affected by a selection near any other node. Such a node must eventually be recorded. On any data, we stop after at most $k$ selections, reporting a prescribed output if the procedure would have to continue.
+
+Write the recorded centers as $z_1,\ldots,z_s$, and temporarily renumber the true atoms so $|z_a-y_a|\le3\delta$ for $a\le s$. The unrecorded true atoms have total mass less than $k\tau$. Use interpolation polynomials
+\[
+ J_a(z)=\prod_{\substack{b\le s\\ b\ne a}}\frac{z-z_b}{z_a-z_b}
+       =\sum_{j=0}^{s-1}d_{a,j}z^j.
+\]
+Their coefficient sums and derivative suprema on $[-1,1]$ are at most $H$. Accordingly,
+\[
+ |J_a(y_b)-1_{a=b}|\le3H\delta\quad(b\le s),\qquad
+ |J_a(y_b)|\le H\quad(b>s).
+\]
+Put
+\[
+ \widetilde w_a=\sum_jd_{a,j}\widetilde m_j,\qquad
+ \widetilde A_{a,i}=\sum_jd_{a,j}\widetilde q_{i,j}.
+\]
+The exact expressions with true moments have expectations $\sum_b w_b J_a(y_b)$ and $\sum_b w_bJ_a(y_b)F_i(x_b)$, respectively. Therefore both errors obey
+\begin{equation}\label{eq:interp}
+ |\widetilde w_a-w_a|,\quad
+ |\widetilde A_{a,i}-w_aF_i(x_a)|
+ \le 3H\delta+kH\tau+H\eta
+ <\alpha\kappa/256.
+\end{equation}
+Keep only centers with $\widetilde w_a\ge\alpha$. Their estimated individual feature vector is $(\widetilde A_{a,i}/\widetilde w_a)_i$. Since $|F_i(x_a)|\le1$, \eqref{eq:interp} bounds its coordinate error by $\kappa/128$, less than the tolerance in Section 4. Thus the deterministic decoder returns exactly $x_a$ for each retained center.
+
+Every true atom of weight at least $2\alpha$ is found and retained, because $2\alpha>\tau$ and its weight error is less than $\alpha$. All retained words are distinct and correct on the two good events. The dropped total mass is at most $2k\alpha$, and the sum of the retained weight errors at most $k\alpha\kappa/256$. After assigning the weight $\widetilde w_a$ to its reconstructed word and normalizing to total mass one, the resulting rational probability measure obeys
+\[
+ \TV(\widehat\mu,\mu)
+ \le 2k\alpha+k\alpha\kappa/256 <\varepsilon.
+\]
+Indeed, the unnormalized measure has $\ell^1$ error at most the displayed right-hand side before normalization; normalization adds at most the same error in $\ell^1$, which is then divided by two in total variation. At least one atom is retained, since the mass sum is one and $2k\alpha<1$. This proves the statistical assertion under exact view simulation. On other data any empty or invalid reconstruction is replaced by a prescribed output; identical words if produced are merged.
+
+\section{Bit complexity and rank obstruction}
+The positive tables in Section 4 are available with $O(D\log(1/\lambda)+b_\zeta)$ binary precision, and
+\[
+ \log(N+1)=O(U_n^3+\log(d+1)),\qquad
+ \log(1/\kappa)=O\big((p')^{-1}U_n^3 V_n^6+U_n^2\log(1/\lambda)\big).
+\]
+From the projection and extraction parameters, including the improved lower bound on $P$ outside the separated balls, we have
+\[
+ \log(1/\eta)=O\big(k\log(1/\sigma)+\log(1/\varepsilon)+\log(k+1)\big),
+ \quad
+ \log(1/\sigma)=O\big(\log(1/\kappa)+\log(N+1)+\log(k+1)\big).
+\]
+The grid has $O(k/\eta)$ points; each moment power and linear program coefficient is a rational of bit length polynomial in $k+\log(1/\eta)$ and the original input bit lengths. Thus rational linear programming, the center selection by scanning grid neighborhoods, and the polynomial arithmetic for the interpolation filters all use bit time polynomial in $N,k,1/\eta$ and the parameter bit lengths. The moment estimation step uses $O((Nk+k)/\eta^2)$ groups, and its bit time is polynomial in their count, $N$, $n$, $k$, and the rational parameter bit lengths: all feature values have a common rational denominator of polynomial bit length in $D$, $\log(1/\lambda)$ and the alphabet encoding, so summing observations or products has bit growth bounded by the denominator sizes and the logarithm of the number of summands. There are at most $k d$ deterministic prefix decodings, whose time is polynomial in the same resource bound by Section 4. In the successful branch each division for the individual table uses $\widetilde w_a\ge\alpha$. In all branches the algorithm imposes the stated finite caps; separation of the computed centers by at least $\sigma/2$ is checked before interpolation, with a prescribed output on failure.
+
+It remains to implement view simulation with fixed bit bounds. Let $T$ be the chosen deterministic number of input trace groups. Each of the at most $nT$ received letters requires at most $2L+2$ categorical choices for its mask and weakened symbols, of arity at most $m+L+1$. Compute each conditional categorical distribution by the rational formulas above, and sample from a dyadic approximation using a common predetermined number of random bits per choice. Rounding cumulative probabilities to the dyadic grid changes each choice's total variation by at most twice its arity times the dyadic mesh. The mesh can be chosen so small that the sum of these errors over $nT(2L+2)$ choices is at most $1/32$, with bit length $O(\log(nT L(m+L+1)))$. By sequential coupling the entire experiment is within $1/32$ in total variation of exact simulation, even though conditional choices may depend on previous ones. The other random choices of $c$ were exact dyadic choices. The failure probability is thus at most $3/32$, which is less than $1/3$.
+
+Substitute $p'=p/(4k)$ and \eqref{eq:lambda} into the resource bounds. The factor $\log(d+1)$ is bounded by $\log(m+1)$, and \eqref{eq:lambda} gives $\log(1/\lambda)=O(\log(2km(1+B)))$. All bounded numbers of operations described above are polynomial in $n,m,h,k,b,N,1/\eta$ and the source decoder's moment dimension and precision. Their logarithms yield \eqref{eq:bound}. This proves Theorem~\ref{thm:main}.
+
+For Theorem~\ref{thm:necessity}, take a nonzero vector $u\in\mathbb Q^m$ with $uQ=0$. Since the rows of $Q$ sum to one, $\sum_a u_a=0$. Both its positive part $u^+$ and its negative part $u^-$ are nonzero and have equal total mass. Normalize these parts to probability vectors on disjoint subsets of $\mathcal A$. They induce exactly the same single substitution law. Choose any fixed suffix of length $n-1$ and form two populations by drawing the first symbol from the two respective probability vectors and appending that suffix. They have disjoint supports, each of size at most $m-1$. The retention event of the first letter is independent of the source symbol and occurs with probability $p$; in both populations its conditional output law is the same. The remaining letters are fixed and independently corrupted. Hence their entire trace laws are identical. No estimator can with probability greater than one half approximate both measures in total variation to accuracy less than $1/2$, since their total variation distance equals one. This proves the stated necessity.
+
+\section{Binary populations through hidden blocks}\label{sec:block}
+The method also applies to channels for which splitting an observed trace into independent views is not possible. A binary common-length oblivious block channel assigns to each source sign $a\in\{-1,1\}$ a known law of a finite sign word $W_a$. The words emitted at the $n$ source positions are independent conditional on the source, and their concatenation is the observation; the block boundaries are unobserved. Write $L_b$ for the length of a block, assumed to have the same law for both signs, with $\E e^{c L_b}<\infty$ for some $c>0$. For the algorithmic assertion assume access to the probability-weighted block moments
+\[
+ c_a(l,I)=\E\left[1_{|W_a|=l}\prod_{i\in I}(W_a)_i\right],\qquad I\subseteq[l],
+\]
+to absolute precision $2^{-b'}$ in time polynomial in $l,b'$ and the encoded rank set; the channel and the polynomial bound are fixed. This access hypothesis holds, for example, for the usual fixed rational independent deletion, insertion and substitution block laws.
+
+\begin{theorem}\label{thm:block}
+For every fixed such channel with distinct emission laws, arbitrary $k$-sparse binary populations of length $n$ can be recovered to total variation $\varepsilon$ with probability at least $2/3$ using
+\[
+ \exp(O(k^2 U_n^5))\poly(1/\varepsilon)
+\]
+observations. With the moment-access hypothesis the bit complexity is bounded by the same expression times a polynomial in the binary accuracy-description length. If the expected signed block counts differ for the two signs, the exponential factor improves to $\exp(O(k^2 U_n^3V_n^6))$. The algorithm has a fixed finite running-time bound on all input streams, allowing arbitrarily long block traces. If the emission laws agree then even one-atom populations cannot be distinguished.
+\end{theorem}
+
+The proof uses a quantitative linear version of the hidden-block inversion in the companion single-word result \cite{blockcompanion}. We state and justify the estimates for arbitrary signed linear functionals, since a separation estimate only for physical populations would not suffice for the algorithmic reduction.
+
+\subsection{A quantitative linear inversion}
+Write $X_i\in\{-1,1\}$ for source signs and use multilinear sign polynomials reduced by $X_i^2=1$. Let $e\ge1$ be a degree cutoff, $\Delta$ any real linear functional on signs of degree at most $K=re$ (where $r$ will be a channel-dependent integer), with $\Delta[1]=0$. Put $\|\Delta\|_\infty=\max_{1\le|J|\le K}|\Delta[X_J]|$; as always only subsets of $[n]$ are used. We may assume $e\le n$ by capping it at $n$.
+
+For $j\ge1$, write the source gap polynomial
+\[
+ P_j(z_0,\ldots,z_j)=
+ \sum_{1\le i_1<\cdots<i_j\le n}
+ \Delta[X_{i_1}\cdots X_{i_j}]
+ \prod_{h=0}^j z_h^{i_{h+1}-i_h-1},
+ \qquad i_0=0,\quad i_{j+1}=n+1,
+\]
+and put $P_0=0$. Let $S_{I,m}(X)$ be the expectation polynomial of the actual block-channel observable
+$1_{|y|=m}\prod_{i\in I}y_i$ for nonempty $I\subseteq[m]$. Using probability-weighted moments for prescribed block lengths, each hit block contributes a real affine function of its input sign whose coefficient absolute sum is at most its length mass. Consequently $S_{I,m}$ has degree at most $|I|$ and coefficient absolute sum at most $\Prob(|y|=m)$. Define
+\[
+ G_l(u_0,\ldots,u_l)=\sum_{m\ge l}\sum_{1\le j_1<\cdots<j_l\le m}
+ \Delta[S_{\{j_1,\ldots,j_l\},m}]
+ \prod_{h=0}^l u_h^{j_{h+1}-j_h-1},
+ \qquad j_0=0,\quad j_{l+1}=m+1.
+\]
+For $l\le K$ these series converge absolutely on the closed unit polydisk. Let $g=\max_{1\le l\le K}\|G_l\|_\infty$ there.
+
+Set $F(v)=\E v^{L_b}$. The one-block selected-rank series
+\[
+ H_l^a(v_0,\ldots,v_l)=
+ \E\sum_{1\le b_1<\cdots<b_l\le L_b}
+ \prod_{h=1}^l (W_a)_{b_h}
+ \prod_{h=0}^l v_h^{b_{h+1}-b_h-1}
+ =A_l(v)+a B_l(v)
+\]
+uses $b_0=0,b_{l+1}=L_b+1$; for $l=0$ it is $F(v_0)$. All these functions are analytic near their closed unit polydisks. Exponential tails give $|A_l|,|B_l|\le C_0^l$ there for a fixed $C_0$. The coefficients of the series, together with $F$, give the complete length-conditioned sign Fourier tables, so distinct emission laws imply there is a smallest $r\ge1$ for which $B_r$ is not identically zero. If their expected signed counts differ, $r=1$ and $B_1(1,1)\ne0$.
+
+Grouping the selected ranks in $G_l$ by their actual source blocks gives the following identity. For a composition $\ell=(\ell_1,\ldots,\ell_t)$ of $l$, write $b_h'=\ell_1+\cdots+\ell_h$ with $b_0'=0$, and set $z_h=F(u_{b_h'})$. For $J\subseteq[t]$ define
+\[
+ R_{\ell,J}(z)=\sum_{1\le i_1<\cdots<i_t\le n}
+ \Delta\left[\prod_{h\in J}X_{i_h}\right]
+ \prod_{h=0}^t z_h^{i_{h+1}-i_h-1}.
+\]
+Then
+\begin{equation}\label{eq:blocktri}
+ G_l(u)=\sum_{\ell\models l}\sum_{J\subseteq[t]}
+ \prod_{h\in J}B_{\ell_h}(u_{b'_{h-1}},\ldots,u_{b'_h})
+ \prod_{h\notin J}A_{\ell_h}(u_{b'_{h-1}},\ldots,u_{b'_h})
+ R_{\ell,J}(z).
+\end{equation}
+Indeed, an unselected source block contributes its length series to the corresponding output gap, and each selected block contributes its internal selected-rank series, including its initial and trailing gap. Expand the product of affine series and apply $\Delta$. Absolute convergence follows from the length moment assumption and finiteness of $\|\Delta\|_\infty$. No positivity of $\Delta$ is used.
+
+The function $F$ has $F(1)=1$ and $F'(1)=\E L_b>0$ and hence an analytic local inverse $\psi$ at 1. For sufficiently small fixed rational $p_0>0$, this inverse maps the closed tangent disk $\mathcal D=\{z:|z-1+p_0|\le p_0\}$ into the unit disk: use $|\psi(z)|^2=1+2(F'(1))^{-1}\Re(z-1)+O(|z-1|^2)$ and $\Re(z-1)\le-|z-1|^2/(2p_0)$. We shrink $p_0$ further below if needed. Put $W_j=\|P_j\|_\infty$ on $\mathcal D^{j+1}$.
+
+For $|J|=j$ the dummy marked source blocks in $R_{\ell,J}$ correspond to divided differences of $P_j$ in separate gap variables, of total order $t-j$. In a gap with $b$ positions and $s$ dummy marks, the sum of their weights is
+\[
+ \sum_{d_0+\cdots+d_s=b-s}z_0^{d_0}\cdots z_s^{d_s}=[z_0,\ldots,z_s](z^b).
+\]
+This identity follows by induction on $s$ from the difference quotient, and applies at repeated nodes by continuity. On the convex disk, a divided difference of order $s$ is a simplex average of the $s$th derivative divided by $s!$. Expansion about the center and Cauchy's coefficient estimate for a degree-$n$ polynomial give derivative bound $(n+1)n^s p_0^{-s}$ times its supremum. Thus
+\begin{equation}\label{eq:blockdiv}
+ |R_{\ell,J}(z)|\le(C n^2)^{t-j}W_j\qquad(z\in\mathcal D^{t+1}).
+\end{equation}
+For $j=0$ the term vanishes by $\Delta[1]=0$.
+
+We claim that
+\begin{equation}\label{eq:blockloss}
+ \max_{j\le e} W_j\le A_0g,qquad
+ \log A_0\le
+ \begin{cases}
+ C e^2\log(n+e+2),&\text{in general},\\
+ C e\log(n+e+2),&B_1(1,1)\ne0,
+ \end{cases}
+\end{equation}
+with channel-dependent $C$. Here constants can be replaced by sufficiently large fixed integers when computing the bounds.
+
+For the general case set $l=rj$ in \eqref{eq:blocktri}. Its unique term of source degree $j$ is
+\[
+ P_j(F(u_0),F(u_r),\ldots,F(u_{rj}))
+ \prod_{a=1}^j B_r(u_{(a-1)r},\ldots,u_{ar}).
+\]
+All other nonzero terms have source degree strictly less than $j$, since each genuine $B$ factor consumes at least $r$ ranks. We bound the leading factor from below at a point where $P_j$ is near its maximum. Set
+$A(z_0,\ldots,z_r)=B_r(\psi(z_0),\ldots,\psi(z_r))$. This analytic function has a nonzero derivative with some multi-index of total order $d_0$ at $(1,\ldots,1)$; shrink the disk so that that derivative, divided by its multi-index factorial, has magnitude at least $a_0>0$ on a neighborhood of the polydisk. All derivatives up to order $d_0+1$ are bounded there. If $d_0=0$, its magnitude is already bounded below uniformly.
+
+For completeness, a polynomial in $q$ real variables of total degree at most a fixed positive integer $d_0$, with some coefficient of magnitude at least $a$, has
+\[
+ \Prob_{T_i\sim\mathrm{Unif}[-1,1]}
+ \big\{|Q(T)|<a\xi^{q d_0}\big\}\le C_{q,d_0}\xi
+ \qquad(0<\xi<1).
+\]
+For one variable, from a sublevel set of normalized measure $v$ choose $d_0+1$ points separated by $v/(d_0+1)$; interpolation bounds each coefficient by $(d_0+1)$ times the sublevel threshold times $(2(d_0+1)/v)^{d_0}$. For more variables, apply the induction hypothesis to the coefficient polynomial of the designated power of the last variable and then use the one-variable estimate conditionally. This also applies to complex coefficients.
+
+Choose a maximizing tuple for $P_j$ and assign it to the outer positions $0,r,\ldots,rj$. Move each such coordinate toward the disk center by at most $2\delta_0$ to leave a margin $\delta_0$; choose all remaining centers at the disk center. Here
+$\delta_0=c_0(n+1)^{-3}(e+1)^{-((r+1)d_0+2)}$ with sufficiently small fixed $c_0>0$. Perturb all $rj+1$ coordinates independently by $\delta_0T_i$. By the derivative bound above the value of $P_j$ changes by less than $W_j/4$. The total-degree $d_0$ Taylor polynomial for each block factor $A$ in the scaled variables has a coefficient of magnitude at least $a_0\delta_0^{d_0}$ and uniform remainder $O(\delta_0^{d_0+1})$. Apply the sublevel bound with $q=r+1$ and $\xi$ a sufficiently small constant times $(e+1)^{-1}$. The definition of $\delta_0$ ensures that the remainder is at most $a_0\delta_0^{d_0}\xi^{(r+1)d_0}/2$, for all $n\ge2,e\ge1$ by choosing $c_0$ smaller if necessary. By a union bound over the $j$ factors, there is a simultaneous perturbation at which each has magnitude at least $(n+e+2)^{-C_1}$ for a fixed $C_1$, while $|P_j|\ge3W_j/4$. This conclusion also holds when $d_0=0$. Evaluate \eqref{eq:blocktri} at the inverse images $u_i=\psi(z_i)$, which have modulus at most one. The number of composition-subset terms is at most $4^{rj}$; each response product is bounded by $C_0^{rj}$, and \eqref{eq:blockdiv} bounds all dummy factors. Dividing by the lower bound for the leading coefficient therefore yields
+\[
+ W_j\le(n+e+2)^{C_2 e}\big(g+\sum_{h<j}W_h\big).
+\]
+Induction gives the first line of \eqref{eq:blockloss}.
+
+In the count-contrast case $r=1$ we may choose the disk so that $|B_1(\psi(z),\psi(z'))|\ge b_*>0$. Evaluate instead at maximizing coordinates for $W_l$. In a nonleading term of degree $j<l$, call a rank good when it forms a singleton $B_1$ group. These factors cancel against exactly the corresponding factors in the leading coefficient in \eqref{eq:blocktri}. A group contributing $A_s$ uses $s$ units of deficit $l-j$; a $B_s$ group with $s\ge2$ uses $s-1\ge s/2$. Thus at most $2(l-j)$ ranks are not good, and their response ratio is bounded by $C_3^{2(l-j)}$. The number of terms of this deficit is at most $(C_4(l+1))^{2(l-j)}$, by choosing the non-good ranks, partitioning their consecutive runs into groups, and choosing $A$ or $B$ per group. Combining \eqref{eq:blockdiv} with the non-good response estimate, for $Q_0=C_5(e+1)^2 n^2$ sufficiently large we obtain
+\[
+ W_l\le Q_0^l g+\sum_{j<l}Q_0^{l-j}W_j.
+\]
+Dividing by $Q_0^l$ and inducting gives $W_l\le(2Q_0)^l g$, the second line of \eqref{eq:blockloss}.
+
+\subsection{From linear inversion to estimable mixed moments}
+Use the pure-deletion features of Section 4 for the binary source, now with virtual retention $p_0'=p_0/(4k)$ and no weakening factor $\lambda$. The deterministic table decoder and projection gap hold with
+$\log(1/\kappa)=O(k U_n^3 V_n^6)$ and $\log(N+1)=O(U_n^3)$ for this fixed channel. As in Section 5, choose $c$ and form the polynomials
+\[
+ \Phi(X)=\sum_i c_i T_i(X),\qquad
+ P^{(j)}(X)=\Phi(X)^j\ (j\le2k),\qquad
+ P^{(i,j)}(X)=T_i(X)\Phi(X)^j\ (j\le k-1).
+\]
+Here $T_i$ is a pure-deletion bit rank expectation at retention $p_0'$. All these rational polynomials have degree at most $e=\min(n,2kD)$ after reduction, coefficient absolute sum at most one, and can be computed in polynomial time in $N,n^e$ and the parameter bit lengths. For example, for each $T_i$ a dynamic program over source positions and current retained length assigns factor $1-p_0'$ to deletion and $p_0'$ to retention, with an additional bit factor $(1+X_a)/2$ if the new retained rank is selected. Sum over the permissible final lengths, and then form the required polynomial products. The common rational denominator has bit length polynomial in $n,k,D$ and the parameter description.
+
+Each $P$ in this list has the following representation as an expectation on a \emph{virtual} ordinary deletion trace of retention $p_0$. Split that virtual trace into $L=2k$ independent views of retention $p_0'$ exactly as in Section 3, without substitution. Use products of the bounded projections or bit rank features on distinct views, whose conditional expectations are the indicated products of $T_i$. For each fixed virtual output length, the mask-averaged product is a sign polynomial in that virtual trace's bits of degree at most $e$: before merging repeated ranks the degree is at most $2kD$, and the virtual trace has length at most $n$. Its coefficient absolute sum is at most one because each feature is a bit monomial (or zero), the projection has coefficient-operator norm $\sum_i |c_i|\le1$, reduction of sign squares does not increase coefficient sums, and mask averaging is convex. Under virtual retention $p_0$, the length-conditioned sign rank differences are coefficients of
+\[
+ p_0^j P_j(1-p_0+p_0v_0,\ldots,1-p_0+p_0v_j).
+\]
+Each coefficient has absolute value at most $W_j$ by Cauchy's estimate. The empty-rank coefficient has $\Delta$ value zero since the virtual length law is input-independent. Summing over at most $n$ nonempty virtual lengths and using \eqref{eq:blockloss} therefore gives
+\begin{equation}\label{eq:productinverse}
+ |\Delta[P]|\le n A_0 g
+\end{equation}
+for every real $\Delta$ in the finite-dimensional space above.
+
+Let $M$ be a truncation length for the actual block traces. Put $\mathcal U=\{(I,m):1\le m\le M,\ \varnothing\ne I\subseteq[m],\ |I|\le K\}$, and denote by $a_{I,m}$ the vector of nonconstant sign coefficients of $S_{I,m}$. Exponential block tails imply
+\begin{equation}\label{eq:blocktail}
+ \max_{l\le K}\E[L_n^l1_{L_n>M}]
+ \le \exp(C_6 n-c_6 M+C_7 K\log(K+2)),
+\end{equation}
+where $L_n$ is the concatenated length. To see this, take a fixed positive exponential moment, bound $t^l e^{-c t/2}$ by $(2l/(c\,\mathrm e))^l$ (with the usual interpretation at zero), and apply the moment bound to the sum of independent lengths. Consequently
+\[
+ g\le(M+1)^{K+1}\max_{(I,m)\in\mathcal U}|\Delta[S_{I,m}]|
+       +\|\Delta\|_\infty\exp(C_6 n-c_6 M+C_7 K\log(K+2)).
+\]
+Choose a rational $A_1\ge nA_0(M+1)^{K+1}$, rounded up by a factor at most two if needed, and a dyadic $0<\rho\le\eta/16$ with $\rho>\eta/32$. Choose $M$ so that the tail factor times $nA_0$ is at most $\rho$. Explicit choices and resource bounds are given below. By \eqref{eq:productinverse}, the nonconstant coefficient vector $b_P$ of any mixed moment polynomial $P$ satisfies for every real vector $v$ of the full nonconstant source-moment coordinates through degree $K$
+\begin{equation}\label{eq:dual}
+ |b_P\cdot v|\le A_1\max_{(I,m)\in\mathcal U}|a_{I,m}\cdot v|+\rho\|v\|_\infty.
+\end{equation}
+In finite dimensions the right side is the support function of the compact convex set
+\[
+ \left\{\sum_{(I,m)\in\mathcal U}d_{I,m}a_{I,m}+u:
+             \sum |d_{I,m}|\le A_1,\ \|u\|_1\le\rho\right\}.
+\]
+Separation of a point from a compact convex set shows that $b_P$ belongs to this set. In particular the desired coefficient combination exists. Importantly, \eqref{eq:dual} was proved for all real vectors, not just moment vectors of actual words or distributions.
+
+Compute rational approximations $\widehat S_{I,m}$ to the actual observable polynomials with full coefficient $\ell^1$ error at most $\rho/A_1$. This uses the same length-state dynamic program as the companion single-word inversion: on entering a block at current output length $s$, choosing its length $l$ and the local subset $J=(I\cap(s,s+l])-s$, multiply by the affine polynomial
+\[
+ \tfrac12(c_+(l,J)+c_-(l,J))+
+ \tfrac12(c_+(l,J)-c_-(l,J))X_a.
+\]
+Use the same length probability for the two signs when $J=\varnothing$. Start at length zero, and finish at length $m$. The exact coefficient-norm sum of the length transitions from each state is at most one. Approximating every block coefficient within $2^{-b'}$ changes this sum-norm by at most $(M+1)2^{-b'}$ per position; a telescoping product bound makes the final $\ell^1$ error at most $2n(M+1)2^{-b'}$ when $n(M+1)2^{-b'}\le1/2$. This proves the required accuracy in polynomial time in the number of monomials through degree $K$, $n,M,b'$; all approximations may use common dyadic denominators, so exact rational bit growth is polynomial as well. The empty coefficient is included in the approximation bound.
+
+With $\widehat a_{I,m}$ the nonconstant vectors, solve a rational linear program for
+\[
+ \sum|d_{I,m}|\le A_1,\qquad
+ \left\|b_P-\sum d_{I,m}\widehat a_{I,m}\right\|_1\le2\rho.
+\]
+The preceding duality and the row error guarantee feasibility. Linearize the absolute values by auxiliary nonnegative variables. All inputs are rational and explicit; use polynomial-bit-time rational linear programming. If $\widehat u_{I,m}$ is the empirical average of the bounded actual signed observable and $P_0,\widehat S_{I,m,0}$ are the respective constant coefficients, then
+\begin{equation}\label{eq:estimate-block}
+ \widehat{\E[P]}=P_0+\sum d_{I,m}(\widehat u_{I,m}-\widehat S_{I,m,0})
+\end{equation}
+has error at most $3\rho+A_1\nu$ if all empirical observable errors are at most $\nu$. This follows by evaluating the residual coefficient vector on the true population moments, which lie in $[-1,1]$, and adding the row approximation and sampling errors. Take $\nu\le\eta/(4A_1)$; then the error of every mixed moment is less than $\eta$. One common empirical table works for all mixed moments. Thus Section 5's interpolation algorithm applies verbatim, with no actual observable block boundaries or independent block views.
+
+\subsection{Resources for the block theorem}
+The separation and mixture extraction give
+\[
+ \log(1/\eta)=O(k^2 U_n^3V_n^6+k\log(k+1)+\log(1/\varepsilon)).
+\]
+Let $A_0$ be a computable upper bound in \eqref{eq:blockloss} (a sufficiently large power of two with the indicated exponent), and take
+\[
+ M=\left\lceil C_8\big(n+K\log(K+2)+\log A_0+\log(1/\eta)+1\big)\right\rceil
+\]
+using integer upper bounds on the logarithms, for a sufficiently large fixed channel-dependent $C_8$. This choice ensures the tail inequality required for \eqref{eq:dual}. The number of observables is at most $(M+1)^{K+1}$. Take $O((M+1)^{K+1}\nu^{-2})$ independent traces for simultaneous accuracy by Chebyshev's inequality, with failure probability at most $1/32$. If a trace has more than $M$ letters, the algorithm aborts after reading at most $M+1$ letters. On the ideal sample calculation the same observables are simply zero on such traces. The probability of any abortion can be bounded by $1/32$ by taking $C_8$ large: the logarithm of the sample budget is $O(\log A_0+K\log(M+1)+\log(1/\eta)+\log n)$, whereas $\Prob(L_n>M)\le\exp(Cn-cM)$ by the exponential length moment. For any fixed $a>0$, $K\log(M+1)\le a M+O_a(K\log(K+2)+1)$, by maximizing $\log t-at$ at $t=1/a$. Choose $a$ small enough relative to the tail exponent and then increase $C_8$. This proves the stated bound and gives worst-stream bit complexity including access to long traces.
+
+The coefficient dictionary has at most $\sum_{j\le K}\binom nj$ entries and the rational programs in \eqref{eq:estimate-block} are polynomial in that dimension, the number of rows, the parameter bit lengths and the requested coefficient precision. The same bounds hold for all mixed moment computations, sampling and the subsequent sparse extraction. Because $e\le\min(n,2kD)$, $K=re$ with fixed $r$, and $D=O(U_n^2)$, \eqref{eq:blockloss} implies
+\[
+ \log A_0=O(k^2 U_n^5)
+ \quad\text{or}\quad O(k U_n^3)
+\]
+in the two cases. Also $K\log(M+1)=O(k U_n^2(U_n+\log(k+1))+\log(1/\varepsilon))$: use the definition of $M$ and the preceding logarithmic inequality when its $\log(1/\eta)$ term is large. Combining all the bounds gives a logarithmic resource budget
+$O(k^2 U_n^5+\log(1/\varepsilon))$, or $O(k^2 U_n^3V_n^6+\log(1/\varepsilon))$ in the count-contrast case. The finite parameter and accuracy bit lengths contribute only polynomial factors. The reconstruction success probability is at least $1-3/32$. Even without an efficient moment-access procedure, the sample bound follows because the finite approximating rows and resulting coefficient combinations exist for the fixed known channel; the bit-complexity assertion uses the access assumption. If the two emission laws are equal, the distribution of the observed trace is independent of the source word, which proves the impossibility statement.
+
+\paragraph{Acknowledgment of AI assistance.} AI assistance was used in the discovery, development and checking of the arguments. The single-word decoding theorem and its rational feasibility implementation are invoked as the cited mathematical results of \cite{OAI}.
+
+\begin{thebibliography}{9}
+\small\raggedright\setlength{\itemsep}{1pt}
+\bibitem{BCFSS}
+F. Ban, X. Chen, A. Freilich, R. A. Servedio and S. Sinha,
+Beyond trace reconstruction: Population recovery from the deletion channel,
+\emph{60th IEEE Annual Symposium on Foundations of Computer Science} (2019).
+\href{https://doi.org/10.1109/FOCS.2019.00050}{doi:10.1109/FOCS.2019.00050},
+\href{https://arxiv.org/abs/1904.05532}{arXiv:1904.05532}.
+
+\bibitem{Narayanan}
+S. Narayanan, Improved algorithms for population recovery from the deletion channel,
+\emph{Proceedings of the 2021 ACM--SIAM Symposium on Discrete Algorithms} (2021).
+\href{https://doi.org/10.1137/1.9781611976465.77}{doi:10.1137/1.9781611976465.77},
+\href{https://arxiv.org/abs/2004.06828}{arXiv:2004.06828}.
+
+\bibitem{BVW}
+A. Burudgunte, P. Valiant and H. Wang, Quasipolynomial trace reconstruction
+(2026), \href{https://arxiv.org/abs/2607.04073}{arXiv:2607.04073}.
+
+\bibitem{OAI}
+OpenAI, Uniform quasipolynomial-time trace reconstruction (October 5, 2026).
+\href{https://github.com/openai/math/tree/main/preprints/Uniform-quasipolynomial-time-trace-reconstruction-October-5-2026}{Manuscript and supporting material},
+Theorem 2.2, Section 5 and Lemma 5.2.
+
+\bibitem{TM}
+TruthMines contributors, Recover sparse deletion populations with quasipolynomially many traces for fixed support, December 16, 2026.
+\href{https://github.com/tomato414941/truth-mines/pull/703}{Pull request 703};
+\href{https://github.com/tomato414941/truth-mines/blob/61a3627170c52d6362efee5c6626e1b4d0dd4909/TruthMines/PopulationTrace/Reconstruction.lean}{\texttt{PopulationTrace/Reconstruction.lean}}, merge commit \texttt{61a3627}.
+
+\bibitem{blockcompanion}
+D. Fei, Quasipolynomial trace reconstruction through distinguishable oblivious block channels,
+companion manuscript (2027).
+
+\bibitem{quasiprob}
+I. Rubinstein, The quasi-probability method and applications for trace reconstruction, \emph{Proceedings of the 2025 Symposium on Simplicity in Algorithms}, \href{https://doi.org/10.1137/1.9781611978315.31}{doi:10.1137/1.9781611978315.31}, \href{https://arxiv.org/abs/2410.11980}{arXiv:2410.11980}, Theorem 1.2.
+\end{thebibliography}
+\end{document}

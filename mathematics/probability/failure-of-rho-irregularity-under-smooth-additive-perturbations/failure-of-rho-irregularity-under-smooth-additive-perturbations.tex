@@ -1,0 +1,279 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\title{Failure of Stability of $\rho$-Irregularity under Smooth Additive Perturbations}
+\author{Felix Dongting Fei}
+\date{January 2, 2027}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We disprove the conjecture that the irregularity exponents of a continuous path are preserved by smooth additive perturbations. For every $\rho>1/2$, $1/2<\gamma<1$ and $0<\delta<(1-\gamma)/(\rho+1/2)$, we construct a deterministic real $C^\delta$ path which is $(\gamma,\rho)$-irregular but whose sum with the function $t\mapsto t$ is not $\rho$-irregular for any time exponent. The construction inserts a small resonant Fourier component on each of a sequence of shrinking intervals. Linear drift cancels these components in the original path; removing the drift restores them at frequencies tending to infinity. The remaining frequencies are controlled using a strongly irregular reference path and a Fourier expansion of the sinusoidal deformation.
+\end{abstract}
+
+\section{Introduction}
+
+For a continuous path $w:[0,1]\to\R$, write
+\[
+\Phi^w_{s,t}(\xi)=\int_s^t e^{\ii\xi w(u)}\dd u,
+\qquad
+\norm{\Phi^w}_{\gamma,\rho}
+ =\sup_{\substack{0\leq s<t\leq1\\\xi\in\R\setminus\{0\}}}
+\frac{\abs{\xi}^{\rho}\abs{\Phi^w_{s,t}(\xi)}}{(t-s)^\gamma}.
+\]
+The path is $(\gamma,\rho)$-irregular if this quantity is finite, and is $\rho$-irregular if it is $(\gamma,\rho)$-irregular for some $\gamma>1/2$. The notion was introduced by Catellier and Gubinelli \cite{CG} to quantify the regularizing effect of averaging along an irregular curve.
+
+Galeati and Gubinelli \cite{GG} studied the stability of irregularity under transformations of the path. In Section~5.4 of their accepted author manuscript (p.~48), they conjectured that smooth additive perturbations preserve the irregularity exponents, under the standing assumption $\rho>1/2$. Their Theorem~85 proves a positive result for smaller spatial exponents under the stronger assumption of strong irregularity, and Theorem~86 establishes prevalence of strongly irregular reference paths. We use the latter result to construct a counterexample to stability for arbitrary irregular paths.
+
+\begin{theorem}\label{thm:main}
+Let $\rho>1/2$, $1/2<\gamma<1$, and
+\[
+0<\delta<\frac{1-\gamma}{\rho+1/2}.
+\]
+There is a deterministic path $w\in C^\delta([0,1];\R)$, with $w(0)=0$, such that
+\[
+\norm{\Phi^w}_{\gamma,\rho}<\infty,
+\qquad
+\sup_{\substack{0\leq s<t\leq1\\\xi\ne0}}
+\abs{\xi}^{\rho}\abs{\Phi^{w+\varphi}_{s,t}(\xi)}=\infty,
+\quad \varphi(t)=t.
+\]
+In particular, $w+\varphi$ is not $(\gamma',\rho)$-irregular for any $\gamma'\in[0,1]$.
+\end{theorem}
+
+The example already refutes the conjecture in dimension one with a linear perturbation. The conclusion also applies to an arbitrarily small nonzero linear perturbation: replacing $w$ by $cw$, for $c\ne0$, multiplies each homogeneous irregularity norm at spatial exponent $\rho$ by $\abs{c}^{-\rho}$.
+
+\section{A reference path}
+Fix the parameters of Theorem~\ref{thm:main}. Choose $\mu>0$ sufficiently small that
+\[
+\delta(\rho+1/2+\mu)<1-\gamma,
+\qquad \mu<\delta/4,
+\]
+and choose $r$ so that
+\begin{equation}\label{eq:rchoice}
+\rho+1/2+\mu<r<\frac{1-\gamma}{\delta}.
+\end{equation}
+
+\begin{lemma}\label{lem:reference}
+There is a path $X\in C^\delta([0,1];\R)$, with $X(0)=X(1)=0$, such that for every interval $I\subset[0,1]$ of length $h>0$ and all $a,b\in\R$,
+\begin{equation}\label{eq:strong}
+\abs{\int_I e^{\ii(aX(u)+bu)}\dd u}
+\leq C(1+\abs{a})^{-r}(1+\abs{b})^\mu h^\gamma.
+\end{equation}
+If $\kappa>0$ is chosen so that
+\begin{equation}\label{eq:kappachoice}
+0<\kappa<\min\{1-\gamma,\delta/2,r\delta/2-\mu,\rho\},
+\end{equation}
+then the same path satisfies
+\begin{equation}\label{eq:drift}
+\abs{\int_I e^{\ii(aX(u)+bu)}\dd u}
+\leq C(1+\abs{b})^{-\kappa}h^\gamma
+\end{equation}
+for all $a,b$ and $I$.
+\end{lemma}
+
+\begin{proof}
+The existence of the reference path follows from Definition~84 and Theorem~86 of \cite{GG} (numbering of the accepted author manuscript). Choose $\sigma_0<1/(2\delta)$ such that $2\sigma_0(1-\gamma)>r$, possible by \eqref{eq:rchoice}. The theorem supplies a $C^\delta$ path $V_0$ which is strongly $\sigma_0$-irregular. In particular, taking the polynomial phase of degree one in Definition~84 gives
+\begin{equation}\label{eq:logestimate}
+\abs{\int_I e^{\ii(aV_0(u)+bu)}\dd u}
+\leq C\abs{a}^{-\sigma_0}\sqrt{\log\abs{a}}
+\sqrt{\log(1+\abs{b})}\sqrt{h\abs{\log h}}
+\end{equation}
+when $\abs{a}\geq2$, $\abs{b}\geq1$ and $h\leq1/2$.
+Choose $\varepsilon>0$ small enough that
+\[
+\theta=\frac{1-\gamma}{1/2+\varepsilon}\in(0,1),
+\qquad \theta(\sigma_0-\varepsilon)>r.
+\]
+Bounding the logarithms in \eqref{eq:logestimate} by powers yields
+\[
+C\abs{a}^{-\sigma_0+\varepsilon}(1+\abs{b})^{\mu/\theta}
+ h^{1/2-\varepsilon}.
+\]
+The geometric mean of this bound with exponent $\theta$ and the trivial bound $h$ with exponent $1-\theta$ is bounded by the right side of \eqref{eq:strong}, since
+$1-\theta(1/2+\varepsilon)=\gamma$.
+Intervals of length greater than $1/2$ are covered by splitting them into two shorter intervals. Small $\abs a$ are covered by the trivial bound.
+
+For $\abs b<1$, set $I=[s,t]$ and $P(v)=\int_s^v e^{\ii(aV_0(u)+u)}\dd u$. Integration by parts gives
+\[
+\int_s^t e^{\ii(aV_0(u)+bu)}\dd u
+=e^{\ii(b-1)t}P(t)-\ii(b-1)\int_s^t e^{\ii(b-1)v}P(v)\dd v.
+\]
+The bound already proved with $b=1$, together with $h\leq1$, establishes \eqref{eq:strong} also in this case. Thus the reference estimate does not require the logarithmic expression in \eqref{eq:logestimate} at zero frequency.
+
+Subtract $V_0(0)$ and traverse the path forwards and then backwards, putting
+\[
+X(u)=\begin{cases}
+ V_0(2u)-V_0(0),&0\leq u\leq 1/2,\\
+ V_0(2-2u)-V_0(0),&1/2\leq u\leq1.
+\end{cases}
+\]
+This path is $C^\delta$ and vanishes at both endpoints. On each half, time rescaling changes $b$ to $b/2$ or $-b/2$ up to a constant phase, so \eqref{eq:strong} is preserved with a fixed constant. For an interval crossing $1/2$, add the two estimates and use $h_1^\gamma+h_2^\gamma\leq2^{1-\gamma}(h_1+h_2)^\gamma$.
+
+We now prove \eqref{eq:drift}. For $\abs b\leq1$ use the trivial bound. Otherwise put $\lambda=\abs b>1$. If $\abs a\geq\lambda^{\delta/2}$, \eqref{eq:strong} gives the bound $C\lambda^{-r\delta/2+\mu}h^\gamma$, which suffices by \eqref{eq:kappachoice}.
+
+Suppose instead that $\abs a<\lambda^{\delta/2}$. Let $\ell=2\pi/\lambda$. If $h<\ell$, the trivial bound gives
+$h\leq (2\pi)^{1-\gamma}\lambda^{-(1-\gamma)}h^\gamma$.
+For $h\geq\ell$, divide $I$ into intervals of length $\ell$ and one remainder of length less than $\ell$. On each complete interval $[u_0,u_0+\ell]$, replace $e^{\ii aX(u)}$ by $e^{\ii aX(u)}-e^{\ii aX(u_0)}$; the subtracted term integrates to zero against $e^{\ii bu}$. H\"older continuity of $X$ bounds the integral on each complete interval by $C\abs a\ell^{1+\delta}$. Adding over complete intervals gives
+\[
+C\abs a h\ell^\delta\leq C h^\gamma\lambda^{-\delta/2}.
+\]
+The remainder has magnitude at most $\ell\leq\ell^{1-\gamma}h^\gamma$. These bounds imply \eqref{eq:drift}.
+\end{proof}
+
+\section{Fourier coefficients of a sinusoidal deformation}
+For real $v$ define $J_k(v)$ by
+\[
+e^{\ii v\sin\vartheta}=\sum_{k\in\Z}J_k(v)e^{\ii k\vartheta}.
+\]
+These are the usual Bessel coefficients. We record only the estimates required below.
+
+\begin{lemma}\label{lem:bessel}
+For every real $v$,
+\begin{equation}\label{eq:bessell1}
+\sum_{k\in\Z}\abs{J_k(v)}\leq C(1+\abs v)^{1/2}.
+\end{equation}
+There exists $\epsilon_*>0$ such that, for every $M>0$, $q>0$ and $0<\epsilon\leq\epsilon_*$,
+\begin{equation}\label{eq:besselnear}
+\sum_{\substack{k\in\Z\\\abs{q+k}<q/2}}\abs{J_k(q\epsilon)}
+\leq C_M\epsilon(1+q)^{-M}.
+\end{equation}
+Moreover $\abs{J_{-1}(\epsilon)}\geq c\epsilon$ for sufficiently small positive $\epsilon$.
+\end{lemma}
+
+\begin{proof}
+Parseval applied to $e^{\ii v\sin\vartheta}$ and its derivative gives
+\[
+\sum_k\abs{J_k(v)}^2=1,
+\qquad \sum_k k^2\abs{J_k(v)}^2=v^2/2.
+\]
+Use Cauchy--Schwarz with weights $1+k^2/(1+\abs v)^2$, whose reciprocal sum is at most $C(1+\abs v)$. This establishes \eqref{eq:bessell1}, including absolute convergence of the series.
+
+For $m\geq1$ and $0<\abs v<m$, shift the contour in
+\[
+J_m(v)=\frac1{2\pi}\int_{-\pi}^{\pi}e^{\ii v\sin\vartheta-\ii m\vartheta}\dd\vartheta
+\]
+to imaginary part $-\log(m/\abs v)$. The integrand is entire and periodic, so the two vertical integrals cancel. On the shifted contour its magnitude is bounded by
+\[
+\exp\left(-m\log(m/\abs v)+\abs v\sinh\log(m/\abs v)\right)
+\leq\left(\frac{\exp(1/2)\abs v}{m}\right)^m.
+\]
+Also $\abs{J_{-m}(v)}=\abs{J_m(v)}$: replacing $\vartheta$ by $\vartheta+\pi$ changes $v$ to $-v$ and multiplies the $m$th coefficient by $(-1)^m$, while complex conjugation exchanges opposite indices and changes the sign of $v$.
+
+An index in \eqref{eq:besselnear} is $k=-m$ with $q/2<m<3q/2$, in particular $q>2/3$. For $\epsilon_*$ small, $q\epsilon<m$, and the contour estimate with $v=q\epsilon$ is at most $(2\exp(1/2)\epsilon)^m$. Choose $2\exp(1/2)\epsilon_*\leq1/2$. The geometric tail over $m\geq1$, $m>q/2$ is bounded by $C_M\epsilon(1+q)^{-M}$ for every fixed $M$, proving \eqref{eq:besselnear}.
+Finally, expansion of $e^{\ii\epsilon\sin\vartheta}$ about $\epsilon=0$ gives $J_{-1}(\epsilon)=-\epsilon/2+O(\epsilon^2)$, hence the lower bound.
+\end{proof}
+
+\section{Construction}
+Take $X$ and $\kappa$ as in Lemma~\ref{lem:reference}, set $\beta=\kappa/2$, and define
+\[
+L_n=2^{-n},\quad t_n=1-2^{-n},\quad t_0=0,
+\qquad I_n=[t_{n-1},t_n]\quad(n\geq1).
+\]
+Set
+\[
+A_n=L_n^\delta,\qquad N_n=2^{n^2+N_0},\qquad
+\epsilon_n=N_n^{-\rho+\beta},
+\]
+where the integer $N_0$ is chosen large enough that $\epsilon_n\leq\epsilon_*$ for all $n$. For $t\in I_n$, write $u=(t-t_{n-1})/L_n$ and put
+\begin{equation}\label{eq:wdef}
+V(t)=A_nX(u)+\frac{\epsilon_n}{N_n}\sin\big(N_n A_n X(u)\big),
+\qquad w(t)=V(t)-t.
+\end{equation}
+At $t=1$, set $V(1)=0$ and $w(1)=-1$.
+
+The function $V$ vanishes at the endpoints of all the intervals $I_n$, because $X(0)=X(1)=0$. Its amplitudes tend to zero, so it is continuous at $1$. The function $x\mapsto x+(\epsilon_n/N_n)\sin(N_nx)$ has Lipschitz constant at most $1+\epsilon_n\leq2$. For two points in the same block $I_n$, we therefore have
+\[
+\abs{V(t)-V(s)}\leq C A_n\left(\frac{t-s}{L_n}\right)^\delta
+=C\abs{t-s}^\delta.
+\]
+For points in different blocks, use the value zero of $V$ at an intervening endpoint of each block. Their respective distances to those endpoints sum to at most $t-s$, so the same estimate holds with a constant multiplied by $2^{1-\delta}$. This argument also holds at the accumulation point $1$. It follows that $V$ and $w$ are $C^\delta$ paths with $w(0)=0$.
+
+\section{The original path is irregular}
+For a subinterval $J\subset I_n$ of length $H=L_n h$, let $J'\subset[0,1]$ be its rescaled interval of length $h$. It is enough to consider $\xi>0$, since negative frequencies are complex conjugates. Substituting \eqref{eq:wdef} and using the expansion in Lemma~\ref{lem:bessel} gives
+\begin{equation}\label{eq:osc}
+\int_J e^{\ii\xi w(t)}\dd t=
+ e^{-\ii\xi t_{n-1}}L_n\sum_{k\in\Z}J_k(q\epsilon_n)
+\int_{J'}e^{\ii\left[A_n(\xi+kN_n)X(u)-\xi L_nu\right]}\dd u,
+\qquad q=\frac{\xi}{N_n}.
+\end{equation}
+Absolute convergence of the series follows from \eqref{eq:bessell1}. We estimate its terms after multiplication by $\xi^\rho H^{-\gamma}$.
+
+For indices with $\abs{\xi+kN_n}\geq\xi/2$, apply \eqref{eq:strong} and \eqref{eq:bessell1}. Their total contribution is bounded by
+\begin{align*}
+&C L_n^{1-\gamma}\xi^\rho(1+A_n\xi)^{-r}
+ (1+\xi L_n)^\mu(1+q\epsilon_n)^{1/2}\\
+&\hspace{8mm}\leq C L_n^{1-\gamma}(1+\xi)^s(1+A_n\xi)^{-r}
+\leq C L_n^{1-\gamma-\delta s},
+\end{align*}
+where $s=\rho+1/2+\mu<r$. Here we used $A_n\leq1$, $N_n\geq1$, $\epsilon_n\leq1$ and $1+\xi\leq A_n^{-1}(1+A_n\xi)$. The last expression is uniformly bounded since $\delta s<1-\gamma$.
+
+For indices with $\abs{\xi+kN_n}<\xi/2$, apply \eqref{eq:drift} and \eqref{eq:besselnear}, with a fixed $M>\rho$. Their total contribution is bounded by
+\begin{align*}
+&C L_n^{1-\gamma}\xi^\rho\epsilon_n(1+q)^{-M}(1+\xi L_n)^{-\kappa}\\
+&\hspace{8mm}\leq C L_n^{1-\gamma-\kappa}N_n^{\rho-\kappa}\epsilon_n
+ q^{\rho-\kappa}(1+q)^{-M}\leq C.
+\end{align*}
+Indeed $q>2/3$ for a nonempty set of such indices, the $q$-factor is bounded, and $N_n^{\rho-\kappa}\epsilon_n=N_n^{\beta-\kappa}\leq1$. Also $1-\gamma-\kappa>0$. The estimate $(1+\xi L_n)^{-\kappa}\leq(\xi L_n)^{-\kappa}$ is valid even when $\xi L_n<1$.
+Together these estimates show that for every subinterval $J\subset I_n$,
+\begin{equation}\label{eq:local}
+\abs{\int_J e^{\ii\xi w(t)}\dd t}\leq C\abs\xi^{-\rho}\abs J^\gamma,
+\end{equation}
+with $C$ independent of $n,J,\xi$.
+
+To use \eqref{eq:local} on an arbitrary interval $[s,t]\subset[0,1]$, intersect it with the partition into the $I_n$. There are at most two partial blocks. If there are complete blocks, denote the largest of their lengths by $L_*$. Since the lengths decrease geometrically,
+\[
+\sum_{I_n\subset[s,t]}L_n^\gamma\leq\frac{L_*^\gamma}{1-2^{-\gamma}}
+\leq\frac{(t-s)^\gamma}{1-2^{-\gamma}}.
+\]
+The sum of the $\gamma$th powers of the two partial lengths is at most $2^{1-\gamma}(t-s)^\gamma$. These estimates include the case of infinitely many complete blocks when $t=1$, and the integrals are additive by absolute integrability. Summing \eqref{eq:local} proves $\norm{\Phi^w}_{\gamma,\rho}<\infty$.
+
+\section{Removing the drift}
+For the perturbed path $w+\varphi=V$, take the entire interval $I_n$ and the frequency $N_n$. The expansion now reads
+\begin{equation}\label{eq:lower}
+\int_{I_n}e^{\ii N_n V(t)}\dd t
+=L_n\left[J_{-1}(\epsilon_n)+
+\sum_{k\ne-1}J_k(\epsilon_n)\int_0^1e^{\ii(1+k)N_n A_n X(u)}\dd u\right].
+\end{equation}
+For $k\ne-1$, the spatial frequency in the inner integral has magnitude at least $N_n A_n$. Estimates \eqref{eq:strong} with $b=0$ and \eqref{eq:bessell1} show that the sum in brackets other than $J_{-1}(\epsilon_n)$ is bounded in magnitude by $C(1+N_n A_n)^{-r}$. Its ratio to $\epsilon_n$ is at most
+\[
+C L_n^{-\delta r}N_n^{-(r-\rho+\beta)},
+\]
+which tends to zero, since $r>\rho$ and $N_n$ grows superexponentially. By the lower bound for $J_{-1}$ in Lemma~\ref{lem:bessel}, \eqref{eq:lower} therefore implies, for all sufficiently large $n$,
+\[
+\abs{\int_{I_n}e^{\ii N_n V(t)}\dd t}\geq c L_n\epsilon_n.
+\]
+Consequently
+\[
+N_n^\rho\abs{\int_{I_n}e^{\ii N_n V(t)}\dd t}
+\geq c L_n N_n^\beta
+=c\,2^{-n+\beta(n^2+N_0)}\longrightarrow\infty.
+\]
+This proves the second assertion of Theorem~\ref{thm:main}, already with time exponent zero. In fact the same calculation proves divergence at spatial exponent $\rho-\beta/2$ as well. \qed
+
+\paragraph{AI assistance.} OpenAI AI assistance was used in the mathematical research and preparation of this manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{CG}
+R. Catellier and M. Gubinelli,
+Averaging along irregular curves and regularisation of ODEs,
+\emph{Stochastic Processes and their Applications} \textbf{126} (2016), 2323--2366.
+
+\bibitem{GG}
+L. Galeati and M. Gubinelli,
+Prevalence of $\rho$-irregularity and related properties,
+\emph{Annales de l'Institut Henri Poincar\'e, Probabilit\'es et Statistiques} \textbf{60} (2024), 2415--2467.
+\href{https://doi.org/10.1214/23-AIHP1399}{doi:10.1214/23-AIHP1399}.
+Accepted author manuscript \href{https://arxiv.org/abs/2004.00872v2}{arXiv:2004.00872v2}.
+\end{thebibliography}
+\end{document}

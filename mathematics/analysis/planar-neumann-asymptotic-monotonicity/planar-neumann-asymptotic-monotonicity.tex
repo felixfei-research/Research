@@ -1,0 +1,173 @@
+\documentclass[11pt]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\per}{\operatorname{Per}}
+\newcommand{\Nlt}{N_{<}}
+\newcommand{\Nle}{N_{\le}}
+\title{Asymptotic domain monotonicity of planar Neumann eigenvalues}
+\author{Dongting Fei}
+\date{January 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove the uniform estimate $\mu_k(U)\ge (1-Ck^{-1/8})\mu_k(V)$ for all nested bounded open convex planar domains $U\subset V$, with an absolute constant $C$. This resolves the two-dimensional asymptotic monotonicity question of Freitas and Kennedy. Together with He's earlier product counterexamples in every dimension at least three, it gives the dimension dichotomy for their Question 5.2. Our proof uses ordinary Weyl bracketing away from collapse and a transverse-band counting estimate uniform down to arbitrarily thin domains. We also answer their Question 5.5 negatively: if only the inner domain is required to be convex, the infimum of the eigenvalue ratio is zero at every positive index and in every dimension at least two.\end{abstract}
+
+\section{Introduction}
+Write the Neumann spectrum of a bounded connected Lipschitz domain $U$ as $0=\mu_0(U)<\mu_1(U)\le\mu_2(U)\le\cdots$, with multiplicities. In contrast with the Dirichlet spectrum, the Neumann eigenvalues are not generally monotone under domain inclusion. For bounded convex domains, Funano \cite{Funano} proved a dimension-dependent uniform comparison. Freitas and Kennedy \cite{FK} introduced the optimal constants
+\[
+ \alpha_{k,d}=\inf\left\{\frac{\mu_k(U)}{\mu_k(V)}:U\subset V\subset\R^d,\ U,V\text{ bounded open convex}\right\}.
+\]
+They determined $\alpha_{1,d}$ exactly and asked in Question 5.2 whether $\alpha_{k,d}\to1$ for each fixed $d\ge2$. Z. He \cite{He} disproved this for every $d\ge3$ using a product with one long direction and nested transverse domains whose first positive eigenvalues are in reverse order. His construction gives a strict upper bound below one at every positive index and explicitly leaves the planar case undetermined.
+
+\begin{theorem}\label{thm:main}
+There exists an absolute constant $C$ such that, for every $k\ge1$ and every pair of bounded open convex domains $U\subset V$ in $\R^2$,
+\[ \mu_k(U)\ge(1-Ck^{-1/8})\mu_k(V). \]
+In particular, $\lim_{k\to\infty}\alpha_{k,2}=1$.
+\end{theorem}
+
+Thus the answer to Question 5.2 is affirmative precisely in dimension two. The planar result includes sequences in which both domains are allowed to collapse at rates depending on $k$. This is essential: ordinary fixed-domain Weyl asymptotics do not control those sequences. Frank and Larson \cite{FL} obtained partially semiclassical Riesz-mean asymptotics for collapsing convex domains. Here a planar transverse-band estimate, obtained by elementary bracketing with moving interval widths, works uniformly across the very thin and transition regimes needed for nested domains. Its errors also yield the stated quantitative bound.
+
+A second question of Freitas and Kennedy \cite[Question 5.5]{FK} removes convexity of the outer domain and asks whether the infimum remains positive. We show that its value is zero for every $k\ge1,d\ge2$. This failure is produced by a thin exponentially widening domain containing a constant-width convex rectangle. Related large-eigenvalue constructions on nonconvex domains are classical; see \cite{HKP}. Section 5 gives the inclusion-based counterexample and an elementary thin-domain convergence proof.
+
+\section{Counting estimates by square bracketing}
+For a domain $W$, write $N_{<}(W;\Lambda)$ and $N_{\le}(W;\Lambda)$ for the numbers of Neumann eigenvalues strictly below and at most $\Lambda$, respectively, starting with the zero eigenvalue. For a bounded open convex planar domain let $P(W)$ denote its perimeter. We use the Payne--Weinberger inequality \cite{PW}, which bounds its first positive eigenvalue below by $\pi^2/\diam(W)^2$.
+
+For all bounded open convex $W$ in the plane and all $\Lambda>0$,
+\begin{equation}\label{eq:crude}
+ N_{\le}(W;\Lambda)\le C\bigl(1+\diam(W)\sqrt\Lambda+|W|\Lambda\bigr).
+\end{equation}
+Indeed, divide the plane into squares of side $h=c/\sqrt\Lambda$ with $c>0$ small enough that the intersections with $W$ have positive spectral gap larger than $\Lambda$. The intersections are convex; each nonempty open intersection therefore contributes just one eigenvalue at or below $\Lambda$. Neumann bracketing gives the upper bound by the number of intersecting squares. That number is at most $|W|/h^2+C(P(W)/h+1)$: the squares lying inside $W$ account for the first term, and every remaining intersecting square meets its boundary; covering the rectifiable boundary by successive arcs of length at most $h$ shows that at most $C(P(W)/h+1)$ squares meet it. Use $P(W)\le\pi\diam(W)$. As throughout the proof, empty pieces and grid boundaries of area zero make no contribution.
+
+We also need a uniform large-scale Weyl bound. Whenever $\diam(W)\le1$, $0<h\le1$, and $h\sqrt\Lambda\ge1$, square bracketing gives, for either count,
+\begin{equation}\label{eq:weyl}
+ \left|N_{\star}(W;\Lambda)-\frac{|W|\Lambda}{4\pi}\right|
+ \le C\left( \frac{|W|\sqrt\Lambda}{h}+\frac{|W|}{h^2}+h\Lambda+\sqrt\Lambda+\frac1h\right),\qquad \star\in\{<,\le\}.
+\end{equation}
+To verify it, bracket from below by Dirichlet spectra of squares wholly contained in $W$, and from above by Neumann spectra of the intersections of $W$ with the grid squares. On a full square of side $h$, the Neumann or Dirichlet count differs from $h^2\Lambda/(4\pi)$ by $O(h\sqrt\Lambda+1)$, by counting integer lattice points in a quadrant of a disk (the unit lattice squares intersecting its boundary are $O(h\sqrt\Lambda+1)$). There are at most $|W|/h^2$ full squares. There are $O(h^{-1}+1)$ other intersecting squares by the perimeter bound. Their area contribution omitted from the leading term is $O(h\Lambda)$; their Neumann count is bounded by \eqref{eq:crude} applied to each convex intersection, at most $O(1+h\sqrt\Lambda+h^2\Lambda)$ per piece. This gives \eqref{eq:weyl} for distinct choices of strict and inclusive counts, including possible multiplicities at the threshold. All constants are absolute.
+
+Normalize a given outer domain $V$ to diameter one by a common dilation, and place a pair of diameter endpoints at $(0,0),(1,0)$ in its closure. Its $x$ projection is $(0,1)$, since no point can be farther than one from either endpoint. Set $\epsilon=\sup_V y-\inf_V y$, so that $V$ lies in a horizontal strip of vertical range $\epsilon$. Convexity implies
+\begin{equation}\label{eq:area}
+ \epsilon/4\le |V|\le\epsilon.
+\end{equation}
+The upper bound is immediate. For the lower bound, at least one extreme vertical coordinate has absolute value at least $\epsilon/2$; the triangle it forms with the two diameter endpoints lies in the closure of $V$ and has area at least $\epsilon/4$. Also $\epsilon\le1$.
+
+For all sufficiently large $\Lambda$, uniformly over these $V$,
+\begin{equation}\label{eq:countlower}
+ N_{<}(V;\Lambda)\ge c(\sqrt\Lambda+\epsilon\Lambda)
+\end{equation}
+with $c>0$ absolute. To see the first contribution, the vertical width $w(x)$ of $V$ is positive and concave on $(0,1)$, and has supremum $w_*>0$. On $[1/4,3/4]$ it is between $w_*/4$ and $w_*$. Use disjoint intervals of length $L/\sqrt\Lambda$ inside this central segment, with $L$ a sufficiently large absolute constant. On each interval take a first Dirichlet sine function of $x$ alone, extending by zero outside that interval in $V$. Its Neumann Rayleigh quotient is bounded by $4\pi^2\Lambda/L^2<\Lambda$, by the width bounds. The supports are disjoint; these functions give at least $c\sqrt\Lambda$ eigenvalues strictly below $\Lambda$. For the area contribution, put a grid of side $H/\sqrt\Lambda$, with $H>\sqrt2\pi$ fixed, and take first Dirichlet eigenfunctions of the full interior squares. There are at least $c|V|\Lambda-C\sqrt\Lambda-C$ such squares by the same boundary-grid estimate. Their quotients are below $\Lambda$. Combining both lower bounds and using \eqref{eq:area} gives \eqref{eq:countlower}, reducing $c$ if necessary.
+
+In particular, let $\lambda=\mu_k(V)$ for $k\to\infty$. By \eqref{eq:crude}, $k+1\le N_{\le}(V;\lambda)\le C(1+\sqrt\lambda+\epsilon\lambda)$, so $\lambda\ge c_0 k$ when $k$ is large, uniformly in $V$. Also $N_{<}(V;\lambda)\le k$; by \eqref{eq:countlower},
+\begin{equation}\label{eq:kcompare}
+ c_1(\sqrt\lambda+\epsilon\lambda)\le k\le C_1(\sqrt\lambda+\epsilon\lambda).
+\end{equation}
+
+\section{Uniform transverse-band bracketing}
+We treat an arbitrary convex domain $W$ contained in a horizontal strip of vertical range $\epsilon$ and with horizontal projection $(a,b)$ of length at most one. Its upper boundary function $u(x)$ is concave, its lower boundary function $l(x)$ is convex, and $w(x)=u(x)-l(x)>0$ is concave. Define the one-dimensional band count
+\begin{equation}\label{eq:F}
+ \mathcal F_W(\Lambda)=\frac1\pi\int_a^b\sum_{j\ge0}\left(\Lambda-\frac{\pi^2j^2}{w(x)^2}\right)_+^{1/2}dx.
+\end{equation}
+For $U\subset V$ in a common coordinate system, this functional is monotone: $\mathcal F_U(\Lambda)\le\mathcal F_V(\Lambda)$, by inclusion of the projection intervals and comparison of their vertical widths. Furthermore for any $0<t\le1$,
+\begin{equation}\label{eq:scale}
+ \mathcal F_W(t\Lambda)\le\sqrt t\,\mathcal F_W(\Lambda),
+\end{equation}
+by comparison of each summand. We establish a quantitative count comparison in terms of this functional without assumptions on the smallest width or the projected length.
+
+\begin{lemma}\label{lem:bands}
+Let $0<\delta<1/4$, $0<h\le\delta$, and suppose $\eta=C_2(h/\delta+\epsilon/\delta)$ is sufficiently small, where $C_2$ is an absolute constant. Then for all $\Lambda>0$,
+\begin{align}
+ N_{\le}(W;\Lambda)&\le\mathcal F_W((1+\eta)\Lambda)+\mathcal R,\label{eq:bandsup}\\
+ N_{<}(W;\Lambda)&\ge\mathcal F_W((1-\eta)\Lambda)-\mathcal R,\label{eq:bandslo}
+\end{align}
+where
+\begin{equation}\label{eq:err}
+ \mathcal R=C\left((\delta+\epsilon)\sqrt\Lambda+\delta\epsilon\Lambda+\frac{1+\epsilon\sqrt\Lambda}{h}+1\right)
+\end{equation}
+with $C$ absolute.
+\end{lemma}
+\begin{proof}
+Remove the two endpoint strips of projected lengths $\delta$ (or the whole domain if $b-a\le2\delta$). Each removed piece is convex, has diameter at most $C(\delta+\epsilon)$ and area at most $2\delta\epsilon$. Its contribution to the upper Neumann count is at most $C(1+(\delta+\epsilon)\sqrt\Lambda+\delta\epsilon\Lambda)$ by \eqref{eq:crude}. Its contribution to \eqref{eq:F} at any energy within a fixed factor of $\Lambda$ is at most $C\delta(\sqrt\Lambda+\epsilon\Lambda)$: the sum has at most $1+w(x)\sqrt\Lambda/\pi$ nonzero or threshold terms, each bounded by $\sqrt\Lambda$. These estimates cover also the case of a wholly removed domain.
+
+Partition the remaining interval into subintervals of length at most $h$; their number is at most $1+h^{-1}$. On the retained interval, $|u'|$ and $|l'|$ are at most $\epsilon/\delta$ almost everywhere, by convexity or concavity and the vertical range bound. Also $|(\log w)'|\le1/\delta$ almost everywhere: the slopes of a positive concave function are bounded above by $w(x)/(x-a)$ and below by $-w(x)/(b-x)$, using its nonnegative endpoint limits. Hence on a subinterval $J$ the width ratio $w(x)/w_0$, for any chosen value $w_0=w(x_0)$ in $J$, lies between $e^{-h/\delta}$ and $e^{h/\delta}$. Flatten the corresponding domain piece by the map
+\[ (x,z)\longmapsto (x,l(x)+z w(x)/w_0),\qquad x\in J,\quad 0<z<w_0. \]
+This is a bi-Lipschitz map whose derivative has diagonal entries $1,w(x)/w_0$ and off-diagonal entry $l'(x)+(z/w_0)w'(x)$ bounded by $3\epsilon/\delta$. Its derivative, inverse derivative, and volume density differ from the identity (or one for the density) by $O(h/\delta+\epsilon/\delta)$. Thus the Rayleigh quotients on the piece and its rectangle agree within multiplicative factors $1\pm C_3(h/\delta+\epsilon/\delta)$. This comparison applies both to all-Neumann conditions and to the mixed form requiring zero trace on the two vertical sides, with Neumann conditions on the remaining edges: the map carries the vertical sides exactly to the vertical cuts, and preserves their trace condition.
+
+For the rectangle of side lengths $|J|$ and $w_0$ the separated eigenvalues are
+\[ \frac{\pi^2m^2}{|J|^2}+\frac{\pi^2j^2}{w_0^2},\qquad j\ge0, \]
+where $m\ge0$ for Neumann conditions and $m\ge1$ for Dirichlet conditions on the vertical sides. At energy $L>0$, either strict or inclusive count differs from
+\[ \frac{|J|}{\pi}\sum_{j\ge0}\left(L-\frac{\pi^2j^2}{w_0^2}\right)_+^{1/2} \]
+by at most $1+w_0\sqrt L/\pi$; this follows by counting integers on each axial branch, with at most one unit of error including its possible endpoint. It holds also for an arbitrarily short final subinterval.
+
+In passing back from $w_0$ to $w(x)$, the band terms can be bounded above and below by shifting the energy by another factor $1\pm O(h/\delta)$. More explicitly, if $\rho^{-1}\le w_0/w(x)\le\rho$ with $\rho\ge1$, then
+\begin{align*}
+ \left(L-\frac{\pi^2j^2}{w_0^2}\right)_+^{1/2}&\le\rho^{-1}\left(\rho^2L-\frac{\pi^2j^2}{w(x)^2}\right)_+^{1/2},\\
+ \left(L-\frac{\pi^2j^2}{w_0^2}\right)_+^{1/2}&\ge\rho\left(\rho^{-2}L-\frac{\pi^2j^2}{w(x)^2}\right)_+^{1/2}.
+\end{align*}
+For an upper bound one can discard the factor $\rho^{-1}\le1$, and for a lower bound discard $\rho\ge1$. Choose $C_2$ sufficiently large to absorb all these shifts and the Rayleigh comparison.
+
+Neumann bracketing at the vertical cuts bounds the original inclusive count above by the sum of inclusive Neumann counts on all pieces. For the lower bound, the strict counts of the retained pieces with Dirichlet vertical conditions are admissible by extension by zero across the cuts, and the direct sum of their low eigenspaces gives the lower count. Use the preceding rectangle comparisons, sum their errors $O((1+\epsilon\sqrt\Lambda)(1+h^{-1}))$, and add the endpoint estimates. This proves \eqref{eq:bandsup}--\eqref{eq:err} uniformly.
+\end{proof}
+
+\section{Proof of the planar theorem}
+Fix $U\subset V$, normalized as in Section 2, and put $\lambda=\mu_k(V)$. We take $k$ large enough that all of the preceding large-energy bounds apply. Constants below are absolute and uniform over the domains. We show that for $r=M\lambda^{-1/8}$ with $M$ a sufficiently large fixed constant,
+\begin{equation}\label{eq:goal}
+ N_{\le}(U;(1-r)\lambda)<k+1.
+\end{equation}
+If $r\ge1/2$ the desired theorem follows after adjusting its constant for bounded $\lambda$ (and thus bounded $k$). We may therefore take $r<1/2$.
+
+First suppose $\epsilon\ge\lambda^{-1/4}$. Apply \eqref{eq:weyl} with $h=\lambda^{-3/8}$, to $V$ at energy $\lambda$ and to $U$ at energy $(1-r)\lambda$. Both areas are at most $\epsilon$; the two error bounds are $O(\lambda^{-1/8}\epsilon\lambda)$, since $h\sqrt\lambda=\lambda^{1/8}$ and $h/\epsilon\le\lambda^{-1/8}$. In particular \eqref{eq:kcompare} bounds them by $O(k\lambda^{-1/8})$. The strict count at $\lambda$ for $V$ is at most $k$, so \eqref{eq:weyl} gives $|V|\lambda/(4\pi)\le k+O(k\lambda^{-1/8})$. Using $|U|\le|V|$ and the inclusive upper bound for $U$,
+\[ N_{\le}(U;(1-r)\lambda)\le(1-r)k+O(k\lambda^{-1/8})<k+1 \]
+for $M$ sufficiently large.
+
+Next suppose $\epsilon<\lambda^{-1/4}$. Use Lemma \ref{lem:bands} for both domains, in the same horizontal coordinate system, with $\delta=\lambda^{-1/8}$ and $h=\lambda^{-1/4}$. Then $\eta=O(\lambda^{-1/8})$ and, at either of the two energies, $\mathcal R=O(k\lambda^{-1/8})$. Indeed \eqref{eq:kcompare} controls $\sqrt\lambda+\epsilon\lambda$ by $Ck$; for the lattice-count term use $(1+\epsilon\sqrt\lambda)/h=(\sqrt\lambda+\epsilon\lambda)/(h\sqrt\lambda)=O(k\lambda^{-1/4})$. The strict lower bound for $V$ at $\lambda$ gives
+\[ \mathcal F_V((1-\eta)\lambda)\le k+O(k\lambda^{-1/8}). \]
+Combining the inclusive upper bound for $U$, width inclusion, and \eqref{eq:scale}, we obtain
+\begin{align*}
+ N_{\le}(U;(1-r)\lambda)
+ &\le \mathcal F_V((1+\eta)(1-r)\lambda)+O(k\lambda^{-1/8})\\
+ &\le\left(\frac{(1+\eta)(1-r)}{1-\eta}\right)^{1/2}\left(k+O(k\lambda^{-1/8})\right)+O(k\lambda^{-1/8}) .
+\end{align*}
+Choose $M$ sufficiently large that $r$ dominates the absolute constants in $\eta$ and the error terms. The scaling ratio is then at most one, and its square root is at most $1-r/2+O(\lambda^{-1/8})$. The last displayed bound is consequently also below $k+1$. This establishes \eqref{eq:goal} in all cases.
+
+Since the spectrum starts at index zero, \eqref{eq:goal} implies $\mu_k(U)>(1-r)\mu_k(V)$. The uniform lower bound $\lambda\ge c_0k$ converts $r$ to $O(k^{-1/8})$. Enlarging the absolute constant for the finitely many excluded small indices proves Theorem \ref{thm:main}. The argument used strict and inclusive counts separately, so no assumption on simplicity or bounded multiplicity was needed.
+
+\section{Failure when only the inner domain is convex}
+For completeness, write $\beta_{k,d}$ for the infimum defining $\alpha_{k,d}$ with the outer domain only assumed bounded Lipschitz, as in Question 5.5 of \cite{FK}. We take the outer domains connected as well.
+\begin{theorem}\label{thm:beta}
+For every $k\ge1$ and $d\ge2$, $\beta_{k,d}=0$.
+\end{theorem}
+\begin{proof}
+First consider $d=2$. Fix $a>0$, and for $\varepsilon>0$ let
+\[ U_\varepsilon=\{(x,y):0<x<1,\ |y|<\varepsilon\},\qquad V_{a,\varepsilon}=\{(x,y):0<x<1,\ |y|<\varepsilon e^{ax}\}. \]
+They are connected bounded Lipschitz domains with $U_\varepsilon\subset V_{a,\varepsilon}$ and $U_\varepsilon$ convex. For fixed $k$, $\mu_k(U_\varepsilon)=(\pi k)^2$ for all sufficiently small $\varepsilon$. We claim that, with $a$ fixed,
+\begin{equation}\label{eq:horn}
+ \lim_{\varepsilon\downarrow0}\mu_k(V_{a,\varepsilon})=(\pi k)^2+a^2/4\quad(k\ge1).
+\end{equation}
+We verify the limit directly. Flatten the outer domain via $(x,z)\mapsto(x,\varepsilon e^{ax}z)$ on $(0,1)\times(-1,1)$. After canceling the common factor $\varepsilon$ in the form and norm, its energy and squared norm become
+\[
+ \int_0^1\int_{-1}^1e^{ax}\left( |v_x-azv_z|^2+\varepsilon^{-2}e^{-2ax}|v_z|^2\right)dzdx,\qquad
+ \int_0^1\int_{-1}^1e^{ax}|v|^2dzdx .
+\]
+For fixed $a$, test functions independent of $z$ give a min--max upper bound by the one-dimensional weighted Neumann eigenvalues for energy $\int_0^1e^{ax}|f'|^2dx$ and norm $\int_0^1e^{ax}|f|^2dx$. Conversely, bounded-energy normalized low eigenfunctions have $\|v_z\|_2=O_a(\varepsilon)$ and bounded $H^1$ norm on the fixed rectangle. Rellich compactness yields strongly $L^2$ convergent subsequences with limits independent of $z$. The weight $e^{ax}$ is bounded above and below for fixed $a$, so orthonormality passes to the limit. Since the term $azv_z$ tends to zero in $L^2$, lower semicontinuity bounds the limiting axial energy by the lower limit of the full energy. Applying this simultaneously to the first $k+1$ eigenfunctions and using min--max gives the matching lower bound for convergence to the weighted one-dimensional spectrum.
+
+The limiting operator is $-f''-af'$ with $f'(0)=f'(1)=0$. The unitary transform $g(x)=e^{ax/2}f(x)$ gives $-g''+(a^2/4)g$ with $g'(0)=(a/2)g(0)$ and $g'(1)=(a/2)g(1)$. The zero eigenvalue has eigenfunction $e^{ax/2}$. For eigenvalues above $a^2/4$, put $q=\sqrt{\mu-a^2/4}$. The first condition gives $g(x)=c(\cos(qx)+(a/(2q))\sin(qx))$, and the second forces $(q+a^2/(4q))\sin q=0$. Hence $q=\pi k$, $k\ge1$. If $0<\mu<a^2/4$, replacing $q$ by an imaginary frequency in the boundary equation gives no solution, since the hyperbolic sine is nonzero and the only possible vanishing coefficient corresponds to $\mu=0$. At $\mu=a^2/4$, the linear solution satisfying both endpoint conditions is zero when $a>0$. This gives exactly \eqref{eq:horn}.
+
+For each fixed $a$ we now let $\varepsilon\downarrow0$ and obtain
+\[ \beta_{k,2}\le\frac{\pi^2 k^2}{\pi^2k^2+a^2/4}. \]
+Letting $a\to\infty$ proves $\beta_{k,2}=0$. For $d>2$ take the product of both domains with the same sufficiently small $(d-2)$-dimensional cube. For each fixed $a,\varepsilon,k$, choose its first positive Neumann eigenvalue larger than both planar $k$-th eigenvalues. The product spectrum then preserves these two indexed eigenvalues by separation of variables, and the inner domain remains convex. This proves the result in all dimensions.
+\end{proof}
+
+\paragraph{Acknowledgment.} OpenAI models assisted the research and manuscript preparation.
+\begin{thebibliography}{9}
+\bibitem{Funano} K. Funano, A note on domain monotonicity for the Neumann eigenvalues of the Laplacian, arXiv:2202.03598.
+\bibitem{FK} P. Freitas and J. B. Kennedy, On domain monotonicity of Neumann eigenvalues of convex domains, \emph{Proc. Amer. Math. Soc.}, doi:10.1090/proc/17394; arXiv:2307.06593v2.
+\bibitem{He} Z. He, A uniform high-index failure of Neumann domain monotonicity, December 2026, doi:10.5281/zenodo.24700897; WRS-P001171-v1.
+\bibitem{FL} R. L. Frank and S. Larson, Semiclassical inequalities for Dirichlet and Neumann Laplacians on convex domains, \emph{Comm. Pure Appl. Math.}, doi:10.1002/cpa.70019; arXiv:2410.04769.
+\bibitem{PW} L. E. Payne and H. F. Weinberger, An optimal Poincar\'e inequality for convex domains, \emph{Arch. Rational Mech. Anal.} 5 (1960), 286--292.
+\bibitem{HKP} A. Hassannezhad, G. Kokarev and I. Polterovich, Eigenvalue inequalities on Riemannian manifolds with a lower Ricci curvature bound, \emph{J. Spectr. Theory} 6 (2016), 807--835.
+\end{thebibliography}
+\end{document}

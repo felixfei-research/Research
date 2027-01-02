@@ -1,0 +1,193 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,url}
+\geometry{margin=1.1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\G}{G}
+\newcommand{\Sset}{S}
+\newcommand{\PP}{\mathbb P}
+\title{A bijection between the Holroyd--Liggett coloring laws and nonuniqueness of the four-coloring}
+\author{Felix Dongting Fei}
+\date{January 2, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+There is a bijection between stationary one-dependent proper four-coloring laws on the integers and stationary two-dependent proper three-coloring laws. The forward construction from three to four colors uses independent local randomization followed by summation in the Klein four group. To prove surjectivity we establish a critical deletion transform for every four-color law and prove that every such law is invariant under translations of the Klein group, without assuming color symmetry. Combined with Li's recent nonuniqueness result for the three-coloring, the bijection disproves the uniqueness conjecture of Holroyd and Liggett for the four-coloring.
+\end{abstract}
+
+\section{The construction and the nonuniqueness consequence}
+Write $G=\mathbb F_2^2$, and $S=G\setminus\{0\}$. A proper coloring has unequal adjacent colors. A stationary process is $k$-dependent if its restrictions to finite sets of indices at distance greater than $k$ are independent.
+Holroyd and Liggett \cite{HL} constructed a stationary one-dependent proper $G$-coloring and a stationary two-dependent proper $S$-coloring, and asked whether either law is unique. Li \cite{Li} has produced two distinct laws of the latter type. We prove the following.
+
+\begin{theorem}\label{thm:main}
+There is a bijection between the two classes of stationary finitely dependent proper colorings just described. In particular, stationary one-dependent proper four-coloring laws are not unique.
+\end{theorem}
+
+Let $Q=(Q_i)_{i\in\mathbb Z}$ have any stationary two-dependent proper $S$-coloring law. Conditionally on $Q$, let $Y_i$ be independent, uniform on $S\setminus\{Q_i\}$. For distinct $q,r\in S$, the two-element sets $S\setminus\{q\}$ and $S\setminus\{r\}$ are affine cosets of the distinct lines $\{0,q\}$ and $\{0,r\}$. Their sum map is a bijection onto $G$. Since $Q_i\ne Q_{i+1}$ almost surely, $Y_i+Y_{i+1}$ is uniform on $G$ conditionally on $Q$ and on all randomization outside those two sites. Using two-dependence of $Q$, we therefore have, for all finite words $u,v$ over $S$ and all $h\in G$,
+\begin{equation}\label{eq:coal}
+ \PP(Y_{1:|u|}=u,\ Y_{|u|+1}+Y_{|u|+2}=h,\ Y_{|u|+3:|u|+2+|v|}=v)
+ =\frac14\PP(Y_{1:|u|}=u)\PP(Y_{1:|v|}=v).
+\end{equation}
+The two exterior intervals are separated by two omitted sites; they are independent even after the independent local randomization.
+
+Take $X_0$ uniform on $G$, independent of the full $Y$ process, and define $X_{i+1}=X_i+Y_i$ for all integers, integrating also backwards from $0$. Then each $X_i$ is uniform independent of the full increment process. Stationarity follows from stationarity of $Y$ and this conditional uniformity. Properness follows from $Y_i\ne0$.
+
+For finite color words on two intervals separated by exactly one omitted site, specifying the words fixes the increments in each interval, their respective anchors, and the sum of the two increments bridging the omitted site. Conditional uniformity of the left anchor and \eqref{eq:coal} imply that the joint probability is the product of the two interval probabilities. Larger gaps follow by marginalizing an enlarged interval. For arbitrary finite sets at distance greater than one, group their ordered indices into intervals separated by at least one omitted site, merging neighboring indices belonging to the same set, and apply the interval factorization successively. Marginalizing unspecified positions gives independence of the two sets. Thus $X$ is one-dependent. Denote this map from laws by $C$.
+
+The local channel on $S$ has matrix $(J-I)/2$, where $J$ is the $3\times3$ all-ones matrix. Its eigenvalues are $1,-1/2,-1/2$, so it is invertible; the tensor power on every finite block is invertible as well. Therefore distinct $Q$ laws give distinct $Y$ laws and hence distinct $X$ laws, as $Y_i=X_i+X_{i+1}$ is determined by $X$. Li's Theorem 1 (the accompanying formal source includes \texttt{Coloring.counterexample} and \texttt{Coloring.not\_unique}) now proves nonuniqueness independently of the surjectivity argument below. The formal source is pinned in the reference; we use that theorem as antecedent, not as a result formalized here.
+
+For a concrete comparison, Li's law $\mu$ satisfies $\mu(010)=131/1944$, and direct evaluation of his matrices gives $\mu(020)=131/1944$ as well (see the short calculation below). Identify the three labels $0,1,2$ of Li's law with the three nonzero elements of $G$, and write $a$ for the element corresponding to $0$. By cyclic symmetry, the two alternating words on $S\setminus\{a\}$ have the two displayed probabilities; therefore the probability of avoiding $a$ on three consecutive sites is $2(131/1944)=131/972$. The image under $C$ thus satisfies
+\[
+ \PP(X_0X_1X_2X_3=0a0a)
+ =\frac14\frac18\frac{131}{972}=\frac{131}{31104}.
+\]
+For the Holroyd--Liggett four-coloring the same probability is $1/240$, by their building-number recursion. The difference is $7/155520>0$. For a check of the extra value $\mu(020)$, apply Li's matrices $A_0 A_2 A_0$ to his column $v$ in Section 2 of \cite{Li}; the six core coordinates sum to $131/8$, and the factor is $1/(9\cdot 27)$. The calculation requires only depths at most three on the rays.
+
+\section{Critical deletion of a color}
+Let $P$ be an arbitrary stationary one-dependent proper $G$-coloring law. We write $P(w)$ for its cylinder probability and use a set of colors in a position to mean summation over those colors. By \cite[Corollary 17]{HL}, each color $c$ has marginal $1/4$. The probability of a run avoiding $c$ is
+\begin{equation}\label{eq:hole}
+ P(A_c^n)=(n+2)2^{-n-1},\qquad A_c=G\setminus\{c\}.
+\end{equation}
+Indeed, writing $b_n=P(A_c^n)$, properness and one-dependence give $b_n=b_{n-1}-b_{n-2}/4$ for $n\ge2$, with $b_0=1,b_1=3/4$, which yields this formula.
+
+\begin{lemma}\label{lem:critical}
+For every word $w$ over $A_c$,
+\[
+ 4P(cwc)=2P(cw)+2P(wc)-P(w),\qquad
+ P(w)-2P(cw)\ge0,\quad P(w)-2P(wc)\ge0.
+\]
+\end{lemma}
+\begin{proof}
+Put $b_{L,R}=P(A_c^LwA_c^R)$. For $L\ge2$,
+$b_{L,R}=b_{L-1,R}-b_{L-2,R}/4$ by properness and one-dependence; symmetrically in $R$. Solving the two critical recurrences gives
+\[
+ 2^{L+R}b_{L,R}=P(w)+L\mu_L(w)+R\mu_R(w)+LRz(w),
+\]
+where $\mu_L=P(w)-2P(cw)$, $\mu_R=P(w)-2P(wc)$, and
+$z=P(w)-2P(cw)-2P(wc)+4P(cwc)$. As $w$ avoids $c$, \eqref{eq:hole} bounds this expression between $0$ and $(L+R+|w|+2)2^{-|w|-1}$. Taking $L=R\to\infty$ forces $z=0$, and one-sided limits give both inequalities. The empty word case also follows directly.
+\end{proof}
+
+\begin{lemma}\label{lem:boundary}
+The cylinder functions
+\[
+ Q_c^L(w)=2^{|w|+1}\big(P(w)-2P(cw)\big),\qquad
+ Q_c^R(w)=2^{|w|+1}\big(P(w)-2P(wc)\big),
+ \quad w\in A_c^*,
+\]
+are stationary two-dependent proper three-coloring laws.
+\end{lemma}
+\begin{proof}
+It is enough to prove the left assertion. Set $\mu(w)=P(w)-2P(cw)$. Lemma \ref{lem:critical} yields nonnegativity and $\mu(wc)=\mu(w)/2$ when the latter is interpreted algebraically. Properness and the gap-one factorization give
+\[
+ \sum_{a\in A_c}\mu(wa)=\frac12\mu(w),\qquad
+ \sum_{a\in A_c}\mu(aw)=P(w)-P(cw)-2P(c)P(w)=\frac12\mu(w).
+\]
+These include the empty word by direct calculation, and $2\mu(\varnothing)=1$. The consistent interval probabilities define a stationary proper law. Inclusion--exclusion at a gap of two $A_c$ positions, using $cc$ impossible, gives
+\[
+ P(uA_c^2v)=P(u)P(v)-P(uc)P(v)-P(u)P(cv).
+\]
+Subtract twice the corresponding formula with $cu$ in place of $u$ and use $\mu(uc)=\mu(u)/2$. This gives
+$\mu(uA_c^2v)=\mu(u)\mu(v)/2$, proving the gap-two product identity for $Q_c^L$. Larger gaps and arbitrary finite sets follow by marginalization and successive interval splits. Reverse the argument for $Q_c^R$.
+\end{proof}
+
+\section{Pair projections and alternating words}
+We record two elementary generating-function identities. For a stationary two-dependent binary process $J$ with no consecutive ones, put
+\[
+ \begin{gathered}
+r_k=\PP(J_1=J_3=\cdots=J_{2k-1}=1),\qquad R(t)=1+\sum_{k\ge1}r_k t^k,\\
+H(z)=\sum_{n\ge0}\PP(J_1=\cdots=J_n=0)z^n .\end{gathered}
+\]
+In inclusion--exclusion, any selected set of ones decomposes uniquely into maximal groups with successive gaps two, separated by gaps at least three; the group probabilities factor. A group of $k$ selected ones contributes $(-1)^k r_k z^{2k-1}$. Summing the strings of unselected positions before, after and between groups gives
+\[
+ H(z)=\frac{(1+z)R(-z^2)-1}{z(1-zR(-z^2))},\qquad
+ R(-z^2)=\frac{1+zH(z)}{1+z+z^2H(z)}.
+\]
+Evenness of the latter expression implies
+\begin{equation}\label{eq:reciprocal}
+ G_J(z)G_J(-z)=1,\qquad G_J(z)=1+2z+2z^2H(z).
+\end{equation}
+Indeed with $U=1+zH(z)$, $V=1-zH(-z)$, evenness gives $U-V=2zUV$, and the claimed product is $(1+2zU)(1-2zV)$. All expressions are analytic near zero. The transform determines the $r_k$ and hence the whole binary law by inclusion--exclusion.
+
+For a partition of $G$ into pairs $A,B$, put $p_n(A)=P(A^n)$, $p_0(A)=1$, and $F_A(z)=1+z\sum_{n\ge0}p_n(A)z^n$. The stationary one-dependent binary projection satisfies
+\begin{equation}\label{eq:binary}
+ F_A(z)F_B(-z)=1.
+\end{equation}
+For example, inclusion--exclusion for $P(B^n)$ splits selected $A$ positions into contiguous runs separated by at least one unselected site. Summing these runs gives
+\[
+\sum_{n\ge0} p_n(B)z^n=\frac{\sum_{n\ge0}p_n(A)(-z)^n}{1-z\sum_{n\ge0}p_n(A)(-z)^n},
+\]
+which is equivalent to \eqref{eq:binary}.
+
+\begin{lemma}\label{lem:pair}
+For $A=G\setminus\{c,d\}$, the indicator of $d$ in $Q_c^L$ and $Q_c^R$, and that of $c$ in $Q_d^L$ and $Q_d^R$, all have transform $F_A(2z)$. Also $F_A=F_B$.
+\end{lemma}
+\begin{proof}
+Let $G_1,G_2$ be the transforms for the two left-boundary laws. From the definitions and consistency of $P$,
+\[
+ Q_c^L(A^n)+Q_d^L(A^n)=2^{n+2}p_{n+1}(A),
+\]
+including $n=0$ by the uniform marginals. Hence $G_1+G_2=2F_A(2z)$. By \eqref{eq:reciprocal}, for small real $z$,
+\[
+ F_A(2z)F_A(-2z)=\frac{G_1(z)+G_2(z)}2
+              \frac{G_1(z)^{-1}+G_2(z)^{-1}}2\ge1.
+\]
+The same inequality holds for $B$, and the product of the two left sides is one by \eqref{eq:binary}. Thus equality holds, forcing $G_1=G_2=F_A(2z)$, and $F_A=F_B$. The right-boundary laws satisfy the same argument. Equality of analytic transforms gives equality of the respective indicator laws.
+\end{proof}
+
+\begin{lemma}\label{lem:alternate}
+For any distinct $c,d$ and $m\ge1$,
+$P((cd)^m)=P((dc)^m)$.
+\end{lemma}
+\begin{proof}
+The indicator of $d$ in the two boundary laws for $c$ has the same law by Lemma \ref{lem:pair}. Applying it to the specified $d$ positions in the word $w=dA_cdA_c\cdots d$ of length $2m-1$ gives $P(cw)=P(wc)$. Expand each $A_c$ as a full wildcard minus $c$. Terms with a wildcard split into shorter alternating blocks by one-dependence. Pair each such term with the reversed choice of wildcard positions: odd alternating blocks are palindromes, and even shorter blocks have equal reversed probability by induction. Only the term with no wildcard remains, giving the claimed equality. The base case $m=1$ is immediate.
+\end{proof}
+
+\section{Klein group symmetry without assumptions}
+Let $P,P'$ be two different stationary one-dependent proper four-coloring laws, and let $n$ be their first differing cylinder length. The difference $D$ in degree $n$ vanishes for improper words and on any wildcard position (by shorter marginals or one-dependence). It also vanishes on any word whose endpoints coincide, say $cwc$: if $w$ avoids $c$ use Lemma \ref{lem:critical}; otherwise replace one internal $c$ by a wildcard and induct on the number of internal $c$'s.
+
+Let $\chi_1,\chi_2,\chi_3$ be the three nontrivial characters of $G$, with $\chi_1\chi_2\chi_3=1$. Write $L(X_{i_1}\cdots X_{i_n})$ for the corresponding Walsh coefficient of $D$. A constant character in any position gives zero. Fourier expansion of the equal-adjacent-color restriction shows that
+\begin{equation}\label{eq:skew}
+ X_iX_j=-X_jX_i\ (i\ne j),\qquad X_1^2+X_2^2+X_3^2=0
+\end{equation}
+are identities under the degree-$n$ functional, at every pair location: the constant mode of a repeated color is the sum of the three squares, and its three nonconstant modes are the pairwise anticommutators. In this skew algebra the squares are central.
+
+Write $u_\alpha=L(X_1^{\alpha_1}X_2^{\alpha_2}X_3^{\alpha_3})$; the square relation implies $\sum_i u_{\beta+2e_i}=0$ for $|\beta|=n-2$. The equal-endpoint restriction implies
+$L(X_i M X_j)+L(X_j M X_i)=0$ when $i\ne j$. Moving the two endpoints around $M$ gives ratio of signs $(-1)^{1+m_i+m_j}$ where $m_i,m_j$ count those symbols in $M$. Consequently $u_\alpha=0$ if two positive coordinates have opposite parity. For odd $n$, the possibility of a single positive odd coordinate is eliminated by the square relation at $\beta=\alpha-2e_i$ (uniform marginals ensure $n\ge2$). Thus only all-three-odd counts remain for odd $n$. For even $n$, counts are either all even or exactly two odd with third coordinate zero.
+
+For even $n=2m$, fix distinct $a,b$ sharing their $k$th character. Put $s_i=\chi_i(a)$ and $L_a=\sum_i s_iX_i$, with $L_b$ having the same $k$th sign and the other two signs reversed. Equations \eqref{eq:skew} give $L_a^2=L_b^2=0$ and $L_aL_b+L_bL_a=4X_k^2$. Therefore
+\[
+ (L_aL_b)^m-(L_bL_a)^m
+ =-4^mX_k^{2m-2}\sum_{i\ne k}s_ks_iX_kX_i.
+\]
+Applying $L$ gives zero by Lemma \ref{lem:alternate} and Walsh inversion. The two disjoint color pairs having common $k$th sign $+1$ or $-1$ give independent equations on the two coefficients $u_{(2m-1)e_k+e_i}$, $i\ne k$, since $s_1s_2s_3=1$. Both coefficients vanish. The square relation $\sum_i u_{\beta+2e_i}=0$ then propagates along each sector with exactly two odd coordinates, killing the entire sector.
+
+It follows that every possibly nonzero Walsh coefficient of a first defect has total character $1$: all its multiplicities are even, or all three odd. Apply this to $P'$ obtained from $P$ by translating all colors by a fixed $t\in G$. The Walsh coefficient of $P'$ is that of $P$ multiplied by the product character evaluated at $t$. Thus every remaining coefficient of their first difference also vanishes, a contradiction. We have proved that every stationary one-dependent proper four-coloring law is invariant under simultaneous translations by $G$.
+
+\section{The inverse map}
+We now prove surjectivity in Theorem \ref{thm:main}. Set $c=0$ in Lemma \ref{lem:boundary}. For a three-coloring $Q$ and its image $P=C(Q)$, any proper word $w=w_1\cdots w_m$ over $S$ satisfies
+\[
+ \begin{split}
+ P(w)&=\frac{1}{4\,2^{m-1}}Q(Q_i\ne w_i+w_{i+1},\ 1\le i<m),\\
+ P(0w)&=\frac{1}{4\,2^m}Q(Q_0\ne w_1,\ Q_i\ne w_i+w_{i+1},\ 1\le i<m).
+ \end{split}
+\]
+Subtracting in the formula for $Q_0^L$ gives
+\[
+ Q_0^L(w)=Q(Q_0=w_1,\ Q_i\ne w_i+w_{i+1},\ 1\le i<m)=Q(w).
+\]
+For the last equality, properness of $Q$ and $Q_{i-1}=w_i$ forbid the two distinct elements $w_i,w_i+w_{i+1}$ of $S$, forcing $Q_i=w_{i+1}$. This iterates through the word; improper and empty words agree directly. The symmetric argument gives $Q_0^R=Q$.
+
+Finally $P\mapsto Q_0^L$ is injective on the class of stationary one-dependent proper four-coloring laws. If two such laws have the same $Q_0^L$ but differ first in degree $n$, let $D$ be their degree-$n$ difference. The definition of $Q_0^L$ and equality of the shorter probabilities give $D(0w)=0$ whenever $w$ avoids $0$. By the translation invariance proved in Section 4, this holds for every word whose first color occurs only once. If it occurs more than once, replace one later occurrence by a wildcard. The wildcard difference vanishes by the shorter-cylinder identities and every other replacement reduces the number of repeated occurrences of the first color. Induction gives zero on all degree-$n$ words, a contradiction. Thus for arbitrary $P$, the law $C(Q_0^L(P))$ has the same $Q_0^L$ and equals $P$. This proves the bijection. In particular, $Q_0^L(P)=Q_0^R(P)$ for every four-coloring law. Translating colors gives the analogous equality for each $c$.
+
+\paragraph{Acknowledgment and scope.}
+The explicit nonunique three-coloring is Li's result \cite{Li}, not a construction claimed here. The contribution here is the two-way correspondence and the deduction for the original four-coloring conjecture. This does not contradict Li's obstruction to deterministic fixed-window block factors between the Holroyd--Liggett laws \cite{LiBlock}: independent randomization and group integration in $C$ are not such a factor.
+
+\paragraph{AI disclosure.} The research direction was set by Felix Dongting Fei. OpenAI GPT agents assisted with the mathematical arguments, drafting, calculations and independent AI checks. No human peer review or independent Lean replay of Li's formalization is claimed here.
+
+\begin{thebibliography}{9}
+\bibitem{HL} A. E. Holroyd and T. M. Liggett, \emph{Finitely dependent coloring}, Forum Math. Pi 4 (2016), e9. arXiv:1403.2448.
+\bibitem{Li} S. Li, \emph{Nonuniqueness of stationary 2-dependent 3-colorings of the integers}, Hexagon:2612.04621v1 (2026), Theorem 1. \url{https://hexagonmath.org/2612.04621v1}. Formal source: \url{https://github.com/SatoriYoukai/stationary-2-dependent-3-colorings/tree/7d297096ed4e1200898adf373a8ea4f4aa3f75d6}, \texttt{lean/Coloring/Main.lean}.
+\bibitem{LiBlock} S. Li, \emph{Neither Holroyd--Liggett coloring is a block factor of the other}, Hexagon:2612.05134v1 (2026). \url{https://hexagonmath.org/2612.05134v1}.
+\end{thebibliography}
+\end{document}

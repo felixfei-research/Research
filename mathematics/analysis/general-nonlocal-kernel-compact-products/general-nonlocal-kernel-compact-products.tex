@@ -1,0 +1,379 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,geometry,hyperref}
+\geometry{margin=1in}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\dd}{\,d}
+\title{Large-volume rigidity for general nonlocal kernels on compact products}
+\author{Dongting Fei}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that straight cylinders uniquely minimize the nonlocal perimeter at sufficiently large cross-sectional volume for general periodic interaction kernels. The kernels need only be nonincreasing in transverse radius, locally positive in the compact and transverse variables, and integrable against a truncated transverse first moment. We also treat kernels on arbitrary compact connected metric-measure bases whose integrated transverse kernel is independent of the base point. They may have finite range, arbitrary decay, and arbitrarily many periodic directions; no homogeneity or regularity is required. Quantitative lower bounds in terms of the fiber-volume deviations and the squared distance from a translated cylinder follow from an exact shell-interaction decomposition, a finite-chain comparison and quantitative Riesz rearrangement. For fractional kernels this recovers the large-volume theorem of Seo; our result extends it beyond fractional and heat-semigroup kernels, in particular to the anisotropic kernels studied by Alcover and Bruera.
+\end{abstract}
+
+\section{Introduction}
+Cabr\'e, Csat\'o and Mas \cite{CCM} established existence and cylindrical symmetry of minimizers for the periodic fractional perimeter, and asked whether large-volume minimizers must be straight cylinders. In the plane, Bruera \cite{Bruera} proved instability of the nonstraight near-cylinders. Seo \cite{Seo0} subsequently established the planar large-volume assertion, and \cite{Seo} proved it in all dimensions, more generally for the heat-semigroup fractional perimeter on products of closed connected Riemannian manifolds and Euclidean spaces. Those results also give quantitative estimates in their respective settings.
+
+A different issue is whether the large-volume comparison depends on the exact fractional or heat-semigroup structure. Alcover and Bruera \cite{AB} developed existence and symmetry results for periodic anisotropic kernels that are comparable to a fractional kernel and are rotationally invariant and strictly decreasing in the transverse variable. We show that large-volume rigidity holds for these kernels, without relying on a fractional spectral representation, and in fact for a much larger class including finite-range and nonhomogeneous kernels that are only nonincreasing in the transverse radius. The two ingredients are the exact energy of the shells between nested ball fibers and a concavity estimate for the effective transverse ball perimeter. A finite-chain comparison handles interactions that are local in the periodic directions.
+
+Let $m,k\ge1$, $\Lambda$ be a full-rank lattice in $\R^m$, and write $T=\R^m/\Lambda$, with translation-invariant Lebesgue measure of total mass $L=|T|$. Consider measurable sets in $T\times\R^k$ (lifted to periodic sets in $\R^{m+k}$). Our interaction is a nonnegative measurable kernel $J_h(z)$ on $T\times\R^k$, satisfying the following assumptions, interpreted almost everywhere:
+\begin{enumerate}
+\item $J_h(z)=J_{-h}(-z)$, and for a.e. $h$, $J_h$ is radial and nonincreasing in the transverse radius, and belongs to $L^1(\R^k)$.
+\item The effective kernel $\kappa(z)=\int_TJ_h(z)\dd h$ satisfies
+\begin{equation}\label{moment}
+ \int_{\R^k}(1\wedge |z|)\kappa(z)\dd z<\infty.
+\end{equation}
+\item For some $\eta,\rho,c_0>0$, $J_h(z)\ge c_0$ whenever $\operatorname{dist}_T(h,0)\le\eta$ and $|z|\le\rho$.
+\end{enumerate}
+These assumptions allow kernels which vanish outside a bounded neighborhood in both variables. A common transverse change of length units reduces the third assumption to $\rho=4$, as we assume in the proof. Undoing the fixed scaling only changes the constants, since $H_{ba}$ and $H_a$ are comparable with constants depending on $b>0$. They also hold for the periodization $J_h(z)=\sum_{\ell\in\Lambda}K(h+\ell,z)$ of any symmetric transverse-radial nonincreasing kernel satisfying
+\[
+ 0<\lambda |(h,z)|^{-m-k-s}\le K(h,z)\le M_0 |(h,z)|^{-m-k-s},
+ \qquad s\in(0,1),\quad \lambda,M_0>0.
+\]
+Indeed the transverse integral of the upper bound over all horizontal displacements is a multiple of $|z|^{-k-s}$, and compact horizontal representatives give local positivity from the lower bound. This includes the class of kernels in \cite[(1.4)--(1.9)]{AB}, but neither comparability nor strict decrease is required.
+
+We use the perimeter counted once in a period,
+\begin{equation}\label{P}
+ P(E)=\int_{T\times\R^k}\!\chi_E(x,z)
+ \int_{T\times\R^k}\!(1-\chi_E(y,w))J_{x-y}(z-w)\dd y\dd w\dd x\dd z .
+\end{equation}
+For $m=1$, $\Lambda=2\pi\mathbb Z$ and the periodization of $K(h,z)=|(h,z)|^{-1-k-s}$, this is the functional of \cite{CCM,Bruera}. Let $v_E(x)=|\{z:(x,z)\in E\}|$ and $V=L^{-1}\int_T v_E\dd x$, the mean cross-sectional volume. The straight cylinder $C_V$ is $T\times B_r$, where $|B_r|=V$.
+
+\begin{theorem}\label{main}
+Under assumptions 1--3, there exist $V_0<\infty$ and $c>0$, depending only on the kernel and the periodic lattice and dimensions, such that for every $V\ge V_0$ and every measurable set $E$ of mean cross-sectional volume $V$,
+\begin{equation}\label{deficit}
+ P(E)-P(C_V)\ \ge\ c\int_T H_{V^{(k-1)/k}}(v_E(x)-V)\dd x ,
+\end{equation}
+where for $a>0$
+\[
+ H_a(t)=
+ \begin{cases}
+ t^2/a,& |t|\le a,\\
+ 2|t|-a,& |t|\ge a .
+ \end{cases}
+\]
+In particular $C_V$ is a minimizer, and equality $P(E)=P(C_V)$ holds exactly for transverse translates of $C_V$, up to null sets. For each fixed $V\ge V_0$ there is also $c_V>0$ such that
+\begin{equation}\label{asym}
+ P(E)-P(C_V)\ge c_V\left(\inf_{b\in\R^k}|E\triangle(T\times(b+B_r))|\right)^2.
+\end{equation}
+\end{theorem}
+The estimate is valid without any regularity or uniform boundedness assumption on the fibers. For $m=k=1$ the minimizers are straight bands.
+\section{The exact shell decomposition}
+For a.e. $h\in T$, the kernel $J_h$ is integrable, even and radially nonincreasing in $z$. The symmetry $J_{-h}(-z)=J_h(z)$ holds. For two finite-measure sets $A,B\subset\R^k$, define
+\[
+ P_h(A,B)=\int_A\int_{\R^k\setminus B}J_h(z-w)\dd w\dd z,
+ \qquad
+ S_h(D)=\int_D\int_D J_h(z-w)\dd w\dd z .
+\]
+Writing $E_x=\{z:(x,z)\in E\}$, Tonelli's theorem gives $P(E)=\int_{T^2}P_{x-y}(E_x,E_y)\dd x\dd y$. The diagonal $x=y$ and the pairs where the fiber kernel is not integrable are null.
+
+Rearrange each $E_x$ to the centered Euclidean ball $A_x$ of measure $v(x)=v_E(x)$, and denote the rearranged set by $E^*$. For a.e. $(x,y)$ the identity
+\[
+ P_h(A,B)=|A|\int_{\R^k}J_h(z)\dd z-\int_A\int_B J_h(z-w)\dd w\dd z
+\]
+and the Riesz rearrangement inequality show that $P(E^*)\le P(E)$. If $P(E)<\infty$ and equality holds, then equality holds in Riesz for a.e. pair of positive-measure fibers. We return to this equality condition after proving constant fiber volumes. The use of a nonincreasing rather than strictly decreasing kernel requires an additional argument.
+
+For centered balls $A,B$, they are nested. Expansion of the square of their indicator difference gives the exact identity
+\begin{equation}\label{pair}
+ \frac{P_h(A,B)+P_h(B,A)}2
+ =\frac{P_h(A,A)+P_h(B,B)}2+\frac12 S_h(A\triangle B).
+\end{equation}
+Indeed, the first term on the right accounts for the two individual self-interactions, and the correction is one half of
+$\int\!\int(\chi_A(z)-\chi_B(z))(\chi_A(w)-\chi_B(w))J_h(z-w)\dd z\dd w$.
+For nested $A,B$ this is exactly $S_h(A\triangle B)$ because the indicator difference has constant sign. In particular every term on the right of \eqref{pair} is nonnegative.
+
+The effective transverse kernel $\kappa$ is radial and nonincreasing, and satisfies \eqref{moment}.
+Define, for $v\ge0$ and $|B(v)|=v$,
+\[
+ \Phi(v)=\int_{B(v)}\int_{\R^k\setminus B(v)}\kappa(z-w)\dd w\dd z
+\]
+with $\Phi(0)=0$. Symmetrizing $x,y$ in \eqref{P}, applying \eqref{pair}, and integrating its first term over $h$ gives
+\begin{equation}\label{decomp}
+ P(E^*)=\int_T\Phi(v(x))\dd x+
+ \frac12\int_{T^2}S_{x-y}(A_x\triangle A_y)\dd x\dd y .
+\end{equation}
+For the cylinder, $P(C_V)=L\Phi(V)$. In the homogeneous isotropic case $\Phi(v)=c_{m,k,s}v^{1-s/k}$. For the general kernel we instead use the concavity and vanishing slope proved below.
+
+\section{The cross-sectional perimeter as a function of volume}
+\begin{lemma}\label{Phi}
+The function $\Phi$ is finite, nonnegative, increasing and concave on $[0,\infty)$. It is continuously differentiable on $(0,\infty)$ with locally absolutely continuous derivative. Moreover,
+\begin{equation}\label{phibounds}
+ \frac{\Phi(v)}v\longrightarrow0,\qquad
+ \Phi'(v)\longrightarrow0,\qquad
+ \operatorname*{ess\,sup}_{u\ge v}u|\Phi''(u)|\longrightarrow0
+ \quad (v\to\infty).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $r=(v/\omega_k)^{1/k}$, where $\omega_k$ is the volume of the unit ball. By translation invariance and Tonelli,
+\[
+ \Phi(v)=\int_{\R^k}\kappa(z)\Delta_v(|z|)\dd z,
+ \qquad\Delta_v(d)=|B_r|-|B_r\cap(B_r+de_1)|.
+\]
+For $k=1$, $\Delta_v(d)=\min(v,d)$, so
+$\Phi'(v)=2\int_v^\infty\kappa(d)\dd d$ and $-\Phi''(v)=2\kappa(v)$ for a.e. $v$. By \eqref{moment} and monotonicity, $v\kappa(v)\to0$, and the other assertions follow by integration.
+
+For $k\ge2$, slicing the intersection into two spherical caps gives
+\[
+ \Delta_v(d)=2\omega_{k-1}\int_0^{\min(d/2,r)}(r^2-t^2)^{(k-1)/2}\dd t.
+\]
+For $d\ge2r$ this equals $v$. For $d<2r$, differentiation in $v=\omega_k r^k$ gives
+\begin{equation}\label{belt}
+ \partial_v\Delta_v(d)=b_k\int_0^{d/(2r)}(1-q^2)^{(k-3)/2}\dd q,
+ \qquad b_k=\frac{2(k-1)\omega_{k-1}}{k\omega_k}.
+\end{equation}
+The same expression with upper limit $1$ equals $1$, as follows by differentiating the integral formula with upper limit $r$ (the added endpoint contribution is zero). Thus the derivative in \eqref{belt}, combined with its value $1$ on $d\ge2r$, is continuous in $v$, nonnegative and nonincreasing, and bounded by $C_k\min(1,d/r)$. For fixed $d>0$ it is locally absolutely continuous on $(0,\infty)$: its only possible singular derivative occurs as $r$ approaches $d/2$ from above, and the exponent $(k-3)/2$ is greater than $-1$. Almost everywhere,
+\[
+ -\partial_v^2\Delta_v(d)=
+ \frac{b_k}{kv}\frac{d}{2r}
+ \left(1-\frac{d^2}{4r^2}\right)^{(k-3)/2}\mathbf1_{\{0<d<2r\}} .
+\]
+Write $\kappa(d)$ for its radial representative, which is nonincreasing. The bound on $\partial_v\Delta_v$ and \eqref{moment} give a common integrable bound for every compact positive $v$-interval. The integrated derivative is therefore continuous; for $r\ge1$, dominated convergence also shows
+\[
+ \Phi'(v)\le C_k\int_0^\infty \kappa(d)d^{k-1}\min(1,d/r)\dd d\ \longrightarrow0.
+\]
+The integral representation of $\Phi$ itself is finite, as the cap formula bounds $\Delta_v(d)\le C(v)(1\wedge d)$ for each fixed $v>0$. By splitting the negative second derivative integral at $d=r$, using monotonicity for $r<d<2r$, and the integrable exponent at $2r$, we obtain
+\begin{align*}
+ v\int_{\R^k}\kappa(z)(-\partial_v^2\Delta_v(|z|))\dd z
+ &\le C_k\left(\frac1r\int_0^r d^k\kappa(d)\dd d+r^k\kappa(r)\right).
+\end{align*}
+For $r\ge1$, the first term tends to zero by dominated convergence and \eqref{moment}, and the second tends to zero because
+$r^k\kappa(r)\le C_k\int_{r/2}^r d^{k-1}\kappa(d)\dd d$.
+Both terms are bounded on compact positive $r$-intervals, since $\kappa$ is finite at positive radii in a monotone representative. Tonelli on positive $v$-intervals and the local absolute continuity for fixed $d$ justify the fundamental theorem of calculus for the integrated derivatives, including local absolute continuity of $\Phi'$. The bounds prove the last two limits, and monotonicity and vanishing slope give $\Phi(v)/v\to0$. Concavity and $\Phi(0)=0$ hold directly from the cap formula and its decreasing derivative. This proves the lemma.
+\end{proof}
+
+Let $V$ be sufficiently large, $a=V^{(k-1)/k}$, and define the concavity deficit from the tangent line
+\[
+ B_V(v)=\Phi(V)+\Phi'(V)(v-V)-\Phi(v),\qquad v\ge0 .
+\]
+By Lemma~\ref{Phi} it is nonnegative. There exists a function $\varepsilon(V)\to0$ as $V\to\infty$ such that
+\begin{equation}\label{tangent}
+ B_V(v)\le \varepsilon(V) H_a(v-V)\qquad(v\ge0).
+\end{equation}
+Choose $V$ so that $a\le V/2$ and $V\ge1$. For $|v-V|\le a$, Taylor's integral formula and the last limit in \eqref{phibounds} give $B_V(v)\le o(1)V^{-1}(v-V)^2\le o(1)H_a(v-V)$ uniformly in $v$ in this range. For $v\ge V/2$ and $|v-V|\ge a$, the bound $\sup_{u\ge V/2}\Phi'(u)=o(1)$ gives $B_V(v)\le o(1)|v-V|\le o(1)H_a(v-V)$. For $v<V/2$, use $B_V(v)\le\Phi(V)=o(V)\le o(1)|v-V|$. This proves the claim. Since $v$ has mean $V$, the linear term integrates to zero, so
+\begin{equation}\label{negative}
+ \int_T\Phi(v(x))\dd x-L\Phi(V)=-\int_T B_V(v(x))\dd x
+ \ge-\varepsilon(V)\int_T H_a(v(x)-V)\dd x.
+\end{equation}
+
+\section{A lower bound for the shell interaction}
+By assumption 3 in the chosen transverse units, there exists $c_0>0$ such that for $\operatorname{dist}_T(h,0)\le\eta$ and $|z-w|\le4$,
+\begin{equation}\label{localK}
+ J_h(z-w)\ge c_0
+\end{equation}
+away from the null singular pairs. We need only this bound.
+
+\begin{lemma}\label{shell}
+For $D=B_B\setminus B_A$ with $0\le A\le B$, let $d=B-A$ and $q=|D|$. Uniformly for $\operatorname{dist}_T(h,0)\le\eta$,
+\[
+ S_h(D)\ge
+ \begin{cases}
+ c q^2,& B\le 1,\\
+ c q\min(d,1),& B\ge1 .
+ \end{cases}
+\]
+\end{lemma}
+\begin{proof}
+When $B\le2$, all pairwise distances in $D$ are at most $4$, so $S_h(D)\ge c_0 q^2$. If $1\le B\le2$, then
+$q=\omega_k(B^k-A^k)\ge\omega_k B^{k-1}d\ge\omega_k d$; this gives the required second bound in that range.
+
+Suppose $B\ge2$ and $0<d\le1$. For any $z\in D$, write $z=\rho_0\theta$. Consider all points $w=\rho\vartheta$ with $A<\rho<B$ and $|\vartheta-\theta|\le 1/B$. They lie in $D$ and satisfy $|z-w|\le |\rho_0-\rho|+B|\vartheta-\theta|\le2$. The spherical cap has surface measure at least $c_k B^{-(k-1)}$ (for $k=1$, choose the same sign on $S^0$), and $\rho\ge B-1\ge B/2$. Thus these $w$ occupy volume at least $c_k d$, uniformly in $z$. Integrating \eqref{localK} over this subset proves $S_h(D)\ge cqd$.
+
+For $d\ge1$, partition $[A,B]$ into $N=\lceil d\rceil$ radial intervals of length $d/N\in[1/2,1]$. Each resulting subshell with outer radius at least $1$ satisfies the preceding bound, which is at least a fixed constant times its volume. For any subshell of outer radius below $1$, its thickness is at least $1/2$, so its volume is at least $\omega_k 2^{-k}$, and the bounded-diameter case likewise gives the same type of bound. Summing only the interactions within the disjoint subshells proves $S_h(D)\ge cq$.
+\end{proof}
+
+The function $H_a$ is convex and even, and satisfies
+\begin{equation}\label{hub}
+ H_a(t)\le2|t|,\qquad H_a(2t)\le4H_a(t),
+ \qquad H_a(t+u)\le2H_a(t)+2H_a(u).
+\end{equation}
+The last inequality follows from convexity and the second one. For $V\ge V_0$ and $a=V^{(k-1)/k}$, if $v,w\le4V$ and $h$ is local as above, Lemma~\ref{shell} gives
+\begin{equation}\label{paircost}
+ S_h(B(v)\triangle B(w))\ge c H_a(v-w).
+\end{equation}
+Indeed the larger radius $B\le(4V/\omega_k)^{1/k}$, so
+$q=|v-w|=\omega_k(B^k-A^k)\le C a(B-A)$.
+When $B\ge1$, the shell lower bound $cq\min(q/(Ca),1)$ is comparable from below to $H_a(q)$; when $B\le1$, the lower bound $cq^2$ suffices since $a\ge1$ and $H_a(q)\le q^2/a$.
+
+We next pay for distant pairs by a fixed number of local steps. Choose a bounded centered fundamental parallelepiped $Q$ for $\Lambda$ and an integer $N$ such that $|\delta|/N\le\eta$ for every $\delta\in Q$. For $x,y\in T$, write $y=x+\delta$ with $\delta\in Q$, and let $x_i=x+i\delta/N$ for $0\le i\le N$. We claim, whenever $v(x_N)\le2V$,
+\begin{equation}\label{chain}
+ \sum_{i=0}^{N-1}S_{x_i-x_{i+1}}(A_{x_i}\triangle A_{x_{i+1}})
+ \ge c_N H_a(v(x_0)-v(x_N)).
+\end{equation}
+All values can be taken finite on a full-measure set of paths, by the linear coordinate changes below. Write $w_i=v(x_i)$ and $W=\max_iw_i$. If $W\le4V$, sum \eqref{paircost} over the steps and apply convexity and the doubling bound in \eqref{hub}. In detail, for $2^j\ge N$, Jensen gives $H_a(\sum_i(w_i-w_{i+1}))\le 2^{2j}N^{-1}\sum_iH_a(w_i-w_{i+1})$, where we used monotonicity in absolute value and $j$ applications of the doubling bound. If $W>4V$, the part of the path from an index of maximum to $x_N$ has total absolute volume difference at least $W/2$. Thus one of its steps has $q=|w_i-w_{i+1}|\ge W/(2N)$. The larger radius of this shell is at most $(W/\omega_k)^{1/k}$, so its thickness is at least $c_{k,N}W^{1/k}\ge1$ once $V$ is large. Lemma~\ref{shell} then gives $S\ge cq\ge c_N W\ge(c_N/2)H_a(w_0-w_N)$, proving \eqref{chain}.
+
+Integrate \eqref{chain} in $x,y$ subject to $v(y)\le2V$. For its left side, discard that restriction using nonnegativity and use the variables $h=\delta/N$, $x_i=x+i\delta/N$. The change of variables contributes $N^m$ and $Q/N$ embeds into $T$ since $Q$ is centered and convex. For each $i$, the integral over $T\times Q$ of the corresponding shell is therefore at most $N^m\int_{T^2}S_{x-y}(A_x\triangle A_y)\dd x\dd y$. In particular, \eqref{chain} implies
+\begin{equation}\label{allpair}
+ \int_{T^2}S_{x-y}(A_x\triangle A_y)\dd x\dd y\ge
+ c_2\int_T\int_{\{v(y)\le 2V\}}H_a(v(x)-v(y))\dd y\dd x .
+\end{equation}
+Let $D_0=\{y\in T:v(y)\le2V\}$. By Markov's inequality, $|D_0|\ge L/2$. Define $\mu=|D_0|^{-1}\int_{D_0}v(y)\dd y$. From \eqref{allpair}, Jensen's inequality in $y$, and then in $x$,
+\begin{align*}
+ \int_{T^2}S_{x-y}(A_x\triangle A_y)\dd x\dd y
+ &\ge c\int_T\int_{D_0}H_a(v(x)-v(y))\dd y\dd x\\
+ &\ge c|D_0|\int_T H_a(v(x)-\mu)\dd x,\\
+ L H_a(V-\mu)&\le\int_T H_a(v(x)-\mu)\dd x .
+\end{align*}
+The integrals of $H_a$ are finite because it has at most linear growth. By \eqref{hub},
+\[
+ \int_T H_a(v(x)-V)\dd x
+ \le2\int_T H_a(v(x)-\mu)\dd x+2L H_a(\mu-V)
+ \le4\int_T H_a(v(x)-\mu)\dd x.
+\]
+Consequently,
+\begin{equation}\label{positive}
+ \frac12\int_{T^2}S_{x-y}(A_x\triangle A_y)\dd x\dd y\ge
+ c_1\int_T H_a(v(x)-V)\dd x
+\end{equation}
+for a uniform $c_1>0$ depending only on the parameters in the theorem.
+
+\section{Conclusion}
+Combining \eqref{decomp}, \eqref{negative} and \eqref{positive}, using $P(E)\ge P(E^*)$, gives
+\[
+ P(E)-P(C_V)\ge(c_1-\varepsilon(V))\int_T H_a(v_E(x)-V)\dd x.
+\]
+All terms apart from the nonnegative shell term are finite: concavity and finiteness of $\Phi$ and the integrability of $v_E$ suffice. Thus the argument is valid also when a perimeter or shell integral is infinite. Choose $V_0$ so large that $\varepsilon(V)\le c_1/2$ for $V\ge V_0$, and include the earlier lower bounds on $V_0$. This proves \eqref{deficit}.
+
+\subsection*{Equality for kernels with plateaux}
+If equality of perimeters holds, the positive deficit coefficient forces $v_E(x)=V$ for a.e. $x$. The centered rearrangement $E^*$ is then $C_V$, and equality holds in Riesz for a.e. pair of fibers. Write $r=(V/\omega_k)^{1/k}$ and increase $V_0$ so that $r>4$. For a.e. local $h$ as in assumption 3, the nonincreasing radial representative of $J_h$ tends to zero at infinity by its integrability. Thus, increasing $V_0$ further if necessary, the set
+\[
+ U_r=\{h:\operatorname{dist}_T(h,0)\le\eta,\ J_h(r)<c_0/2\}
+\]
+has positive measure for every $V\ge V_0$; here $J_h(r)$ denotes its radial value, with a right-continuous representative. For a.e. such $h$ and every level $t\in(c_0/2,c_0)$, the set $\{z:J_h(z)>t\}$ is a centered ball of radius between $4$ and $r$, up to null sets. Its radius is therefore strictly between $0$ and $2r$.
+
+By the layer representation of $J_h$, equality in Riesz for the pair of fibers $E_x,E_{x+h}$ implies equality for almost every such layer $t$, because all layer deficits are nonnegative. For almost every $(x,h)\in T\times U_r$, apply the strict-admissibility equality theorem of Burchard \cite[Theorem 1]{Burchard} to these two sets of volume $V$ and the layer ball. The three radii satisfy the strict triangle inequalities. The sets must be translates and dilates of a common ellipsoid, and their translation centers obey the addition relation for the Riesz integral. Since the layer is a ball centered at zero, and the two fiber volumes are equal, the fibers are both Euclidean balls of radius $r$ with the same center.
+
+It follows from Fubini that almost every fiber is a ball. Let $c(x)\in\R^k$ be its center, measurable for instance by integrating each coordinate on $E_x$ with truncations and passing to the limit. Moreover $c(x+h)=c(x)$ for a.e. $x$ and a.e. $h\in U_r$. For each coordinate $j$ of the center, $b(x)=\arctan(c_j(x))$ is a bounded measurable function on $T$. Its Fourier coefficient at a nonzero dual-lattice frequency $\xi$ satisfies $(e^{2\pi i\xi\cdot h}-1)\widehat b(\xi)=0$ for a.e. $h\in U_r$. A nonzero character is equal to $1$ only on a null subset of $T$, while $U_r$ has positive measure. Hence every nonzero Fourier coefficient vanishes. Therefore $b$ is a.e. constant, and so is each center coordinate. This proves the equality assertion of Theorem~\ref{main}; the converse follows from translation invariance.
+
+
+\section{Quantitative control of the full set asymmetry}
+We prove \eqref{asym} using the quantitative Riesz--Sobolev inequality of Christ \cite[Theorem 1]{Christ}. The constants in this section can depend on the fixed $V\ge V_0$ (and hence $r$). Increase $V_0$ so that $r>5$. Write $D=P(E)-P(C_V)$. It suffices to treat $0\le D\le1$ and finite perimeter, as the distance in \eqref{asym} never exceeds $2LV$.
+
+Let $r_x=(v(x)/\omega_k)^{1/k}$ and call $x$ good when $|r_x-r|\le1$. From \eqref{deficit}, the quadratic and linear parts of $H_a$ give
+\begin{equation}\label{vcontrol}
+ \int_T|v(x)-V|\dd x\le C\sqrt D,qquad
+ |T\setminus T_{\rm good}|+\int_{T\setminus T_{\rm good}}v(x)\dd x\le CD .
+\end{equation}
+For the first estimate, apply Cauchy--Schwarz on $|v-V|\le a$ and the linear bound on its complement. On the bad set, $|v-V|$ is bounded below by a positive constant depending on $r,k$, so $1+v\le C H_a(v-V)$ there; this proves the second estimate.
+
+For $h\in U_r$ from the preceding section, the layers of $J_h$ of heights $t\in(c_0/2,c_0)$ are balls of radii $\tau\in[4,r]$. If $x,x+h$ are good, the three radii $r_x,r_{x+h},\tau$ form a uniformly strictly admissible triple in the quantitative sense of \cite[Definition 2]{Christ}: the first two differ by at most $2$, while their sum is at least $2r-2>r$. All radii are bounded above and below by positive constants depending on $r$.
+
+For a pair of fibers define
+\[
+ q(x,y)=\inf_b\big(|E_x\triangle(b+B_{r_x})|+
+                         |E_y\triangle(b+B_{r_y})|\big).
+\]
+These infima are measurable by continuity of translation in $L^1$, taking the infimum over a countable dense set of $b$. For a good pair $x,y=x+h$ and any layer radius $\tau$ in the specified range, let $d_\tau$ be its Riesz deficit with the kernel $\mathbf1_{B_\tau}$. Christ's theorem gives distance at most $C\sqrt{d_\tau}$ to a triple of homothetic compatibly translated ellipsoids. We explain why
+\begin{equation}\label{rigidpair}
+ q(x,y)^2\le C d_\tau .
+\end{equation}
+For this triple the third set is a ball centered at zero; equivalently, place the layer ball in the convolution factor between the other two sets. The approximating triple has a common volume-preserving linear map $A$ and centers $p,b,p+b$ for the first, layer, and second sets. Let $\delta$ bound the three symmetric differences from that triple. The layer ball satisfies $|(A B_\tau+b)\triangle B_\tau|\le\delta$. Reflecting this inequality in zero and applying the triangle inequality gives
+\[
+ |A B_\tau\triangle(A B_\tau+2b)|\le2\delta.
+\]
+The translation difference of a centered ball is nondecreasing in displacement length; after applying $A^{-1}$ the same is true along any fixed displacement ray for the ellipsoid $A B_\tau$. Hence $|A B_\tau\triangle(A B_\tau+b)|\le2\delta$ and $|A B_\tau\triangle B_\tau|\le3\delta$. By scaling, the centered ellipsoids $A B_{r_x}$ and $A B_{r_y}$ differ from their round balls by at most $C\delta$. Also
+\[
+ |A B_{r_y}\triangle(A B_{r_y}+b)|
+ = (r_y/\tau)^k |A B_\tau\triangle(A B_\tau+(\tau/r_y)b)|\le C\delta,
+\]
+since $\tau/r_y\le r/(r-1)<2$. Both fibers are thus within $C\delta$ in total symmetric difference of their round balls with the same center $p$. Taking nearly minimizing triples in Christ's distance estimate proves \eqref{rigidpair}.
+
+Integrate \eqref{rigidpair} over layer heights $(c_0/2,c_0)$; their measure is fixed and positive, and all layer deficits are nonnegative. Integrating in good $x,y=x+h$ with $h\in U_r$ gives
+\[
+ \int_{U_r}\int_{\{x,y\ {\rm good}\}}q(x,y)^2\dd x\dd h
+ \le C(P(E)-P(E^*))\le CD .
+\]
+For good pairs,
+$|E_x\triangle E_y|\le q(x,y)+|v(x)-v(y)|$. Also, with
+$b(x)=\inf_c|E_x\triangle(c+B_r)|$,
+we have $b(x)\le q(x,y)+|v(x)-V|$.
+For any pair, $|E_x\triangle E_y|\le v(x)+v(y)$ and $b(x)\le v(x)+V$. The integral of these respective crude bounds over $h\in U_r$ and pairs with at least one bad member is $O(D)$ by \eqref{vcontrol}: for example, the integral of $v(x+h)$ over bad $x$ and all such $h$ is bounded by $LV|T\setminus T_{\rm good}|$; the other terms follow by translation or the bad-volume bound. Cauchy--Schwarz for the good pairs and \eqref{vcontrol} therefore imply
+\begin{equation}\label{localvariation}
+ \int_{U_r}F(h)\dd h+\int_T b(x)\dd x\le C\sqrt D,
+ \qquad F(h)=\int_T |E_x\triangle E_{x+h}|\dd x.
+\end{equation}
+In the second term we divided by the positive measure of $U_r$.
+
+The function $F$ on $T$ is nonnegative, even and subadditive, by the triangle inequality and translation invariance. The convolution $g=\mathbf1_{U_r}*\mathbf1_{-U_r}$ is continuous (by continuity of translations in $L^2(T)$), and $g(0)=|U_r|>0$. By subadditivity,
+\[
+ \int_T F(h)g(h)\dd h\le2|U_r|\int_{U_r}F(h)\dd h.
+\]
+Consequently the integral of $F$ over some neighborhood of zero is $O(\sqrt D)$, by \eqref{localvariation} and continuity of $g$. Using a fixed integer $N'$ with $Q/N'$ contained in that neighborhood, $F(\delta)\le N'F(\delta/N')$, and changing variables on $Q$, we conclude
+\[
+ \int_T F(h)\dd h=\int_{T^2}|E_x\triangle E_y|\dd x\dd y\le C\sqrt D.
+\]
+Choose a fiber $x_0$ for which $\int_T|E_x\triangle E_{x_0}|\dd x+L b(x_0)\le C\sqrt D$, by averaging this last bound and \eqref{localvariation}. Approximating the infimum in $b(x_0)$ by a translated ball and using the triangle inequality then yields
+\[
+ \inf_b |E\triangle(T\times(b+B_r))|\le C\sqrt D.
+\]
+When $D=0$ the conclusion follows from the preceding equality proof. This establishes \eqref{asym} and completes the quantitative comparison.
+
+
+\section{Balanced kernels on compact metric-measure bases}
+The preceding argument admits a formulation without Fourier analysis or translations in the compact variables. Let $(M,d,\mu)$ be a compact connected metric space with a finite Borel measure of full support, $L=\mu(M)>0$. Consider a nonnegative measurable interaction $J(x,y,z)$ on $M^2\times\R^k$ satisfying:
+\begin{enumerate}
+\item $J(x,y,z)=J(y,x,-z)$, and for a.e. $(x,y)$ the function of $z$ is radial, nonincreasing and integrable.
+\item There is a radial kernel $\kappa$ satisfying \eqref{moment} such that $\int_M J(x,y,z)\dd\mu(y)=\kappa(z)$ for a.e. $(x,z)$.
+\item There exist $\eta,\rho,c_0>0$ such that $J(x,y,z)\ge c_0$ for a.e. $(x,y,z)$ with $d(x,y)\le\eta$ and $|z|\le\rho$.
+\end{enumerate}
+The second assumption is a balance condition on the integrated transverse interaction. The first one implies that the kernel is symmetric in $x,y$ as well, since it is even in $z$. Define $P$ by the same integral as \eqref{P}, now over $M\times\R^k$ with product measure and with $J(x,y,z-w)$ replacing $J_{x-y}(z-w)$. The volume of $C_V=M\times B_r$ is $LV$, with $|B_r|=V$.
+
+\begin{theorem}\label{compact}
+Under these three assumptions, all conclusions of Theorem~\ref{main}, including \eqref{deficit} and \eqref{asym}, hold on $M\times\R^k$ with the corresponding measures. In particular the large-volume minimizers are precisely the sets $M\times(b+B_r)$ up to null sets. The constants may depend on the base, the measure and the kernel.
+\end{theorem}
+\begin{proof}
+Take $\rho=4$ by scaling as before. Transverse rearrangement, the pair identity \eqref{pair}, and the balance assumption give \eqref{decomp} with the same $\Phi$, and hence the tangent estimate \eqref{negative}. The proof of Lemma~\ref{shell} depends only on local positivity, so applies to every local pair $d(x,y)\le\eta$ with $S_{x,y}(F)=\int_F\int_FJ(x,y,z-w)\dd z\dd w$.
+
+We replace the straight paths of Section~4 by a finite cover. Choose finitely many open balls $B_i^M$ of radius $\eta/8$ covering $M$, and put $b_* = \min_i\mu(B_i^M)>0$. Their intersection graph is connected: otherwise the unions of the two disjoint graph components would form a separation of the connected space. For adjacent balls in the graph, every pair of points in the two balls lies at distance less than $\eta/2$, and the same is true for any two points in one ball. Assign each point measurably to the first ball of the finite cover which contains it. For endpoints in cells assigned to $i,j$, fix a path of adjacent covering balls from $i$ to $j$, of bounded length $N$ (use one step if $i=j$), and sample intermediate points independently with measures $\mu$ normalized on the respective intermediate balls.
+
+For almost every sampled path ending at a point of volume at most $2V$, all its edges are local and the pointwise chain estimate \eqref{chain} holds with a constant depending on the maximum length $N$. Its proof used only the shell estimates and the sequence of volumes, so no change is needed. Integrate this estimate over both endpoints and average over intermediate points. Each term on the left is an integral of a shell cost on a local pair, against measures whose densities relative to $\mu$ are bounded by constants depending on $L$ and $b_*$ after the nonnegative endpoint restriction is discarded. There are finitely many endpoint cells and finitely many steps. It follows that
+\[
+ \int_{M^2}S_{x,y}(A_x\triangle A_y)\dd\mu(x)\dd\mu(y)
+ \ge c\int_M\int_{\{v(y)\le2V\}}H_a(v(x)-v(y))\dd\mu(y)\dd\mu(x).
+\]
+The restricted Jensen estimate following \eqref{allpair} is unchanged. This proves \eqref{deficit} on $M$ for sufficiently large $V$.
+
+We give the corresponding replacement for the last part of the set-asymmetry argument. Radially nonincreasing kernels have right-continuous radial representatives. In these representatives the balance condition holds at every positive radius for a.e. $x$: start from equality at a.e. radius, and use monotone convergence along sequences decreasing to the desired radius. By \eqref{moment} and monotonicity, $\kappa(r)\to0$. Fix $r=(V/\omega_k)^{1/k}>5$ large enough that $2\kappa(r)/c_0<b_*/4$. Call a kernel pair $(x,y)$ usable if $d(x,y)\le\eta$ and $J(x,y,r)<c_0/2$. For a.e. $x$, the measure of $y$ failing the latter inequality is bounded by
+\[
+ \mu\{y:J(x,y,r)\ge c_0/2\}\le2\kappa(r)/c_0<b_*/4.
+\]
+Every usable pair has the same ball-layer range $[4,r]$ used in Section~6.
+
+For finite perimeter set $D=P(E)-P(C_V)$, and again consider $D\le1$. The proof of \eqref{vcontrol} applies on $M$. For a.e. usable pair with both fiber radii within $1$ of $r$, Christ's inequality and the orbit comparison proving \eqref{rigidpair} apply on every layer $t\in(c_0/2,c_0)$. Integrating gives the squared bound for $q(x,y)$ over usable pairs with good radii, bounded by $CD$. Exactly as in Section~6, bad radii have total measure and total fiber volume $O(D)$. Since the measure of all base points is finite, the integral of $v(x)+v(y)+V$ over all pairs with at least one bad member is $O(D)$. It follows, by the same Cauchy--Schwarz and volume estimates, that
+\[
+ \int_{\{(x,y)\,\mathrm{usable}\}} |E_x\triangle E_y|\dd\mu(x)\dd\mu(y)\le C\sqrt D,
+ \qquad
+ \int_M b(x)\dd\mu(x)\le C\sqrt D .
+\]
+For the second inequality, integrate $b(x)\le q(x,y)+|v(x)-V|$ over usable pairs with good radii and the crude bound otherwise. Almost every $x$ belongs to at least one covering ball and has a usable set of neighbors in that ball of measure at least $3b_*/4$, so division by this positive lower bound is legitimate.
+
+To compare all pairs, first take $x\in B_i^M$, $y\in B_j^M$ for equal or adjacent covering balls. Every $z\in B_i^M$ lies within distance $\eta$ of both endpoints. The measure of $z$ for which both $(x,z)$ and $(z,y)$ are usable is at least $\mu(B_i^M)-b_*/2\ge b_*/2$ for a.e. $x,y$. Averaging
+$|E_x\triangle E_y|\le |E_x\triangle E_z|+|E_z\triangle E_y|$
+over these $z$ and using the nonnegative costs gives an integral over $B_i^M\times B_j^M$ bounded by a fixed constant times the integral of the pair cost over usable edges. For arbitrary endpoint cells, apply the same triangle inequality along the finite path of adjacent balls with independently sampled intermediate points. The density bounds and finiteness of the cover give
+\[
+ \int_{M^2}|E_x\triangle E_y|\dd\mu(x)\dd\mu(y)\le C\sqrt D.
+\]
+Averaging this bound and the one for $b$ yields an anchor fiber, exactly as before, and proves \eqref{asym} on $M$. The case $D\ge1$ is again trivial. If $D=0$, the infimum distance to cylinders is zero; a sequence of centers approaching this infimum is Cauchy because the symmetric difference between two equal-radius balls tends to zero only when their centers approach each other. Continuity of translations then gives an actual cylinder equal to $E$ almost everywhere. This completes the proof.
+\end{proof}
+
+Theorem~\ref{compact} includes heat-semigroup fractional kernels on closed connected Riemannian products as in \cite{Seo}, for which the balance condition follows from the conservation of heat and local positivity from the positive heat kernel. The more general assumptions allow compact metric-measure bases and interactions unrelated to a semigroup.
+
+\paragraph{AI assistance.} OpenAI models assisted the research and manuscript preparation.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{AB} F. Alcover and R. Bruera, Periodic Delaunay cylinders with constant anisotropic nonlocal mean curvature, arXiv:2602.18219, 2026.
+\bibitem{Bruera} R. Bruera, On the shape of minimizers for the periodic nonlocal perimeter in $\mathbb R^2$, arXiv:2602.18215, 2026.
+\bibitem{CCM} X. Cabr\'e, G. Csat\'o and A. Mas, Existence and symmetry of periodic nonlocal-CMC surfaces via variational methods, J. Reine Angew. Math. 804 (2023), 11--40, doi:10.1515/crelle-2023-0057, arXiv:2210.15590.
+\bibitem{Burchard} A. Burchard, Cases of equality in the Riesz rearrangement inequality, Ann. of Math. 143 (1996), 499--527.
+\bibitem{Seo0} J. Seo, Sufficiently wide strips uniquely minimize the planar periodic fractional perimeter, arXiv:2609.32588, 2026.
+\bibitem{Seo} J. Seo, Large-volume fractional isoperimetry on products of closed manifolds and Euclidean spaces, arXiv:2610.08556, 2026.
+\bibitem{Christ} M. Christ, A sharpened Riesz--Sobolev inequality, arXiv:1706.02007.
+\bibitem{LL} E. H. Lieb and M. Loss, Analysis, 2nd ed., Graduate Studies in Mathematics 14, American Mathematical Society, 2001.
+\end{thebibliography}
+\end{document}

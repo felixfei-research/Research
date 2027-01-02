@@ -1,0 +1,336 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\title{Quasipolynomial Trace Reconstruction through Distinguishable Oblivious Block Channels}
+\author{Dongting Fei}
+\date{January 2, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We characterize the fixed binary oblivious block channels with an exponential length moment that admit quasipolynomial-time worst-case trace reconstruction. Each source bit independently emits a random binary word, with a common length law and arbitrary within-block correlations; the length-conditioned block moments must be efficiently computable. Distinct emission laws are necessary and sufficient. The logarithms of both the sample count and bit time are $O((\log n)^5)$ for every fixed distinguishable channel, improving to $O((\log n)^3(1+\log\log n)^6)$ under nonzero expected-output-count contrast. The sample criterion and bounds hold even without computational assumptions. In particular, reconstruction remains efficient even when all one-output sign means agree. The proof uses the first nonzero block correlation as a leading response, triangular divided differences of lower-order source moments, and positive-moment separation for ordinary deletion traces.
+\end{abstract}
+
+\section{Introduction and model}
+Trace reconstruction asks to recover an arbitrary fixed string from independent corrupted copies. The familiar deletion channel independently retains each source bit and reveals only the retained subsequence. De, O'Donnell and Servedio~\cite{dos} and Nazarov and Peres~\cite{np} obtained worst-case $\exp(O(n^{1/3}))$ bounds and generalized their mean-based analysis to synchronization noise. Cheraghchi, Downs, Ribeiro and Veliche~\cite{cdr} formulated a broad oblivious synchronization model, establishing a mean-based bound of this order whenever the output lengths have exponential tails and the mean signal is not identically zero. Rubinstein~\cite{rub} and the subsequent quasi-probability approach~\cite{qp} improved bounds for particular mixed error channels.
+
+For ordinary deletion traces, Burudgunte, Valiant and Wang~\cite{bvw} obtained a quasipolynomial sample bound. OpenAI~\cite{oai} then obtained a quasipolynomial-time decoder by proving separation not only between two strings but between a string and every positive truncated moment functional fixing an incorrect prefix. The hidden-block result of TruthMines~\cite{truth} gives a quasipolynomial sample bound for arbitrary within-block correlations and nonzero expected-count contrast; its theorem explicitly gives no running-time bound. We give an efficient decoder that requires only distinguishable emission laws, without a mean-count condition. The key point is to transfer the separation of \emph{all} positive moment functionals to the new channel. In Section 5.1 of~\cite{cdr}, a fixed two-symbol output example already shows that reconstruction can be possible when mean-based methods fail, and Section 6 asks for extensions to more general nontrivial discrete memoryless synchronization channels. Our result treats all distinguishable binary block laws with common length distribution and exponential tails, rather than input-dependent length distributions.
+
+We use the sign alphabet $\{-1,1\}$. For each source sign $\sigma$, the fixed channel emits a finite word $W_\sigma$ in this alphabet. Its length $L=|W_\sigma|$ has the same law for both signs. Emissions from different source positions are independent, and only their concatenation is observed. We assume:
+\begin{enumerate}
+\item $\E e^{\theta L}<\infty$ for some $\theta>0$;
+\item for each $\sigma\in\{-1,1\}$, nonnegative integer $l$, rank set $J\subseteq[l]$, and precision $b$, a deterministic routine computes
+\[
+ c_\sigma(l,J)=\E\!\left[\mathbf 1_{\{L=l\}}\prod_{j\in J}(W_\sigma)_j\right]
+\]
+to absolute error $2^{-b}$ by a dyadic rational, in bit time polynomial in $l+b+1$. For $J=\varnothing$ the common length probability is supplied by the same routine for both signs.
+\end{enumerate}
+The computational condition concerns knowledge of the fixed channel, rather than a new sampling oracle. It holds for the usual rational-parameter geometric insertion-deletion-substitution models, geometric and Poisson repeat channels, and finite rational block laws. Length-conditioned correlations inside a block need not factor.
+
+\begin{theorem}\label{thm:main}
+For a fixed channel satisfying the above assumptions, the following are equivalent:
+\begin{enumerate}
+\item The two emission laws $W_+$ and $W_-$ are distinct.
+\item There is a single randomized algorithm that, for every sufficiently large $n$ and any $x\in\{-1,1\}^n$, reconstructs $x$ with probability at least $2/3$ using at most
+\[
+\exp\!\bigl(C(\log(n+2))^5\bigr)
+\]
+independent traces and bit operations.
+\end{enumerate}
+If in addition $\E\sum_j(W_+)_j\ne\E\sum_j(W_-)_j$, both bounds improve to
+\[
+\exp\!\bigl(C(\log(n+2))^3(1+\log\log(n+2))^6\bigr).
+\]
+The constants depend on the fixed channel. The bit-time bounds hold on every trace stream, including streams with arbitrarily long outputs.
+\end{theorem}
+
+The theorem covers channels with no first-moment signal. For instance, let the emission length have a geometric tail and be at least two, and conditional on the length let the output sign word be uniform subject to the product of its signs equaling the source sign. All individual conditional sign means vanish, but the two laws are distinct and their local block moments are readily computed. The mean-count hypothesis of the sharper bound is equivalent to differing expected counts of ones because the length law is common. If the two laws are identical, every trace law is independent of the source and worst-case exact recovery with probability $2/3$ is impossible, even with unlimited samples.
+
+\section{Positive source moments and rank generating functions}
+We recall the consequence of~\cite[Theorem 2.2]{oai} that we need. For every fixed deletion retention probability $p\in(0,1)$ there exist $D=O_p((\log(n+2))^2)$ and constants $C_p$ such that for any true input $x$, and any positive moment functional $\mathcal E$ of order $2D$ fixing the correct prefix up to position $d-1$ and the wrong sign at $d$, some nonempty rank set $I\subseteq[n]$, $|I|\le D$, satisfies
+\begin{equation}\label{eq:oaisep}
+ |\Delta T_I^{(p)}|> \varepsilon_n,
+ \qquad
+ \varepsilon_n=\exp\bigl(-C_p(\log(n+2))^3(1+\log\log(n+2))^6\bigr).
+\end{equation}
+Here $\Delta[P]=\mathcal E[P]-P(x)$, and $T_I^{(p)}$ is the expectation of the product of the \emph{bits} (values $0,1$) at the indicated ranks of an ordinary deletion trace, equal to zero if any rank is absent. Let $K\ge D$ be a rank cutoff specified below. We impose a positive moment functional on sign polynomials of degree at most $2K$, after $X_i^2=1$, by moments $m_J$ on unfixed positions with $m_\varnothing=1$ and positive semidefinite matrix $(m_{I\triangle J})_{|I|,|J|\le K}$. Its restriction to order $2D$ is a positive moment functional of the kind required by~\eqref{eq:oaisep}. Fixed positions are substituted. In particular $\Delta[1]=0$ and
+\begin{equation}\label{eq:bounded}
+ |\Delta[X_J]|\le 2 \quad (|J|\le 2K),
+\end{equation}
+by the two-by-two principal submatrices. Our sign variable $X_i$ is exactly the sign $Y_i=2B_i-1$ used in~\cite{oai} for their bit variable $B_i$; the invertible affine substitution between the polynomial quotients preserves degree and their positive Gram forms. We use~\eqref{eq:oaisep} for a fixed rational $p$ chosen below. In particular we may take $D=C_D\lceil\log_2(n+2)\rceil^2$ for a sufficiently large fixed integer $C_D$. Throughout, constants may depend on the channel.
+
+For $j\ge1$ define the polynomial of source gap moments
+\begin{equation}\label{eq:source}
+ P_j(z_0,\ldots,z_j)=
+ \sum_{1\le i_1<\cdots<i_j\le n}
+ \Delta[X_{i_1}\cdots X_{i_j}]
+ \prod_{r=0}^j z_r^{i_{r+1}-i_r-1},
+ \qquad i_0=0,\quad i_{j+1}=n+1 .
+\end{equation}
+Put $P_0=0$. The trailing gap is essential, as the deletion observables in~\eqref{eq:oaisep} are bit products at ranks that must exist.
+
+For a trace $y$ of length $m$, define its signed rank observable at $I\subseteq[m]$ to be $\prod_{i\in I} y_i$. The probability-weighted expectation with exact trace length $m$ is a multilinear polynomial $S_{I,m}$ of degree at most $|I|$ in the source signs. To see this, condition on all $n$ block lengths. Each source block's expected product of the selected output signs is a real affine function of its source sign, of magnitude at most one at both signs; only blocks hit by the rank set can be nonconstant. The two affine coefficients have absolute sum at most one. Independence and averaging over lengths therefore give
+\begin{equation}\label{eq:coeff}
+ \norm{S_{I,m}}_{1,\mathrm{coef}}\le \Prb[|y|=m],
+\end{equation}
+where the norm is the sum of absolute monomial coefficients after reduction. In particular the law of the trace length is independent of the true word.
+
+For $1\le k\le K$ form the noisy rank generating series
+\begin{equation}\label{eq:noisy}
+ G_k(u_0,\ldots,u_k)=
+ \sum_{m\ge k}\sum_{1\le j_1<\cdots<j_k\le m}
+ \Delta[S_{\{j_1,\ldots,j_k\},m}]
+ \prod_{r=0}^k u_r^{j_{r+1}-j_r-1},
+ \quad j_0=0,\quad j_{k+1}=m+1.
+\end{equation}
+It converges absolutely on the closed unit polydisk by~\eqref{eq:bounded}, \eqref{eq:coeff} and the length moment assumption.
+
+\section{A triangular identity for hidden blocks}
+Let $F(u)=\E u^L$. For a single block of input sign $\sigma$, set
+\[
+ H_\ell^\sigma(v_0,\ldots,v_\ell)=
+ \E\sum_{1\le a_1<\cdots<a_\ell\le L}
+ (W_\sigma)_{a_1}\cdots(W_\sigma)_{a_\ell}
+ \prod_{r=0}^\ell v_r^{a_{r+1}-a_r-1},
+ \qquad a_0=0,\quad a_{\ell+1}=L+1 .
+\]
+For $\ell=0$ this is $F(v_0)$, independent of $\sigma$. For $\ell\ge1$ write $H_\ell^\sigma=A_\ell+\sigma B_\ell$. All these functions are analytic in a neighborhood of the closed unit polydisk; absolute convergence follows from the exponential moment. For a constant $C_0\ge1$ and $|v_r|\le1$ we have
+\begin{equation}\label{eq:H}
+ |A_\ell(v)|,\ |B_\ell(v)|\le\E\binom L\ell\le C_0^\ell .
+\end{equation}
+Indeed, choose $t>0$ with $\E(1+t)^L<\infty$ and use $\binom L\ell t^\ell\le(1+t)^L$.
+
+A selection of $k$ ranks in the observed concatenation groups uniquely into nonempty selections in $t$ distinct source blocks. Write their sizes as a composition $\ell=(\ell_1,\ldots,\ell_t)$ of $k$, and $a_0=0$, $a_r=\ell_1+\cdots+\ell_r$. For this composition put $z_r=F(u_{a_r})$, $0\le r\le t$. If $J\subseteq[t]$, define
+\[
+ R_{\ell,J}(z)=
+ \sum_{1\le i_1<\cdots<i_t\le n}
+ \Delta\!\left[\prod_{r\in J}X_{i_r}\right]
+ \prod_{r=0}^t z_r^{i_{r+1}-i_r-1},
+ \qquad i_0=0,\quad i_{t+1}=n+1 .
+\]
+Grouping by source blocks and expanding their affine responses gives
+\begin{equation}\label{eq:tri}
+ G_k(u)=
+ \sum_{\ell\models k}\sum_{J\subseteq[t]}
+ \left(\prod_{r\in J}B_{\ell_r}(u_{a_{r-1}},\ldots,u_{a_r})\right)
+ \left(\prod_{r\notin J}A_{\ell_r}(u_{a_{r-1}},\ldots,u_{a_r})\right)
+ R_{\ell,J}(z).
+\end{equation}
+This follows first for an actual word by independence of the emissions. Unselected source blocks contribute their length generating function to the gap in which they lie. The selected blocks contribute $H_{\ell_r}^{X_{i_r}}$, including the initial and final gaps inside each such block. Multiplying, expanding the affine responses, and applying the linear functional $\Delta$ proves~\eqref{eq:tri}; the interchange of sums is justified by absolute convergence and~\eqref{eq:coeff}.
+
+The term of~\eqref{eq:tri} with $|J|=k$ is unique (although it may vanish): $t=k$, every $\ell_r=1$, $J=[k]$. It is
+\begin{equation}\label{eq:lead}
+ \left(\prod_{r=1}^k B_1(u_{r-1},u_r)\right)P_k(F(u_0),\ldots,F(u_k)).
+\end{equation}
+Every term contains either this leading polynomial or a lower-order source polynomial, in the following precise sense.
+
+\begin{lemma}\label{lem:div}
+For $J\subseteq[t]$ with $j=|J|$, $R_{\ell,J}$ is obtained from $P_j$ by taking a divided difference in each of its $j+1$ gap variables, of respective orders $s_0,\ldots,s_j$ with $\sum s_r=t-j$, at consecutive groups of the nodes $z_0,\ldots,z_t$. On any fixed closed disk $\mathcal D$ of positive radius $p$, this gives
+\[
+ \sup_{z_0,\ldots,z_t\in\D}|R_{\ell,J}(z)|
+ \le (C_p n^2)^{t-j}\norm{P_j}_{\D^{j+1}} .
+\]
+\end{lemma}
+\begin{proof}
+Fix the $j$ source indices corresponding to $J$. In a gap containing $b$ available source positions, there are $s$ remaining marked blocks corresponding to indices outside $J$. Their placements split that gap into $s+1$ gaps of nonnegative lengths summing to $b-s$. Summing their weights gives
+\[
+ \sum_{d_0+\cdots+d_s=b-s}\prod_{q=0}^s z_q^{d_q}
+ =[z_0,\ldots,z_s](z^b),
+\]
+the divided difference of the monomial $z^b$, with both sides zero for $b<s$. This identity follows by induction from the defining difference quotient and extends to repeated nodes by continuity. Apply it separately to all gaps of~\eqref{eq:source} and sum over the genuine source indices. For $j=0$ both sides vanish by $\Delta[1]=0$.
+
+For any polynomial $f$ of degree at most $n$ on a disk of radius $p$, expansion about the disk center and Cauchy's coefficient estimate give
+\[
+ \norm{f^{(s)}}_{\D}\le (n+1)n^s p^{-s}\norm f_{\D}
+ \qquad(s\ge1).
+\]
+A divided difference at $s+1$ nodes in a convex disk is the integral of the $s$th derivative over the simplex of convex coefficients (of volume $1/s!$). This is the iterated fundamental theorem of calculus, also valid at repeated complex nodes. Its absolute value is at most $\norm{f^{(s)}}/s!$. For $s=0$ use evaluation alone. Since $n+1\le2n$, applying these estimates to the separate gap variables gives the bound.
+\end{proof}
+
+\section{Moment separation on a common tangent disk}
+The length generating function satisfies $F(1)=1$ and $F'(1)=\mu=\E L>0$ when the channel laws are distinct. The complex inverse function theorem gives an analytic inverse $\psi$ near 1 with
+\[
+ |\psi(z)|^2 = 1+2\mu^{-1}\operatorname{Re}(z-1)+O(|z-1|^2).
+\]
+Choose a fixed rational $p\in(0,1)$ sufficiently small. Every $z$ in
+\[
+ \D=\{z: |z-(1-p)|\le p\}
+\]
+lies in this neighborhood and satisfies $\operatorname{Re}(z-1)\le-|z-1|^2/(2p)$. Thus $|\psi(z)|\le1$ throughout $\D$.
+
+\subsection{The first nonzero block correlation}
+The two block laws are distinct if and only if some $B_\ell$ is not identically zero. In fact the coefficients of $H_\ell^\sigma$ are precisely the probability-weighted sign moments at every rank set of size $\ell$ and every exact output length, since the initial, internal and trailing gaps uniquely specify these quantities. Together with the common length distribution they determine each conditional distribution by Fourier expansion on the sign cube. Let $r$ be the smallest positive integer for which $B_r$ is not identically zero. It is a fixed number for the channel.
+
+For $j\ge1$ apply~\eqref{eq:tri} to $k=rj$. Every genuine $B$ group consumes at least $r$ output ranks (otherwise its contribution vanishes). Thus $|J|\le j$ in all nonzero terms. There is exactly one term with $|J|=j$: every group has size $r$ and contributes $B_r$. Its value is
+\begin{equation}\label{eq:general-lead}
+ \left(\prod_{a=1}^j
+ B_r(u_{(a-1)r},\ldots,u_{ar})\right)
+ P_j(F(u_0),F(u_r),\ldots,F(u_{jr})).
+\end{equation}
+Every other contribution involves a divided difference of some $P_h$ with $h<j$.
+
+We need a simultaneous lower bound for the product in~\eqref{eq:general-lead}, even if some $B_r$ vanishes at the point $(1,\ldots,1)$. The following elementary sublevel estimate will be useful.
+
+\begin{lemma}\label{lem:sublevel}
+Let $m,d$ be fixed positive integers. If a complex polynomial in $m$ real variables, of total degree at most $d$, has a coefficient of magnitude at least $a>0$, then for independent uniform $T_i$ on $[-1,1]$ and $0<\eta<1$,
+\[
+ \Prb[|Q(T_1,\ldots,T_m)|<a\eta^{md}]\le C_{m,d}\eta .
+\]
+\end{lemma}
+\begin{proof}
+For $m=1$, if the sublevel set of threshold $\tau$ has normalized measure $v>0$, choose $d+1$ points in it at pairwise distance at least $v/(d+1)$. The greedy selection is possible since deleting $d$ intervals of radius $v/(d+1)$ deletes less than its measure $2v$. Lagrange interpolation bounds each coefficient by $(d+1)\tau(2(d+1)/v)^d$. Hence $v\le C_d(\tau/a)^{1/d}$. For $m>1$ view the coefficient of the indicated power of the last variable as a polynomial in the first $m-1$ variables. Except on a set of probability at most $C_{m-1,d}\eta$, its magnitude is at least $a\eta^{(m-1)d}$. Apply the one-variable bound conditionally to the last variable and add the two failure probabilities.
+\end{proof}
+
+Define the analytic function
+\[
+ A(z_0,\ldots,z_r)=B_r(\psi(z_0),\ldots,\psi(z_r)).
+\]
+It is not identically zero near $(1,\ldots,1)$. Indeed, $B_r$ is analytic on a polydisk of radius bigger than one and $\psi$ is locally invertible there; the identity theorem rules out an identically zero germ. Choose a multi-index $\alpha$ of total degree $d$ for which $\partial^\alpha A(1,\ldots,1)\ne0$. Shrink the rational radius $p$ so that throughout a neighborhood of $\D^{r+1}$ that derivative divided by $\alpha!$ has magnitude at least $c>0$. All derivatives up to order $d+1$ are bounded on a smaller such neighborhood. If $d=0$, this is already a uniform lower bound on $|A|$.
+
+Write $W_j=\norm{P_j}_{\D^{j+1}}$ and set $K=rD$, $g=\max_{1\le k\le K}\norm{G_k}_{\overline{\mathbb D}^{k+1}}$. For $1\le j\le D$ choose a maximizing point $z^*$ for $|P_j|$ on its closed polydisk. Put
+\[
+ \delta=\frac{p}{100(n+1)^3(D+1)} .
+\]
+At the outer coordinates $0,r,2r,\ldots,jr$ move these $j+1$ maximizing coordinates radially toward the center $1-p$ by at most $2\delta$, so that disks of radius $\delta$ remain in $\D$. At the other coordinates choose the center $1-p$. Perturb every one of the $rj+1$ centers independently by $\delta T_i$ with $T_i$ real uniform on $[-1,1]$. The degree-$n$ derivative estimate in Lemma~\ref{lem:div} implies that at every such perturbation the absolute change of $P_j$ is at most
+\[
+ 3\delta(j+1)(n+1)n p^{-1}W_j < W_j/4
+\]
+if $W_j>0$ (the zero case needs no estimate).
+
+For each of the $j$ factors $A(z_{(a-1)r},\ldots,z_{ar})$, its Taylor polynomial about these centers, in the rescaled variables $T$, has total degree $d$, a coefficient of magnitude at least $c\delta^d$, and uniform remainder $O(\delta^{d+1})$. For $d>0$ apply Lemma~\ref{lem:sublevel} with $m=r+1$ and $\eta=1/(4C_{m,d}(D+1))$, decreasing it if necessary to be less than one. For sufficiently large $n$ the remainder is at most $c\delta^d\eta^{md}/2$, since $r,d$ are fixed and $D=O((\log n)^2)$. The probability that any one factor has magnitude less than $\tau_n=c\delta^d\eta^{md}/2$ is at most $1/(4(D+1))$. By a union bound there exists a single perturbation at which all $j$ factors have magnitude at least $\tau_n$ (no independence between factors is needed). If $d=0$ take instead $\tau_n=c$. In either case $\tau_n^{-1}\le n^{C}$ for a fixed $C$ and large $n$.
+
+At this perturbation set $u_i=\psi(z_i)$ and evaluate~\eqref{eq:tri} at $k=rj$. The leading term has magnitude at least $3\tau_n^j W_j/4$. For each other term apply~\eqref{eq:H} and Lemma~\ref{lem:div}; there are at most $4^{rj}$ composition-subset pairs, and their dummy-order loss is at most $(C_p n^2)^{rj}$. Since $r$ is fixed, for some constant $C_6$ this gives
+\[
+ W_j\le (C_6n)^{C_6j}\bigl(g+\max_{0\le h<j}W_h\bigr).
+\]
+Induction therefore shows
+\begin{equation}\label{eq:general-loss}
+ \max_{1\le j\le D} W_j\le
+ \exp(O(D^2\log(n+2)))g .
+\end{equation}
+
+\subsection{Sharper loss for nonzero count contrast}
+Suppose now the means of the two emitted sign counts are different. Then $r=1$ and
+\[
+ B_1(1,1)=\tfrac12\left(\E\sum_j(W_+)_j-\E\sum_j(W_-)_j\right)\ne0 .
+\]
+Shrink $p$ if necessary. There is $b_*>0$ with
+$|B_1(\psi(z),\psi(z'))|\ge b_*$ for $z,z'\in\D$.
+We can evaluate~\eqref{eq:tri} at $u_i=\psi(z_i)$ for arbitrary $z_i\in\D$. Divide its leading term~\eqref{eq:lead} by its coefficient. We refine the loss according to the deficit $h=k-j$ of any term with $j=|J|<k$.
+
+Call an output rank good if its group is a singleton and contributes its $B_1$ factor. Such a factor cancels exactly with the corresponding factor in the leading term. All other ranks are bad. A group contributing $A_\ell$ costs $\ell$ units of deficit; a group contributing $B_\ell$ with $\ell\ge2$ costs $\ell-1\ge\ell/2$. Thus at most $2h$ ranks are bad, and the ratio of block-response factors to the leading coefficient is at most $(\max(1,C_0/b_*))^{2h}$ in magnitude. There are at most
+\[
+ \sum_{m=0}^{\min(k,2h)}\binom{k}{m}4^m
+ \le (C(k+1))^{2h}
+\]
+composition-subset pairs of deficit $h$: choose the set of bad ranks, partition its consecutive runs into groups, and choose $A$ or $B$ for each such group. Every remaining rank is a good singleton. The dummy-block divided-difference bound contributes at most $(C'_p n^2)^h$.
+
+Choose a constant $C_1$ sufficiently large and put $Q=C_1(D+1)^2 n^2$. Since $Q\ge b_*^{-1}$, grouping the terms by their degree gives
+\[
+ W_k\le Q^k g+\sum_{j=0}^{k-1} Q^{k-j} W_j
+ \qquad(1\le k\le D).
+\]
+Dividing by $Q^k$, the normalized sequence satisfies $V_0=0$ and $V_k\le g+\sum_{j<k} V_j$, so induction yields
+\begin{equation}\label{eq:loss}
+ \max_{1\le j\le D} W_j\le (2Q)^D g.
+\end{equation}
+
+\subsection{Comparison with ordinary deletion}
+We compare this with ordinary deletion. Its length generating function is $1-p+pw$. The probability-weighted signed rank generating polynomial on traces of length at most $n$ is exactly
+\[
+ G_k^{\mathrm{del}}(w_0,\ldots,w_k)
+ =p^kP_k(1-p+pw_0,\ldots,1-p+pw_k).
+\]
+Indeed the selected source signs must be retained, and each unselected source position in a prefix, internal gap or suffix is deleted or retained. Consequently every length-conditioned signed rank coefficient of $G_k^{\mathrm{del}}$ has magnitude at most $W_k$, by Cauchy's coefficient estimate on the unit polydisk. The $k+1$ gap exponents identify the selected ranks and exact length uniquely.
+
+For an ordinary deletion bit rank observable with nonempty rank set $I$, expand the product of bits as $2^{-|I|}\prod_{i\in I}(1+y_i)$, with $y_i$ the corresponding signs, separately at each exact length at least $\max I$. The empty-subset term has zero $\Delta$ because the trace length law is input-independent. All other terms are the length-conditioned signed moments just bounded, and there are at most $n$ possible lengths. Hence
+\[
+ |\Delta T_I^{(p)}|\le n\max_{1\le j\le |I|} W_j .
+\]
+Apply the positive-moment separation~\eqref{eq:oaisep} with the rational $p$ chosen above. For every functional fixing an incorrect prefix,~\eqref{eq:general-loss} and~\eqref{eq:loss} yield
+\begin{equation}\label{eq:gsep}
+ g> \begin{cases}
+ \exp(-C_2(\log(n+2))^5), &\text{in general},\\
+ \exp(-C_2(\log(n+2))^3(1+\log\log(n+2))^6),
+     &\text{under nonzero count contrast}.
+ \end{cases}
+\end{equation}
+This uses $D=O((\log(n+2))^2)$, $D\log Q=O((\log(n+2))^3)$, and~\eqref{eq:oaisep}.
+\section{Finite observations and rational decoding}
+Let $M=\lfloor C_3n\rfloor$ for a sufficiently large fixed constant $C_3$, and let $L_n$ be the total trace length, a sum of $n$ independent copies of $L$. There is $c_3>0$ such that $\Prb[L_n>M]\le e^{-c_3n}$. Moreover, uniformly for $1\le k\le K$,
+\begin{equation}\label{eq:tail}
+ \E[L_n^k\mathbf1_{\{L_n>M\}}]\le
+ \exp(-c_4n+O(K\log(K+1))).
+\end{equation}
+For example choose $\theta>0$ with $K_0=\E e^{\theta L}<\infty$, use
+$t^k\le(2k/(e\theta))^k e^{\theta t/2}$ and
+$e^{\theta L_n/2}\mathbf1_{L_n>M}\le e^{-\theta M/2}e^{\theta L_n}$, then choose $\theta C_3/2>\log K_0+1$.
+
+For $1\le m\le M$, $\varnothing\ne I\subseteq[m]$, $|I|\le K$, use the bounded observable
+\[
+ U_{I,m}(y)=\tfrac12\mathbf1_{\{|y|=m\}}(1+\prod_{i\in I}y_i).
+\]
+We also write $U_{I,m}$ for its expected polynomial. It is valued in $[0,1]$ on actual traces, and $\Delta U_{I,m}=\tfrac12\Delta S_{I,m}$. If every such $|\Delta U_{I,m}|\le4\zeta$, then~\eqref{eq:coeff} and~\eqref{eq:noisy} give
+\[
+ g\le 8\zeta(M+1)^{K+1}
+       +2\max_{k\le K}\E[L_n^k\mathbf1_{\{L_n>M\}}].
+\]
+Choose a fixed integer $C_5$ sufficiently large, let $a_n=\lceil\log_2(n+2)\rceil$ and $b_n=1+\lceil\log_2(a_n+1)\rceil$, and set
+\[
+ \zeta=\begin{cases}2^{-C_5a_n^5}&\text{in general},\\2^{-C_5a_n^3b_n^6}&\text{under nonzero count contrast}.\end{cases}
+\]
+For sufficiently large $n$, the last bound is smaller than the right side of~\eqref{eq:gsep}, by~\eqref{eq:tail}. Thus for every incorrect prefix functional some observable satisfies
+\begin{equation}\label{eq:finsep}
+ |\Delta U_{I,m}|>4\zeta.
+\end{equation}
+
+\subsection{Computing the observable polynomials}
+For each $(I,m)$ its signed rank polynomial can be computed to coefficient $\ell_1$ error at most $\zeta/16$ in quasipolynomial bit time. We give the details because the hidden boundaries are not observed. Initialize a dynamic program with polynomial 1 at source index 0 and output length 0, zero elsewhere. A transition from source index $i-1$ and length $s$ to index $i$ and length $s+l\le m$ multiplies the polynomial by
+\[
+ \tfrac12(c_+(l,J)+c_-(l,J))+
+ \tfrac12(c_+(l,J)-c_-(l,J))X_i ,
+ \qquad J=(I\cap\{s+1,\ldots,s+l\})-s .
+\]
+Then sum over all ways to reach that state. At the end take length $m$. This is exactly $S_{I,m}$ by conditioning on block lengths. Transitions with $J=\varnothing$ have no source-sign term. Since nonempty internal rank sets on any path consume disjoint elements of $I$, intermediate polynomials have degree at most $|I|$; they use at most $\sum_{j\le K}\binom nj$ coefficients. The length marginal polynomial for $I=\varnothing$ is obtained by the same computation. Their half sum gives $U_{I,m}$.
+
+For precision, approximate each $c_\sigma$ within $2^{-b}$ by a dyadic of a common denominator $2^b$ (call the access procedure at precision $b+2$ and round), using the same number for both signs when $J=\varnothing$. Each transition's coefficient $\ell_1$ error is at most $\delta=2^{-b}$, since the two affine coefficient differences have absolute sum equal to the maximum of the two real errors. For fixed starting length the sum of exact transition polynomial norms is at most one, and the sum of approximate norms is at most $1+(M+1)\delta$. Use the sum of coefficient norms over all current length states as a norm on dynamic-program arrays. Telescoping over the $n$ transitions gives error at most $(1+(M+1)\delta)^n-1\le2n(M+1)\delta$ whenever $n(M+1)\delta\le1/2$. Taking $b=O(\log(nM/\zeta))$ sufficiently large achieves the required error for both the rank and marginal polynomials and their half sum. Exact dyadic arithmetic uses denominators dividing $2^{(b+1)n+1}$ and numerators of comparable bit lengths, by the same norm estimate. Thus each resulting polynomial $\widehat U_{I,m}$ has coefficient error at most $\zeta/16$, with all operations polynomial in $n,M,b$ and the number of stored coefficients. The access routine in condition 2 is used only at lengths at most $M$.
+
+\subsection{Decoding and bounded resources}
+Let $N$ be the number of finite observables. Request $T=512(1+N)\zeta^{-2}$ independent traces and form their empirical means $\widehat t_{I,m}$. If any trace has more than $M$ bits, abort and output an arbitrary word. Probability of abortion is at most $T e^{-c_3n}=o(1)$, while each trace is read at most $M+1$ bits on every stream. For the probability analysis consider the same observables on the untruncated experiment; they are already zero on outputs longer than $M$. By the bounded variance and a union bound, with probability at least $31/32$ their empirical means simultaneously differ from the true expectations by at most $\zeta/8$. On this event and no abortion, use the following prefix tests.
+
+Given a proposed prefix, substitute its fixed signs in each approximate expected polynomial and express it affinely in the moment entries $m_J$. Impose the sign moment matrix condition and
+\[
+ |\mathcal E[\widehat U_{I,m}]-\widehat t_{I,m}|\le\zeta
+ \quad\text{for every }(I,m).
+\]
+By~\eqref{eq:bounded} and the coefficient error (each individual moment has modulus at most one), a feasible incorrect extension of a correct prefix would imply
+$|\Delta U_{I,m}|\le\zeta+\zeta/16+\zeta/8<4\zeta$
+for every observable, contradicting~\eqref{eq:finsep}. A correct prefix has a strictly feasible array: mix the true completion with independent uniform signs on its unfixed positions, with mixing weight $\zeta/8$. The matrix then dominates $(\zeta/8)I$, and all true expected observables change by at most $\zeta/8$, since they are bounded between zero and one. The empirical and coefficient errors give total discrepancy at most $\zeta/8+\zeta/8+\zeta/16<\zeta/2$.
+
+Use the rational feasibility procedure of~\cite[Lemma 5.2]{oai} on each such system. Its assumptions hold: the exact normalized observable $U_{I,m}$ has nonconstant coefficient norm at most $1/2$ by~\eqref{eq:coeff}, and prefix substitution never increases that norm. The approximate polynomial thus has nonconstant coefficient norm at most $1/2+\zeta/16<1$. The procedure returns a feasible array when the stated slack conditions hold, never returns an infeasible array, and has bit time polynomial in the system dimension and coefficient lengths and in $1/\zeta$. It is not necessary to decide arbitrary semidefinite feasibility. Start with the empty prefix and test its two extensions at each step. On the simultaneous good event exactly the correct extension can succeed; after $n$ steps the output is the true word.
+
+Finally $K=rD=O((\log n)^2)$, $M=O(n)$, $N\le(M+1)^{K+1}$, and every moment matrix dimension and coefficient-array dimension is bounded by $(n+1)^{2K+1}$. All are $\exp(O((\log n)^3))$. The sample size $T$, rational feasibility running time, total polynomial construction cost, and empirical observation count are therefore bounded by $\exp(O((\log(n+2))^5))$ in general, and by $\exp(O((\log(n+2))^3(1+\log\log(n+2))^6))$ under nonzero count contrast. The union of the failure probabilities is at most $1/32+o(1)<1/3$. This proves Theorem~\ref{thm:main}.
+
+\subsection{Sample complexity without computational assumptions}
+Even without efficient access to block moments, the same sample bounds hold with an unrestricted decoder. Indeed the entire proof of~\eqref{eq:finsep} uses only the length moment and distinct laws, not condition 2. For any two distinct words, take $\mathcal E$ to be evaluation at the second word and use their first differing position. They have expected finite-observable vectors separated by more than $4\zeta$ in at least one coordinate. The empirical vector on the good event lies within $\zeta/8$ of the true vector. Choosing the unique word within $\zeta/2$ in every coordinate recovers the true word on that event; existence and uniqueness do not require these expectations to be computable. Thus the same necessary and sufficient criterion holds for quasipolynomial sample complexity under only the common-length and exponential-moment hypotheses.
+
+\paragraph{Acknowledgments.}
+The positive-moment separation and rational feasibility method of~\cite{oai} are essential inputs. OpenAI models assisted in developing and checking the hidden-block transfer.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{dos} A. De, R. O'Donnell and R. A. Servedio, \emph{Optimal mean-based algorithms for trace reconstruction}, STOC 2017, 1047--1056; arXiv:1612.03148.
+\bibitem{np} F. Nazarov and Y. Peres, \emph{Trace reconstruction with $\exp(O(n^{1/3}))$ samples}, STOC 2017, 1042--1046; arXiv:1612.03599.
+\bibitem{cdr} M. Cheraghchi, J. Downs, J. Ribeiro and A. Veliche, \emph{Mean-based trace reconstruction over oblivious synchronization channels}, arXiv:2102.09490v2, 2021.
+\bibitem{rub} I. Rubinstein, \emph{Average-case to (shifted) worst-case reduction for the trace reconstruction problem}, arXiv:2207.11489v2, 2022.
+\bibitem{qp} I. Rubinstein, \emph{The quasi-probability method and applications for trace reconstruction}, arXiv:2410.11980v1, 2024.
+\bibitem{bvw} A. Burudgunte, P. Valiant and H. Wang, \emph{Quasipolynomial trace reconstruction}, arXiv:2607.04073v1, 2026.
+\bibitem{oai} OpenAI, \emph{Uniform quasipolynomial-time trace reconstruction}, October 5, 2026, \href{https://github.com/openai/math/tree/main/preprints/Uniform-quasipolynomial-time-trace-reconstruction-October-5-2026}{official preprint}.
+\bibitem{truth} TruthMines, \emph{Reconstruct worst-case binary words from quasipolynomially many hidden-block traces}, December 16, 2026, \href{https://github.com/tomato414941/truth-mines/pull/669}{PR 669}, merged commit \href{https://github.com/tomato414941/truth-mines/commit/6181c03ad8fc71d9c1cab6aa0901f64502cebba8}{6181c03}, theorem \texttt{sync\_trace\_reconstruction}.
+\end{thebibliography}
+\end{document}

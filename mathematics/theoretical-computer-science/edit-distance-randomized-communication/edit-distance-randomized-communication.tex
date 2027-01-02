@@ -1,0 +1,273 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ED}{\operatorname{ed}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\CC}{\mathsf C}
+\title{Communication lower bounds for edit distance beyond the Ulam metric}
+\author{Felix Dongting Fei}
+\date{January 2, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+For binary strings of length $d$, let $\CC_d(\alpha)$ be the worst-threshold randomized two-party communication complexity of distinguishing edit distance at most $s$ from distance greater than $\alpha s$. We prove
+\[
+ \alpha(\CC_d(\alpha)+10)\ge
+ \exp\bigl(\Omega(\sqrt{\log d\,\log\log d})\bigr)
+\]
+for $\alpha\ge1$ and all sufficiently large $d$. In particular, for a fixed sufficiently large bit budget, the logarithmic order of the optimal approximation is $\Theta(\sqrt{\log d\,\log\log d})$, matching the scale of the Ostrovsky--Rabani upper bound. At fixed approximation the general edit metric is strictly harder than the Ulam metric: the former requires superpolylogarithmic communication, while the latter admits constant-factor polylogarithmic sketches. We use the recently constructed finite word trees with nested periods, and introduce a random inexpensive displacement that suppresses all Fourier modes detecting a large displacement. Bounding the resulting hard distributions on rectangles gives the communication lower bound without restricting the protocol to a metric embedding or to sketches.
+\end{abstract}
+
+\section{Introduction}
+We use the unit-cost edit distance $\ED$ in which each insertion, deletion or substitution costs one. For $d\in\mathbb N$, $s>0$ and $\alpha\ge1$, consider the promise problem on $\{0,1\}^d\times\{0,1\}^d$: Alice receives $x$, Bob receives $y$, and they must distinguish
+\[
+  \ED(x,y)\le s\qquad\text{from}\qquad \ED(x,y)>\alpha s.
+\]
+The threshold and approximation factor are known to both parties. The complexity is the minimum worst-case number of bits exchanged among protocols with error at most $1/3$ on each promised input. Protocols may use public randomness, independent private randomness, arbitrary computation, and any number of rounds. Let $\CC_d(\alpha)$ be the supremum of this complexity over $s>0$. This is the distance threshold estimation problem of Andoni and Krauthgamer~\cite{AK}, with their upper threshold $R=\alpha s$.
+
+Andoni and Krauthgamer~\cite{AK} gave the first nontrivial communication lower bounds for multiplicative edit-distance approximation. Andoni, Jayram and P\u{a}tra\c{s}cu~\cite{AJP} improved the tradeoff: some threshold requires order $\log d/(\alpha\log\log d)$ bits in their stated approximation range. Those bounds also held for the Ulam metric, the restriction of edit distance to permutations. Andoni, Indyk and Krauthgamer~\cite{AIK} had obtained a constant-factor Ulam sketch using polylogarithmically many bits. Both \cite[Section 1.2]{AIK} and \cite[p.~2]{AJP} identified a separation between the general edit and Ulam metrics as a significant outstanding lower-bound problem.
+
+\begin{theorem}\label{thm:main}
+There exist absolute constants $\eta>0$ and $d_0$ such that for every integer $d\ge d_0$ and every $\alpha\ge1$,
+\[
+        \alpha(\CC_d(\alpha)+10)\ge
+          \exp\bigl(\eta\sqrt{\log d\,\log\log d}\bigr).
+\]
+\end{theorem}
+
+Let $A_d(b)=\inf\{\alpha\ge1:\CC_d(\alpha)\le b\}$, with infimum of the empty set taken as $+\infty$. The following consequences distinguish fixed-bit approximation from fixed-factor communication.
+
+\begin{corollary}\label{cor:sharp}
+There is an absolute integer $b_0$ such that for every fixed $K>0$ and every integer-valued budget $b=b(d)$ with $b_0\le b\le(\log d)^K$ for all sufficiently large $d$,
+\[
+            \log A_d(b)=\Theta(\sqrt{\log d\,\log\log d}).
+\]
+\end{corollary}
+
+\begin{corollary}\label{cor:ulam}
+For a fixed absolute approximation factor $\alpha_0>1$ the worst-threshold Ulam distance problem on permutations of length $d$ has communication complexity $(\log d)^{O(1)}$, whereas the binary edit distance problem at the same factor requires
+\[
+               \exp\bigl(\Omega(\sqrt{\log d\,\log\log d})\bigr)
+\]
+bits.
+\end{corollary}
+
+We use the finite tree of words introduced in the recent work~\cite{OAI}. The lower bound there concerns embeddings into $\ell_1$; that result does not, by itself, establish a lower bound on arbitrary communication. Our proof instead compares two distributions on pairs of words. They share the same Fourier multipliers except on characters that detect a fixed expensive translation. An independent mixture of inexpensive translations makes all these exceptional multipliers small, and therefore makes the distributions close on every communication rectangle. This yields Theorem~\ref{thm:main}.
+
+\section{The word-tree construction}
+We recall the finite-tree construction and geometric estimates from \cite[Lemmas 2.3, 2.4, 3.1, 3.2 and Proposition 3.3]{OAI}. Write $r_N(x,y)=N-\operatorname{LCS}(x,y)$ for the deficit of a longest common subsequence of equal-length words $x,y$ of length $N$.
+
+Fix a sufficiently large integer $k$ and set $m=20k$ and $T=k^{20k}$. Consider a rooted ordered $m$-ary tree of depth $k$, with root $o$. Choose distinct primes $p_{j,i}\in[k^4,k^5]$ for $0\le j<k$ and $1\le i\le m$, taking the same list at each node of a given depth; their existence follows from \cite[Lemma 2.3]{OAI}. Set
+\[
+        Q_o=2,\qquad Q_{v_i}=Q_vp_{j,i}
+\]
+when $v$ is at depth $j$ and $v_i$ is its $i$-th child. The parameter group is the finite abelian group
+\[
+       A=\prod_{u\ \text{leaf}}\mathbb Z/Q_u\mathbb Z.
+\]
+For a leaf $u$ let $w_u=e_u$ be its coordinate vector. At an internal node define
+\[
+        u_v=\sum_{i=1}^m w_{v_i},
+        \qquad R_v=\prod_{i=1}^m p_{j,i},
+        \qquad w_v=R_vu_v .
+\]
+Distinct children have disjoint supports in $A$, and the primes at different depths are distinct. It follows inductively that $w_v$ has order $Q_v$ and $u_v$ has order $Q_vR_v$ at every internal node. In particular $w_o$ has order two.
+
+The leaf word at $x\in A$ is the single symbol $G_u(x)=(u,x_u)$. At an internal node the word is
+\[
+    G_v(x)=\prod_{a=0}^{T-1}
+           \bigl(G_{v_1}(x+a u_v)\cdots G_{v_m}(x+a u_v)\bigr),
+\]
+where the product denotes concatenation in increasing order of $a$. The word $G=G_o$ has common length $M=(mT)^k$. The leaf labels ensure that distinct child subtrees have disjoint alphabets. We will use the following two properties:
+\begin{align}
+ \ED(G(x),G(x+t e_u))&\le M/m^k
+      &&\text{for every leaf $u$, } t\in\mathbb Z,\label{eq:leaf}\\
+ \ED(G(x),G(x+s u_v))&\le 2s M/(T m^j)
+      &&\text{for depth $j<k$, }1\le s\le T,\label{eq:internal}
+\end{align}
+and
+\begin{equation}\label{eq:farLCS}
+          r_M(G(x),G(x+w_o))\ge 4^{-k}M.
+\end{equation}
+These are uniform in $x\in A$. The leaf bound counts the affected symbols and the internal-node bound shifts rows, deleting at the beginning and inserting at the end of each occurrence of a node word. Inequality~\eqref{eq:farLCS} is the root instance of \cite[Proposition 3.3]{OAI}, proved by a longest-common-subsequence estimate for disjoint child alphabets.
+
+There are at most $2m^kk^{5k}$ alphabet symbols. Encode each symbol by a binary block of width
+\[
+      B= B_k=2\left\lceil\log_2(2m^kk^{5k})\right\rceil+3.
+\]
+Use the delimiter code of \cite[Lemma 2.4]{OAI}: the block starts with $110$ and each bit of its distinct label is followed by $0$. For words $X,Y$ of equal length $M$, the concatenated code $\mathcal B$ satisfies
+\[
+    \tfrac12 r_M(X,Y)\le\ED(\mathcal B(X),\mathcal B(Y))
+           \le B\ED(X,Y).
+\]
+Indeed, a common subsequence matching of the coded words missing $\ell$ bits on each side can lose at most $\ell$ source blocks through missing source bits and at most another $\ell$ through gaps in otherwise entirely matched source blocks. Every remaining block matches an entire target block because $11$ appears only at block starts. Thus $r_M(X,Y)\le2\ell$, while the coded edit distance is at least $\ell$. The upper bound follows by simulating each letter edit with at most $B$ bit edits.
+
+Put $F=\mathcal B\circ G$, of common binary length $d_k=B M$, and define $L=M/(2\cdot4^k)$. The bounds we need are
+\begin{align}
+\ED(F(x),F(x+t e_u)) &\le BM/m^k,\label{eq:binleaf}\\
+\ED(F(x),F(x+s u_v)) &\le 2s BM/(T m^j),\label{eq:bininternal}\\
+\ED(F(x),F(x+w_o)) &\ge L.\label{eq:binfar}
+\end{align}
+
+\section{A random inexpensive displacement}
+The following lemma is the link between the geometric construction and communication.
+
+\begin{lemma}\label{lem:mask}
+For all sufficiently large $k$ and each integer $1\le r\le k^k$ there is an $A$-valued random variable $Z$ such that
+\begin{equation}\label{eq:cost}
+    \sup_{x\in A}\E\ED(F(x),F(x+Z))
+           \le E_0:=2r BM/k^k
+\end{equation}
+and for every character $\chi$ of $A$,
+\begin{equation}\label{eq:mask}
+             \chi(w_o)\ne1\quad\Longrightarrow\quad
+                         |\E\chi(Z)|\le 2^{-r}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Set $J=4k^{10k}\le T$ and $p=r/k^k$. For every internal node $v$, take $r$ independent uniform integers $S_{v,h}$ in $\{1,\ldots,J\}$. For each leaf $u$, let $H_u$ have probability $1-p$ of taking the value zero and probability $p$ of being independently sampled uniformly in $\mathbb Z/Q_u\mathbb Z$. All choices at different nodes, leaves and repetitions are independent. Define
+\[
+         Z=\sum_{v\ \text{internal}}\sum_{h=1}^{r}S_{v,h}u_v
+                           +\sum_{u\ \text{leaf}}H_u e_u.
+\]
+The triangle inequality permits summing the edit costs of these displacements, even though their supports may overlap. Each depth $j$ has $m^j$ internal nodes, whose $r$ contributions cost at most $2r J BM/T$ in total by~\eqref{eq:bininternal}. The expected cost of the leaf displacements is at most $pBM$ by~\eqref{eq:binleaf}. Hence
+\[
+       \E\ED(F(x),F(x+Z))
+       \le BM(2rkJ/T+p)\le 2r BM/k^k,
+\]
+since $2kJ/T\le k^{-k}$ for $k$ large.
+
+To prove~\eqref{eq:mask}, call $v$ active for $\chi$ if $\chi(w_v)\ne1$. Suppose the root is active. First suppose some active internal node $v$ at depth $j$ has fewer than $k$ active children. Then $\chi(u_v)=\prod_i\chi(w_{v_i})$ has order $q>1$, since $\chi(w_v)=\chi(u_v)^{R_v}\ne1$. Its order divides the least common multiple of the active child periods. Therefore
+\[
+   q\le Q_v\prod_{i:\,v_i\ \mathrm{active}}p_{j,i}
+      \le 2k^{5j+5(k-1)}\le 2k^{10k}=J/2.
+\]
+The terms $\chi(su_v)$ sum to zero over any complete period of length $q$. Summing over $1\le s\le J$ leaves fewer than $q$ terms after cancellation, so
+\[
+     |\E\chi(S_{v,h}u_v)|\le q/J\le 1/2.
+\]
+Independence at this node gives the factor $2^{-r}$, and every other characteristic-function factor has modulus at most one.
+
+Otherwise every active internal node has at least $k$ active children. Since the root is active, induction down the tree gives at least $k^k$ active leaves. Each active leaf has $\E\chi(H_u e_u)=1-p$ by averaging the nontrivial character over its coordinate group. Thus the product of the leaf multipliers has modulus at most
+\[
+        (1-p)^{k^k}\le e^{-r}\le 2^{-r}.
+\]
+The full product obeys the same bound. This includes $p=1$, when the leaf product vanishes. The two possibilities exhaust all active-root characters.
+\end{proof}
+
+\section{Hard distributions on communication inputs}
+Let $X$ be uniform on $A$ and independent of $Z$ from Lemma~\ref{lem:mask}. Consider two distributions on $A\times A$:
+\[
+          P_0=\mathcal L(X,X+Z),
+          \qquad P_1=\mathcal L(X,X+Z+w_o).
+\]
+
+\begin{lemma}\label{lem:rectangle}
+For all subsets $U,V\subseteq A$,
+\[
+          \big|P_1(U\times V)-P_0(U\times V)\big|\le 2^{1-r}.
+\]
+\end{lemma}
+
+\begin{proof}
+Use normalized counting measure on $A$ and its orthonormal character basis. The operator
+\[
+        D h(x)=\E\big[h(x+Z+w_o)-h(x+Z)\big]
+\]
+is diagonal on characters, with eigenvalue $(\chi(w_o)-1)\E\chi(Z)$ on $\chi$. This is zero when $\chi(w_o)=1$, and has modulus at most $2^{1-r}$ otherwise by~\eqref{eq:mask}. Hence $\|D\|_{2\to2}\le2^{1-r}$. The claimed probability difference is $\langle 1_U,D1_V\rangle$, whose modulus is at most $2^{1-r}$ since both indicator norms are at most one.
+\end{proof}
+
+We now prove the lower bound at length $d_k$. Fix an integer bit budget $b\ge0$ and take $r=b+10$. Assume that
+\begin{equation}\label{eq:budget}
+         \alpha r\le \frac{(k/4)^k}{512 B}.
+\end{equation}
+Then $r\le k^k$ and the preceding construction is valid. Choose the near threshold
+\[
+                   s=\left\lceil 24 E_0\right\rceil .
+\]
+Under $P_0$, the induced binary words $(F(X),F(X+Z))$ have distance at most $s$ with probability at least $23/24$ by~\eqref{eq:cost} and Markov's inequality. Because $BM/k^k\ge1$, we also have
+\[
+    s\le49r BM/k^k,\qquad
+    \alpha s\le \frac{49M}{512\cdot4^k}<\frac L4.
+\]
+Under $P_1$, compare the second word $F(X+Z+w_o)$ with $F(X+w_o)$. Their distance has expectation at most $E_0$ by applying~\eqref{eq:cost} at the translated base point. With probability at least $23/24$ it is at most $s$. On this event the induced pair under $P_1$ has distance at least $L-s>\alpha s$ by~\eqref{eq:binfar} and the triangle inequality. Thus the near and far labels agree with the promise except with probability at most $1/24$ under either distribution.
+
+Suppose a randomized protocol succeeds on this promise within $b$ bits. If the worst-case cost is specified only on promised inputs, truncate at budget $b$ with any fixed output when further communication would be required; this does not change its behavior on promised inputs. Append one transmitted output bit if necessary, so that the output is a function of the transcript. On fixing all public and private random tapes, the resulting deterministic protocol has a binary communication tree of depth at most $b+1$. Pull it back through $F$ on both inputs. For each transcript its input set is a rectangle in $A\times A$: at each node of a deterministic protocol, fixing the bit restricts only the input of the sending party. The set on which the protocol answers far is consequently a disjoint union of at most $2^{b+1}$ rectangles. Lemma~\ref{lem:rectangle} shows that its far-answer probabilities under $P_0$ and $P_1$ differ by at most
+\[
+                   2^{b+1}2^{1-r}=2^{-8}.
+\]
+The same upper bound holds after averaging the random tapes. On the other hand, correctness on promised inputs gives a far-answer probability at least $(23/24)(2/3)=23/36$ under $P_1$, and at most $1-(23/24)(2/3)=13/36$ under $P_0$. The difference is at least $5/18$, a contradiction. Thus whenever~\eqref{eq:budget} holds there is a threshold for which $b$ bits do not suffice.
+
+\section{All lengths and the consequences}
+The word lengths $d_k=B(20k\cdot k^{20k})^k$ increase, and
+\[
+         \log d_k=20k^2\log k+O(k\log k),\qquad
+         \log B=O(\log k).
+\]
+For arbitrary $d\ge d_k$ we may append a common zero suffix of length $d-d_k$ to the whole word family. Appending one common letter preserves ordinary edit distance: the dynamic-programming recurrence for equal last letters $a$ expresses $\ED(xa,ya)$ as the minimum of $\ED(x,y)$, $1+\ED(xa,y)$ and $1+\ED(x,ya)$, with the last two no smaller than $\ED(x,y)$ by the triangle inequality. Repeated application proves that every distance in the family is preserved by the padding.
+
+Take $k$ so that $d_k\le d<d_{k+1}$. The estimate just proved, with padding, excludes every bit budget $b$ satisfying~\eqref{eq:budget}. In particular
+\[
+             \alpha(\CC_d(\alpha)+10)>
+                         \frac{(k/4)^k}{512B_k}.
+\]
+Here $\CC_d(\alpha)$ is a finite integer, since sending the whole word gives a uniform upper bound of $d+1$ bits. Since $\log((k/4)^k/(512B_k))=k\log k-O(k)$, the displayed asymptotics of $d_k,d_{k+1}$ imply Theorem~\ref{thm:main}.
+
+\begin{proof}[Proof of Corollary~\ref{cor:sharp}]
+For the lower bound, Theorem~\ref{thm:main} gives
+\[
+        \log A_d(b)\ge
+          \eta\sqrt{\log d\,\log\log d}-\log(b+10).
+\]
+The last term is $O_K(\log\log d)$ under the budget hypothesis.
+
+For the matching upper order, the Ostrovsky--Rabani sketch \cite[Corollary 12]{OR} supplies a one-round public-coin constant-bit protocol at approximation $\exp(O(\sqrt{\log d\,\log\log d}))$ for every positive integer near threshold and fixed error probability. It applies to a real threshold $s\ge1$ by replacing $s$ with $\lfloor s\rfloor$, since edit distances are integers, and a promised far distance is still above the corresponding far threshold. For $0<s<1$ the near case is equality, and ordinary public-coin hashing distinguishes equality from inequality in a fixed number of bits. Choose $b_0$ to cover these two upper protocols. The resulting upper bound holds for every $b\ge b_0$, as required.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:ulam}]
+The sketches in \cite[Section 1.2 and Table 1]{AIK} provide a fixed approximation factor $\alpha_0>1$ with polylogarithmic sketch size for Ulam distance, uniformly in the distance threshold. Two-party communication can simply transmit the sketches. At this same factor Theorem~\ref{thm:main} makes the worst-threshold binary edit communication complexity superpolylogarithmic.
+\end{proof}
+
+The theorem concerns the worst threshold, rather than every prescribed threshold. The proof of the lower bound uses inputs whose threshold is specified by the construction, and makes no assertion about the full optimal tradeoff when the bit budget itself is large. In particular it does not alter the known lower bounds for Ulam distance.
+
+\paragraph{Research attribution.}
+GPT-6.3 Astra assisted the research and proof preparation. The finite nested-period word construction and its geometric estimates are due to OpenAI~\cite{OAI}. The new argument is the inexpensive random displacement, suppression of root-detecting characters, and its use to obtain the communication lower bound. The matching sketch upper bound and the Ulam sketch are earlier results of Ostrovsky--Rabani and Andoni--Indyk--Krauthgamer.
+
+\begin{thebibliography}{9}
+\bibitem{AK}
+A. Andoni and R. Krauthgamer,
+The computational hardness of estimating edit distance,
+\emph{SIAM J. Comput.} \textbf{39} (2010), 2398--2429.
+\href{https://doi.org/10.1137/080716530}{doi:10.1137/080716530}.
+
+\bibitem{AJP}
+A. Andoni, T. S. Jayram and M. P\u{a}tra\c{s}cu,
+Lower bounds for edit distance and product metrics via Poincar\'e-type inequalities,
+\emph{Proc. 21st ACM--SIAM Symp. Discrete Algorithms} (2010).
+\href{https://doi.org/10.1137/1.9781611973075.17}{doi:10.1137/1.9781611973075.17}.
+
+\bibitem{AIK}
+A. Andoni, P. Indyk and R. Krauthgamer,
+Overcoming the $\ell_1$ non-embeddability barrier: Algorithms for product metrics,
+\emph{Proc. 20th ACM--SIAM Symp. Discrete Algorithms} (2009), 865--874.
+\href{https://doi.org/10.1137/1.9781611973068.94}{doi:10.1137/1.9781611973068.94}.
+
+\bibitem{OAI}
+OpenAI,
+Tree constructions for the $\ell_1$ distortion of binary edit distance,
+preprint, September 27, 2026.
+\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Tree-Constructions-for-the-l1-Distortion-of-Binary-Edit-Distance-September-27-2026/paper.pdf}{Pinned manuscript}.
+
+\bibitem{OR}
+R. Ostrovsky and Y. Rabani,
+Low distortion embeddings for edit distance,
+\emph{J. ACM} \textbf{54} (2007), Article 23.
+\href{https://doi.org/10.1145/1284320.1284322}{doi:10.1145/1284320.1284322}.
+\end{thebibliography}
+\end{document}

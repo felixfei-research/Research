@@ -1,0 +1,145 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\E}{\mathbb E}
+\newcommand{\tr}{\operatorname{tr}}
+\title{The sharp drift regularity threshold for tangential square-root diffusions}
+\author{Felix Dongting Fei}
+\date{January 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+For square-root diffusions on smooth bounded domains whose square-root noise is tangent at the boundary, we prove pathwise uniqueness under nonnegative inward depth drift and $C^{1,1}$ coefficients. In contrast, for every $0<\alpha<1$, there are $C^{1,\alpha}$ drift and smooth tangential noise on the closed unit disk, satisfying nonnegative inward depth drift, for which pathwise uniqueness and uniqueness in law fail. Independent Lipschitz tangential noise can be included in the positive result under the stated coefficient regularity. The change to square-root depth reduces comparison to a one-sided algebraic inequality; the counterexamples arise from an integrable inverse Brownian clock.
+\end{abstract}
+\section{Introduction}
+The degeneracy of a diffusion at the boundary of its state space can obstruct comparison on a prescribed Brownian path even when the coefficients are regular away from the boundary. Swart \cite{Swart} and DeBlassie \cite{DeB} studied pathwise uniqueness for square-root diffusions on balls and smooth domains; He \cite[Theorems 1--3]{He} treats several such problems, including orthants and an anisotropic ball comparison with a uniformly nonzero normal noise row. Strict inwardness permits a comparison even when the normal row vanishes \cite{Fei}. Here we determine the sharp drift regularity threshold when the normal row vanishes on the entire boundary and the inward depth drift is only nonnegative. Our conclusion concerns this tangential degeneracy class, including boundary starting points. The inverse-clock construction of nonunique solutions is related to the time-change argument of Gomez, Lee, Mueller, Neuman and Salins \cite[Theorem~3]{GLMNS} for the second-order system $\dd U=V\dd t$, $\dd V=|U|^\gamma\dd W$. Here it is the nonnegative drift of the depth that has the sharp regularity threshold.
+ 
+Let $D\subset\R^n$ be bounded with smooth boundary and let $h$ be a smooth defining function, positive in $D$, zero on $\partial D$, with $\nabla h\ne0$ on $\partial D$. Smooth functions on the closed domain may be understood as restrictions from a neighborhood. Consider
+\begin{equation}\label{eq}
+ \dd X=b(X)\dd t+\sqrt{h(X)}S(X)\dd W+T(X)\dd B ,
+\end{equation}
+where $W,B$ are independent Brownian motions of the indicated column dimensions of $S,T$. The depth drift and square-root normal row are
+\[
+ d=b\cdot\nabla h+\tfrac12\tr\big((hSS^{\mathsf T}+TT^{\mathsf T})D^2h\big),
+ \qquad R=S^{\mathsf T}\nabla h.
+\]
+Assume $T^{\mathsf T}\nabla h=0$ throughout $\overline D$, $R=0$ on $\partial D$, and $d\ge0$ there. The independent term may be omitted by setting $T=0$.
+\begin{theorem}\label{positive}
+If $b,S,T$ are $C^{1,1}$ on $\overline D$ in \eqref{eq}, then pathwise uniqueness holds among continuous $\overline D$-valued solutions from any common start. More generally, near the boundary it is enough that $b,S,T$ are Lipschitz and, in smooth coordinates $(y,u)$ with $u=h$, the functions
+\[
+ L(y,u)=R(y,u)/u,\qquad
+ D_1(y,u)=(d(y,u)-d(y,0))/u,\qquad
+ \sqrt{d(y,0)}
+\]
+admit locally Lipschitz extensions to $u=0$.
+\end{theorem}
+\begin{theorem}\label{negative}
+For each $1\le\beta<2$ there are coefficients on the closed unit disk with $T=0$, $S$ smooth and $b$ Lipschitz (of class $C^{1,\beta-1}$ when $\beta>1$), satisfying
+\[
+ S^{\mathsf T}\nabla h=0\quad\text{throughout the disk},
+ \qquad b\cdot\nabla h\ge0\quad\text{on the circle},
+ \qquad h(x)=1-|x|^2,
+\]
+for which \eqref{eq} has both a constant and a nonconstant solution from the same boundary point on a common Brownian filtration, and these have distinct laws.
+\end{theorem}
+The drift regularity $C^{1,1}$ in Theorem~\ref{positive} is therefore sharp in the Hölder scale, even if $T=0$ and the matrix $S$ is smooth. No strict positivity of the boundary drift is required in the positive result.
+ 
+\section{Comparison in square-root depth}
+Work in a boundary chart with coordinates $(y,u)$, $u=h\ge0$. We may stop a pair of solutions together before either leaves a smaller compact coordinate neighborhood. All coefficients below can then be bounded on the larger neighborhood. The drift of $u$ is
+\[
+ d(y,u)=g(y)+uD_1(y,u),\qquad g(y)=d(y,0)\ge0,
+\]
+and its noise is $u^{3/2}L(y,u)\cdot\dd W$. The full tangential coordinate equation has bounded locally Lipschitz drift and noise of the form $\sqrt u\,S_1(y,u)\dd W+T_1(y,u)\dd B$, with $S_1,T_1$ locally Lipschitz, by It\^o's formula. These assertions follow directly under the stated quotient hypotheses. Under the $C^{1,1}$ assumptions the two quotients are locally Lipschitz by integrating their corresponding first $u$-derivatives along the normal coordinate segment. Also, $g$ is nonnegative and $C^{1,1}$ on the boundary chart. The local inequality $|\nabla g|^2\le Cg$ follows from Taylor's upper estimate in the negative gradient direction, shrinking the chart if needed and bounding $g$ away from zero where the optimal step would leave it. Applying the bound to $\sqrt{g+\varepsilon}$ and letting $\varepsilon\downarrow0$ proves the required local Lipschitz property of $\sqrt g$.
+ 
+Put $q=\sqrt u$. We justify the following equation even when $q=0$:
+\begin{equation}\label{q}
+ \dd q=\left(\frac{g(y)}{2q}+\frac{qD_1(y,q^2)}2
+                   -\frac{q^3|L(y,q^2)|^2}8\right)\dd t
+                +\frac{q^2}2L(y,q^2)\cdot\dd W.
+\end{equation}
+The first quotient is defined as zero when $g=q=0$. Apply It\^o's formula to $\sqrt{u+\varepsilon}$ before the common stop. The term $g(y)/(2\sqrt{u+\varepsilon})$ is nonnegative and increases to its extended limit as $\varepsilon\downarrow0$. All the other drift terms are bounded uniformly in $\varepsilon$; for example
+\[
+ \frac{u|D_1|}{2\sqrt{u+\varepsilon}}\le C\sqrt u,
+ \qquad
+ \frac{u^3|L|^2}{8(u+\varepsilon)^{3/2}}\le Cu^{3/2}.
+\]
+The martingale has uniformly bounded integrand. Taking expectations shows the integral of the nonnegative term is bounded uniformly on each finite stopped time interval. Monotone convergence yields a finite integral of its limit almost surely, and shows $g(y)=0$ for almost every time with $u=0$ before the stop. Dominated convergence applies to the remaining drift integrals and the stochastic integrals converge in $L^2$ uniformly on compact time intervals by the martingale maximal inequality. Thus \eqref{q} holds with the specified quotient convention, and the singular drift is time-integrable. The same reasoning applies to each of the two stopped solutions.
+ 
+For two nonnegative depths $q,Q>0$ and $a,b\ge0$, the comparison identity is
+\begin{equation}\label{algebra}
+ (q-Q)\left(\frac{a^2}{q}-\frac{b^2}{Q}\right)
+ =a^2+b^2-a^2\frac{Q}{q}-b^2\frac{q}{Q}
+ \le(a-b)^2.
+\end{equation}
+If $q=0$ and $a=0$ the left side, with the quotient convention above, is exactly $b^2$ for $Q>0$. The symmetric case and both-zero case also satisfy the inequality. Hence \eqref{algebra} applies for almost every time to the singular drifts of the two processes, with $a=\sqrt{g(y)}$, $b=\sqrt{g(z)}$.
+ 
+All the other terms in \eqref{q}, and all coefficients of the tangential equation in $(y,q)$, are Lipschitz on the stopped neighborhood. For two solutions $(y,q)$ and $(z,Q)$ on the same Brownian filtration, apply It\^o's formula to $|y-z|^2+(q-Q)^2$. The singular drift product is bounded above by $|\sqrt{g(y)}-\sqrt{g(z)}|^2$ by \eqref{algebra}; all other drift and quadratic-variation terms are bounded above by a constant times the same squared discrepancy. The martingale is square-integrable after stopping. Upon taking expectations, the singular integral is legitimate by the integrability already proved, and Gronwall's inequality gives equality of the stopped solutions from a common start.
+ 
+In the interior the coefficients of \eqref{eq} are locally Lipschitz, so the usual comparison applies. Local comparisons imply global comparison on the compact state space: choose a finite cover by smaller chart neighborhoods and interior balls with their closures in larger neighborhoods, and a common positive radius such that from any point one of the larger neighborhoods contains its ball of that radius. Restart the pair at its common position whenever one process first leaves such a ball, choosing from the finite cover measurably. The stopped comparison, with zero initial discrepancy, applies also from a stopping time by the same estimates for the shifted integrals. Infinitely many successive exits with displacements of the fixed radius cannot occur on a finite interval by continuity. This proves Theorem~\ref{positive}.
+ 
+\section{An inverse-clock counterexample}
+Fix $1\le\beta<2$. The local model in angular and depth coordinates is
+\begin{equation}\label{local}
+ \dd y=\chi(y,u)\sqrt u\dd W,\qquad
+ \dd u=\chi(y,u)^2|y|^\beta\dd t,\qquad (y_0,u_0)=(0,0),
+\end{equation}
+where $\chi$ is a smooth nonnegative cutoff, equal to one near $(0,0)$, strictly positive on $|y|<a,0\le u<a$, zero on $|y|=a$ or $u=a$ and outside this rectangle, with $0<a<1/4$. Such a cutoff is smooth across the degenerate edge $u=0$ as well. The origin is a constant solution.
+ 
+Let $\mathcal B$ be a standard Brownian motion in a clock variable $v$. Define
+\[
+ H(v)=\left(2\int_0^v|\mathcal B(s)|^\beta\dd s\right)^{1/2}.
+\]
+Almost surely $H(v)>0$ for all $v>0$. For $v>0$ Jensen's inequality gives
+\[
+ \int_0^v |\mathcal B(s)|^\beta\dd s
+ \ge v\left|v^{-1}\int_0^v\mathcal B(s)\dd s\right|^\beta .
+\]
+The average is centered Gaussian with variance $v/3$, so
+\[
+ \E H(v)^{-1}\le C_\beta v^{-1/2-\beta/4}.
+\]
+The constant is finite since the inverse Gaussian moment of order $\beta/2<1$ exists. The exponent is strictly less than one, so $\int_0^c H(v)^{-1}\dd v<\infty$ almost surely for every finite $c>0$.
+ 
+Let $\tau$ be the first clock time at which $|\mathcal B|=a$ or $H=a$. This is a finite positive stopping time almost surely. For $0\le v<\tau$ define
+\[
+ t(v)=\int_0^v \frac{\dd s}{\chi(\mathcal B(s),H(s))^2 H(s)}.
+\]
+The integral is finite for every $v<\tau$: near zero this follows from the estimate just proved and $\chi=1$, and elsewhere by positivity and continuity. It is strictly increasing, continuous, and $t(0)=0$. Write $t_*=\lim_{v\uparrow\tau}t(v)\in(0,\infty]$. Let $A(t)$ denote the inverse of $t(v)$ up to $t_*$, and put $A(t)=\tau$ for $t\ge t_*$ if $t_*<\infty$. The random time $A(t)$ is a stopping time for the clock filtration, since the increasing clock is adapted. Set
+\[
+ y_t=\mathcal B(A(t)),\qquad u_t=H(A(t)).
+\]
+The inverse clock is locally Lipschitz, since the reciprocal of its strictly positive derivative on the open active interval is at most $a\sup\chi^2$. It satisfies $A'(t)=\chi(y_t,u_t)^2u_t$ almost everywhere, also after stopping, when $\chi=0$. The stopped time changed Brownian motion $y$ is a continuous bounded martingale with bracket $A$. In the time changed filtration, extended with an independent Brownian motion, define a Brownian driver using the stochastic integral of $1/(\chi\sqrt u)$ against $y$ on the predictable set $\chi\sqrt u>0$, and the independent Brownian motion on its complement. This integral is well-defined by its bracket, which is exactly the time spent in the first set. The two integrals are orthogonal and their sum has bracket $t$, hence is a Brownian motion by L\'evy's characterization. It gives the first equation of \eqref{local}.
+ 
+For $v>0$, $H'(v)=|\mathcal B(v)|^\beta/H(v)$, and the chain rule away from the initial time, or direct substitution in the increasing clock, yields
+\[
+ u_t=\int_0^t\chi(y_s,u_s)^2|y_s|^\beta\dd s
+\]
+on the active interval and after stopping. At zero this follows by continuity, since the integrand is bounded. Thus \eqref{local} holds globally in the closed rectangle. This solution is nonconstant: for every $t>0$, $A(t)>0$ and $H(A(t))>0$ almost surely. The constant solution is adapted to the same filtration and solves \eqref{local} with precisely the same Brownian driver.
+ 
+To realize the model on the unit disk use the smooth chart
+\[
+ F(y,u)=\sqrt{1-u}\,(\cos y,\sin y),\qquad h(F(y,u))=u.
+\]
+On the chart define
+\[
+ \begin{split}
+ S(F(y,u))&=\chi(y,u)\partial_yF(y,u),\\
+ b(F(y,u))&=\chi(y,u)^2|y|^\beta\partial_uF(y,u)
+                  +\tfrac12 u\chi(y,u)^2\partial_{yy}F(y,u).
+ \end{split}
+\]
+Extend these coefficients by zero outside the chart. The cutoff has support strictly inside the chart in the tangential and upper-depth directions. The coefficients have the claimed regularity, including at the chart edges. The vector $\partial_yF$ is tangent to every depth circle; at $u=0$ the inward depth drift is $\chi^2|y|^\beta\ge0$. It\^o's formula shows that $F(y_t,u_t)$ solves \eqref{eq} with the same prescribed driver as the constant solution $F(0,0)$. Both stay in the closed disk. Their laws differ since the former has positive depth at every positive deterministic time while the latter never leaves the boundary. This proves Theorem~\ref{negative}.
+ 
+\paragraph{Acknowledgment.} OpenAI models assisted with the mathematical exploration and preparation of the manuscript.
+\begin{thebibliography}{9}
+\bibitem{Swart} J. M. Swart, Pathwise uniqueness for a SDE with non-Lipschitz coefficients, \emph{Stochastic Process. Appl.} 98 (2002), 131--149.
+\bibitem{DeB} D. DeBlassie, Uniqueness for diffusions degenerating at the boundary of a smooth bounded set, \emph{Ann. Probab.} 32 (2004), 3167--3190, \href{https://arxiv.org/abs/math/0503590}{arXiv:math/0503590}.
+\bibitem{He} Z. He, Pathwise uniqueness for square-root diffusions on orthants and balls, preprint, December 2026, \href{https://worldresearchstate.com/research/papers/WRS-P011297/v/1/}{WRS-P011297-v1}.
+\bibitem{GLMNS} A. Gomez, J. J. Lee, C. Mueller, E. Neuman and M. Salins, On uniqueness and blowup properties for a class of second order SDEs, \emph{Electron. J. Probab.} 22 (2017), paper 72, \href{https://arxiv.org/abs/1702.07419}{arXiv:1702.07419}.
+\bibitem{Fei} F. D. Fei, Pathwise uniqueness for strictly inward square-root diffusions without ellipticity, companion manuscript, 2027.
+\end{thebibliography}
+\end{document}

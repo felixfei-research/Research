@@ -1,0 +1,183 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.86in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Lie}{\operatorname{Lie}}
+\title{The Henigman--Karshon non-isotropic orbit conjecture}
+\author{Felix Fei}
+\date{January 2, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove the conjecture of Henigman and Karshon that, for an effective symplectic action of an $m$-torus on a closed connected $2n$-manifold, every non-Hamiltonian subcircle has infinite-order orbit class whenever $m\ge n+r-1$, where $2r$ is the rank of the symplectic form along the torus orbits. A symplectic subtorus of dimension $2r$ admits a compact smooth transversal obtained by an equivariant rationalization of closed connection forms. Subtracting the vertical symplectic form gives a symplectic form on the transversal with an isotropic action of an $(m-2r)$-torus. The transversal lifts to a finite product covering of the original manifold, so the known isotropic-orbit theorem gives the claimed obstruction without an orbifold classification. The same reduction proves concavity, not just log-concavity, of the Duistermaat--Heckman density of a proper Hamiltonian torus action with residual complexity at most one after removing an arbitrary commuting symplectic torus.
+\end{abstract}
+
+\section{The non-isotropic orbit conjecture}
+
+Let $(M,\omega)$ be a closed connected symplectic manifold, and let $T$ be a torus acting effectively and symplectically on $M$. Write $\mathfrak t=\Lie(T)$ and $X_\xi$ for the infinitesimal action of $\xi\in\mathfrak t$. The alternating form on $\mathfrak t$ defined by
+\[
+ \Omega_T(\xi,\eta)=\omega_x(X_\xi(x),X_\eta(x))
+\]
+does not depend on $x\in M$: the actions commute and preserve $\omega$, so $\iota_{X_\xi}\omega$ is closed and invariant and its evaluation on $X_\eta$ is constant. Denote its rank by $2r$. A subcircle with generator $\xi$ is Hamiltonian precisely when the closed one-form $\iota_{X_\xi}\omega$ is exact.
+
+Henigman and Karshon \cite[Theorem 1.3]{hk} proved that if the $T$-orbits are isotropic, $\dim M=2n$, and $\dim T\ge n-1$, then the orbit loops of every non-Hamiltonian subcircle have infinite order in $\pi_1(M)$. Their Conjecture 8.5 asks for the corresponding statement when the orbit form has positive rank, with the dimension hypothesis adjusted by half that rank. A related earlier fixed-point theorem of Lin and Pelayo \cite[Theorem 1]{linpelayo} concerns a complexity-two action admitting a commuting symplectic two-torus with symplectic orbits; it does not decide the torsion of arbitrary subcircle orbit classes. We prove this conjecture in full, with the effectiveness convention used in their paper.
+
+\begin{theorem}[Henigman--Karshon Conjecture 8.5]\label{thm:main}
+Let an $m$-dimensional torus $T$ act effectively and symplectically on a closed connected $2n$-dimensional symplectic manifold $(M,\omega)$. Let $2r=\operatorname{rank}\Omega_T$. If
+\[
+ m\ge n+r-1,
+\]
+then for every non-Hamiltonian subcircle of $T$, at every point of $M$ its orbit loop represents an element of infinite order in $\pi_1(M)$. In particular no positive iterate of its orbit inclusion is null-homotopic.
+\end{theorem}
+
+The proposed strategy in \cite[Remark 8.7]{hk} was to quotient by a symplectic subtorus of dimension $2r$ and apply an isotropic-orbit argument on the resulting complexity-one symplectic orbifold. That strategy would require an orbifold version of a Moser theorem. We instead pass to a compact smooth submanifold transverse to these symplectic orbits and retain the full isotropic action on it. The key is an equivariant version of the rational closed-one-form construction of Tischler \cite{tischler}. The topological product-cover principle for homologically injective torus actions is classical, due to Conner--Raymond (see \cite[Theorem 5.8]{lo}); we give the smooth construction and keep track of the symplectic forms and the remaining action. Compare the classification of symplectic-orbit actions by Duistermaat and Pelayo \cite[Theorem 4.2]{dp}, which obtains a compact symplectic transversal by changing the invariant form and its orthogonal connection. Here we keep the original form and use a rationalized transverse fiber, its separately defined horizontal form, and the faithful residual torus action.
+
+\section{A compact symplectic transversal}
+
+The construction here does not require the dimension inequality of Theorem~\ref{thm:main}.
+
+\begin{proposition}\label{prop:split}
+Suppose $2r>0$. There exist subtori $A,B\subset T$, of dimensions $2r$ and $m-2r$ respectively, a compact connected manifold $N$ with a symplectic form $\beta_N$, and an equivariant finite smooth covering
+\[
+ F:A\times N\longrightarrow M,\qquad F(a,x)=a\cdot x,
+\]
+where $A\times B\to T$ is the multiplication isogeny, $A$ acts on the first factor by translations, and $B$ acts effectively and symplectically on $(N,\beta_N)$ with isotropic orbits. Here $N$ is a submanifold of $M$, and $\dim N=2n-2r$. There are closed one-forms $\gamma_i$ on $N$ and a nondegenerate constant skew matrix $W=(W_{ij})_{1\le i,j\le2r}$ such that
+\begin{equation}\label{eq:product}
+ F^*\omega=\operatorname{pr}_N^*\beta_N+
+ \frac12\sum_{i,j}W_{ij}(d\theta_i+\gamma_i)\wedge(d\theta_j+\gamma_j),
+\end{equation}
+where $d\theta_i$ are invariant one-forms on $A$ dual to a lattice basis of $\Lie(A)$ and the $\gamma_i$ are understood as pulled back to $A\times N$.
+\end{proposition}
+\begin{proof}
+Choose a rational subspace $\mathfrak a\subset\mathfrak t$ of dimension $2r$ on which $\Omega_T$ is nondegenerate. Such subspaces exist because the nondegeneracy condition is open on the appropriate Grassmannian and rational subspaces are dense (the actual rank is $2r$). Let $A$ be the corresponding closed connected subtorus, and choose a basis $a_1,\dots,a_{2r}$ of its integral lattice, normalized so that the infinitesimal actions have period one. Let
+\[
+ W_{ij}=\Omega_T(a_i,a_j),\qquad
+ \alpha_i=\iota_{X_{a_i}}\omega,\qquad
+ \vartheta_i=\sum_j(W^{-1})_{ij}\alpha_j .
+\]
+Each $\alpha_i$ and $\vartheta_i$ is invariant and closed, by Cartan's formula and commutativity. Since $\alpha_i(X_{a_j})=W_{ij}$, we have $\vartheta_i(X_{a_j})=\delta_{ij}$. In particular $A$ acts locally freely and its tangent distribution $\mathcal A\subset TM$ is symplectic at every point.
+
+Define the invariant closed two-form
+\begin{equation}\label{eq:beta}
+ \beta=\omega-\frac12\sum_{i,j}W_{ij}\vartheta_i\wedge\vartheta_j .
+\end{equation}
+It vanishes upon contraction with each $X_{a_i}$. Indeed $\frac12\sum W_{ij}\vartheta_i\wedge\vartheta_j$ agrees with $\omega$ on $\mathcal A$ and, by the definition of $\vartheta$ through the symplectic duals, has the same pairing between any vector of $\mathcal A$ and any ambient vector as $\omega$. On $\mathcal A^\omega$, all $\vartheta_i$ vanish and $\beta$ equals $\omega$. Thus $\ker\beta=\mathcal A$, and the restriction of $\beta$ to every transverse complement of $\mathcal A$ is nondegenerate.
+
+The form $\beta$ also vanishes on pairs of infinitesimal vectors of the entire $T$-action. In fact the algebraic splitting
+\[
+ \mathfrak t=\mathfrak a\oplus\ker\Omega_T
+\]
+follows from the maximal-rank nondegenerate choice of $\mathfrak a$. For $\xi=a+\kappa$ and $\eta=a'+\kappa'$ in this splitting, $\Omega_T(\xi,\eta)=\Omega_T(a,a')$, and their $\vartheta$ evaluations are exactly the coordinates of $a,a'$ in the chosen basis. The subtraction in \eqref{eq:beta} cancels that pairing.
+
+Now choose invariant closed one-forms $\alpha'_1,\dots,\alpha'_{2r}$ with rational de Rham cohomology classes, arbitrarily close to $\alpha_1,\dots,\alpha_{2r}$. This is possible by approximating the classes by rational linear combinations of a finite set of closed representatives of a rational basis of $H^1(M;\R)$, retaining the exact parts of the $\alpha_i$, and then averaging these approximants over $T$. The averaging preserves the cohomology classes because the connected torus acts by diffeomorphisms isotopic to the identity, and it preserves closeness to the invariant original forms. In particular choose them close enough so that the matrix $(\alpha'_i(X_{a_j}))_{ij}$ remains invertible; its entries are constant, by Cartan's formula applied to each invariant closed form. This step does not change $\omega$ or its orbit rank.
+
+Multiplying each $\alpha'_i$ by a positive integer gives invariant closed forms $\lambda_i$ with integral periods, whose evaluations on the $A$-directions still form an invertible matrix. They define a smooth map
+\[
+ p:M\longrightarrow\T^{2r}=(\R/\mathbb Z)^{2r},
+ \qquad
+ p_i(x)=\left[\int_{x_*}^x \lambda_i\right].
+\]
+This is independent of the choice of path modulo $\mathbb Z$. It has differential $(\lambda_i)$ and is a submersion because its differential is invertible on $\mathcal A$.
+
+For any $t\in T$, the difference $p(t\cdot x)-p(x)$ is constant in $x$: its differential is zero since all $\lambda_i$ are invariant, and $M$ is connected. Thus $p$ is equivariant for a smooth homomorphism $\chi:T\to\T^{2r}$. Its differential in the direction $\xi$ has components $\lambda_i(X_\xi)$. The restriction $\chi|_A$ is a covering homomorphism onto $\T^{2r}$ since its differential is invertible. Put $B=(\ker\chi)^0$, the identity component of its kernel. This is a subtorus of dimension $m-2r$, its Lie algebra is complementary to $\mathfrak a$, and multiplication $A\times B\to T$ is surjective with finite kernel.
+
+Fix any connected component $N$ of a fiber of $p$; it is a compact closed smooth submanifold of dimension $2n-2r$, transverse to $\mathcal A$. The restriction $\beta_N=\beta|_N$ is symplectic by the complement property, and the connected torus $B$ acts on $N$ (it preserves the fiber and hence each component). Its action is symplectic for $\beta_N$ by invariance, and its orbits are isotropic by the cancellation already proved for $\beta$.
+
+The action map $F:A\times N\to M$ is a local diffeomorphism: at $(1,x)$ its differential is the direct sum of the $A$-tangent directions and $T_xN$, and translation by $a$ proves the assertion at every $(a,x)$. Its compact domain and connected target ensure that its image is nonempty, open and closed. Being proper and a local diffeomorphism, it is a finite covering. If an element of $B$ acts trivially on $N$, it commutes with $A$ and thus fixes the entire image of $F$. By effectiveness on $M$, it is the identity. Hence the $B$-action on $N$ is effective.
+
+Finally $F^*\beta=\operatorname{pr}_N^*\beta_N$ by invariance and vanishing on the $A$-directions, and $F^*\vartheta_i=d\theta_i+\operatorname{pr}_N^*(\vartheta_i|_N)$. Formula \eqref{eq:product} now follows from \eqref{eq:beta} with $\gamma_i=\vartheta_i|_N$, which is closed. The action map is equivariant under multiplication $A\times B\to T$ by commutativity. This proves the proposition.
+\end{proof}
+
+\section{Infinite-order orbit classes}
+
+We now prove Theorem~\ref{thm:main}. For $r=0$ the assertion is exactly \cite[Theorem 1.3]{hk}. Suppose $r>0$, and use Proposition~\ref{prop:split}. Let $C\subset T$ be a circle with primitive lattice generator $\xi$ and suppose that at some point $x$ a positive iterate of the orbit map of this circle is null-homotopic. The composed circle orbit in the base torus of $p$ is the path $\chi(\exp(t\xi))\cdot p(x)$. Its class in the free abelian group $\pi_1(\T^{2r})$ is the image of the original orbit, so its positive iterate is zero only if it is itself zero. Equivalently $d\chi(\xi)=0$, so $C\subset B=(\ker\chi)^0$.
+
+Likewise, the periodic orbit map has vanishing period against every original closed one-form $\alpha_i$ because a nonzero multiple of its homotopy class is trivial. But each period for the uniterated orbit map is $\alpha_i(X_\xi)=\Omega_T(a_i,\xi)$, independent of the point and time. Therefore $\vartheta_i(X_\xi)=0$ for every $i$. Contracting \eqref{eq:beta} gives the exact identity on the original manifold
+\begin{equation}\label{eq:contraction}
+ \iota_{X_\xi}\omega=\iota_{X_\xi}\beta.
+\end{equation}
+This identity is the reason to use the original connection forms, rather than their rational approximations, for the vertical subtraction.
+
+Choose the fiber component $N$ through the point $x$. The same orbit map stays in $N$, because $C\subset B$. The loop in $N$ repeated the indicated number of times lifts as the loop $(1,\exp(t\xi)\cdot x)$ in the covering $A\times N$ of $M$. Covering-space injectivity of fundamental groups shows that this loop is null-homotopic in $A\times N$, hence in $N$ by projection. Equivalently the orbit class of the $C$-action on $N$ has finite order.
+
+There are no nontrivial circles to consider if $B$ is trivial. Otherwise put $n'=n-r$. The symplectic manifold $(N,\beta_N)$ has dimension $2n'$, and by Proposition~\ref{prop:split} the isotropic faithful $B$-action satisfies
+\[
+ \dim B=m-2r\ge n-r-1=n'-1 .
+\]
+Thus Henigman and Karshon \cite[Theorem 1.3]{hk} imply that the action of $C$ on $(N,\beta_N)$ is Hamiltonian. For completeness the surface case follows from the usual classification of effective circle actions on closed oriented surfaces: an action with fixed points is a rotation on a sphere and is Hamiltonian; without fixed points the action is free with torus total space and its orbit class has infinite order. For $n'=0$, the faithful action on a point is trivial.
+
+There is accordingly a smooth real function $u$ on $N$ with $\iota_{X_\xi|_N}\beta_N=du$. Invariance and $F^*\beta=\operatorname{pr}_N^*\beta_N$ give, together with \eqref{eq:contraction},
+\[
+ F^*(\iota_{X_\xi}\omega)
+   =\operatorname{pr}_N^*(\iota_{X_\xi|_N}\beta_N)
+   =d(u\circ\operatorname{pr}_N).
+\]
+Pullback under a finite covering is injective in real de Rham cohomology, as follows for example by summing a primitive over the sheets and dividing by the degree. Hence $\iota_{X_\xi}\omega$ is exact on $M$. This proves that $C$ was Hamiltonian, establishing the contrapositive.
+
+We have shown that every non-Hamiltonian circle action has infinite-order orbit map at every point. If the actual geometric orbit has a finite stabilizer, its once-traversed embedded-circle loop is traversed a positive finite number of times by the orbit map. If its fundamental group class had finite order, so would that of the orbit map. A fixed orbit has constant orbit map. Both are excluded, giving the stated geometric-orbit assertion and completing the proof.
+
+\begin{corollary}
+Under the hypotheses of Theorem~\ref{thm:main}, the Lie algebra of every stabilizer is contained in the maximal Hamiltonian Lie subalgebra of $T$. In particular any closed subtorus whose Lie algebra intersects the Hamiltonian Lie subalgebra trivially acts locally freely.
+\end{corollary}
+\begin{proof}
+If a stabilizer Lie algebra is not contained in the Hamiltonian Lie subalgebra, some circle in the identity component of that stabilizer is non-Hamiltonian, since the lattice generators span its Lie algebra and exactness is linear in the generator. Its fixed-point orbit is constant, contradicting Theorem~\ref{thm:main}. The assertion for complementary subtori follows by taking intersections of stabilizer Lie algebras.
+\end{proof}
+
+
+\section{Concavity of Duistermaat--Heckman densities}
+
+The same construction also identifies the local Duistermaat--Heckman measure after removal of a commuting symplectic torus, including in the noncompact setting with a proper momentum map. In particular, it strengthens the log-concavity result in \cite[Theorem 2]{linpelayo}, which treated a commuting two-torus.
+
+\begin{theorem}\label{thm:dh}
+Let $(M^{2n},\omega)$ be a connected symplectic manifold equipped with an effective Hamiltonian action of a torus $H$ of dimension $k$, with proper momentum map $\mu:M\to\mathfrak h^*$. Suppose the list of stabilizers of the $H$-action is finite and that there is a commuting effective symplectic action of a torus $A$ of dimension $2r$ with symplectic orbits. If
+\[
+ n-r-1\le k\le n-r ,
+\]
+then the Duistermaat--Heckman density of $H$ is concave on the interior of $\mu(M)$. More precisely, it is affine on each regular chamber when $k=n-r-1$, and constant on each regular chamber when $k=n-r$. It therefore has a log-concave representative supported on $\mu(M)$.
+\end{theorem}
+\begin{proof}
+The case $k=0$ is void, with the moment image a point. For $k>0$, the image of $\mu$ is a full-dimensional convex polyhedron by the proper momentum map convexity theorem (see \cite[Theorem 3]{linpelayo}); effectiveness ensures that the free orbit stratum is nonempty. Write $X_\xi$ for an infinitesimal vector of $H$ and $X_a$ for an infinitesimal vector of $A$. Their symplectic pairing is constant by commutativity. For integral $a$, integration around its closed orbit gives zero because $\iota_{X_\xi}\omega$ is exact. Hence
+\begin{equation}\label{eq:crosszero}
+ \omega(X_\xi,X_a)=0
+ \quad\text{for every }\xi\in\mathfrak h,\ a\in\mathfrak a .
+\end{equation}
+In particular $\mu$ is $A$-invariant, and the intersection of the two tori (viewed as groups of diffeomorphisms) is finite: a vector in the intersection of their Lie algebras pairs trivially with $\mathfrak a$ by \eqref{eq:crosszero}, whereas the form on $\mathfrak a$ is nondegenerate. They generate a torus of dimension $2r+k$. Define $\alpha_i,\vartheta_i,\beta$ from the symplectic $A$-directions by precisely the formulas in Proposition~\ref{prop:split}. In this setting $\ker\beta=\mathcal A$, and $\iota_{X_\xi}\omega=\iota_{X_\xi}\beta$ by \eqref{eq:crosszero}.
+
+Let $D\subset\mathfrak h^*$ be a small closed ball around any regular value in the image, with all values of $D$ regular. Such balls exist because $\mu$ is proper, so the critical value set is closed. Each connected component $M_0$ of $\mu^{-1}(D)$ is a compact manifold with boundary, preserved by both connected tori. Both actions are tangent to the boundary. There are finitely many components, and both torus actions are effective on each component: averaging a Riemannian metric on the ambient connected manifold gives an invariant metric, and an isometry that is the identity on a nonempty open set is the identity everywhere.
+
+We adapt the rationalization in Proposition~\ref{prop:split} to retain the $H$-action on a compact transversal. On $M_0$, take the rational linear subspace of $H^1(M_0;\R)$ defined by the condition that all periods along the orbit loops of $H$ vanish. It is rational because these conditions are pairings with the integral homology classes of the finitely many lattice generators of $H$; the homology classes of their orbit loops do not depend on the basepoint in the connected $M_0$. The classes of $\alpha_i$ belong to this subspace by \eqref{eq:crosszero}. Approximate them by rational classes \emph{in this subspace}, by smooth closed representatives as before and average over the two commuting tori. After multiplying by positive integers, the resulting invariant closed integral forms $\lambda_i$ pair invertibly with the $A$-directions and have zero evaluation on the $H$-directions. For the latter assertion, this evaluation is constant by invariance and closedness and is its period on the associated integral orbit loop. Consequently the torus-valued map $p$ defined by their integrals on $M_0$ is equivariant for $A$ with a covering homomorphism on the target torus, and invariant under $H$. Its differential remains invertible on $\mathcal A$ even along the boundary.
+
+Choose a connected component $N$ of a fiber of $p$. It is a compact smooth manifold with boundary, transverse to $\mathcal A$, and its interior maps to the interior of $M_0$. The restriction $\beta_N$ is symplectic there and nondegenerate also at the boundary, and $H$ acts effectively on $N$. Exactly as in Proposition~\ref{prop:split}, the map $F:A\times N\to M_0$ is a proper local diffeomorphism, including at the boundary, and hence a surjective finite covering. At a boundary point this follows from the complementary tangent spaces, the invertibility of $dp$ on the $A$-directions tangent to the boundary, and the fact that the action preserves the boundary and interior of $M_0$. The momentum map pulls back as
+\[
+ \mu\circ F=\mu_N\circ\operatorname{pr}_N,\qquad \mu_N=\mu|_N.
+\]
+The $H$-action on $(N,\beta_N)$ is Hamiltonian with this momentum map since $\iota_{X_\xi}\beta_N=(\iota_{X_\xi}\omega)|_N$. Every value in the interior of $D$ is regular there, by regularity on $M_0$ and the covering property.
+
+Formula \eqref{eq:product} holds on this covering with the same proof. In its top exterior power, only the term with $\beta_N^{n-r}$ and $r$ copies of the vertical two-form can survive. Every factor $\gamma_i$ in this term vanishes after wedging with the top-degree form $\beta_N^{n-r}$ on $N$. Thus, with the symplectic orientation on $A$ determined by $W$, we have the exact identity
+\[
+ F^*\frac{\omega^n}{n!}
+ =\operatorname{pr}_A^*
+   \left(\frac{\left(\frac12\sum W_{ij}d\theta_i\wedge d\theta_j\right)^r}{r!}\right)
+   \wedge\operatorname{pr}_N^*\frac{\beta_N^{n-r}}{(n-r)!}.
+\]
+Integration and division by the degree of $F$ show that the pushforward of the Liouville measure from $M_0$ is a constant positive multiple of the pushforward of the Liouville measure from $N$ by $\mu_N$, on the interior of $D$. In dimension $2(n-r)$ the Hamiltonian $H$-action has complexity $n-r-k\le1$. The Duistermaat--Heckman theorem, applied on this open regular chamber, makes its density affine if the complexity is one and constant if it is zero: the cohomology classes of the reduced symplectic forms vary affinely and their volume polynomial has degree at most the complexity. The restrictions to the interiors have proper momentum maps into the interior of $D$, so the usual local regular-value statement applies. Summing over the finitely many components of $\mu^{-1}(D)$ shows that the original density has this same affine or constant property near every regular value. It is consequently affine or constant on each connected regular chamber.
+
+It remains to combine the chamber formulas. For the given proper momentum map and finite stabilizer list, the wall-crossing theorem of Guillemin--Lerman--Sternberg in its noncompact proper form \cite[Theorem 11 and Proposition 12]{linpelayo} gives nonpositive jumps in the directed first derivative across each transverse interior wall. The density is continuous in the interior of the image by the usual wall-crossing formula (an interior wall cannot have a one-sided rank-one normal slice, since a proper Hamiltonian torus momentum map is open onto its image by \cite[Theorem 3.16]{benoist}). The chamber walls are locally finite: over any compact subset of the moment image the preimage is compact, with finitely many orbit types and finitely many local moment-model charts whose wall images are polyhedral. On a generic segment inside the image the density is piecewise affine with nonincreasing slopes, and hence concave. Continuity extends this inequality to all segments in the interior by perturbing their endpoints. This proves the concavity. Positivity at regular values and concavity imply log-concavity on the interior. Assigning density zero on the complement of the interior, including its boundary of Lebesgue measure zero, gives a log-concave representative of the pushforward measure.
+\end{proof}
+
+\paragraph{Acknowledgment.} AI assistance was used in mathematical exploration and writing. The author is responsible for the claims.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{hk} R. Henigman and Y. Karshon, \emph{Symplectic torus actions with non-contractible orbits}, arXiv:2607.21159v1, July 23, 2026.
+\bibitem{linpelayo} Y. Lin and \'{A}. Pelayo, \emph{Log-concavity and symplectic flows}, Math. Res. Lett. \textbf{22} (2015), 501--527.
+\bibitem{benoist} Y. Benoist, \emph{Actions symplectiques de groupes compacts}, Geom. Dedicata \textbf{89} (2002), 181--245.
+\bibitem{dp} J. J. Duistermaat and A. Pelayo, \emph{Topology of symplectic torus actions with symplectic orbits}, Rev. Mat. Complut. \textbf{24} (2011), 59--81.
+\bibitem{tischler} D. Tischler, \emph{On fibering certain foliated manifolds over $S^1$}, Topology \textbf{9} (1970), 153--154.
+\bibitem{lo} G. Lupton and J. Oprea, \emph{Cohomologically symplectic spaces: toral actions and the Gottlieb group}, Trans. Amer. Math. Soc. \textbf{347} (1995), 261--288.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,178 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\e}{\boldsymbol e}
+\newcommand{\dd}{\,d}
+\title{Failure of generalized solvability from integrable data in the Lankeit--Winkler reaction--diffusion class}
+\author{Felix Dongting Fei}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct a four-component, quasipositive, mass-conserving reaction--diffusion system with linear Neumann diffusion and subquadratic cross-absorption for which nonnegative integrable initial data admit no generalized solution in the sense of Lankeit and Winkler. This disproves the proposed extension of their existence theorem to arbitrary integrable data in dimensions at least three. The mechanism is an uncoupled heat component whose high spatial plateaus drive persistent oscillations of three bounded components. Their reaction terms are supported at bounded concentrations, so the integrability required by the renormalized supersolution definition cannot hold.
+\end{abstract}
+
+\section{Introduction}
+
+Lankeit and Winkler \cite{LW} established generalized global solvability of reaction--diffusion systems with mass control under growth conditions only on cross-absorptive effects. Their result admits nonlinear diffusion, and its initial-data hypothesis in space dimension $n\geq3$ requires integrability of order at least $2n/(n+2)$. In Remark~(iii) following Theorem~1.1, they ask whether mere integrability of the initial concentrations suffices. The question is natural because the total mass estimate already holds at that level. For at most quadratic reactions, Laamri and Perthame \cite[Theorem 7]{LP} obtain weak solutions from initial data in $L^1\cap H^{-1}$, rather than arbitrary $L^1$ data.
+
+We give a counterexample with identical linear diffusion coefficients and exact conservation of mass. In any hypothetical generalized solution the three reacting components remain uniformly bounded. The obstruction is that their absolute reaction rates cannot be integrable down to the initial time. A compactly supported cutoff of the reaction in the reacting concentrations ensures that this obstruction cannot be removed by renormalization.
+
+\begin{theorem}\label{thm}
+Let $n\geq3$ and $1+2/n<\beta<2$. There are locally Lipschitz reaction functions $f_0,f_1,f_2,f_3:[0,\infty)^4\to\R$ and nonnegative data $u^{\rm in}\in L^1(\Omega)^4$ on a smooth bounded connected ball $\Omega\subset\R^n$ with the following properties:
+\begin{enumerate}
+\item The functions are quasipositive and $\sum_{i=0}^3 f_i=0$.
+\item For each $i$ there is a nonnegative $\phi_i\in C^1([0,\infty))$ with strictly positive derivative on $(0,\infty)$, such that
+\[
+ f_i(s)\geq-\phi_i(s_i)
+       \Bigl(1+\sum_{j\ne i}s_j^{\beta_j}\Bigr),
+ \qquad \beta_0=\beta,\quad \beta_1=\beta_2=\beta_3=1.
+\]
+In particular $\beta_j<2$ for all $j$.
+\item The system $\partial_t u_i-\Delta u_i=f_i(u)$ with homogeneous Neumann boundary conditions and initial data $u^{\rm in}$ has no generalized solution in the sense of \cite[Definitions 2.1--2.2]{LW}.
+\end{enumerate}
+\end{theorem}
+
+All reaction functions and diffusion coefficients in the theorem are independent of time and position. The assertion concerns precisely the solution class in the cited work, including its local spacetime reaction integrability up to time zero.
+
+\section{The system}
+
+Choose $a$ with $(n+2)/\beta<a<n$. Let $\Omega=B(0,2)$. Fix pairwise disjoint balls $B_j=B(x_j,r_j)$ inside $B(0,1)$, where $x_j=2^{-j} e_1$ and $r_j=2^{-2j-4}$, $j\geq1$. Put $A_j=r_j^{-a}$ and
+\[
+ c^{\rm in}=\sum_{j\geq1} A_j\mathbf 1_{B_j}.
+\]
+This is nonnegative and integrable, since $\sum_jr_j^{n-a}<\infty$. It is not in $H^{-1}(\Omega)$: positive smooth test bumps of fixed shape rescaled to $B_j$ give a pairing divided by their $H^1_0$ norm of order $A_jr_j^{(n+2)/2}$, which tends to infinity since $a>(n+2)/\beta>(n+2)/2$. The heat component $c=u_0$ has reaction $f_0=0$.
+
+For the other three concentrations write $u=(u_1,u_2,u_3)$, $\e=(1,1,1)$, and $V=\e^\perp\subset\R^3$. Let $J$ be the skew-symmetric linear map that is rotation through a right angle on $V$ and is zero on $\R\e$. Choose $0<r_*<r^*<1/2$ and a smooth function $\chi:[0,\infty)\to[0,1]$ equal to one on $[0,r_*^2]$ and zero on $[(r^*)^2,\infty)$. Define
+\begin{equation}\label{reaction}
+ (f_1,f_2,f_3)(c,u)=c^\beta\chi(|u-\e|^2)J(u-\e).
+\end{equation}
+Take $u^{\rm in}=\e+w_*$ with a fixed $w_*\in V$ satisfying $0<|w_*|<r_*$. In the four-component initial vector the first entry is $c^{\rm in}$.
+
+Because $\beta>1$, the reaction functions are locally Lipschitz on the nonnegative orthant. They vanish when a reacting concentration is zero, since the support of $\chi$ is strictly inside the positive octant. The sum of all reactions is zero by $J\e=0$. On the support of the vector in \eqref{reaction}, each reacting concentration is smaller than $1+r^*$. Also $|f_i(c,u)|\leq r^*c^\beta$ for $1\leq i\leq3$. Thus the stated cross-absorption bounds hold, for example with $\phi_i(s)=C(1+s)$ for a fixed $C>r^*$ (and with this same choice for $i=0$).
+
+\section{Consequences of the generalized formulation}
+
+Suppose a generalized solution exists. In our case all diffusion exponents and coefficients in \cite[Definitions 2.1--2.2]{LW} are one. In particular every smooth convex nonincreasing renormalization $\rho$ with compactly supported derivative satisfies
+\begin{align}
+ &\rho'(U_i)f_i(U)\in L^1(\Omega\times(0,T)), \label{renint}\\
+ &-\int_0^\infty\!\int_\Omega \rho(U_i)\varphi_t
+    -\int_\Omega\rho(U_i^{\rm in})\varphi(0)\notag\\
+ &\qquad\leq-\int_0^\infty\!\int_\Omega
+  \varphi\left|\nabla\int_0^{U_i}\sqrt{\rho''(s)}\dd s\right|^2
+  +\int_0^\infty\!\int_\Omega(\rho(U_i)-\rho(0))\Delta\varphi
+  +\int_0^\infty\!\int_\Omega\rho'(U_i)f_i(U)\varphi
+  \label{renineq}
+\end{align}
+for every $T<\infty$ and each nonnegative smooth spacetime test $\varphi$ of compact time support with $\partial_\nu\varphi=0$. Here $U=(c,u_1,u_2,u_3)$. Each $U_i$ is integrable on finite spacetime cylinders. By Definition~2.2 there are weights $b_i>0$ for which the weighted mass inequality holds. We allow these weights to differ from one, even though the reactions conserve total unweighted mass.
+
+Let $\rho_R(0)=0$ and choose $\rho_R'$ smooth, nondecreasing from $-1$ on $[0,R]$ to zero on $[2R,\infty)$, taking values in $[-1,0]$. For $R>2$ we have $\rho_R'(U_i)f_i(U)=-f_i(U)$ for each component, since the nonzero reactions occur only at $U_i<1+r^*$. It follows from \eqref{renint} that
+\begin{equation}\label{l1}
+ f_i(U)\in L^1(\Omega\times(0,T)),\qquad i=0,1,2,3.
+\end{equation}
+Dropping the nonpositive gradient term in \eqref{renineq}, let $R\to\infty$. The bounds $-s\leq\rho_R(s)\leq0$ and $\rho_R(s)\to-s$ justify dominated convergence. Thus the linear functional
+\[
+ D_i(\varphi)=-\int_0^\infty\!\int_\Omega U_i(\varphi_t+\Delta\varphi)
+       -\int_\Omega U_i^{\rm in}\varphi(0)
+       -\int_0^\infty\!\int_\Omega f_i(U)\varphi
+\]
+is nonnegative on all nonnegative tests in this class. For each component put
+\[
+ E_i(t)=\int_\Omega U_i(t)-\int_\Omega U_i^{\rm in}
+        -\int_0^t\!\int_\Omega f_i(U).
+\]
+For any nonnegative smooth compactly supported $\psi(t)$ let
+$\eta(t)=\int_t^\infty\psi(s)\dd s$. Evaluating the defect on this spatially constant test and using Fubini gives $D_i(\eta)=\int_0^\infty E_i(t)\psi(t)\dd t\geq0$. Thus $E_i(t)\geq0$ almost everywhere. The weighted mass inequality states $\sum_i b_i E_i(t)\leq0$ almost everywhere; since each $b_i>0$, every $E_i$ vanishes. It follows by integration by parts that $D_i(\eta)=0$ for all smooth spatially constant compactly time-supported tests $\eta$, not just nonnegative ones. For any admissible spacetime test $\varphi$, choose a smooth nonnegative spatially constant test $\eta\geq |\varphi|$, for example a large constant on its time support that tapers to zero thereafter. Positivity on $\eta\pm\varphi$ yields $|D_i(\varphi)|\leq D_i(\eta)=0$. Consequently $D_i=0$ for all $i$, including the initial terms and the Neumann test condition.
+
+Let $S(t)$ denote the Neumann heat semigroup. The resulting distributional equality and \eqref{l1} imply
+\begin{equation}\label{mild}
+ U_i(t)=S(t)U_i^{\rm in}
+       +\int_0^t S(t-s) f_i(U(s))\dd s
+\end{equation}
+almost everywhere, with a representative continuous in $L^1(\Omega)$ down to zero. To justify this identification, the right side is an $L^1$-continuous solution of the equality by the semigroup formula. Its difference from $U_i$ satisfies the homogeneous heat equality with zero initial term. Testing against the smooth Neumann eigenfunctions multiplied by compactly supported smooth time functions shows that each spatial coefficient of this difference satisfies the scalar homogeneous heat ODE with zero initial value. The coefficients therefore vanish; completeness of these tests on $L^1$ follows by heat smoothing and the heat semigroup's strong continuity. This gives \eqref{mild}.
+
+In particular
+\[
+ c(t)=S(t)c^{\rm in},\qquad u_1(t)+u_2(t)+u_3(t)=3.
+\]
+Nonnegativity gives $0\leq u_i\leq3$. For any positive time separated from zero the catalyst is smooth and bounded, and the bounded reacting components solve a heat system with a bounded locally Lipschitz reaction. Standard parabolic smoothing of \eqref{mild} gives classical solutions at all positive times. Write $w=u-\e$. Then $w\in V$ and skew symmetry yields
+\[
+ (\partial_t-\Delta)|w|^2=-2|\nabla w|^2\leq0,
+ \qquad\partial_\nu|w|^2=0.
+\]
+Since $w$ is bounded and has initial trace $w_*$ in $L^1$, the initial trace of $|w|^2$ is $|w_*|^2$ in $L^1$. Heat comparison from a positive time $\delta$ followed by $\delta\downarrow0$ (using the $L^1$ to $L^\infty$ bound of $S(t-\delta)$ for fixed $t>0$) gives $|w(t,x)|\leq|w_*|$. The cutoff is thus identically one. Identifying $V$ isometrically with $\mathbb C$ so that $J$ becomes multiplication by $i$, let $z$ denote $w$ and $z_*$ denote $w_*$. We have
+\begin{equation}\label{complex}
+ z_t-\Delta z=i c^\beta z,\qquad |z|\leq|z_*|,qquad
+ z(t)\longrightarrow z_*\ \text{in } L^1(\Omega)\ (t\downarrow0).
+\end{equation}
+
+\section{Persistent oscillations on heat plateaus}
+
+For $0<t\leq1$ the Neumann heat kernel of a ball satisfies
+\begin{equation}\label{gaussian}
+ 0\leq K(t,x,y)\leq C t^{-n/2}
+          \exp\left(-\frac{|x-y|^2}{C t}\right).
+\end{equation}
+This classical bound follows, for instance, from \cite[Corollary~1.1]{CKO}, using volume comparability on the ball. The kernel preserves constants. For $x\in B(x_j,r_j/2)$ the initial function equals $A_j$ throughout $B_j$. Hence
+\[
+ |c(t,x)-A_j|\leq C t^{-n/2}e^{-r_j^2/(Ct)}
+                         \bigl(\|c^{\rm in}\|_1+A_j|\Omega|\bigr).
+\]
+Given any fixed $L>0$, choose a sufficiently large constant $K_0$ and set
+\[
+ t_j=\frac{r_j^2}{K_0\log(1/r_j)}.
+\]
+Then, uniformly over $0<t\leq t_j$ and $x\in B(x_j,r_j/2)$,
+\begin{equation}\label{flat}
+ |c(t,x)-A_j|\leq C_L r_j^L .
+\end{equation}
+Indeed, absorbing a factor of $e^{-r_j^2/(2Ct)}$ into the power of $t$ bounds $t^{-n/2}e^{-r_j^2/(Ct)}$ by $C r_j^{-n}e^{-r_j^2/(2Ct)}$. The latter exponential is at most $r_j^{K_0/(2C)}$ for $t\leq t_j$, and $A_j=r_j^{-a}$. Choose $K_0/(2C)>L+n+a$. We fix such an $L>a(\beta-1)$ so that
+\begin{equation}\label{potential}
+ \epsilon_j:=\sup_{\substack{x\in B(x_j,r_j/2)\\0<t\leq t_j}}
+     |c(t,x)^\beta-A_j^\beta|\longrightarrow0
+\end{equation}
+by the mean-value theorem.
+
+For $x\in B(x_j,r_j/2)$ and $0<t\leq t_j$ define
+\[
+ y_j(t,x)=e^{-i A_j^\beta t}z(t,x)-z_*.
+\]
+The initial trace is zero in $L^1$, the lateral bound is $|y_j|\leq 2|z_*|$, and
+\[
+ (\partial_t-\Delta)y_j
+   =i(c^\beta-A_j^\beta)e^{-i A_j^\beta t}z,
+ \qquad |(\partial_t-\Delta)y_j|\leq\epsilon_j|z_*|.
+\]
+We now apply scalar Dirichlet heat comparison to its real and imaginary parts. Let $h_j(t,x)$ be the probability that Brownian motion with generator $\Delta$, started at $x$, exits $B(x_j,r_j/2)$ by time $t$. This is the heat solution with initial value zero and lateral value one. From the component forcing and boundary bounds,
+\[
+ |y_j(t,x)|\leq\sqrt2\,|z_*|\{\epsilon_j t+2h_j(t,x)\}.
+\]
+The comparison is justified even at time zero by starting at $\delta>0$, adding the Dirichlet heat evolution of the absolute initial component at $\delta$, and letting $\delta\downarrow0$. This added term tends to zero pointwise for each fixed $t>0$ by the $L^1$ trace and the Dirichlet heat kernel bound. The boundary/forcing comparison terms at time $t-\delta$ converge to the displayed ones.
+
+For $x\in B(x_j,r_j/4)$, a Brownian path exiting the larger ball by time $t$ must move by at least $r_j/4$. The one-dimensional reflection principle in each coordinate and a union bound give $h_j(t,x)\leq C_n e^{-r_j^2/(C_n t)}$. This tends uniformly to zero for $t\leq t_j$. By \eqref{potential}, for all sufficiently large $j$ we conclude
+\begin{equation}\label{lowerz}
+ |z(t,x)|\geq\tfrac12|z_*|\qquad
+ (x\in B(x_j,r_j/4),\ 0<t\leq t_j).
+\end{equation}
+
+By \eqref{flat} the catalyst on this cylinder is at least $A_j/2$ for large $j$. The Euclidean length of the three reactions in \eqref{reaction} is $c^\beta|z|$, as $J$ acts isometrically on $V$ and the cutoff equals one. Consequently
+\[
+ \int_0^{t_j}\!\int_{B(x_j,r_j/4)}\sum_{i=1}^3|f_i(U)|
+ \geq C A_j^\beta r_j^n t_j
+ =\frac{C}{K_0}\frac{r_j^{n+2-a\beta}}{\log(1/r_j)}
+ \longrightarrow+\infty.
+\]
+Each of these cylinders lies in $\Omega\times(0,1)$ for large $j$, contradicting \eqref{l1}. This proves Theorem~\ref{thm}.\qed
+
+\paragraph{AI disclosure.} Generative AI assisted the research and preparation of this manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{LW} J. Lankeit and M. Winkler, Global existence in reaction--diffusion systems with mass control under relaxed assumptions merely referring to cross-absorptive effects, \emph{J. Evol. Equ.} \textbf{22} (2022), article 14. \href{https://doi.org/10.1007/s00028-022-00768-9}{doi:10.1007/s00028-022-00768-9}.
+\bibitem{LP} E.-H. Laamri and B. Perthame, Reaction-diffusion systems with initial data of low regularity, \emph{J. Differential Equations} \textbf{269} (2020), 9310--9335. \href{https://doi.org/10.1016/j.jde.2020.06.042}{doi:10.1016/j.jde.2020.06.042}.
+\bibitem{CKO} M. Choulli, L. Kayser and E. M. Ouhabaz, Observations on Gaussian upper bounds for Neumann heat kernels, \emph{Bull. Aust. Math. Soc.} \textbf{92} (2015), 429--439. \href{https://doi.org/10.1017/S0004972715000611}{doi:10.1017/S0004972715000611}.
+\end{thebibliography}
+\end{document}

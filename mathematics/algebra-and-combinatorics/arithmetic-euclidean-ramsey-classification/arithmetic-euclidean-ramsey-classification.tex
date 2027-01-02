@@ -1,0 +1,304 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=28mm,vmargin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\tr}{\operatorname{tr}}
+\title{Euclidean Ramsey configurations over algebraic subfields of the reals}
+\author{Felix Dongting Fei}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We classify the finite Euclidean configurations that occur monochromatically at their original scale in sufficiently high-dimensional spaces over real number fields. For a real number field $K$, the exact conditions are cosphericity, membership of all squared distances in $K$, and positive semidefiniteness of the difference Gram matrix under every real embedding of $K$. Moreover, the copies can be forced on the $K$-points of every prescribed sphere whose squared radius exceeds the squared circumradius at every real embedding. The proof combines a separability tensor with a product Gaussian approximation that preserves evaluation histograms, and an arithmetic version of the orbit method with positivity controlled at every real embedding. The classification extends to arbitrary algebraic subfields of the reals, and we obtain a two-configuration canonical Ramsey theorem over these fields.
+\end{abstract}
+
+\section{Introduction}
+Erd\H{o}s, Graham, Montgomery, Rothschild, Spencer and Straus \cite{EGMRSS} asked which finite point configurations are forced at their original scale by arbitrary finite colorings of sufficiently high-dimensional Euclidean space. They proved that such a configuration must be spherical. OpenAI \cite{OAI} recently characterized Euclidean Ramsey configurations by a tensor condition and showed in particular that sphericity alone does not suffice over the reals. An important consequence, observed independently in several subsequent public notes \cite{Jones,Hu,Atimics,Strinz}, is that a spherical configuration with algebraic coordinates is Ramsey in real Euclidean space: the ordinary sphere equation lifts to the diagonal factor of the tensor square of a number field. P\'alv\H{o}lgyi \cite{PalRadius} subsequently proved that every Euclidean Ramsey configuration can be forced on every sphere of radius strictly larger than its circumradius, answering the radius question associated with Graham \cite{Graham}. Sagdeev \cite{Sagdeev} proved a corresponding monochromatic-or-rainbow theorem.
+
+The ambient field in all these conclusions is $\RR$. Here the points of the host space and the points of the congruent copy are required to lie in a given real number field, which need not be real closed. This introduces an arithmetic constraint: a squared norm in that host is nonnegative at every real embedding of the field. We show that this is the only additional obstruction. The analytic ingredient is an approximation of a signed lattice stencil by the difference of two positive rational lists, with independence of the intercept and slope in one of the lists. The construction uses the Gaussian derivative identity in \cite{OAI} and the product-table principle in \cite{PalRadius}, with an exact rational normalization and a simultaneous positivity condition at all real embeddings.
+
+Throughout, $K\subset\RR$ is a number field. Write $\Sigma$ for its finite nonempty set of real embeddings, including the distinguished inclusion, and say that $a\in K$ is \emph{totally positive} if $\sigma(a)>0$ for every $\sigma\in\Sigma$. Distances in $K^N$ use the ordinary Euclidean norm at the distinguished embedding. A nonempty finite Euclidean configuration $A$ is \emph{$K$-Ramsey} if for each positive integer $r$ there is an $N$ such that every $r$-coloring of $K^N$ contains a monochromatic congruent copy of $A$.
+
+For $A=\{a_0,\ldots,a_s\}$, put $d_{ij}=\|a_i-a_j\|^2$ and
+\[
+ G_A=\left(\frac{d_{i0}+d_{j0}-d_{ij}}2\right)_{1\le i,j\le s}.
+\]
+A singleton is interpreted as having an empty difference Gram matrix and circumradius zero.
+\begin{theorem}\label{thm:main}
+A finite nonempty Euclidean configuration $A$ is $K$-Ramsey if and only if:
+\begin{enumerate}
+\item all squared distances $d_{ij}$ lie in $K$;
+\item $\sigma(G_A)\succeq0$ for every $\sigma\in\Sigma$;
+\item $A$ is spherical.
+\end{enumerate}
+For such an $A$, its squared circumradius $\rho^2$ in its affine span belongs to $K$. For every $Q\in K$ such that $Q-\rho^2$ is totally positive, and every positive integer $r$, there is an $N$ such that every $r$-coloring of
+\[
+ S_Q(K^N)=\{x\in K^N:\|x\|^2=Q\}
+\]
+contains a monochromatic congruent copy of $A$. Conversely a congruent copy of $A$ on $S_Q(K^N)$ is impossible if $\sigma(Q)<\sigma(\rho^2)$ for some $\sigma\in\Sigma$.
+\end{theorem}
+
+In particular, over $\QQ$ the classification consists of cosphericity and rationality of the squared distances. For a configuration already realized in $K^d$, conditions (1) and (2) are automatic.
+
+The conjugate conditions are essential. In $K=\QQ(\sqrt2)$ a two-point configuration of squared distance $\sqrt2$ is spherical but cannot be realized in $K^N$, because that distance would be negative at the other real embedding. Likewise $Q=2+\sqrt2$ is a sum of squares in $K$ and exceeds $1$ at the distinguished embedding, but its other conjugate is smaller than $1$. No $K$-sphere of squared radius $Q$ can contain a congruent copy of $\{-1,1\}$, whose squared circumradius is $1$.
+
+\section{Arithmetic Gram factorizations and a signed stencil}
+We use the classical Artin--Schreier theorem on orderings \cite{AS}: an element of a formally real field is a sum of squares if and only if it is nonnegative in every ordering. Every ordering on a number field is induced by an embedding into the real algebraic numbers. Indeed, an ordered algebraic extension of $\QQ$ is Archimedean, hence its ordered embedding into $\RR$ is determined by its rational cuts. Thus for $K$ as above, nonnegativity at every real embedding is equivalent to being a sum of squares in $K$.
+
+\begin{lemma}\label{lem:gram}
+If a symmetric matrix $M$ over $K$ is positive semidefinite at every real embedding, then $M=L^TL$ for a finite rectangular matrix $L$ over $K$. In particular, if $c\in K$ is totally positive, there is a $K$-linear map $J_c:K^n\to K^{hn}$ such that
+\[
+ \|J_c(x)-J_c(y)\|^2=c\|x-y\|^2.
+\]
+It may be chosen to commute with permutations of the $n$ coordinates, where the target permutation acts on the corresponding coordinate blocks.
+\end{lemma}
+\begin{proof}
+If every diagonal of $M$ is zero then $M=0$ by positive semidefiniteness at the distinguished embedding. Otherwise choose a nonzero diagonal pivot. It is totally positive, since each real conjugate is nonnegative and nonzero. Its Schur complement is again positive semidefinite at every real embedding. Induction gives a diagonal factorization by elementary operations over $K$ whose nonzero diagonal pivots are totally positive. Express each pivot as a finite sum of squares and expand the corresponding rank-one factor. For the scalar claim, write $c=\sum_{j=1}^h t_j^2$ with $t_j\in K$ and replace each coordinate $x_i$ by the block $(t_jx_i)_{j=1}^h$.
+\end{proof}
+
+Suppose conditions (1)--(3) of Theorem~\ref{thm:main} hold and $A$ is not a singleton. Lemma~\ref{lem:gram} gives a $K$-realization of the difference Gram matrix. Choose a basis of the span of the difference vectors over $K$, and let $G\in\operatorname{Mat}_d(K)$ be its Gram matrix. Its rank, and the rank of the difference Gram matrix, do not change under real embeddings. As a Gram matrix of a basis, $G$ is positive definite under every such embedding. In these coordinates every point of $A$ has entries in $K$, and squared distances are
+$\|x-y\|_G^2=(x-y)^TG(x-y)$ at the distinguished embedding. The equations for the center in the affine span are linear over $K$ and have a unique solution since the configuration spans that affine space. Translate by that center and denote the resulting coordinate vectors by $p_i\in K^d$ ($0\le i\le s$). Then
+\[
+ p_i^TGp_i=\rho^2\in K,\qquad
+ \sigma(\rho^2)>0\quad(\sigma\in\Sigma).
+\]
+Let $W=K\oplus K^d$ whose elements $w=(b,u)$ are rows of affine functions $e_i(w)=b+u^Tp_i$.
+
+\begin{lemma}\label{lem:stencil}
+There is a rational basis isomorphism $D:\QQ^k\to W$, respecting the intercept and slope blocks of dimensions $k_0,k_1$, and a finitely supported rational signed function $\nu:\ZZ^k\to\QQ$ such that, writing $C=\sum_z\nu(z)zz^T$,
+\[
+ \sum_z\nu(z)=0,\qquad \sum_z\nu(z)z=0,\qquad
+ \sum_{z:e_i(Dz)=a}\nu(z)=0 \quad(a\in K,\ 0\le i\le s),
+\]
+and for the real matrices $D_\sigma$ obtained by embedding the coordinates of $D$,
+\[
+ D_\sigma C D_\tau^T
+   =\begin{cases}
+      \diag(-\sigma(\rho^2),\sigma(G)),&\sigma=\tau,\\
+      0,&\sigma\ne\tau .
+    \end{cases}                                                     \tag{1}\label{eq:cross}
+\]
+\end{lemma}
+\begin{proof}
+Let $e\in K\otimes_\QQ K$ be the separability idempotent of the multiplication map. For clarity, if $K=\QQ(\theta)$ with separable minimal polynomial $f$, the isomorphism
+$K\otimes_\QQ K\simeq K[T]/(f(T))$ identifies the multiplication map with evaluation at $\theta$. Since $f=(T-\theta)g$ and $g(\theta)\ne0$, the idempotent of the first factor in the Chinese remainder decomposition satisfies
+\[
+ m(e)=1,\qquad (a\otimes1)e=(1\otimes a)e\quad(a\in K).
+\]
+It is invariant under tensor flip: the diagonal multiplication factor is fixed, and the idempotent that projects onto it is unique. Further, $(\sigma\otimes\tau)(e)=\mathbf 1_{\sigma=\tau}$. The diagonal evaluation follows from $m(e)=1$, and if $\sigma\ne\tau$ one applies the equalizing identity to an $a$ on which their values differ.
+
+In the coordinate presentation of $W\otimes_\QQ W$, take the block matrix
+\[
+ T_{ab}=e(H_{ab}\otimes1),\qquad H=\diag(-\rho^2,G).
+\]
+It is symmetric under flip, and $(e_i\otimes e_i)T=0$ for each $i$: the equalizing property moves both factors of $p_i$ into the same copy of $K$, where $-\rho^2+p_i^TGp_i=0$. Choose a rational basis of $W$ by taking a basis of $K$ separately in each coordinate. Let $C$ be the symmetric rational coefficient matrix of $T$ in this basis, and $D$ its coordinate map. Formula \eqref{eq:cross} follows by applying $\sigma\otimes\tau$.
+
+It remains to realize $C$ as the moment of a finite signed function with exact cancellation. Let
+$\Lambda_i=\{z\in\ZZ^k:e_i(Dz)=0\}$ and $V_i=\operatorname{span}_\QQ\Lambda_i$. The equality $V_i=\ker(e_iD)$ over $\QQ$ follows by clearing denominators. Since $\QQ^k/V_i$ embeds rational-linearly into $K$, it follows from the vanishing evaluation tensor that $C$ maps to zero in $(\QQ^k/V_i)^{\otimes2}$. We apply the finite lattice identity of \cite[Lemma 3.1]{OAI}: for a symmetric rational $C$ with these quotient-tensor vanishings it constructs a finite rational $\nu$ of zero mass and first moment, second moment $C$, and zero sum on each coset of every $\Lambda_i$. These cosets are precisely the equality classes of the evaluations $e_i(Dz)$, which proves the claim.
+\end{proof}
+
+\section{Product approximation of signed stencils}
+The next lemma is stated entirely on rational address spaces. The analytic matrices may have real entries; the output support and probability weights are rational. The use of a product measure, rather than a general Gaussian approximation, is needed for the construction of tables in Section~\ref{sec:tables}.
+\begin{lemma}\label{lem:product}
+Split $\RR^k=\RR^{k_0}\oplus\RR^{k_1}$, with both block dimensions positive. Let a finitely supported signed function $\nu$ on $\ZZ^k$ have rational values, zero mass, zero first moment and second moment $C$. Suppose it has zero pushforward under each of a finite collection of rational-linear maps on $\QQ^k$. Let $S$ be a real symmetric positive definite block diagonal matrix for this split, such that $S+C$ is positive definite. Then for every $\varepsilon>0$ there are two finite probability distributions $P_0,P_1$ on $\QQ^k$, both with rational weights, with the following properties:
+\begin{enumerate}
+\item Both are centered, and $P_0$ is a product of distributions on the two blocks.
+\item The two distributions have the same pushforwards under the given maps.
+\item $\Cov(P_1)-\Cov(P_0)=C$ and $\|\Cov(P_0)-S\|<\varepsilon$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For a positive definite matrix $V$ let $\phi_V$ be the centered Gaussian density with covariance $V$. Set
+\[
+ b=\int_0^1\phi_{S+tC}\,dt,\qquad
+ \mathcal D_C=\tfrac12\sum_{i,j}C_{ij}\partial_i\partial_j.
+\]
+The identity $\partial_t\phi_{S+tC}=\mathcal D_C\phi_{S+tC}$ follows by differentiating the Gaussian density, including its determinant factor. Hence $\mathcal D_C b=\phi_{S+C}-\phi_S$. Since $S+tC$ stays in a compact subset of the positive definite cone, the density and its derivatives through any fixed order decay uniformly as $O(e^{-c\|x\|^2})$ for some $c>0$, decreasing $c$ to absorb polynomial factors.
+
+Take a nonnegative even smooth cutoff, equal to one on $[-1,1]^k$, supported in $[-2,2]^k$, and dilate it by a large integer $R$. Multiply $b$ by this cutoff and normalize the integral to one, obtaining $b_R$. Similarly, in each address block, truncate and normalize the corresponding Gaussian marginal of $\phi_S$, using even cutoffs with the same support bounds. Denote the product of these marginal densities by $g_R$. Then
+\[
+ \|\mathcal D_C b_R-(\phi_{S+C}-\phi_S)\|_\infty
+       +\|g_R-\phi_S\|_\infty\le E_R,qquad
+ E_R=O(e^{-c'R^2})                                                   \tag{2}\label{eq:cutoff}
+\]
+for some $c'>0$. Indeed, multiplication by the cutoff changes the derivatives only outside the central cube, where both the original functions and their derivatives have Gaussian decay; the normalizing factors differ from one by exponentially small quantities. In particular $g_R+\mathcal D_C b_R\ge-E_R$ everywhere and the covariance of $g_R$ tends to $S$.
+
+Fix $R$ for the moment and let the lattice resolution $n$ tend to infinity through positive integers. Choose nonnegative rational weights $d_n$ supported at those $\lambda\in\ZZ^k$ with $\lambda/n\in[-2R,2R]^k$, summing exactly to $n^2$, which approximate the normalized array
+\[
+ \frac{n^2 b_R(\lambda/n)}{\sum_{\gamma\in\ZZ^k}b_R(\gamma/n)}
+\]
+with per-entry error $o(n^{-k})$. Such approximations exist because rational points of a fixed finite simplex with rational total mass are dense; here the approximation can be chosen as finely as desired for each $n$. Put $\mu_n=\nu*d_n$. It has zero mass and first moment and its second moment, measured on addresses $\lambda/n$, is exactly $C$. This follows by expanding $(z+w)(z+w)^T$ in the convolution and using the first two vanishing moments of $\nu$ and the mass $n^2$ of $d_n$. Moreover, $\mu_n$ has zero pushforward under every given map, since pushforward commutes with convolution under maps preserving addition.
+
+Uniformly on the lattice,
+\[
+ n^k\mu_n(\lambda)=\mathcal D_C b_R(\lambda/n)+o(1).
+                                                                    \tag{3}\label{eq:taylor}
+\]
+For the ideal real array this is Taylor expansion through second order: the zero mass and first moment cancel its first two terms, its Hessian contribution is $\mathcal D_C b_R$, and the remainder is $O(n^{-1})$ after multiplication by $n^k$. The Riemann sum normalizer divided by $n^k$ tends to one. Rational approximation changes the left-hand side by at most $n^k\|\nu\|_1\,o(n^{-k})$.
+
+Likewise choose symmetric nonnegative rational probability weights $A_n,B_n$ on the two lattice blocks with compact support in the corresponding cubes, approximating the separate truncated Gaussian marginals on the grid. We choose them so that, after multiplying their values by $n^{k_0}$ and $n^{k_1}$ respectively, the arrays converge uniformly to the respective densities. This follows from Riemann sums and rational approximation on the finite symmetric probability simplexes. Then $H_0=A_n\otimes B_n$ is centered and $n^kH_0(\lambda)$ converges uniformly to $g_R(\lambda/n)$. From \eqref{eq:cutoff} and \eqref{eq:taylor}, taking $n$ sufficiently large gives
+\[
+ H_0(\lambda)+\mu_n(\lambda)\ge -2E_Rn^{-k}.
+\]
+
+Let $I_0,I_1$ be the integer cubes of respective block dimensions with all coordinates between $-3Rn$ and $3Rn$. For large $n$ the supports of $H_0$ and $\mu_n$ are contained in $I_0\times I_1$ because the support of $\nu$ is fixed. Write $U_0,U_1$ for the uniform probabilities on these cubes. Choose a positive rational $s_R$ with
+\[
+ s_R^2\ge 2E_R(6R+1)^k,\qquad
+ s_R=O\bigl(R^{k/2}e^{-c'R^2/2}\bigr),
+\]
+increasing the implicit constant if necessary and choosing any sufficiently small positive rational when $E_R=0$. Define
+\[
+ H=(A_n+s_R U_0)\otimes(B_n+s_R U_1).
+\]
+Here each of the two marginals has mass $1+s_R$, so the total mass is the rational square $h=(1+s_R)^2$. Since $|I_0\times I_1|\le (6R+1)^kn^k$, the padding term $s_R^2 U_0\otimes U_1$ dominates the pointwise negative part of $H_0+\mu_n$. Thus both $H$ and $H+\mu_n$ are nonnegative and have mass $h$ and zero first moment.
+
+At each lattice address $\lambda$, give these two arrays respectively probability $H(\lambda)/h$ and $(H+\mu_n)(\lambda)/h$, and place their atoms at the rational point $(1+s_R)\lambda/n$. This defines $P_0,P_1$. Common positive rational scaling preserves equality of all pushforwards; products and centering are also preserved. The covariance difference is $C$ exactly since the square of the scaling factor $1+s_R$ cancels the common mass $h$. The covariance of $P_0$ is the unnormalized second moment of $H$ on the grid $\lambda/n$. The product $H_0$ tends, at fixed $R$, to the product density $g_R$ in its second moments. The additional padding has total mass $2s_R+s_R^2$ supported on the box $[-3R,3R]^k$, so its second moment is bounded by $O((s_R+s_R^2)R^2)$, tending to zero as $R\to\infty$. Taking first $R$ large and then $n$ large proves the desired approximation to $S$.
+\end{proof}
+
+\section{Tables with controlled moments}\label{sec:tables}
+For a vector indexed by a finite nonempty set $I$, write $\|x\|_I^2=|I|^{-1}\sum_{j\in I}x_j^2$. The same subscript convention is used for differences. Thus these are normalized squared Euclidean norms, with values in $K$ for $K$-valued entries.
+\begin{lemma}\label{lem:tables}
+For each positive rational $\delta$, there are finite nonempty sets $T,L$ and centered lists $b\in K^T$ and $v_i\in K^L$, $0\le i\le s$, such that
+\[
+ \|b\|_T^2=(1+\delta)\rho^2,\quad
+ \|v_i\|_L^2=\delta\rho^2,\quad
+ \|v_i-v_j\|_L^2=\delta d_{ij}.
+\]
+For each $i$, the table $(b_t+v_i(\ell))_{(t,\ell)\in T\times L}$ can be rearranged into a centered table $f_i\in K^{T\times L}$ such that
+\[
+ \|f_i-f_j\|_{T\times L}^2=(1+\delta)d_{ij}.                       \tag{4}\label{eq:large}
+\]
+\end{lemma}
+\begin{proof}
+Use Lemma~\ref{lem:stencil}. Stack the matrices $D_\sigma$ for all real embeddings into $\mathcal D$, ordering the rows by the intercept and slope blocks. This matrix is surjective as a real linear map: for a primitive element of $K$, distinct real embeddings of the power basis are independent by the Vandermonde determinant. Consequently its right inverse
+$\mathcal D^+=\mathcal D^T(\mathcal D\mathcal D^T)^{-1}$ is block diagonal with respect to intercept and slope. By \eqref{eq:cross}, $\mathcal D C\mathcal D^T$ is the block diagonal collection of the matrices $H_\sigma=\diag(-\sigma(\rho^2),\sigma(G))$ in this ordering.
+
+Let $V$ be the collection, in the same ordering, of
+\[
+ V_\sigma=\diag\bigl((1+\delta/2)\sigma(\rho^2),
+                              (\delta/2)\sigma(G)\bigr).
+\]
+Both $V$ and $V+\mathcal D C\mathcal D^T$ are positive definite. Define
+\[
+ S=\mathcal D^+V(\mathcal D^+)^T+t\Pi_{\ker\mathcal D},
+\]
+where $\Pi_{\ker\mathcal D}$ is the orthogonal projection onto the kernel, and $t>0$. This is block diagonal and positive definite. For sufficiently large $t$, also $S+C$ is positive definite: its restriction to $\operatorname{im}\mathcal D^T$ is positive definite by the specified physical covariance of $S+C$, and the large positive kernel block absorbs the cross terms by the Schur complement. This also covers a zero-dimensional kernel.
+
+Apply Lemma~\ref{lem:product} with the evaluation maps $e_iD$, and send the two output distributions on rational address spaces through $D$. We obtain centered distributions $P,P'$ on $W$ with rational weights, identical evaluation pushforwards, and with the intercept and slope independent in $P$. Their second moment difference is $H=\diag(-\rho^2,G)$ in $K$, by \eqref{eq:cross} at the distinguished embedding. The covariance of $P$ under each $D_\sigma$ is as close as desired to $V_\sigma$. Thus one can ensure simultaneously that its intercept variance at every real embedding is strictly below $(1+\delta)\sigma(\rho^2)$ and its slope covariance is strictly below $\delta\sigma(G)$ in the positive definite ordering.
+
+In $K$ let $a$ be the deficit in intercept variance to $(1+\delta)\rho^2$, and $B$ the deficit in slope covariance to $\delta G$. Then $a$ is totally positive and $B$ is positive definite at every real embedding. Lemma~\ref{lem:gram} gives a sum of squares for $a$ and a rectangular Gram factorization for $B$. Form independent centered intercept and slope random variables in $K$ and $K^d$ with these variances by using independent uniform signs on the factors. Add the resulting independent centered row to both distributions. The new $P$ remains a product in the two blocks, both sets of evaluation distributions still agree, and the covariance matrices of the two distributions are respectively
+\[
+ \diag((1+\delta)\rho^2,\delta G),
+ \qquad \diag(\delta\rho^2,(1+\delta)G).
+\]
+All weights are rational, so the first distribution can be represented by the uniform product of two lists, the intercept $b_t$ and the slope $u_\ell$. Put $v_i(\ell)=u_\ell^Tp_i$. The required small moments follow immediately. By repeating an entire marginal list if necessary, arrange that the size of the product table is divisible by the denominators of all probabilities in the second distribution. Represent the latter by equally weighted affine rows on the same index set $T\times L$ and let $f_i$ be the table of their evaluations at $p_i$. Equality of evaluation pushforwards makes $f_i$ a rearrangement of $(b_t+v_i(\ell))$. The covariance matrix of the second distribution gives \eqref{eq:large}, and centering of both distributions gives the zero means.
+\end{proof}
+
+\section{Orbit control over the field}
+We use two finite combinatorial results of P\'alv\H{o}lgyi. In \cite[Proposition 3.4]{PalRadius} he proves that for a finite group $G$ acting on a finite alphabet $X$ and any $\eta>0$ there is a map $F:X\to X^m$ of the following form: exactly $b>(1-\eta)m$ positions are active, each of the form $x\mapsto gx$ with $g\in G$, and all other positions are fixed letters. A finite solvable group of permutations of the positions puts $F(x)$ and $F(x')$ in the same orbit whenever $x$ and $x'$ belong to one $G$-orbit. In \cite[Theorem 11, Definition 9]{PalDense} he proves the dense block theorem: if a finite solvable group $H$ acts on a finite alphabet $Y$, then for any number of colors and any $\eta>0$ there are $n,k$ with $k\ge(1-\eta)n$ such that every coloring of $Y^n$ admits a one-variable block map with $k$ active positions, each labeled by an element of $H$, and all other positions fixed, on which the color is constant within every $H$-orbit of the variable. Both statements apply to an arbitrary finite alphabet and group action; they have no hypotheses on the scalar field.
+
+\begin{lemma}\label{lem:orbit}
+Let $X\subset K^d$ be a nonempty finite set on an origin-centered sphere of squared radius $q>0$, and let a finite group $G$ act on $X$ by isometries. Suppose $Q-q$ is totally positive. For every positive integer $r$ there is an $N$ such that every $r$-coloring of $S_Q(K^N)$ admits an isometric embedding of $X$ whose color is constant on every $G$-orbit.
+\end{lemma}
+\begin{proof}
+The squared norm $q$ is totally positive because each $\sigma(x)$ for $x\in X$ is nonzero. Use the first combinatorial result to choose a filling $F$, with loss so small that $Q-(m/b)q$ is totally positive. Map each filling word to the concatenation of its letters, then apply the block homothety $J_{1/b}$ of Lemma~\ref{lem:gram}. Each active position contributes exactly $1/b$ times the squared distance between the original letters, so the map $X\to K^{dmh}$ is an isometry. Its image has squared norm $q'=(m/b)q$. The certifying solvable group $H$ permutes the position blocks after the homothety, so it acts isometrically on the union $Y$ of the orbits of that image. All elements of $Y$ have squared norm $q'$.
+
+Apply the dense block theorem with a loss small enough that for its $n,k$ one has $Q-(n/k)q'$ totally positive. To pull back a coloring of the prescribed sphere, concatenate each word of $Y^n$, apply $J_{1/k}$ to its coordinates, and append one fixed vector over $K$ whose squared norm is $Q-(n/k)q'$. Such a vector exists by Lemma~\ref{lem:gram}. This maps the entire word space into a sphere of a fixed finite dimension over $K$, and is fixed before the coloring is pulled back. The dense block theorem chooses its one-variable block map; the composite embedding of $Y$ is isometric, because it repeats distance contributions on exactly $k$ active positions and scales squared distances by $1/k$. Colors are now constant on $H$-orbits. Restrict this embedding to the earlier image of $X$. The certifying group property gives the required constancy on each $G$-orbit.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}
+Let $A$ satisfy (1)--(3) and assume $Q-\rho^2$ is totally positive. A singleton follows from Lemma~\ref{lem:gram}.
+Fix a number of colors $r$, and let $n$ be a Hales--Jewett length \cite{HJ} for $s+1$ letters and $r$ colors.
+Take an integer $M>n$ such that
+\[
+ Q-\bigl(1+(n+1)/M\bigr)\rho^2
+\]
+is totally positive. Apply Lemma~\ref{lem:tables} with $\delta=1/M$.
+
+For a word $w=(w_1,\ldots,w_n)$ form the table on $T\times L^n$
+\[
+ B(w)(t,\ell_1,\ldots,\ell_n)=b_t+\sum_{j=1}^n v_{w_j}(\ell_j).
+\]
+All lists have mean zero, and different summands depend on different uniform indices, so the normalized squared norm of this table is $(1+(n+1)/M)\rho^2$ for every word. Make $M$ identical consecutive copies to form a larger table $V(w)$. Let $X$ be the finite set of all these large tables and all their images under independent permutations of the entries within each of the $M$ copies. Use the normalized metric on tables by applying $J_{1/m_0}$ to their coordinates, where $m_0=M|T||L|^n$ is their common length. This is a $K$-valued embedding, equivariant under the permutations of table positions. The image lies on the sphere of squared radius $(1+(n+1)/M)\rho^2$.
+
+Given a coloring of the sphere in the dimension furnished by Lemma~\ref{lem:orbit}, choose the embedding of $X$ so that the color of each table is unchanged by the independent permutations. Give each word $w$ the color of its embedded $V(w)$. Hales--Jewett produces a monochromatic combinatorial line with $q_0\ge1$ variable positions; for variable letter $i$ write its word as $w(i)$. Select one of the variable positions, say $j$. In the first $M-q_0$ table copies, and in every slice with all indices other than $t,\ell_j$ fixed, replace the entries $b_t+v_i(\ell_j)$ by their rearrangement $f_i(t,\ell_j)$, keeping the constant contribution from the remaining indices. This is an allowed permutation of table positions, hence does not change the color.
+
+In an untouched table copy, the squared distance between roles $i,i'$ in the normalized metric is $q_0\delta d_{ii'}$, since each varying position has independent index and centered difference. In a switched table copy the distinguished position contributes $(1+\delta)d_{ii'}$ by \eqref{eq:large}, and the other $q_0-1$ variable positions contribute $\delta d_{ii'}$ each. Their cross terms vanish because the distinguished difference has zero mean on $(t,\ell_j)$ and each of the other differences has zero mean on its own independent index. Averaging over the $M$ copies now gives
+\[
+ q_0\delta d_{ii'}+\frac{M-q_0}{M}d_{ii'}
+   =d_{ii'}.
+\]
+The embedded switched tables therefore give a monochromatic congruent copy of the target configuration on $S_Q(K^N)$.
+
+This establishes the sphere assertion, and hence ordinary $K$-Ramseyness, since one may choose a rational $Q$ larger than all the finitely many conjugates of $\rho^2$ and restrict a coloring of $K^N$ to that sphere. Necessity of conditions (1) and (2) follows from any $K$-realization: squared distances belong to $K$, and applying every real embedding to the realizing coordinates gives a Gram representation of the conjugate matrix. Necessity of (3) follows from the spherical obstruction of \cite{EGMRSS}, since an avoiding finite coloring of each real Euclidean space restricts to an avoiding coloring of its $K$-points.
+
+Finally, in any realization on a sphere of squared radius $Q$, orthogonal projection of the sphere's center onto the affine span of the realizing configuration gives its intrinsic circumcenter. The Pythagorean identity yields $Q\ge\rho^2$ in the distinguished embedding. Applying any $\sigma\in\Sigma$ to the $K$-realization gives the same inequality for the conjugate configuration, whose squared circumradius is $\sigma(\rho^2)$ by the linear center equations. This proves the final assertion of the theorem.
+
+The strictly larger radius is necessary in general. For example, if $\rho>0$ and the center belongs to the convex hull of $A$, color $S_{\rho^2}(K^N)$ by the sign of the first nonzero coordinate. Every congruent copy on this sphere has the origin as its intrinsic center, and consequently its convex hull contains zero. But a nonzero convex combination of vectors with the same lexicographic sign cannot be zero. Thus no dimension forces a monochromatic copy at this endpoint. This is the lexicographic obstruction used for transitive configurations in \cite{PalDense}.
+
+\section{A canonical consequence}
+The classification also permits the construction of the product-like configurations used in Sagdeev's canonical theorem \cite{Sagdeev} with all coordinates in the prescribed field. We record this as a consequence for configurations already known to be $K$-Ramsey, treating the two targets separately.
+
+\begin{corollary}\label{cor:canonical}
+If finite nonempty configurations $A,B$ are $K$-Ramsey, there is an $N$ such that every coloring of $K^N$, with an arbitrary set of colors, contains either a monochromatic congruent copy of $A$ or a rainbow congruent copy of $B$.
+\end{corollary}
+\begin{proof}
+Both singleton cases are immediate. Realize the two configurations over $K$ using Lemma~\ref{lem:gram}; center $A$, with squared circumradius $\rho_A^2$, and label $B=\{b_1,\ldots,b_s\}$. Let $\mathcal P$ be the set of pairs of distinct labels, ordered in each pair increasingly. Fix a Hales--Jewett length $n$ for $|\mathcal P|$ colors and alphabet $A^{\mathcal P}$, and choose an integer $q$ divisible by every integer $1,\ldots,n$. For a pair $p'=\{i',j'\}$ put
+\[
+ c_{p'}=\frac{n|\mathcal P|}{q\|b_{j'}-b_{i'}\|^2}.
+\]
+Choose $q$ large enough that $1-c_{p'}\rho_A^2$ is totally positive for every pair. The denominators are totally positive since these are squared norms of nonzero $K$-vectors. Set $U_{p'}=J_{c_{p'}}(A)$, with squared norm $r_{p'}^2=c_{p'}\rho_A^2$, and choose a vector $a_{p'}$ over $K$ with squared norm $1-r_{p'}^2$.
+
+For $b\in B$ and $a\in A$, put $v=b-b_{i'}$, $u=J_{c_{p'}}(a)$, and form
+\[
+ \eta_{p'}(b,a)=(v_j a_{p'},,v_j u)_j .
+\]
+For fixed $a$ this preserves distances in $b$, by $\|a_{p'}\|^2+\|u\|^2=1$. It sends every occurrence of $b_{i'}$ to the same zero vector. For fixed $b=b_{j'}$, squared distances in $a$ are multiplied by $\|b_{j'}-b_{i'}\|^2c_{p'}=n|\mathcal P|/q$. The image $F_{p'}$ of all $(b,a)$ lies in a sphere: the norm squared of the displayed vector is $\|v\|^2$, and $v_j$ can be recovered linearly as the inner product of its first block with $a_{p'}$, divided by $1-r_{p'}^2$. Since $B-b_{i'}$ is spherical, substitute this linear recovery into its sphere equation. Every point of $F_{p'}$ lies in $K^d$ for a common finite dimension, so Theorem~\ref{thm:main} shows that $F_{p'}$ is $K$-Ramsey. Likewise the product $Z$ of $n$ copies of $\prod_{p'}F_{p'}$, scaled in squared distance by $1/(n|\mathcal P|)$ using Lemma~\ref{lem:gram}, is spherical and $K$-valued, hence $K$-Ramsey.
+
+Suppose a coloring of $Z$ has no rainbow copy of $B$. For each word $w\in(A^{\mathcal P})^n$, embed $B$ into $Z$ by taking its block $(j,p')$ to be $\eta_{p'}(b,w_j(p'))$ in the scaled coordinates. This is isometric. Color every word by the first pair of labels in its embedded $B$ which share a color; such a pair exists. The Hales--Jewett line has one common pair, say $p=\{i,j\}$, and $t$ variable positions. On this line vary the letter only in its $p$-entry over $A$. Then the images of $b_i$ stay fixed and the images of $b_j$ all share their color. Their squared distances are $t/q$ times the corresponding distances in $A$. Thus every coloring of $Z$ contains a rainbow $B$ or a monochromatic copy of $A$ scaled in squared distance by $1/h$ for some integer $h=q/t\in[1,q]$.
+
+For completeness, repeat this finite alternatives argument at successively many factors. For each positive integer $m$ construct a finite $K$-configuration $C_m$ such that any coloring with no rainbow $B$ contains a monochromatic product of $m$ copies of $A$, each having squared scale $1/h$ for some $1\le h\le q$. Start with $C_1=Z$. Given $C_m$, let $D\subset K^N$ be a finite Ramsey witness for $Z$ with $2^{|C_m|}$ colors. Such a finite witness exists by compactness from $K$-Ramseyness: otherwise all constraints requiring that a congruent copy not be monochromatic have the finite intersection property in the product space of finite colorings, giving a coloring of $K^N$ avoiding $Z$. In each layer $C_m\times\{d\}$, choose a monochromatic product $X_d\subset C_m$ provided by induction. Color $d\in D$ by the subset $X_d$. On the resulting copy of $Z$ in $D$ these sets are all the same set $X$. Fix $x\in X$. The original coloring on the slice with first coordinate $x$ then gives a monochromatic scaled copy of $A$ in the $Z$ factor by the previous paragraph. Multiplying it by $X$ gives the monochromatic product of $m+1$ factors in $C_{m+1}=C_m\times D$. This proves the induction.
+
+Take $m=q^2$. At least $q$ factors in such a product have the same squared scale $1/h$. Use $h$ of them with equal roles from $A$ and keep all other coordinates fixed. Their summed squared distances are exactly those of $A$; this diagonal copy is monochromatic. The finite witness $C_m$ lies in some $K^N$, proving the claim.
+\end{proof}
+
+The canonical proof follows the finite-scale strategy of \cite{Sagdeev}; the additional field argument is that the intermediate products are spherical and realizable in the same number field, so the finite Ramsey witnesses can also be chosen there.
+
+\section{Algebraic subfields of arbitrary degree}
+Let now $F\subset\RR$ be any algebraic extension of $\QQ$, not necessarily finite. Matrix positivity under an ordering of $F$ means that its quadratic form is nonnegative on every vector over that ordered field.
+\begin{corollary}
+A finite nonempty configuration $A$ is $F$-Ramsey if and only if its squared distances belong to $F$, its difference Gram matrix is positive semidefinite in every ordering of $F$, and it is spherical. For such a configuration the sphere conclusion holds for every $Q\in F$ for which $Q-\rho^2$ is a nonzero sum of squares in $F$. The two-target canonical conclusion of Corollary~\ref{cor:canonical} also holds over $F$.
+\end{corollary}
+\begin{proof}
+Necessity follows as in the theorem: evaluate a Gram realization in any ordering of $F$, and restrict the real spherical obstruction. For sufficiency, perform the diagonal factorization of Lemma~\ref{lem:gram} over $F$, using Artin--Schreier for its set of all orderings. This gives a finite $F$-realization of $A$. Its finitely many coordinates generate a real number field $K\subset F$. In the case of a prescribed sphere include $Q$ and finitely many elements of $F$ whose squares sum to $Q-\rho^2$ among the generators of $K$. The latter difference is nonzero, and therefore strictly positive under every real embedding of $K$. Apply Theorem~\ref{thm:main} over $K$ and restrict any coloring of the corresponding $F$-space or sphere to the $K$-points. For the canonical result, choose a single such finite field containing the realizations of both configurations, and apply Corollary~\ref{cor:canonical}.
+\end{proof}
+
+\section*{Acknowledgments and artificial intelligence}
+The author used OpenAI's ChatGPT in developing and checking the proofs and preparing the manuscript. The earlier results and constructions used in the argument are cited explicitly.
+
+\begin{thebibliography}{99}
+\bibitem{AS} E. Artin and O. Schreier, \emph{Algebraische Konstruktion reeller K\"orper}, Abh. Math. Sem. Univ. Hamburg \textbf{5} (1927), 85--99, \href{https://doi.org/10.1007/BF02952512}{doi:10.1007/BF02952512}.
+\bibitem{EGMRSS} P. Erd\H{o}s, R. L. Graham, P. Montgomery, B. L. Rothschild, J. Spencer and E. G. Straus, \emph{Euclidean Ramsey theorems I}, J. Combin. Theory Ser. A \textbf{14} (1973), 341--363, \href{https://doi.org/10.1016/0097-3165(73)90011-3}{doi:10.1016/0097-3165(73)90011-3}.
+\bibitem{Graham} R. L. Graham, \emph{Euclidean Ramsey theorems on the $n$-sphere}, J. Graph Theory \textbf{7} (1983), 105--114, \href{https://doi.org/10.1002/jgt.3190070114}{doi:10.1002/jgt.3190070114}.
+\bibitem{HJ} A. W. Hales and R. I. Jewett, \emph{Regularity and positional games}, Trans. Amer. Math. Soc. \textbf{106} (1963), 222--229.
+\bibitem{OAI} OpenAI, \emph{A classification of finite Euclidean Ramsey configurations}, 23 September 2026, math result family 172, \href{https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/A-classification-of-finite-Euclidean-Ramsey-configurations-September-23-2026/paper.pdf}{preprint}.
+\bibitem{Jones} JD-Jones-ASES, \emph{Six concyclic points and the algebraic case of the Euclidean Ramsey criterion}, October 2026, \href{https://github.com/JD-Jones-ASES/six-concyclic-lean}{repository, SixConcyclic/Algebraic.lean}.
+\bibitem{Hu} Rogerhu12, \emph{Algebraic spherical configurations and the Euclidean Ramsey tensor criterion}, October 2026, \href{https://github.com/Rogerhu12/openai-math-extensions/tree/main/papers/172-euclidean-ramsey}{public note}.
+\bibitem{Atimics} Atimics, \emph{Algebraic Ramsey theorem}, October 2026, \href{https://github.com/atimics/math2/blob/main/EndToEnd/AlgebraicRamsey.lean}{EndToEnd/AlgebraicRamsey.lean}.
+\bibitem{Strinz} W. Strinz, \emph{Spherical Ramsey}, October 2026, \href{https://github.com/wstrinz/spherical-ramsey}{repository and manuscript}.
+\bibitem{PalDense} D. P\'alv\H{o}lgyi, \emph{A nearcircumsphere-Ramsey theorem for solvable transitive configurations}, arXiv:2608.10865v2 (2026), \href{https://arxiv.org/abs/2608.10865}{arXiv}.
+\bibitem{PalRadius} D. P\'alv\H{o}lgyi, \emph{Transitive sets and Graham's radius conjecture}, Hexagon:2611.00890v2, 22 November 2026, \href{https://hexagonmath.org/pdf/2611.00890v2}{preprint}.
+\bibitem{Sagdeev} A. Sagdeev, \emph{Ramsey sets are canonically Ramsey}, arXiv:2611.20270v1 (2026), \href{https://arxiv.org/abs/2611.20270}{arXiv}.
+\end{thebibliography}
+\end{document}

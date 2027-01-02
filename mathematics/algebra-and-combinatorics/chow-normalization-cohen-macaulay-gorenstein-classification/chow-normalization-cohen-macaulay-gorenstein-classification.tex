@@ -1,0 +1,181 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Proj}{\operatorname{Proj}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\rk}{\operatorname{rank}}
+\title{Cohen--Macaulay and Gorenstein normalizations of Chow varieties in arbitrary characteristic}
+\author{Felix Dongting Fei}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We characterize the Cohen--Macaulay and Gorenstein normalizations of the affine Chow varieties of completely decomposable forms. Over an algebraically closed field of positive characteristic $p$, the normalization for degree $d$ forms in $n+1$ variables is Cohen--Macaulay precisely when $n\leq 2$ or $d<p$. Among the Cohen--Macaulay cases, including characteristic zero, it is Gorenstein precisely when $d=1$, $n\leq 1$, or $n$ is even. This answers a question of Raicu, Sam and Weyman. The local input comes from modular permutation invariant theory; the global argument uses an equivariant Frobenius splitting along the ample toric boundary of a product of projective spaces.
+\end{abstract}
+\section{Introduction}
+Let $k$ be an algebraically closed field, $d\geq1$, $n\geq0$, and let $Y_{d,n}$ denote the affine variety of products of $d$ linear forms in $n+1$ variables. Put
+\[
+ X=(\PP_k^n)^d,\qquad L_X=\OO_X(1,\ldots,1),\qquad
+ A=\bigoplus_{m\geq0}H^0(X,L_X^m).
+\]
+The symmetric group $S_d$ acts by permuting the factors and with the corresponding linearization of $L_X$. Raicu, Sam and Weyman \cite[Theorem 2.3]{RSW} identify
+\[
+ B_{d,n}=A^{S_d}
+\]
+as the normalization of the coordinate ring of $Y_{d,n}$. They ask in Section 2 whether $B_{d,n}$ is Cohen--Macaulay in positive characteristic. In characteristic zero it is Cohen--Macaulay; their duality computation \cite[Proposition 3.6 and Corollary 3.7]{RSW} gives the sign twist for odd $n$ and the Gorenstein property for even $n$.
+
+The relevant local invariant rings of symmetric products are well studied. In particular, Reiner's work \cite{Reiner}, and more generally Blum-Smith and Marques \cite[Theorem 1.2]{BSM}, gives the Cohen--Macaulay property of the diagonal permutation invariants in two sets of variables over every field. Kemper's cohomological criterion \cite[Theorem 2.3 and Example 2.10(c)]{Kemper} gives non-Cohen--Macaulay local rings in higher dimension in the modular case; see also Schr\"oer's result on higher-dimensional symmetric products \cite[Proposition 8.6]{Schroer}. These results concern affine local charts. To pass to the graded normalization in the modular case, it is necessary to control the cohomology of all twists of the descended polarization, including the zero twist.
+
+\begin{theorem}\label{thm:main}
+If $\operatorname{char} k=p>0$, then $B_{d,n}$ is Cohen--Macaulay if and only if
+\[
+ n\leq2\quad\text{or}\quad d<p.
+\]
+In characteristic zero it is always Cohen--Macaulay. In all characteristics it is Gorenstein if and only if it is Cohen--Macaulay and at least one of the following holds:
+\[
+ d=1,\qquad n\leq1,\qquad n\text{ is even}.
+\]
+If $n\geq2$ is even and $B_{d,n}$ is Cohen--Macaulay, its graded canonical module is $B_{d,n}(-n-1)$.
+\end{theorem}
+
+The distinction between the full graded normalization and its projective quotient is important in the proof. In particular, the result includes the modular normalizations for ternary forms of all degrees. Equivariance of the toric retraction supplies the descent even when $p$ divides $d!$.
+
+\section{The projective quotient and its local rings}
+
+Let
+\[
+ \pi:X\longrightarrow Z=\Sym^d(\PP_k^n)
+\]
+be the finite symmetric-group quotient. We describe its polarization explicitly. For any nonzero linear form $\ell$ on the underlying vector space of projective coordinates, let $U_\ell\subset\PP^n$ be the complement of its zero hyperplane. The opens
+\[
+ Z_\ell=\Sym^d(U_\ell)\cong\Spec k[t_{ij}:1\leq i\leq d,\ 1\leq j\leq n]^{S_d}
+\]
+cover $Z$: a finite multiset of projective points is disjoint from some hyperplane since $k$ is infinite. On $U_\ell^d$, the section $s_\ell=\prod_i\ell(x_i)$ of $L_X$ is an invariant trivialization. The ratios $s_{\ell'}/s_\ell$ on overlaps are invariant invertible regular functions and descend. They define a line bundle $L$ on $Z$ with $\pi^*L=L_X$ equivariantly, and the sections $s_\ell$ descend to sections of $L$. The bundle $L$ is ample because its pullback by the finite surjective morphism $\pi$ is ample.
+
+Since $(\pi_*\OO_X)^{S_d}=\OO_Z$, the projection formula, degree by degree, gives
+\begin{equation}\label{eq:section}
+ B_{d,n}=\bigoplus_{m\geq0} H^0(Z,L^m).
+\end{equation}
+Thus $Z=\Proj B_{d,n}$, with Cartier polarization $L$, and $D_+(s_\ell)=Z_\ell$. In particular, the sections $s_\ell$ of degree one generate an ideal whose radical is the irrelevant maximal ideal. The isomorphism
+\begin{equation}\label{eq:laurent}
+ B_{d,n}[s_\ell^{-1}]
+   \cong \Gamma(Z_\ell,\OO_Z)[s_\ell,s_\ell^{-1}]
+\end{equation}
+also follows from this description.
+
+\begin{lemma}\label{lem:local}
+The scheme $Z$ is Cohen--Macaulay precisely when $n\leq2$, or the characteristic is zero, or the characteristic $p$ satisfies $d<p$.
+\end{lemma}
+
+\begin{proof}
+In characteristic zero or when $d<p$, the rings on the charts are Cohen--Macaulay by the nonmodular invariant-ring theorem of Hochster and Eagon \cite{HE}. For $n=1$ the affine chart invariant ring is a polynomial ring on the elementary symmetric polynomials. For $n=2$, a transposition in $S_d$ acts as the product of two disjoint transpositions on the $2d$ coordinate variables. The diagonal permutation invariant-ring theorem of Reiner \cite{Reiner} (or \cite[Theorem 1.2]{BSM}) therefore applies in every characteristic. The case $n=0$ is a point.
+
+Suppose now that $n\geq3$ and $d\geq p>0$. Choose a point on an affine chart of $X$ for which the first $p$ factors have equal coordinates and the remaining $d-p$ factors are distinct from one another and from that common point. Its stabilizer is $S_p$, acting by the diagonal permutations of $p$ blocks of $n$ local coordinates, and acting trivially on the remaining coordinates. The completed local ring of the quotient at its image is the invariant ring of the completed local ring at this chosen point under this stabilizer. Indeed, the finite algebra over the local ring of the quotient, after completion, is the product of the completed local rings at the points of the orbit. Invariants commute with the flat completion (they are the kernel of the difference maps for the finite group); invariants of the product identify with invariants under the stabilizer of one factor.
+
+Translation of the common coordinates to the origin identifies the nontrivial action with the linear permutation action of $S_p$ on $n$ copies of its $p$-dimensional permutation representation. For odd $p$, \cite[Example 2.10(c)]{Kemper} gives that its polynomial invariant ring is not Cohen--Macaulay. In detail, there is nonzero cohomology with coefficients in the polynomial ring in some degree $r\leq 2(p-1)$, and every element of order $p$ has $\rk(\sigma-1)=n(p-1)\geq r+2$, so Kemper's Theorem 2.3 applies. For $p=2$ the degree-one cohomology with trivial coefficients, a direct summand of the polynomial coefficient module, is nonzero and the rank is $n\geq3$; the same theorem applies. Failure of the Cohen--Macaulay property of the positively graded invariant ring occurs at its homogeneous maximal ideal, as in the regular-sequence characterization in \cite{Kemper}, and persists under completion and adjoining formal power series variables. The above completed local ring of $Z$ is thus not Cohen--Macaulay.
+\end{proof}
+
+\section{Global vanishing in the modular case}
+
+The following argument uses the canonical torus splitting, with its compatibility with the permutation action. The ordinary descent of Frobenius splitting to symmetric products is also discussed in \cite[Section 7.5]{BK}.
+
+\begin{lemma}\label{lem:vanishing}
+Assume $\operatorname{char} k=p>0$ and $n\geq1$. For every $m\geq0$,
+\[
+ H^i(Z,L^m)=0\qquad(i>0).
+\]
+If $Z$ is Cohen--Macaulay, then for every integer $m<0$,
+\[
+ H^i(Z,L^m)=0\qquad(0<i<nd).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $x_{ij}$, $0\leq j\leq n$, be the homogeneous coordinates on factor $i$ of $X$, and let $D_X$ be the sum of all the coordinate hyperplanes on all factors. The section
+\[
+ \prod_{i=1}^d\prod_{j=0}^n x_{ij}\in H^0(X,L_X^{n+1})
+\]
+is invariant, so descends to a section of $L^{n+1}$ on $Z$. Let $E$ be its effective Cartier divisor. Then $D_X=\pi^*E$ and $\OO_Z(E)=L^{n+1}$.
+
+Write $F_X$ for absolute Frobenius. There is an $S_d$-equivariant retraction
+\begin{equation}\label{eq:splitX}
+ F_{X*}\OO_X((p-1)D_X)\longrightarrow \OO_X
+\end{equation}
+of the Frobenius map $\OO_X\longrightarrow F_{X*}\OO_X((p-1)D_X)$. To verify this directly, on the dense torus denote a Laurent character by $t^a$, where $a\in\mathbb Z^{nd}$. Send a monomial $c t^a$ to $c^{1/p}t^{a/p}$ if $a\in p\mathbb Z^{nd}$, and to zero otherwise. Extend additively. This is linear for the Frobenius-twisted module structure. On a standard toric affine chart, its exponents in each of the $nd$ affine coordinates are at least $-(p-1)$ for every regular section of the indicated twisted sheaf. A retained exponent, being divisible by $p$, is therefore nonnegative. Consequently the image is regular. The coordinate changes on the torus preserve its character lattice and divisibility by $p$, so the local maps glue. Permuting the factors also preserves the rule, which proves the required equivariance. The map sends $f^p$ to $f$, as claimed.
+
+Pushing forward \eqref{eq:splitX} by $\pi$ and taking invariants yields a retraction
+\begin{equation}\label{eq:splitZ}
+ F_{Z*}\OO_Z((p-1)E)\longrightarrow \OO_Z
+\end{equation}
+of the corresponding Frobenius map on $Z$. Indeed $F_Z\pi=\pi F_X$, while the identification of the invariant subsheaf with $\OO_Z((p-1)E)$ follows from $D_X=\pi^*E$ and the projection formula. Taking invariant sections of a retraction again gives a retraction; no exactness of the invariants functor is required.
+
+After tensoring \eqref{eq:splitZ} with $L^m$, the projection formula for Frobenius gives split injections on cohomology
+\[
+ H^i(Z,L^m)\longrightarrow H^i(Z,L^{pm+(p-1)(n+1)}).
+\]
+The exponent after $j$ iterations is $p^j(m+n+1)-(n+1)$. For $m\geq0$ it tends to infinity. Serre vanishing proves the first assertion.
+
+Restriction of \eqref{eq:splitZ} to $F_{Z*}\OO_Z$ is an ordinary Frobenius splitting. Consequently
+\[
+ H^i(Z,L^m)\longrightarrow H^i(Z,L^{p^j m})
+\]
+is injective for every $j\geq1$. If $Z$ is Cohen--Macaulay of dimension $nd$, Serre duality identifies the dual of the target with
+\[
+ H^{nd-i}(Z,\omega_Z\otimes L^{-p^jm}).
+\]
+For $m<0$ and $0<i<nd$ this vanishes for sufficiently large $j$ by Serre vanishing. This proves the second assertion.
+\end{proof}
+
+\begin{proof}[Proof of the Cohen--Macaulay assertion of Theorem \ref{thm:main}]
+In characteristic zero, or if $d<p$, averaging over $S_d$ exhibits $\OO_Z$ as a direct summand of $\pi_*\OO_X$. Hence $H^i(Z,L^m)$ is a direct summand of $H^i(X,L_X^m)$. The latter is zero for all $m\in\mathbb Z$ and $0<i<nd$ by the cohomology of line bundles on projective space and the K\"unneth formula.
+
+In positive characteristic with $n\leq2$, Lemmas \ref{lem:local} and \ref{lem:vanishing} give exactly the same intermediate cohomology vanishing on $Z$. The case $n=0$ is immediate. For $n\geq1$, the ample line bundle $L$ on the integral positive-dimensional projective scheme $Z$ has no nonzero sections in negative degree. By \eqref{eq:section} the full section ring has $H^0_{B_+}(B)=H^1_{B_+}(B)=0$, where $B=B_{d,n}$. The graded local cohomology identifications
+\[
+ H^{i+1}_{B_+}(B)_m\cong H^i(Z,L^m),\qquad i\geq1,
+\]
+show that $B$ is Cohen--Macaulay at its vertex, since $\dim B=nd+1$. Away from the vertex, \eqref{eq:laurent} and Lemma \ref{lem:local} give the Cohen--Macaulay property everywhere.
+
+Conversely, if $B$ is Cohen--Macaulay then all the chart rings $\Gamma(Z_\ell,\OO_Z)$ are Cohen--Macaulay by \eqref{eq:laurent} (localize and quotient by the regular element $s_\ell-1$ in the Laurent extension). Lemma \ref{lem:local} excludes the remaining parameters.
+\end{proof}
+
+\section{The Gorenstein property}
+
+The cases $n=0$ and $d=1$ give polynomial rings. For $n=1$ the multiplication of the binary linear factors identifies $Z$ with $\PP^d$ and $L$ with $\OO_{\PP^d}(1)$. The identification follows on each affine chart from the elementary symmetric functions in the roots of a monic polynomial; these isomorphisms glue over the hyperplane-complement charts. Thus $B$ is again a polynomial ring.
+
+Assume henceforth that $d\geq2$ and $n\geq2$. Let $X^\circ\subset X$ be the locus of configurations with distinct points and $Z^\circ=\pi(X^\circ)$. Both complements have codimension $n\geq2$. The quotient $X^\circ\to Z^\circ$ is a torsor of the constant finite group $S_d$ and in particular is finite \'etale, even in positive characteristic.
+
+If $n$ is even, the product isomorphism
+\[
+ \omega_X\cong L_X^{-(n+1)}
+\]
+is equivariant: transposing two $n$-dimensional factors in a top-degree exterior product introduces the sign $(-1)^{n^2}=1$. The other linearizations on the two sides are the product linearizations. Descent on the \'etale locus therefore gives
+\[
+ \omega_{Z^\circ}\cong L^{-(n+1)}|_{Z^\circ}.
+\]
+When $B$ is Cohen--Macaulay, so is the normal scheme $Z$, and its dualizing sheaf is reflexive of rank one. The isomorphism extends uniquely across codimension at least two, giving $\omega_Z\cong L^{-(n+1)}$. By graded local duality and Serre duality, naturally in the section-ring grading, the canonical module of $B$ is
+\[
+ (\omega_B)_m\cong H^{nd}(Z,L^{-m})^*
+       \cong H^0(Z,\omega_Z\otimes L^m).
+\]
+The multiplication maps agree under these identifications by the naturality of duality. Hence $\omega_B\cong B(-n-1)$ and $B$ is Gorenstein.
+
+Finally, let $n$ be odd and at least three. If $B$ is Cohen--Macaulay, the characteristic is zero or $p>d\geq2$, so $-1\ne1$ in $k$. Suppose that $B$ were Gorenstein. As in \eqref{eq:laurent}, the chart rings of $Z$ would be Gorenstein, so $\omega_Z$ would be invertible. Pullback to $X$ gives an $S_d$-linearized line bundle $\pi^*\omega_Z$ which agrees equivariantly with $\omega_X$ on $X^\circ$. Since $X$ is smooth and the complements have codimension at least two, the isomorphism extends equivariantly to $X$. Choose a point of $X$ with exactly two equal coordinates and all the other points distinct. The transposition of the two equal factors fixes this point. It acts trivially on the fiber of the pulled-back line bundle. But on the fiber of $\omega_X$ its action is $(-1)^{n^2}=-1$. This contradiction excludes the Gorenstein property. Together with the Cohen--Macaulay classification this proves Theorem \ref{thm:main}.
+
+\paragraph{AI disclosure.} OpenAI's AI models assisted with research and writing.
+
+\begin{thebibliography}{9}
+\bibitem{BSM} B. Blum-Smith and S. Marques, When are permutation invariants Cohen--Macaulay over all fields?, \emph{Algebra Number Theory} \textbf{12} (2018), 1787--1821. \href{https://doi.org/10.2140/ant.2018.12.1787}{doi:10.2140/ant.2018.12.1787}.
+\bibitem{BK} M. Brion and S. Kumar, \emph{Frobenius Splitting Methods in Geometry and Representation Theory}, Progress in Mathematics 231, Birkh\"auser, Boston, 2005.
+\bibitem{HE} M. Hochster and J. A. Eagon, Cohen--Macaulay rings, invariant theory, and the generic perfection of determinantal loci, \emph{Amer. J. Math.} \textbf{93} (1971), 1020--1058.
+\bibitem{Kemper} G. Kemper, On the Cohen--Macaulay property of modular invariant rings, \emph{J. Algebra} \textbf{215} (1999), 330--351.
+\bibitem{RSW} C. Raicu, S. V. Sam and J. Weyman, On some modules supported in the Chow variety, \emph{Vietnam J. Math.} \textbf{50} (2022), 501--521. \href{https://arxiv.org/abs/2108.10910}{arXiv:2108.10910}; \href{https://doi.org/10.1007/s10013-021-00527-2}{doi:10.1007/s10013-021-00527-2}.
+\bibitem{Reiner} V. Reiner, \emph{Quotients of Coxeter complexes and P-partitions}, Mem. Amer. Math. Soc. 95, no. 460, 1992.
+\bibitem{Schroer} S. Schr\"oer, The Hilbert scheme of points for supersingular abelian surfaces, \emph{Ark. Mat.} \textbf{47} (2009), 143--181. \href{https://doi.org/10.1007/s11512-007-0065-6}{doi:10.1007/s11512-007-0065-6}.
+\end{thebibliography}
+\end{document}

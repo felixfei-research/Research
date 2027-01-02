@@ -1,0 +1,516 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\ip}[2]{\left\langle#1,#2\right\rangle}
+\title{Logarithmic Brunn--Minkowski inequalities for symmetric stable Dirichlet operators}
+\author{Felix Dongting Fei}
+\date{January 2, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove logarithmic Brunn--Minkowski inequalities for the heat content and heat trace of every nondegenerate symmetric $\alpha$-stable Dirichlet operator, $0<\alpha<2$, on origin-symmetric convex bodies, allowing arbitrary angular spectral measures. The time variables interpolate geometrically. Consequently the principal inverse eigenvalue, spectral zeta functions and all positive resolvent moments of the constant function, including fractional torsional rigidity, satisfy logarithmic and $L_p$-Brunn--Minkowski inequalities, with equality only for dilates when $p>0$. The argument uses the logarithmic volume inequality on finite path spaces. Truncated power-law jump kernels have log-concave logarithmic layer weights; palindromic compositions approximate sums of stable generators and permit a trace-convergent passage to the Dirichlet semigroup.
+\end{abstract}
+
+\section{Introduction and results}
+
+The Brunn--Minkowski inequalities for the first Dirichlet eigenvalue and torsional rigidity of the Laplacian go back to Brascamp--Lieb \cite{BL} and Borell \cite{Borell}. Hu \cite[Theorems 1.1--1.2 and Remark 1.3]{Hu} established the local logarithmic and $L_p$ inequalities for torsion near the ball and raised the problem of strengthening them and treating the analogous eigenvalue inequality. Following the all-dimensional logarithmic volume inequality of OpenAI \cite{OpenAI}, Liu, Lu and Sun \cite[Theorems 3.1--3.2]{LLS} obtained the global classical inequalities for torsion, the first eigenvalue and spectral zeta functions by applying the logarithmic volume inequality to Gaussian path integrals. For symmetric stable processes, Ba\~nuelos, Lata{\l}a and M\'endez-Hern\'andez \cite{BLM} developed path-kernel comparisons with a fixed inradius or volume. We prove the logarithmic and $L_p$ inequalities for the nonlocal Dirichlet operators of symmetric stable processes, including anisotropic operators with possibly singular angular spectral measures.
+
+Write $\W[f]=\{x\in\R^d:x\cdot u\le f(u)\text{ for all }u\in S^{d-1}\}$ for the Wulff body of a strictly positive continuous function $f$. For origin-symmetric convex bodies $K,L$ with nonempty interiors, set
+\[
+ K\mathbin{+_{\!0,\theta}}L=\W[h_K^{1-\theta}h_L^\theta],\qquad
+ K\mathbin{+_{\!p,\theta}}L
+ =\W[((1-\theta)h_K^p+\theta h_L^p)^{1/p}]\quad(p>0),
+\]
+where $h_K,h_L$ are the support functions and $0\le\theta\le1$.
+
+Fix $d\ge1$, $0<\alpha<2$, and a finite even positive Borel measure $\nu$ on $S^{d-1}$ whose support spans $\R^d$. Put
+\[
+ \psi(\xi)=\int_{S^{d-1}}|\xi\cdot v|^\alpha\,d\nu(v).
+\]
+For a bounded open set $D$, let $A_D$ be the nonnegative self-adjoint operator on $L^2(D)$ associated to the closed quadratic form
+\begin{equation}\label{form}
+ {\cal E}_D(u)=\int_{\R^d}\psi(\xi)|\widehat{\widetilde u}(\xi)|^2\,d\xi,\qquad
+ {\cal D}({\cal E}_D)=\{u\in L^2(D):\widetilde u\in H^{\alpha/2}(\R^d)\}.
+\end{equation}
+The hat denotes the unitary Fourier transform, and $\widetilde u$ is extension by zero. For the rotationally invariant symbol $\psi(\xi)=|\xi|^\alpha$, this is the restricted Dirichlet fractional Laplacian $(-\Delta)^{\alpha/2}$, not a fractional power of the classical Dirichlet Laplacian. In what follows a convex body in a subscript denotes its interior. Define for $t>0$
+\[
+ Q_K(t)=\langle1,e^{-tA_K}1\rangle,\qquad
+ Z_K(t)=\Tr(e^{-tA_K}).
+\]
+The symbol is bounded above and below by positive multiples of $|\xi|^\alpha$; the form has compact resolvent on bounded domains, and its first eigenvalue is positive. The trace is finite at every positive time, as will also follow from the estimates below.
+
+\begin{theorem}\label{main}
+Let $M=K+_{\!0,\theta}L$, and let $t_0,t_1>0$ and $t_*=t_0^{1-\theta}t_1^\theta$. Then
+\begin{align}
+ Q_M(t_*)&\ge Q_K(t_0)^{1-\theta}Q_L(t_1)^\theta,\label{heatQ}\\
+ Z_M(t_*)&\ge Z_K(t_0)^{1-\theta}Z_L(t_1)^\theta.\label{heatZ}
+\end{align}
+\end{theorem}
+
+Write $\lambda_j(K)$ for the eigenvalues of $A_K$ in increasing order, including multiplicities. For $s>0$ define $T_s(K)=\langle1,A_K^{-s}1\rangle$, in particular $T_1(K)$ is the fractional torsional rigidity, and for $s>d/\alpha$ write $\zeta_s(K)=\Tr(A_K^{-s})$.
+
+\begin{theorem}\label{variational}
+Each functional
+\[
+ F=\lambda_1^{-1},\quad T_s\ (s>0),\quad
+ \zeta_s\ (s>d/\alpha)
+\]
+satisfies
+\begin{equation}\label{LBM}
+ F(K+_{\!0,\theta}L)\ge F(K)^{1-\theta}F(L)^\theta.
+\end{equation}
+Their respective degrees of homogeneity are $b=\alpha$, $d+\alpha s$, and $\alpha s$. For every $p>0$,
+\begin{equation}\label{pBM}
+ F(K+_{\!p,\theta}L)^{p/b}\ge
+ (1-\theta)F(K)^{p/b}+\theta F(L)^{p/b}.
+\end{equation}
+If $0<\theta<1$, equality in \eqref{pBM} holds exactly when $K,L$ are positive dilates of one another.
+\end{theorem}
+
+The proof first obtains a finite path comparison for suitable jump kernels. Their logarithmic layer weights are log-concave, so the logarithmic volume inequality applies before integrating the layer parameters. We then prove trace convergence for a discrete product approximation of a finite sum of stable operators. Approximation of the angular measure finally gives the asserted class.
+
+\section{Logarithmic layers on finite path spaces}
+
+We use the logarithmic volume theorem \cite[Theorem 1.1]{OpenAI}: for origin-symmetric convex bodies $C,E\subset\R^N$,
+\begin{equation}\label{vol}
+ |\W[h_C^{1-\theta}h_E^\theta]|\ge |C|^{1-\theta}|E|^\theta.
+\end{equation}
+For a norm $\rho$ on $\R^d$, put
+\[
+ k_{\rho,a}(z)=c_\rho a^\alpha \max(a,\rho(z))^{-d-\alpha},
+ \qquad a>0,
+\]
+where $c_\rho>0$ normalizes the integral to one, independently of $a$. For every $z$,
+\begin{equation}\label{layer}
+ k_{\rho,a}(z)=\int_{\R}\mathbf 1_{\{\rho(z)\le e^r\}}w_{\rho,a}(r)\,dr,\qquad
+ w_{\rho,a}(r)=c_\rho a^\alpha(d+\alpha)e^{-(d+\alpha)r}
+                 \mathbf 1_{\{r\ge\log a\}}.
+\end{equation}
+In particular $w_{\rho,a}$ is log-concave. We permit distinct norms and scales on different edges.
+
+\begin{lemma}\label{graph}
+Let $G=(V,E)$ be a finite graph (parallel edges are allowed), with a norm $\rho_e$ on each edge, and let $a_e^{(0)},a_e^{(1)}>0$ and $a_e^{(*)}=(a_e^{(0)})^{1-\theta}(a_e^{(1)})^\theta$. For a body $D$ define
+\[
+ I_D(\boldsymbol a)=\int_{D^V}\prod_{e=ij\in E}k_{\rho_e,a_e}(x_i-x_j)
+                      \,\prod_{i\in V}dx_i.
+\]
+For $M=K+_{\!0,\theta}L$ one has
+\begin{equation}\label{graphbound}
+ I_M(\boldsymbol a^{(*)})\ge
+ I_K(\boldsymbol a^{(0)})^{1-\theta}I_L(\boldsymbol a^{(1)})^\theta.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $\boldsymbol r\in\R^E$, let
+\[
+ C_D(\boldsymbol r)=
+ \{(x_i)\in D^V:\rho_e(x_i-x_j)\le e^{r_e}\ \ (e=ij\in E)\}.
+\]
+These are origin-symmetric convex bodies in $\R^{d|V|}$: each contains a neighborhood of $0$ and is bounded. For directions supported in coordinate $i$, the support function of $C_D$ is at most $h_D$ in that coordinate. For a direction given by the linear functional $(x_i)\mapsto v\cdot(x_i-x_j)$ it is at most $e^{r_e}\rho_e^*(v)$, where $\rho_e^*$ is the dual norm. The corresponding support bounds for $C_K(\boldsymbol r)$ and $C_L(\boldsymbol s)$ show
+\[
+ \W[h_{C_K(\boldsymbol r)}^{1-\theta}h_{C_L(\boldsymbol s)}^\theta]
+ \subset C_M((1-\theta)\boldsymbol r+\theta\boldsymbol s).
+\]
+By \eqref{vol} the volume of the right-hand side is at least $|C_K(\boldsymbol r)|^{1-\theta}|C_L(\boldsymbol s)|^\theta$. Formula \eqref{layer} also gives, for each edge and all $r,s$,
+\[
+ w_{\rho,a_*}((1-\theta)r+\theta s)
+ \ge w_{\rho,a_0}(r)^{1-\theta}w_{\rho,a_1}(s)^\theta
+\]
+when $a_*=a_0^{1-\theta}a_1^\theta$: on the common nonzero range both sides are equal. Tonelli's theorem expresses $I_D$ as the integral of $|C_D(\boldsymbol r)|\prod_e w_{\rho_e,a_e}(r_e)$; these functions are measurable, integrable and nonnegative since the original kernels are bounded and $D$ is bounded. Pr\'ekopa--Leindler on $\R^E$ proves \eqref{graphbound}.
+\end{proof}
+
+\section{Discrete approximation of stable Dirichlet operators}
+
+We first consider the sum of finitely many homogeneous L\'evy kernels
+\begin{equation}\label{normkernels}
+ J_j(z)=\gamma_j\rho_j(z)^{-d-\alpha},\qquad
+ 1\le j\le N,\quad \gamma_j>0.
+\end{equation}
+Write $\mathcal E_j$ for the form on $D$ given by
+\[
+ \frac12\int_{\R^d}\int_{\R^d}
+ J_j(z)|\widetilde u(x+z)-\widetilde u(x)|^2\,dx\,dz,
+\]
+with operator $A_j$, and let $A$ be the operator of $\mathcal E=\sum_j\mathcal E_j$. Each domain is that of \eqref{form} because the norms are equivalent to the Euclidean norm. We work on $L^2(D)$ for $D=\operatorname{int}K$; all extensions in the Fourier calculations below are zero extensions.
+
+For $\delta>0$, choose
+\[
+ a_j^\alpha=(\gamma_j/c_{\rho_j})\delta,
+ \qquad
+ T_j u(x)=\int_D k_{\rho_j,a_j}(x-y)u(y)\,dy,\qquad
+ A_{j,\delta}=\delta^{-1}(I-T_j).
+\]
+The operators $T_j$ are self-adjoint Hilbert--Schmidt contractions (compression of convolution with a probability density). The form of $A_{j,\delta}$ is the form of $A_j$ with kernel
+\[
+ J_{j,\delta}(z)=\gamma_j\max(a_j,\rho_j(z))^{-d-\alpha}.
+\]
+As $\delta\downarrow0$ it increases to the form of $A_j$.
+
+\begin{lemma}\label{symbol}
+There exist constants $c,C>0$ and $0\le q<1$, depending only on the finite kernel family, such that
+\[
+ -qI\le T_j\le I,
+\]
+\begin{equation}\label{symbolbound}
+ c\int \min(|\xi|^\alpha,\delta^{-1})|\widehat{\widetilde u}(\xi)|^2d\xi
+ \le\ip{u}{A_{j,\delta}u}\le C\int |\xi|^\alpha|\widehat{\widetilde u}(\xi)|^2d\xi .
+\end{equation}
+Moreover $\Tr(T_j^2)\le C|D|\delta^{-d/\alpha}$.
+\end{lemma}
+\begin{proof}
+Use the characteristic multiplier $\varphi_j(\eta)=\int e^{-i\eta\cdot z}k_{\rho_j,1}(z)dz$, real by symmetry. It is continuous, tends to zero at infinity, and $|\varphi_j(\eta)|<1$ for $\eta\ne0$ since the density is positive throughout space. Thus it is bounded below by $-q_j>-1$ and $1-\varphi_j$ is bounded away from zero outside any neighborhood of the origin. At small $\eta$,
+\[
+ 1-\varphi_j(\eta)=c_{\rho_j}\int(1-\cos(\eta\cdot z))
+                 \max(1,\rho_j(z))^{-d-\alpha}\,dz.
+\]
+The upper bound follows by domination by the homogeneous kernel and scaling. The lower bound for $|\eta|\le1$ follows by restricting to $z=y/|\eta|$ with $R\le|y|\le2R$, for a fixed $R$ large enough that $\rho_j(z)\ge1$. Norm equivalence and rotation invariance of the Euclidean annulus give a positive uniform lower bound for the scaled integral of $1-\cos((\eta/|\eta|)\cdot y)$. Hence $1-\varphi_j(\eta)\asymp \min(|\eta|^\alpha,1)$. Scaling to $a_j$ proves \eqref{symbolbound}, including compression to $D$. Finally
+\[
+ \Tr(T_j^2)=\int_{D^2}k_{\rho_j,a_j}(x-y)^2dxdy
+  \le |D|a_j^{-d}\int_{\R^d}k_{\rho_j,1}^2,
+\]
+as claimed.
+\end{proof}
+
+\begin{lemma}\label{palindrome}
+Let $S_0=I$, $S_j=T_j\cdots T_1$, $B_\delta=S_N^*S_N$, and $H_\delta=(I-B_\delta)/(2\delta)$. If $t>0$, $m$ is a positive integer and $\delta=t/(2m)$, then
+\begin{equation}\label{limits}
+ B_\delta^m\longrightarrow e^{-tA}\quad\text{strongly in }L^2(D),
+ \qquad
+ \Tr(B_\delta^m)\longrightarrow\Tr(e^{-tA}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The compact operator $B_\delta$ is a nonnegative contraction. Telescoping gives the exact identity
+\begin{equation}\label{palind}
+ H_\delta=\sum_{j=1}^N S_{j-1}^*D_{j,\delta}S_{j-1},\qquad
+ D_{j,\delta}=\frac{I-T_j^2}{2\delta}
+              =A_{j,\delta}-\frac{\delta}{2}A_{j,\delta}^2.
+\end{equation}
+In view of Lemma \ref{symbol}, if $c_0=(1-q)/2>0$ then
+\begin{equation}\label{Dd}
+ D_{j,\delta}\ge c_0A_{j,\delta},\qquad
+ (I-T_j)^2\le C(I-T_j^2).
+\end{equation}
+We establish form and spectral convergence of $H_\delta$ to $A$.
+
+First, any family $u_\delta$ bounded in $L^2(D)$ and with
+$\ip{u_\delta}{H_\delta u_\delta}$ bounded is relatively compact in $L^2$ along
+$\delta\downarrow0$. The first term of \eqref{palind} together with
+\eqref{Dd} and \eqref{symbolbound} bounds the Fourier mass outside $|\xi|\le R$
+by $CR^{-\alpha}$ when $\delta R^\alpha\le1$. All functions are supported in
+the fixed bounded set $\overline D$ after zero extension, so the Fourier
+criterion for $L^2$ compactness applies. Also, by \eqref{palind}--\eqref{Dd},
+\begin{equation}\label{transport}
+ \|(T_j-I)S_{j-1}u_\delta\|^2\le
+ C\delta\ip{u_\delta}{H_\delta u_\delta}.
+\end{equation}
+Consequently all $S_j u_\delta-u_\delta$ converge to zero in norm for such a
+family.
+
+For the lower bound, suppose $u_\delta\to u$ in $L^2$ along a bounded-energy
+sequence. As $\delta\downarrow0$, the increasing forms of $A_{j,\delta}$
+converge to that of $A_j$, so the operators converge in the strong resolvent
+sense (the monotone convergence theorem for forms \cite{Kato}). For fixed
+$R>0$ and sufficiently small $\delta$, scalar functional calculus gives
+\[
+ D_{j,\delta}\ge
+ \left(1-\frac{\delta R}{2c_0}\right)\min(A_{j,\delta},R).
+\]
+Indeed, for $a\le R/c_0$ use
+$a(1-\delta a/2)\ge (1-\delta R/(2c_0))a$, while for larger $a$ use $D(a)\ge
+c_0a\ge R$. Bounded continuous functional calculus (or the continuous
+function of the resolvent corresponding to $\min(a,R)$) thus yields
+\[
+ \liminf_{\delta\downarrow0}\ip{u_\delta}{H_\delta u_\delta}
+ \ge\sum_{j=1}^N\ip{u}{\min(A_j,R)u},
+\]
+using \eqref{transport}. Let $R\to\infty$ to obtain the lower bound
+$\mathcal E(u)$.
+
+For the upper bound on a form core, let $u\in C_c^\infty(D)$. The
+zero-extension Fourier multiplier of the uncompressed $A_{j,\delta}$ is
+bounded by $C|\xi|^\alpha$ and converges pointwise to that of $A_j$;
+therefore $\|A_{j,\delta}u\|_{L^2(D)}\le C_u$. The telescoping identity
+$S_{j-1}u-u=\sum_{i<j}T_{j-1}\cdots T_{i+1}(T_i-I)u$ gives norm $O_u(\delta)$.
+The nonnegative operator $D_{j,\delta}$ has norm at most $(2\delta)^{-1}$.
+Consequently
+\[
+ \|D_{j,\delta}^{1/2}(S_{j-1}u-u)\|=O_u(\delta^{1/2}),
+ \qquad
+ \ip{u}{D_{j,\delta}u}
+ =\ip{u}{A_{j,\delta}u}-\frac{\delta}{2}\|A_{j,\delta}u\|^2
+ \longrightarrow\mathcal E_j(u).
+\]
+Substituting in \eqref{palind} proves convergence of the form on this core.
+It is indeed a core: for a function supported in $\overline D$ in
+$H^{\alpha/2}(\R^d)$ first dilate its support inward by a factor tending to one
+and then mollify within $D$. Continuity of dilations and mollification
+in $H^{\alpha/2}$ gives the approximation, since $D$ is the interior of
+an origin-symmetric convex body. Polarization gives convergence uniformly on
+every fixed finite-dimensional subspace of the core.
+
+These lower and upper bounds imply strong resolvent convergence of
+$H_\delta$ to $A$. For example, the minimizers of
+$\ip{v}{H_\delta v}+\|v-f\|^2$ are uniformly bounded in norm and energy;
+compactness, the lower bound and comparison on the form core identify
+every limit as the unique minimizer of $\mathcal E(v)+\|v-f\|^2$.
+The same bounds and the min--max principle give convergence of every fixed
+low eigenvalue. More explicitly, the upper bounds follow by approximating
+the first finitely many eigenvectors of $A$ by a subspace of the form core.
+The corresponding eigenvalues of $H_\delta$ lie below its essential
+spectral value $(2\delta)^{-1}$ for small $\delta$. For the lower bounds,
+take orthonormal eigenvectors for those eigenvalues, extract strong limits
+by compactness, and apply the form lower bound to every fixed linear
+combination; their span gives the required min--max comparison.
+
+With $\delta=t/(2m)$, $B_\delta^m=(I-2\delta H_\delta)^m$. On the spectral
+interval $0\le a\le(2\delta)^{-1}$, the functions
+$(1-2\delta a)^m$ approach $e^{-ta}$ uniformly: this is uniform on bounded
+intervals and both are bounded above by $e^{-ta}$ elsewhere. Strong
+resolvent convergence gives the strong limit in \eqref{limits}.
+
+It remains to control the trace. Write the eigenvalues of $B_\delta$ as
+$b_{\delta,\ell}\in[0,1]$ in decreasing order, ignoring zeros, and put
+$h_{\delta,\ell}=(1-b_{\delta,\ell})/(2\delta)$. From the first term of
+\eqref{palind}, there is $c_1>0$ such that
+\[
+ \ip{u}{H_\delta u}\ge c_1
+ \int\min(|\xi|^\alpha,\delta^{-1})|\widehat{\widetilde u}(\xi)|^2d\xi .
+\]
+For $0<\Lambda\le c_2/\delta$, with $c_2>0$ chosen small enough, put
+$R=(2\Lambda/c_1)^{1/\alpha}$. Then $R^\alpha\le\delta^{-1}$, and any
+unit eigenvector with eigenvalue at most $\Lambda$ has Fourier mass at
+least $1/2$ in $|\xi|\le R$. If $u_1,\ldots,u_l$ are orthonormal in
+$L^2(D)$, Bessel's inequality in $L^2(D)$ gives pointwise
+$\sum_i|\widehat{\widetilde u_i}(\xi)|^2\le (2\pi)^{-d}|D|$. Integrating over
+that ball proves
+\begin{equation}\label{count}
+ \#\{\ell:h_{\delta,\ell}\le\Lambda\}\le C|D|\Lambda^{d/\alpha},
+ \qquad \Lambda\le c_2/\delta .
+\end{equation}
+For these low eigenvalues $b_{\delta,\ell}^m\le e^{-t h_{\delta,\ell}}$;
+by \eqref{count} their total contribution from $h_{\delta,\ell}\ge R_0$
+tends to zero uniformly as $R_0\to\infty$ (sum over intervals
+$[n,n+1)$, truncating the last interval at $c_2/\delta$).
+The other eigenvalues satisfy $b_{\delta,\ell}\le r=1-2c_2<1$, where
+$c_2<1/2$. Since
+\[
+ \Tr B_\delta=\|S_N\|_{\mathrm{HS}}^2\le\|T_1\|_{\mathrm{HS}}^2
+ \le C|D|\delta^{-d/\alpha},
+\]
+their total contribution is at most $Cr^{m-1}|D|\delta^{-d/\alpha}$, which
+vanishes. Finally each fixed low eigenvalue of $H_\delta$ converges to
+the corresponding eigenvalue of $A$. The trace of the limit is finite:
+the same Fourier--Bessel argument for the homogeneous form of $A$
+gives eigenvalue counting bound $C|D|\Lambda^{d/\alpha}$ for all $\Lambda>0$.
+The uniform tail estimates and the individual convergence prove
+\eqref{limits}.
+\end{proof}
+
+\section{Heat comparison and the full angular measure}
+
+\begin{proof}[Proof of Theorem \ref{main}]
+For kernels \eqref{normkernels}, take a common $m$ and construct
+$B_\delta$ for times $t_0,t_1,t_*$ with $\delta=t/(2m)$. The jump scale
+$a_j$ is a fixed positive multiple of $(t/(2m))^{1/\alpha}$, so the
+scales at $t_*$ are the geometric means of the scales at $t_0,t_1$.
+The expression $\ip{1}{B_\delta^m1}$ is the open-chain integral with
+$2Nm$ edges corresponding to the palindromic sequence of kernels.
+Similarly $\Tr(B_\delta^m)$ is the cyclic-chain integral with those
+edges. These kernel identities follow by composition and Fubini
+(the cyclic identity is the Hilbert--Schmidt trace identity obtained by
+splitting the chain into two nonempty parts). Boundary measure is zero,
+so the integrals over the interiors agree with integrals over the bodies.
+
+Apply Lemma \ref{graph} to the open chain and to the cycle. It proves
+\eqref{heatQ}--\eqref{heatZ} for the two discrete quantities, for every $m$.
+Lemma \ref{palindrome}, applied separately to the three bodies and times,
+passes these inequalities to the limiting heat content and trace.
+
+For an arbitrary nondegenerate angular measure, approximate $\nu$ weakly
+by finite discrete measures $\sum_i w_i\delta_{v_i}$ with positive weights.
+The corresponding symbols $\sum_iw_i|\xi\cdot v_i|^\alpha$ converge to
+$\psi$ uniformly on the unit sphere: the integrands form a bounded
+equicontinuous family as functions of the direction variable.
+For each atom, approximate its symbol on that sphere by
+\[
+ w_i\big(|\xi\cdot v_i|^2+\eta^2|\xi-(\xi\cdot v_i)v_i|^2\big)^{\alpha/2},
+ \qquad \eta\downarrow0.
+\]
+This is the symbol of an invertible linear image of the rotationally
+invariant stable process, times a positive coefficient, and its L\'evy
+kernel has exactly the form \eqref{normkernels}, with an ellipsoidal norm.
+Thus a sequence of finite sums of such kernels has symbols
+$\psi_l$ converging uniformly on the sphere to $\psi$.
+
+Since the support of $\nu$ spans, $\psi$ has a strictly positive minimum
+on the unit sphere. By homogeneity the corresponding forms on each
+bounded domain satisfy
+\begin{equation}\label{relative}
+ (1-\epsilon_l)\mathcal E_D\le\mathcal E_{D,l}\le
+ (1+\epsilon_l)\mathcal E_D,\qquad \epsilon_l\downarrow0,
+\end{equation}
+with identical form domains. The variational characterization of the
+resolvent (or relative form convergence) gives strong resolvent and heat
+semigroup convergence. The min--max principle gives the same multiplicative
+comparison for every eigenvalue. The homogeneous Fourier counting estimate
+used in Lemma \ref{palindrome} gives a summable bound for
+$e^{-t\lambda_j(A_{D,l})}$ via \eqref{relative}, for small enough
+$\epsilon_l$ and fixed $t>0$. Hence heat traces also converge. Passing the
+inequalities for finite sums to this limit proves the theorem.
+\end{proof}
+
+\section{Variational functionals and positive interpolation parameters}
+
+\begin{proof}[Proof of Theorem \ref{variational}]
+The homogeneous Fourier bound and bounded support give $\lambda_1>0$:
+the Fourier--Bessel estimate bounds the mass in a sufficiently small ball
+by a strict fraction of the squared norm. The eigenvalue counting estimate in the preceding
+proof and the spectral theorem show
+\[
+ \lim_{t\to\infty}-t^{-1}\log Z_K(t)=\lambda_1(K).
+\]
+In \eqref{heatZ} take $t_0=t/\lambda_1(K)$,
+$t_1=t/\lambda_1(L)$ and let $t\to\infty$. It follows that
+$\lambda_1(M)\le\lambda_1(K)^{1-\theta}\lambda_1(L)^\theta$.
+
+For $s>0$,
+\[
+ T_s(K)=\Gamma(s)^{-1}\int_0^\infty t^{s-1}Q_K(t)\,dt,
+\]
+and the same formula with $Z_K$ gives $\zeta_s(K)$ for $s>d/\alpha$.
+The integrals follow from the spectral theorem and Tonelli; near zero
+$Q_K(t)\le |K|$ and $Z_K(t)\le C_Kt^{-d/\alpha}$, while at infinity
+they decay exponentially. For either heat quantity $H_K(t)$, write
+$f_K(x)=e^{sx}H_K(e^x)$. Theorem \ref{main} says
+$f_M((1-\theta)x+\theta y)\ge f_K(x)^{1-\theta}f_L(y)^\theta$.
+One-dimensional Pr\'ekopa--Leindler proves \eqref{LBM} for the two
+integrated functionals.
+
+We next record strict domain monotonicity. For $K\subset L$, the min--max
+principle for zero extensions shows that each eigenvalue is nonincreasing.
+The first eigenvalue decreases strictly for proper inclusion. To see this
+also for singular angular measures, suppose equality holds. A nonnegative
+first eigenvector in $K$ exists by compactness and the Markov property
+$\mathcal E(|u|)\le\mathcal E(u)$. Its extension by zero is then a minimizer
+and hence a weak eigenvector in $D=\operatorname{int}L$; it vanishes on a
+nonempty open ball $U$ of closure contained in $D\setminus K$.
+
+In angular coordinates the homogeneous form has the jump representation
+\begin{equation}\label{angular}
+ \mathcal E_D(u)=c_\alpha\int_{S^{d-1}}\int_0^\infty
+ \int_{\R^d}|\widetilde u(x+rv)-\widetilde u(x)|^2\,dx\,
+                \frac{dr}{r^{1+\alpha}}\,d\nu(v),
+\end{equation}
+where $c_\alpha>0$ is determined by the integral of $1-\cos r$.
+This follows from Plancherel and scaling, and extends to the form domain
+by Tonelli. If $u=0$ on an open ball $U$ of closure contained in $D$,
+test the weak eigenvector equation with a nonnegative smooth bump
+$\phi$ supported in $\overline U$ and strictly positive in $U$.
+Their scalar product vanishes, while the polarized form \eqref{angular}
+is a negative constant times
+\[
+ \int_{S^{d-1}}\int_0^\infty\int_{\R^d}
+    \phi(x)\widetilde u(x+rv)\,dx\,\frac{dr}{r^{1+\alpha}}d\nu(v).
+\]
+Here symmetry of $\nu$ combines the two cross terms; each is
+nonnegative, and the polarized form is finite by Cauchy--Schwarz.
+The integral is zero. The function
+$z\mapsto\int\phi(x)\widetilde u(x+z)dx$ is continuous by $L^2$ translation
+continuity and nonnegative. It therefore vanishes at every $rv$ with
+$r>0$ and $v\in\operatorname{supp}\nu$. Thus the zero ball propagates
+to any translate $U+rv$ whose closure is contained in $D$.
+
+Choose a basis from $\operatorname{supp}\nu$; its negatives are also in
+the support. Any line segment from the initial center to a point of
+the convex open set $D$ has positive distance from the boundary.
+Shrink the initial ball if needed, and follow a polygonal path formed
+by sufficiently small successive steps in those basis directions
+which stays within that distance of the segment and ends at the point.
+All translates of the shrunken ball along this path have closure in $D$,
+so it is a zero ball at the endpoint. A countable subcover of $D$ by
+these zero balls would give $u=0$ almost everywhere, a contradiction.
+Strict decrease of $\lambda_1$ follows, and implies strict increase of
+$\zeta_s$ because all eigenvalues are nonincreasing.
+
+The discrete open-chain integrals in the proof of Theorem \ref{main}
+are nondecreasing under domain inclusion (positive kernels). The two
+limits used there preserve this property for $Q_K(t)$ at every $t>0$.
+Since $Q_K(t)\to|K|$ as $t\downarrow0$ by strong continuity, proper
+inclusion gives $Q_L(t)>Q_K(t)$ for sufficiently small $t>0$, and consequently
+$T_s(L)>T_s(K)$ for all $s>0$. Here proper inclusion of convex bodies with
+nonempty interior implies a strict volume difference. Thus all three
+positive functionals in the theorem are strictly increasing.
+
+Scaling \eqref{form} gives $\lambda_j(rK)=r^{-\alpha}\lambda_j(K)$,
+$Z_{rK}(t)=Z_K(r^{-\alpha}t)$ and
+$Q_{rK}(t)=r^dQ_K(r^{-\alpha}t)$. This proves the stated homogeneities.
+For $p>0$ use the weighted arithmetic--geometric mean inequality on the
+support bounds to get $K+_{\!0,\theta}L\subset K+_{\!p,\theta}L$.
+In detail, put $u=F(K)^{1/b}$, $v=F(L)^{1/b}$,
+$r=((1-\theta)u^p+\theta v^p)^{1/p}$, and
+$\eta=\theta v^p/r^p$. Then
+\[
+ K+_{\!p,\theta}L=r\big((u^{-1}K)+_{\!p,\eta}(v^{-1}L)\big).
+\]
+The normalized bodies have $F=1$. The logarithmic inequality
+\eqref{LBM} and monotonicity applied to them give \eqref{pBM}.
+
+To characterize equality for $0<\theta<1$, let $K_0,L_0$ be those
+normalized bodies and denote their $p$-mean by $P$ and logarithmic
+mean by $W$, both with parameter $\eta$. Equality yields
+$F(P)=F(W)=1$; strict monotonicity gives $P=W$. For each $x\in\partial P$
+there is a direction $a$ for which its defining $p$-mean support bound
+is attained: otherwise compactness of the sphere gives a uniform
+strict gap and $x$ lies in the interior. Since $P=W$, this support
+bound must equal the geometric mean in direction $a$, and strict
+arithmetic--geometric mean equality gives $h_{K_0}(a)=h_{L_0}(a)$.
+The active halfspaces of $P$ determine $P$: every point outside it
+lies further along the ray from the origin through a boundary point,
+and violates an active halfspace there (the support bound is positive).
+Hence $K_0,L_0\subset P$. Strict monotonicity gives $K_0=L_0=P$.
+The original bodies are dilates. Conversely positive dilates give
+equality by scaling.
+\end{proof}
+
+\paragraph{AI disclosure.} OpenAI models assisted the research and manuscript preparation.
+
+\begin{thebibliography}{99}
+\bibitem{BL}
+H. J. Brascamp and E. H. Lieb, On extensions of the Brunn--Minkowski and
+Pr\'ekopa--Leindler theorems, including inequalities for log concave functions,
+and with an application to the diffusion equation,
+\emph{J. Funct. Anal.} 22 (1976), 366--389.
+\bibitem{Borell}
+C. Borell, Greenian potentials and concavity,
+\emph{Math. Ann.} 272 (1985), 155--160.
+\bibitem{BLM}
+R. Ba\~nuelos, R. Lata{\l}a and P. J. M\'endez-Hern\'andez,
+A Brascamp--Lieb--Luttinger-type inequality and applications to symmetric stable processes,
+\emph{Proc. Amer. Math. Soc.} 129 (2001), 2997--3008.
+\href{https://doi.org/10.1090/S0002-9939-01-06137-8}{doi:10.1090/S0002-9939-01-06137-8}.
+\bibitem{Hu}
+J. Hu, The $L_p$-Brunn--Minkowski inequalities for variational functionals with
+$0\le p<1$, \emph{Calc. Var. Partial Differential Equations} 64 (2025), 241.
+\href{https://doi.org/10.1007/s00526-025-03090-7}{doi:10.1007/s00526-025-03090-7}.
+\bibitem{Kato}
+T. Kato, \emph{Perturbation Theory for Linear Operators}, Springer-Verlag,
+second edition, 1976, Chapter VIII.
+\bibitem{LLS}
+Y. Liu, X. Lu and Q. Sun,
+A unified approach to logarithmic Brunn--Minkowski inequalities and logarithmic
+Minkowski problems for geometric functionals,
+preprint, November 24, 2026,
+\href{https://arxiv.org/abs/2611.33043}{arXiv:2611.33043}.
+\bibitem{OpenAI}
+OpenAI, The logarithmic Brunn--Minkowski conjecture, September 23, 2026,
+\href{https://github.com/openai/math/tree/main/preprints/The-logarithmic-Brunn-Minkowski-conjecture-September-23-2026}{OpenAI Math preprint}.
+\end{thebibliography}
+\end{document}
