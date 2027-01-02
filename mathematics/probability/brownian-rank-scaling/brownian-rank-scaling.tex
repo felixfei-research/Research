@@ -1,0 +1,189 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\title[Brownian rank persistence]{Scaling Laws for the First-Passage Exponents of Brownian Ranks}
+\author{Felix Dongting Fei}
+\date{January 2, 2027}
+\subjclass[2020]{60J65,60G15,60F17,47D06}
+\keywords{persistence exponent, Brownian order statistics, Gaussian process, hypercontractivity}
+\begin{document}
+\begin{abstract}
+We prove two scaling laws for the first-passage exponents of independent Brownian particles proposed by Ben-Naim and Krapivsky in 2010. For positivity of the $k$th rightmost particle with $(k-N/2)/\sqrt N\to z$, the limit is one half of the persistence exponent at level $2z$ of a Gaussian process with covariance $(2/\pi)\arcsin(e^{-|t|})$. It is strictly larger than the circular-cone approximation at every finite $z$. In contrast, for the initially leading particle to retain a rank no worse than $k$, with $k/N\to x\in(0,1)$, we establish the exact parabolic-cylinder scaling curve predicted by the cone approximation. Both results follow from empirical quantile limits and a dimension-independent comparison of finite-time survival and the killed Ornstein--Uhlenbeck spectral exponent using hypercontractivity.
+\end{abstract}
+\maketitle
+
+\section{Introduction and result}
+Let $N$ independent one-dimensional standard Brownian motions start at positive positions. For $1\leq k\leq N$, consider the first time that the $k$th rightmost position reaches zero, and let $\beta_k(N)$ denote the survival exponent: the probability of remaining positive up to time $t$ decays as $t^{-\beta_k(N)+o(1)}$. Ben-Naim and Krapivsky \cite[Section V, Eq.~(15)]{bnk} proposed, on the basis of the geometry of the survival domain and numerical simulations, the scaling law $\beta_k(N)\to\beta(z)$ when $(k-N/2)/\sqrt N\to z$. Their circular-cone approximation yields a candidate scaling curve characterized by $D_{2\beta}(2z)=0$, where $D_\nu$ denotes the parabolic cylinder function \cite[Eqs.~(12)--(17)]{bnk}. They observed that this approximation becomes quantitatively inaccurate for central ranks. In a second problem, let $\gamma_k(N)$ be the exponent for the initially rightmost particle to maintain rank among the first $k$ for the entire observation interval. For $k/N\to x\in(0,1)$, their cone approximation predicts the curve $D_{2\gamma}(\Phi^{-1}(1-x))=0$ \cite[Section VI, Eqs.~(28)--(30)]{bnk}. In their subsequent review \cite[Section 6, Eq.~(42)]{review}, the authors reported numerical evidence that this second curve is asymptotically exact. We prove both scaling laws, confirming the latter prediction while establishing the strict failure of the cone approximation for the first one.
+
+Let $G$ be the centered unit-variance stationary Gaussian process with covariance
+\begin{equation}\label{eq:cov}
+R(t)=\frac{2}{\pi}\arcsin(e^{-|t|}).
+\end{equation}
+Use a continuous version, which exists since $1-R(t)=O(|t|^{1/2})$ near zero and Gaussian moment bounds imply continuity by Kolmogorov's criterion. Its persistence exponent at level $c\in\R$ is
+\[
+\theta(c)=-\lim_{T\to\infty}\frac1T\log p(T,c),\qquad p(T,c)=\Pp\{G(s)>c\text{ for every }0\leq s\leq T\}.
+\]
+The existence and finiteness of this limit are justified below. Let $\Lambda(c)$ be the lowest Dirichlet eigenvalue of $-\partial_x^2+x\partial_x$ on $(c,\infty)$ in the standard Gaussian measure. It is the smallest positive $\nu$ with $D_\nu(c)=0$.
+
+\begin{theorem}\label{thm:main}
+If $k_N\in\{1,\ldots,N\}$ and $(k_N-N/2)/\sqrt N\to z\in\R$, then
+\begin{equation}\label{eq:main}
+\lim_{N\to\infty}\beta_{k_N}(N)=\tfrac12\theta(2z)>\tfrac12\Lambda(2z).
+\end{equation}
+More precisely, if $a=2/\pi$, let $\Lambda_{1,3}(c)$ be the lowest Dirichlet eigenvalue of the two-dimensional Ornstein--Uhlenbeck generator with rates $1$ and $3$, with its sign reversed, on the tilted half-plane
+\[
+\{(x,y):\sqrt a\,x+\sqrt{1-a}\,y>c\}
+\]
+in standard product Gaussian measure. Then $\theta(c)\geq\Lambda_{1,3}(c)>\Lambda(c)$ for every real $c$. In particular the median-rank exponent has a limit at least
+\[
+\frac{5-\sqrt{1+16/\pi}}4=0.632902\ldots>\frac12.
+\]
+\end{theorem}
+
+\begin{theorem}\label{thm:lead}
+Let $k_N/N\to x\in(0,1)$ with $1\leq k_N\leq N-1$. For the initially leading particle,
+\[
+\lim_{N\to\infty}\gamma_{k_N}(N)=\tfrac12\Lambda(\Phi^{-1}(1-x)).
+\]
+This is precisely the scaling function characterized by Eq.~(30) of \cite{bnk}; in particular, the median leadership exponent converges to $1/2$.
+\end{theorem}
+
+The Gaussian covariance \eqref{eq:cov} is the Lamperti covariance of the scaled Brownian median, whose functional central limit theorem was proved by Swanson \cite{swanson}. We use the uniform quantile central limit theorem of Kuelbs and Zinn \cite{kuelbs}, which also treats ranks changing with $N$. Convergence on fixed time intervals by itself does not determine an infinite-time persistence exponent. The critical step here is a bound uniform in the population size that permits the two limits to be taken in the correct order. The limiting process for the leadership problem is instead one-dimensional Markovian, since the follower quantile converges to a deterministic level.
+
+\section{Survival exponents and a uniform spectral estimate}
+Write $\gamma_N$ for standard Gaussian measure on $\R^N$, and set
+\[
+\mathcal D_{N,k}=\{x\in\R^N:\#\{i:x_i>0\}\geq k\}.
+\]
+This is an open connected set: increasing any negative coordinates to positive values gives a path in the set to the positive orthant. It is the same survival domain as in \cite[Section II]{bnk}. Let $X(t)$ be stationary $N$-dimensional Ornstein--Uhlenbeck with independent coordinates, covariance $e^{-|t-s|}$ per coordinate, and generator $\Delta-x\cdot\nabla$. Denote its free semigroup on $L^2(\gamma_N)$ by $P_t$, and its semigroup killed on leaving $\mathcal D_{N,k}$ by $Q_t$, extended by zero outside this set. Put
+\[
+p_{N,k}(T)=\Pp\{X(s)\in\mathcal D_{N,k}\text{ for every }0\leq s\leq T\},
+\]
+and let $\lambda_{N,k}$ denote the bottom of the Dirichlet spectrum of $-\Delta+x\cdot\nabla$ on this domain. The killed semigroup is symmetric and positivity preserving and $\|Q_t\|_{2\to2}=e^{-t\lambda_{N,k}}$ for $t>0$. Also $p_{N,k}(T)=\langle 1_{\mathcal D_{N,k}},Q_T1_{\mathcal D_{N,k}}\rangle$.
+
+For completeness, the Gaussian unitary conjugation of the Dirichlet form gives the harmonic-oscillator form $\int(|\nabla v|^2+(|x|^2/4-N/2)|v|^2)\,dx$, restricted to functions vanishing on the boundary in the Dirichlet form sense. The embedding of this form domain into $L^2$ is compact by local Rellich compactness and control of the tails by the quadratic potential. The first eigenfunction is strictly positive in the connected open domain, by the positivity of the killed diffusion kernel (or the strong maximum principle). Since it has positive scalar product with $1_{\mathcal D_{N,k}}$, spectral expansion gives
+\begin{equation}\label{eq:stationexp}
+\lambda_{N,k}=-\lim_{T\to\infty}T^{-1}\log p_{N,k}(T).
+\end{equation}
+For fixed $x\in\mathcal D_{N,k}$ the same exponent holds for the diffusion started at $x$. Indeed, for fixed $u>0$ the density of its killed transition at time $u$ with respect to $\gamma_N$ is in $L^2(\gamma_N)$, by domination by the explicit free Gaussian transition kernel. It has positive scalar product with the first eigenfunction, since the domain is connected and its killed kernel is positive in the interior. Applying spectral expansion to $\Pp_x(\tau>T)=\langle q_u(x,\cdot),Q_{T-u}1_{\mathcal D_{N,k}}\rangle$ proves the assertion. Finally the diffusion started at $x$ is represented by $e^{-s}(x+B(e^{2s}-1))$, where $B$ is standard $N$-dimensional Brownian motion. Positivity of the $k$th rightmost coordinate is invariant under positive scalar multiplication. Thus the prescribed Brownian survival exponent is $\beta_k(N)=\lambda_{N,k}/2$.
+
+\begin{lemma}\label{lem:gap}
+For any open connected domain $D\subset\R^N$ with killed stationary survival probability $p_D(T)$ and Dirichlet spectral bottom $\lambda_D$, for every $T>0$, $q>2$, and $g=\log(q-1)$, independently of the dimension or domain,
+\begin{equation}\label{eq:sandwich}
+\frac{1-2/q}{T+g}\bigl(-\log p_D(T)\bigr)\ \leq\ \lambda_D\ \leq\ \frac{-\log p_D(T)}{T}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $Q_t$ for the killed semigroup on $D$. The upper bound follows directly from $p_D(T)=\langle1_D,Q_T1_D\rangle\leq e^{-\lambda_D T}\gamma_N(D)\leq e^{-\lambda_D T}$.
+
+For the lower bound, the pathwise killing inequality is $0\leq Q_t f\leq P_t f$ for $f\geq0$. For arbitrary $f,h\in L^2(\gamma_N)$ use positivity to replace them by their absolute values, and the semigroup identity to obtain
+\[
+|\langle f,Q_{T+g}h\rangle|
+\leq\langle P_{g/2}|f|,Q_TP_{g/2}|h|\rangle .
+\]
+The last expression is the expectation, under stationarity, of the product $P_{g/2}|f|(X(0))P_{g/2}|h|(X(T))$ times the indicator of survival on $[0,T]$. H\"older's inequality with exponents $q,q,1/(1-2/q)$ bounds it by
+\[
+\|P_{g/2}|f|\|_q\,\|P_{g/2}|h|\|_q\,p_D(T)^{1-2/q}.
+\]
+The Ornstein--Uhlenbeck hypercontractive inequality \cite{gross} gives $\|P_{g/2}u\|_q\leq\|u\|_2$ whenever $q-1\leq e^g$, with no dimension dependence. Taking the supremum over both unit vectors in $L^2$ proves $e^{-\lambda_D(T+g)}\leq p_D(T)^{1-2/q}$, as required.
+\end{proof}
+
+\section{Central-rank convergence on finite intervals}
+Take independent Brownian motions $B_i(t)$ with $B_i(0)=0$. The stationary path $(e^{-s}B_i(e^{2s}))_{s\geq0}$ has the Ornstein--Uhlenbeck law described above. If $j_N=N-k_N+1$ and $\alpha_N=j_N/N$, its $k_N$th rightmost coordinate is $e^{-s}\tau^N_{\alpha_N}(e^{2s})$, where $\tau^N_\alpha$ denotes the empirical quantile of the Brownian positions, with convention $\tau^N_\alpha(t)=\inf\{x:F_N(t,x)\geq\alpha\}$. The deterministic quantile is $\tau_\alpha(t)=\sqrt t\,\Phi^{-1}(\alpha)$, with $\Phi$ the standard normal distribution function.
+
+The uniform empirical quantile central limit theorem \cite[Theorems 5--6, Eq.~(113), and Remark 7]{kuelbs}, applied to standard Brownian motion and a compact interval of quantile levels containing $1/2$ in its interior, gives convergence in the supremum norm of $\sqrt N(\tau^N_\alpha(t)-\tau_\alpha(t))$ as a process in $(t,\alpha)$ on $[0,L]$ times that quantile interval. The Gaussian limit $W(t,\alpha)$ has covariance
+\[
+\frac{\Pp(B(s)\leq\tau_\eta(s),B(t)\leq\tau_\alpha(t))-\eta\alpha}
+{f_s(\tau_\eta(s))f_t(\tau_\alpha(t))},
+\]
+where $f_t$ is the centered Gaussian density of variance $t$. The limiting process is asymptotically uniformly continuous in the joint time and quantile parameters away from $t=0$: the canonical $L^2$ pseudometric of its Gaussian limit is continuous there, and the limit in the uniform quantile theorem has uniformly continuous paths in that metric. In particular, since $\alpha_N\to1/2$, the restriction along $\alpha_N$ converges to $W(t,1/2)$ uniformly in $t\in[1,L]$ in distribution. This is also a direct consequence of the uniform theorem and its joint continuity statement.
+
+At median level the elementary bivariate Gaussian formula gives
+\[
+\E[W(s,1/2)W(t,1/2)]=\sqrt{st}\,\arcsin\sqrt{\frac{\min(s,t)}{\max(s,t)}} .
+\]
+Consequently $(\sqrt{2/\pi}\,e^{-s}W(e^{2s},1/2))_{s\geq0}$ has law $G$, with covariance \eqref{eq:cov}. Moreover $\sqrt N(\alpha_N-1/2)\to -z$, hence $\sqrt N\Phi^{-1}(\alpha_N)\to-\sqrt{2\pi}\,z$. Taking $L=e^{2T}$ gives convergence of the continuous order-statistic histories on every fixed $[0,T]$:
+\begin{equation}\label{eq:quantile}
+\left(\sqrt{\frac2\pi}\sqrt N e^{-s}\tau^N_{\alpha_N}(e^{2s})\right)_{0\leq s\leq T}\ \,\Longrightarrow\ \, (G(s)-2z)_{0\leq s\leq T}.
+\end{equation}
+No convention about the sign of a particle exactly at zero is needed in this argument: survival is the positivity of the actual continuous order statistic, including at ties.
+
+For fixed $T$, the minimum of $G$ on $[0,T]$ has no atom. To see this, regress $G(s)$ against the standard Gaussian $G(0)$, writing $G(s)=R(s)G(0)+Y(s)$ where $Y$ is a continuous Gaussian process independent of $G(0)$. Since $\min_{[0,T]}R>0$, for every fixed continuous $Y$ the function $x\mapsto\min_{[0,T]}(R(s)x+Y(s))$ is strictly increasing, with increments at least $(\min R)$ times those of $x$. Thus its preimage of a point contains at most one value. Conditioning on $Y$ proves the assertion. This also shows that $p(T,c)>0$ for every finite $T,c$ (take $G(0)$ sufficiently large for each realization of $Y$). Continuity of the minimum functional in the uniform topology and \eqref{eq:quantile} now imply
+\begin{equation}\label{eq:finite}
+p_{N,k_N}(T)\longrightarrow p(T,2z)\qquad(T>0).
+\end{equation}
+
+\section{Passing to the infinite-time exponent and comparing with the cone}
+The covariance \eqref{eq:cov} is nonnegative. Gaussian association \cite{pitt} applied to increasing events on finite rational grids, followed by passage to dense grids and then to positive margins decreasing to zero, gives $p(T+S,c)\geq p(T,c)p(S,c)$ by stationarity. Continuity of $G$ justifies the approximation by grids and margins. Positivity on finite intervals and monotonicity in $T$ yield the subadditive limit defining $\theta(c)$; it is finite and equals $\inf_{T>0}(-\log p(T,c))/T$. For clarity, for each fixed $T_0$ and $T=mT_0+r$, $0\leq r<T_0$, subadditivity and monotonicity of $-\log p$ bound the numerator by $(m+1)(-\log p(T_0,c))$, which proves this assertion without a discretization assumption.
+
+Set $c=2z$. From \eqref{eq:sandwich} and \eqref{eq:finite}, for each fixed $q>2$, $g=\log(q-1)$ and $T>0$,
+\begin{align*}
+\limsup_N\lambda_{N,k_N}&\leq -T^{-1}\log p(T,c),\\
+\liminf_N\lambda_{N,k_N}&\geq (1-2/q)(T+g)^{-1}(-\log p(T,c)).
+\end{align*}
+Take $T\to\infty$ and then $q\to\infty$ to get $\lambda_{N,k_N}\to\theta(c)$. Since $\lambda_{N,k_N}=2\beta_{k_N}(N)$, this proves the scaling limit.
+
+It remains to compare the limit strictly with the cone approximation. The power series for $(2/\pi)\arcsin x$ has positive coefficients with sum one, and its linear coefficient is $a=2/\pi$. Therefore for $t\geq0$,
+\[
+R(t)\leq a e^{-t}+(1-a)e^{-3t}=:\widetilde R(t).
+\]
+The last function is the covariance of $\sqrt a\,U(t)+\sqrt{1-a}\,V(t)$ where $U,V$ are independent stationary unit-variance Ornstein--Uhlenbeck processes with respective rates $1$ and $3$. By Slepian's lemma \cite{slepian}, the probability of staying above level $c$ for the process with covariance $R$ is at most the corresponding probability for $\widetilde R$ (apply the common-level finite-dimensional comparison to their negatives, then use continuity and positive margins to pass to the path events). The limit for $\widetilde R$ equals the bottom of the Dirichlet spectrum $\Lambda_{1,3}(c)$ on the tilted half-plane: the same compactness and positive-ground-state argument as in Section 2 applies, with Dirichlet energy $\int(|\partial_x f|^2+3|\partial_y f|^2)\,d\gamma_2$. Hence $\theta(c)\geq\Lambda_{1,3}(c)$.
+
+The corresponding isotropic Dirichlet energy is $\int(|\partial_x f|^2+|\partial_y f|^2)\,d\gamma_2$. Its lowest eigenvalue on this half-plane is $\Lambda(c)$, by Gaussian rotation invariance and tensor decomposition in coordinates normal and tangential to the boundary. Its unique normalized nonnegative first eigenfunction is $f_0(x,y)=\varphi_c(\sqrt a\,x+\sqrt{1-a}\,y)$, where $\varphi_c$ is the positive one-dimensional Dirichlet eigenfunction, normalized in Gaussian $L^2$. The anisotropic form dominates the isotropic form, so $\Lambda_{1,3}(c)\geq\Lambda(c)$. If equality held, the normalized anisotropic minimizer (which exists by compactness of the confining oscillator form) would also minimize the isotropic form and therefore equal $f_0$ up to sign. The additional energy $2\int |\partial_y f_0|^2\,d\gamma_2=2(1-a)\int_c^\infty |\varphi_c'|^2\,d\gamma_1$ is strictly positive, a contradiction. Thus $\theta(c)\geq\Lambda_{1,3}(c)>\Lambda(c)>0$.
+
+Finally, the Gaussian one-dimensional Dirichlet eigenvalue is the smallest $\nu$ satisfying $D_\nu(c)=0$: conjugation by $e^{-x^2/4}$ takes its eigenvalue equation to the parabolic cylinder equation, and the square-integrable decaying solution at $+\infty$ is proportional to $D_\nu(x)$. This identifies $\Lambda(2z)/2$ with the limiting circular-cone approximation of \cite[Eq.~(16)]{bnk}. At $c=0$ the ground-state eigenfunction is $x$ on the positive half-line, so $\Lambda(0)=1$. The following elementary estimate makes the median comparison quantitative.
+
+Write $w=\sqrt a\,x+\sqrt{1-a}\,y$, $v=-\sqrt{1-a}\,x+\sqrt a\,y$, and $D=\{w>0\}$. The isotropic first eigenfunction normalized in $L^2(\gamma_2)$ is $f_0=\sqrt2\,w_+$, and the next eigenvalue is at least two: the normal half-line Dirichlet eigenvalues are $1,3,5,\ldots$ by odd reflection and the Hermite spectrum, while the tangential eigenvalues are $0,1,2,\ldots$. For a real unit vector $f$ in the anisotropic Dirichlet form domain (extended by zero), replace its sign if necessary so that $f=c_0f_0+h$, $h\perp f_0$, $c_0\geq0$, and put $r=\|h\|_2$. Then $c_0=\sqrt{1-r^2}$ and the isotropic energy is at least $1+r^2$. Gaussian integration by parts gives $\int\partial_y f\,d\gamma_2=\int yf\,d\gamma_2$; since the derivative vanishes almost everywhere off $D$, Cauchy--Schwarz yields $\|\partial_y f\|_2\geq\sqrt2\,|\langle y1_D,f\rangle|$. The projection of $y1_D$ on $f_0$ has coefficient $\sqrt{1-a}/\sqrt2$ and its orthogonal remainder has norm $\sqrt{a/2}$. Hence the anisotropic energy is at least
+\[
+1+r^2+2\left(\sqrt{1-a}\sqrt{1-r^2}-\sqrt a\,r\right)_+^2 .
+\]
+For $r^2\geq1-a$ this is at least $2-a$. For $r^2\leq1-a$ the extra term beyond one is the quadratic form on the unit vector $(\sqrt{1-r^2},r)$ with matrix
+\[
+\begin{pmatrix}
+2(1-a)&-2\sqrt{a(1-a)}\\
+-2\sqrt{a(1-a)}&1+2a
+\end{pmatrix}.
+\]
+Its smaller eigenvalue is $(3-\sqrt{1+8a})/2\leq1-a$. Both ranges thus give $\Lambda_{1,3}(0)\geq(5-\sqrt{1+8a})/2$. Substituting $a=2/\pi$ and dividing by two proves the stated explicit bound and finishes Theorem~\ref{thm:main}.
+
+
+\section{The initially leading particle}
+We now prove Theorem~\ref{thm:lead}. Label the initially rightmost particle $0$, and the $N-1$ other particles $1,\ldots,N-1$. The survival region for a rank no worse than $k$ is
+\[
+D^{\mathrm{lead}}_{N,k}=\{y\in\R^N:y_0>y^{\mathrm{fol}}_{[k]}\},
+\]
+where $y^{\mathrm{fol}}_{[k]}$ is the $k$th largest follower coordinate. The set is open by continuity of the order statistic and connected, since increasing the first coordinate and decreasing the others preserves it and joins any point to the region where the first coordinate is strictly larger than all others. Strict inequality corresponds to killing on the boundary; for distinct initial positions, allowing the boundary instant in a convention for tied ranks has no effect on survival exponents. Indeed, almost surely no triple of independent Brownian paths meets at a positive time (the two independent linear differences form a nondegenerate planar Brownian motion, for which a point is polar). At a boundary hit only the unique follower tied with the leader at the threshold can change the critical rank locally. Their Brownian difference crosses zero immediately by the strong Markov property. Thus the first failure of the weak rank convention has the same infimum time.
+
+Let $p^{\mathrm{lead}}_{N,k}(T)$ be stationary Ornstein--Uhlenbeck survival in this region, and $\lambda^{\mathrm{lead}}_{N,k}$ its killed spectral bottom. The connected-domain spectral and Lamperti argument in Section 2 applies unchanged: $\gamma_k(N)=\lambda^{\mathrm{lead}}_{N,k}/2$. In particular Lemma~\ref{lem:gap} applies without any independence assumption between the ranking constraints.
+
+Under independent stationary Ornstein--Uhlenbeck coordinates, the $k$th rightmost follower at time $s$ is
+\[
+e^{-s}\tau^{N-1}_{\alpha_N}(e^{2s}),\qquad
+\alpha_N=\frac{N-k}{N-1},
+\]
+where the empirical quantile is constructed from $N-1$ independent standard Brownian motions starting at zero. If $k_N/N\to x\in(0,1)$, then $\alpha_N\to1-x$. The uniform quantile theorem used in Section 3 in particular implies uniform convergence in probability on each fixed $[0,T]$ of this follower process to the constant $c_x=\Phi^{-1}(1-x)$. Indeed its deterministic quantile after the Lamperti scaling is $\Phi^{-1}(\alpha_N)$, and the centered scaled empirical error is tight on compact time and quantile intervals. The tagged coordinate $X_0$ is independent of the followers and has the fixed scalar stationary Ornstein--Uhlenbeck law. The minimum of $X_0$ on a compact interval has no atom at $c_x$, by writing $X_0(s)=e^{-s}X_0(0)+Z(s)$ with independent continuous residual $Z$, just as in Section 3. Continuity of the minimum in the supremum norm thus gives
+\[
+\lim_{N\to\infty}p^{\mathrm{lead}}_{N,k_N}(T)=p_{\mathrm{OU}}(T,c_x):=\Pp\{X_0(s)>c_x\text{ for all }0\leq s\leq T\}.
+\]
+The scalar killed spectral argument identifies the limiting long-time exponent $-T^{-1}\log p_{\mathrm{OU}}(T,c_x)$ as $\Lambda(c_x)$. Apply both inequalities of Lemma~\ref{lem:gap}, first with $N\to\infty$ at fixed $T,q$, then $T\to\infty$ and $q\to\infty$. This gives $\lambda^{\mathrm{lead}}_{N,k_N}\to\Lambda(c_x)$. Dividing by two proves Theorem~\ref{thm:lead}.
+
+Since $\Phi^{-1}(1-x)=\sqrt2\,\operatorname{erfc}^{-1}(2x)$, the predicted parabolic-cylinder curve (30) is exactly the leadership scaling limit. The contrast with Theorem~\ref{thm:main} is due to the surviving process in the limit: the empirical quantile fluctuations in the origin-crossing problem have non-Markovian covariance \eqref{eq:cov}, whereas in the leadership problem the follower quantile has deterministic limit and the tagged particle retains its own Ornstein--Uhlenbeck dynamics.
+
+\section*{Acknowledgment}
+OpenAI language models assisted the mathematical research and preparation of the manuscript.
+\begin{thebibliography}{99}
+\bibitem{bnk} E. Ben-Naim and P. L. Krapivsky, \emph{First-passage exponents of multiple random walks}, J. Phys. A: Math. Theor. \textbf{43} (2010), 495008, arXiv:1009.0239.
+\bibitem{review} E. Ben-Naim and P. L. Krapivsky, \emph{First passage in conical geometry and ordering of Brownian particles}, in First-Passage Phenomena and Their Applications, World Scientific (2014), arXiv:1306.2990.
+\bibitem{gross} L. Gross, \emph{Logarithmic Sobolev inequalities}, Amer. J. Math. \textbf{97} (1975), 1061--1083.
+\bibitem{kuelbs} J. Kuelbs and J. Zinn, \emph{Empirical quantile CLTs for time-dependent data}, in High Dimensional Probability VI, Progr. Probab. \textbf{66}, Birkh\"auser, 2013, arXiv:1111.4591.
+\bibitem{pitt} L. D. Pitt, \emph{Positively correlated normal variables are associated}, Ann. Probab. \textbf{10} (1982), 496--499.
+\bibitem{slepian} D. Slepian, \emph{The one-sided barrier problem for Gaussian noise}, Bell System Tech. J. \textbf{41} (1962), 463--501.
+\bibitem{swanson} J. Swanson, \emph{Weak convergence of the scaled median of independent Brownian motions}, Probab. Theory Related Fields \textbf{138} (2007), 269--304.
+\end{thebibliography}
+\end{document}

@@ -12,17 +12,18 @@ Each title opens the project with its papers, references and supporting material
 ### Probability and stochastic analysis
 
 <details>
-<summary>Persistence (4)</summary>
+<summary>Persistence (5)</summary>
 
 - [A disproof of the Molchan–Khokhlov persistence conjecture for integrated fractional Brownian motion](../mathematics/probability/integrated-fbm-strict-persistence/README.md)
 - [Exact n⁻¹⁄⁴ persistence of integrated random walks under finite variance](../mathematics/probability/integrated-random-walk-finite-variance/README.md)
 - [Profeta–Simon persistence exponent and meander for integrated random walks](../mathematics/probability/profeta-simon-discrete-stable-persistence-and-meander/README.md)
 - [Proof of the Xu–Schwarz persistence bound for vicious accelerating walkers](../mathematics/probability/xu-schwarz-vicious-accelerating-walkers/README.md)
+- [Scaling Laws for the First-Passage Exponents of Brownian Ranks](../mathematics/probability/brownian-rank-scaling/README.md) · Ben-Naim–Krapivsky predictions.
 
 </details>
 
 <details>
-<summary>Random paths (6)</summary>
+<summary>Random paths (7)</summary>
 
 - [Talagrand’s conjecture and the exact Hausdorff measure of fractional Brownian ranges in the critical dimension](../mathematics/probability/critical-fbm-exact-hausdorff-gauge/README.md)
 - [Expected signatures determine stopped Brownian signature laws](../mathematics/probability/lyons-ni-stopped-brownian-signature-determinacy/README.md)
@@ -30,17 +31,19 @@ Each title opens the project with its papers, references and supporting material
 - [Brownian span set: boundary dimension 1/2 and ranked-gap exponent −2](../mathematics/probability/brownian-span-gaps/README.md)
 - [Exact tail constants and conditioned paths for Brownian wedge occupation](../mathematics/probability/brownian-wedge-occupation/README.md)
 - [Sharp angular integrability for the derivative martingale of branching Brownian motion](../mathematics/probability/branching-brownian-angular-integrability/README.md)
+- [Chronological reconstruction of Brownian paths from occupation measures: a dimension dichotomy](../mathematics/probability/brownian-chronological-reconstruction/README.md) · High-dimensional recovery is due to Pemantle–Peres–Pitman–Yor.
 
 </details>
 
 <details>
-<summary>Interacting particles (5)</summary>
+<summary>Interacting particles (6)</summary>
 
 - [Brownian path limit and covariance convergence for the ordinary tagged particle in two-dimensional ASEP](../mathematics/probability/axis-biased-tagged-exclusion/README.md)
 - [Diffusive invariance principle for the ordinary tagged particle in one-dimensional finite-range asymmetric exclusion](../mathematics/probability/one-dimensional-finite-range-tagged-exclusion/README.md)
 - [Tagged-particle invariance principles for 1D long-range asymmetric exclusion](../mathematics/probability/one-dimensional-long-jump-tagged-exclusion/README.md)
 - [Proof of Martinelli–Shapira–Toninelli conjectures 1 and 2 for the 1D FA-1f model](../mathematics/probability/fa1f-local-equilibrium-all-densities/README.md)
 - [Finite-density hydrodynamics of asymmetric maximal-entropy exclusion](../mathematics/probability/asymmetric-metasep-hydrodynamics/README.md)
+- [Sharp uniform-in-time propagation of chaos on symmetric weighted networks](../mathematics/probability/sharp-uniform-time-chaos-symmetric-weighted-networks/README.md) · Extends He’s homogeneous model comparison.
 
 </details>
 
@@ -99,18 +102,22 @@ Each title opens the project with its papers, references and supporting material
 ### Analysis and partial differential equations
 
 <details>
-<summary>Papers (14)</summary>
+<summary>Papers (18)</summary>
 
 - [Continuous lifting and Lieb’s openness problem for the many-fermion density map](../mathematics/analysis/lieb-density-openness/README.md)
 - [Chasman’s free-plate isoperimetric inequality under positive tension for all admissible Poisson ratios](../mathematics/analysis/chasman-free-plate-isoperimetric/README.md)
 - [A Minkowski-measurable Jordan drum with no second Weyl coefficient](../mathematics/analysis/minkowski-measurable-jordan-drum-no-second-weyl-coefficient/README.md)
 - [Exact principal eigenvalue of the largest-Hessian operator on convex domains](../mathematics/analysis/truncated-laplacian-circumradius-dirichlet/README.md)
+- [Weyl's law for the variational Steklov spectrum of the p-Laplacian](../mathematics/analysis/nonlinear-steklov-weyl-law/README.md) · Provenzano’s conjecture; p=2 previously known.
 - [The Iwaniec–Martin formula for the sharp Lᵖ norm of the Euclidean Hodge reflection](../mathematics/analysis/iwaniec-martin-all-form-sharp-norm/README.md) · Extension announced by Agazzi et al.
 - [Proof of the Klein–Gordon Stokes-series conjecture](../mathematics/analysis/klein-gordon-stokes-series-pure-cubic/README.md)
 - [Gaussian Schrödinger Strichartz thresholds: strict quartic local stability in dimensions 1–4](../mathematics/analysis/schrodinger-strichartz-gaussian-all-five-thresholds/README.md)
 - [Linear stability without global minimality of the Oseen–Frank radial hedgehog](../mathematics/analysis/oseen-frank-radial-hedgehog/README.md)
 - [Concurrent position-only logarithmic energy bound for conical thin sheets](../mathematics/analysis/conical-thin-sheets-position-only/README.md) · Concurrent with Conti and Dondl
+- [Sharp covariance directions for spectral monotonicity under Gaussian convolution](../mathematics/analysis/sharp-covariance-spectral-monotonicity/README.md) · Extends the scalar theorem by Klartag–Putterman.
+- [The sharp local stability threshold for fractional energies of finite Blaschke products](../mathematics/analysis/blaschke-sharp-local-stability/README.md) · Completes the all-degree local threshold; earlier global and degree-one results cited.
 - [Persistence and Global Convergence in Complex-Balanced Mass-Action Systems with Arbitrary Fixed Reaction Delays](../mathematics/analysis/delayed-complex-balance/README.md)
+- [Discontinuous Euclidean transport density for continuous data](../mathematics/analysis/euclidean-transport-density-continuity-counterexample/README.md) · Santambrogio’s continuity question.
 - [Simple spectrum and exact free-surface nodal counts for planar sloshing](../mathematics/partial-differential-equations/planar-sloshing-nodal-count/README.md)
 - [The periodic Benjamin–Ono zero-dispersion limit for arbitrary real L² data](../mathematics/partial-differential-equations/periodic-benjamin-ono-zero-dispersion-real-l2/README.md)
 - [Critical-regularity BGK waves for the periodic Vlasov–Poisson equation](../mathematics/partial-differential-equations/critical-regularity-bgk-waves/README.md)
@@ -121,7 +128,7 @@ Each title opens the project with its papers, references and supporting material
 ### Geometry
 
 <details>
-<summary>Papers (10)</summary>
+<summary>Papers (13)</summary>
 
 - [Robin fundamental gap: planar lower bound and higher-dimensional collapse](../mathematics/geometry/robin-fundamental-gap-dimension-dichotomy/README.md)
 - [Sharp asymptotics for maximal Steklov eigenvalues of planar convex domains at fixed diameter](../mathematics/geometry/sharp-high-index-steklov-isodiametric-asymptotics/README.md)
@@ -131,8 +138,11 @@ Each title opens the project with its papers, references and supporting material
 - [Two thresholds for fractional Sobolev distance on the Virasoro–Bott circle group](../mathematics/geometry/virasoro-bott-fractional-distance-two-thresholds/README.md)
 - [Proof of the Lu–Rowlett signed mean-curvature conjecture](../mathematics/geometry/lu-rowlett-quantum-layer-conjecture/README.md)
 - [Regular nonorientable covers of compact hyperbolic 2-orbifolds](../mathematics/geometry/regular-nonorientable-orbifold-covers/README.md)
+- [Classification of higher-order symmetric Lorentzian manifolds](../mathematics/geometry/higher-order-symmetric-lorentzian-classification/README.md) · New classification for order r≥4; uses He’s parallel-null-vector theorem.
+- [A four-dimensional counterexample to Gaussian spectral comparison with separate curvature bounds](../mathematics/geometry/four-dimensional-milman-gaussian-spectral-counterexample/README.md) · Uses the Lin–Wang–Xu sphere counterexample; earlier higher-dimensional work by Aryan.
 - [A Certified Bounded Spectral Gap for the Laplacian of the Robinson Triangle Tile Graph](../mathematics/geometry/robinson-triangle-spectral-gap/README.md)
 - [Nontangential Boundary Limits of Bounded Minimal Graphs over the Hyperbolic Plane: An Answer to Collin and Rosenberg](../mathematics/geometry/hyperbolic-minimal-graph-fatou/README.md) · Alternative proof · Earlier result by Zixuan He
+- [The maximal measure of infinite radial values of a minimal graph](../mathematics/geometry/euclidean-minimal-graph-infinite-radial-measure/README.md) · Collin–Rosenberg’s conjecture and sharp example.
 
 </details>
 

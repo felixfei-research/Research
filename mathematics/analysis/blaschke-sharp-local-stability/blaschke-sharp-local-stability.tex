@@ -1,0 +1,424 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Sone}{\mathbb S^1}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\B}{\mathcal B}
+\title{The sharp local stability threshold for fractional energies of finite Blaschke products}
+\author{Felix Dongting Fei}
+\date{January 2027}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Every finite Blaschke product of nonzero degree is a strict local minimizer, modulo the Blaschke family, of the critical fractional Sobolev energy of circle-valued maps for \(4<p\le8\), in an \(L^\infty\) neighborhood; for \(p>8\) it is unstable under smooth phase variations. The local energy gap is quadratic for \(4<p<8\) and quartic at \(p=8\), with the quartic order sharp. Together with the known global result for \(1<p\le4\), this identifies the full local stability threshold in every degree. We use a decreasing sequence of Hankel norms on model spaces to analyze the second variation. At the degenerate endpoint a weighted fiber average decouples the transverse variations, and an exact fourth-order calculation establishes nonlinear stability.
+\end{abstract}
+
+\section{Introduction}
+
+For \(p>1\), the conformally invariant energy
+\begin{equation}\label{energy}
+ E_p(f)=\int_{\Sone}\int_{\Sone}
+           \frac{|f(x)-f(y)|^p}{|x-y|^2}\dd x\dd y
+\end{equation}
+is defined for maps \(f\in W^{1/p,p}(\Sone;\Sone)\); the measures in \eqref{energy} are arclength. The minimization of this energy in a prescribed degree class is the subject of Open Problems 23 and 24 of Brezis--Mironescu \cite{BM} and Open Problem 5.4 of Brezis \cite{Brezis}. Write \(\B_d\) for the finite Blaschke products of degree \(d>0\),
+\[
+ B(z)=e^{i\beta}\prod_{j=1}^d\frac{z-a_j}{1-\overline{a_j}z},
+ \qquad \beta\in\R,\quad |a_j|<1 .
+\]
+For \(d<0\), let \(\B_d=\{\overline{B}:B\in\B_{|d|}\}\).
+Martino, Mazowiecka and Schikorra \cite[Theorem~1.3]{MMS1} prove the sharp lower bound \(E_p(f)\ge |d|E_p(\mathrm{id})\) for \(1<p\le4\), with equality at the Blaschke products. In their companion paper \cite{MMS2}, they obtain the second-variation threshold \(p=8\) at the identity map (Theorems 1.1 and 5.1) and a local stability result in the range \(1<p<3\) (Theorems 1.2 and 8.1). In particular, \cite[footnote~1, p.~2]{MMS2} notes conjectural loss of positivity of the second variation for monomials of all degrees beyond \(p=8\). We give a characterization for arbitrary Blaschke products in every degree, extend local stability beyond the global range of \cite{MMS1}, and prove nonlinear local minimality at the degenerate endpoint \(p=8\).
+
+\begin{theorem}\label{main}
+Let \(d\ne0\) be an integer and let \(B_0\in\B_d\).
+\begin{enumerate}
+\item If \(4<p<8\), there are constants \(c,\varepsilon>0\) such that every \(f\in W^{1/p,p}(\Sone;\Sone)\) with \(\|f-B_0\|_{L^\infty}<\varepsilon\) satisfies
+\[
+ E_p(f)-E_p(B_0)\ge c\inf_{B\in\B_d}\|f-B\|_{L^2}^2.
+\]
+In this neighborhood equality of the two energies holds exactly for members of \(\B_d\).
+\item At \(p=8\) there are constants \(c,\varepsilon>0\) such that every \(f\in W^{1/8,8}(\Sone;\Sone)\) with \(\|f-B_0\|_{L^\infty}<\varepsilon\) satisfies
+\[
+ E_8(f)-E_8(B_0)\ge c\inf_{B\in\B_d}\|f-B\|_{L^2}^4.
+\]
+Equality of the energies holds exactly for members of \(\B_d\) in this neighborhood. The exponent \(4\) is sharp. The second variation in the phase variable is nonnegative and its kernel is the sum of the phase tangent space and the span of \(\operatorname{Re} B_0^3,\operatorname{Im}B_0^3\).
+\item If \(p>8\), the second variation has a strictly negative direction, so no \(B_0\) is a local minimizer even under smooth phase variations.
+\end{enumerate}
+\end{theorem}
+
+For \(p\le4\) the global inequality of \cite{MMS1} already implies local minimality. Theorem~\ref{main} gives the sharp local threshold for the entire Blaschke family. Global minimization for \(4<p\le8\) is a separate question.
+
+\section{Fourier defects and Hardy model spaces}
+
+We work with \(d>0\); conjugation covers negative degree. Use normalized circle measure for Fourier coefficients and for Hardy-space Hilbert norms, independently of the arclength normalization in \eqref{energy}. For a smooth circle-valued map \(f\) define
+\[
+ N(f)=\sum_{k<0}|k|\,|\widehat f(k)|^2 .
+\]
+We use the Fourier identity of \cite[Proposition~4.1]{MMS1}:
+\begin{equation}\label{defect}
+ E_p(f)-d E_p(\mathrm{id})
+       =4\pi^2\sum_{n=1}^\infty \gamma_{p,n}N(f^n),
+ \qquad \deg f=d,
+\end{equation}
+where, with \(a=p/2\),
+\[
+ \gamma_{p,n}=-\frac{2(-1)^n\Gamma(2a+1)}
+                       {\Gamma(1+a+n)\Gamma(1+a-n)} .
+\]
+A pole in the denominator means the coefficient is zero. In particular
+\begin{equation}\label{coeffrel}
+ \gamma_{p,n+1}=\frac{n-a}{n+a+1}\gamma_{p,n},\quad
+ \sum_{n\ge1}n^2\gamma_{p,n}=0\quad(p>2),\quad
+ \sum_{n\ge1}n\gamma_{p,n}>0 .
+\end{equation}
+The second identity follows by differentiating the Fourier expansion of
+\(|e^{it}-1|^p\) at zero, and the third by the identity
+\(E_p(\mathrm{id})=2\pi^2\sum n\gamma_{p,n}\).
+For non-even \(p\), the coefficients obey
+\(|\gamma_{p,n}|=O_p(n^{-p-1})\); for even \(p\) the sum terminates. These statements are also in \cite[Proposition~2.14]{MMS1}. In particular the sums with weights \(n^2\) and \(n^3\) converge absolutely in the range \(p>4\).
+
+Let \(H^2\) and \(H^2_-\) be the closed subspaces of complex \(L^2(\Sone)\) spanned respectively by nonnegative and negative Fourier modes, and let \(P,Q\) be their orthogonal projections. For a bounded symbol \(v\) write
+\[
+ H_v=Q M_v|_{H^2},
+\]
+where \(M_v\) denotes multiplication by \(v\). This is the Hankel operator with symbol \(v\). The matrix entries in the two Fourier bases show that \(\|H_v\|_{\HS}^2=N(v)\) whenever either side is finite; the definition of \(N\) extends here to arbitrary complex symbols.
+
+For \(B\in\B_d\), multiplication by \(B\) is an isometry \(T_B\) on \(H^2\). Its model space \(K_B=H^2\ominus BH^2\) has dimension \(d\): successive factors of the finite Blaschke product each impose one vanishing condition with multiplicity. Its shift decomposition is
+\begin{equation}\label{wold}
+ H^2=\bigoplus_{j=0}^\infty B^j K_B.
+\end{equation}
+Indeed \(H^2=K_B\oplus BH^2\) iterates, and any function in every \(B^jH^2\) would have a zero of arbitrarily high order at a zero of \(B\).
+
+Let \(\psi\) be a smooth real phase and set \(f_t=B e^{it\psi}\). At each positive integer \(n\),
+\begin{equation}\label{phaseN}
+ N(f_t^n)=t^2 n^2\|H_\psi T_B^n\|_{\HS}^2+o(t^2).
+\end{equation}
+This follows by expanding the exponential in the Fourier seminorm, since \(B^n\) is analytic. The division by \(t^2\) can be passed through the series in \eqref{defect}: the power inequality
+\(N(f_t^n)\le n^2N(f_t)\) of \cite[Lemma~2.13]{MMS1}, together with \(N(f_t)=O(t^2)\), gives a summable majorant by \eqref{coeffrel}. In particular every \(B\) is a critical point.
+
+Define a sequence of nonnegative numbers, depending on \(B\) and \(\psi\), by
+\[
+ q_j=\|H_\psi|_{B^j K_B}\|_{\HS}^2,\qquad j\ge0.
+\]
+They are summable, and
+\begin{equation}\label{monotone}
+ q_{j+1}\le q_j.
+\end{equation}
+In fact, analyticity of \(B\) yields the Hankel relation
+\[
+ H_\psi T_B=Q M_B H_\psi ,
+\]
+and the right-side compression of multiplication by \(B\) is a contraction. Multiplication by \(B\) identifies consecutive model-space blocks in \eqref{wold} isometrically. Consequently \eqref{monotone} holds. Moreover
+\[
+ \|H_\psi T_B^n\|_{\HS}^2=\sum_{j=n}^\infty q_j.
+\]
+Combining these facts gives the quadratic form
+\begin{equation}\label{quad}
+ A_p^B(\psi):=\lim_{t\to0}\frac{E_p(B e^{it\psi})-E_p(B)}{t^2}
+ =4\pi^2\sum_{j\ge1}W_j q_j,\qquad
+ W_j=\sum_{n=1}^j n^2\gamma_{p,n}.
+\end{equation}
+In particular, the signs relevant to the second variation are determined by sums of the Fourier coefficients and the monotonicity of the model-space defects.
+
+\section{Coefficient signs and the sharp threshold}
+
+Write \(S_j=\sum_{k=1}^j W_k\). We will show that
+\begin{equation}\label{partial}
+ \inf_{j\ge1} S_j>0\quad(4<p<8),\qquad
+ S_j\ge0\quad(p=8).
+\end{equation}
+
+First suppose \(4<p<6\), so \(2<a<3\). Then \(\gamma_{p,1}>0\), \(\gamma_{p,2}<0\), and \(\gamma_{p,n}>0\) for every \(n\ge3\). By \eqref{coeffrel}, \(W_j=-\sum_{n>j}n^2\gamma_{p,n}<0\) for \(j\ge2\). Hence \(S_j\) decreases after \(j=1\), to
+\[
+ S_\infty=-\sum_{n\ge1}n^3\gamma_{p,n}.
+\]
+To evaluate its sign, set \(P_3(n)=(n-\tfrac12)^3-\tfrac14(n-\tfrac12)\) and \(Q_4(n)=(n+a)P_3(n)\). The recurrence in \eqref{coeffrel} gives
+\[
+ Q_4(n)\gamma_{p,n}-Q_4(n+1)\gamma_{p,n+1}
+   =\big((2a-3)n^3+an\big)\gamma_{p,n}.
+\]
+Here \(Q_4(1)=0\) and the term at infinity tends to zero because \(p>4\). Summation and \eqref{coeffrel} give
+\[
+ S_\infty=\frac{a}{2a-3}\sum_{n\ge1}n\gamma_{p,n}>0.
+\]
+
+For \(6<p<8\), the first three coefficients have signs \(+,-,+\) and all the coefficients for \(n\ge4\) are negative. Thus \(W_j\ge0\) for \(j\ge3\), and the smallest possible \(S_j\) occurs at \(j=1\) or \(2\). Since \(S_1=\gamma_{p,1}>0\),
+\[
+ S_2=2\gamma_{p,1}+4\gamma_{p,2}
+     =\frac{8-2a}{a+2}\gamma_{p,1}>0 .
+\]
+At \(p=6\) and \(p=8\) the sums terminate, and the same argument with the vanishing tail applies. At \(p=8\), \(S_2=0\) and all other \(S_j\) are positive. This proves \eqref{partial}.
+
+Abel summation in \eqref{quad}, using \(q_j\to0\) and the boundedness of \(S_j\), now yields
+\begin{equation}\label{positive}
+ \frac{A_p^B(\psi)}{4\pi^2}
+   =\sum_{j\ge1}S_j(q_j-q_{j+1})
+   \ge c_p q_1
+ \quad (4<p<8).
+\end{equation}
+At \(p=8\) the same sum is nonnegative.
+
+For \(p\ge8\), take the real phase \(\psi=\operatorname{Im}(B^3)\).
+Using \(B^n\psi=(B^{n+3}-B^{n-3})/(2i)\) on the boundary, where negative powers mean conjugate powers, gives
+\[
+ \|H_\psi T_B^n\|_{\HS}^2
+   =\frac{(3-n)_+d}{4}.
+\]
+For example, the Hankel operator with symbol \(\overline{B}^k\) has Hilbert--Schmidt norm squared \(kd\), since its squared norm is the rank of the model-space projection \(P_{K_{B^k}}\). Thus \eqref{phaseN} or \eqref{quad} gives
+\[
+ A_p^B(\operatorname{Im}(B^3))=\pi^2d(2\gamma_{p,1}+4\gamma_{p,2})
+ =\pi^2 d\frac{8-2a}{a+2}\gamma_{p,1}.
+\]
+It is strictly negative for every \(p>8\), and zero at \(p=8\). The phase in the latter case does not generate a tangent to the Blaschke family: \(B\psi=(B^4-\overline{B}^2)/(2i)\) is not analytic. This proves part 3 and the stated presence of extra null directions in part 2. We analyze nonlinear stability at this endpoint in Section~\ref{endpoint}.
+
+\section{Nondegeneracy and local minimality}
+
+We identify the kernel and bound the Hessian away from it when \(4<p<8\). Let \(b\) be a zero of \(B\). The reproducing kernel \(k_b(z)=(1-\bar b z)^{-1}\) belongs to \(K_B\), since evaluation at \(b\) vanishes on \(BH^2\). Thus
+\[
+ q_1\ge\|k_b\|_{H^2}^{-2}\|Q(\psi B k_b)\|_2^2
+       \ge c_B\|Q(B\psi)\|_2^2 .
+\]
+The second inequality follows because multiplication by \(k_b\), compressed to \(H^2_-\), has inverse the compression of multiplication by \(1/k_b\); both symbols are bounded analytic and map \(H^2\) to itself, so their compressions multiply exactly.
+
+The kernel of \(\psi\mapsto Q(B\psi)\) on real \(L^2\) is
+\[
+ \mathcal T_B=\{\psi\in L^2(\Sone;\R): B\psi\in H^2\}.
+\]
+Indeed \(Q(B\psi)=Q M_B Q\psi\). The compression \(Q M_B|_{H^2_-}\) is a coisometry: its adjoint is the isometric multiplication by \(\overline{B}\) on \(H^2_-\), antiunitarily equivalent to \(T_B\) on \(H^2\) by \(h(z)\mapsto z^{-1}\overline{h(z)}\). Its kernel has complex dimension \(d\). The negative Fourier part of a real function determines the positive part by conjugation, leaving only a free real constant. It follows that \(\mathcal T_B\) has real dimension \(2d+1\) and
+\[
+ \|Q(B\psi)\|_2^2=\frac12\operatorname{dist}_{L^2}(\psi,\mathcal T_B)^2.
+\]
+In conjunction with \eqref{positive} this implies
+\begin{equation}\label{gap}
+ A_p^B(\psi)\ge c_{B,p}\operatorname{dist}_{L^2}(\psi,\mathcal T_B)^2,
+ \qquad 4<p<8.
+\end{equation}
+
+The space \(\mathcal T_B\) is exactly the phase tangent space to \(\B_d\). To see this including repeated zeros, parameterize
+\(B=e^{i\beta}P_d/P_d^*\), where \(P_d\) is a monic polynomial of degree \(d\) whose roots lie in the open disk and \(P_d^*(z)=z^d\overline{P_d(1/\bar z)}\). The coefficients of \(P_d\) and the phase form an open local parameter domain of real dimension \(2d+1\). The differential is injective: if the differential of \(B\) vanishes then
+\(\dot P_d/P_d=\dot P_d^*/P_d^*-i\dot\beta\) is holomorphic in the disk, so \(\dot P_d\) is divisible by \(P_d\); its degree is less than \(d\), hence it is zero, and then \(\dot\beta=0\).
+For any tangent phase \(\psi\), the derivative \(iB\psi\) of the holomorphic family is analytic. The dimensions agree, proving the identification. The Hessian vanishes on this tangent space by \eqref{quad}. The constant in \eqref{gap} can be taken positive and uniform for \(B\) in a sufficiently small neighborhood of \(B_0\) in the parameter domain: all zeros remain a positive distance from the boundary, and the reproducing-kernel estimates above are uniform there.
+
+\subsection{A uniform neighborhood}
+
+Let \(f\) be uniformly close to \(B_0\), as in the theorem. Write \(f=B_0 e^{i\varphi}\), with real \(\varphi\) small in \(L^\infty\). There exists \(B\) smoothly close to \(B_0\) in the Blaschke parameter domain with
+\[
+ f=B e^{i\psi},\quad \psi\perp_{L^2}\mathcal T_B,\qquad
+ \|\psi\|_{L^\infty}\longrightarrow0
+ \quad\text{as }\|\varphi\|_{L^\infty}\to0 .
+\]
+Here is an explicit local gauge argument. In the polynomial parameterization take local coordinates \(a\) about \(B_0\) and the smooth phase \(\vartheta_a\) of \(B(a)/B_0\). Solve the equations
+\(\langle\varphi-\vartheta_a,\partial_{a_j}\vartheta_a\rangle_2=0\)
+for \(a\). At \(\varphi=0\) and the parameter of \(B_0\), their derivative in \(a\) is the negative Gram matrix of the injective tangent vectors. The implicit function theorem with parameter \(\varphi\in L^2\) gives the required small \(a\); smoothness of \(\vartheta_a\) gives the uniform smallness of \(\psi=\varphi-\vartheta_a\).
+
+Set \(F_p(t)=|e^{it}-1|^p\). In the pairwise energy, write \(t=t_B(x,y)\) for the phase difference of \(B\) and \(h=\psi(x)-\psi(y)\). The trigonometric expressions are independent of the choice of phase representatives. For \(|x-y|\) small choose \(|t|\le C|x-y|\), uniformly in the small parameter neighborhood. The first-variation form
+\[
+ L_p^B(\psi)=\int_{({\Sone})^2}\frac{F_p'(t)h}{|x-y|^2}\dd x\dd y
+\]
+vanishes for smooth phases by \eqref{phaseN} and for bounded phases by \(L^2\) density, since the kernel is bounded by \(C|x-y|^{p-3}\) near the diagonal. Likewise the quadratic form
+\[
+ \frac12\int_{({\Sone})^2}
+    \frac{F_p''(t)h^2}{|x-y|^2}\dd x\dd y
+\]
+is continuous on real \(L^2\), since its kernel is bounded near the diagonal by \(C|x-y|^{p-4}\); it equals \(A_p^B(\psi)\) on smooth phases. Hence \eqref{gap} applies to the bounded phase \(\psi\).
+
+Let \(0<\delta<1\) be small. On the region \(|x-y|<\delta\), both \(t\) and \(t+h\) lie in a fixed interval around zero on which \(F_p\) is convex, provided \(\|\psi\|_\infty\) is small enough. There we use only
+\(F_p(t+h)-F_p(t)\ge F_p'(t)h\).
+The quadratic contribution discarded on this region is bounded in absolute value by
+\begin{equation}\label{near}
+ C\int_{|x-y|<\delta}|x-y|^{p-4}|\psi(x)-\psi(y)|^2\dd x\dd y
+ \le C\delta^{p-3}\|\psi\|_2^2 .
+\end{equation}
+On \(|x-y|\ge\delta\), the bounded third derivative of \(F_p\) gives
+\[
+ F_p(t+h)-F_p(t)
+ \ge F_p'(t)h+\tfrac12F_p''(t)h^2-C|h|^3 .
+\]
+The integrated error is at most
+\(C\delta^{-2}\|\psi\|_\infty\|\psi\|_2^2\).
+Combining the two regions, using the vanishing first variation and the gauge, gives
+\[
+ E_p(f)-E_p(B)
+ \ge (c_{B,p}-C\delta^{p-3}-C\delta^{-2}\|\psi\|_\infty)\|\psi\|_2^2.
+\]
+Choose \(\delta\) first, then the size of the uniform neighborhood so that the last two terms sum to less than half the uniform positive constant in \eqref{gap}. Since every \(B\in\B_d\) has energy \(dE_p(\mathrm{id})\) and \(\|f-B\|_2\le\|\psi\|_2\), this proves part 1, including its equality statement. The argument applies to the given fractional Sobolev maps without assuming a continuous derivative or differentiating them.
+
+\section{Nonlinear stability at the endpoint}\label{endpoint}
+
+At \(p=8\) the coefficients in \eqref{quad} give the finite identity
+\begin{equation}\label{p8hessian}
+ \frac{A_8^B(\psi)}{4\pi^2}=112(q_1-q_2)+32q_3.
+\end{equation}
+The forms on the right extend continuously to real \(L^2\), since each model-space block is finite-dimensional with bounded basis functions. Define the weighted phase inner product
+\[
+ \langle h,k\rangle_B=\frac1{2\pi d}\int_{\Sone}|B'|hk\dd\theta .
+\]
+Here and below \(d>0\); conjugation covers negative degree. The weight is strictly positive and smooth, and both it and its reciprocal are uniformly bounded in a small parameter neighborhood of \(B_0\).
+
+\subsection{The enlarged kernel}
+
+We first establish the precise kernel and a normal gap for \eqref{p8hessian}. Since multiplication by \(B\) is unitary on the full circle space, the difference between consecutive block norms satisfies
+\begin{equation}\label{tto}
+ q_1-q_2=\|P_{K_B}M_{B^2\psi}|_{K_B}\|_{\HS}^2.
+\end{equation}
+Indeed, for \(k\in K_B\), the positive Fourier projection of \(B Q(B\psi k)\) belongs to \(K_B\): its inner product against \(BH^2\) vanishes after multiplication by \(\bar B\). This positive projection equals \(P_{K_B}(B^2\psi k)\), since the subtracted term \(B P(B\psi k)\) belongs to \(BH^2\). Sum squared norms over an orthonormal basis of \(K_B\). The reproducing-kernel estimate in Section 4 also gives
+\begin{equation}\label{q3}
+ q_3\ge c_B\|Q(B^3\psi)\|_2^2
+       =\tfrac12 c_B\operatorname{dist}_{L^2}(\psi,\mathcal T_{B^3})^2 .
+\end{equation}
+In particular \(q_3=0\) is equivalent to \(B^3\psi\in H^2\).
+
+For clarity, we give the elementary finite model-space fact needed to identify the zero compression in \eqref{tto}. For \(\sigma\in L^2\),
+\begin{equation}\label{zerotto}
+ P_{K_B}M_\sigma|_{K_B}=0
+ \quad\Longleftrightarrow\quad
+ \sigma\in BH^2+\overline{BH^2}.
+\end{equation}
+Write \(B=e^{i\beta}P_d/P_d^*\) as before. Then
+\(K_B=\{q/P_d^*: q\text{ a polynomial},\,\deg q<d\}\).
+Indeed each such function is orthogonal to \(Bz^j\), \(j\ge0\), since \(q/P_d\) has only negative powers in its Laurent expansion at infinity, and dimension \(d\) gives equality. The products \(k\bar l\) for \(k,l\in K_B\) are orthogonal to both \(BH^2\) and \(\overline{BH^2}\), by analyticity and boundedness of \(k,l\). They span the \((2d-1)\)-dimensional space generated by \(z^m/|P_d^*|^2\), \(-d+1\le m\le d-1\). The sum of the two Hardy subspaces is closed: their mutual inner product has magnitude at most \(|B(0)|^2\|F\|_2\|G\|_2\) for vectors \(BF,\overline{BG}\), and \(|B(0)|<1\). Its orthogonal complement has dimension \(2d-1\), because the nonnegative Fourier part belongs to \(K_B\), the nonpositive part to \(\overline{K_B}\), and the common constant coefficient is one independent linear condition. Evaluation at zero is nonzero on \(K_B\), as seen from \(1-\overline{B(0)}B\). Thus the products span the entire orthogonal complement, proving \eqref{zerotto}.
+
+If \eqref{p8hessian} vanishes, \eqref{zerotto} gives \(B^2\psi=BF+\overline{BG}\) with \(F,G\in H^2\), and \eqref{q3} gives \(B^3\psi=B^2F+\bar G\in H^2\). Consequently \(G\) is constant. Real-valuedness of \(\psi\) shows
+\[
+ \ker A_8^B=\mathcal Z_B
+ :=\mathcal T_B+\operatorname{span}_{\R}\{\operatorname{Re}B^3,
+                                      \operatorname{Im}B^3\} .
+\]
+Conversely each phase in this space satisfies both zero conditions. The sum is orthogonal in the weighted inner product: for \(\psi\in\mathcal T_B\) and an integer \(k\ge2\),
+\begin{equation}\label{weightortho}
+ \int_{\Sone}|B'|\psi B^k\dd\theta
+ =\int_{\Sone}(B\psi) z B' B^{k-2}\dd\theta=0,
+\end{equation}
+since the last analytic function has zero constant term.
+
+There is a uniform positive constant in a sufficiently small parameter neighborhood of \(B_0\) such that
+\begin{equation}\label{endpointgap}
+ A_8^B(\psi)\ge c_0\operatorname{dist}_{B}(\psi,\mathcal Z_B)^2 .
+\end{equation}
+To see this, decompose \(\psi=\psi_0+\psi_1\) in real \(L^2\) with \(\psi_0\in\mathcal T_{B^3}\) and \(\psi_1\) orthogonal to that space. Estimate \eqref{q3} controls \(\|\psi_1\|_2^2\). The squared compression norm in \eqref{tto}, restricted to the finite-dimensional space \(\mathcal T_{B^3}\), controls distance to \(\mathcal Z_B\); the triangle inequality for the compression and its boundedness on \(L^2\) then control the distance of \(\psi_0\) by the norms of the actual compression and \(\psi_1\). Uniformity follows since the rational basis \(z^j/P_d^*\) and its Gram matrix vary continuously, and the phase spaces \(\mathcal T_{B^3}\) and \(\mathcal T_B\) have continuous frames from the polynomial parameterization of degree \(3d\) and \(d\), respectively. All roots remain in a fixed smaller disk. The kernel dimension of the restricted compression is the constant \(2d+3\), so its smallest nonzero singular value has a positive uniform lower bound locally. Weighted and unweighted norms are uniformly equivalent. This proves \eqref{endpointgap}.
+
+\subsection{Composition and transverse variations}
+
+Let \(|D|\) be the Fourier multiplier \(|n|\). For any smooth function \(q\) on the circle,
+\begin{equation}\label{dirichletcomposition}
+ |D|(q\circ B)=|B'| (|D|q)\circ B.
+\end{equation}
+For positive powers this follows from \(z(B^n)'=n|B'|B^n\), for negative powers by conjugation, and for smooth \(q\) by rapidly convergent Fourier expansion. Since \(B\) is a degree-\(d\) covering of the circle, the change of variables with weight \(|B'|\) proves
+\(\|q\circ B\|_{\dot H^{1/2}}^2=d\|q\|_{\dot H^{1/2}}^2\), with any consistent Fourier normalization. The Fourier identity \eqref{defect}, or its expression through the quadratic seminorms of \(g^n\) and degree, gives
+\begin{equation}\label{escale}
+ E_8(g\circ B)=d E_8(g)
+\end{equation}
+for smooth circle-valued \(g\).
+
+Write \(\Pi_B\eta\) for the arithmetic mean of \(\eta\) over the \(d\) preimages of a point under \(B\). With normalized weighted measure, pullback by \(B\) is an isometry on real \(L^2\), and \(\Pi_B\) is its adjoint. In particular \((\Pi_B\eta)\circ B\) is the orthogonal projection onto the pullback subspace. Let \(L_v\) denote the first-variation functional of \(E_8\) at a smooth circle map \(v\), in the phase variable. Differentiating the finite Fourier expression of \(E_8\) using \eqref{dirichletcomposition} gives
+\begin{equation}\label{firstscale}
+ L_{g\circ B}(\eta)=d L_g(\Pi_B\eta).
+\end{equation}
+Indeed the derivative of each quadratic seminorm is the inner product of \(|D|(g^n\circ B)\) with the phase variation \(in(g^n\circ B)\eta\), and the degree term is constant. The equality extends from smooth phases to \(L^2\) by the bounded smooth-base first-variation kernel. Differentiate \eqref{firstscale} along a smooth composed phase at \(g=\mathrm{id}\). Denoting the polarized quadratic forms by the same symbol, this gives
+\begin{equation}\label{bilinear}
+ A_8^B(h\circ B,\eta)=d A_8^{\mathrm{id}}(h,\Pi_B\eta).
+\end{equation}
+It too extends by continuity in \(L^2\). Thus the pullback subspace and the subspace of zero fiber averages are orthogonal for the Hessian. By \eqref{weightortho}, averaging any phase in \(\mathcal T_B\) gives only modes \(0,\pm1\).
+
+\subsection{The fourth-order variation at the identity}
+
+Set \(g_s(e^{i\theta})=e^{i\theta}e^{is\sin3\theta}\). To compute the necessary fourth and third derivatives, consider
+\[
+ f(e^{i\theta})=e^{i\theta}\exp(i s\sin3\theta+i c s^2\sin6\theta).
+\]
+For \(p=8\), \eqref{defect} divided by \(8\pi^2\) has coefficients \(56,-28,8,-1\) multiplying \(N(f^n)\), \(n=1,2,3,4\). The coefficients through order four are obtained from
+\[
+ f^n/z^n=\exp\left[\frac{ns}{2}(z^3-z^{-3})
+                  +\frac{ncs^2}{2}(z^6-z^{-6})\right].
+\]
+For convenience the resulting coefficients of \(s^2,s^4\) in the defects are
+\[
+\begin{array}{c|c|c}
+ n & [s^2]N(f^n)&[s^4]N(f^n)\\ \hline
+ 1&1/2&-3/64-c/8+5c^2/4\\
+ 2&1&-2c+4c^2\\
+ 3&0&243/64-81c/8+27c^2/4\\
+ 4&0&8-16c+8c^2
+\end{array}
+\]
+Here one simply squares the negative Fourier coefficients from the exponential series and weights them by minus their Fourier index. The series and its derivatives converge in every fixed smooth norm for bounded \(s,c\). Odd terms through order three vanish. The weighted sum cancels the term of order two and gives
+\begin{equation}\label{quartic}
+ E_8(f)-E_8(\mathrm{id})
+ =8\pi^2 s^4\left(\frac{79}4-16c+4c^2\right)+O_c(s^5).
+\end{equation}
+In particular the pure-phase energy with \(c=0\) has coefficient \(8\pi^2(79/4)\).
+
+Let \(c_6(\eta)\) be the sine-six Fourier amplitude of a real phase. We claim that
+\begin{equation}\label{gradient}
+ L_{g_s}(\eta)=-128\pi^2 s^2 c_6(\eta)+O(s^3)\|\eta\|_2,
+ \qquad A_8^{\mathrm{id}}(c\sin6\theta)=32\pi^2 c^2.
+\end{equation}
+The second formula follows from \eqref{quad} with \(\psi=\sin6\theta\), or the coefficient of \(c^2\) in \eqref{quartic}. To verify the first formula on all phases, the functional \(h\mapsto E_8(z e^{ih})\) is invariant under the translations \(h(\theta)\mapsto h(\theta+\alpha)\), under \(h(\theta)\mapsto-h(-\theta)\), and under adding a constant. Its third derivative at zero against \(\sin3\theta,\sin3\theta,\eta\) can therefore see only the modes \(0,\pm6\), by conservation of Fourier frequency. The constant mode vanishes, and the reflection fixes \(\sin3\theta\) but changes the sign of \(\cos6\theta\), excluding the cosine. The coefficient \(-128\pi^2\) follows from the linear term in \(c\) in \eqref{quartic}. The constant and linear terms of the expansion of the first variation vanish, since the identity is critical and \(\sin3\theta\) belongs to its quadratic kernel.
+
+For the remainder in \eqref{gradient}, write the first-variation kernel with smooth base phase difference \(t_s\) as in Section 4. For nearby points, \(t_s=O(|x-y|)\) and \(\partial_s t_s=O(|x-y|)\). The derivatives of \(F_8\) up to order four vanish at least to order \(8-k\) at zero. Thus the first-variation kernel and its first three \(s\)-derivatives satisfy uniform integrable bounds after division by \(|x-y|^2\), and extend continuously to linear forms on \(L^2\). Taylor expansion in this operator norm gives the asserted remainder. These identities also hold for a rotated sine-three phase with sine-six rotated accordingly.
+
+\subsection{The nonlinear estimate}
+
+Use the phase gauge of Section 4, now with the weighted inner product at \(B(a)\). The derivative of the weight in the gauge equations multiplies a vanishing residual at their base point, so the same implicit function argument applies. For \(f\) sufficiently close to \(B_0\), write
+\[
+ f=B e^{i(k+\eta)},\qquad
+ k=s\sin(3\arg B+\alpha),\quad s\ge0,\quad
+ \eta\perp_B\mathcal Z_B .
+\]
+Here the phase is first taken orthogonal to \(\mathcal T_B\), then projected onto the two extra directions. These projections use smooth finite-dimensional bases, so \(s+\|\eta\|_\infty\) is small in the given uniform neighborhood. Set \(v=B e^{ik}\), a smooth map of the form \(g_s\circ B\) with rotated sine phase.
+
+For any prescribed \(\epsilon>0\), if the uniform neighborhood is small enough, the convexity-collar argument of Section 4 gives
+\begin{equation}\label{endpointTaylor}
+ E_8(v e^{i\eta})-E_8(v)
+ \ge L_v(\eta)+A_8^B(\eta)-\epsilon\|\eta\|_B^2 .
+\end{equation}
+In detail, use the near-diagonal convexity inequality at the smooth base \(v\), discard its quadratic kernel on a collar of width \(\delta\) at cost \(C\delta^5\|\eta\|_B^2\), and Taylor-expand on the complement with remainder \(C\delta^{-2}\|\eta\|_\infty\|\eta\|_B^2\). The Hessian of the smooth base \(v\) differs from \(A_8^B\) by \(o(1)\) in quadratic-form norm on weighted \(L^2\) as \(s\to0\): near the diagonal the divided Hessian kernels have uniform integrable bound \(C|x-y|^4\), away from it convergence is uniform. Choose the collar first and then the neighborhood. This proves \eqref{endpointTaylor} for rough bounded phases in the natural fractional Sobolev domain.
+
+Let \(c=c_6(\Pi_B\eta)\) in the rotated variables and write \(\eta=c\sin(6\arg B+2\alpha)+\eta'\). The composition phase here is orthogonal to \(\mathcal Z_B\) by \eqref{weightortho} and weighted Fourier orthogonality. The Hessian orthogonality \eqref{bilinear} and translation invariance at the identity give
+\[
+ A_8^B(\eta)=d\,32\pi^2 c^2 + A_8^B(\eta'),\qquad
+ A_8^B(\eta')\ge c_0\|\eta'\|_B^2 .
+\]
+Moreover \eqref{firstscale} and \eqref{gradient} give \(L_v(\eta)=-d\,128\pi^2 s^2 c+O(s^3)\|\eta\|_B\), since fiber averaging is a contraction. Equations \eqref{escale} and \eqref{quartic} give the pure-phase energy gap \(E_8(v)-E_8(B)=d\,8\pi^2(79/4)s^4+O(s^5)\).
+Combine these estimates with \eqref{endpointTaylor}. Their principal terms are
+\[
+ d\,8\pi^2\left(4c^2-16s^2c+\frac{79}4s^4\right)
+ +c_0\|\eta'\|_B^2.
+\]
+The polynomial in parentheses is \(4(c-2s^2)^2+(15/4)s^4\), hence controls both \(c^2\) and \(s^4\) with a positive constant. Choose \(\epsilon\) small relative to this constant and \(c_0\), and use Young's inequality on the remainder \(O(s^3)\|\eta\|_B\), costing only arbitrarily small quadratic errors and \(O(s^6)\). The \(O(s^5)\) and \(O(s^6)\) terms are absorbed by the quartic reserve for small \(s\). Consequently
+\[
+ E_8(f)-E_8(B)\ge C(s^4+\|\eta\|_B^2)
+\]
+with \(C>0\) uniform locally. Since \(\|f-B\|_2\le C'(s+\|\eta\|_B)\), and \(E_8(B)=E_8(B_0)\), this proves the fourth-power local estimate and equality statement of Theorem~\ref{main}.
+
+Finally, the path \(B_0\exp(is\operatorname{Im}B_0^3)\) has an energy gap of order \(s^4\) by \eqref{escale} and \eqref{quartic}. Its distance to the finite Blaschke family is bounded below by a positive multiple of \(|s|\) locally, because its initial tangent lies outside the phase tangent space. No remote part of the family can invalidate this local distance bound: if degree-\(d\) Blaschke products converge in \(L^2\) to the full-degree \(B_0\), extract a subsequence whose roots and constant phase converge in the compactified parameter domain. Boundary roots contribute only constant factors almost everywhere, so full degree at the limit forces every root to remain interior; the coefficients and phase then converge to those of \(B_0\). The local finite-dimensional immersion and the non-tangent initial derivative give the lower bound by Taylor expansion. Thus the exponent \(4\) is sharp.
+
+\section*{Acknowledgment}
+OpenAI models assisted the research and manuscript preparation.
+
+\begin{thebibliography}{9}
+\bibitem{Brezis}
+H.~Brezis, Some of my favorite open problems,
+\emph{Atti Accad. Naz. Lincei Rend. Lincei Mat. Appl.} \textbf{34} (2023), 307--335.
+\href{https://doi.org/10.4171/RLM/1008}{doi:10.4171/RLM/1008}.
+\bibitem{BM}
+H.~Brezis and P.~Mironescu,
+\emph{Sobolev Maps to the Circle: From the Perspective of Analysis, Geometry, and Topology},
+Progress in Nonlinear Differential Equations and their Applications, vol.~96,
+Birkh\"auser/Springer, New York, 2021.
+\bibitem{MMS1}
+D.~Martino, K.~Mazowiecka and A.~Schikorra,
+On minimizing $W^{s,1/s}$-maps between circles,
+\href{https://arxiv.org/abs/2606.15713}{arXiv:2606.15713v1 (2026)}.
+\bibitem{MMS2}
+D.~Martino, K.~Mazowiecka and A.~Schikorra,
+Minimizing and non-minimizing degree one $W^{s,1/s}$-harmonic maps between spheres,
+\href{https://arxiv.org/abs/2606.15644}{arXiv:2606.15644v1 (2026)}.
+\end{thebibliography}
+\end{document}

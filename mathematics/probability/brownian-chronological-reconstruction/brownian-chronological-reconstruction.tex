@@ -1,0 +1,165 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Ee}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\one}{\mathbf 1}
+\title{Chronological reconstruction of Brownian paths from occupation measures: a dimension dichotomy}
+\author{Felix Dongting Fei}
+\date{January 2, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+The unordered occupation measure of Brownian motion determines the entire chronological path in dimension at least four, whereas in dimensions one, two and three the conditional distribution of the path given its occupation is almost surely nonatomic, even when its terminal point is supplied. In dimensions two and three, the conditional distribution of any fixed nonzero antisymmetric L\'evy-area functional is also almost surely nonatomic. The same dichotomy holds for fixed-endpoint Brownian bridges; a closed bridge in dimension at least four is determined up to its two equally likely orientations. For the lower-dimensional assertions we construct an occupation-preserving reversible Markov kernel by reversing a loop selected according to self-intersection local time. Its stationary law is equivalent to the original path law. A two-mark Palm identity excludes atoms in the conditional area laws.
+\end{abstract}
+\section{Statement}
+Let $X$ denote standard $d$-dimensional Brownian motion on $[0,1]$ started at a fixed $x$, or a standard Brownian bridge from $x$ to a fixed $y$. Its occupation is the probability measure
+\[
+ \beta=\int_0^1\delta_{X_t}\dd t.
+\]
+We equip continuous path space with the uniform topology and probability measures with their weak Borel structure. For a real skew-symmetric $d\times d$ matrix $J$, define the stochastic area
+\[
+ A_J(X)=\int_0^1 X_t^\top J\circ\dd X_t.
+\]
+The circle denotes Stratonovich integration; here it equals the corresponding It\^o integral.
+\begin{theorem}\label{main}
+For Brownian motion and Brownian bridges the following assertions hold.
+\begin{enumerate}
+\item If $1\le d\le3$, a regular conditional distribution of the entire path given $(\beta,X_1)$ has no atoms almost surely.
+\item If $d=2$ or $d=3$, then for each fixed nonzero real skew-symmetric $J$, the conditional distribution of $A_J(X)$ given $(\beta,X_1)$ has no atoms almost surely.
+\item If $d\ge4$, Brownian motion and a bridge with distinct endpoints are Borel functions of their occupation measures, with the fixed initial point understood. For a bridge from $x$ to $x$, the conditional path distribution given its occupation is the equal-weight measure on two paths related by time reversal.
+\end{enumerate}
+\end{theorem}
+Pemantle, Peres, Pitman and Yor \cite{PPPY} initiated the reconstruction problem for radially projected Brownian occupation. They recover the range and endpoint in dimensions at least three, give chronological reconstruction in dimension at least four, and explicitly use a measure-preserving closed-loop reversal to show nonidentifiability in dimension three. A single reversal does not imply nonatomicity of the conditional law. Zhao and Zhao \cite{ZZ} establish planar occupation reconstruction from angular occupation. Their Theorem 1.2(ii) also implies conditional path nonatomicity for planar motion stopped on first exiting the unit disk, since two conditionally independent paths almost surely differ in their level-set measures. Our statements concern fixed times and bridges in all dimensions up to three, as well as stochastic area. Wang \cite{Wang} gives a different local-time proof and recovers unordered instantaneous covariance of general It\^o observations, but does not assert chronological reconstruction. We identify the dimension transition for chronological reconstruction from the full occupation itself, and prove lower-dimensional conditional nonatomicity, including for stochastic area. No occupation-measurable list of countably many possible areas can be correct on a positive-probability event in those dimensions.
+
+Conditioning Brownian excursions on local time is classical (see Aldous \cite{Aldous}). Our construction uses separated-segment intersection local times, whose existence below dimension four follows from standard intersection-local-time estimates; we recall a Gaussian proof with the two-mark identity needed here. In the different setting of planar Brownian loop-soups, Lehmkuehler, Qian and Werner \cite[Section 2.5.1]{LQW} discuss occupation-preserving merge-and-split Markov chains driven by intersection local time. Our kernel reverses a portion of a single fixed-duration path, keeping its endpoints and occupation unchanged. The conditional-law conclusion follows from the atomlessness of the transition law.
+\section{Intersection marks and their Palm measures}
+Let $P$ be the law of the process. For $0\le a<b<c<e\le1/2$ put $D=[a,b]\times[c,e]$ and
+\[
+ L_{D,\varepsilon}(\dd s\dd t)=p_\varepsilon(X_t-X_s)\dd s\dd t,\qquad
+ p_\varepsilon(z)=(2\pi\varepsilon)^{-d/2}e^{-|z|^2/(2\varepsilon)}.
+\]
+We consider $d<4$.
+\begin{lemma}\label{Palm}
+There is a measurable finite positive random measure $L_D$ on $D$, supported on $\{(s,t):X_s=X_t\}$, such that $L_{D,\varepsilon}(g)\to L_D(g)$ in $L^2(P)$ for every continuous $g$. It satisfies the following identities for bounded Borel $F$:
+\begin{multline}
+ \Ee\int F(X,s,t)L_D(\dd s\dd t)\\
+ =\int_D f_{s,t}(0)\Ee[F(X,s,t)\mid X_t-X_s=0]\dd s\dd t.\label{onepalm}
+\end{multline}
+\begin{multline}
+ \Ee\iint F(X,s,t,s',t')L_D(\dd s\dd t)L_E(\dd s'\dd t')\\
+ =\int_{D\times E}f_{s,t;s',t'}(0,0)\\
+ \cdot\Ee[F(X,s,t,s',t')\mid
+ X_t-X_s=X_{t'}-X_{s'}=0]\dd s\dd t\dd s'\dd t'.\label{twopalm}
+\end{multline}
+Here $f$ denotes the indicated Gaussian density, and $E$ either equals $D$ or is a rectangle of the same form in a disjoint time block. The null diagonal in $D\times D$ is omitted. The measure $L_D$ is nonatomic almost surely.
+\end{lemma}
+\begin{proof}
+First take Brownian motion. The increment over $I=[s,t]$ has covariance $|I|I_d$. For $I'=[s',t']$ from the same rectangle let $o=|I\cap I'|$, $v=|I\setminus I'|$, $w=|I'\setminus I|$. The determinant of the two-increment covariance in one coordinate is
+\[
+ (o+v)(o+w)-o^2=o(v+w)+vw
+ \ge(c-b)(|s-s'|+|t-t'|).
+\]
+For disjoint blocks the covariance is diagonal with durations bounded below. The joint density in $d$ dimensions is bounded, uniformly in its argument, by a constant times $(|s-s'|+|t-t'|)^{-d/2}$ within the same rectangle and by a constant between different blocks. These bounds are integrable since $d<4$. Adding independent centered Gaussian errors of variances $\varepsilon$ and $\varepsilon'$ increases the determinant, so the bounds apply to the mollified densities.
+
+For a bridge, the law on $[0,1/2]$ has bounded strictly positive density $p_{1/2}(y-X_{1/2})/p_1(y-x)$ relative to Brownian motion from $x$. The increment density bounds persist with a constant factor, also after adding the independent errors. The conditional covariance for a bridge is nonsingular off the diagonal: conditioning on the terminal increment cannot create a linear dependence of increments supported in the first half, because the independent increment over the second half has positive variance.
+
+The Gaussian formulas and dominated convergence give the $L^2$ Cauchy property for each continuous test $g$. Choose a countable dense family in $C(D)$ including $1$. Along a deterministic vanishing subsequence all these tests converge almost surely. The nonnegative measures then have bounded total mass; their weak limit on the compact rectangle is uniquely specified by the dense family. This defines a Borel random finite measure, set to zero on the exceptional set, with the stated $L^2$ convergence for all continuous tests. Since the mollifier tends uniformly to zero on compact subsets separated from the zero set of the continuous increment, the weak limit is supported on that zero set.
+
+For bounded continuous $F$ in \eqref{onepalm} and \eqref{twopalm}, the weak convergence along common subsequences gives almost sure convergence of the integrals. They are dominated by a constant times the total mass, or the product of two masses. The $L^2$ convergence of the masses makes these bounds uniformly integrable; expected values converge. Before taking limits, condition on the increment or two increments. For fixed off-diagonal parameters these vectors are nonsingular Gaussian. Their conditional path laws are continuous in law as functions of the conditioning values, since the Gaussian conditional means depend continuously on those values and the centered path law is fixed. Thus the mollifiers converge to the Gaussian density at zero times the corresponding conditional mean. The density bounds above permit dominated convergence in the parameters. The identities hold for bounded continuous tests on the Polish product spaces and hence for bounded Borel tests, by equality of finite measures. Finally, applying \eqref{twopalm} with $E=D$ to the parameter diagonal gives zero. Thus $L_D\otimes L_D$ gives no mass to its diagonal almost surely, which is equivalent to $L_D$ being nonatomic.
+\end{proof}
+Choose countably infinitely many disjoint positive-length intervals $I_j$ in $(0,1/2)$, and in each the same affine rescaling of a fixed separated rectangle. Write $D_j,L_j$ for the resulting rectangles and measures. For Brownian motion the masses depend only on increments within their respective blocks, and the random variables $|I_j|^{d/2-2}L_j(D_j)$ are identically distributed by Brownian scaling of the mollified measures and their limits. They have positive finite expectation by \eqref{onepalm} and finite second moment. Thus $P(L_j(D_j)>0)$ is a positive constant independent of $j$. Independence and Borel--Cantelli show that some (indeed infinitely many) $L_j(D_j)>0$ almost surely. The result for a bridge follows from equivalence on $[0,1/2]$.
+
+With $m_j=\Ee L_j(D_j)>0$, define
+\[
+ L=\sum_{j\ge1}\frac{2^{-j}}{m_j}L_j,\qquad Z=L(\R^2).
+\]
+Then $Z>0$ almost surely, $\Ee Z=1$, and $L$ is almost surely finite and nonatomic. Regard
+\[
+ Q(\dd\omega,\dd s\dd t)=P(\dd\omega)L(\omega;\dd s\dd t)
+\]
+as a probability measure on marked paths. Its path marginal is $\widetilde P=ZP$, equivalent to $P$.
+\section{A reversible occupation-preserving kernel}
+For $\omega(s)=\omega(t)$ reverse the path on $[s,t]$:
+\[
+ (R_{s,t}\omega)(r)=
+ \begin{cases}\omega(s+t-r)&s\le r\le t,\\
+ \omega(r)&\text{otherwise}.
+ \end{cases}
+\]
+This gives a continuous path with unchanged initial and terminal values and occupation. The transformation on the closed subset of matching endpoints is Borel and is an involution for fixed $(s,t)$.
+
+For a deterministic $(s,t)$, condition on the outside path and $X_t=X_s$. The intervening segment is a Brownian bridge from $X_s$ to itself, independent of the rest given the endpoint values, by independent increments and the Gaussian bridge decomposition. This also holds when the original process is already a bridge. Time reversal preserves this conditional law. By \eqref{onepalm}, $Q$ is invariant under $(\omega,s,t)\mapsto(R_{s,t}\omega,s,t)$. Hence the transition
+\[
+ K(\omega,\cdot)=\frac1{Z(\omega)}
+       \int\delta_{R_{s,t}\omega}(\cdot)L(\omega;\dd s\dd t)
+\]
+is reversible and has stationary law $\widetilde P$. Define it arbitrarily as a probability kernel on the null exceptional set. On its full-measure domain it preserves $\beta$ and the terminal point.
+\begin{lemma}\label{nopalindrome}
+Almost surely, for every pair $s<t$ with $X_s=X_t$, the closure of $\{r:(R_{s,t}X)(r)\ne X_r\}$ is $[s,t]$.
+\end{lemma}
+\begin{proof}
+We exclude the equality $X_r=X_{v-r}$ on any nonempty open interval strictly on one side of $v/2$ and disjoint from its reflected interval. Choose four equally spaced rational times $u_i=u_0+ih$, $i=0,1,2,3$, in the first interval, and a closed rational interval $[a,b]$ disjoint from $[u_0,u_3]$ containing the reflected times. The vector $(X_{u_{i+1}}-X_{u_i})_{i=0,1,2}$ has a nondegenerate Gaussian law in $\R^{3d}$ for Brownian motion, independently of all increments on $[a,b]$. Given those latter increments, the function
+\[
+ v\longmapsto (X_{v-u_{i+1}}-X_{v-u_i})_{i=0,1,2},
+ \qquad v-u_i\in[a,b],
+\]
+is H\"older continuous with exponent $2/5$ almost surely. Its image has Hausdorff dimension at most $5/2<3d$, hence zero Lebesgue measure. The independent Gaussian vector belongs to this image with probability zero. Taking the countable union over all rational choices excludes the equality. For a bridge the conclusion transfers by local absolute continuity before time $1$, since the intervals in question can be shrunk to lie strictly before time $1$.
+
+If the changed set were not dense in $[s,t]$, there would be an open interval in it on which $X_r=X_{s+t-r}$. Shrinking to one side of the midpoint contradicts the above. Outside $[s,t]$ no value changes.
+\end{proof}
+For every path in this full-probability set, distinct matching-endpoint marks produce distinct reversed paths by their different changed-set closures. The mark law is nonatomic, so $K(\omega,\cdot)$ is nonatomic for $\widetilde P$-almost every $\omega$.
+
+Set $G(\omega)=(\beta(\omega),\omega(1))$ and let $\pi_z$ be a conditional path distribution under $\widetilde P$ given $G=z$. Stationarity and preservation of $G$ imply $\pi_zK=\pi_z$ almost surely in $z$: integrate a test against any bounded function of $G$ and use stationarity. A countable determining class yields equality as probability measures for almost every $z$. For almost every $z$, $K(\omega,\cdot)$ is nonatomic for $\pi_z$-almost every $\omega$. Its mixture $\pi_zK$ is nonatomic, since all singletons have zero mass in each component off a common exceptional set. Thus $\pi_z$ is nonatomic. Equivalence of $\widetilde P$ and $P$ implies equivalence of conditional path laws for almost every conditioning value: the conditional density is $Z/\Ee_P[Z\mid G]$, positive and finite almost everywhere. This proves part~(1) of Theorem~\ref{main}.
+\section{Conditional nonatomicity of stochastic area}
+Use the Borel area process given by the uniform limit of the antisymmetric area processes along dyadic polygonal interpolations, taking a deterministic subsequence and setting it to zero when the limit fails. The polygonal approximations converge in probability uniformly in time to the Stratonovich areas: at grid endpoints the antisymmetry of $J$ makes them the left-point sums for the It\^o integral, and between grid points the discrepancy tends uniformly to zero by continuity of the path. The full interval is allowed for bridges since their finite variation drift is integrable up to the endpoint. Select a subsequence with almost sure convergence under $P$. Let
+\[
+ A(\omega;s,t)=A_J(\omega;[0,t])-A_J(\omega;[0,s]).
+\]
+This is Borel in the path and times. Under the conditional Gaussian law with one or two fixed loop constraints, the path is a concatenation of bridges conditional on the intermediate endpoint values. Its Stratonovich area is likewise the probability limit of the polygonal approximations. The subsequence has a pathwise limit for almost every conditional parameter value by the Palm identities, since the path marginals are absolutely continuous with respect to $P$. Hence it agrees with the conditional Stratonovich area by uniqueness of the probability limit.
+
+Under the one-mark law the reversal gives
+\begin{equation}\label{area}
+ A_J(R_{s,t}\omega)=A_J(\omega)-2A(\omega;s,t)
+ \qquad Q\text{-almost surely}.
+\end{equation}
+For each deterministic mark, under the conditional law the area of the bridge loop changes sign under reversal, by reversing polygonal partitions in the Stratonovich integral. The rest is unchanged. The version agrees on both paths by invariance of $Q$. Thus this identity does not presume an anticipative-stopping-time reversal rule.
+
+We claim that for $P$-almost every $\omega$, the pushforward of $L(\omega;\cdot)$ by $(s,t)\mapsto A(\omega;s,t)$ is nonatomic. It suffices to show
+\begin{equation}\label{equalzero}
+ \iint \one_{\{A(\omega;s,t)=A(\omega;s',t')\}}
+         L_j(\omega;\dd s\dd t)L_k(\omega;\dd s'\dd t')=0
+ \quad\text{almost surely}
+\end{equation}
+for each pair $j,k$. The parameter diagonal has zero mass. For distinct deterministic intervals, choose a closed positive-length subinterval $[u,v]$ strictly inside their symmetric difference, avoiding all four endpoints. Under the Gaussian law conditioned on the two loop constraints, condition further on the outside of $[u,v]$. Its interior is a Brownian bridge between the given endpoint values unaffected by either loop constraint, since their endpoints are outside. The difference of the marked areas is a known quantity plus or minus the area of this bridge, by additivity. The outside area is measurable with respect to the outside path by polygonal approximations on its separate intervals.
+
+An arbitrary Brownian bridge of positive duration $l$ with fixed endpoints in $\R^2$ or $\R^3$ has a nonatomic $J$-area when $J\ne0$. After orthogonal change of coordinates the nonzero skew form is a nonzero scalar multiple of $U\dd V-V\dd U$ for the first two coordinates. Integration by parts writes its integral as twice $\int_0^l U_r\dd V_r$ minus the fixed endpoint difference of $UV$. Conditional on the first coordinate $U$, the integral against the independent Gaussian bridge coordinate $V$ is Gaussian with variance
+\[
+ \int_0^l U_r^2\dd r-\frac1l\left(\int_0^l U_r\dd r\right)^2.
+\]
+Conditional on $U$, the left-point sums against $V$ are Gaussian; representing the centered bridge as $W_r-rW_l/l$ gives the displayed limiting variance as the mesh tends to zero. The means converge as well, and the Gaussian limits agree with the stochastic integral. The variance is positive almost surely because $U$ is nonconstant almost surely. The bridge area thus has no atoms, and the conditional probability of marked area equality above is zero.
+
+Apply the two-mark identity \eqref{twopalm} to the Borel equality event to obtain \eqref{equalzero}. Summing over the rectangles proves the claim. Equation \eqref{area} implies that for $\widetilde P$-almost every $\omega$, the pushforward by $A_J$ of $K(\omega,\cdot)$ is nonatomic. By the same stationary conditional mixture argument and equivalence to $P$, the conditional law of $A_J$ given $G$ is nonatomic. This proves part~(2) of Theorem~\ref{main}.
+\section{The high-dimensional case}
+The classical no-double-points theorem for Brownian motion in dimensions $d\ge4$ (M\"orters and Peres \cite[Chapter 9]{MP}) makes the path injective almost surely. For bridges there are no double points with both times strictly less than one by local absolute continuity. The fixed endpoint is not hit at an earlier positive time, by point polarity and the same local absolute continuity. Thus a bridge with distinct endpoints is injective and a closed bridge is injective except for the matching endpoints.
+
+The support of the occupation of an injective continuous path is its simple arc $\omega([0,1])$. The given initial point fixes the order. The mass of the subarc from the initial point to $\omega(t)$ equals $t$, because its preimage is $[0,t]$. Hence two such paths with the same occupation and initial point coincide. The set of injective paths is Borel: for each positive rational separation impose strict positivity of the minimum image distance over the compact set of pairs of times at least that far apart (omit empty sets). The occupation map is continuous in the uniform topology. Its inverse on the image of the Borel domain with fixed initial point is Borel by the Lusin--Souslin theorem \cite{Kechris}.
+
+For a closed bridge, restrict to the Borel set of paths injective on $[0,1)$, verified by the corresponding tests on proper initial compact intervals, and returning to the initial point. Their supports are simple closed curves with fixed root. There are two orders around the curve, and each oriented rooted subarc's occupation mass specifies its time uniquely. Consequently the occupation fibers within this full-measure set consist of $\omega$ and its reversed path, which are distinct. The law of a closed bridge is invariant under reversal; disintegrating this invariance with respect to the unchanged occupation yields equal conditional weights. This completes the proof.
+\section*{Acknowledgment}
+OpenAI models assisted with formulation, proof development, checking and manuscript preparation.
+\begin{thebibliography}{99}
+\bibitem{Aldous} D. J. Aldous, Brownian excursion conditioned on its local time, \emph{Electron. Commun. Probab.} 3 (1998), 79--90.
+\bibitem{Kechris} A. S. Kechris, \emph{Classical Descriptive Set Theory}, Springer, 1995.
+\bibitem{LQW} M. Lehmkuehler, W. Qian and W. Werner, Parity questions in critical planar Brownian loop-soups (or where did the free planar bosons go?), \emph{Probab. Theory Relat. Fields}, doi:10.1007/s00440-025-01418-0, 2025.
+\bibitem{MP} P. M\"orters and Y. Peres, \emph{Brownian Motion}, Cambridge University Press, 2010.
+\bibitem{PPPY} R. Pemantle, Y. Peres, J. Pitman and M. Yor, Where did the Brownian particle go?, \emph{Electron. J. Probab.} 6 (2001), paper 10, 1--22.
+\bibitem{Wang} Z. Wang, Reconstructing Brownian occupation from angular occupation and hidden diffusion occupation from scalar local times, preprint, doi:10.5281/zenodo.25738421, 2026.
+\bibitem{ZZ} Y. Zhao and Y. Zhao, Angular occupation and level sets of planar Brownian motion, arXiv:2611.17002v2, 2026.
+\end{thebibliography}
+\end{document}

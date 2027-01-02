@@ -26,6 +26,8 @@ The square-root density map is a Hurewicz fibration with contractible fibers. A 
 
 For the [largest-Hessian operator](truncated-laplacian-circumradius-dirichlet/README.md), the circumradius formula $\pi^2/(4R^2)$ for the generalized principal eigenvalue settles the three minimization conjectures of Parini, Rossi and Salort.
 
+**[Weyl's law for the variational Steklov spectrum of the $p$-Laplacian](nonlinear-steklov-weyl-law/README.md).** Weyl asymptotic law for genus-indexed variational p-Steklov eigenvalues on every bounded Lipschitz Euclidean domain and p>1. Provenzano’s conjecture; p=2 previously known.
+
 ## Sharp inequalities and stability
 
 **[Iwaniec–Martin and sharp Hodge reflection norms](iwaniec-martin-all-form-sharp-norm/README.md).** [Agazzi et al.](https://arxiv.org/html/2609.28311v2#S1) established the planar theorem and announced its extension to higher-dimensional forms. A contact argument in a coclosed gauge gives the norm formula conjectured by Iwaniec and Martin in 1993.
@@ -41,9 +43,17 @@ For the [largest-Hessian operator](truncated-laplacian-circumradius-dirichlet/RE
 
 </details>
 
+**[Sharp covariance directions for spectral monotonicity under Gaussian convolution](sharp-covariance-spectral-monotonicity/README.md).** Nonnegative scalar covariance directions are exactly those preserving universal log-concave Poincaré monotonicity under Gaussian convolution. Extends the scalar theorem by Klartag–Putterman.
+
+**[The sharp local stability threshold for fractional energies of finite Blaschke products](blaschke-sharp-local-stability/README.md).** Every finite Blaschke product has a quadratic local gap for 4<p<8, quartic gap at p=8, and smooth instability above p=8. Completes the all-degree local threshold; earlier global and degree-one results cited.
+
 ## Delay equations
 
 **[Complex balance and fixed delays](delayed-complex-balance/README.md).** For strictly positive continuous histories, every solution converges to the unique positive equilibrium in its delayed compatibility class. Each reaction may have a different finite delay on production.
+
+## Optimal transport
+
+**[Discontinuous Euclidean transport density for continuous data](euclidean-transport-density-continuity-counterexample/README.md).** Continuous compactly supported densities in ℝ³ can have discontinuous distance-cost transport density, including identical convex supports after adding a common density. Santambrogio’s continuity question.
 
 ---
 

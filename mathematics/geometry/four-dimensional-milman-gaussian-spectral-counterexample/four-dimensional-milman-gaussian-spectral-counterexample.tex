@@ -1,0 +1,268 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.87in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\vol}{\operatorname{vol}}
+\title{A four-dimensional counterexample to Gaussian spectral comparison with separate curvature bounds}
+\author{Felix Fei}
+\date{January 2, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We disprove the spectral and transport conjectures of Milman in dimension four, under the separate hypotheses of nonnegative Ricci curvature and Hessian of the potential bounded below by the metric. For every positive distortion tolerance there is a complete smooth metric on $\mathbb R^4$ uniformly that close to the Euclidean metric, and a smooth potential with Hessian uniformly that close to the metric from above, for which the weighted Laplacian has an eigenvalue strictly below the corresponding standard Gaussian eigenvalue. We combine the three-dimensional spherical spectral counterexample of Lin, Wang and Xu with an exact volume normalization that permits the cone smoothing construction of Aryan to work one dimension lower.
+\end{abstract}
+
+\section{The conjectures and the result}
+Let $(M,g)$ be a complete connected smooth Riemannian manifold and $V$ a smooth function with $0<\int_M e^{-V}\,d\vol_g<\infty$. Let $\mu$ be the normalized measure $Z^{-1}e^{-V}\,d\vol_g$. We write $\lambda_j(M,g,\mu)$ for the variational eigenvalues of the nonnegative weighted Laplacian, indexed starting with $\lambda_1=0$, counting multiplicity. In the standard Gaussian case, on Euclidean $\R^d$ the eigenvalues are the nonnegative integers, with eigenvalue $k$ of multiplicity $\binom{d+k-1}{d-1}$.
+
+Milman \cite[Conjectures 1 and 2, p.~707]{milman} proposed Gaussian spectral and transport comparisons on weighted manifolds under separate lower bounds $\Ric_g\geq0$ and $\Hess_g V\geq g$. In particular, for a smooth metric on $\R^d$ satisfying these inequalities, the spectral conjecture would give
+\[
+ \lambda_j(\R^d,g,\mu)\ \geq\ \lambda_j(\R^d,g_{\rm E},\gamma^d)
+ \quad (j\geq1),
+\]
+where $\gamma^d$ is standard Gaussian probability measure. The transport conjecture would supply a measure-preserving contraction from the Euclidean Gaussian space to $(\R^d,g,\mu)$; this implies the spectral comparison by pulling back variational test functions.
+
+Aryan \cite[Theorem 3]{aryan} disproved these conjectures in dimensions $d\geq5$ using a smoothed metric cone constructed from a suitable family of nearly round metrics on $S^{d-1}$. He explicitly asks in Section 1.5 of his paper whether his argument can be extended to dimension four using the spherical counterexample of Lin, Wang and Xu \cite[Theorem 16.1]{lin}. The latter counterexample is a conformal deformation and does not directly have the common volume form required for the radial smoothing in Aryan's argument. We construct the necessary volume-preserving path and prove the resulting strict spectral comparison.
+
+\begin{theorem}\label{thm:main}
+For every $\delta>0$ there exist a smooth complete Riemannian metric $g$ on $\R^4$ and smooth $V:\R^4\to\R$, with $\mu=Z^{-1}e^{-V}\,d\vol_g$ a probability measure, such that
+\[
+ \Ric_g\geq0,\qquad
+ (1+\delta)^{-2}g_{\rm E}\leq g\leq(1+\delta)^2g_{\rm E},
+ \qquad g\leq\Hess_g V\leq(1+\delta)g,
+\]
+but
+\[
+ \lambda_{31466}(\R^4,g,\mu)<28
+ =\lambda_{31466}(\R^4,g_{\rm E},\gamma^4).
+\]
+In particular there is no measure-preserving $1$-Lipschitz map from the standard Gaussian space to this weighted Riemannian manifold.
+\end{theorem}
+
+This is a counterexample in the dimension asked for in \cite[Section 1.5]{aryan}, under the separate curvature bounds. The stronger transport obstruction of Dudarov and Mikulincer \cite[Theorems 1 and 2]{dm} already applies in dimension two under the combined Bakry--\'Emery bound, but their example has negative Ricci curvature at some points. The cases $d=2,3$ of the separate-bound conjectures are not addressed here.
+
+\section{The angular deformation}
+On $S^3\subset\mathbb C^2$, with coordinates $(z,w)$, write
+\[
+ x=|z|^2,\qquad
+ \psi(x)=\frac{49}{50}-31x+\frac{75}{4}x^2-6x^3.
+\]
+Write $h_0$ for the unit round metric and $f(z,w)=\Re(w^{28})$. The proof of \cite[Theorem 16.1]{lin}, in particular its formulas (16.3)--(16.4), establishes that for every sufficiently small $\epsilon>0$,
+\begin{equation}\label{eq:lin}
+ \Ric_{e^{2\epsilon\psi}h_0}\geq2e^{2\epsilon\psi}h_0,\qquad
+ \mathcal R_{e^{2\epsilon\psi}h_0}(f)<840,
+\end{equation}
+where $\mathcal R_h$ is the scalar Rayleigh quotient on the link. The first derivative of the ratio $\mathcal R_{e^{2\epsilon\psi}h_0}(f)/840$ at $\epsilon=0$ is the strictly negative rational number $-3941/111600$. We use this particular test function, not just the drop of an unspecified eigenvalue. To record the needed strict margins directly, the conformal Ricci formula gives
+\[
+ \Ric_{e^{2\epsilon\psi}h_0}-2e^{2\epsilon\psi}h_0
+ =\epsilon T+O(\epsilon^2),\quad
+ T=-\Hess_{h_0}\psi-(\Delta_{h_0}\psi)h_0-4\psi h_0 .
+\]
+In the round orthonormal Hopf frame $\partial_t,(\sin t)^{-1}\partial_\theta,(\cos t)^{-1}\partial_\varphi$, where $x=\sin^2 t$, the diagonal entries of $T$ are
+\begin{align*}
+ T_{tt}&=2/25+(1-x)(480x^2-591x+182),\\
+ T_{\theta\theta}&=2/25+23+3(1-x)(100x^2-134x+53),\\
+ T_{\varphi\varphi}&=2/25+6(1-x)(50x^2-61x+20).
+\end{align*}
+Each quadratic has positive leading coefficient and negative discriminant ($-159,-3244,-279$, respectively), proving $T\geq(2/25)h_0$ and the curvature assertion of \eqref{eq:lin}. For the quotient, direct integration over the two angles gives, for $f_k=\Re(w^k)$,
+\[
+ \mathcal R_{e^{2\epsilon\psi}h_0}(f_k)
+ =k^2\frac{\int_0^1(1-x)^{k-1}(1+x)e^{\epsilon\psi(x)}\,dx}
+             {\int_0^1(1-x)^k e^{3\epsilon\psi(x)}\,dx}.
+\]
+At $k=28$, differentiating the logarithm at zero and using $\int_0^1x^j(1-x)^l\,dx=j!\,l!/(j+l+1)!$ gives the indicated rational derivative. This independently reproduces the two strict estimates from the cited construction.
+
+For $0\leq\tau\leq1$ define
+\[
+ \widehat h_\tau=e^{2\tau\epsilon\psi}h_0,\qquad
+ a_\tau^3=\frac{\vol_{\widehat h_\tau}(S^3)}{\vol_{h_0}(S^3)}
+ =\int_0^1 e^{3\tau\epsilon\psi(x)}\,dx.
+\]
+The integral formula holds because the pushforward of normalized round measure by $x=|z|^2$ is uniform on $[0,1]$. We have
+\[
+ \int_0^1\psi(x)\,dx=-\frac{977}{100}<0.
+\]
+Consequently $a_\tau$ is strictly decreasing in $\tau$ if $\epsilon$ is sufficiently small: the integral of $\psi(x)e^{3\tau\epsilon\psi(x)}$ is negative uniformly in $\tau$. With $a=a_1$, the rescaled family $a_\tau^{-2}\widehat h_\tau$ has round total volume and Ricci lower bound $2a_\tau^2$ times its metric, hence the common lower bound $2a^2$.
+
+In the coordinates $(x,\arg z,\arg w)$ the normalized volume density of this family relative to round is $a_\tau^{-3}e^{3\tau\epsilon\psi(x)}$. Put
+\[
+ F_\tau(x)=a_\tau^{-3}\int_0^x e^{3\tau\epsilon\psi(y)}\,dy,
+ \qquad Q_\tau=F_\tau^{-1}.
+\]
+Define a diffeomorphism $\Psi_\tau:S^3\to S^3$ by
+\begin{equation}\label{eq:moser}
+ \Psi_\tau(z,w)=
+ \left(\sqrt{\frac{Q_\tau(x)}{x}}\,z,\ 
+       \sqrt{\frac{1-Q_\tau(x)}{1-x}}\,w\right).
+\end{equation}
+Both coefficients extend smoothly and positively at the endpoints, since $Q_\tau$ is a smooth increasing diffeomorphism of the closed interval with positive derivatives at both ends. The map is equivariant for the two independent circle rotations of $z,w$; it is the identity at $\tau=0$. The family
+\begin{equation}\label{eq:path}
+ h_\tau=\Psi_\tau^*(a_\tau^{-2}\widehat h_\tau)
+\end{equation}
+then satisfies
+\[
+ d\vol_{h_\tau}=d\vol_{h_0},\qquad
+ \Ric_{h_\tau}\geq2a^2 h_\tau,\qquad
+ \sup_\tau\|h_\tau-h_0\|_{C^j(h_0)}\longrightarrow0
+ \quad(\epsilon\downarrow0)
+\]
+for every fixed $j$. These facts follow respectively by the defining change of variable, the common Ricci bound and invariance under diffeomorphisms, and smooth dependence of the inverse functions in \eqref{eq:moser}. In particular $\operatorname{tr}(h_\tau^{-1}\partial_\tau h_\tau)=0$ at every point.
+
+Put $k=28$, $h=h_1$, and $u=f\circ\Psi_1$. The scaling and pullback in \eqref{eq:path} give
+\begin{equation}\label{eq:test}
+ \mathcal R_h(u)=a^2\mathcal R_{\widehat h_1}(f)<a^2 k(k+2).
+\end{equation}
+The angular test $u$ still has precisely the Fourier frequencies $\pm k$ for rotation of the $w$ coordinate, because $\Psi_1$ commutes with that rotation. This equivariance is essential for the spectral comparison below.
+
+\section{A Gaussian-weighted cone test}
+Choose $s\in(0,a)$ sufficiently close to $a$ that
+\[
+ s^{-2}\mathcal R_h(u)<k(k+2).
+\]
+As $\epsilon\to0$, such choices satisfy $s\to1$. Consider the cone on the punctured $\R^4$ with metric and potential
+\[
+ g_C=dr^2+s^2r^2h,\qquad V_C=\frac{\alpha r^2}{2},
+\]
+where $\alpha>1$ will be chosen close to one. Let $\mathcal R_C$ denote its weighted Rayleigh quotient. The cone volume form is $s^3r^3dr\,d\vol_{h_0}$, so its weighted volume form in the Euclidean polar coordinates is a constant multiple of the Gaussian measure of parameter $\alpha$. For a polynomial $p$ of ordinary degree less than $k$, the Euclidean Gaussian Rayleigh bound is
+\[
+ \mathcal R_{\gamma_\alpha^4}(p)\leq\alpha(k-1)
+\]
+by the Hermite polynomial decomposition. Let $A$ be the maximum of $1$ and the supremum of the ratio of the dual forms $s^{-2}h^{-1}$ to $h_0^{-1}$ on the link. This gives
+\begin{equation}\label{eq:low}
+ \mathcal R_C(p)\leq A\alpha(k-1),\qquad A\longrightarrow1
+ \quad(\epsilon\downarrow0).
+\end{equation}
+
+Let $U(r,\omega)=r^k u(\omega)$. The quotient of the two radial integrals in its energy and norm gives
+\begin{equation}\label{eq:high}
+ \mathcal R_C(U)=\alpha B,\qquad
+ B=\frac{k^2+s^{-2}\mathcal R_h(u)}{2k+2}<k.
+\end{equation}
+Indeed their ratio is
+\[
+ \frac{\int_0^\infty r^{2k+1}e^{-\alpha r^2/2}\,dr}
+      {\int_0^\infty r^{2k+3}e^{-\alpha r^2/2}\,dr}
+ =\frac{\alpha}{2k+2}.
+\]
+For sufficiently small $\epsilon$ we have $A(k-1)<k$, and we choose
+\[
+ 1<\alpha<\min\left\{\frac{k}{A(k-1)},\frac{k}{B}\right\}.
+\]
+We may impose any specified upper bound on $\alpha-1$ in this choice.
+
+Both the weighted $L^2$ inner product and the energy form of the cone are invariant under rotation of $w$. Every ordinary polynomial of degree less than $k$ has $w$-rotation Fourier frequencies with absolute value at most $k-1$, whereas $U$ has just the two frequencies $\pm k$. Thus $U$ is orthogonal to that polynomial space for both forms. This holds even though $U$ need not be a polynomial after the angular normalization. From \eqref{eq:low}--\eqref{eq:high}, the space
+\[
+ E=\{p:\ p\text{ is a real polynomial of degree less than }k\}
+       \oplus\R U
+\]
+satisfies
+\begin{equation}\label{eq:space}
+ \dim E=\binom{k+3}{4}+1=31466,\qquad
+ \sup_{0\ne v\in E}\mathcal R_C(v)<k.
+\end{equation}
+Its elements are smooth on the punctured space. They and their first derivatives in the cone metric are bounded near its vertex; this is immediate for the polynomials, and for $U$ follows from $U=O(r^k)$, $|\nabla_C U|=O(r^{k-1})$.
+
+\section{Smoothing the cone with the separate bounds}
+For completeness we give the radial smoothing with the angular path \eqref{eq:path}. It is the construction of \cite[Lemma 5.4]{aryan}, applied to a common-volume path on $S^3$. The argument below also verifies that the nonpolynomial term of $E$ causes no difficulty.
+
+Write $\Delta=a-s>0$. Choose smooth functions $\beta:\R\to[s,1]$ and $\chi:\R\to[0,1]$ such that
+\[
+ \beta=1\text{ on }(-\infty,0],\quad
+ \beta=s\text{ on }[4,\infty),\quad \beta'\leq0,
+ \quad \beta\leq s+\Delta/4\text{ on }[2,\infty),
+\]
+\[
+ \chi=0\text{ on }(-\infty,2],\quad
+ \chi=1\text{ on }[3,\infty),\quad
+ -\beta'\geq c_0\Delta\text{ on }[2,3]
+\]
+for some $c_0>0$. Such functions are obtained by smoothing a decreasing profile with strictly negative slope on $[2,3]$. For $T\geq1$ put
+\[
+ \phi(r)=\int_0^r\beta\big(\tfrac{\log\sigma}{T}\big)\,d\sigma,
+ \qquad t(r)=\chi\big(\tfrac{\log r}{T}\big).
+\]
+They obey $\phi=r$, $t=0$ near zero, $s\leq\phi'\leq1$, $\phi''\leq0$, $sr\leq\phi\leq r$, and $\phi(r)=s(r+b),\,t(r)=1$ for some $b\geq0$ when $r\geq e^{4T}$. Define
+\[
+ \widetilde g=dr^2+\phi(r)^2h_{t(r)},\qquad
+ \widetilde V(0)=0,\quad
+ \widetilde V'(r)=\alpha\,\frac{\phi(r)}{\phi'(r)} .
+\]
+These are smooth across the origin because there $\widetilde g=g_{\rm E}$ and $\widetilde V=\alpha r^2/2$. The metric is complete, since its radial component is one and its compact angular slices are uniformly regular away from the origin.
+
+Let $H_r=\phi(r)^2h_{t(r)}$ denote the slice metric, and put
+\[
+ F=\tfrac12t'(r)\,h_{t(r)}^{-1}\partial_t h_{t(r)}.
+\]
+Then the shape endomorphism of the slice is $\phi'/\phi\,I+F$. The common volume form gives $\operatorname{tr} F=0$, pointwise. The radial metric curvature identities (also \cite[(5.26)--(5.27)]{aryan}) give, for tangential $X,Y$,
+\begin{align*}
+ \Ric_{\widetilde g}(\partial_r,\partial_r)
+   &=-3\phi''/\phi-\operatorname{tr} F^2,\\
+ |\Ric_{\widetilde g}(\partial_r,X)|
+   &\leq |\operatorname{div}_{H_r} F|_{H_r}|X|_{H_r},\\
+ \Ric_{\widetilde g}(X,Y)
+   &=\Ric_{h_{t(r)}}(X,Y)
+     -\left(\phi''/\phi+2(\phi'/\phi)^2\right)H_r(X,Y)\\
+   &\hspace{1cm}-H_r\big((\partial_r F+3(\phi'/\phi)F)X,Y\big).
+\end{align*}
+They follow by substituting the slice shape endomorphism in the Gauss and Codazzi equations; the derivative in the last line is of that endomorphism in the fixed angular coordinates.
+
+All derivatives of the fixed path $h_\tau$ are bounded. With constants allowed to depend on this path and on the selected $\beta,\chi,s$, the logarithmic rescaling gives
+\[
+ |F|_{H_r}\leq\frac{C}{T\phi},\qquad
+ |\operatorname{div}_{H_r}F|_{H_r}
+  +|\partial_r F+3(\phi'/\phi)F|_{H_r}
+  \leq\frac{C}{T\phi^2}.
+\]
+For instance $|t'|\leq C/(Tr)$, $|t''|\leq C/(Tr^2)$, differentiation of the path endomorphism yields the additional quadratic $t'$ term, and raising tangential norms scales a spatial derivative by $\phi^{-1}$. Where $t'$ is supported, the choice of $\beta$ implies
+\[
+ -\phi''/\phi\geq\frac{c\Delta}{T\phi^2},\qquad
+ a^2-(\phi')^2\geq c\Delta .
+\]
+Therefore for all sufficiently large $T$ the radial Ricci component is at least $c\Delta/(T\phi^2)$ after reducing $c$, and its tangential component is at least $c\Delta H_r/\phi^2$. The mixed component is at most $C/(T\phi^2)$. Young's inequality, taking $T$ still larger if needed, gives nonnegativity of the full Ricci form. Outside the transition of $t$, $F=0$; where $t=0$ the link Ricci bound is $2h_0$ and $\phi'\leq1$, and where $t=1$ the lower bound is $2a^2h$ and $\phi'<a$. With $\phi''\leq0$ the displayed curvature identities again give $\Ric_{\widetilde g}\geq0$.
+
+The Hessian of a radial function has radial component equal to its second derivative, tangential shape component equal to its first derivative times the slice shape endomorphism, and mixed components zero. Hence
+\[
+ \Hess_{\widetilde g}\widetilde V(\partial_r,\partial_r)
+ =\alpha(1-\phi\phi''/(\phi')^2),\qquad
+ \Hess_{\widetilde g}\widetilde V|_{\rm tan}
+ =\alpha H_r\big((I+(\phi/\phi')F)\,\cdot,\cdot\big).
+\]
+The extra terms in parentheses in both components are $O(T^{-1})$ uniformly, using $\phi'\geq s>0$. Because $\alpha>1$, sufficiently large $T$ makes the Hessian at least $\widetilde g$. It also makes it at most $(1+\delta)\widetilde g$ if we chose $\alpha<1+\delta/2$. Since $s\to1$ and $h_\tau\to h_0$ uniformly as $\epsilon\to0$, the bounds $s\leq\phi/r\leq1$ give the metric closeness required in Theorem~\ref{thm:main} for sufficiently small $\epsilon$. This choice is independent of how large $T$ subsequently needs to be.
+
+Outside a compact ball, putting $R=r+b$ converts the metric and potential to
+\[
+ \widetilde g=dR^2+s^2R^2h,\qquad
+ \widetilde V=\alpha R^2/2+c
+\]
+with a constant $c$. Let $D_\eta$ be the dilation by $\eta^{-1}$ on $\R^4$, and define
+\[
+ g_\eta=\eta^2D_\eta^*\widetilde g,\qquad V_\eta=\eta^2D_\eta^*\widetilde V.
+\]
+The Ricci and Hessian bounds and metric closeness survive this scaling. The asymptotic conical region is now outside a Euclidean ball of radius $O(\eta)$, where, with $R=r+\eta b$, it has exactly the metric $g_C$ and potential $V_C+\eta^2c$. In particular $e^{-V_\eta}$ has finite positive integral against $d\vol_{g_\eta}$.
+
+On that region let each $v\in E$ be expressed as $v(R,\omega)$, and multiply it by a smooth radial cutoff $\zeta_\eta$ equal to zero on an open collar of the removed ball, one for $R\geq C_0\eta$, with $|\zeta_\eta'|\leq C_1/\eta$. Extend by zero on the cap. This gives a smooth linear space of tests on $\R^4$. It has dimension $\dim E$: on an exterior region any vanishing linear combination of the resulting tests would force its polynomial and its $\pm k$ Fourier sectors separately to vanish, and $u$ is nonzero. Since the functions in $E$ and their cone gradients are bounded near zero, the errors in their norm and energy integrals tend to zero. Explicitly the omitted norm and energy terms on $R=O(\eta)$ are $O(\eta^4)$; the additional squared cutoff-gradient contribution is $O(\eta^2)$ from the cone volume $R^3dR$. The cross term then tends to zero by Cauchy--Schwarz. After multiplying both forms by the same factor $e^{\eta^2c}$, their matrices in any fixed basis converge to the corresponding cone matrices, and the limiting norm matrix is positive definite. Convergence of the finite matrices yields uniform convergence of the Rayleigh quotients on the corresponding coefficient unit sphere.
+
+By \eqref{eq:space}, for sufficiently small $\eta$ the supremum of the smooth test Rayleigh quotients remains strictly below $k=28$. The min--max principle gives $\lambda_{31466}(\R^4,g_\eta,\mu_\eta)<28$. For these smooth weighted spaces the spectrum is discrete: conjugating by $e^{-V_\eta/2}$ gives the unweighted Schr\"odinger operator with potential $|\nabla V_\eta|^2/4-\Delta V_\eta/2$; in the conical end this is $\alpha^2R^2/4-2\alpha$ and tends to positive infinity. Thus the claimed variational value is an eigenvalue counted with multiplicity. The Gaussian multiplicities give the equality in Theorem~\ref{thm:main}.
+
+Finally, a measure-preserving contraction from the Euclidean Gaussian space to our weighted target would preserve the $L^2$ norms of the test functions by composition, and could not increase their Dirichlet energies by the chain rule for Lipschitz maps. The composed space retains dimension because composition is an $L^2$ isometry. The Gaussian min--max principle would force the opposite inequality, a contradiction. This completes the proof.
+
+\paragraph{Acknowledgment.}
+OpenAI language models assisted the research and manuscript preparation.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{aryan}
+S. Aryan, \emph{Spectral obstructions to contracting transport maps on curved spaces}, arXiv:2605.24705v3, 2026.
+\bibitem{dm}
+W. Dudarov and D. Mikulincer, \emph{Geometric obstructions to Lipschitz transport between weighted Hessian $\mathrm{CD}(\kappa,\infty)$ manifolds}, arXiv:2606.11085v2, 2026.
+\bibitem{lin}
+S. Lin, H. Wang, and G. Xu, \emph{Eigenvalues on spheres}, arXiv:2607.11544v1, 2026.
+\bibitem{milman}
+E. Milman, \emph{Spectral estimates, contractions and hypercontractivity}, J. Spectr. Theory \textbf{8} (2018), 669--714.
+\end{thebibliography}
+\end{document}

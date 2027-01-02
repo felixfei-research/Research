@@ -26,6 +26,8 @@ $$
 
 For [accelerating Brownian walkers](xu-schwarz-vicious-accelerating-walkers/README.md), the persistence exponent is strictly below the Xu–Schwarz pair-count bound for all $N\ge3$.
 
+**[Scaling Laws for the First-Passage Exponents of Brownian Ranks](brownian-rank-scaling/README.md).** Brownian central-rank persistence has a Gaussian-process exponent with a strict circular-cone gap; initially leading tagged bulk rank has the exact cone curve. Ben-Naim–Krapivsky predictions.
+
 ## Random paths
 
 ### [Exact measure of critical fractional Brownian ranges](critical-fbm-exact-hausdorff-gauge/README.md)
@@ -55,6 +57,8 @@ A maximal estimate for occupation densities yields positivity at the gauge for w
 
 </details>
 
+**[Chronological reconstruction of Brownian paths from occupation measures: a dimension dichotomy](brownian-chronological-reconstruction/README.md).** Conditional path laws at fixed times and for bridges are nonatomic in dimensions 1–3; fixed nonzero Lévy-area functionals are also nonatomic in dimensions 2–3. High-dimensional recovery is due to Pemantle–Peres–Pitman–Yor.
+
 ## Interacting particles
 
 <a name="diffusion-of-the-ordinary-tagged-particle-in-two-dimensional-asep"></a>
@@ -74,6 +78,8 @@ For [power-law jumps with unequal tail constants in one dimension](one-dimension
 The [one-dimensional FA-1f theorem](fa1f-local-equilibrium-all-densities/README.md) resolves [Martinelli, Shapira and Toninelli’s two conjectures](https://arxiv.org/pdf/2510.20461#page=2) at every vacancy density in $(0,1)$. Exponential convergence follows from an exponential tail on the distance to the nearest initial vacancy.
 
 For [asymmetric maximal-entropy exclusion](asymmetric-metasep-hydrodynamics/README.md) on the ring, a second Fourier mode distinguishes totally asymmetric dynamics from the symmetric evolution even after translation and time rescaling. This gives a counterexample to the proposed reduction in [Offret’s 2026 work](https://arxiv.org/abs/2603.03910).
+
+**[Sharp uniform-in-time propagation of chaos on symmetric weighted networks](sharp-uniform-time-chaos-symmetric-weighted-networks/README.md).** Sharp uniform-in-time averaged marginal relative-entropy propagation of chaos on arbitrary symmetric weighted networks under strong confinement. Extends He’s homogeneous model comparison.
 
 ## Random media
 

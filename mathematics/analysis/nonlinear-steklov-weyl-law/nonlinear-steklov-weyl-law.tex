@@ -1,0 +1,218 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathcal E}
+\newcommand{\B}{\mathcal B}
+\newcommand{\N}{\mathcal N}
+\title{Weyl's law for the variational Steklov spectrum of the $p$-Laplacian}
+\author{Felix Fei}
+\date{January 2, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove the Weyl law conjectured by Provenzano for the Krasnosel'skii-genus variational Steklov eigenvalues on every bounded Lipschitz domain in $\R^n$, $n\ge2$, for every $1<p<\infty$. The counting function is asymptotic to $c_{n,p}\mathcal H^{n-1}(\partial\Omega)\lambda^{(n-1)/(p-1)}$, with a positive universal constant. In contrast to cohomological-index bracketing, the proof needs only upper bracketing and does not require additivity of the genus under joins. A single large flat collar is cut into smaller collars through an odd finite-codimensional constraint, with negligible loss of genus and energy. Weak convergence of flattened cell energies and a smoothing argument for the reverse comparison handle Lipschitz boundaries.
+\end{abstract}
+
+\section{Introduction}
+Let $d=n-1$. For a bounded Lipschitz domain $\Omega\subset\R^n$, write
+\[
+ \E(u)=\int_\Omega |\nabla u|^p,\qquad
+ \B(u)=\int_{\partial\Omega}|u|^p\,d\mathcal H^d.
+\]
+The variational Steklov eigenvalues $\sigma_k$ are the infimum of $\sup_{u\in A}\E(u)$ over compact symmetric subsets $A$ of $W^{1,p}(\Omega)$ with $\B(u)=1$ and Krasnosel'skii\ genus $\gamma(A)\ge k$. They are associated with the boundary condition $|\nabla u|^{p-2}\partial_\nu u=\sigma |u|^{p-2}u$ and $p$-harmonicity in the interior. Provenzano conjectured in equation (1.5) of \cite{Prov} that $|\partial\Omega|^{(p-1)/d}\sigma_k/k^{(p-1)/d}$ has a positive limit depending only on $p,n$. The asymptotic two-sided estimates of Pinasco \cite{Pin} concern the corresponding Steklov problem with an additional interior $|u|^p$ term. For the interior Dirichlet and Neumann $p$-Laplacians Mazurowski established the Weyl law using the cohomological index \cite{Maz}. His lower bracketing uses the superadditivity of that index under joins. The case $p=2$ is the classical Steklov Weyl law, established for Lipschitz boundaries in \cite{KLP,Rozen}. Here we bypass any such lower bracketing, and work with the genus in the original Steklov question for all $p$.
+\begin{theorem}\label{thm:main}
+For every $n\ge2$ and $1<p<\infty$ there is a constant $c_{n,p}\in(0,\infty)$ such that for every bounded Lipschitz domain $\Omega\subset\R^n$,
+\[
+ \#\{k:\sigma_k<\lambda\}\sim c_{n,p}\mathcal H^d(\partial\Omega)\lambda^{d/(p-1)}
+ \quad(\lambda\longrightarrow\infty).
+\]
+Equivalently the limit in Provenzano's conjecture is $c_{n,p}^{-(p-1)/d}$. The same result (with the constant defined using the corresponding index) holds for the cohomological-index variational sequence and for smooth compact Riemannian manifolds with nonempty boundary.
+\end{theorem}
+We first describe the proof for the genus. Its two properties used below are monotonicity under odd continuous maps and subadditivity for symmetric open covers of compact sets. For the Fadell--Rabinowitz cohomological index these properties and the value $k$ on $S^{k-1}$ hold as well; the same argument applies using its neighborhood continuity \cite{FR}. No assertion of equality of the two constants for $p\ne2$ is needed. There is no change of the variational values under the compact normalized convention. In (2.7) of \cite{Prov}, an admissible symmetric family need not itself be normalized, and its normalized image could a priori be noncompact. A finite bound on the Rayleigh quotient excludes zero traces. Normalization gives an odd map to a bounded energy sublevel, whose traces are precompact in $L^p$. Finite symmetric nets of these traces with corresponding functions in the sublevel, and continuous odd convex combinations as in Lemma \ref{lem:stable} below with fixed metric, give a normalized image in a finite-dimensional space with arbitrarily small inflation of the Rayleigh bound. Its closure is compact and has the same bound; the trace norms of the convex combinations are bounded away from zero. Monotonicity of the genus and arbitrarily small inflation prove the claimed equivalence of the min-max values. The same argument applies to the cohomological-index count defined using closed, not necessarily compact, test sets.
+
+\section{Counting and flat collars}
+Our counting functions are the supremum of the genera of compact symmetric subsets of the strictly sublevel normalized trace sphere. This equals the number of eigenvalues strictly below the level by the variational definition (use compactness to pass from a pointwise strict inequality to a uniform strict inequality). We use this definition even when only part of the boundary carries the trace. Write $\N(L;\lambda)$ for the count on $Q_L\times(0,L)$, $Q_L=(0,L)^d$, with trace on the bottom $Q_L\times\{0\}$ and no conditions on the other faces. Set $\N(L)=\N(L;1)$. Scaling gives
+\[
+ \N(L;\lambda)=\N(\lambda^{1/(p-1)}L).
+\]
+All counts used are finite: partition the bottom into boxes of side comparable to a sufficiently small $a>0$, use inward boxes of height comparable to $a$, and impose zero averages of $u$ over each such box. The scaled trace Poincar\'e inequality
+\begin{equation}\label{eq:trace}
+ \int_B |u(x,0)|^p\le C a^{p-1}\int_{B\times(0,a)}|\nabla u|^p
+\end{equation}
+on mean-zero boxes follows by scaling the ordinary trace and Poincar\'e inequalities on a unit box. It is uniform over comparable rectangular side lengths. Simultaneous zero averages contradict trace normalization for $Ca^{p-1}\lambda<1$. The odd vector of averages bounds the genus by the number of boxes. This gives a uniform $O(L^d)$ upper count at level one for $L\ge1$. The same argument, with comparable constants, applies for uniformly elliptic metrics and uniformly bounded positive trace weights.
+
+Here and below we use two elementary index arguments explicitly. For a compact symmetric set $A$, covered by finitely many symmetric relatively open sets $U_i$, there are compact symmetric sets $A_i\subset U_i$ covering $A$. Indeed shrink a finite open cover using invariant distances to complements. Thus odd continuous maps on $U_i$ into normalized strict sublevels of counts $N_i$ imply $\gamma(A)\le\sum_i N_i$. If $F:A\to\R^r$ is continuous and odd, then
+\begin{equation}\label{eq:kernel}
+ \gamma(A\cap F^{-1}(0))\ge\gamma(A)-r.
+\end{equation}
+An odd map from the compact zero set to $\R^s\setminus\{0\}$ extends to an odd nonvanishing map on some invariant neighborhood (extend coordinates, antisymmetrize, and use compactness); together with $F$ away from this set and subadditivity this proves \eqref{eq:kernel}, including the empty-set case. For the cohomological index use its usual extension of the index to a neighborhood of a compact set, which is a standard property \cite[Section 5]{FR}.
+
+If finitely many disjoint collar interiors have bottom pieces partitioning the original trace up to measure zero, restricting to them lowers the sum of the energies and preserves the sum of the traces. At least one piece has positive trace and quotient strictly below the original level. The corresponding relatively open conditions cover every compact normalized sublevel set; restriction and normalization give the odd maps. This proves upper bracketing. More generally, if the collar family has multiplicity at most $J$ in the interior and captures trace mass $b>0$, at least one collar has quotient less than $J\lambda/b$. This variant is used for small exceptional portions of the boundary.
+
+Partition $Q_L$ into $m^d$ equal cubes and restrict to collars of depth $L/m$. Upper bracketing gives
+\[
+ \N(L)\le m^d\N(L/m).
+\]
+For fixed $l>0$ take $m=\lceil L/l\rceil$. Since $\N(L/m)\le\N(l)$ by scaling and monotonicity in level,
+\begin{equation}\label{eq:constant}
+ \lim_{L\to\infty}\frac{\N(L)}{L^d}=\inf_{l>0}\frac{\N(l)}{l^d}=:c_{n,p}.
+\end{equation}
+Indeed the displayed comparison proves the upper inequality for the limsup and the definition of the infimum proves the lower inequality. Positivity follows from disjoint copies of one fixed smooth bottom bump, supported in fixed-size boxes, with quotient less than one: this is possible by scaling. Linear combinations on disjoint supports give a normalized sphere of genus equal to the number of bumps; that number is bounded below by a positive multiple of $L^d$ for large $L$. The trace argument gave finiteness. This proves \eqref{eq:constant} without any lower join inequality.
+
+\section{Cutting a single collar}
+The following estimate is the essential replacement for lower bracketing. Constants in the proof may depend on $n,p$.
+\begin{lemma}\label{lem:cut}
+For every $\epsilon>0$ there are $H,l_0>0$ such that, for every $l\ge l_0$ and integer $m\ge1$, $R=ml\ge H$, every compact normalized sublevel $A$ at level one in the flat collar of side $R$ has a compact symmetric subset $A_0$ with
+\[
+ \gamma(A_0)\ge\gamma(A)-\epsilon R^d.
+\]
+There is an odd continuous map from $A_0$ to $m^d$ smooth functions supported in the collars over the grid cubes of side $l$, of depth $H$, vanishing on neighborhoods of their vertical sides and tops. The sum of their energies is at most $1+\epsilon$, and the sum of their bottom $L^p$ masses is at least $1-\epsilon$. In addition the $L^\infty$ norms of each resulting function and its gradient are at most $C_\epsilon$ times the $p$th root of its pre-smoothing local energy (with constants independent of $R,m,l$). The sum of those pre-smoothing energies is at most $1+\epsilon$.
+\end{lemma}
+\begin{proof}
+We specify the small parameters before choosing $H,l$. Restrict to height $H$. Let a small number $\eta>0$ be chosen in terms of $\epsilon$. A top cutoff equal to one below $H/3$ and zero above $2H/3$ has gradient bounded by $C/H$. Partition its derivative region into rectangular boxes with side lengths comparable to $\eta H$, adding at most a fixed number of end boxes in each coordinate. Impose mean zero on all of them. Their number is bounded by $C_\eta R^d/H^d$ for $R\ge H$, and the scaled volume Poincar\'e estimate gives
+\[
+ \int |u\nabla\chi_{\rm top}|^p\le C\eta^p\E(u).
+\]
+Take a side cutoff zero within distance one of each grid seam (including the outer boundary), equal to one where the distance is greater than two, with bounded gradient. In each strip of width two in each tile, and through the full height $H$, partition into boxes with comparable side lengths $a$ for a small fixed $a>0$; impose mean zero in each. These boxes have multiplicity bounded in terms of $d$. Their number is at most $C_{a,H}R^d/l$ for $l\ge4$. Volume Poincar\'e and \eqref{eq:trace} imply
+\[
+ \int |u\nabla\chi_{\rm side}|^p\le C a^p\E(u),
+ \qquad\int_{\{\chi_{\rm side}(x,0)\ne1\}}|u(x,0)|^p\le C a^{p-1}\E(u).
+\]
+All partitions here can be made by equal intervals in each coordinate, rounding their numbers up, with the smallest intervals at least half the desired length. We may enlarge the strips to whole boxes to cover the derivative regions.
+
+Apply \eqref{eq:kernel} to the combined vector of averages. Choosing $H$ large and then $l_0$ large makes the total number at most $\epsilon R^d$. Multiply by the two cutoffs and restrict to the grid cubes. The resulting functions $v_i$ have summed $L^p$ gradient norm (the norm on the disjoint union) at most $1+C(\eta+a)$ by Minkowski. Their combined trace differs from the original in $L^p$ norm by at most $(Ca^{p-1})^{1/p}$. They vanish in a side collar of width one and above height $2H/3$.
+
+Reflect each $v_i$ evenly across the bottom, and extend by zero past the sides and top. Convolve with a nonnegative radially symmetric smooth unit-mass kernel of radius $b<\min(1/2,H/6)$. Restricted back to the positive half, the gradient energy cannot increase, by Jensen and reflection symmetry. The supports still have a positive distance from all vertical sides and from the top. Moreover
+\[
+ \|\operatorname{Tr}(v_i-\rho_b*v_i)\|_p^p
+ \le C\left(b^{-1}\|v_i-\rho_b*v_i\|_p^p+
+ b^{p-1}\|\partial_z(v_i-\rho_b*v_i)\|_p^p\right)
+ \le C b^{p-1}\E(v_i).
+\]
+The first inequality is the scaled trace estimate on the bottom slab, without a mean condition, and the second follows from the translation bound on $W^{1,p}$ functions. Sum over the tiles. Choose $\eta,a,b$ small enough to make both the energy increase and trace loss less than $\epsilon$, retaining a strict margin if necessary. The indicated $L^\infty$ bounds follow from Young's convolution inequality for the gradient and from $\|v_i\|_p\le H\|\partial_z v_i\|_p$ (vanishing at height $H$) for the function. All operations are linear and continuous before normalization, and hence odd and continuous. Compactness is preserved.
+\end{proof}
+
+\section{Local comparisons for Lipschitz graphs}
+Let $T_s(y,z)=(y,z+s\cdot y)$ for $s\in\R^d$, and set $J_s=(1+|s|^2)^{1/2}$. Write $\N_s(L;\lambda)$ for the count in the affine collar $T_s(Q_L\times(0,L))$ with Euclidean energy and its bottom face as trace. In the original box its energy and trace are
+\begin{equation}\label{eq:metric}
+ \int |T_s^{-\mathsf T}\nabla u|^p,\qquad
+ J_s\int_{Q_L}|u(y,0)|^p.
+\end{equation}
+The notation for the linear map and its matrix is identical.
+
+\begin{lemma}\label{lem:affine}
+For each finite $M$ and each fixed $\lambda>0$,
+\[
+ \limsup_{L\to\infty}\sup_{|s|\le M}
+ \frac{\N_s(L;\lambda)}{J_s L^d}
+ \le c_{n,p}\lambda^{d/(p-1)}.
+\]
+In addition, for $l>H>0$ fixed and $L/l$ sufficiently large, the bottom of every such affine collar contains disjoint Euclidean cubes of side $l$, with disjoint inward orthogonal collars of depth $H$, contained in the affine collar. The sum of their bottom areas is at least $(1-C_M l/L)J_s L^d$.
+\end{lemma}
+\begin{proof}
+Use an orthonormal coordinate grid on the bottom affine plane. Cubes of any fixed side $r$ whose distance from the lateral edges is at least $C_M r$ admit inward normal collars of depth $r$ for all sufficiently large $L/r$. Indeed the top plane has normal separation $L/J_s$, and projection to the horizontal coordinates changes by at most $r$ along normal segments of length $r$. The boundary strip excluded by this choice has area $O_M(rL^{d-1})$, by the uniform bi-Lipschitz bounds for the affine map. This proves the packing assertion (use $r=l$, and depth $H<l$).
+
+For the count choose side $r$ and let $0<\delta<1/2$. The trace not captured by these cubes is contained in that lateral strip. Cover the strip by bottom pieces of the affine-coordinate grid cubes of side between $1/2$ and $1$, with collars of the same depth. This can be done by taking all grid cubes meeting the strip; there are $O_M(rL^{d-1}+1)$ of them, and their interiors are disjoint. The crude trace estimate bounds the count of each at any fixed level uniformly in $s,L$. On a compact normalized sublevel, use the relatively open condition that trace in the main cubes exceeds $1-\delta$ or that trace in the strip exceeds $\delta/2$. Upper bracketing within each collection and subadditivity show
+\[
+ \N_s(L;\lambda)\le
+ \frac{J_sL^d}{r^d}\N(r;\lambda/(1-\delta))
+ +C_{M,r,\delta,\lambda}(L^{d-1}+1).
+\]
+The count in the strip is estimated at level $2\lambda/\delta$. Taking $L\to\infty$ uniformly, then $r\to\infty$, and then $\delta\to0$, proves the assertion by \eqref{eq:constant}.
+\end{proof}
+
+For a Lipschitz function $f$ on a horizontal cube, the graph map $(y,z)\mapsto(y,z+f(y))$ has volume Jacobian one. In flattened coordinates the energy has integrand $|T_{\nabla f(y)}^{-\mathsf T}\nabla u|^p$ and the trace has weight $J_{\nabla f(y)}$. These formulas follow by the almost-everywhere chain rule for bi-Lipschitz coordinate maps and the area formula. The following upper stability is useful on cells without small uniform oscillation of $\nabla f$.
+\begin{lemma}\label{lem:stable}
+Fix $L>0$, $M<\infty$, $\lambda>0$ and $\epsilon>0$. On the box of side $L$, replace $s$ in \eqref{eq:metric} by a measurable $b(y)$ with $|b|\le M$. If $|s|\le M$ and $\int_{Q_L}|b-s|$ is sufficiently small, uniformly in $s$, its count at level $\lambda$ is at most $\N_s(L;\lambda+\epsilon)$.
+\end{lemma}
+\begin{proof}
+Suppose otherwise, with $b_j-s_j\to0$ in $L^1$ and $s_j\to s$. Normalized sublevel functions are bounded in $W^{1,p}$ uniformly by ellipticity, the positive boundary weights and the trace Poincar\'e estimate controlling the interior norm by the gradient and bottom norm. Weakly convergent subsequences have strongly convergent bottom traces in $L^p$ by compactness of the trace embedding on a box. The weights converge in measure, so the limiting trace has normalized $J_s$-mass one: strong $L^p$ convergence and boundedness of the weights imply convergence of the weighted integrals. The limiting energy in metric $s$ is at most $\lambda$. To see this directly, write the convex integrand $F_b(\xi)=|T_b^{-\mathsf T}\xi|^p$ by its dual representation, and test against any bounded measurable vector field. The linear terms pass to the limit weakly, and the conjugate integrands converge in $L^1$ by uniform bounds and convergence in measure. Taking the supremum over bounded vector fields gives the liminf inequality.
+
+The set of traces of all functions of metric $s$ energy at most $\lambda$ and bottom mass one is compact in $L^p$: an arbitrary sequence has the same weak compactness, trace compactness and lower semicontinuity just used. Call this set $S$. Traces of all the metric $b_j$ normalized sublevel functions approach $S$ uniformly in distance, since a sequence staying away would contradict the preceding argument. Choose a finite symmetric net of traces in $S$, together with corresponding functions $v_i$ of metric $s$ energy at most $\lambda$, with opposite traces represented by opposite functions. For large $j$, approximate each input trace by a convex combination of nearby net traces, using continuous nonnegative weights of sum one depending on the distances to these traces, chosen equivariantly (for instance normalized positive parts of a small fixed threshold minus the distances). Replace the input by the same convex combination of the $v_i$. This is an odd continuous map; its trace differs from the input by as little as desired uniformly, and convexity gives energy at most $\lambda$ in metric $s$. The metric $s_j$ tends uniformly to metric $s$, so normalization in metric $s_j$ gives quotient strictly below $\lambda+\epsilon$ if the net is fine enough and $j$ large. Here the use of metric $s_j$ normalization rather than metric $b_j$ is valid uniformly: their trace masses differ by $o(1)$, by the uniform trace compactness already proved. Taking compact symmetric input sets yields compact symmetric normalized images. Genus monotonicity proves the required inequality and contradicts failure.
+\end{proof}
+The same lemma is uniform for side lengths tending to $L$, by scaling to the fixed box. It is important that this statement uses compactness of traces and convexity, not continuity of eigenvalues under uniform graph slopes.
+
+\section{The upper bound on a Lipschitz domain}
+We give the details of the boundary decomposition, including the negligible portion. Fix a finite Lipschitz graph atlas for the compact boundary, with slopes bounded by $M$, shrinking each chart to ensure that the positive vertical direction lies inside $\Omega$ up to some positive height over any compact subcube. For any $\tau>0$ choose finitely many graph-chart cubes whose interiors on the boundary are disjoint, their closures mutually separated, and whose bottom areas sum to at least $|\partial\Omega|-\tau$. One construction partitions the boundary into Borel subsets of the first chart containing the point, chooses disjoint compact subsets of these pieces losing area at most $\tau/2$, covers the compact sets by fine chart-grid cubes inside disjoint neighborhoods, and shrinks the finitely many cubes slightly. Grid faces have area zero by the graph area formula. Their collars are disjoint for sufficiently small heights, and the subdivisions within any one cube also have disjoint vertical collars. The closed remainder outside the open main pieces has area at most $\tau$; cover it by finitely many chart-grid cubes with bottoms in an open set of area at most $2\tau$. Within each chart the cubes may be taken from one sufficiently fine grid and with disjoint interiors, covering the remainder there up to grid faces of zero area. To justify this choose smaller charts still covering the boundary, take cubes meeting the compact remainder in their closures and contained in the indicated open set and larger charts. Thus the total remainder bottom area is at most $2J\tau$, where $J$ is the fixed number of charts. Its vertical collars, at sufficiently small heights, have multiplicity at most $J$. These choices are fixed before taking the spectral parameter large.
+
+Put $t=\lambda^{1/(p-1)}$. Fix an additional $0<\delta<1/2$. On a normalized sublevel use the alternative that trace on the disjoint main pieces exceeds $1-\delta$ or that trace on the remainder exceeds $\delta/2$. Upper bracketing gives the sum of counts for the main pieces at level $\lambda/(1-\delta)$ and for the remainder cover at level $2J\lambda/\delta$, using arbitrary smaller collars with the same bottoms. For the latter, subdivide each fixed chart cube into horizontal subcubes of side comparable to $a/t$, with matching vertical collars, and impose their averages. The uniform trace estimate, with $a$ sufficiently small in terms of $\delta,J,p,M$, bounds this contribution by
+\begin{equation}\label{eq:remainder}
+ C_{p,M,n,J}\delta^{-d/(p-1)}\tau\,t^d+o(t^d).
+\end{equation}
+Indeed one can take $a=c\delta^{1/(p-1)}$, as follows either directly from the normalized trace bound or upper bracketing on these cells, each of count at most one by its mean. The asymptotic box count in each fixed chart is bounded by a constant times its bottom area divided by $(a/t)^d$. Constants in $o(t^d)$ may depend on the fixed cover.
+
+In a main chart cube of side $h$, subdivide with $m=\lceil th/L\rceil$ into horizontal cells of side $h/m$, using collars of this depth. Here $L$ is fixed and will be chosen large. Translate and dilate each cell by $t$ to a box of side $L_t=th/m\to L$. Its Rayleigh level is $(1-\delta)^{-1}$ in the flattened metric (the physical quotient is $t^{p-1}$ times the dilated quotient). Let $s_j$ be the average slope of the original graph on cell $j$. As the mesh tends to zero,
+\begin{equation}\label{eq:osc}
+ \sum_j\int_{\text{cell }j}|\nabla f-s_j|\longrightarrow0.
+\end{equation}
+This is elementary approximation of an $L^1$ function by cell averages, proved first for continuous functions and then by $L^1$ density and contraction. Consequently, for every fixed positive tolerance, cells with average oscillation above that tolerance comprise $o(t^d)$ cells. Each contributes an upper bounded count (uniformly elliptic metric on a box of fixed rescaled size). On the other cells Lemma \ref{lem:stable}, with the tolerance chosen sufficiently small depending on $L,\epsilon,\delta$, bounds the count by $\N_{s_j}(L_t;(1-\delta)^{-1}+\epsilon)$. Choose $L$ large in Lemma \ref{lem:affine} so this is no more than
+\[
+ (c_{n,p}+\epsilon)\big((1-\delta)^{-1}+\epsilon\big)^{d/(p-1)}J_{s_j}L_t^d
+\]
+for all slopes and large $t$ (increasing $L$ slightly if necessary). Moreover $J_s$ is Lipschitz on bounded slope sets, so \eqref{eq:osc} proves that $t^{-d}\sum_j J_{s_j}L_t^d$ tends to the actual main bottom area. Taking the limsup gives
+\[
+ \limsup_{\lambda\to\infty}t^{-d}\#\{k:\sigma_k<\lambda\}
+ \le(c_{n,p}+\epsilon)\big((1-\delta)^{-1}+\epsilon\big)^{d/(p-1)}|\partial\Omega|
+    +C\delta^{-d/(p-1)}\tau.
+\]
+For fixed $\delta,\epsilon$ let $\tau\to0$ (the atlas is fixed); then let $\delta,\epsilon\to0$. This proves the desired upper bound.
+
+\section{The lower bound: transport from one model collar}
+Use the same main chart cover of area at least $|\partial\Omega|-\tau$. Fix $\epsilon>0$ small and choose $H,l_0$ in Lemma \ref{lem:cut}. Choose $l\ge l_0$, $l>H$. Choose $L$ sufficiently large compared to $l$ that the packing assertion of Lemma \ref{lem:affine} leaves at most an $\epsilon$ proportion of the bottom area in each affine model cell uncovered. Then let $t\to\infty$ using the preceding microcells of size $L_t$ after dilation. In good cells (average slope oscillation below a tolerance to be specified), pack Euclidean $l$-cubes in the bottom of the affine model $T_{s_j}(Q_{L_t}\times(0,L_t))$, with disjoint inward orthogonal collars of depth $H$. The number $M_t$ of these cubes satisfies
+\begin{equation}\label{eq:pack}
+ \liminf_{t\to\infty}t^{-d} M_t l^d
+ \ge(1-\epsilon)(|\partial\Omega|-\tau),
+\end{equation}
+for any fixed positive good-cell tolerance, by \eqref{eq:osc}, the slope area comparison, and the packing assertion. Take $m_t=\lfloor M_t^{1/d}\rfloor$, choose $m_t^d$ cubes, and put $R=m_tl$. Then $m_t^d/M_t\to1$, and $R\to\infty$.
+
+Start with one flat collar of side $R$ and a compact normalized sublevel $A$ of genus $\N(R)$. Such a set exists since the count is an integer and finite. Apply Lemma \ref{lem:cut}, producing $m_t^d$ smoothed functions $w_i$, with loss of genus at most $\epsilon R^d$, total energy at most $1+\epsilon$, total trace at least $1-\epsilon$, and local $L^\infty$ bounds in terms of energies $e_i$ with $\sum_i e_i\le1+\epsilon$. Regard each cut tile as a copy of the same Euclidean collar of depth $H$. Move it isometrically onto its designated orthogonal collar in an affine model cell; pull it back by $T_{s_j}$ to the horizontal box, extend by zero across the nonbottom edges of that collar, and then use the actual graph coordinate map of that cell (and dilation $t^{-1}$) to insert the function in $\Omega$. No duplications occur since these collars are disjoint in the flattened cell and the actual graph map is injective. The supports have positive distance from sides and tops, so the zero extensions are in $W^{1,p}$; the actual bottom is the only possible nonzero boundary trace. This is a continuous odd map, given by finitely many linear operations on the cut functions.
+
+Here are the quantitative metric errors. In the rescaled coordinates, the gradient and function suprema of the affine pullbacks are bounded by $C_{p,M,\epsilon}e_i^{1/p}$, by the smoothing estimate and bounded slopes. For any $|s|,|b|\le M$ the integrands satisfy
+\[
+ |F_b(\xi)-F_s(\xi)|\le C_{p,M}|b-s|\,|\xi|^p,
+ \qquad |J_b-J_s|\le |b-s|.
+\]
+These follow by the mean value theorem on the compact coefficient range, using the $p$-homogeneity of the energy (at $\xi=0$ the assertion is immediate). On a good cell the integral of $|b-s_j|$ in rescaled horizontal coordinates is at most the tolerance times $L_t^d$, so the volume error bound also has at most an extra factor $L_t$ from depth. Consequently the absolute differences between energy or trace in the affine model and the actual rescaled metric are at most
+\[
+ C_{p,M,\epsilon}(L^d+L^{d+1})
+ \cdot\text{tolerance}\cdot e_i
+\]
+for the inserted function $i$, with a harmless constant since $L_t\to L$. Choose the tolerance after $L$ to make the coefficient at most $\epsilon$. Summation over all the inserted functions gives error at most $\epsilon(1+\epsilon)$, uniformly over the whole compact input set. There is no assumption of small $L^\infty$ slope oscillation. The point of smoothing is precisely to obtain this bound without excluding concentration of the unsmoothed gradients.
+
+Scaling back to the physical coordinates, the Rayleigh quotient of the inserted sum is at most
+\[
+ t^{p-1}\frac{1+\epsilon+\epsilon(1+\epsilon)}
+                     {1-\epsilon-\epsilon(1+\epsilon)}.
+\]
+Normalize by its nonzero physical boundary norm; by odd monotonicity the genus of the image is at least $\N(R)-\epsilon R^d$. Using a slightly larger constant, say $q_\epsilon=1+10\epsilon$ for sufficiently small $\epsilon$, ensures strict inequality of the quotient below $q_\epsilon t^{p-1}$. Therefore
+\[
+ \#\{k:\sigma_k<q_\epsilon\lambda\}\ge\N(R)-\epsilon R^d.
+\]
+Let $t\to\infty$ and use \eqref{eq:constant} and \eqref{eq:pack}. We obtain
+\[
+ \liminf_{\mu\to\infty}\mu^{-d/(p-1)}\#\{k:\sigma_k<\mu\}
+ \ge q_\epsilon^{-d/(p-1)}(c_{n,p}-\epsilon)(1-\epsilon)(|\partial\Omega|-\tau).
+\]
+Take $\epsilon,\tau\to0$. Together with the upper bound this proves the Euclidean domain assertion. Inverting the counting asymptotic gives the asserted eigenvalue limit, since the constant is positive and finite.
+
+\paragraph{Smooth Riemannian boundaries.}
+For clarity, the manifold variant follows by the same collar proof rather than by replacing the domain by a global Euclidean embedding. Use finitely many boundary coordinates extended along the inward normal. On a small box the metric and its volume and surface weights are uniformly close to the constant metric at its center. These constant metrics form a compact positive-definite family. Each flat cell is linearly isometric to a Euclidean parallelepiped with planar bottom. The packing and upper bound of Lemma \ref{lem:affine} apply with constants uniform in this family: their proof uses only uniform comparability of the linear maps and the available inward thickness of the collar. The trace and mean estimates remain uniform, and the upper metric comparison follows directly from uniform coefficient closeness. In the lower transfer the inserted smooth functions have their energies and trace masses changed by a multiplicative factor tending to one under this coefficient closeness. The finite disjoint chart cover with small remainder and all genus arguments apply unchanged. This gives the same Euclidean constant times the Riemannian boundary area.
+
+\paragraph{AI assistance.}
+OpenAI language models were used in developing and verifying the proof.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Prov} L. Provenzano, Upper bounds for the Steklov eigenvalues of the $p$-Laplacian, \emph{Mathematika} 68 (2022), 148--162, arXiv:2105.13161; in particular (1.5), (2.5)--(2.8).
+\bibitem{Pin} J. P. Pinasco, Asymptotic behavior of the Steklov eigenvalues for the $p$-Laplace operator, \emph{Adv. Nonlinear Stud.} 7 (2007), 319--328.
+\bibitem{Maz} L. Mazurowski, A Weyl law for the $p$-Laplacian, \emph{J. Funct. Anal.} 288 (2025), 110734, arXiv:1910.11855.
+\bibitem{FR} E. R. Fadell and P. H. Rabinowitz, Generalized cohomological index theories for Lie group actions with an application to bifurcation questions for Hamiltonian systems, \emph{Invent. Math.} 45 (1978), 139--174.
+\bibitem{KLP} M. Karpukhin, J. Lagac\'e and I. Polterovich, Weyl's law for the Steklov problem on surfaces with rough boundary, \emph{Arch. Ration. Mech. Anal.} 247 (2023), 77.
+\bibitem{Rozen} G. Rozenblum, Weyl asymptotics for Poincar\'e--Steklov eigenvalues in a domain with Lipschitz boundary, \emph{J. Spectr. Theory} 13 (2023), 755--804.
+\end{thebibliography}
+\end{document}

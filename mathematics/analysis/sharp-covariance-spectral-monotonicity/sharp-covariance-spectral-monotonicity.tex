@@ -1,0 +1,242 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,geometry}
+\geometry{margin=1.08in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Id}{I}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\HH}{\operatorname{Hess}}
+\newcommand{\dist}{\operatorname{dist}}
+\title{Sharp covariance directions for spectral monotonicity under Gaussian convolution}
+\author{Dongting Fei}
+\date{January 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that the Poincar\'e constant of every log-concave probability measure is nondecreasing under convolution with a centered Gaussian of covariance $D$ if and only if $D$ is a nonnegative scalar multiple of the identity. For every nonscalar positive semidefinite $D$ in dimension at least two, there is a smooth strongly log-concave density whose spectral gap strictly increases under this convolution. The examples can be chosen to have Gaussian tails, and to exhibit the increase already at the initial derivative of the covariance path. The obstruction comes from the first two Neumann modes of an equilateral triangle. Their trace of spectral variation vanishes, whereas their anisotropic variation is nonzero. We establish the requisite spectral and Hessian convergence under Gaussian smoothing and use perturbation within the resulting two-dimensional eigenspace to select a simple increasing first eigenvalue. Consequently the universal contraction theorem of Klartag and Putterman holds for a fixed Gaussian covariance precisely in the isotropic directions.\end{abstract}
+
+\section{Introduction}
+For a probability measure $\mu$ on $\R^n$, its Poincar\'e constant $C_P(\mu)$ is the least constant such that
+\[
+ \int \left|f-\int f\,d\mu\right|^2d\mu\le C_P(\mu)\int |\nabla f|^2d\mu.
+\]
+For a full-dimensional log-concave measure, this constant is finite. If $d\mu=e^{-V}dx$ is smooth and the weighted Laplacian $-L_\mu=-\Delta+\nabla V\cdot\nabla$ has discrete spectrum, $C_P(\mu)^{-1}$ is its first positive eigenvalue. Klartag and Putterman \cite{KP} proved that $C_P(\mu*\gamma_{t\Id})$ is nondecreasing in $t\ge0$ for log-concave $\mu$. Under discreteness hypotheses they obtained monotonicity of the entire spectrum, and gave a contraction transporting $\mu*\gamma_{t\Id}$ to $\mu$. Here $\gamma_C$ denotes the centered Gaussian with covariance $C$, including singular covariance matrices.
+
+We determine the exact scope of this monotonicity when the Gaussian covariance is allowed to vary independently of the Euclidean metric defining the Dirichlet form. If the metric is changed simultaneously, an affine change of variables converts an anisotropic Gaussian to an isotropic one. The conclusion below shows that for a fixed Euclidean Dirichlet form, every nontrivial mismatch of these two quadratic forms creates an obstruction, however close the covariance is to a scalar matrix.
+
+\begin{samepage}
+\begin{theorem}\label{thm:main}
+Let $n\ge2$ and let $D$ be a real symmetric positive semidefinite $n\times n$ matrix. The following statements are equivalent:
+\begin{enumerate}
+\item $D=c\Id$ for some $c\ge0$.
+\item For every full-dimensional log-concave probability measure $\mu$ on $\R^n$,
+\[ C_P(\mu*\gamma_D)\ge C_P(\mu). \]
+\item For every such measure, $t\mapsto C_P(\mu*\gamma_{tD})$ is nondecreasing on $[0,\infty)$.
+\end{enumerate}
+If $D$ is nonscalar, then there exists a smooth strongly log-concave $\mu$, with Gaussian decay and discrete weighted Laplacian spectrum, such that the first positive eigenvalue is simple and
+\[
+ \left.\frac{d}{dt}\lambda_1(\mu*\gamma_{tD})\right|_{t=0}>0.
+\]
+There is also a smooth strongly log-concave counterexample to statement 2 for this fixed $D$. Moreover, the strictly positive spectral-gap derivative can occur at every prescribed positive definite noise covariance $C_0$, for a smooth strongly log-concave input observed through $\gamma_{C_0+tD}$.
+\end{theorem}
+\end{samepage}
+
+The implication from statement 1 is the theorem of Klartag and Putterman; the new content is necessity and the strict local increase of the spectral gap. The proof uses a two-dimensional convex body with flat faces. At its first Neumann eigenspace the ordinary scalar variation vanishes exactly, but the covariance variation is a nonzero traceless matrix. This effect persists for a smoothed body, and a preliminary small covariance increment makes the increasing branch the first eigenvalue rather than the second.
+
+\section{Covariance variation of a weighted eigenvalue}
+We record the perturbation argument in the class of Gaussian convolutions of compactly supported laws. This suffices both for the approximating bodies and for all subsequent covariance perturbations.
+
+Let $\nu$ be supported in a ball, let $C\succ0$, and write $p_C$ for the density of $\nu*\gamma_C$ and $V_C=-\log p_C$. The ground-state transform $f\mapsto p_C^{1/2}f$ takes the weighted Laplacian to the Schr\"odinger operator
+\begin{equation}\label{eq:ground}
+ A_C=-\Delta+W_C,\qquad W_C=\frac14|\nabla V_C|^2-\frac12\Delta V_C.
+\end{equation}
+Indeed, multiplication by $p_C^{1/2}$ is unitary from $L^2(p_Cdx)$ to $L^2(dx)$, and the corresponding energy identity holds first for compactly supported smooth functions and then for the closed forms.
+
+Let $m_C(x)$ and $K_C(x)$ be the conditional mean and covariance of the compactly supported variable given its Gaussian observation $x$. Differentiating the integral for $p_C$ gives
+\begin{equation}\label{eq:posterior}
+ \nabla V_C=C^{-1}(x-m_C(x)),\qquad
+ \HH V_C=C^{-1}-C^{-1}K_C(x)C^{-1}.
+\end{equation}
+The conditional mean and covariance are bounded uniformly in $x$. Consequently, as $C$ ranges in a fixed compact subset of the positive definite cone, $W_C$ is bounded above by $c_1(1+|x|^2)$ and below by $c_2|x|^2-c_3$ with $c_2>0$. Its quadratic form has the common domain
+\[ \mathcal Q=\{u\in H^1(\R^n): |x|u\in L^2(\R^n)\}. \]
+This space embeds compactly in $L^2$, so all these operators have compact resolvent. The zero eigenfunction is $p_C^{1/2}$ and has multiplicity one.
+
+\begin{lemma}\label{lem:perturb}
+Suppose $\lambda>0$ is an eigenvalue at covariance $C\succ0$, with real eigenspace $\mathcal E\subset L^2(p_Cdx)$. For any real symmetric direction $D$, the first-order variations of the eigenvalues in this cluster under $C+tD$ are the eigenvalues of the quadratic form on $\mathcal E$
+\begin{equation}\label{eq:variation}
+ B_C(D)[f]=\int \tr\!\left(D(\HH f)^2\right)p_Cdx
+ -\lambda\int \nabla f^TD\nabla f\,p_Cdx.
+\end{equation}
+Each $f$ is normalized in $L^2(p_Cdx)$ when the form is viewed as a Rayleigh quotient. The form is linear in $D$. In addition, its directional derivative at a simple branch is continuous along convergent normalized eigenvectors in the ground-state form norm as long as the covariances stay positive definite.
+\end{lemma}
+\begin{proof}
+For use with varying covariances, the conditional distribution in \eqref{eq:posterior} is proportional to
+\[ \exp\left(x^TC^{-1}z-\tfrac12z^TC^{-1}z\right)d\nu(z). \]
+Any first covariance derivative of its bounded moments is the covariance of such a moment with a function bounded by $c(1+|x|)$, locally uniformly in $C$. Thus each fixed directional derivative of $W_C$ satisfies
+\begin{equation}\label{eq:formbound}
+ |\partial_D W_C(x)|\le c_D(1+|x|^2),
+\end{equation}
+and is pointwise continuous in $C$. In particular the forms in \eqref{eq:ground} vary locally Lipschitz continuously as bilinear forms on $\mathcal Q$. Their directional derivatives on any pair of fixed form vectors exist by dominated convergence, and are continuous there. These facts also yield continuity of the derivative on pairs of form vectors converging strongly in $\mathcal Q$, by \eqref{eq:formbound}.
+
+We recall how these properties give the first-order cluster statement. Use the ground-state transform and let $P_t$ be the spectral projection in $L^2(dx)$ onto a fixed isolated cluster near $\lambda$ at $C+tD$. The resolvent identity for the forms, with the resolvent viewed as a bounded map from $\mathcal Q^*$ to $\mathcal Q$ on a fixed contour around the isolated cluster, gives $\|P_t-P_0\|_{L^2\to\mathcal Q}=O(|t|)$. Here coercivity after a fixed large shift and the compact spectrum give the bounded inverse on the contour; the identity follows by a Neumann series for the form perturbation. This is the usual isolated-cluster form of spectral perturbation \cite{Kato}. For an orthonormal basis $(u_i)$ of $P_0L^2$, the vectors $P_tu_i$ have Gram matrix $I+O(t^2)$ because $P_t$ is an orthogonal projection and $(1-P_t)u_i=O(t)$ in $L^2$. Since the $u_i$ are eigenvectors of the unperturbed form, its matrix on the $P_tu_i$ is $\lambda I+O(t^2)$. The first-order difference of the varying form has on these vectors the same derivative as on the $u_i$, by the Lipschitz form estimate. Therefore the cluster matrix is $\lambda I+t(\partial_D q_C[u_i,u_j])+o(t)$, where $q_C$ is the form of $A_C$. Its first-order eigenvalues and, when the first-order eigenvalues are distinct, its limiting eigendirections are those of this finite-dimensional matrix. For a simple eigenvalue this also proves the derivative formula and its continuity under strong form convergence.
+
+We identify this form derivative. The eigenfunctions of $A_C$ have sufficient Gaussian weighted regularity for the calculation. For clarity, if $A_Cu=\lambda u$, test the eigenfunction equation against $e^{2\phi_R}u$, with $\phi_R(x)=\delta\min(|x|^2,R^2)$ and $\delta>0$ small. The standard weighted integration identity is
+\[
+ \int |\nabla(e^{\phi_R}u)|^2+(W_C-\lambda-|\nabla\phi_R|^2)e^{2\phi_R}|u|^2=0.
+\]
+The quadratic lower bound for $W_C$ and $|\nabla\phi_R|^2\le4\delta^2|x|^2$ bound the weighted $H^1$ norm and $|x|$-moment uniformly in $R$. Letting $R\to\infty$ gives Gaussian weighted $L^2$ decay for $u$ and its first derivatives. All spatial derivatives of $V_C$ of order at least two are bounded, as follows by successive conditional cumulant differentiation of the compact-support integral. Hence the spatial derivatives of $W_C$ grow at most polynomially. Interior elliptic estimates applied on overlapping unit balls to $-\Delta u=(\lambda-W_C)u$ give Gaussian weighted $L^2$ estimates for each fixed higher derivative, with a smaller Gaussian exponent if needed: the constants on each ball grow at most polynomially in the center, which is absorbed by decreasing the exponent. These estimates justify differentiation and integration by parts below, by compact cutoffs. They also show that, for the weighted eigenfunction $f=u p_C^{-1/2}$, its derivatives times $p_C^{1/2}$ have sufficiently many polynomial moments.
+
+Keep $f$ fixed in the weighted coordinates and set $u_t=p_{C+tD}^{1/2}f$. This is differentiable in $\mathcal Q$ at zero: the ratio of the Gaussian-convolution densities and its required first derivatives are bounded by polynomial factors times $\exp(c|t|(1+|x|^2))$, as follows from the same compact-support formula and its first derivatives. The preceding Gaussian weighted bounds then give convergence by domination. The derivative of
+\[ q_{C+tD}[u_t]-\lambda\|u_t\|_2^2=\int (|\nabla f|^2-\lambda f^2)p_{C+tD}\,dx \]
+at zero equals the derivative of the form on $u$ alone, because the terms involving $u'_0$ cancel by the eigenfunction equation. The covariance heat equation $\partial_Dp_C=\frac12\Delta_Dp_C$, where $\Delta_D=\tr(D\HH)$, follows from the Gaussian kernel also for indefinite $D$ in a local positive definite neighborhood. Integrating by parts gives the derivative as
+\begin{align*}
+ \frac12\int \Delta_D(|\nabla f|^2-\lambda f^2)p_C
+ &=\int\left\{\tr(D(\HH f)^2)-\lambda\nabla f^TD\nabla f\right\}p_C\\
+ &\quad+\int(\nabla f\cdot\nabla\Delta_D f-\lambda f\Delta_D f)p_C.
+\end{align*}
+The second integral vanishes by the weighted eigenfunction equation, tested with $\Delta_Df$. This proves \eqref{eq:variation} and its polarization, completing the proof.
+\end{proof}
+
+For log-concave $p_C$, the weighted Bochner identity gives
+\begin{equation}\label{eq:bochner}
+ \int|\HH f|_{\rm HS}^2p_Cdx+
+ \int\nabla f^T(\HH V_C)\nabla f\,p_Cdx
+ =\lambda^2\int f^2p_Cdx.
+\end{equation}
+It follows first for compactly supported test functions from integration by parts, and for these eigenfunctions from the cutoff estimates in the preceding proof. Thus $B_C(\Id)[f]\le0$. Crucially, the analogous mixed matrix expression has no sign: differentiating the weighted eigenfunction equation also gives
+\[ B_C(D)[f]=-\int\nabla f^TD(\HH V_C)\nabla f\,p_Cdx. \]
+The integrand here need not be nonnegative when $D$ and $\HH V_C$ are positive semidefinite. To obtain an actual strict eigenvalue increase we next construct eigenfunctions for which this lack of sign persists after integration.
+
+\section{Spectral convergence to the triangle}
+Let $K$ be a bounded convex body in $\R^2$ containing a ball about the origin. For $s>0$ set
+\begin{equation}\label{eq:approx}
+ d\nu_s(z)=c_s\mathbf1_K(z)e^{-s|z|^2/2}dz,\qquad p_sdx=\nu_s*\gamma_{s\Id}.
+\end{equation}
+The measure $\nu_s$ is $s$-strongly log-concave (in the sense allowing a zero density outside $K$). Completing the quadratic square in the Gaussian-convolution formula and using Pr\'ekopa's theorem \cite{Prekopa} shows that $\nu_s*\gamma_C$ is strongly log-concave for every $C\succ0$, with Hessian lower bound $(s^{-1}\Id+C)^{-1}$. Indeed, the exponent $s|z|^2/2+(x-z)^TC^{-1}(x-z)/2$ has Schur complement $(s^{-1}\Id+C)^{-1}$ in the $x$ variables, and after subtracting that quadratic from the exponent the remaining integrand times $\mathbf1_K(z)$ is log-concave in $(x,z)$. Its marginal is log-concave. All the covariances used below thus have smooth strongly log-concave densities.
+
+Write $\lambda_j(s)$, $j\ge0$, for the eigenvalues of the weighted Laplacian of $p_s$, in increasing order with multiplicity, and $\lambda_j^N(K)$ for the Neumann eigenvalues on $K$. Both spectra start at zero.
+\begin{lemma}\label{lem:compact}
+For every fixed $j$, $\lambda_j(s)\to\lambda_j^N(K)$ as $s\downarrow0$. Normalized eigenfunctions with bounded eigenvalues have subsequences converging strongly in $L^2(K)$ to normalized functions for the uniform probability law on $K$; if their eigenvalues converge to $\lambda$, the limit is a Neumann eigenfunction of eigenvalue $\lambda$. If, in addition, the limit $f$ satisfies
+\[ |K|^{-1}\int_K|\HH f|_{\rm HS}^2dx=\lambda^2, \]
+then $p_s^{1/2}\HH f_s$ and $p_s^{1/2}\nabla f_s$ converge strongly in the corresponding ambient $L^2$ spaces to $|K|^{-1/2}\mathbf1_K\HH f$ and $|K|^{-1/2}\mathbf1_K\nabla f$, respectively.
+\end{lemma}
+\begin{proof}
+We give the exterior compactness estimate because weak convergence of the weights alone does not control their low eigenfunctions. There are constants $A,c,C>0$, depending on $K$ but not on small $s$, such that
+\begin{equation}\label{eq:tail}
+ \int_{\R^2\setminus K}|g|^2p_sdx
+ \le C\sqrt{s}\int_{\R^2}(|g|^2+|\nabla g|^2)p_sdx
+\end{equation}
+for all functions in the weighted form domain. To see this, parametrize rays by $x=ru$, $u\in\partial K$, $r\ge0$, using the usual cone surface measure, so Euclidean volume is $r\,dr$ times this fixed measure on $\partial K$. Put $r_0=1+A\sqrt{s}$. The density $p_s$ is bounded above uniformly on all of $\R^2$ because the densities of $\nu_s$ are uniformly bounded. It is bounded below by a positive constant (depending on $A$) on every segment $0\le r\le r_0$. In fact, choose an interior ball $bB_2\subset K$ and let $z=(1-\sqrt{s})\min(r,1)u$. Then $z+\sqrt{s}bB_2\subset K$ by convexity, and $|ru-z|\le (A+1)R\sqrt{s}$ with $R=\max_{y\in K}|y|$. The convolution integral over this ball has a fixed positive lower bound, since the Gaussian at scale $\sqrt{s}$ is being integrated over a ball of fixed rescaled radius at bounded rescaled distance and the initial density is uniformly bounded below on $K$.
+
+The gauge of $K$ is $b^{-1}$-Lipschitz, so $\dist(ru,K)\ge b(r-1)$ for $r\ge1$. Hence $p_s(r_0u)\le C\mathbb P(|G|\ge bA)$, where $G$ is standard Gaussian, uniformly in $u$. Choose $A$ large enough to have $p_s(r_0u)\le e^{-1}p_s(u)$, using the lower bound at $r=1$, which is independent of $A$. Convexity of $-\log p_s$ along rays implies that for $r\ge r_0$,
+\[ -\frac{d}{dr}\log p_s(ru)\ge\frac1{A\sqrt{s}}. \]
+Thus the radial weight $w(r)=r p_s(ru)$ satisfies $w'(r)\le-\kappa s^{-1/2} w(r)$ there, for some $\kappa>0$ and all sufficiently small $s$.
+
+For smooth compactly supported $g$, write $G_u(r)=g(ru)$. Integration by parts and Young's inequality give
+\begin{align*}
+ \int_{r_0}^\infty G_u^2w\,dr
+ &\le \frac{\sqrt{s}}\kappa G_u(r_0)^2w(r_0)
+ +\frac{2\sqrt{s}}\kappa\int_{r_0}^\infty|G_uG_u'|w\,dr\\
+ &\le\frac12\int_{r_0}^\infty G_u^2w\,dr
+ +C\sqrt{s}G_u(r_0)^2w(r_0)+Cs\int_{r_0}^\infty|G_u'|^2w\,dr.
+\end{align*}
+On $[1/2,r_0]$ the weight is bounded above and below uniformly. The one-dimensional $H^1$ trace estimate bounds $\sup_{[1/2,r_0]}G_u^2$ by $C\int_{1/2}^{r_0}(G_u^2+|G_u'|^2)w\,dr$. The same bound controls the integral on $[1,r_0]$ after multiplying by its length $A\sqrt{s}$. Integration over $u$ with $|G_u'|\le R|\nabla g(ru)|$ gives \eqref{eq:tail}. The closed form is the closure of smooth compactly supported functions (cutoffs and local approximation apply to its positive smooth density), so the estimate extends to its domain.
+
+The densities $p_s$ converge to $|K|^{-1}$ on the interior, uniformly on compact subsets, and are uniformly bounded above and below on $K$. The measures converge weakly to the uniform measure on $K$. Min--max, testing with finitely many ambient smooth functions whose restrictions approximate a Neumann test space in $H^1(K)$, gives $\limsup_s\lambda_j(s)\le\lambda_j^N(K)$. Such approximations are valid because a bounded convex body is a Lipschitz domain, and restrictions of ambient smooth compactly supported functions are dense in $H^1(K)$.
+
+For the reverse bound take orthonormal eigenfunctions for the first $j+1$ eigenvalues along a subsequence realizing the lower limit. Their weighted energies are bounded by the upper bound already proved. Their restrictions to $K$ have bounded $H^1$ norm, so Rellich compactness provides a subsequence converging strongly in $L^2(K)$. By \eqref{eq:tail} and uniform density bounds, the limiting functions are orthonormal for uniform measure on $K$: the exterior weighted mass vanishes, and the interior inner products converge by strong convergence and pointwise convergence of the bounded weights. For each linear combination, lower semicontinuity of the gradient energy on compact subdomains of $\operatorname{int}K$, followed by exhaustion, bounds the limit's energy by the lower limit of the initial weighted energies. Min--max on this $(j+1)$-dimensional limiting space gives $\lambda_j^N(K)\le\liminf_s\lambda_j(s)$.
+
+For any convergent eigenfunction sequence, the weak eigenfunction equation can be tested with ambient compact smooth functions. In the exterior, its gradient term tends to zero by Cauchy--Schwarz, bounded energy, and $\int_{K^c}p_s\to0$; the function term is treated using \eqref{eq:tail}. In the interior, weak $H^1$ convergence and bounded density convergence give the limit. Density of restrictions gives the weak Neumann eigenvalue equation on $K$.
+
+Finally, \eqref{eq:bochner} with log-concavity gives $\int|\HH f_s|_{\rm HS}^2p_s\le\lambda_s^2$ for normalized eigenfunctions. It yields weak second derivative compactness on interior compact subsets and identifies the weak limits there. Globally, the vectors $p_s^{1/2}\HH f_s$ are bounded in $L^2(dx)$, with every weak limit equal on $\operatorname{int}K$ to $|K|^{-1/2}\HH f$. By the assumed limiting identity, the squared norm of this prescribed restriction equals the upper limit bound $\lambda^2$. The weak limit must therefore vanish outside $K$ and its norm converges, proving strong convergence. The same argument for the gradients uses $\int |\nabla f_s|^2p_s=\lambda_s$ and the exact Neumann energy of $f$. This proves all the assertions.
+\end{proof}
+
+\section{The first eigenspace of the equilateral triangle}
+Consider the triangle with vertices $(0,0)$, $(1,0)$, and $(1/2,\sqrt{3}/2)$, and translate its centroid to the origin when using \eqref{eq:approx}. We calculate in the original coordinates. Its first positive Neumann eigenvalue is
+\begin{equation}\label{eq:trianglelambda}
+ \lambda_*=(4\pi/3)^2,
+\end{equation}
+with real eigenspace spanned by the real and imaginary parts of
+\begin{equation}\label{eq:F}
+ F(x,y)=e^{4\pi ix/3}+2e^{-2\pi ix/3}\cos(2\pi y/\sqrt{3}).
+\end{equation}
+These are the classical equilateral-triangle frequencies, see \cite[Section 6]{LPS}. For completeness, reflected Neumann eigenfunctions extend to periodic eigenfunctions on the triangular tiling. The translation lattice is generated by $(3/2,\sqrt{3}/2)$ and $(0,\sqrt{3})$. Indeed the three reflections in the triangle sides generate the group consisting of this translation lattice and the linear dihedral group of order six fixing the vertex $(0,0)$: the first two reflections generate the latter group and the third differs from its parallel linear reflection by translation through $(3/2,\sqrt{3}/2)$. Rotation by $2\pi/3$ produces the second lattice direction. The fundamental triangle has one sixth of the lattice cell's area, and the usual equilateral reflection tiling gives the even extension (in the weak equation across sides). The reciprocal lattice has shortest nonzero vectors the three
+\[ v_1=(4\pi/3,0),\quad v_2=(-2\pi/3,2\pi/\sqrt{3}),\quad v_3=(-2\pi/3,-2\pi/\sqrt{3}) \]
+and their negatives, since the squared norm in the basis $v_1,v_2$ is $(4\pi/3)^2(m^2+n^2-mn)$. The linear reflection group permutes $v_1,v_2,v_3$ transitively and preserves that set and its negative separately. The real invariant first-shell Fourier space is hence exactly the span of $\operatorname{Re}F$ and $\operatorname{Im}F$ as asserted. In particular the next Neumann eigenvalue is strictly larger. The first eigenspace is an irreducible real representation of the triangle's geometric symmetry group: rotation about its centroid by $2\pi/3$ acts by a nontrivial two-dimensional rotation, as is seen from the three vertex values $3$, $3e^{-2\pi i/3}$, and $3e^{2\pi i/3}$ of $F$ and invariance of the first eigenspace.
+
+For a real first eigenfunction $f$ define the unnormalized matrix
+\begin{equation}\label{eq:M}
+ M(f)=\int_K\left((\HH f)^2-\lambda_*\nabla f\nabla f^T\right)dx.
+\end{equation}
+Every such function is smooth on the closed triangle, and its gradient vanishes at the three vertices, since Neumann conditions hold on two nonparallel incident sides. Integration by parts of the differentiated eigenfunction equation yields
+\[
+ M(f)_{ij}=\int_{\partial K}\partial_i f\,\partial_\nu\partial_j f\,dS.
+\]
+On a straight edge with unit tangent $\tau$ oriented counterclockwise and outward normal $\nu$, $\nabla f=f_\tau\tau$ and $\HH f\,\nu=f_{\nu\nu}\nu$. The latter follows by differentiating the Neumann condition tangentially. Also $f_{\nu\nu}=-\lambda_* f-f_{\tau\tau}$. Integrating the product $f_\tau f_{\nu\nu}$ along the edge and using the vanishing vertex gradients gives
+\begin{equation}\label{eq:edge}
+ M(f)=-\frac{\lambda_*}2\sum_{a\to b}\left(f(b)^2-f(a)^2\right)\tau\nu^T,
+\end{equation}
+where the sum is over the three oriented sides. Its trace is zero because $\tau\cdot\nu=0$. Thus for every normalized first Neumann eigenfunction the identity required in Lemma \ref{lem:compact} holds.
+
+For the particular $f=\operatorname{Re}F$ the three vertex values are $3,-3/2,-3/2$. Formula \eqref{eq:edge} gives the exact nonzero matrix
+\begin{equation}\label{eq:nonzero}
+ M(f)=-\frac{27\lambda_*}{32}\begin{pmatrix}\sqrt{3}&3\\3&-\sqrt{3}\end{pmatrix}.
+\end{equation}
+This is symmetric, traceless, and has eigenvalues of opposite sign. Normalization and passage to uniform probability measure multiply it by a positive scalar. No estimate of the continuum eigenfunction is needed for this anisotropic variation.
+
+\section{Selection of an increasing first eigenvalue}
+We first work in dimension two and fix any nonscalar $D\succeq0$. By a rotation of the triangle, arrange that the positive eigenvector of the matrix in \eqref{eq:nonzero} is the eigenvector of $D$ with the larger eigenvalue. Then for a normalized first Neumann eigenfunction $f$ of the rotated triangle,
+\begin{equation}\label{eq:positiveD}
+ |K|^{-1}\tr(DM(f))>0.
+\end{equation}
+Consider now the strongly log-concave approximation in \eqref{eq:approx}. Lemma \ref{lem:compact} implies that precisely two positive eigenvalues converge to $\lambda_*$, and the rest of the positive spectrum is bounded away from this cluster for small $s$. This cluster has dimension two and is invariant under the rotated triangle's geometric symmetry group. Its restriction to $K$ followed by orthogonal projection onto the first Neumann eigenspace is an equivariant linear isomorphism for all small $s$. Indeed, if it had a kernel along a sequence $s\downarrow0$, take a unit vector in the kernel; its Rayleigh energy stays bounded and its restriction converges along a subsequence to a normalized first Neumann eigenfunction by the proof of Lemma \ref{lem:compact}. To see the eigenfunction assertion also for a linear combination of the two cluster eigenvectors, note that the norm of its residual at $\lambda_*$ tends to zero, so the same weak equation passes to the limit. Its projection could not vanish. Hence the map is injective and, by dimension, an isomorphism.
+
+By irreducibility, the weighted Laplacian on the cluster acts as a scalar: a self-adjoint operator commuting with the symmetry group has invariant eigenspaces. Thus the first positive eigenvalue $\lambda_s$ is double. Using the isomorphism we may choose normalized eigenfunctions $f_s$ whose limiting Neumann function is precisely $f$ in \eqref{eq:positiveD}, after normalizing it for uniform measure. For example choose preimages of $f$ and normalize, with the positive projected coefficient; every subsequential limit then equals $f$. The last part of Lemma \ref{lem:compact} now gives, in the notation of Lemma \ref{lem:perturb} evaluated at initial distribution $\nu_s$ and covariance $s\Id$,
+\begin{equation}\label{eq:positivepersist}
+ B_{s\Id}(D)[f_s]\longrightarrow |K|^{-1}\tr(DM(f))>0.
+\end{equation}
+The same Hessian and gradient convergence and the zero trace in \eqref{eq:edge} show that the scalar-direction form $B_{s\Id}(\Id)$ tends to zero uniformly on the unit sphere of the cluster. Otherwise select a sequence of unit vectors and use compactness and the zero-trace identity of their normalized Neumann limit.
+
+Write $T_s(D)$ for the self-adjoint operator on this cluster representing the form $B_{s\Id}(D)$. Its equivariance under the triangle symmetries follows directly from \eqref{eq:variation}; in particular $T_s(\Id)=a_s\Id$ with $a_s\to0$. Moreover the linear functional $D\mapsto\tr T_s(D)$ is invariant under conjugation by the triangle symmetries. Since the action on the plane is irreducible, this linear functional is proportional to $\tr D$ (represent it by a symmetric matrix and use invariance); evaluating at $D=\Id$ shows
+\[ \tr T_s(D)=a_s\tr D. \]
+For all sufficiently small $s$, \eqref{eq:positivepersist} bounds the top eigenvalue $b_+$ of $T_s(D)$ below by a fixed positive number, whereas $\tr T_s(D)$ tends to zero. Its second eigenvalue $b_-$ is consequently strictly negative, and $b_+>b_-$.
+
+Fix one such $s$. Choose $\alpha>\|D\|_{\rm op}$ and set $E=\alpha\Id-D\succ0$. The cluster variation along $E$ is
+\[ T_s(E)=\alpha a_s\Id-T_s(D). \]
+Its smaller first-order eigenvalue is simple and corresponds exactly to the $b_+$ eigendirection of $T_s(D)$. Apply a small preliminary covariance increment $\tau E$, $\tau>0$, to the density $p_s$ and let $\mu_\tau=\nu_s*\gamma_{s\Id+\tau E}$. The isolated-cluster perturbation proof of Lemma \ref{lem:perturb} shows that the smallest positive eigenvalue of $\mu_\tau$ is simple for small $\tau$, and its normalized ground-state eigenvector tends in form norm, up to sign, to the $b_+$ eigendirection. The directional derivative of this simple eigenvalue in direction $D$ converges by the derivative continuity of that lemma to $b_+>0$. Therefore, for $\tau>0$ small enough,
+\[ \left.\frac{d}{dt}\lambda_1(\mu_\tau*\gamma_{tD})\right|_{t=0}>0. \]
+This proves the local assertion in two dimensions. The preblurred density is smooth, strongly log-concave by the argument following \eqref{eq:approx}, has Gaussian tails and discrete spectrum. In particular its Poincar\'e constant strictly decreases for all sufficiently small positive increments of $tD$.
+
+In dimension $n>2$, choose an orthogonal two-dimensional invariant subspace of $D$ corresponding to any pair of distinct eigenvalues, construct the preceding example there, and take its product with a sufficiently narrow centered Gaussian on the orthogonal complement. The covariance path is block diagonal under this splitting. Gaussian convolution therefore preserves the product; the first positive eigenvalue of the product is the minimum of the factor spectral gaps by tensorization. The Gaussian factor gap can be chosen strictly larger than the planar gap at zero, and hence also for sufficiently small positive or negative $t$ for which that factor remains nondegenerate. The local strict increase and simplicity persist, and the product retains strong log-concavity and discrete spectrum.
+
+The constructed law can be written $\eta*\gamma_{C_*}$ for a positive definite $C_*$ and a strongly log-concave law $\eta$ (in the higher-dimensional product, split the narrow Gaussian variance into two positive parts). For any prescribed $C_0\succ0$, dilate this law by a sufficiently large factor $L$, so that $L^2C_*-C_0\succ0$. Use as the input the dilation of $\eta$ convolved with $\gamma_{L^2C_*-C_0}$. It is smooth and strongly log-concave. At covariance $C_0+tD$ its output is the dilation of the original example at additional covariance $tL^{-2}D$. The spectral-gap derivative at zero is therefore $L^{-4}$ times the original positive derivative.\par
+For any fixed nonscalar $D\succeq0$, take an example with a strict increase for some small $t_0>0$. Dilation of that probability law by $t_0^{-1/2}$ converts convolution by $\gamma_{t_0D}$ into convolution by $\gamma_D$ of the dilated law. The spectral gaps scale by the same positive factor $t_0$, so the strict inequality persists. This gives the fixed-covariance counterexample. Together with Klartag--Putterman's isotropic result this proves Theorem \ref{thm:main}.
+
+\section{Metric and contraction consequences}
+\begin{corollary}
+For $D\succeq0$ the following property holds if and only if $D=c\Id$ with $c\ge0$: for every full-dimensional log-concave $\mu$, there exists a $1$-Lipschitz map pushing $\mu*\gamma_D$ to $\mu$.
+\end{corollary}
+\begin{proof}
+Sufficiency is the contraction theorem of Klartag and Putterman (and the identity map for $D=0$). Under a $1$-Lipschitz push-forward the Poincar\'e constant cannot increase, by testing functions composed with the map, or by approximation with locally Lipschitz functions and the pointwise Lipschitz-gradient inequality. The fixed-covariance counterexample rules this out for nonscalar $D$.
+\end{proof}
+
+\begin{corollary}
+Fix a positive definite matrix $A$ and define the Poincar\'e constant using the energy $\int\nabla f^TA\nabla f\,d\mu$. The Gaussian covariances $D\succeq0$ for which this constant cannot decrease for any log-concave input are exactly $D=cA$, $c\ge0$.
+\end{corollary}
+\begin{proof}
+The change of variables $x=A^{1/2}y$ turns this energy into the Euclidean energy and turns the covariance into $A^{-1/2}DA^{-1/2}$. Apply Theorem \ref{thm:main}.
+\end{proof}
+
+\paragraph{Acknowledgment.} OpenAI models assisted the research and manuscript preparation.
+\begin{thebibliography}{9}
+\bibitem{KP} B. Klartag and E. Putterman, Spectral monotonicity under Gaussian convolution, \emph{Ann. Fac. Sci. Toulouse Math. (6)} 32 (2023), 939--967. doi:10.5802/afst.1759.
+\bibitem{LPS} R. S. Laugesen, Z. C. Pan and S. S. Son, Neumann eigenvalue sums on triangles are (mostly) minimal for equilaterals, \emph{Mathematical Inequalities \& Applications} 15 (2012), 381--394.
+\bibitem{Kato} T. Kato, \emph{Perturbation Theory for Linear Operators}, second edition, Springer, 1976.
+\bibitem{Prekopa} A. Pr\'ekopa, On logarithmic concave measures and functions, \emph{Acta Sci. Math. (Szeged)} 34 (1973), 335--343.
+\end{thebibliography}
+\end{document}

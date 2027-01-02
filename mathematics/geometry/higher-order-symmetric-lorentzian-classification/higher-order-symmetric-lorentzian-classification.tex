@@ -1,0 +1,363 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.07in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\so}{\mathfrak{so}}
+\newcommand{\curv}{\mathcal R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Lie}{\mathcal L}
+\title{Classification of higher-order symmetric Lorentzian manifolds}
+\author{Felix Dongting Fei}
+\date{January 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We classify all proper higher-order symmetric Lorentzian manifolds: those with $\nabla^r R=0$ and $\nabla^{r-1}R\not\equiv0$ are locally products of a Riemannian symmetric space and a generalized Cahen--Wallach plane wave with matrix profile a polynomial of degree exactly $r-1$. A complete simply connected such manifold is globally isometric to this product. This settles the classification for arbitrary order, extending the known second- and third-order results. The proof uses a parallel null direction, a canonical projection of the mixed screen curvature, a curvature-action identity that eliminates the remaining flat-screen holonomy, and a weighted polynomial argument for the resulting wave profile.
+\end{abstract}
+
+\section{The classification theorem}
+An integer $r\ge2$ is the proper order of symmetry of a semi-Riemannian manifold if the full iterated covariant derivatives of its Riemann tensor satisfy $\nabla^rR=0$ and $\nabla^{r-1}R\not\equiv0$. Proper higher-order symmetric metrics cannot occur in Riemannian signature \cite{NO,Tanno}, but generalized Cahen--Wallach metrics give Lorentzian examples in every order. Blanco, S\'anchez and Senovilla \cite{BSS} and Alekseevsky and Galaev \cite{AG} established the second-order classification; Galaev \cite{G3} extended it to third order. The question whether these model families exhaust all higher-order symmetric Lorentzian metrics for $r\ge4$ is explicitly stated by Senovilla \cite[pp.~23--24]{Sen24}. We prove this classification without a bound on the order or the dimension.
+
+\begin{theorem}\label{main}
+Let $(M,g)$ be a connected smooth Lorentzian manifold, $\dim M\ge3$, with Levi-Civita connection $\nabla$. Suppose $r\ge2$ and
+\[
+ \nabla^rR=0,\qquad \nabla^{r-1}R\not\equiv0.
+\]
+Then every point has a neighborhood isometric to an open subset of the product of a Riemannian symmetric space and a Lorentzian space $\R^{d+2}$ with metric
+\begin{equation}\label{cw}
+ g_{A}=2\dd u\dd v+\sum_{i=1}^{d}(\dd x^i)^2+
+ \sum_{i,j=1}^{d}A_{ij}(u)x^ix^j(\dd u)^2,
+ \qquad A(u)=\sum_{k=0}^{r-1}A_k u^k,
+\end{equation}
+where the real matrices $A_k$ are symmetric and $A_{r-1}\ne0$. The Riemannian factor may be absent and may include flat factors. If $M$ is geodesically complete and simply connected, it is globally isometric to such a product with a complete simply connected Riemannian symmetric space. Conversely every metric of this form has order $r$.
+\end{theorem}
+
+We give a uniform proof in all orders; the new range is $r\ge4$, while the assertions at $r=2,3$ are the previously established classification. He established the global parallel-null-vector theorem for simply connected proper higher-order symmetric Lorentzian manifolds in every order $r\ge2$ \cite[Theorem~1]{HeNull}. We use this theorem as an input; an argument of the same holonomy type, also treated in \cite{Fei}, is recalled in Appendix~\ref{appendix}. Parallel null directions are also a central feature of the second-order proof in \cite{BSS}; the higher-order argument here uses a different elimination mechanism and does not require explicit equations for each derivative order.
+
+\section{Polynomial tensors on symmetric Riemannian factors}\label{sec:positive}
+The following positive definite observation will be applied repeatedly to the screen bundle of a Brinkmann metric. The connection on the auxiliary bundle need not be flat.
+
+\begin{lemma}\label{positive}
+Let $(N,h)$ be a locally irreducible, nonflat, locally symmetric Riemannian manifold and let $\mathcal E\to N$ be a Euclidean vector bundle with a metric connection. If a smooth section $s$ satisfies $\nabla^m s=0$ for some integer $m\ge1$, then $\nabla s=0$. Covariant derivatives use the Levi-Civita connection of $h$ on base covariant slots.
+\end{lemma}
+\begin{proof}
+Work on a connected neighborhood and let $m$ be the least eligible order. If $m>1$, the tensor $T=\nabla^{m-1}s$ is nonzero and parallel. Contract $T$ with $\nabla^{m-2}s$ in all but the outermost covariant derivative slot using the positive definite metrics. The resulting one-form $\alpha$ satisfies
+\[
+ (\nabla_i\alpha)_j=\langle T_j,T_i\rangle,
+\]
+where the pairing is over all the other slots. This is a parallel symmetric positive semidefinite two-tensor with positive trace. Irreducible holonomy implies $\nabla\alpha=c h$ for a constant $c>0$. Indeed its self-adjoint dual commutes with holonomy and its distinct eigenspaces would give invariant orthogonal subspaces.
+
+For $W=\alpha^\sharp$ one has $\nabla_XW=cX$. The local flow of $W$ is a homothety of constant factor $e^{ct}$, hence preserves the $(1,3)$ curvature tensor. Its Lie derivative is $\nabla_W\curv+2c\curv$, so $\nabla_W\curv=-2c\curv$. Since $N$ is locally symmetric and nonflat, this is impossible.
+\end{proof}
+
+The lemma applies to a restriction to any irreducible nonflat factor in a local Riemannian product, with all the other tensor slots treated as a Euclidean vector bundle. No global product or completeness is needed for this application.
+
+\section{Screen curvature and a canonical mixed-curvature gauge}\label{sec:screen}
+Work in a Brinkmann chart, with $p$ a parallel null vector and $p^\flat=\dd u$. Such charts exist locally by the parallel-null-vector theorem. The screen is the Euclidean metric bundle
+\[
+ \mathcal S=p^\perp/\R p,
+\]
+with the metric connection $D$ induced by $\nabla$. Choose a null vector field $q$ with $g(p,q)=1$, invariant under the flow of $p$, and represent $\mathcal S$ by the orthogonal complement of $p,q$. A screen vector $X$ denotes either its class in $\mathcal S$ or its lift orthogonal to $p,q$ when used as an ambient argument. The local quotient of a level hypersurface of $u$ by the parallel flow of $p$ is a Riemannian slice $N_u$. Along spatial directions (vectors in $p^\perp$), $D$ on $
+\mathcal S$ is the Levi-Civita connection of this slice. We write $D_h$ or $D_X$ for these derivatives. These standard Brinkmann facts also follow from the local form $2\dd u\dd v+2A_i\dd u\dd x^i+H\dd u^2+h_{ij}(u,x)\dd x^i\dd x^j$; see \cite[Section~4]{BSS}. All the chosen local screen data are independent of $v$, the parameter of the $p$-flow.
+
+Use $R(X,Y,Z,W)=g(\curv(X,Y)Z,W)$, with $\curv(X,Y)=\nabla_X\nabla_Y-\nabla_Y\nabla_X-\nabla_{[X,Y]}$. Every covariant derivative $\nabla^kR$ vanishes when any of its slots is $p$. For curvature slots this follows from $\nabla p=0$ and the curvature symmetries, and is preserved by differentiation. For an outermost derivative slot it follows because $p$ is parallel and its flow preserves all the curvature-derivative tensors: their Lie derivative along $p$ is their covariant derivative along $p$. Vanishing in the other derivative slots follows by induction using $\nabla p=0$. In particular the following tensor operations on lifts are independent of additions of $p$.
+
+Define the screen curvature and the mixed curvature by
+\[
+ R_0(X,Y,Z,W)=R(X,Y,Z,W),\qquad
+ P(X,Y,Z)=R(q,X,Y,Z).
+\]
+The former is the intrinsic curvature of $N_u$, while $P$ is skew in its last two slots and has cyclic sum zero by the curvature symmetries. We identify $P(X)$ with the skew endomorphism obtained by raising its last slot in $P(X,Y,Z)$. The curvature of the screen connection, for two spatial arguments, is the endomorphism of its intrinsic curvature $R_0$; for arguments $(X,q)$, it is $-P(X)$.
+
+Full spatial derivatives of $R$ with all curvature slots spatial restrict to the slice derivatives of $R_0$, because $p^\perp$ is parallel. Thus $D_h^r R_0=0$, so the Riemannian finite-order symmetry theorem gives
+\begin{equation}\label{spatR}
+ D_XR_0=0\qquad(X\in p^\perp).
+\end{equation}
+Every slice is locally symmetric. At first restrict to the open dense set on which the rank of its curvature operator and the dimension of its curvature nullity are locally constant. This is possible for the two smooth finite-dimensional rank functions: the set of local maximal-rank regions of a continuous matrix is open and dense. Define $F\subset\mathcal S$ to be the nullity of $R_0$, $C=F^\perp$, and the map
+\[
+ \mathcal B:C\longrightarrow(\mathcal S^*)^{\otimes3},\qquad
+ \mathcal B(v)=R_0(v,\cdot,\cdot,\cdot).
+\]
+The map is injective. The local Riemannian product decomposition of a symmetric slice has its flat factor $F$ and a sum of nonflat irreducible symmetric factors $C_\alpha$ constituting $C$. All these distributions on a slice, and $\mathcal B$ and its image projection, are spatially parallel. Its holonomy algebra is $\mathfrak h_0=\bigoplus_\alpha\mathfrak h_\alpha$, generated by the endomorphisms $R_0(X,Y)$, acting trivially on $F$ and independently irreducibly on each $C_\alpha$.
+
+Changing $q$ to $q+v-\frac12|v|^2p$, with screen lifts changed by multiples of $p$, replaces $P$ by $P+\mathcal B(v)$ for $v\in C$. Choose the unique such $v$ for which $P$ is orthogonal to $\operatorname{im}\mathcal B$ in the positive definite screen tensor metric. We use this choice of $q$ from now on, and let $\Pi$ denote the spatially parallel orthogonal projection onto $(\operatorname{im}\mathcal B)^\perp$. Put
+\[
+ w(X)=(\nabla_Xq)^{\mathcal S}\quad(X\in p^\perp),\qquad
+ b=(\nabla_q q)^{\mathcal S},\qquad S_1=D_qR_0.
+\]
+The first expression depends only on the screen class of $X$ because $q$ is invariant under the parallel flow. The last is independent of the choice of $q$ by \eqref{spatR}.
+
+\begin{lemma}\label{spatP}
+In this gauge $P$ and $S_1$ are parallel along the curved directions of each slice:
+\[
+ D_CP=0,\qquad D_CS_1=0.
+\]
+\end{lemma}
+\begin{proof}
+For $k\ge1$ full spatial differentiation gives
+\begin{align}
+ (D_h^kP)(X_1,\ldots,X_k;\cdot)
+ &=\Pi[(\nabla^kR)(X_1,\ldots,X_k;q,\cdot,\cdot,\cdot)],\label{pd}\\
+ (D_h^k S_1)(X_1,\ldots,X_k;\cdot)
+ &=(\nabla^{k+1}R)(X_1,\ldots,X_k,q;\cdot,\cdot,\cdot,\cdot).\label{sd}
+\end{align}
+The unfilled curvature slots are spatial. To justify \eqref{pd}, for $k=1$ differentiation of $q$ produces the term $\mathcal B(w(X)_C)$, killed by $\Pi$. The derivative of $\Pi$ is zero. For $k>1$, differentiation of the $q$ slot gives a derivative of curvature with all curvature and derivative slots spatial, which is zero by \eqref{spatR}. Derivatives of the screen lifts differ from the screen connection only by multiples of $p$; those terms vanish. This gives the formula inductively. For \eqref{sd}, start with $S_1=(\nabla_qR)|_{\mathcal S^4}$, since $p^\perp$ is parallel. The same inductive reasoning applies to the $q$ derivative slot: replacing it by $w(X)$ gives a spatial derivative of $R_0$, hence zero.
+
+It follows that $D_h^rP=0$ and $D_h^{r-1}S_1=0$. Apply Lemma~\ref{positive} on each irreducible nonflat factor, treating the other tensor slots as Euclidean bundle slots. This proves the assertion.
+\end{proof}
+
+\begin{lemma}\label{Pflat}
+In the chosen gauge, $P$ is supported entirely on $F$: it vanishes whenever at least one of its three arguments belongs to $C$.
+\end{lemma}
+\begin{proof}
+The commutator of the screen connection gives for spatial $X$
+\begin{equation}\label{commS}
+ D_X S_1=\curv^{\mathcal S}(X,q)\cdot R_0.
+\end{equation}
+Indeed $D_XR_0=0$ and $[X,q]$ is spatial since $\dd u(X)=0$ and $\dd u(q)=1$. Lemma~\ref{spatP} therefore implies that $P(X)$ stabilizes $R_0$ for $X\in C$.
+
+We use here that the skew stabilizer of the curvature tensor of a Riemannian symmetric product, on the nonflat part $C$, is exactly $\mathfrak h_0$. To see this without distinguishing symmetric-space types, form its transvection algebra $\mathfrak h_0\oplus C$, with bracket $[X,Y]=-R_0(X,Y)$ and the usual $\mathfrak h_0$ action. This is the standard symmetric Lie algebra: the Bianchi identity and invariance of $R_0$ give the Jacobi identities. It is semisimple for the nonflat part. For instance its Killing form on $C$ is, up to the curvature-sign convention, twice the Ricci form (compute the trace of the two off-diagonal blocks of $\operatorname{ad}_X\operatorname{ad}_Y$). This is nondegenerate because each nonflat irreducible Riemannian symmetric factor is Einstein of nonzero scalar curvature. On the compact algebra $\mathfrak h_0$ the Killing form of the transvection algebra is negative definite, since its action on $C$ is faithful skew-adjoint and its adjoint action on $\mathfrak h_0$ is skew-adjoint for an invariant positive inner product. The two blocks are orthogonal by the symmetric involution. Thus the Killing form is nondegenerate. A skew endomorphism $B$ stabilizing $R_0$ on $C$ extends to a derivation of this algebra by $X\mapsto BX$ and $H\mapsto[B,H]$; preservation of the curvature is exactly the derivation rule for $[X,Y]$. All derivations of a semisimple Lie algebra are inner. The derivation commutes with the symmetric involution, so its unique inner generator lies in $\mathfrak h_0$. This proves the stabilizer assertion. A stabilizer on the full screen preserves the nullity $F$, and hence is in $\mathfrak h_0\oplus\so(F)$.
+
+Since $P$ is parallel along the curved factors by Lemma~\ref{spatP}, it is invariant under their product holonomy $\mathfrak h_0$. For $X\in C_\alpha$, the map $X\mapsto P(X)$ is $\mathfrak h_\alpha$-equivariant into $\mathfrak h_0\oplus\so(F)$. All the summands except $\mathfrak h_\alpha$ are trivial representations for $\mathfrak h_\alpha$, whereas $C_\alpha$ is nontrivial and irreducible. Thus $P(C_\alpha)\subseteq\mathfrak h_\alpha$. A nonzero restriction would be injective by irreducibility, and equivariance would give
+\[
+ P(P(X)Y)=[P(X),P(Y)]\qquad(X,Y\in C_\alpha).
+\]
+Injectivity would imply $P(X)Y=-P(Y)X$. The three-tensor $P$ on these arguments would then be alternating in the first two as well as the last two arguments, hence totally alternating; its cyclic sum is zero, so it would vanish. We conclude $P(C)=0$. For $X\in F$, invariance under $\mathfrak h_0$ says that $P(X)$ commutes with this algebra. Since $F$ is its fixed space and there are no fixed vectors in $C$, it preserves both $F,C$. The cyclic identity with the other two arguments in $C$ shows $\langle P(X)Y,Z\rangle=0$ for $Y,Z\in C$. Hence $P(X)$ acts only on $F$, proving the lemma.
+\end{proof}
+
+In particular, \eqref{commS} now shows $D_XS_1=0$ for every spatial $X$, since $P$ acts only on $F$ and $R_0$ vanishes as soon as one of its slots is in $F$. Moreover the curved and flat subbundles are parallel for the entire screen connection, not just the spatial one. Let $\pi_C$ be the orthogonal projection onto $C$. Since it is spatially parallel, the screen commutator yields
+\[
+ D_XD_q\pi_C=[\curv^{\mathcal S}(X,q),\pi_C]=0.
+\]
+The last equality uses Lemma~\ref{Pflat}. Differentiating $\pi_C^2=\pi_C$ shows that $D_q\pi_C$ is off-diagonal between $C$ and $F$. It is spatially parallel, so is invariant under $\mathfrak h_0$. There is no nonzero such intertwiner between a sum of nontrivial curved representations and the trivial representation $F$. Therefore $D_q\pi_C=0$. This proves the asserted full screen parallelism.
+
+\section{The curved factors split off}\label{sec:split}
+We write $w_C$ for the $C$ component of $w$. Since $P$ vanishes on curved triples, spatial differentiation of $R(q,Y,Z,W)=0$ for $Y,Z,W\in C$ gives
+\begin{equation}\label{recoverw}
+ \mathcal B(w_C(X))(Y,Z,W)=-(\nabla_XR)(q,Y,Z,W).
+\end{equation}
+By the full screen parallelism of $C$, no additional mixed terms arise from derivatives of the arguments. Successive spatial differentiation of \eqref{recoverw} replaces the right-hand side by the corresponding higher derivative of $R$: terms from differentiating $q$ have all curvature and derivative slots spatial and vanish by \eqref{spatR}. Since $\mathcal B$ is spatially parallel and injective on $C$, $D_h^{r-1}w_C=0$. Lemma~\ref{positive} gives $D_C w_C=0$.
+
+The resulting $\mathfrak h_0$ invariance of $w_C:\mathcal S\to C$ implies $w_C(F)=0$, and $w_C|_{C_\alpha}$ is an equivariant endomorphism of $C_\alpha$, with no off-diagonal blocks between distinct curved factors. By irreducibility its symmetric part is a scalar. Thus at each point
+\begin{equation}\label{wdec}
+ w_C|_{C_\alpha}=a_\alpha I+K_\alpha,\qquad K_\alpha^*=-K_\alpha,
+ \quad [K_\alpha,\mathfrak h_\alpha]=0.
+\end{equation}
+The curvature commutator applied to $q$, projected to $C$, gives on the slice
+\[
+ (D_X w_C)(Y)-(D_Y w_C)(X)=(\curv(X,Y)q)^\mathcal S_C=0.
+\]
+The right side is zero by Lemma~\ref{Pflat}, using curvature pair symmetry. Here the quotient spatial torsion is zero as it is the slice Levi-Civita connection, and $\nabla_pq=0$. Since $D_Cw_C=0$ and $w_C$ vanishes on $F$ (which is spatially parallel), the displayed equality for $X\in F,Y\in C$ shows $D_X w_C=0$ on $C$, hence on all of $\mathcal S$. We have proved
+\begin{equation}\label{wall}
+ D_h w_C=0.
+\end{equation}
+
+\begin{lemma}\label{bzero}
+The curved component $b_C$ of $b=\nabla_q q$ vanishes.
+\end{lemma}
+\begin{proof}
+Set $A_C(Y,Z)=R(q,Y,q,Z)$ for $Y,Z\in C$. Curvature symmetry makes $A_C$ symmetric. For clarity, we give the derivative bookkeeping that will be used here. Differentiating the mixed curvature on any spatial triple with at least one curved direction yields
+\[
+ (\nabla_XR)(q,Y,Z,W)=-R_0(w_C(X),Y,Z,W),
+\]
+because $P$ vanishes on such triples and the slice connection preserves them. This right side is spatially parallel by \eqref{spatR}, \eqref{wall}. Differentiating it further, all the terms from the $q$ slot are derivatives of $R_0$ with entirely spatial slots and hence vanish. Therefore
+\begin{equation}\label{mixedvan}
+ (\nabla^jR)(X_1,\ldots,X_j;q,Y,Z,W)=0\qquad(j\ge2).
+\end{equation}
+for spatial derivative slots and any such curvature triple. The same statement holds with $q$ in another curvature slot, by curvature symmetries.
+
+The first spatial derivative of $A_C$ is $(\nabla_XR)(q,Y,q,Z)$: both $q$-slot corrections are mixed terms with a curved slot, hence zero. Its second derivative is the restriction of $\nabla^2R$ plus the two corrections obtained by replacing one $q$ in $\nabla R$ by $w(X)$. The preceding mixed formula writes both corrections as contractions of $R_0$ with two factors of $w_C$, so they are spatially parallel. At the third spatial derivative, the derivative of these correction tensors is zero, and the corrections from replacing a $q$ in $\nabla^2R$ vanish by \eqref{mixedvan}. The same is true at every higher order. Consequently, for $j\ge3$,
+\[
+ (D_h^j A_C)(X_1,\ldots,X_j;Y,Z)=(\nabla^jR)(X_1,\ldots,X_j;q,Y,q,Z).
+\]
+Taking $j=\max\{r,3\}$ yields $D_h^j A_C=0$, so Lemma~\ref{positive} gives $D_C A_C=0$.
+
+Now differentiate the identity $R(X,Y,q,Z)=0$ for $X,Y,Z\in C$ in the $q$ direction. The curved subbundle is full screen-parallel, so the derivative of each curved lift is a curved lift plus a multiple of $p$. It follows that
+\[
+ (\nabla_q R)(X,Y,q,Z)=-R_0(X,Y,b_C,Z).
+\]
+The other two terms in the differential Bianchi identity for the arguments $q,X,Y$ are signed spatial derivatives of $A_C$:
+\[
+ (D_X A_C)(Y,Z)=0,\qquad (D_Y A_C)(X,Z)=0,
+\]
+since $X,Y\in C$. Thus $R_0(X,Y,b_C,Z)=0$ for all $X,Y,Z\in C$. The curvature has no nullity on $C$, so $b_C=0$.
+\end{proof}
+
+We next determine $a_\alpha$. The differential Bianchi identity for $q,X,Y$ with the two remaining curvature slots in $C$ gives
+\begin{equation}\label{Sformula}
+ S_1(X,Y,Z,W)=-R_0(w_CX,Y,Z,W)-R_0(X,w_CY,Z,W),
+ \quad X,Y,Z,W\in C.
+\end{equation}
+Indeed the differentiated mixed-curvature terms are exactly those in \eqref{recoverw}, with the corresponding curvature symmetry. On a factor $C_\alpha$, $K_\alpha$ commutes with all the endomorphisms $R_0(Z,W)$. Pair interchange in $R_0$ and skew-adjointness therefore give
+\[
+ R_0(K_\alpha X,Y,Z,W)
+ =g(R_0(Z,W)K_\alpha X,Y)=-R_0(X,K_\alpha Y,Z,W).
+\]
+Substituting \eqref{wdec} in \eqref{Sformula} yields
+\begin{equation}\label{scaleR}
+ S_1|_{C_\alpha}=-2a_\alpha R_0|_{C_\alpha},
+\end{equation}
+with all mixed factor components zero. The components of $S_1$ containing $F$ are also zero since the distribution $F$ is full screen-parallel. In particular the image $\mathfrak h_0$ of $R_0$ is full screen-parallel: its spatial parallelism is known, and \eqref{scaleR} shows that the derivative in direction $q$ of its generators $R_0(X,Y)$ stays in the image (which has locally constant rank on the current region).
+
+For the next step, let $\widehat C\subset TM$ denote the curved screen lifts orthogonal to $p,q$ and let $\mathcal D=\widehat C^\perp=\operatorname{span}\{p,q,F\}$ with the indicated screen lifts of $F$. For $Y\in\mathcal D$, $\nabla_Yq$ has zero curved component by $w_C(F)=0$, $\nabla_pq=0$ and Lemma~\ref{bzero}. Together with the full screen parallelism of $C$, this gives $\nabla_Y\widehat C\subseteq\widehat C$ for $Y\in\mathcal D$: the possible $p$ component of the derivative of a curved lift is $-g(\nabla_Y q,X)$, which is zero. Metric compatibility also gives $\nabla_{\mathcal D}\mathcal D\subseteq\mathcal D$. Thus geodesics initially tangent to $\mathcal D$ stay in its local totally geodesic leaves. Choose such a geodesic $\gamma$ with $\dd u(\dot\gamma)=1$; it exists through any point and $\dd u(\dot\gamma)$ is constant by parallelism of $\dd u$. Along it use a parallel orthonormal frame of $\widehat C$. In that frame the irreducible decomposition of $C$ for $\mathfrak h_0$ is constant, since $\mathfrak h_0$ is parallel. Fix one factor $C_\alpha$ in this frame.
+
+Equation \eqref{scaleR} shows that $R_0|_{C_\alpha}$ along this geodesic is $\lambda(t) R_0|_{C_\alpha}(0)$ with $\lambda(0)=1$ and $\lambda'/\lambda=-2a_\alpha(t)$. Here the derivative along $\gamma$ of $R_0$ is its derivative along $q$, because its spatial derivatives vanish. The curvature components in a parallel frame are polynomials of degree at most $r-1$ by $\nabla^rR=0$; since $R_0|_{C_\alpha}(0)\ne0$, $\lambda(t)$ is such a polynomial locally.
+
+The screen projection of the curvature commutator $\curv(q,X)q$ gives, for $X\in C$,
+\begin{equation}\label{riccati}
+ A_C(X,Y)=g((D_qw_C+w_C^2)X,Y),\qquad Y\in C.
+\end{equation}
+Indeed, before projection the screen formula is $D_qw(X)+w^2(X)-D_Xb$, obtained by expanding $\nabla_q\nabla_X q-\nabla_X\nabla_q q-\nabla_{[q,X]}q$. The curved projection of $D_Xb$ vanishes because $b_C=0$ and $C$ is full screen-parallel; the curved projection of $w^2$ is $w_C^2$ because $w_C(F)=0$. Also $D_q w_C$ along $\gamma$ equals $D_{\dot\gamma}w_C$ since $w_C$ is spatially parallel.
+
+The $A_C$ components are themselves polynomials along $\gamma$ in the chosen parallel curved frame. To see this, use the parallel null vector $q_\gamma=\dot\gamma-\tfrac12g(\dot\gamma,\dot\gamma)p$, with $g(p,q_\gamma)=1$. It is parallel along the geodesic and differs from $q$ by a flat screen vector and a multiple of $p$. In $R(q_\gamma,X,q_\gamma,Y)$ for $X,Y\in C$, the change terms vanish by Lemma~\ref{Pflat}, the flatness of $F$ in $R_0$, and vanishing of curvature on $p$ slots. Thus this equals $A_C(X,Y)$.
+
+In the parallel frame on $C_\alpha$, write $w_C=aI+K$ as in \eqref{wdec}. Since $A_C$ is symmetric, the skew part of \eqref{riccati} gives $K'+2aK=0$. The relation for $\lambda$ now gives $K(t)=\lambda(t)K(0)$. The symmetric part of \eqref{riccati} is $(a'+a^2)I+K^2$. The tensor $K^2$ is polynomial, so $a'+a^2$ is polynomial. On the interval in question,
+\[
+ a'+a^2=-\frac{\lambda''}{2\lambda}+\frac{3(\lambda')^2}{4\lambda^2}.
+\]
+If $\lambda$ were a nonconstant polynomial, it would have a complex root of multiplicity $m\ge1$. The double pole of the right side at that root has coefficient $m(m+2)/4$, which is nonzero. This contradicts the identity with a polynomial, even if the root is outside the real interval of the geodesic. Therefore $\lambda$ is constant and $a=0$, $K'=0$. As the initial point was arbitrary, on the rank-constant region we have
+\begin{equation}\label{Ka}
+ D R_0=0,\qquad w_C=K\text{ skew-adjoint},\qquad D_{\mathcal D}K=0.
+\end{equation}
+
+\begin{lemma}\label{Kzero}
+The skew endomorphism $K$ in \eqref{Ka} vanishes. Consequently $\widehat C$ is an ambient parallel distribution.
+\end{lemma}
+\begin{proof}
+We keep track of the derivative slots of the actual curvature tensor. Along $\mathcal D$, the two distributions $\widehat C,\mathcal D$ are preserved. The restriction $R|_{\mathcal D\times\widehat C^3}$ is identically zero (Lemma~\ref{Pflat}), and $R|_{\widehat C^4}$ is parallel in the $\mathcal D$ directions by \eqref{Ka}. Hence, with all derivative slots in $\mathcal D$, their respective derivatives vanish in orders $j\ge0$ and $j\ge1$.
+
+For $X\in\widehat C$ and $Y\in\mathcal D$, the curved component of $\nabla_XY$ is $\dd u(Y)KX$: decompose $Y$ into its $q$, $p$ and flat screen parts, and use full screen parallelism and $w_C=K$. Also for $Z\in\widehat C$, $\nabla_XZ\in\widehat C+\R p$. These facts and the previous vanishing identities imply by induction that for every $m\ge1$
+\begin{align}
+ &(\nabla^mR)(X,Y_2,\ldots,Y_m;Y,Z_1,Z_2,Z_3)\notag\\
+ &\hspace{7mm}=(-1)^m \dd u(Y_2)\cdots\dd u(Y_m)\dd u(Y)
+ R_0(K^mX,Z_1,Z_2,Z_3),\label{indK}
+\end{align}
+where all $Y_j,Y\in\mathcal D$ and $X,Z_j\in\widehat C$. The base $m=1$ follows by differentiating the zero restriction $R|_{\mathcal D\times\widehat C^3}$ in direction $X$. To prove the step, differentiate the zero restriction of $\nabla^{m-1}R$ with all derivative slots in $\mathcal D$ and curvature slots $\mathcal D,\widehat C^3$ in direction $X$. Each derivative-slot replacement can only contribute its curved part $\dd u(Y_j)KX$. Replacements after the first derivative slot have one or more outer $\mathcal D$ derivatives of the lower-order restriction \eqref{indK}. These are zero: the right-hand side of that restriction is $\mathcal D$-parallel by \eqref{Ka}, the parallelism of $\dd u$ and preservation of the two distributions along $\mathcal D$. The curvature-slot replacement of $Y$ gives an all-curved curvature tensor with $m-1\ge1$ derivative slots in $\mathcal D$, also zero. Corrections from the remaining curvature slots are multiples of $p$. The only nonzero possible term is the first derivative-slot replacement, giving the negative of the previous formula with $KX$ in place of $X$. This establishes \eqref{indK}.
+
+Now $\nabla^rR=0$ and taking every $Y_j,Y=q$ in \eqref{indK} gives $R_0(K^rX,Z_1,Z_2,Z_3)=0$. There is no curvature nullity on $C$, so $K^r=0$. Since $K$ is skew-adjoint on a positive definite space, it follows that $K=0$. Thus $w_C=0=b_C$. The full screen parallelism of $C$ and vanishing of the curved component of $\nabla_Yq$ for every ambient $Y$ show that $\widehat C$ is parallel for the ambient connection, as asserted.
+\end{proof}
+
+The constant-rank restriction causes no loss: by \eqref{Ka} the smooth screen tensor $D R_0$ vanishes on a dense open set, and therefore everywhere. Thus $R_0$ is parallel, its relevant ranks are constant locally (in fact under parallel transport), and the canonical projection and all preceding arguments apply around every point. If $C=0$, the splitting assertion is empty; otherwise Lemma~\ref{Kzero} and the local de Rham--Wu theorem give a metric product with the nonflat curved Riemannian symmetric factor. The remaining Lorentzian factor has a parallel null vector and flat Riemannian screen slices. It inherits all vanishing-derivative conditions, and retains the nonzero highest derivative because the Riemannian factor is locally symmetric.
+
+\section{Eliminating the mixed curvature of a flat screen}\label{sec:flat}
+We now work on the residual factor with $R_0=0$. Let $\mathcal F=\curv^{\mathcal S}$ denote the curvature of the metric screen connection, regarded as an $\so(\mathcal S)$-valued covariant two-tensor on the ambient manifold. It is obtained from $\curv$ by restriction to $p^\perp$ in its vector entry and passage to the screen quotient, operations that commute with the induced connections. Hence $\nabla^r\mathcal F=0$, where $\nabla$ here and below includes the appropriate induced screen connection on the output. Define tensors $\mathcal F_j$ recursively by
+\[
+ \mathcal F_0=\mathcal F,\qquad
+ \mathcal F_{j+1}=\operatorname{Alt}_{1,2}\nabla^2\mathcal F_j=\curv\cdot\mathcal F_j.
+\]
+The alternation denotes the difference interchanging the first two slots, with no factor of $1/2$. The last equality is the curvature commutator for the induced tensor connection. In particular it acts on all the existing covariant argument slots and on the output. Consequently $\nabla^{r-2j}\mathcal F_j=0$ whenever the exponent is nonnegative, and
+\begin{equation}\label{Fnil}
+ \mathcal F_{\lceil r/2\rceil}=0.
+\end{equation}
+For odd $r$ the last step follows from the preceding tensor being parallel.
+
+\begin{lemma}\label{flatP}
+If $R_0=0$ on the residual factor, then its screen curvature $\mathcal F$ vanishes identically.
+\end{lemma}
+\begin{proof}
+At a point use the null frame of the preceding sections. Each $\mathcal F_j$ has $j+1$ alternating pairs of covariant ambient slots. We claim it vanishes on $p$ in any slot, and vanishes unless in each pair exactly one argument is $q$ and the other is spatial. This holds for $\mathcal F_0$, since $R_0=0$. For the induction, $\curv(X,Y)$ annihilates $p$ and preserves $p^\perp$, and $\curv(p,Y)=0$, so pairs containing $p$ and internal pairs having two spatial arguments continue to vanish under the curvature action. When the newly added pair consists of two spatial arguments, $\curv(X,Y)$ is a pure null translation: it annihilates $p$, induces the zero endomorphism on $\mathcal S$ by $R_0=0$, and thus maps $q$ to a spatial vector and spatial vectors to multiples of $p$. Its action on the output is zero. On the previously added covariant slots, each substitution either replaces $q$ by a spatial vector (making that pair have two spatial entries), or replaces a spatial vector by $p$. Both vanish by induction. Pairs with two $q$ arguments vanish by alternation. This proves the claim.
+
+Use the sign convention $P_0(X)=\mathcal F(X,q)$. It is the negative of the skew endomorphism previously denoted $P(X)$. In particular it has the same cyclic identity. Each tensor in the recursion is determined by its restrictions to pairs $(X,q)$, with $X$ spatial. Inserting such pairs defines $Q_j$ as an $\so(\mathcal S)$-valued tensor on $\mathcal S^{\otimes(j+1)}$, with $Q_0=P_0$. The curvature action formula and the claim show the exact recurrence
+\begin{equation}\label{Qrec}
+ Q_{j+1}(X,Y_1,\ldots,Y_{j+1})=
+ [P_0(X),Q_j(Y_1,\ldots,Y_{j+1})]
+ -\sum_{i=1}^{j+1} Q_j(Y_1,\ldots,P_0(X)Y_i,\ldots,Y_{j+1}).
+\end{equation}
+In fact $\curv(X,q)$ acts on the screen as $P_0(X)$, and replacements of a $q$ by a spatial vector or a spatial vector by $p$ give zero by the established pair pattern. The commutator term is the action on the output.
+
+At the point in question, regard its screen as an affine Euclidean vector space $E$ with the constant metric connection
+\[
+ \widetilde D_XY=\partial_XY+P_0(X)Y
+\]
+on vector fields, where $P_0:E\to\so(E)$ is extended as a constant coefficient linear map. This connection need not be torsion-free. Regard $P_0$ also as a constant tensor field with one covariant input and output in $\so(E)$. Its full iterated covariant derivatives under $\widetilde D$ are the constant tensors in \eqref{Qrec}. By \eqref{Fnil} some such full derivative vanishes. The affinely parametrized geodesic equation of this metric connection is $x'=v$, $v'=-P_0(v)v$. The Euclidean speed is constant since $P_0(v)$ is skew-adjoint. These geodesics therefore exist for all real parameters: $v$ remains bounded, and $x$ has at most linear growth on finite intervals. Parallel transport is orthogonal. Along each geodesic the parallel-frame components of the constant tensor $P_0$ are polynomials of the parameter by the finite-order derivative vanishing, while their total squared norm is constant. Thus all these components are constant, giving $\widetilde D P_0=0$ in every direction. In particular
+\begin{equation}\label{Palg}
+ P_0(P_0(X)Y)=[P_0(X),P_0(Y)].
+\end{equation}
+
+For the final algebraic step let $L=\ker P_0\subset E$. Equation \eqref{Palg} shows that each $P_0(X)$ preserves $L$, and by skew-adjointness also $L^\perp$. For $X,Y\in L^\perp$, summing \eqref{Palg} in both orders gives $P_0(X)Y+P_0(Y)X\in L\cap L^\perp$, hence zero. The three-tensor $\langle P_0(X)Y,Z\rangle$ on $L^\perp$ is therefore alternating in the first two as well as the last two arguments. Its cyclic identity makes it zero. This proves that $P_0(X)$ annihilates $L^\perp$ for $X\in L^\perp$. For $U,V\in L$ and $X\in L^\perp$, the cyclic identity reduces to $\langle P_0(X)U,V\rangle=0$ since $P_0(U)=P_0(V)=0$. As $P_0(X)$ preserves $L$, it annihilates this subspace too. We conclude $P_0=0$. The argument holds at every point, so $\mathcal F=0$.
+\end{proof}
+
+Flatness of the screen connection implies that the local Lorentzian holonomy consists only of the null translations. We may therefore take the standard pp-wave coordinates \cite{GS},
+\begin{equation}\label{pp}
+ g=2\dd u\dd v+\sum_i(\dd x^i)^2+H(u,x)(\dd u)^2.
+\end{equation}
+Equivalently, take flat spatial coordinates on the slices in a Brinkmann chart. The mixed curvature $
+P_0=0$ states that the spatial derivative of the two-form $\dd_x(A_i\dd x^i)$ vanishes. After removing a spatial gradient from $A$ by the $v$ gauge and making a time-dependent orthogonal change of the $x$ coordinates, the skew linear term in $A$ is removed; this gives \eqref{pp}.
+
+\section{Finite-order symmetric pp-waves}\label{sec:pp}
+It remains to show that the function $H$ in \eqref{pp} is quadratic in $x$. The curvature in the null frame has components, up to the fixed curvature-sign convention, $\frac12H_{ij}(u,x)$ in two $q$ and two spatial slots. Purely spatial covariant derivatives of these components are ordinary spatial derivatives. Therefore $\nabla^r R=0$ implies $\partial_x^rH_{ij}=0$ for all $i,j$, and, in a small product coordinate neighborhood, $H$ is polynomial in $x$ of degree at most $r+1$ with smooth coefficients in $u$.
+
+\begin{lemma}\label{quad}
+If a pp-wave satisfies $\nabla^r R=0$ for a finite $r$, its function $H$ in \eqref{pp} has spatial degree at most two.
+\end{lemma}
+\begin{proof}
+Suppose otherwise, and choose the maximum spatial degree $m\ge3$ on a small $u$ interval and a value $u_0$ where its top homogeneous part $G(x)=H_m(u_0,x)$ is nonzero. For any geodesic with $u'=1$ the transverse equation is
+\[
+ x''=\tfrac12\nabla_xH(u,x).
+\]
+In its parallel frame, the screen basis is fixed modulo $p$, and the parallel null vector $q_\gamma$ can be taken as its tangent minus a constant multiple of $p$. Thus the curvature components in these slots are exactly $\pm\tfrac12 H_{ij}(u,x(u))$. Their $r$th ordinary derivatives along the geodesic vanish. All local initial $x,v=x'$ are permitted, so we obtain the polynomial identity in $x,v$
+\[
+ \left(\partial_u+v\cdot\partial_x+\tfrac12\nabla_xH\cdot\partial_v\right)^r H_{ij}=0.
+\]
+Assign weights $1$ to the $x$ variables and $m/2$ to the $v$ variables. The two leading operators $v\cdot\partial_x$ and $\frac12\nabla_x H_m\cdot\partial_v$ both raise weighted degree by $m/2-1>0$. All other operators raise it less, since $\partial_u$ does not increase weighted degree. The top weighted component of the last identity at $u=u_0$ consequently gives
+\begin{equation}\label{topnewton}
+ \left(v\cdot\partial_x+\tfrac12\nabla G\cdot\partial_v\right)^r G_{ij}=0.
+\end{equation}
+In particular, along each solution of the autonomous homogeneous Newton system $x''=\tfrac12\nabla G(x)$, the Hessian $D^2G(x(t))$ has components polynomial in $t$ of degree at most $r-1$, on the solution's entire maximal interval.
+
+Choose a unit vector $e$ at a positive maximum of $G$ on the unit sphere if it takes positive values, and otherwise at a negative minimum. In either case $G(e)\ne0$ and the homogeneous Lagrange multiplier identity gives
+\[
+ \nabla G(e)=mG(e)e,\qquad e^\mathsf{T}D^2G(e)e=m(m-1)G(e)\ne0.
+\]
+There is a ray solution $x(t)=s(t)e$ with
+\[
+ s''=\tfrac m2 G(e)s^{m-1},\qquad D^2G(x(t))=s(t)^{m-2}D^2G(e).
+\]
+If $G(e)>0$, choose $s(0)>0,s'(0)>0$; the energy identity implies $s'\asymp s^{m/2}$ as $s\to\infty$. As $m>2$, $s$ blows up at a finite positive time. The displayed nonzero Hessian component then also blows up, which is impossible for a polynomial in $t$.
+
+If $G\le0$ everywhere, then $m$ is even, since $G$ is a nonzero homogeneous polynomial. Choose $s(0)=1$, $s'(0)=0$. The energy for $s''=\frac m2G(e)s^{m-1}$ confines both $s$ and $s'$ in bounded sets for all real times, so the solution is global. It is nonconstant by $s''(0)\ne0$; since $m>2$, the displayed Hessian component is also nonconstant near $t=0$. A bounded polynomial on the real line is constant, another contradiction. This proves $m\le2$.
+\end{proof}
+
+We can write $H=x^\mathsf{T}A(u)x+B(u)\cdot x+C(u)$. The usual transverse translation $x=y+b(u)$, with $b$ solving the corresponding inhomogeneous linear equation $b''=A(u)b+\frac12 B(u)$, and a change of $v$ canceling the cross term and the resulting scalar function of $u$, give the normal form $H=y^\mathsf{T}A(u)y$. In this form the spatial Hessian is independent of $x$. The same parallel-frame geodesic argument gives $A^{(r)}(u)=0$. Conversely, the covariant derivative of wave curvature has only the $u$ derivative of $A$ because $\dd u$ and the two-forms $\dd u\wedge\dd x^i$ are parallel. Explicitly, the curvature is a constant signed multiple of the tensor sum $A_{ij}(u)(\dd u\wedge\dd x^i)\otimes(\dd u\wedge\dd x^j)$, so every full $k$th derivative replaces $A$ by $A^{(k)}$ and adds $k$ copies of $\dd u$. This shows both the sufficiency and the exact proper order: $A$ is a symmetric matrix polynomial of degree at most $r-1$, with nonzero degree-$r-1$ coefficient when $\nabla^{r-1}R\ne0$.
+
+Combining Sections~\ref{sec:screen}--\ref{sec:pp} proves the local assertion of Theorem~\ref{main}. We needed the parallel null vector only locally, so the result applies to a non-simply-connected manifold by applying the parallel-null theorem to its universal cover. For the global assertion, the generalized Cahen--Wallach metric \eqref{cw} on $\R^{d+2}$ is geodesically complete and analytic (cf. \cite[Proposition~3.9]{BSS}). Directly, its coordinate $u$ is affine along geodesics, and its transverse geodesic equation is a linear equation with smooth polynomial coefficients, hence has global solutions. The remaining coordinate follows by quadrature. A complete simply connected Riemannian symmetric model is available for the local Riemannian factor. The local isometries to these analytic models make the smooth metric analytic in a compatible atlas, since their transition maps are local isometries of analytic metrics and hence analytic in normal coordinates. The complete simply connected analytic local-isometry extension, in exactly this setting \cite[Lemma~3.10]{BSS}, then extends the local isometry to a global one when $M$ is complete and simply connected.
+
+\appendix
+\section{The parallel-null-direction theorem}\label{appendix}
+For completeness we recall the holonomy argument for the parallel-null-direction theorem proved by He \cite[Theorem~1]{HeNull} (see also \cite{Fei}): a simply connected proper $r$th-order symmetric Lorentzian manifold admits a globally nonzero parallel null vector. This step uses the complete Lorentzian holonomy classification and avoids an order-dependent decomposition of high-rank curvature-derivative modules.
+
+Choose an orthogonal decomposition of the connected holonomy representation into nondegenerate weakly irreducible summands, extending them by parallel transport. The local de Rham--Wu theorem gives a local metric product. All positive definite factors are locally symmetric by \cite{NO,Tanno}; the highest nonzero parallel derivative $T=\nabla^{r-1}R$ is therefore concentrated on the unique Lorentzian summand $L$, of dimension at least two. It suffices to show that the projected holonomy on $L$ fixes a null vector. Suppose it does not. In dimension at least three its Lie algebra is full Lorentz, or one of the two null-line-preserving weakly irreducible types that do not fix a null vector (types 1 and 3; see \cite{BBI,GS,Leistner}). Choose a null frame $p,e_i,q$ with $g(p,q)=1$, and write $A=p\wedge q$, $N_i=p\wedge e_i$, $F_i=q\wedge e_i$, in the convention $(v\wedge w)z=g(v,z)w-g(w,z)v$. Type 1 contains $A$ and every $N_i$; type 3 contains every $N_i$ and an element $A+Z$ where $Z$ is a spatial skew-adjoint endomorphism. These alternatives also apply in dimension three: a proper subalgebra of $\so(1,2)$ is solvable and cannot act irreducibly in dimension three, so a weakly irreducible proper algebra preserves a null line. Its stabilizer is spanned by $A,N_1$; a one-dimensional subalgebra with boost component is conjugate to the pure boost and is not weakly irreducible. Hence in the non-null-fixing case it contains both.
+
+Give the frame an auxiliary positive definite metric $h$ making it orthonormal. On the frame, and hence on its covariant tensor representation, $A$ is $h$-self-adjoint, $N_i^*=-F_i$, $[N_i,F_i]=A$, and $[N_i,F_j]=e_i\wedge e_j$ for $i\ne j$. A spatial rotation $Z$ is $h$-skew-adjoint and commutes with $A$. For a tensor invariant under type 3, $\|(A+Z)T\|_h^2=\|AT\|_h^2+\|ZT\|_h^2=0$, so it is annihilated by $A$ as well as the $N_i$. For either type,
+\[
+ \|F_iT\|_h^2=-\langle T,N_iF_iT\rangle_h=-\langle T,AT\rangle_h=0.
+\]
+Thus $T$ is invariant under the full Lorentz Lie algebra. In dimension two, the projected algebra not fixing a null vector must be the full one-dimensional boost algebra; $T$ is invariant under it as well.
+
+The original Lorentzian tensor pairing may be indefinite. Let $J$ exchange $p,q$ and fix the spatial frame. It is an isometry of the Lorentz form, conjugating the full Lorentz algebra onto itself, and $g(X,Y)=h(JX,Y)$. The tensor $T'=J^*T$ (pullback in all slots) is also full-Lorentz invariant and satisfies $\langle T',T\rangle_g=\|T\|_h^2>0$ at the base point. In the connected holonomy situation it extends by parallel transport to a parallel tensor on $L$, with that contraction constant. Contract its last slots against $U=\nabla^{r-2}R$ restricted to $L$. For the resulting one-form $\alpha$ on $L$,
+\[
+ \alpha_a=T'_{aB}U^B,\qquad(\nabla_c\alpha)_a=T'_{aB}T_c{}^B.
+\]
+The multi-index $B$ consists of all remaining tensor slots, the outer derivative slot comes first, and the contraction is with the nondegenerate metric on $L$. The derivative of $\alpha$ is parallel, with positive trace. If $\dim L\ge3$ it is a full Lorentz-invariant two-tensor, hence $c g|_L$ with $c>0$. For the latter assertion, the dual endomorphism commutes with all spatial rotations, mapping a unit time vector to a multiple of itself, and then commutes with all boosts sending that vector to spatial basis vectors; it is therefore scalar.
+
+On a Lorentzian local factor let $W=\alpha^\sharp$. Then $\nabla W=cI$, so $\Lie_W\curv=0$ for the $(1,3)$ curvature tensor and $\nabla_W\curv=-2c\curv$. Writing $Z_k=(\nabla^k\curv)(W^k)$, the identity $\nabla_W Z_k=Z_{k+1}+kcZ_k$ gives $Z_k=(-c)^k(k+1)!\curv$. Since $\nabla^rR=0$ this forces curvature zero, contradicting its nonzero highest derivative on $L$. In dimension two, $\nabla\alpha$ is parallel with nonzero trace (it need not be symmetric), so $\curv(X,Y)\alpha=0$. On an open set of nonzero Gauss curvature the curvature endomorphism of an orthonormal frame is invertible, implying $\alpha=0$ and then $\nabla\alpha=0$ there; this contradicts the nonzero trace. Such an open set must exist because the highest derivative on $L$ is nonzero. The supposition of no fixed null vector is false. Connected holonomy fixes the resulting null vector, which extends to a global nonzero parallel field on the simply connected manifold.
+
+\paragraph{Acknowledgments.} AI tools assisted the research and manuscript preparation.
+\begin{thebibliography}{12}
+\bibitem{AG} D. V. Alekseevsky and A. S. Galaev, Two-symmetric Lorentzian manifolds, \emph{J. Geom. Phys.} \textbf{61} (2011), 2331--2340.
+\bibitem{BBI} L. B\'erard-Bergery and A. Ikemakhen, On the holonomy of Lorentzian manifolds, in \emph{Differential Geometry: Geometry in Mathematical Physics and Related Topics}, Proc. Sympos. Pure Math. \textbf{54}, Part 2, AMS, 1993, 27--40.
+\bibitem{BSS} O. F. Blanco, M. S\'anchez and J. M. M. Senovilla, Structure of second-order symmetric Lorentzian manifolds, \emph{J. Eur. Math. Soc.} \textbf{15} (2013), 595--634. \url{https://doi.org/10.4171/JEMS/368}.
+\bibitem{Fei} F. D. Fei, A parallel null vector in every proper higher-order symmetric Lorentzian manifold, manuscript (2027).
+\bibitem{HeNull} Z. He, Global parallel null fields in simply connected Lorentzian manifolds of proper higher-order symmetry, WRS-P005443, 10 December 2026. \href{https://worldresearchstate.com/research/papers/WRS-P005443/v/1/paper.pdf}{Version 1}; \href{https://doi.org/10.5281/zenodo.25032007}{doi:10.5281/zenodo.25032007}.
+\bibitem{G3} A. S. Galaev, Classification of third-order symmetric Lorentzian manifolds, \emph{Classical Quantum Gravity} \textbf{32} (2015), 025001. \url{https://doi.org/10.1088/0264-9381/32/2/025001}.
+\bibitem{GS} A. S. Galaev, Holonomy groups of Lorentzian manifolds, \emph{Russian Math. Surveys} \textbf{70} (2015), 249--298. \url{https://doi.org/10.1070/RM2015v070n02ABEH004947}.
+\bibitem{Leistner} T. Leistner, On the classification of Lorentzian holonomy groups, \emph{J. Differential Geom.} \textbf{76} (2007), 423--484.
+\bibitem{NO} K. Nomizu and H. Ozeki, A theorem on curvature tensor fields, \emph{Proc. Nat. Acad. Sci. U.S.A.} \textbf{48} (1962), 206--207.
+\bibitem{Sen24} J. M. M. Senovilla, Semi-Riemannian manifolds with linear differential conditions on the curvature, \emph{Anal. Math. Phys.} \textbf{14} (2024), Art. 63. \url{https://doi.org/10.1007/s13324-024-00923-0}.
+\bibitem{Tanno} S. Tanno, Curvature tensors and covariant derivatives, \emph{Ann. Mat. Pura Appl.} \textbf{96} (1972), 233--241.
+\end{thebibliography}
+\end{document}

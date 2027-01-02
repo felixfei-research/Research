@@ -1,0 +1,161 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Id}{\operatorname{Id}}
+\title{Discontinuous Euclidean transport density for continuous data}
+\author{Felix Dongting Fei}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct two continuous compactly supported probability densities in $\R^3$ whose distance-cost optimal transport density admits no continuous representative. The supports may be disjoint; adding a common density gives the same counterexample with positive interior densities and identical convex supports. The construction uses a normal tube to a $C^{1,1}$ graph whose Hessian near a point oscillates between traceless matrices. The source and target masses match along every normal ray, while the density midway through the gap has two different limiting values. This answers negatively the continuity question posed by Santambrogio.
+\end{abstract}
+
+\section{Introduction}
+For probability measures $\mu,\nu$ on a compact convex subset $\Omega$ of $\R^d$, the Monge--Kantorovich problem for the distance cost minimizes $\int |x-y|\,d\gamma(x,y)$ over the set of couplings $\Pi(\mu,\nu)$. Associated with an optimal coupling $\gamma$ is the transport density, the positive measure defined by
+\begin{equation}\label{density}
+ \int \varphi\,d\sigma_\gamma
+ =\int_{\Omega\times\Omega}|x-y|\int_0^1
+ \varphi((1-\lambda)x+\lambda y)\,d\lambda\,d\gamma(x,y).
+\end{equation}
+When at least one marginal is absolutely continuous the transport density is independent of the optimal coupling; see \cite[Theorem 4.14]{San15} and the references therein. In this setting it is also absolutely continuous.
+
+Regularity perpendicular to the transport rays is more delicate than regularity along the rays. Buttazzo and Stepanov \cite[Section 3, Example 1]{BS03} observed that smoothness of the densities on their individual supports need not suffice for continuity if the geometry of those supports is discontinuous. In their example, the density in the gap between a strip of varying width and its translate is a transverse integral of the source density. That integral is continuous if the source density extended by zero is continuous on the ambient domain. Fragalà, Gelli and Pratelli \cite[Theorem 8.3]{FGP05} proved continuity in the planar case of strictly separated convex supports with positive continuous densities and raised the question of weaker assumptions. Santambrogio \cite[\S4.3, Open Problem on continuity of the transport density]{San15} asked whether continuous ambient densities always give a continuous transport density. Dweik \cite[Propositions 2.1 and 2.3, Corollaries 2.2 and 2.4]{Dweik18} established losses of Sobolev and Hölder regularity, including from smooth inputs. These examples do not establish discontinuity for continuous ambient densities.
+
+\begin{theorem}\label{main}
+There exist nonnegative continuous probability densities $f^+,f^-$ on $\R^3$ with compact, strictly separated supports such that the transport density of every optimal coupling for cost $|x-y|$ has no continuous representative on a compact convex domain containing the supports.
+\end{theorem}
+
+The phenomenon occurs at an interior point of the gap, not at the boundary of either support. In the construction the unit ray direction is Lipschitz; it is the transverse Jacobian that oscillates. Its oscillatory factor occurs equally in the two masses used to balance a ray, but survives in the transport density between them.
+
+\section{An oscillatory normal tube}
+Let $B=\operatorname{diag}(1,-1)$ on $\R^2$. Fix $r_0>0$ with $2r_0<e^{-2}$ and a smooth cutoff $0\leq\eta\leq1$, equal to one on $[0,r_0]$ and vanishing for $r\geq2r_0$. For $0<r<2r_0$ put
+\[
+ a(r)=\frac{\kappa}{2}\eta(r)\bigl(1+\sin(\log\log(1/r))\bigr),
+\]
+and set $a(r)=0$ beyond the cutoff. Here $\kappa>0$ will be chosen sufficiently small. Then $0\leq a\leq\kappa$, and
+\begin{equation}\label{osc}
+ \liminf_{r\downarrow0}a(r)=0,\qquad
+ \limsup_{r\downarrow0}a(r)=\kappa,\qquad
+ ra'(r),\ r^2a''(r)\longrightarrow0 .
+\end{equation}
+The derivative limits follow by differentiating $\log\log(1/r)$; the corresponding scaled derivatives are bounded by constants times $\kappa$ on the whole support.
+
+Define $g(0)=0$ and $g(z)=\tfrac12 a(|z|)z^TBz$ for $z\neq0$. This is a compactly supported $C^{1,1}$ function, smooth off the origin. In fact
+\[
+ |g(z)|\leq \tfrac12\kappa|z|^2,\qquad
+ \nabla g(z)=a(|z|)Bz+O(|z|^2|a'(|z|)|)
+\]
+and, writing $r=|z|$,
+\begin{equation}\label{hessian}
+ D^2g(z)=a(r)B+O(r|a'(r)|+r^2|a''(r)|)=a(r)B+o(1)
+ \quad(z\to0).
+\end{equation}
+The bounded Hessian on $\R^2\setminus\{0\}$ gives a global Lipschitz bound for $\nabla g$ by integration along segments, splitting any segment through the origin. The $C^1$ norm and Lipschitz constant of $\nabla g$ are bounded by $C\kappa$.
+
+Let $G=\{(z,g(z)):z\in\R^2\}$, and let
+\[
+ n(z)=\frac{(-\nabla g(z),1)}{\sqrt{1+|\nabla g(z)|^2}},\qquad
+ F(z,t)=(z,g(z))+t n(z),\quad -1<t<1.
+\]
+The normal field is Lipschitz, with $\|n-e_3\|_\infty+\operatorname{Lip}(n)\leq C\kappa$. On the slab $\R^2\times(-1,1)$ the Lipschitz constant of $F-\Id$ is at most $C\kappa$: for $(z,t)$ and $(z',t')$ the difference is bounded by
+\[
+ (\operatorname{Lip}(g)+\operatorname{Lip}(n))|z-z'|
+ +\|n-e_3\|_\infty |t-t'|.
+\]
+Choose $\kappa>0$ small enough that $C\kappa<1/2$ and $\kappa<1/4$. Thus $F$ is bi-Lipschitz onto its open image $U$, with lower and upper Lipschitz bounds $1/2$ and $3/2$. For $z\neq0$ the map is smooth and its Jacobian $J(z,t)=|\det DF(z,t)|$ satisfies $1/8\leq J\leq27/8$. The set of points with $z=0$ has measure zero, as does its image, so $J$ can be assigned any positive value there for purposes of the area formula.
+
+The signed distance $d_G$ to $G$, positive above and negative below the graph, satisfies
+\begin{equation}\label{signed}
+ d_G(F(z,t))=t .
+\end{equation}
+Indeed the graph is closed and a nearest point $(w,g(w))$ to $F(z,t)$ exists. The first-order condition gives $F(z,t)=F(w,s)$ for some $|s|\leq |t|<1$; injectivity gives $w=z,s=t$, proving uniqueness of the nearest point and the unsigned distance formula. The sign is as stated: the difference between the third coordinate of $F(z,t)$ and the graph height at its first two coordinates has positive derivative at $t=0$, and cannot vanish for $t\neq0$. The signed distance is globally $1$-Lipschitz. On a single side this is the distance estimate, and for points on opposite sides their joining segment meets the graph, so the sum of the two distances is at most the segment length.
+
+Since $\nabla g(z)=O(r)$, $n(z)=e_3+O(r)$ and $Dn(z)=\binom{-D^2g(z)}{0}+o(1)$ as $z\to0$, differentiation of $F$ and \eqref{hessian} give
+\[
+ DF(z,t)=\operatorname{diag}(I_2-t a(r)B,1)+o(1)
+\]
+uniformly for $|t|<1$. Hence
+\begin{equation}\label{jac}
+ J(z,t)=1-a(r)^2t^2+o(1)
+\end{equation}
+uniformly in $t$ on the slab. In particular $J(z,0)\to1$.
+
+\section{Continuous marginals and their optimal couplings}
+Choose $\alpha\in C_c^\infty((-3/4,-1/2))$, $\alpha\geq0$, with $\int\alpha=1$, and put $\beta(t)=\alpha(-t)$. Let $\chi\in C_c^\infty(\R^2)$ be nonnegative and equal to one near the origin. Set, for $z\neq0$,
+\[
+ A(z)=\int_{-1}^1\alpha(s)J(z,s)\,ds,\qquad
+ D(z)=\int_{-1}^1\beta(t)J(z,t)\,dt,\qquad
+ c(z)=\frac{A(z)}{D(z)}.
+\]
+Both integrals are bounded above and away from zero and are smooth off $z=0$. From \eqref{jac} and reflection of the bumps,
+\begin{equation}\label{balance}
+ A(z)=1-a(r)^2m_2+o(1),\qquad
+ D(z)=1-a(r)^2m_2+o(1),\qquad
+ m_2=\int s^2\alpha(s)\,ds>0 .
+\end{equation}
+It follows that $c(z)\to1$ as $z\to0$, and we set $c(0)=1$. This makes $c$ continuous, though the individual integrals $A$ and $D$ need not be continuous at zero.
+
+With $M=\int_{\R^2}\chi(z)A(z)\,dz>0$, define
+\begin{equation}\label{marg}
+ f^+(F(z,t))=\frac{\chi(z)\alpha(t)}{M},\qquad
+ f^-(F(z,t))=\frac{\chi(z)c(z)\beta(t)}{M},
+\end{equation}
+and extend both by zero outside $U$. The two functions are continuous on all of $\R^3$ because the formula in the coordinates $(z,t)$ is continuous, $F^{-1}$ is continuous, and the supports are compact subsets of $U$. Their supports are separated by the signed distance, and the area formula gives $\int f^+=\int f^-=1$, using $cD=A$. Fix a compact ball $\Omega$ containing both supports and the origin in its interior.
+
+Consider the measure in $(z,s,t)$ given by
+\[
+ \frac{\chi(z)}{M}\frac{\alpha(s)J(z,s)c(z)\beta(t)J(z,t)}{A(z)}
+ \,dz\,ds\,dt .
+\]
+Push this measure forward under the map $(z,s,t)\mapsto(F(z,s),F(z,t))$. Integrating out either of $s,t$ verifies the marginals \eqref{marg}. The function $u=-d_G$ is globally $1$-Lipschitz, and along every pair of this coupling
+\[
+ u(F(z,s))-u(F(z,t))=t-s=|F(z,s)-F(z,t)|,
+\]
+so the coupling attains the dual lower bound and is optimal.
+
+For any other optimal coupling the same dual equality must hold almost everywhere. Its pairs $(x,y)$ have $x$ below and $y$ above the graph. Their joining segment meets $G$ at a point $q$, and
+\[
+ \dist(x,G)+\dist(y,G)\leq |x-q|+|y-q|=|x-y|.
+\]
+Dual equality requires equality here, so $q$ is a nearest graph point to both $x$ and $y$. The nearest points in the tube are unique; thus $x=F(z,s)$ and $y=F(z,t)$ for the same $z$. In particular every optimal coupling is carried by these normal rays, with $s<-1/2$ and $t>1/2$.
+
+\section{Discontinuity of the transport density}
+Let $U_0$ be the image under $F$ of the subslab $\R^2\times(-1/4,1/4)$. Take a continuous test function with compact support in $U_0\cap\operatorname{int}\Omega$. For each equality pair the segment integral in \eqref{density}, after multiplication by $|x-y|$, becomes $\int_{-1/4}^{1/4}\varphi(F(z,\tau))\,d\tau$. The marginal distribution of $z$ is $\chi(z)A(z)\,dz/M$ by \eqref{marg}. Consequently, for every optimal coupling,
+\[
+ \int\varphi\,d\sigma_\gamma
+ =\frac1M\int_{\R^2}\chi(z)A(z)\int_{-1/4}^{1/4}\varphi(F(z,\tau))\,d\tau\,dz .
+\]
+The area formula now identifies the density on $U_0\cap\operatorname{int}\Omega$, off the axis, as the smooth function
+\begin{equation}\label{flux}
+ \sigma_\gamma(F(z,\tau))=\frac{\chi(z)A(z)}{M J(z,\tau)}\qquad (z\neq0).
+\end{equation}
+In particular on the graph near zero, using \eqref{balance},
+\[
+ \sigma_\gamma(F(z,0))=\frac1M\bigl(1-a(r)^2m_2+o(1)\bigr).
+\]
+There are nonzero $z$ tending to zero for which $a(r)=0$, and others for which $a(r)=\kappa$. The corresponding limits in the above display are $M^{-1}$ and $M^{-1}(1-\kappa^2m_2)$, which are distinct. A continuous representative would have to agree pointwise with \eqref{flux} on the open punctured tube, since both would be continuous there and agree almost everywhere. The different limits at $F(0,0)=0$ exclude such a representative and prove Theorem~\ref{main}.
+
+\begin{corollary}
+The counterexample can be chosen with identical convex supports and densities positive at every interior point of those supports.
+\end{corollary}
+\begin{proof}
+Let $w$ be a smooth probability density supported on a closed ball containing the original supports in its interior, with $w>0$ throughout the ball's interior. Replace $f^\pm$ by $(f^\pm+w)/2$. The mixture of half the original optimal coupling with half the diagonal coupling of $w$ is still optimal, since it attains the bound from the same potential $u$. Its transport density is $\sigma_\gamma/2$, the diagonal contribution being zero. The classical uniqueness of transport density for absolutely continuous marginals \cite[Theorem 4.14]{San15} proves the assertion.
+\end{proof}
+
+\section*{Disclosure} AI assistance was used in the mathematical development and preparation of this manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{BS03} G. Buttazzo and E. Stepanov, On regularity of transport density in the Monge--Kantorovich problem, \emph{SIAM J. Control Optim.} \textbf{42} (2003), 1044--1055. \href{https://doi.org/10.1137/S036301290138568X}{doi:10.1137/S036301290138568X}.
+\bibitem{Dweik18} S. Dweik, Lack of regularity of the transport density in the Monge problem, \emph{J. Math. Pures Appl.} \textbf{118} (2018), 219--234. \href{https://arxiv.org/abs/1704.07180}{arXiv:1704.07180}.
+\bibitem{FGP05} I. Fragalà, M. S. Gelli and A. Pratelli, Continuity of an optimal transport in Monge problem, \emph{J. Math. Pures Appl.} \textbf{84} (2005), 1261--1294. \href{https://doi.org/10.1016/j.matpur.2005.02.002}{doi:10.1016/j.matpur.2005.02.002}.
+\bibitem{San15} F. Santambrogio, \emph{Optimal Transport for Applied Mathematicians: Calculus of Variations, PDEs, and Modeling}, Springer, 2015. \href{https://doi.org/10.1007/978-3-319-20828-2}{doi:10.1007/978-3-319-20828-2}.
+\end{thebibliography}
+\end{document}

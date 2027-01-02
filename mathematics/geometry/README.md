@@ -24,6 +24,10 @@ The [capillary Santaló inequality](capillary-santalo-all-acute/README.md) holds
 - [Lu–Rowlett’s signed mean-curvature conjecture and discrete spectrum in quantum layers](lu-rowlett-quantum-layer-conjecture/README.md)
 - [Large systoles and isometries of nonorientable orbifold covers](regular-nonorientable-orbifold-covers/README.md)
 
+**[Classification of higher-order symmetric Lorentzian manifolds](higher-order-symmetric-lorentzian-classification/README.md).** Every proper higher-order symmetric Lorentzian metric is locally a symmetric Riemannian factor times a polynomial Cahen–Wallach wave; global splitting under completeness and simple connectivity. New classification for order r≥4; uses He’s parallel-null-vector theorem.
+
+**[A four-dimensional counterexample to Gaussian spectral comparison with separate curvature bounds](four-dimensional-milman-gaussian-spectral-counterexample/README.md).** Smooth four-dimensional counterexamples to Milman’s separate Ricci and potential-Hessian Gaussian comparison, arbitrarily close to Euclidean geometry. Uses the Lin–Wang–Xu sphere counterexample; earlier higher-dimensional work by Aryan.
+
 ## Tiling spectra
 
 **[Robinson triangles](robinson-triangle-spectral-gap/README.md).** The combinatorial Laplacian of the Robinson triangle tile graph has no spectrum in (1071/400, 1079/400).
@@ -31,6 +35,8 @@ The [capillary Santaló inequality](capillary-santalo-all-acute/README.md) holds
 ## Minimal surfaces
 
 **[Boundary limits of minimal graphs](hyperbolic-minimal-graph-fatou/README.md).** Every bounded entire minimal graph over the hyperbolic plane has finite nontangential limits almost everywhere for arclength on the ideal circle.
+
+**[The maximal measure of infinite radial values of a minimal graph](euclidean-minimal-graph-infinite-radial-measure/README.md).** For minimal graphs over the unit disk, either infinite radial limit occupies at most half the boundary; sharp and extended to smooth Riemannian domains. Collin–Rosenberg’s conjecture and sharp example.
 
 ---
 

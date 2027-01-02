@@ -1,0 +1,149 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.14in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathcal E}
+\newcommand{\B}{\mathbb B}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dV}{\,dV}
+\newcommand{\ds}{\,d\sigma}
+\newcommand{\divg}{\operatorname{div}}
+\title{The maximal measure of infinite radial values\newline of a minimal graph}
+\author{Felix Dongting Fei}
+\date{January 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+A conjecture of Collin and Rosenberg asserts that the set of boundary directions in which a minimal graph over the Euclidean unit disk has radial limit $+\infty$ has angular measure at most $\pi$. We prove the conjecture by showing that the weak normal trace of the normalized gradient is saturated on the set of infinite values. The same argument applies to normal limits on arbitrary compact Riemannian domains with smooth boundary and integrable prescribed graph mean curvature. In particular, on each such minimal graph either sign of infinity occupies at most half the boundary measure. The planar bound is sharp by Collin and Rosenberg's example.
+\end{abstract}
+
+\section{Introduction}
+For a classical minimal graph $u$ on the Euclidean disk $\B^2$, write
+\[
+E_+(u)=\{\theta\in[0,2\pi): \lim_{r\uparrow1}u(r\cos\theta,r\sin\theta)=+\infty\}.
+\]
+Collin and Rosenberg \cite[p.~2358]{CR} conjectured that the maximum of the Lebesgue measure of this set is $\pi$. They established the existence of extended radial limits almost everywhere, and in Section~4 of their paper constructed a graph on the disk with both the positive and negative infinite-limit sets of angular measure $\pi$. The latter construction alone does not give the upper bound for every graph. The conjecture is separate from their question about bounded minimal graphs on the complete hyperbolic disk.
+
+Boundary flux is traditionally used to control prescribed infinite values on arcs in the Jenkins--Serrin problem. Here the infinite-limit set is merely measurable; there need not be any relatively open arc on which the graph tends uniformly to infinity. We show that saturation of boundary flux nevertheless follows on the whole infinite-limit set. The mechanism is the combination of the first-variation identity with a sequence of bounded truncations supported in heights tending to infinity. The radial-existence argument below recalls the bounded-composition method of Collin--Rosenberg \cite[Section~3]{CR}, also developed for more general divergence-form operators by Espinar--Rosenberg \cite{ER}. Weak normal traces and the relation between their saturation and vertical contact for prescribed mean curvature equations are studied in \cite{LS,LS2}. Unlike the extremal-domain results in those works, we do not require the total mean-curvature flux to equal the boundary measure: we derive saturation on the measurable infinite-value subset of the boundary itself.
+
+\begin{theorem}\label{main}
+Let $(M,g)$ be a compact smooth Riemannian manifold of dimension $n\ge2$ with nonempty smooth boundary, and let $u\in C^2(M^\circ)$ satisfy
+\begin{equation}\label{pde}
+X=\frac{\nabla_g u}{\sqrt{1+|\nabla_g u|_g^2}},\qquad \divg_g X=f,\qquad f\in L^1(M).
+\end{equation}
+Here the prescribed curvature is normalized by the divergence in \eqref{pde}. Let $\nu$ denote the outward unit normal, $F_t(y)=\exp_y(-t\nu_y)$ the inward normal collar, and let
+\[
+\E_\pm=\{y\in\partial M:\lim_{t\downarrow0}u(F_t(y))=\pm\infty\}.
+\]
+The extended normal limit exists at $d\sigma$-almost every boundary point. The weak normal trace $q\in L^\infty(\partial M)$ of $X$ has $|q|\le1$ and satisfies
+\begin{equation}\label{sat}
+ q=1\quad\text{a.e. on }\E_+,\qquad q=-1\quad\text{a.e. on }\E_-,\qquad \int_{\partial M}q\ds=\int_M f\dV.
+\end{equation}
+Consequently,
+\begin{equation}\label{bounds}
+ \sigma(\E_+)\le \tfrac12\Big(\sigma(\partial M)+\int_M f\dV\Big),\qquad
+ \sigma(\E_-)\le \tfrac12\Big(\sigma(\partial M)-\int_M f\dV\Big).
+\end{equation}
+Moreover, if $X_t(y)$ denotes $X(F_t(y))$ transported parallel along the normal geodesic to $y$, then
+\begin{equation}\label{strong}
+ \lim_{t\downarrow0}\int_{\E_\pm}|X_t\mp\nu|_g^2\ds=0.
+\end{equation}
+\end{theorem}
+
+The normal collar of the unit sphere is exactly its radial approach. In particular the case $f=0$, $M=\overline{\B^n}$ proves the upper bound of half the sphere area in every Euclidean ball dimension. At $n=2$ the conjectured angular bound $\pi$ follows; sharpness is the already known example in \cite[Section~4]{CR}.
+
+\section{Truncations and normal flux}
+Use a normal collar $F:[0,t_0)\times\partial M\to M$ with $t_0>0$ small. The region $M_t$ obtained by removing the collar with parameter $s<t$ is compactly contained in the interior of $M$, and its boundary is $F_t(\partial M)$ with outward normal $\nu_t=-\partial_t F_t$. The boundary Jacobian $J_t$ of $F_t$ tends uniformly to $1$ as $t\downarrow0$. Volume in the collar is $J_t\,dt\,d\sigma$; in particular $J_t$ is bounded above and below by positive constants after reducing $t_0$. Write
+\[
+ q_t(y)=\langle X(F_t(y)),\nu_t(F_t(y))\rangle_g,
+ \qquad |q_t(y)|\le1.
+\]
+Let $\psi:\R\to[0,1]$ be smooth, nondecreasing and have bounded derivative. For $w=\psi(u)$ set $s=|\nabla_g u|_g$. The inequalities
+\[
+ X\cdot\nabla_g w=\psi'(u)\frac{s^2}{\sqrt{1+s^2}}\ge0,
+ \qquad
+ 0\le |\nabla_g w|_g-X\cdot\nabla_g w\le\psi'(u)
+\]
+follow since $0\le s-s^2/\sqrt{1+s^2}\le1$ for all $s\ge0$. Integrating the first-variation identity over $M_t$ gives
+\begin{equation}\label{flux}
+ \int_{M_t} X\cdot\nabla_g w\dV
+ =\int_{\partial M}w(F_t(y))q_t(y)J_t(y)\ds-\int_{M_t}wf\dV.
+\end{equation}
+The right side is bounded above independently of $t$ by a constant depending only on the collar and $\|f\|_{L^1}$. The two inequalities and monotone convergence of the integral of the nonnegative integrands over $M_t\uparrow M^\circ$ imply
+\begin{equation}\label{finite}
+ \int_M |\nabla_g w|_g\dV<\infty.
+\end{equation}
+In particular $w\in W^{1,1}(M^\circ)$; no global integrability of $u$ or $\nabla_g u$ has been assumed.
+
+Apply this first with $\psi(s)=\frac12+\frac1\pi\arctan s$. Since the derivative of $w(F_t(y))$ with respect to $t$ has absolute value at most $|\nabla_g w(F_t(y))|_g$, \eqref{finite} and the positive lower bound for $J_t$ ensure that almost every inward normal has finite total variation of $w$ for $0<t<t_0$. As $w$ is bounded, the limit exists along almost every whole normal. The chosen $\psi$ is a strictly increasing homeomorphism from $\R$ to $(0,1)$, extending to an order-preserving homeomorphism of the extended reals with $[0,1]$. Hence $U(y)=\lim_{t\downarrow0}u(F_t(y))$ exists in $[-\infty,+\infty]$ almost everywhere. Its values, and thus $\E_\pm$, are measurable. We may assign any finite value on the exceptional null set.
+
+For every sequence $t_j\downarrow0$, weak-star sequential compactness of the unit ball of $L^\infty(\partial M)$ (the predual $L^1$ is separable) yields a subsequence with $q_{t_j}\rightharpoonup^* q$. For any smooth function $a$ on $M$, integrating $\divg_g(aX)$ gives
+\[
+\int_{\partial M}a(F_{t_j})q_{t_j}J_{t_j}\ds
+ =\int_{M_{t_j}}\big(X\cdot\nabla_g a+af\big)\dV.
+\]
+Smoothness on compact $M$ and $J_{t_j}\to1$ imply on passing to the limit that
+\begin{equation}\label{trace}
+ \int_{\partial M}a|_{\partial M}\,q\ds=\int_M\big(X\cdot\nabla_g a+af\big)\dV.
+\end{equation}
+Every smooth boundary function extends smoothly to $M$, and such functions are dense in $L^1(\partial M)$. Thus $q$ is independent of the selected subsequence. The same compactness argument proves weak-star convergence as $t\downarrow0$ without passing to a subsequence: otherwise some $L^1$ test would furnish a sequence failing convergence and then a convergent subsequence, a contradiction. Formula \eqref{trace} characterizes the weak normal trace. In particular taking $a=1$ gives the flux identity in \eqref{sat}.
+
+Fix now a smooth nondecreasing function $\eta:\R\to[0,1]$ with $\eta=0$ on $(-\infty,0]$ and $\eta=1$ on $[1,+\infty)$. Put $w_k=\eta(u-k)$ for positive integers $k$, and $g_k=\eta(U-k)$, with the natural extended values at infinity. The earlier inequalities improve to
+\begin{equation}\label{gap}
+ 0\le |\nabla_g w_k|_g-X\cdot\nabla_g w_k
+ \le \|\eta'\|_{\infty}\,\boldsymbol 1_{\{k<u<k+1\}}.
+\end{equation}
+All integral identities for $w_k$ are valid by the truncation estimate \eqref{finite}. For each fixed $k$, the radial (normal) trace $w_k(F_t)\to g_k$ strongly in $L^1(\partial M)$ by dominated convergence. Passing $t\downarrow0$ in \eqref{flux} using this strong convergence, weak-star convergence of $q_t$, and $J_t\to1$ gives
+\begin{equation}\label{kw}
+ \int_M X\cdot\nabla_g w_k\dV=\int_{\partial M}g_kq\ds-\int_Mw_kf\dV.
+\end{equation}
+
+Let $N$ be a smooth vector field on $M$, satisfying $|N|_g\le1$ everywhere and $N=\nu$ on the boundary. Such a field is obtained by multiplying the outward unit normal to collar slices by a smooth cutoff supported in the collar, extending it by zero to the rest of $M$. Since $\|\divg_g N\|_\infty<\infty$, the identical flux computation for $w_kN$, with $N=\nu_t$ for sufficiently small $t$, yields
+\begin{equation}\label{lb}
+ \int_M|\nabla_g w_k|_g\dV\ge\int_MN\cdot\nabla_g w_k\dV
+ =\int_{\partial M}g_k\ds-\int_M w_k\divg_g N\dV.
+\end{equation}
+Combining \eqref{gap}, \eqref{kw}, and \eqref{lb} proves
+\[
+\int_{\partial M}g_k(1-q)\ds\le
+\int_M w_k(\divg_g N-f)\dV+\|\eta'\|_\infty\,\operatorname{Vol}_g\{k<u<k+1\}.
+\]
+Because $u$ is finite at every interior point, $w_k\to0$ there, and the layer indicator tends pointwise to zero. The two terms on the right tend to zero by dominated convergence, using $f\in L^1(M)$ and compactness of $M$. Meanwhile $g_k\to\boldsymbol1_{\E_+}$ pointwise almost everywhere, and $0\le1-q\le2$. Thus
+\[
+0\le\int_{\E_+}(1-q)\ds\le0.
+\]
+This gives $q=1$ almost everywhere on $\E_+$. Applying the same argument to $-u$ and $-f$, with normal trace $-q$, gives $q=-1$ on $\E_-$. The bounds \eqref{bounds} now follow from $|q|\le1$ and the flux identity in \eqref{sat}.
+
+Finally, $\nu_t$ is parallel along the normal geodesic. Parallel transport is an isometry, so for each sign
+\[
+ |X_t\mp\nu|_g^2\le2(1\mp q_t).
+\]
+Testing weak-star convergence against the characteristic function of $\E_\pm$ and using \eqref{sat} proves \eqref{strong}. This completes the proof of Theorem~\ref{main}.
+
+\section{A localized form on the Euclidean disk}
+The flux saturation also controls the angular distribution, rather than just the total measure, of either infinite-limit set.
+\begin{corollary}\label{local}
+Let $u$ be a classical minimal graph on $\B^2$ and $I$ a proper closed circular arc with length $\ell\in(0,2\pi)$. Then
+\[
+ |E_\pm(u)\cap I|\le\frac{\ell+2\sin(\ell/2)}{2}.
+\]
+Together with the global bound, this excludes, for example, an infinite radial-limit set of either sign occupying almost every point of a nontrivial circular arc.
+\end{corollary}
+\begin{proof}
+For $r<1$, consider the region bounded by the scaled arc $rI$ and its straight chord in $\B^2$. The divergence theorem and $|X|\le1$ give
+\[
+ \left|r\int_I X(ry)\cdot y\ds\right|\le2r\sin(\ell/2).
+\]
+Here $d\sigma$ is arclength on $S^1$. Dividing by $r$ and taking the weak-star limit of the normal trace yields $|\int_I q\,d\sigma|\le2\sin(\ell/2)$. Since $q=1$ on $E_+$ and $q\ge-1$ everywhere, $2|E_+\cap I|-\ell\le\int_Iq\,d\sigma$. Apply the analogous inequality to $-q$ for $E_-$. The last assertion follows since $2\sin(\ell/2)<\ell$ for every $0<\ell<2\pi$.
+\end{proof}
+
+\paragraph{Acknowledgments.} AI tools assisted the research and manuscript preparation.
+\begin{thebibliography}{9}
+\bibitem{CR} P. Collin and H. Rosenberg, Asymptotic values of minimal graphs in a disc, \emph{Ann. Inst. Fourier} \textbf{60} (2010), 2357--2372. \url{https://doi.org/10.5802/aif.2610}.
+\bibitem{ER} J. M. Espinar and H. Rosenberg, Fatou's theorem and minimal graphs, \emph{J. Math. Pures Appl.} \textbf{93} (2010), 436--448. \url{https://doi.org/10.1016/j.matpur.2009.08.008}.
+\bibitem{LS} G. P. Leonardi and G. Saracco, The prescribed mean curvature equation in weakly regular domains, \emph{NoDEA Nonlinear Differential Equations Appl.} \textbf{25} (2018), Art.~9. \url{https://doi.org/10.1007/s00030-018-0500-3}.
+\bibitem{LS2} G. P. Leonardi and G. Saracco, Rigidity and trace properties of divergence-measure vector fields, \emph{Adv. Calc. Var.} \textbf{15} (2022), 133--149. \url{https://doi.org/10.1515/acv-2019-0094}.
+\end{thebibliography}
+\end{document}

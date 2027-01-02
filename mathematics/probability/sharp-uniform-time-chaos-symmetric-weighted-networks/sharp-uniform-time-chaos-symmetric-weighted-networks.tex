@@ -1,0 +1,371 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Law}{\mathrm{Law}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\title{Sharp uniform-in-time propagation of chaos on symmetric weighted networks}
+\author{Felix Dongting Fei}
+\date{January 2, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove sharp time-uniform local relative entropy bounds for interacting diffusions on arbitrary finite symmetric weighted networks with uniformly strongly convex confinement and convex even pair interactions, at arbitrary interaction strength. Writing $s_i=\sum_j a_{ij}^2$ for the squared row mass of the substochastic interaction matrix, the mean entropy of a uniformly sampled $k$-particle marginal is bounded by a constant times
+$\frac{k(k-1)}{n(n-1)}\sum_i s_i+\frac{k}{n}\sum_i s_i^2$.
+The result permits heterogeneous potentials, independent Gaussian initial laws and unbounded Lipschitz forces. It is sharp for every network and every sample size, as shown by a quadratic Gaussian model at any fixed positive time. The proof uses graph-sensitive off-diagonal estimates on Gaussian derivatives of the particle flow and a conditional-force estimate obtained by Gaussian integration by parts.
+\end{abstract}
+
+\section{Introduction and main result}
+Local propagation of chaos for heterogeneous interacting diffusions is quantified by comparing the law of a subset of particles with a product of the corresponding independent nonlinear reference laws. Lacker, Yeung and Zhou \cite{LYZ} obtained a first-passage percolation representation of the entropy hierarchy. For symmetric interaction matrices their Theorem~2.11 gives an averaged bound of order
+\[
+ (1+k\delta)\left(\frac{k^2}{n^2}\sum_{i,j}a_{ij}^2+
+                  \frac{k}{n}\sum_i\left(\sum_j a_{ij}^2\right)^2\right),
+ \qquad \delta=\max_{i,j}a_{ij}.
+\]
+Their time-uniform conclusion uses Assumption U, including a high-temperature condition; their convex-potential example also assumes bounded pair forces. Their Gaussian lower bounds identify the two distinct graph-dependent scales. We remove the temperature restriction and the extra factor $1+k\delta$ in the symmetric convex gradient setting with independent Gaussian starts, allowing unbounded Lipschitz pair forces. The bounds agree with a Gaussian lower estimate uniformly over all symmetric networks and all subset sizes.
+
+Our method extends the two-sided block-derivative and Gaussian conditional-force approach of He \cite{He980}, established there for the homogeneous mean-field model. For heterogeneous networks it is essential to retain actual off-diagonal row and column square sums, rather than summing an entrywise rank-one majorant. This yields separate control of the bias of an individual site and the correlations of randomly sampled pairs.
+
+Let $n\ge2$, $d\ge1$, $\sigma>0$, and let $A=(a_{ij})_{1\le i,j\le n}$ be symmetric, nonnegative, with $a_{ii}=0$ and $\sum_j a_{ij}\le1$. Let $U_i,W_{ij}:\R^d\to\R$ be $C^3$, with $W_{ij}=W_{ji}$ even, and assume uniformly in all indices and arguments
+\begin{equation}
+ \alpha I\preceq D^2 U_i\preceq MI,\qquad
+ 0\preceq D^2W_{ij}\preceq LI,\qquad
+ \norm{D^3 U_i},\norm{D^3W_{ij}}\le K ,
+ \label{hyp}
+\end{equation}
+where $\alpha>0$. Put $w_{ij}=\nabla W_{ij}$. Consider the system
+\begin{equation}
+ dX_i=-\left(\nabla U_i(X_i)+\sum_j a_{ij}w_{ij}(X_i-X_j)\right)dt
+             +\sqrt{2}\sigma\,dB_i,
+ \label{system}
+\end{equation}
+and the independent reference equations
+\begin{equation}
+ dY_i=-\left(\nabla U_i(Y_i)+\sum_j a_{ij}(w_{ij}*\mu_j)(Y_i)\right)dt
+             +\sqrt{2}\sigma\,d\widetilde B_i,
+ \qquad \mu_{i,t}=\Law(Y_i(t)).
+ \label{reference}
+\end{equation}
+In \eqref{reference} the convolved law is at time $t$. In both models the initial laws are the independent Gaussians $\mathcal N(m_i,P_i)$, where
+\begin{equation}
+ p_- I\preceq P_i\preceq p_+I,\qquad 0<p_-\le p_+<\infty .
+ \label{gauss}
+\end{equation}
+The means need not be equal. All noises within each model are independent standard Brownian motions, independent of the initial variables. The Lipschitz coefficients give global solutions with finite moments on finite time intervals (for the reference system, by the usual fixed-point argument for laws in $W_2$).
+
+For $I\subset[n]$, denote $P_t^I=\Law((X_i(t))_{i\in I})$, $Q_t^I=\bigotimes_{i\in I}\mu_{i,t}$, and let $H(P\mid Q)$ denote forward relative entropy. Set
+\begin{gather*}
+ s_i=\sum_j a_{ij}^2,\qquad S=\sum_i s_i,\qquad S_2=\sum_i s_i^2,\\
+ \pi_1=\frac{k}{n},\qquad \pi_2=\frac{k(k-1)}{n(n-1)},\\
+ \overline H_k(t)=\binom nk^{-1}\sum_{|I|=k}H(P_t^I\mid Q_t^I).
+\end{gather*}
+\begin{theorem}\label{main}
+Under \eqref{hyp}--\eqref{gauss},
+\[
+ \sup_{t\ge0}\overline H_k(t)\le C(\pi_2 S+\pi_1 S_2),\qquad 1\le k\le n,
+\]
+where $C$ depends only on $d,\sigma,\alpha,M,L,K,p_-,p_+$, not on the network, its size, the initial means or $k$.
+
+Conversely, in the homogeneous quadratic model $U_i(x)=\alpha\abs{x}^2/2$, $W_{ij}(x)=\ell\abs{x}^2/2$ with any fixed $\ell>0$ and independent $\mathcal N(0,I_d)$ initial laws, at each fixed $t>0$ there is $c_t>0$, independent of the network, $n,k$, such that
+\[
+ \overline H_k(t)\ge c_t(\pi_2 S+\pi_1 S_2).
+\]
+\end{theorem}
+For a regular graph with edge weights $1/m$, the upper and lower scales are $k(k-1)/((n-1)m)$ and $k/m^2$. The exact pair factor is important for very dilute weights at $k=1$. Theorem~\ref{main} is a statement about centered force fluctuations and relative entropy, not a uniform bound on individual absolute moments. The latter can fail for heterogeneous convex networks, as shown in \cite{HeMom}. The independent Gaussian initialization is also important; a different obstruction for averaged initial entropy with dependent starts is described in \cite{HeInit}.
+
+\section{Graph-sensitive derivative estimates}
+For an endpoint at time $t$, regard the independent Gaussian initial variables and Brownian increments as the isonormal input over
+\[
+ \cH_t=\bigoplus_{r=1}^n\left(\R^d\oplus L^2([0,t];\R^d)\right).
+\]
+We write $\mathsf D$ for the Gaussian (Malliavin) derivative. At earlier times only the past input is used. The derivative formulas below follow from the pathwise integral equation for additive noise and its first and second variational equations. In particular they can be obtained using finite Gaussian polygonal approximations of the Brownian paths: on any fixed finite horizon and for each fixed $n$, the paths converge uniformly, first variational kernels converge by continuity and boundedness of the Hessians, and second variational kernels converge using the bounded third derivatives. Orthogonal projection of the Brownian input onto step functions converges strongly; the finite-rank Sobolev derivatives converge in $L^2$ by the variational kernel formulas and dominated convergence. Thus the endpoint and the matrices used below have the asserted Gaussian Sobolev derivatives. We will use the Gaussian integration-by-parts rule on this input, including its usual divergence bound.
+
+The potential of \eqref{system} on $(\R^d)^n$ is
+\[
+ V(x)=\sum_i U_i(x_i)+\frac12\sum_{i,j}a_{ij}W_{ij}(x_i-x_j).
+\]
+Write $H(u)=D^2 V(X(u))$. Let $J(t,u)$ be the fundamental matrix, defined by
+$\partial_tJ(t,u)=-H(t)J(t,u)$ with $J(u,u)=I$. Then
+\[
+ H\succeq\alpha I,\quad H_{ii}\succeq\alpha I,\qquad
+ H_{ij}=-a_{ij}D^2 W_{ij}(X_i-X_j)\quad(i\ne j),\qquad
+ \norm{J(t,u)}_{\op}\le e^{-\alpha(t-u)} .
+\]
+In particular
+\begin{equation}
+ \mathsf D X(t)=\big(J(t,0)P^{1/2},\; \sqrt2\sigma J(t,u)\big)_{0\le u\le t},
+ \qquad P=\operatorname{diag}(P_i).
+ \label{input}
+\end{equation}
+Each coordinate block has Gaussian derivative Hilbert--Schmidt norm bounded by $C$, since its row has $d$ output coordinates, the initial covariance is bounded and $\int_0^t e^{-2\alpha(t-u)}du\le(2\alpha)^{-1}$. Gaussian Poincar\'e therefore gives
+\begin{equation}
+ \sup_{t,i}\E\abs{X_i(t)-\E X_i(t)}^2\le C.
+ \label{center}
+\end{equation}
+
+For clarity we use a matrix class recording three different estimates. An ordinary block matrix $K_0$ has class constant $b$ if
+\begin{align}
+ \norm{K_0}_{\op}&\le b,\notag\\
+ \left(\sum_{j\ne i}\norm{(K_0)_{ij}}_{\HS}^2\right)^{1/2}
+ +\left(\sum_{j\ne i}\norm{(K_0)_{ji}}_{\HS}^2\right)^{1/2}
+ &\le b\sqrt{s_i},\notag\\
+ \norm{(K_0)_{ij}}_{\HS}&\le b(a_{ij}+\sqrt{s_i s_j})\quad(i\ne j).
+ \label{class}
+\end{align}
+We use the analogous class for matrices $T$ taking values in Gaussian input tensors: replace block HS norms by joint block-input HS norms, and replace the first line by
+\[
+ \norm{Tv}_{\HS}+\norm{T^\top v}_{\HS}\le b\norm v
+\]
+for every vector $v$ in $(\R^d)^n$ (the output in each expression includes the Gaussian input index). The class estimates are pointwise in the paths. Products of two ordinary matrices, or an ordinary matrix with one tensor-valued matrix in either order, have class constant at most a dimension-dependent constant times the product of the respective constants. Indeed for an off-diagonal block in a product separate the terms with middle index $i$ or $j$; the remaining sum is controlled by Cauchy--Schwarz of the off-diagonal row and column, giving $\sqrt{s_i s_j}$. For an off-diagonal row of an ordinary product, split that row of the first matrix into its diagonal block and the remaining row: apply the second matrix's row estimate in the first term and its operator norm in the second. The column proof is the transpose. For a tensor product the same row estimate uses, in the term where the off-diagonal ordinary row multiplies the tensor matrix, its transpose action bound on each of the at most $d$ row vectors. When the tensor is first, the HS norm of its off-diagonal row multiplies the ordinary operator norm. The corresponding column bounds use the two action bounds interchanged. The global action bounds are immediate from composition. These arguments also show that sums and integrals have constants bounded by the corresponding sums and integrals.
+
+\begin{lemma}\label{Jlemma}
+Both $J(t,u)$ and $\mathsf D J(t,u)$ have the respective classes \eqref{class} with constants bounded by $C(1+t-u)^q e^{-\alpha(t-u)}$ for a fixed integer $q$. The derivatives may be taken over any Gaussian input containing the paths up to $t$.
+\end{lemma}
+\begin{proof}
+Let $D(t,u)$ be the block-diagonal propagator generated by $-\operatorname{diag} H_{ii}$, and put $E(u)=H(u)-\operatorname{diag} H_{ii}(u)$. The matrix $D(t,u)$ is block diagonal with norm at most $e^{-\alpha(t-u)}$; $E$ has norm at most $L$ by the row and column sum bounds, off-diagonal row and column HS norms at most $C\sqrt{s_i}$, and blocks of size at most $C a_{ij}$. By the one-sided Duhamel identity
+\[
+ J(t,u)=D(t,u)-\int_u^t D(t,v)E(v)J(v,u)\,dv
+\]
+and its right-sided form, the off-diagonal row and column norms of $J$ are at most $C(t-u)e^{-\alpha(t-u)}\sqrt{s_i}$. Iterating once using the right-sided form gives the exact identity
+\begin{align*}
+ J(t,u)={}&D(t,u)-\int_u^t D(t,v)E(v)D(v,u)\,dv\\
+ &+\int_{u<z<v<t}D(t,v)E(v)J(v,z)E(z)D(z,u)\,dz\,dv.
+\end{align*}
+For $i\ne j$, the one-insertion block is bounded by $C(t-u)e^{-\alpha(t-u)}a_{ij}$. For the two-insertion block use the left $E$ row, the full contraction of $J$, and the right $E$ column; it is bounded by $C(t-u)^2e^{-\alpha(t-u)}\sqrt{s_i s_j}$. This establishes all three ordinary estimates.
+
+For the derivative note first that $\mathsf D H$ belongs to the tensor class with constant $C$. Indeed each off-diagonal block is bounded in joint HS norm by $C a_{ij}$, using the uniform coordinate derivative bound after \eqref{input}; the diagonal block is bounded by $C$. For its global action on a vector $v$, the site $i$ expression is
+\[
+ D^3 U_i(X_i)[\mathsf D X_i,v_i]+
+  \sum_j a_{ij}D^3 W_{ij}(X_i-X_j)[\mathsf D X_i-\mathsf D X_j,v_i-v_j].
+\]
+The HS norm squared is at most $C\abs{v_i}^2+C\sum_j a_{ij}\abs{v_i-v_j}^2$ by the row sum bound and Cauchy--Schwarz. Summation over $i$ and the column sum bound give $C\norm v^2$. Symmetry gives the transpose bound. The derivative equation
+\[
+ \mathsf D J(t,u)=-\int_u^t J(t,v)(\mathsf D H(v))J(v,u)\,dv
+\]
+and the product rules for the two classes prove the assertion for $\mathsf D J$: the constants convolve in time into a polynomial times $e^{-\alpha(t-u)}$.
+\end{proof}
+
+\section{Conditional forces}
+Put $\rho_{i,t}=\Law(X_i(t))$ and
+\[
+ Z_{ij}=w_{ij}(X_i(t)-X_j(t))-(w_{ij}*\rho_{j,t})(X_i(t)).
+\]
+Below all estimates at a fixed time are uniform in that time. By \eqref{center} and Lipschitz continuity, $\norm{Z_{ij}}_{L^2}\le C$ for $i\ne j$: at fixed $x_i$ the centered force is bounded by $L(\abs{x_j-\E X_j}+\E\abs{X_j-\E X_j})$.
+
+\begin{lemma}\label{reg}
+At every $t\ge0$ there are deterministic numbers $c_{ij}\ge0$ for $i\ne j$ such that
+\begin{equation}
+ c_{ij}\le C(a_{ij}+\sqrt{s_i s_j}),\qquad
+ \sum_{j\ne i}(c_{ij}^2+c_{ji}^2)\le C s_i,
+ \label{cij}
+\end{equation}
+and whenever $i\in I$, $j\notin I$,
+\begin{equation}
+ \norm{\E[Z_{ij}\mid X_I(t)]}_{L^2}\le
+ C\left(\sum_{r\in I}c_{jr}^2\right)^{1/2}.
+ \label{regress}
+\end{equation}
+\end{lemma}
+\begin{proof}
+The assertion at $t=0$ follows from independence. For $t>0$ take independent copies $G,G'$ of the isonormal input, and let $B$ be the system evaluated at $G$, $A_\theta$ at $\theta G+\sqrt{1-\theta^2}G'$ for $0\le\theta\le1$. In formulas in this proof $A_\theta^i,B^i$ denote endpoints, not entries of the weight matrix or Brownian motions. Derivatives with respect to the separate input of each system produce the cross blocks
+\begin{equation}
+ C_{jr}(\theta)= (\mathsf D A_\theta^j)(\mathsf D B^r)^\top
+ =\left(J_A(t,0)P J_B(t,0)^\top+
+  2\sigma^2\int_0^t J_A(t,u)J_B(t,u)^\top du\right)_{jr}.
+ \label{cross}
+\end{equation}
+Here the first notation contracts the two separate-input derivatives over the same input Hilbert space, not over the joint independent pair. The second expression follows from \eqref{input}. By Lemma~\ref{Jlemma}, the ordinary matrix in \eqref{cross} and its derivative $\mathsf D_G$ with respect to $G$ have class constants bounded uniformly: use the product rules, the block-diagonal $P$, and the integrability of every polynomial times $e^{-2\alpha(t-u)}$. In differentiating the first copy with respect to $G$, the chain factor is $\theta\le1$. Thus setting
+\[
+ c_{jr}^2=\int_0^1 \E\left(\norm{C_{jr}(\theta)}_{\HS}^2+
+                          \norm{\mathsf D_G C_{jr}(\theta)}_{\HS}^2\right)d\theta
+ \quad(j\ne r)
+\]
+gives \eqref{cij}. These row and column estimates come from the actual square sums, not from summing the entrywise bound.
+
+Fix a scalar component $g(x,y)$ of $w_{ij}(x-y)$, and a test function
+$f\in C_c^\infty((\R^d)^I)$. Set
+$F(\theta)=\E[g(B^i,A_\theta^j)f(B_I)]$. Differentiation in the Gaussian correlation gives
+\begin{align}
+ F'(\theta)={}&\E\left[f(B_I)\sum_{b,c} C_{ji}^{bc}
+          \partial_{y_b}\partial_{x_c}g(B^i,A_\theta^j)\right]\notag\\
+ &\quad+\E[\Gamma\cdot\nabla f(B_I)],\\
+ \Gamma_r^c={}&\sum_b C_{jr}^{bc}\partial_{y_b}g(B^i,A_\theta^j),
+                      \qquad r\in I .
+ \label{price}
+\end{align}
+The identity is the Gaussian integration-by-parts formula for differentiation in a cross-covariance parameter: for finite-dimensional standard Gaussian vectors the derivative of the expectation is the sum of mixed partial derivatives with one derivative in each vector. Apply it first to finite input projections and then pass by the derivative convergence described above. The derivative is integrable on $(0,1)$ and the endpoint expectations are continuous, by the uniform bounds below and finite-horizon moments. The first term of \eqref{price}, integrated in $\theta$, is bounded by $C\norm f_{L^2(\Law B_I)}c_{ji}$. For the second term, the bounded derivatives of $g$, the uniform coordinate derivative bounds and the product rule give
+\begin{equation}
+ \E\big(\norm\Gamma^2+\norm{\mathsf D_G\Gamma}_{\HS}^2\big)
+ \le C\sum_{r\in I}\E\big(\norm{C_{jr}}_{\HS}^2+
+                                  \norm{\mathsf D_G C_{jr}}_{\HS}^2\big).
+ \label{Gamma}
+\end{equation}
+
+Extend $\Gamma$ by zero on $[n]\setminus I$. We construct a random Gaussian input direction $v$ for the system $B$ whose terminal first variation is exactly this extended vector. For $t\ge1$, let $\chi$ be zero up to $t-1$ and linear from zero to one on $[t-1,t]$. Take zero initial input direction and Brownian direction
+\[
+ v(u)=\frac{\chi'(u)\Gamma+\chi(u)H_B(u)\Gamma}{\sqrt2\sigma}.
+\]
+The response in the linear variational equation is $\chi(u)\Gamma$. For $0<t<1$ prescribe initial input $P^{-1/2}\Gamma$ and Brownian input $H_B(u)\Gamma/(\sqrt2\sigma)$; the response is constant $\Gamma$. The initial inverse is bounded by \eqref{gauss}. The directions can depend on the endpoint and need not be adapted. The variational response identity is pointwise for all input directions, so it applies to these random directions. The construction, the uniform bound on $H_B$ and the tensor action estimate for $\mathsf D H_B$ in the proof of Lemma~\ref{Jlemma} imply
+\[
+ \E\big(\norm v_{\cH_t}^2+\norm{\mathsf D_G v}_{\HS}^2\big)
+ \le C\E\big(\norm\Gamma^2+\norm{\mathsf D_G\Gamma}_{\HS}^2\big).
+\]
+Indeed the time supports for $t\ge1$ have length one and $\chi,\chi'$ are bounded; for $t<1$ the interval has length less than one. In differentiating $H_B\Gamma$ the two terms are $(\mathsf D_G H_B)\Gamma$ and $H_B\mathsf D_G\Gamma$, controlled respectively by the tensor action bound and the ordinary operator norm.
+
+Use Gaussian divergence $\delta_G$ (adjoint of $\mathsf D_G$), with $G'$ treated as an independent parameter. For input fields in the Gaussian Sobolev space of order one the divergence satisfies
+\[
+ \E\abs{\delta_G v}^2\le
+ \E\norm v_{\cH_t}^2+\E\norm{\mathsf D_Gv}_{\HS}^2.
+\]
+This follows for smooth cylindrical fields from two Gaussian integrations by parts (the second term in the exact identity is the trace with reversed derivative indices), and then by Sobolev approximation. Thus
+\[
+ \E[\Gamma\cdot\nabla f(B_I)]=\E\langle v,\mathsf D_G f(B_I)\rangle
+ =\E[f(B_I)\delta_G v].
+\]
+Cauchy--Schwarz, \eqref{Gamma} and integration in $\theta$ give
+\[
+ \abs{F(1)-F(0)}\le C\norm f_{L^2(\Law B_I)}
+                       \left(\sum_{r\in I}c_{jr}^2\right)^{1/2}.
+\]
+At $\theta=1$ both endpoints come from the same system; at zero the first copy is independent of $B_I$ with $j$th law $\rho_{j,t}$. Hence the difference is exactly $\E[f(X_I)Z_{ij}^{(g)}]$, where the superscript denotes the chosen component. Density of smooth compactly supported functions in the corresponding $L^2$ space proves \eqref{regress}; summing over the fixed number $d$ of components adjusts $C$.
+\end{proof}
+
+\section{Averaged drift error}
+For a nonempty subset $I$ and $i\in I$, the difference between the projected drift force and its independent average against the current one-site marginals is
+\[
+ R_i^I=\sum_{j\in I} a_{ij}Z_{ij}+\sum_{j\notin I}a_{ij}\E[Z_{ij}\mid X_I].
+\]
+The diagonal terms are understood to be zero. Let $\E_I$ denote expectation over a uniformly sampled subset of size $k$, independent of the system. We claim
+\begin{equation}
+ \E_I\sum_{i\in I}\E\abs{R_i^I}^2\le C(\pi_2 S+\pi_1 S_2),
+ \qquad \E\abs{R_i^{\{i\}}}^2\le C s_i^2.
+ \label{R}
+\end{equation}
+
+For the internal sum, the diagonal contributions are bounded by $C\pi_2 S$. For distinct $i,j,l$, condition the force $Z_{il}$ on $(X_i,X_j)$ and use Lemma~\ref{reg}, obtaining
+$\abs{\E\langle Z_{ij},Z_{il}\rangle}\le C(c_{li}+c_{lj})$.
+Write $\pi_3$ for the probability of inclusion of three distinct sites, zero when $n<3$ or $k<3$, so $\pi_3\le\pi_2$. The cross contributions are at most
+\[
+ C\pi_3\sum_{i,j,l\ \mathrm{distinct}}a_{ij}a_{il}(c_{li}+c_{lj}).
+\]
+The sum involving $c_{li}$ is bounded by $C\sum_i s_i$ since
+$\sum_l a_{il}c_{li}\le\sqrt{s_i}(\sum_{l\ne i}c_{li}^2)^{1/2}\le C s_i$.
+For the $c_{lj}$ term use the entrywise bound in \eqref{cij}:
+\[
+ \sum_{j,l\ \mathrm{distinct}}a_{ij}a_{il}c_{lj}
+ \le C\left(a_i^\top A a_i+
+              \left(\sum_j a_{ij}\sqrt{s_j}\right)^2\right)
+ \le C\left(s_i+\sum_j a_{ij}s_j\right),
+\]
+where $a_i$ is the vector of row entries and $\norm A_{\op}\le1$. Sum over $i$ and use the column sum bound. This proves the internal estimate $C\pi_2 S$.
+
+For the external sum use \eqref{regress} and Minkowski's inequality, separating the index $r=i$ from the other observed indices. The first contribution to the $L^2$ norm is bounded by $C\sum_{j\notin I}a_{ij}c_{ji}\le C s_i$. The square of the remaining contribution is at most
+\[
+ C\sum_{j\notin I}a_{ij}\sum_{r\in I\setminus\{i\}}c_{jr}^2
+\]
+by weighted Cauchy--Schwarz and the row sum bound. Averaging and summing over $i\in I$ gives at most $C\pi_2 S$, since the probability that two distinct indices $i,r$ are in $I$ and $j$ is not is at most $\pi_2$, and
+$\sum_{i,j}a_{ij}\sum_{r\ne j}c_{jr}^2\le C S$.
+The exclusion $r\ne j$ is retained in this sum. The square of the first contribution averages to $C\pi_1 S_2$. The asserted singleton estimate follows from just the first external contribution. This proves \eqref{R}.
+
+\section{Reference laws and the forward entropy inequality}
+The projection of \eqref{system} onto site $i$ solves the weak Fokker--Planck equation with drift
+\[
+ -\nabla U_i(x)-\sum_j a_{ij}(w_{ij}*\rho_{j,t})(x)-r_{i,t}(x),
+ \qquad r_{i,t}(X_i(t))=R_i^{\{i\}}.
+\]
+Conditional expectations are taken as Borel versions in time and space, by disintegration of the time-space law. On finite time intervals the projected drift is integrable in all finite powers against the projected law by conditional Jensen and the full system's finite moments. The superposition principle \cite[Theorem~2.5]{Trevisan} therefore produces a martingale solution $\widehat X_i$ with these marginals and a Brownian driving noise. On the same space solve \eqref{reference} for $Y_i$ using that noise and the identical initial position. Do this independently for each $i$; the law of each coupled pair is used only for the following comparison.
+
+Set $D_i=\widehat X_i-Y_i$, and use independent copies of the pairs for distinct indices in the interaction terms. Evenness and symmetry of the pair potentials, and symmetry of $A$, imply
+\begin{align*}
+ &\sum_{i,j}a_{ij}\E\left[
+ D_i\cdot\left((w_{ij}*\rho_{j,t})(\widehat X_i)
+                -(w_{ij}*\mu_{j,t})(Y_i)\right)\right]\\
+ &\qquad=\frac12\sum_{i,j}a_{ij}\E\left[
+ (D_i-D_j)\cdot\left(w_{ij}(\widehat X_i-\widehat X_j)
+                   -w_{ij}(Y_i-Y_j)\right)\right]\ge0 .
+\end{align*}
+Here $a_{ii}=0$, and the inequality uses convexity. Strong convexity of the site potentials, the singleton estimate in \eqref{R} and Young's inequality consequently yield
+\[
+ \frac{d}{dt}\sum_i\E\abs{D_i}^2\le
+ -\alpha\sum_i\E\abs{D_i}^2+C S_2
+\]
+almost everywhere. The initial difference is zero. In particular, uniformly in $t$,
+\begin{equation}
+ \sum_i W_2^2(\rho_{i,t},\mu_{i,t})\le C S_2 .
+ \label{W2}
+\end{equation}
+The argument may be applied on any finite horizon and its constants are independent of it.
+
+The remaining mean-force difference between the current one-site laws and the reference laws, at site $i$, is bounded uniformly in position by $L\sum_j a_{ij}W_2(\rho_{j,t},\mu_{j,t})$. Using the row and column sums and \eqref{W2}, the sum over all $i$ of the squares of these bounds is at most $C S_2$. Hence, if $b^I$ denotes the actual projected drift of $P_t^I$ and $\bar b^I$ the reference product drift of $Q_t^I$, then \eqref{R} gives
+\begin{equation}
+ \E_I\int\abs{b^I(t,x)-\bar b^I(t,x)}^2\,dP_t^I(x)
+ \le C(\pi_2 S+\pi_1 S_2).
+ \label{drift}
+\end{equation}
+
+Each $\mu_{i,t}$ has a logarithmic Sobolev constant bounded uniformly in the site, time and network. Indeed the drift of its reference equation has symmetric Jacobian at most $-\alpha I$; its solution as a map of the independent Gaussian initial variable and Brownian input has derivative operator norm squared at most
+\[
+ p_+ e^{-2\alpha t}+2\sigma^2\int_0^t e^{-2\alpha(t-u)}\,du\le K_0
+\]
+for a uniform $K_0$. The Gaussian logarithmic Sobolev inequality and the chain rule give
+\[
+ \operatorname{Ent}_{\mu_{i,t}}(f^2)\le2K_0\int\abs{\nabla f}^2d\mu_{i,t}.
+\]
+Tensorization gives this inequality for every $Q_t^I$ with the same constant. In particular $H(P_t^I\mid Q_t^I)\le(K_0/2)\mathcal I(P_t^I\mid Q_t^I)$, with $\mathcal I$ the ordinary relative Fisher information.
+
+Apply the forward entropy dissipation inequality of \cite[Lemma~3.1]{LLF}, with Brownian amplitude $\sqrt2\sigma$. Its assumptions hold here for each fixed finite system and finite horizon: the projected coefficient has every finite moment against its own law by conditional Jensen and the full system's moments, and the reference drift is locally bounded, globally Lipschitz in the state variable, and of at most linear growth on finite time intervals. Thus projected and reference weak Fokker--Planck solutions satisfy, for $t>s\ge0$,
+\begin{align*}
+ H(P_t^I\mid Q_t^I)+\frac{\sigma^2}{2}\int_s^t\mathcal I(P_u^I\mid Q_u^I)\,du
+ &\le H(P_s^I\mid Q_s^I)\\
+ &\quad+\frac{1}{2\sigma^2}\int_s^t\int
+           \abs{b^I(u,x)-\bar b^I(u,x)}^2\,dP_u^I(x)du.
+\end{align*}
+Use the logarithmic Sobolev inequality, average over $I$, and insert \eqref{drift}. There exist $c,C>0$ independent of the graph and subset size such that
+\[
+ \overline H_k(t)+c\int_s^t\overline H_k(u)du
+ \le\overline H_k(s)+C(t-s)(\pi_2 S+\pi_1 S_2).
+\]
+Since $\overline H_k(0)=0$, the integrating-factor estimate gives
+$\sup_t\overline H_k(t)\le (C/c)(\pi_2 S+\pi_1 S_2)$. For precision, the accumulated function
+\[
+ \overline H_k(t)+c\int_0^t\overline H_k(u)du-Ct(\pi_2S+\pi_1S_2)
+\]
+is nonincreasing. Its distributional derivative is nonpositive, so the integrating-factor bound holds almost everywhere. For any $t>0$, take $s\uparrow t$ through such times in the interval inequality, dropping the nonnegative integral. The same bound follows at $t$. This proves the upper bound in Theorem~\ref{main}.
+
+\section{Matching lower bound}
+Take the homogeneous quadratic model of the theorem. Let $D$ be diagonal with $D_{ii}=\alpha+\ell\sum_j a_{ij}$ and $H_*=D-\ell A$. In one coordinate the centered Gaussian interacting covariance and the diagonal reference covariance are
+\[
+ \Sigma_t=e^{-2tH_*}+2\sigma^2\int_0^t e^{-2uH_*}du,\qquad
+ T_t=e^{-2tD}+2\sigma^2\int_0^t e^{-2uD}du .
+\]
+The mean of every particle in the reference system is zero. Both matrices have spectra bounded above and below away from zero, uniformly in $n,A$ for fixed $t>0$, since $\alpha I\preceq H_*\preceq(\alpha+2\ell)I$ and likewise the diagonal entries of $D$ lie in this interval.
+
+Every term of the Duhamel series for $e^{-v(D-\ell A)}$ using the diagonal propagator and insertions of $+\ell A$ is entrywise nonnegative. The first insertion, for $i\ne j$, is at least $v\ell e^{-v(\alpha+\ell)} a_{ij}$; the second insertion at the diagonal $i$ is at least $v^2\ell^2 e^{-v(\alpha+\ell)}s_i/2$. It follows, by taking $v=2t$ and retaining the nonnegative contributions from the noise integral, that
+\[
+ (\Sigma_t-T_t)_{ij}\ge c_t a_{ij}\ (i\ne j),\qquad
+ (\Sigma_t-T_t)_{ii}\ge c_t s_i .
+\]
+For any subset $I$, the relative entropy of the corresponding Gaussian coordinate laws is bounded below by $c_t\norm{(\Sigma_t-T_t)_{II}}_{\HS}^2$. To see this, apply the Gaussian entropy formula to $T_{t,II}^{-1/2}\Sigma_{t,II}T_{t,II}^{-1/2}$ and use $x-1-\log x\ge c_t(x-1)^2$ on the fixed compact interval containing its eigenvalues. The uniform spectral upper bound on $T_t$ converts this to the stated Frobenius estimate. The same lower bound applies in dimension $d$ by projection onto one coordinate. Averaging the diagonal and off-diagonal squared entries gives respectively $\pi_1 S_2$ and $\pi_2 S$, proving the lower bound for all $k$ and completing the proof.
+
+\paragraph{Acknowledgment.}
+OpenAI models assisted the research and manuscript preparation.
+
+\begin{thebibliography}{9}
+\bibitem{LYZ} D.~Lacker, L.~C. Yeung and F.~Zhou, \emph{Quantitative propagation of chaos for non-exchangeable diffusions via first-passage percolation}, arXiv:2409.08882v2 (2026).
+\bibitem{LLF} D.~Lacker and L.~Le Flem, \emph{Sharp uniform-in-time propagation of chaos}, Probab. Theory Related Fields \textbf{187} (2023), 443--480.
+\bibitem{He980} Z.~He, \emph{Time-uniform local entropy for convex mean-field diffusions at arbitrary interaction strength}, WRS-P002264, 2026, \href{https://worldresearchstate.com/research/papers/WRS-P002264/v/1/}{WRS version 1}.
+\bibitem{HeMom} Z.~He, \emph{Individual moment bounds for symmetric networks with convex interactions}, WRS-P010392, 2026, \href{https://worldresearchstate.com/research/papers/WRS-P010392/v/1/}{WRS version 1}.
+\bibitem{HeInit} Z.~He, \emph{Initial entropy and sampling weights for heterogeneous propagation of chaos}, WRS-P010515, 2026, \href{https://worldresearchstate.com/research/papers/WRS-P010515/v/1/}{WRS version 1}.
+\bibitem{Trevisan} D.~Trevisan, \emph{Well-posedness of multidimensional diffusion processes with weakly differentiable coefficients}, Electron. J. Probab. \textbf{21} (2016), paper 22, 1--41.
+\end{thebibliography}
+\end{document}
